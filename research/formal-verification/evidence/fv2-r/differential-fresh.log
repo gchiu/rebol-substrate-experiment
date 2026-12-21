@@ -1,0 +1,213 @@
+=== seed 1
+model fault:unsequenced      3848
+model fuel                   97
+model halt                   9466
+selected for C: 11922
+-- C build O0
+agree (badop)                                 2456
+agree (halt)                                  9466
+-- C build O2
+agree (badop)                                 2456
+agree (halt)                                  9466
+-- C build san
+agree (badop)                                 2456
+agree (halt)                                  9466
+== model faults run on the sanitizer build (one process per program)
+fault:badhost        UBSan: division by zero                       6
+fault:badhost        UBSan: out of bounds                          27
+fault:badhost        no report (ran to completion)                 166
+fault:badhost        timeout (C still running after 20 s)          1
+fault:divzero        UBSan: division by zero                       200
+fault:oob            UBSan: out of bounds                          200
+fault:overflow       UBSan: negation of                            12
+fault:overflow       UBSan: signed integer overflow                92
+fault:unsequenced    UBSan: out of bounds                          27
+fault:unsequenced    no report (ran to completion)                 173
+56.46 s
+=== seed 2
+model fuel                   89
+model halt                   9451
+selected for C: 12004
+-- C build O0
+agree (badop)                                 2553
+agree (halt)                                  9451
+-- C build O2
+agree (badop)                                 2553
+agree (halt)                                  9451
+-- C build san
+agree (badop)                                 2553
+agree (halt)                                  9451
+== model faults run on the sanitizer build (one process per program)
+fault:badhost        UBSan: division by zero                       11
+fault:badhost        UBSan: negation of                            1
+fault:badhost        UBSan: out of bounds                          21
+fault:badhost        UBSan: signed integer overflow                2
+fault:badhost        no report (ran to completion)                 165
+fault:divzero        UBSan: division by zero                       200
+fault:oob            UBSan: out of bounds                          200
+fault:overflow       UBSan: negation of                            5
+fault:overflow       UBSan: signed integer overflow                84
+fault:unsequenced    UBSan: out of bounds                          37
+fault:unsequenced    no report (ran to completion)                 163
+35.04 s
+=== seed 3
+model fault:overflow         108
+model fault:unsequenced      3756
+model fuel                   96
+model halt                   9413
+selected for C: 11895
+-- C build O0
+agree (badop)                                 2482
+agree (halt)                                  9413
+-- C build O2
+agree (badop)                                 2482
+agree (halt)                                  9413
+-- C build san
+agree (badop)                                 2482
+agree (halt)                                  9413
+== model faults run on the sanitizer build (one process per program)
+fault:badhost        UBSan: division by zero                       9
+fault:badhost        UBSan: out of bounds                          36
+fault:badhost        no report (ran to completion)                 155
+fault:divzero        UBSan: division by zero                       200
+fault:oob            UBSan: out of bounds                          200
+fault:overflow       UBSan: negation of                            6
+fault:overflow       UBSan: signed integer overflow                102
+fault:unsequenced    UBSan: out of bounds                          43
+fault:unsequenced    no report (ran to completion)                 157
+33.72 s
+=== seed 4
+model fault:unsequenced      3798
+model fuel                   93
+model halt                   9449
+selected for C: 11941
+-- C build O0
+agree (badop)                                 2492
+agree (halt)                                  9449
+-- C build O2
+agree (badop)                                 2492
+agree (halt)                                  9449
+-- C build san
+agree (badop)                                 2492
+agree (halt)                                  9449
+== model faults run on the sanitizer build (one process per program)
+fault:badhost        UBSan: division by zero                       8
+fault:badhost        UBSan: out of bounds                          31
+fault:badhost        UBSan: signed integer overflow                1
+fault:badhost        no report (ran to completion)                 160
+fault:divzero        UBSan: division by zero                       200
+fault:oob            UBSan: out of bounds                          200
+fault:overflow       UBSan: negation of                            6
+fault:overflow       UBSan: signed integer overflow                76
+fault:unsequenced    UBSan: out of bounds                          27
+fault:unsequenced    no report (ran to completion)                 173
+35.72 s
+=== witness_fv2
+== 1. model against the theorems' results
+1 defined   ok
+2 defined   ok
+3 ub        ok
+4 defined   ok
+5 defined   ok
+6 defined   ok
+7 defined   ok
+8 defined   ok
+9 defined   ok
+10 defined   ok
+11 ub        ok
+12 ub        ok
+13 ub        ok
+14 ub        ok
+15 ub        ok
+16 ub        ok
+model expectations: all pass
+== 2. halting images: model against frozen C
+-- C build O0
+agree (halt)                                  9
+-- C build O2
+agree (halt)                                  9
+-- C build san
+agree (halt)                                  9
+== 3. fault images on the sanitizer build without wrap.c
+   image 3 abs-minC: theorem cause NEG at step 5; C: negation -9223372036854775808   ok
+   image 11 sum-maxC: theorem cause ADD at step 49; C: 9223372036854775807 + 9223372036854775806  ok
+   image 12 sum-minC: theorem cause SUB at step 33; C: -9223372036854775808 - 1  ok
+   image 13 sum-minC+1: theorem cause ADD at step 49; C: -9223372036854775807 + -9223372036854775808  ok
+   image 14 sumsqs-2^32: theorem cause MUL at step 27; C: 4294967296 * 4294967296  ok
+   image 15 sumsqs-3037000499: theorem cause ADD at step 117; C: 9223372030926249001 + 9223372024852248004  ok
+   image 16 sumsqs-minC: theorem cause MUL at step 27; C: -9223372036854775808 * -9223372036854775808  ok
+WITNESSES: PASS
+=== regress
+== 1. model against the expectations
+101 defined   ok
+102 defined   ok
+103 defined   ok
+104 defined   ok
+105 defined   ok
+106 defined   ok
+107 defined   ok
+108 defined   ok
+109 defined   ok
+110 defined   ok
+111 defined   ok
+201 defined   ok
+202 defined   ok
+203 defined   ok
+204 defined   ok
+205 defined   ok
+206 defined   ok
+301 defined   ok
+302 defined   ok
+401 divergent ok
+402 divergent ok
+501 ub        ok
+502 ub        ok
+503 ub        ok
+504 ub        ok
+505 ub        ok
+506 ub        ok
+507 ub        ok
+508 ub        ok
+601 defined   ok
+602 defined   ok
+603 defined   ok
+604 defined   ok
+605 defined   ok
+606 defined   ok
+611 defined   ok
+612 defined   ok
+613 defined   ok
+614 defined   ok
+615 defined   ok
+616 defined   ok
+617 defined   ok
+618 defined   ok
+619 defined   ok
+511 ub        ok
+512 ub        ok
+model expectations: all pass
+== 2. defined images: model against frozen C
+-- C build O0
+agree (badop)                                 11
+agree (halt)                                  23
+-- C build O2
+agree (badop)                                 11
+agree (halt)                                  23
+-- C build san
+agree (badop)                                 11
+agree (halt)                                  23
+== 3. divergent images (badHost): what C does (model: fault:badhost, not compared)
+   image 401: C status halt, stderr 's1: bad host id 16\n'
+   image 402: C status halt, stderr 's1: bad host id -1\n'
+== 4. UB images on the sanitizer build without wrap.c (model status in brackets)
+   image 501 [fault:unsequenced]: exit 0; no sanitizer report (stderr: 's1: bad opcode 16383 at 1\n')
+   image 502 [fault:overflow]: exit 1; runtime error: signed integer overflow: 9223372036854775807 + 1 cannot be represented in type 'long int'
+   image 503 [fault:overflow]: exit 1; runtime error: negation of -9223372036854775808 cannot be represented in type 'long int'; cast to an unsigned 
+   image 504 [fault:overflow]: exit 1; runtime error: division of -9223372036854775808 by -1 cannot be represented in type 'long int'
+   image 505 [fault:overflow]: exit 1; runtime error: division of -9223372036854775808 by -1 cannot be represented in type 'long int'
+   image 506 [fault:divzero]: exit 1; runtime error: division by zero
+   image 507 [fault:oob]: exit 1; runtime error: index 70000 out of bounds for type 'cell [65536]'
+   image 508 [fault:overflow]: exit 1; runtime error: signed integer overflow: 9223372036854775807 + 9223372036854775807 cannot be represented in typ
+   image 511 [fault:unsequenced]: exit 0; no sanitizer report (stderr: '')
+   image 512 [fault:unsequenced]: exit 0; no sanitizer report (stderr: '')
+REGRESSION: PASS

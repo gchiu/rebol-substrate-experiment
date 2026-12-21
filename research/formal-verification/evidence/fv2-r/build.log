@@ -1,0 +1,93 @@
+✔ [2/24] Built S1.Model (974ms)
+✔ [3/24] Built Runner (718ms)
+✔ [4/24] Built Runner:c.o (650ms)
+✔ [5/24] Built S1.Model:c.o (1.6s)
+⚠ [6/24] Built S1.Exec (2.1s)
+warning: S1/Exec.lean:37:35: This simp argument is unused:
+  Result.cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [List.append_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [7/24] Built S1.Determinism (592ms)
+✔ [8/24] Built s1model:exe (1.7s)
+⚠ [9/24] Built S1.Primitives (11s)
+warning: S1/Primitives.lean:333:24: Variable name `hsp` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hsp
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: S1/Primitives.lean:340:4: This simp argument is unused:
+  ite_of_pos
+
+Hint: Omit it from the simp argument list.
+  [apply] simp (disch := s1_disch) only [step, exec1, operand_ok, Mem.rd_wr_same, Mem.rd_wr_ne, ite_of_neg, ↓reduceIte,
+    Except.ok_bind', n_add_assoc, Int.reduceAdd, Int.reduceEq, Int.reduceLE, not_true_eq_false, not_false_eq_true,
+    and_true, true_and, *]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: S1/Primitives.lean:341:32: This simp argument is unused:
+  not_true_eq_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp (disch := s1_disch) only [step, exec1, operand_ok, Mem.rd_wr_same, Mem.rd_wr_ne, ite_of_pos, ite_of_neg,
+    ↓reduceIte, Except.ok_bind', n_add_assoc, Int.reduceAdd, Int.reduceEq, Int.reduceLE, not_false_eq_true, and_true,
+    true_and, *]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: S1/Primitives.lean:341:51: This simp argument is unused:
+  not_false_eq_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp (disch := s1_disch) only [step, exec1, operand_ok, Mem.rd_wr_same, Mem.rd_wr_ne, ite_of_pos, ite_of_neg,
+    ↓reduceIte, Except.ok_bind', n_add_assoc, Int.reduceAdd, Int.reduceEq, Int.reduceLE, not_true_eq_false, and_true,
+    true_and, *]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: S1/Primitives.lean:341:80: This simp argument is unused:
+  true_and
+
+Hint: Omit it from the simp argument list.
+  [apply] simp (disch := s1_disch) only [step, exec1, operand_ok, Mem.rd_wr_same, Mem.rd_wr_ne, ite_of_pos, ite_of_neg,
+    ↓reduceIte, Except.ok_bind', n_add_assoc, Int.reduceAdd, Int.reduceEq, Int.reduceLE, not_true_eq_false,
+    not_false_eq_true, and_true, *]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [10/24] Built S1.Derived (33s)
+✔ [11/24] Built S1.Compose (8.4s)
+⚠ [12/24] Built S1.Witness (762ms)
+warning: S1/Witness.lean:92:64: This simp argument is unused:
+  Mem.rd_wr_ne
+
+Hint: Omit it from the simp argument list.
+  [apply] simp (disch := decide) [Mem.rd_wr_eq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [13/24] Built S1.Laws (10s)
+✔ [14/24] Built S1.Cond (17s)
+✔ [15/24] Built S1.Faults (7.3s)
+✔ [16/24] Built S1.Loop (6.3s)
+⚠ [17/24] Built S1.Out (8.8s)
+warning: S1/Out.lean:34:24: This simp argument is unused:
+  hx
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: S1/Out.lean:112:45: Variable name `hL` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hL
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [18/24] Built S1.LoopSq (18s)
+✔ [19/24] Built S1.Witness2 (1.5s)
+✔ [20/24] Built S1.FaultsExact (4.9s)
+✔ [21/24] Built S1.Witness3 (2.9s)
+✔ [22/24] Built S1 (245ms)
+✔ [24/24] Built S1.All (255ms)
+Build completed successfully (24 jobs).
+clean lake build: 115.47 s, peak 2046288 KB

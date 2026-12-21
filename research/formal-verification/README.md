@@ -5,7 +5,8 @@ This is research only. Nothing here is a production dependency, and nothing chan
 **Checking terms.** `CHECKING-TERMS.md` defines them. The proofs are checked by Lean's kernel, replayed by the official
 `leanchecker` (the same kernel code, so this is not independent), and re-checked by a second kernel implementation,
 lean4lean, which gives only partial independence. **Genuinely independent proof checking has not been performed.**
-Independent review of the theorem statements by DeepSeek is pending.
+DeepSeek has reviewed the theorem statements of Phases 0–2 (independent statement review); the
+findings are answered in `review/REVIEW-RESPONSE.md` (GL-FV2-R), pending DeepSeek's confirmation.
 
 | Path | Contents |
 |---|---|
@@ -15,7 +16,8 @@ Independent review of the theorem statements by DeepSeek is pending.
 | `GL-FV2-plan.md` | The GL-FV2 plan: Phases 0–2 are done; Phases 3–4 need separate authorisation |
 | `GL-FV2-phase0-report.md` | Phase 0: determinism, every primitive and HOST contract, exact SWAP, >R/R> inverses, general CALL/EXIT, non-vacuity, official kernel replay and a second kernel (partial independence) |
 | `GL-FV2-phase12-report.md` | Phases 1–2 (provisional, pending independent statement review): MAX, MIN, ABS, CLAMP, SUM, a loop calling SQ, output traces, faults, witnesses, expansion comparison and measurements |
-| `review/` | The package for independent statement review: guide, every theorem statement verbatim, and the extraction script |
+| `review/` | The package for independent statement review: guide, every theorem statement verbatim, the extraction script, and `REVIEW-RESPONSE.md` (GL-FV2-R: every finding and question, with resolution and evidence) |
+| `evidence/fv2-r/` | GL-FV2-R: build, axiom audit, witness coverage, checkers, matched expansion comparison, witness and regression runs |
 | `checkers/` | Build lean4lean at the pinned commit; run every checker and the negative control |
 | `evidence/fv2-p12/` | Phases 1–2: checker logs, axiom audit, witness runs, expansion comparison, module timings and proof measures |
 | `evidence/fv2-phase0/` | Checker logs, the axiom audit, the negative control, and the witness and SWAP runs |
@@ -35,11 +37,14 @@ Independent review of the theorem statements by DeepSeek is pending.
 | `lean/S1/LoopSq.lean` | Sum of squares by a loop that calls SQ through its contract |
 | `lean/S1/Out.lean` | Output traces (`Runs`), a printing loop, and SUM then PRINT |
 | `lean/S1/Witness2.lean` | Concrete witnesses for the Phases 1–2 contracts |
+| `lean/S1/FaultsExact.lean` | GL-FV2-R: the exact fault judgement; SUM and SUMSQS faults with cause, iteration and exact step |
+| `lean/S1/Witness3.lean` | GL-FV2-R: further witnesses (MIN, selector, SUM+PRINT, the exact faults, single-instruction contracts) and the badOpcode-state regression |
 | `lean/S1/All.lean` | One module importing everything, for the single-module checker modes |
 | `lean/Runner.lean` | The executable model, `s1model`, used by the differential test |
-| `lean/Audit.lean` | Prints each theorem's axioms |
+| `lean/Audit.lean` | Prints the axioms of every theorem of the library, listed from the Lean environment |
+| `lean/Coverage.lean` | Witness coverage of every theorem, computed from proof terms |
 | `lean/experiments/` | SUMSQ by full expansion (did not finish; see GL-FV1 §4) |
-| `diff/` | Differential and sanitizer harness against the frozen C |
+| `diff/` | Differential and sanitizer harness against the frozen C; `regress.sh` is the curated regression corpus (GL-FV2-R) |
 
 **Proofs are about the model, not about `s1.c`.** The model and the C are linked only by the
 differential test.
@@ -52,11 +57,14 @@ Python 3 and Git.
 ```sh
 cd research/formal-verification/lean
 lake build                                    # model, runner and all proofs; fails on any proof error
-LEAN_PATH=.lake/build/lib/lean lean Audit.lean   # expect only propext, Classical.choice, Quot.sound
+LEAN_PATH=.lake/build/lib/lean lean Audit.lean     # expect only propext, Classical.choice, Quot.sound
+LEAN_PATH=.lake/build/lib/lean lean Coverage.lean  # witness coverage of every theorem
 
 cd ..
 diff/run.sh /path/to/repo-clone "$(mktemp -d)" 1 20000
 diff/witness_sumsq.sh /path/to/repo-clone "$(mktemp -d)"   # the SUMSQ witness on the model and the C
+diff/witness_fv2.sh /path/to/repo-clone "$(mktemp -d)"    # Phases 1-2 and GL-FV2-R witnesses, exact fault steps
+diff/regress.sh /path/to/repo-clone "$(mktemp -d)"        # curated regression corpus (badOpcode state, rendering, boundaries)
 
 checkers/build_lean4lean.sh "$(mktemp -d)"                # second kernel implementation, pinned (38 s, 1.7 GB); partial independence
 checkers/run_checkers.sh /path/to/lean4lean               # all checkers plus the negative control (about 4 min, 3.4 GB peak)

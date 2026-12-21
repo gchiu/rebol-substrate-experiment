@@ -1,0 +1,24 @@
+# GL-FV2-R matched comparison: expansion/run_compare.sh, one file at a time, nothing else running.
+# Cap for EVERY file: 600 s wall, 3500 MB resident (watchdog), maxHeartbeats 2,000,000 per theorem.
+# Top = the word's top-level theorem alone (helpers from the library); All = with its Phase 1-2 helpers.
+# columns: file status wall_s peak_MB
+Mon Dec 21 07:20:03 UTC 2026
+Mem:            5926         731        3121           3        2073        5040
+expansion/Empty.lean ok 0.28 501
+expansion/ConAbsTop.lean ok 1.80 654
+expansion/ConAbsAll.lean ok 2.05 658
+expansion/ExpAbs.lean ok 10.88 758
+expansion/ConMaxTop.lean ok 2.59 526
+expansion/ConMaxAll.lean ok 13.11 965
+expansion/ExpMax.lean ok 139.61 3453
+expansion/ConClampTop.lean ok 1.88 610
+expansion/ConClampAll.lean ok 18.92 1074
+expansion/ExpClamp.lean memcap 113.24 3518
+expansion/ConSumBodyTop.lean ok 0.59 526
+expansion/ConSumBodyAll.lean ok 4.53 792
+expansion/ExpSumBody.lean memcap 75.36 3516
+expansion/ConSqBodyTop.lean ok 0.63 538
+expansion/ConSqBodyAll.lean ok 18.02 1858
+expansion/ExpSqBody.lean memcap 69.58 3506
+Mon Dec 21 07:28:06 UTC 2026
+# done

@@ -109,6 +109,15 @@ These items come from GL-FV1 §14.2–14.3. They are small, and they make the la
    is review question 15.
 4. **Proof checking:** genuinely independent proof checking has not been performed (`CHECKING-TERMS.md`).
 
+*GL-FV2-R (2026-12-21):*
+- item 1: the SUMSQS faults and exact SUM fault steps are proved (`FaultsExact.lean`); `mul` remains open;
+- item 2: documented, still open;
+- item 3: total semantics kept, as Graham prefers;
+- item 4: unchanged.
+
+All review findings are in `review/REVIEW-RESPONSE.md`. Phases 3–4 still wait for DeepSeek's
+confirmation of that response and for Graham's authorisation.
+
 ## 5. Phase 3: scaling in composition depth and program size (the main experiment)
 
 **A family of words with controlled depth and fan-out:**

@@ -261,7 +261,11 @@ theorem clampCode_length (p : Int) : (clampCode p).length = 114 := rfl
 def clampFp (sp rp : Int) (y : Int) : Prop := y ≤ 9 ∨ (sp - 2 ≤ y ∧ y ≤ sp + 2) ∨ y = rp - 1
 
 /-- CLAMP ( x lo hi -- min (max x lo) hi ), hi on top. The step count is the
-sum of its parts. -/
+sum of its parts.
+
+CLAMP is total: there is no precondition relating lo and hi. When lo > hi the result is hi
+for every x (max x lo ≥ lo > hi). The conventional interval guarantee, lo ≤ result ≤ hi, holds
+only when lo ≤ hi (`clamp_meaning`). (GL-FV2-R, review finding F5: kept as decided.) -/
 theorem clamp_spec (s : Mem c) (p sp rp x lo hi : Int)
     (hip : s.rd 0 = p) (hsp : s.rd 1 = sp) (hrp : s.rd 2 = rp)
     (hcode : CodeAt s p 0 (clampCode p))
@@ -317,7 +321,8 @@ theorem clamp_spec (s : Mem c) (p sp rp x lo hi : Int)
   · rw [show sp + 2 = sp + 1 + 1 by omega]; exact e4m
   · exact gl g3 f4 (by intro y hy; simp only [selFp] at hy; simp only [clampFp]; omega)
 
-/-- What CLAMP means, when lo ≤ hi. -/
+/-- What CLAMP means, when lo ≤ hi: the result lies in [lo, hi], equals x when x does, and
+CLAMP is idempotent. Without lo ≤ hi none of this holds (the result is then hi). -/
 theorem clamp_meaning (x lo hi : Int) (h : lo ≤ hi) :
     lo ≤ min (max x lo) hi ∧ min (max x lo) hi ≤ hi ∧
     (lo ≤ x → x ≤ hi → min (max x lo) hi = x) := by

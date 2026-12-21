@@ -19,15 +19,20 @@ Design rules
 -/
 namespace S1
 
-/-- Build parameters. `hN`: every memory address is a representable cell. -/
+/-- Build parameters. `hN`: every memory address is a representable cell.
+`hR` (GL-FV2-R, review finding F8): memory holds at least the four registers and the
+scratch cells 8 and 9 that the frozen assembler uses. Without it, a configuration with
+`N < 4` would make the model's register writes silent no-ops where C would access out of
+bounds. Every real build (MEM_CELLS ≥ 4096) satisfies it. -/
 structure Cfg where
   N  : Nat
   w  : Nat
   hw : 1 ≤ w
   hN : (N : Int) < 2 ^ (w - 1)
+  hR : 10 ≤ N
 
 /-- The frozen 64-bit build: MEM_CELLS = 65536, intptr_t = 64 bits. -/
-def c64 : Cfg := ⟨65536, 64, by decide, by decide⟩
+def c64 : Cfg := ⟨65536, 64, by decide, by decide, by decide⟩
 
 variable {c : Cfg}
 
@@ -136,8 +141,10 @@ inductive Fault where
 inductive Outcome (c : Cfg) where
   | next (s : Mem c) (e : Option Event)
   | halt (s : Mem c)
-  /-- `s` is the state when the fault was detected, when the model keeps it
-  (only for `badOpcode`, where no write has happened yet). -/
+  /-- `s` is the state the model keeps at the fault, when C defines one. Only `badOpcode`
+  keeps a state: the state in which C's `s1_run` returns, i.e. after `op = M[IP++]`, so IP
+  already points past the opcode. (Corrected in GL-FV2-R, review finding F1: the model
+  previously kept the state from before the IP increment.) -/
   | fault (f : Fault) (s : Option (Mem c))
 
 /-! ## Stack access: the `push`/`pop` macros of s1.c -/
@@ -263,7 +270,7 @@ def step (s : Mem c) : Outcome c :=
       match exec1 op (s.wr 0 (ip + 1)) with
       | .ok o => o
       | .error f => .fault f none
-    else .fault (.badOpcode op) (some s)
+    else .fault (.badOpcode op) (some (s.wr 0 (ip + 1)))   -- C: IP++ happened; then return
 
 /-! ## Runs -/
 

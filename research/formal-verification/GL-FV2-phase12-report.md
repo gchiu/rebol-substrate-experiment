@@ -6,10 +6,21 @@
 - replayed by the official `leanchecker --fresh` (the same kernel code, so not independent);
 - re-checked by `lean4lean --fresh`, a second kernel implementation with partial independence (§8).
 
-**Genuinely independent proof checking has not been performed** (`CHECKING-TERMS.md`). The theorem statements have **not** yet been
-reviewed independently. DeepSeek will review them after GL-SAFETY1, and this work stays
-provisional until then. A checked proof of a wrong statement is still wrong. The review package
-(`review/`) has been regenerated to include the new statements.
+**Genuinely independent proof checking has not been performed** (`CHECKING-TERMS.md`).
+
+> **GL-FV2-R update (2026-12-21).** DeepSeek has reviewed the theorem statements
+> (`review/DEEPSEEK-REVIEW-2026-12-21.md`, independent statement review). The findings are
+> answered in `review/REVIEW-RESPONSE.md`, which supersedes this report where the two differ.
+> In particular:
+>
+> - the badOpcode model state is corrected (F1);
+> - SUMSQS and exact SUM fault theorems are proved (F2, F3);
+> - "faults at step n" below means **within** n steps (`FaultsAt`; F3);
+> - the witness claim in row 5 is corrected (F4);
+> - the §9 expansion comparison is re-measured with matched obligations and budgets
+>   (F10, `evidence/fv2-r/expansion-matched.log`).
+>
+> The remediation is provisional until DeepSeek confirms it.
 
 **Base:** research branch `research/glon-formal-verification`, from `67e9ae5d` (Phase 0). Frozen
 S1 `s1-frozen-v1` = `f90496c2` is unchanged. Toolchain: Lean 4.33.1, core library only. No new
@@ -31,8 +42,8 @@ No claim here is a proof about the C code (§7).
 | 2 | Loops: sum 1..n and a loop that calls SQ | [Proved] `sum_spec` (result `tri n`) and `sumsqs_spec` (result `sqsum n`, with SQ called through its contract in every iteration) (§3) |
 | 3 | Termination and correctness under explicit preconditions | [Proved] Each loop theorem is an `After k` statement: the run reaches the stated state after exactly k steps, without fault or halt. That is termination with an exact bound (§3) |
 | 4 | Composition with output | [Proved] A `Runs n s trace Q` judgement whose traces concatenate under sequencing. Results: `countdown_spec` (a printing loop) and `sumPrint_spec` (SUM then PRINT) (§4) |
-| 5 | Non-vacuity witnesses | [Proved] Concrete c64 states for all seven new contracts. [Tested] The same images run on the model and on C at O0, O2 and with sanitizers (§5) |
-| 6 | Boundaries and faults | [Proved] ABS of the most negative value faults. SUM faults when n<0 or when the total does not fit. [Not proved] faults for SUMSQS (§6) |
+| 5 | Non-vacuity witnesses | [Proved] Concrete c64 states for MAX, ABS (and its fault), CLAMP, SUM, SUMSQS and COUNTDOWN; *corrected in GL-FV2-R (F4): MIN, the generic selector, SUM-with-PRINT and the fault theorems were not witnessed here; they are in `Witness3.lean`*. [Tested] The same images run on the model and on C at O0, O2 and with sanitizers (§5) |
+| 6 | Boundaries and faults | [Proved] ABS of the most negative value faults. SUM faults when n<0 or when the total does not fit. [Not proved] faults for SUMSQS (§6); *proved in GL-FV2-R (`FaultsExact.lean`)* |
 | 7 | Proof effort, context, build time, memory | [Measured] §9 and `evidence/fv2-p12/` |
 | 8 | Contracts versus instruction-level expansion under a cap | [Measured] Expansion fits under the cap only for words with up to about 30 instructions. CLAMP and a single loop body exceed 3.5 GB (§10) |
 | 9 | Inherent versus layout-induced complexity | [Measured] Between a third and a half of the text of a straight-line proof is layout work. Loop and composition proofs are mostly algorithmic (§11) |
@@ -138,7 +149,7 @@ The C result files are byte-identical across O0, O2 and the sanitizer build.
 | ABS in C | x = minC | Frozen S1 C computes `-x` on `intptr_t`, which is **undefined behaviour**. UBSan reports it. This image was run only on the sanitizer build, since a plain build has no defined result to compare | [Tested] |
 | SUM | n < 0 | The counter falls through zero and the accumulator eventually overflows: `sum_neg` gives `∃ m, FaultsAt m s .overflow` | [Proved] |
 | SUM | tri n does not fit | `sum_overflow`: `∃ m, FaultsAt m s .overflow` | [Proved] |
-| SUMSQS | n<0 or sqsum n does not fit | The behaviour is expected to be the same as SUM. **Not proved.** Only the success case is proved | Outstanding |
+| SUMSQS | n<0 or sqsum n does not fit | The behaviour is expected to be the same as SUM. **Not proved** here; *proved in GL-FV2-R*: `sumsqs_overflow_exact`, `sumsqs_neg_exact` | *Resolved in GL-FV2-R* |
 | CLAMP | lo > hi | Returns hi; the result is `min (max x lo) hi`, not a value in [lo, hi] | [Proved], semantics stated |
 | MAX, MIN, CLAMP | any Int | No arithmetic beyond comparison; no fault possible | [Proved], no precondition |
 | DIV, MOD | — | Not used by any Phase 1–2 word | Not applicable |
@@ -147,8 +158,10 @@ The ABS row is the same issue as the checked-arithmetic runtime robustness issue
 (#16 and #17). The model's semantics trap, but the C implementation's behaviour is undefined. The
 model gives the intended semantics, not the C behaviour.
 
-The fault theorems are existential in m, the step at which the fault happens. The exact step was
-not needed for the claim.
+The fault theorems are existential in m, the step at which the fault happens. `FaultsAt m` means
+"has faulted **within** m steps"; it is monotone in m, and does not state the exact step or the
+cause. *GL-FV2-R (F3) adds `FaultsExactlyAt`, and SUM and SUMSQS theorems giving the cause, the
+iteration and the exact step (`FaultsExact.lean`; `review/REVIEW-RESPONSE.md` §B).*
 
 ## 7. Three kinds of claim, kept apart
 
@@ -171,7 +184,7 @@ memory watchdog.
 | Check | Result |
 |---|---|
 | `lake build` (elaboration, C++ kernel) | success |
-| Axiom audit, 118 theorems (`Audit.lean`) | 89 use `[propext, Classical.choice, Quot.sound]`, 27 use `[propext, Quot.sound]`, 1 uses `[propext]`, 1 uses none. No `sorryAx`. No `sorry`, `native_decide` or `axiom` in the sources |
+| Axiom audit, 118 theorems (`Audit.lean`) | 89 use `[propext, Classical.choice, Quot.sound]`, 27 use `[propext, Quot.sound]`, 1 uses `[propext]`, 1 uses none. No `sorryAx`. No `sorry`, `native_decide` or `axiom` in the sources | *(GL-FV2-R, F12: this hand-listed audit covered 118 of the 200 extracted theorems; `Audit.lean` now audits every theorem, taken from the environment; `review/REVIEW-RESPONSE.md` §D.2.)*
 | `leanchecker --fresh S1.All` (official kernel replay) | exit 0 |
 | `lean4lean S1` (second kernel implementation) | exit 0, 2963 declarations. The slowest was `sq_pre._proof_1_65` at 1163 ms |
 | `lean4lean --fresh S1.All` (second kernel implementation) | exit 0, 66,893 declarations, imports re-checked |
@@ -290,10 +303,11 @@ These items were recorded at provisional acceptance (2026-12-21) and are also ke
 implementation is authorised.
 
 - **Outstanding fault theorems:** SUMSQS (n<0, and sqsum n not fitting); exact fault steps for
-  SUM.
+  SUM. *Resolved in GL-FV2-R.*
 - **Non-minimal layout preconditions:** §11.
 - **CLAMP specification question:** total `min (max x lo) hi` semantics, or a `lo ≤ hi`
-  precondition (§2; review question 15).
+  precondition (§2; review question 15). *GL-FV2-R: total semantics kept, as Graham prefers;
+  `lo > hi` gives `hi`; the interval guarantee requires `lo ≤ hi` (`clamp_meaning`).*
 - **Genuinely independent proof checking** has not been performed (§8, `CHECKING-TERMS.md`).
 
 

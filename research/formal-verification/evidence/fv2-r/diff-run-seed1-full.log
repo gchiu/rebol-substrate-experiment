@@ -1,0 +1,50 @@
+== encodings: the frozen assembler's output against the Lean code lists
+match    swap         12 cells
+match    toR          14 cells
+match    fromR        14 cells
+match    fetchR        4 cells
+match    exit         17 cells
+match    branch@777    5 cells
+match    call@777     21 cells
+match    sq           20 cells
+match    sumsq@999    56 cells
+== corpus: the frozen tests.c, adversarial.c, claims.c programs
+    ok: sel=2 -> observed arity 2
+    ok: sel=2 -> observed arity 2
+    ok: sel=2 -> observed arity 2
+-- C build O0
+agree (halt)                                  28
+-- C build O2
+agree (halt)                                  28
+-- C build san
+agree (halt)                                  28
+== random: seed 1, 20000 programs
+model badop                  2456
+model fault:badhost          751
+model fault:divzero          995
+model fault:oob              2283
+model fault:overflow         104
+model fault:unsequenced      3848
+model fuel                   97
+model halt                   9466
+selected for C: 11922
+-- C build O0
+agree (badop)                                 2456
+agree (halt)                                  9466
+-- C build O2
+agree (badop)                                 2456
+agree (halt)                                  9466
+-- C build san
+agree (badop)                                 2456
+agree (halt)                                  9466
+== model faults run on the sanitizer build (one process per program)
+fault:badhost        UBSan: division by zero                       6
+fault:badhost        UBSan: out of bounds                          27
+fault:badhost        no report (ran to completion)                 166
+fault:badhost        timeout (C still running after 20 s)          1
+fault:divzero        UBSan: division by zero                       200
+fault:oob            UBSan: out of bounds                          200
+fault:overflow       UBSan: negation of                            12
+fault:overflow       UBSan: signed integer overflow                92
+fault:unsequenced    UBSan: out of bounds                          27
+fault:unsequenced    no report (ran to completion)                 173

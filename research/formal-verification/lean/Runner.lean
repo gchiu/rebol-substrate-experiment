@@ -55,10 +55,10 @@ partial def runLoop (fuel : Nat) (s : Mem c64) (n : Nat) (out err : ByteArray) :
       runLoop fuel s' (n + 1) o x
   | .halt s' => { status := "halt", steps := n + 1, out, err, final := some s' }
   | .fault (.badOpcode op) (some s0) =>
-      -- C prints this and returns from s1_run with IP advanced past the opcode
-      let ip := s0.rd 0
-      let err := appendStr err s!"s1: bad opcode {op} at {ip}\n"
-      { status := "badop", steps := n + 1, out, err, final := some (s0.wr 0 (ip + 1)) }
+      -- The model's kept state is already C's final state (IP past the opcode; GL-FV2-R F1).
+      -- Only the diagnostic text is rendered here, with C's own expression `IP - 1`.
+      let err := appendStr err s!"s1: bad opcode {op} at {s0.rd 0 - 1}\n"
+      { status := "badop", steps := n + 1, out, err, final := some s0 }
   | .fault f _ => { status := "fault:" ++ faultName f, steps := n + 1, out, err, final := none }
 
 def emptyMem : Mem c64 := ⟨Array.replicate 65536 0, by simp [c64]⟩

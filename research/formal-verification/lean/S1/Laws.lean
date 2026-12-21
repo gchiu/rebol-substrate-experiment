@@ -38,7 +38,11 @@ theorem swap_exact (s : Mem c) (p sp a b : Int)
   s1_run
   all_goals s1_post
 
-/-! ## >R and R> are inverses -/
+/-! ## >R and R> are inverses
+
+"Inverse" here means the LIVE stack effect and the stack pointers only (GL-FV2-R, review Q8).
+Neither law restores the whole state: each leaves its footprint changed (`RP-1`, or
+`SP-3..SP-1` below the data stack), as the frames state. -/
 
 /-- `>R R>` ( x -- x ): the data stack and RP are restored. It leaves IP past the
 pair; the scratch cells SP−2 and SP−1 below the stack; and RP−1, which now
@@ -119,7 +123,10 @@ The assumptions about the callee, all explicit:
   does on the data stack is up to `Post`.
 * `hpre`: `Pre` survives CALL's own writes. Formally, it holds in every state that
   agrees with `s` outside CALL's footprint. In practice, the callee's code and
-  arguments lie outside that footprint.
+  arguments lie outside that footprint. This is STRONGER than requiring `Pre` of the
+  actual post-CALL state: `Pre` may not depend on any cell CALL writes (registers, the
+  scratch cells SP−3..SP−1, the return slot RP−1), except through `hcallee`'s explicit
+  `ret`. A sufficient, deliberate restriction (GL-FV2-R, review finding F9).
 
 Conclusion: CALL followed by the callee behaves as the callee's contract, then
 continues at p + 21, after the CALL, with RP restored. Only cells in CALL's

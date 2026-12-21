@@ -62,12 +62,12 @@ defined programs were tested, and C's behaviour on UB, for example, is unconstra
 | LIT v | `lit_spec` (GL-FV1) | `After 1` | |
 | DUP | `dup_spec` | `After 1` | |
 | DROP | `drop_spec` | `After 1` | |
-| @ | `fetch_spec` | `After 1` | requires the address to be outside the registers (≥ 2) |
-| ! | `store_spec` | `After 1` | requires the address to be outside the registers (≥ 2) |
+| @ | `fetch_spec` | `After 1` | requires `2 ≤ a < N`: excludes IP and SP only; RP and HP are allowed (*wording corrected in GL-FV2-R, F7*) |
+| ! | `store_spec` | `After 1` | requires `2 ≤ a < N`: excludes IP and SP only; RP and HP are allowed (*wording corrected in GL-FV2-R, F7*) |
 | 0BRANCH t | `zbranch_taken_spec` and `zbranch_not_taken_spec` | `After 1` | one theorem per branch |
 | HOST id | below | | |
 | HALT | `halt_spec` | `HaltsNow` | |
-| unknown opcode | `badOpcode_spec` | exact fault | the state is kept, as C returns |
+| unknown opcode | `badOpcode_spec` | exact fault | *corrected in GL-FV2-R (F1):* the kept state is C's final state, with IP past the opcode. The earlier "state kept, as C returns" was wrong for IP |
 | ADD, SUB, MUL | `hostAdd_spec`, `hostSub_spec`, `hostMul_spec` | `After 1` | the result must fit |
 | DIV, MOD | `hostDiv_spec`, `hostMod_spec` | `After 1` | C's truncating `tdiv` and `tmod`; b ≠ 0; for MOD, not MIN % −1 |
 | EQ, NE, LT, GT, LE, GE | `hostEq_spec` … `hostGe_spec` | `After 1` | the result is 1 or 0 |
@@ -214,7 +214,7 @@ is why the human-readable review in §5 matters.
 | File | Contents |
 |---|---|
 | `review/REVIEW-GUIDE.md` | the three kinds of claim; what to read; **14 specific questions** on model fidelity, statements, vacuity, evidence and the trusted base; how to recheck; how to report |
-| `review/STATEMENTS.md` | all **116** theorem statements and the **45** definitions and section-hypothesis blocks they use, extracted *verbatim* from the checked sources, without proofs |
+| `review/STATEMENTS.md` | all **116** theorem statements and the **45** definitions and section-hypothesis blocks they use, extracted *verbatim* from the checked sources, without proofs | *(GL-FV2-R, F12: 116 was the Phase 0 count; the current count, reconciled with the axiom audit, is in `review/REVIEW-RESPONSE.md` §D.2.)*
 | `review/extract_statements.py` | regenerates `STATEMENTS.md` from the sources, so the review always matches the code |
 
 The package has not been sent. Handing it to DeepSeek is your decision.

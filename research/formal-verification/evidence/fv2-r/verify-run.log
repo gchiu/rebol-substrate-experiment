@@ -1,0 +1,19 @@
+== clean build
+Mon Dec 21 07:28:38 UTC 2026
+Build completed successfully (24 jobs).
+clean lake build: 115.47 s, peak 2046288 KB
+== audit
+audited 275 theorems
+     24 (none)
+    147 [propext, Classical.choice, Quot.sound]
+     99 [propext, Quot.sound]
+      5 [propext]
+== coverage
+theorems 275: witness 57, direct 49, transitive 137, none 32
+== checkers
+Mon Dec 21 07:30:57 UTC 2026
+   NegCtlOk: leanchecker exit 0, lean4lean exit 0
+   expected: NegCtl rejected by both (non-zero), NegCtlOk accepted by both (0)
+run_checkers: 319.48 s, peak 4634240 KB
+Mon Dec 21 07:36:17 UTC 2026
+ALLDONE

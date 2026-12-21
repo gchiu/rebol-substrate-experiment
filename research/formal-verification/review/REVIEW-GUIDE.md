@@ -1,5 +1,11 @@
 # Independent review of the S1 formal model: guide for the reviewer
 
+> **Status (GL-FV2-R, 2026-12-21):** DeepSeek's review of Phases 0–2 is in
+> `DEEPSEEK-REVIEW-2026-12-21.md` (review branch). The response, finding by finding and
+> question by question, is `REVIEW-RESPONSE.md`. For the confirmation round, please check that
+> each resolution says what it claims; the new statements are in `STATEMENTS.md`
+> (`FaultsExact.lean`, `Witness3.lean`, and the changed `badOpcode_spec`).
+
 **Reviewer:** DeepSeek, or any agent that did not write these proofs.
 **Author of the proofs:** Claude.
 **Material:** branch `research/glon-formal-verification`, directory `research/formal-verification/`.

@@ -1,0 +1,30 @@
+# GL-FV2-R matched comparison: expansion/run_compare.sh, one file at a time.
+# Cap for EVERY file: 600 s wall, 3500 MB resident (watchdog), maxHeartbeats 2,000,000 per theorem.
+# Top = the word's top-level theorem alone (helpers from the library); All = with its Phase 1-2 helpers.
+# columns: file status wall_s peak_MB
+Mon Dec 21 07:14:14 UTC 2026
+Mem:            5926         729        1932           3        3265        5042
+expansion/Empty.lean ok 0.31 502
+expansion/ConAbsTop.lean ok 1.76 657
+expansion/ConAbsAll.lean ok 1.65 625
+expansion/ExpAbs.lean ok 11.07 759
+expansion/ConMaxTop.lean ok 0.33 527
+expansion/ConMaxAll.lean ok 15.49 995
+expansion/ExpMax.lean ok 153.48 3438
+expansion/ConClampTop.lean ok 3.13 596
+expansion/ConClampAll.lean ok 22.73 1034
+expansion/ExpClamp.lean fail(rc=1) 0.24 194
+expansion/ExpClamp.lean:3:0: error: object file '.lake/build/lib/lean/S1/Cond.olean' of module S1.Cond does not exist
+expansion/ConSumBodyTop.lean fail(rc=1) 0.16 195
+expansion/ConSumBodyTop.lean:3:0: error: object file '.lake/build/lib/lean/S1/Cond.olean' of module S1.Cond does not exist
+expansion/ConSumBodyAll.lean fail(rc=1) 0.16 195
+expansion/ConSumBodyAll.lean:3:0: error: object file '.lake/build/lib/lean/S1/Cond.olean' of module S1.Cond does not exist
+expansion/ExpSumBody.lean fail(rc=1) 0.14 195
+expansion/ExpSumBody.lean:3:0: error: object file '.lake/build/lib/lean/S1/Cond.olean' of module S1.Cond does not exist
+expansion/ConSqBodyTop.lean fail(rc=1) 0.16 195
+expansion/ConSqBodyTop.lean:3:0: error: object file '.lake/build/lib/lean/S1/Cond.olean' of module S1.Cond does not exist
+expansion/ConSqBodyAll.lean fail(rc=1) 0.13 195
+expansion/ConSqBodyAll.lean:3:0: error: object file '.lake/build/lib/lean/S1/Cond.olean' of module S1.Cond does not exist
+expansion/ExpSqBody.lean fail(rc=1) 0.15 195
+expansion/ExpSqBody.lean:4:0: error: object file '.lake/build/lib/lean/S1/Cond.olean' of module S1.Cond does not exist
+# done

@@ -69,7 +69,9 @@ theorem drop_spec (s : Mem c) (p sp : Int)
   s1_run
   all_goals s1_post
 
-/-- @ ( a -- M[a] ), for an address outside the registers. -/
+/-- @ ( a -- M[a] ), for an address `a` with `2 ≤ a < N`. This excludes only IP (0) and SP (1);
+RP (2), HP (3) and the scratch cells 4..9 are allowed and read as ordinary cells. (GL-FV2-R,
+F7: previously described as "outside the registers", which the hypothesis does not say.) -/
 theorem fetch_spec (s : Mem c) (p sp a : Int)
     (hip : s.rd 0 = p) (hsp : s.rd 1 = sp) (hcode : CodeAt s p 0 [3]) (ha : s.rd sp = a)
     (ha2 : 2 ≤ a) (haN : a < c.N)
@@ -82,7 +84,9 @@ theorem fetch_spec (s : Mem c) (p sp a : Int)
   s1_run
   all_goals s1_post
 
-/-- ! ( v a -- ), M[a] := v, for an address outside the registers. -/
+/-- ! ( v a -- ), M[a] := v, for an address `a` with `2 ≤ a < N`. This excludes only IP (0) and
+SP (1); a store to RP (2) or HP (3) is covered and changes
+that register (the frame names `a`). (GL-FV2-R, F7.) -/
 theorem store_spec (s : Mem c) (p sp a v : Int)
     (hip : s.rd 0 = p) (hsp : s.rd 1 = sp) (hcode : CodeAt s p 0 [4])
     (ha : s.rd sp = a) (hv : s.rd (sp + 1) = v)
@@ -131,11 +135,13 @@ theorem halt_spec (s : Mem c) (p : Int)
   repeat' apply And.intro
   all_goals s1_post
 
-/-- An opcode outside 0..7 stops with `badOpcode`, keeping the state (as C returns). -/
+/-- An opcode outside 0..7 stops with `badOpcode`. The kept state is the one in which C's
+`s1_run` returns: IP has been advanced past the opcode (`M[IP++]`), and nothing else has
+changed. (GL-FV2-R, F1: previously stated with the pre-increment state.) -/
 theorem badOpcode_spec (s : Mem c) (p op : Int)
     (hip : s.rd 0 = p) (hcode : s.rd p = op) (hop : ¬ (0 ≤ op ∧ op ≤ 7))
     (hp : 10 ≤ p) (hpN : p + 1 ≤ c.N) :
-    step s = .fault (.badOpcode op) (some s) := by
+    step s = .fault (.badOpcode op) (some (s.wr 0 (p + 1))) := by
   have hin : c.inMem p := ⟨by omega, by omega⟩
   simp only [step, hip, hcode, if_neg (show p ≠ 0 by omega), if_neg (show ¬¬ c.inMem p from
     fun h => h hin), if_neg hop]

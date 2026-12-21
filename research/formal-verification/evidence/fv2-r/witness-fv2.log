@@ -1,0 +1,34 @@
+== 1. model against the theorems' results
+1 defined   ok
+2 defined   ok
+3 ub        ok
+4 defined   ok
+5 defined   ok
+6 defined   ok
+7 defined   ok
+8 defined   ok
+9 defined   ok
+10 defined   ok
+11 ub        ok
+12 ub        ok
+13 ub        ok
+14 ub        ok
+15 ub        ok
+16 ub        ok
+model expectations: all pass
+== 2. halting images: model against frozen C
+-- C build O0
+agree (halt)                                  9
+-- C build O2
+agree (halt)                                  9
+-- C build san
+agree (halt)                                  9
+== 3. fault images on the sanitizer build without wrap.c
+   image 3 abs-minC: theorem cause NEG at step 5; C: negation -9223372036854775808   ok
+   image 11 sum-maxC: theorem cause ADD at step 49; C: 9223372036854775807 + 9223372036854775806  ok
+   image 12 sum-minC: theorem cause SUB at step 33; C: -9223372036854775808 - 1  ok
+   image 13 sum-minC+1: theorem cause ADD at step 49; C: -9223372036854775807 + -9223372036854775808  ok
+   image 14 sumsqs-2^32: theorem cause MUL at step 27; C: 4294967296 * 4294967296  ok
+   image 15 sumsqs-3037000499: theorem cause ADD at step 117; C: 9223372030926249001 + 9223372024852248004  ok
+   image 16 sumsqs-minC: theorem cause MUL at step 27; C: -9223372036854775808 * -9223372036854775808  ok
+WITNESSES: PASS

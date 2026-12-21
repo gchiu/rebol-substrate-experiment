@@ -12,3 +12,5 @@ import S1.Loop
 import S1.LoopSq
 import S1.Out
 import S1.Witness2
+import S1.FaultsExact
+import S1.Witness3

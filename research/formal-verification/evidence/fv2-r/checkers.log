@@ -1,0 +1,52 @@
+== 1. lake build (elaboration + C++ kernel)
+Build completed successfully (23 jobs).
+Build completed successfully (18 jobs).
+== 2. axiom audit
+      1 'S1.Except.error_bind'' does not depend on any axioms
+      1 'S1.Except.map_error'' does not depend on any axioms
+      1 'S1.Except.map_ok'' does not depend on any axioms
+      1 'S1.Except.ok_bind'' does not depend on any axioms
+      1 'S1.Except.pure'' does not depend on any axioms
+      1 'S1.Result.cons_nil' does not depend on any axioms
+      1 'S1.branchCode_length' does not depend on any axioms
+      1 'S1.callCode_length' does not depend on any axioms
+      1 'S1.cdCode_length' does not depend on any axioms
+      1 'S1.clampCode_length' does not depend on any axioms
+      1 'S1.dite_of_neg' does not depend on any axioms
+      1 'S1.dite_of_pos' does not depend on any axioms
+      1 'S1.exitCode_eq' does not depend on any axioms
+      1 'S1.exitCode_length' does not depend on any axioms
+      1 'S1.fromRCode_length' does not depend on any axioms
+      1 'S1.ite_of_neg' does not depend on any axioms
+      1 'S1.ite_of_pos' does not depend on any axioms
+      1 'S1.overCode_length' does not depend on any axioms
+      1 'S1.selCode_length' does not depend on any axioms
+      1 'S1.sqLoopCode_length' does not depend on any axioms
+      1 'S1.sumCode_length' does not depend on any axioms
+      1 'S1.swapCode_length' does not depend on any axioms
+      1 'S1.tailCode_length' does not depend on any axioms
+      1 'S1.toRCode_length' does not depend on any axioms
+    147 [propext, Classical.choice, Quot.sound]
+     99 [propext, Quot.sound]
+      5 [propext]
+      1 audited 275 theorems
+== 3. leanchecker --fresh S1.All (replay through the C++ kernel, imports included)
+   exit 0
+== 4. lean4lean S1 (second kernel; imports assumed)
+S1.Cond:thmDecl S1.sel_spec._proof_1_69: lean4lean took 1015
+S1.LoopSq:thmDecl S1.sq_pre._proof_1_47: lean4lean took 1127
+S1.LoopSq:thmDecl S1.sq_pre._proof_1_61: lean4lean took 1356
+S1.LoopSq:thmDecl S1.sq_pre._proof_1_37: lean4lean took 1248
+S1.LoopSq:thmDecl S1.sq_pre._proof_1_63: lean4lean took 1007
+checked 3401 declarations
+   exit 0
+== 5. lean4lean --fresh S1.All (second kernel; every import re-checked)
+S1.All:thmDecl _private.Init.Data.Array.Extract.0.Array.extract_append._proof_1_1: lean4lean took 1142
+checked 67331 declarations
+   exit 0
+== 6. negative control: a false theorem built without the kernel check
+Build completed successfully (5 jobs).
+   NegCtl: leanchecker exit 1, lean4lean exit 1
+   NegCtlOk: leanchecker exit 0, lean4lean exit 0
+   expected: NegCtl rejected by both (non-zero), NegCtlOk accepted by both (0)
+run_checkers: 319.48 s, peak 4634240 KB

@@ -2,8 +2,10 @@
 GL-FV2 Phase 1–2: composing runs that end in a fault, the remaining overflow
 faults of single operations, and the ABS boundary case.
 
-`FaultsAt n s f`: the run from `s` faults with `f` at step n, with no output
-before it. `After.then_faults` composes a silent run with a faulting one, so a
+`FaultsAt n s f`: the run from `s` has faulted with `f` WITHIN n steps (at some step k ≤ n),
+with no output before it. It is monotone in n (`FaultsAt.mono`, FaultsExact.lean): it bounds
+when the fault happens, and does not state the exact step. The exact step is stated by
+`FaultsExactlyAt` (FaultsExact.lean, GL-FV2-R, review finding F3). `After.then_faults` composes a silent run with a faulting one, so a
 word's fault behaviour can be proved from contracts like its normal behaviour.
 -/
 import S1.Cond
@@ -11,6 +13,7 @@ import S1.Cond
 namespace S1
 variable {c : Cfg}
 
+/-- Faulted with `f` within `n` steps (not: exactly at step `n`; see `FaultsExactlyAt`). -/
 def FaultsAt (n : Nat) (s : Mem c) (f : Fault) : Prop := exec n s = .faulted f []
 
 theorem FaultsAt.of_step {s : Mem c} {f : Fault} {e : Option (Mem c)} (h : step s = .fault f e) :
@@ -108,6 +111,53 @@ theorem hostNeg_overflow (s : Mem c) (p sp v : Int)
     (hnfit : ¬ c.fits (-v)) (hp : 10 ≤ p) (hps : p + 2 ≤ sp) (hsN : sp + 1 ≤ c.N) :
     step s = .fault .overflow none := by
   have hcf : checkFit (c := c) (-v) = .error .overflow := by
+    simp [checkFit, fitsB_false hnfit]
+  simp only [CodeAt] at hcode
+  s1_norm
+  s1_step
+
+/-! ## DIV, MOD and ALLOC overflow (GL-FV2-R, review Q6 and Q17) -/
+
+/-- DIV faults with `overflow` when the truncated quotient is not representable (C: UB). The
+only such case for representable operands is `MIN / -1` (`hostDiv_minNeg1`). -/
+theorem hostDiv_overflow (s : Mem c) (p sp a b : Int)
+    (hip : s.rd 0 = p) (hsp : s.rd 1 = sp) (hcode : CodeAt s p 0 [6, 3])
+    (hb : s.rd sp = b) (ha : s.rd (sp + 1) = a) (hb0 : b ≠ 0) (hnfit : ¬ c.fits (a.tdiv b))
+    (hp : 10 ≤ p) (hps : p + 2 ≤ sp) (hsN : sp + 2 ≤ c.N) :
+    step s = .fault .overflow none := by
+  have hcf : checkFit (c := c) (a.tdiv b) = .error .overflow := by
+    simp [checkFit, fitsB_false hnfit]
+  simp only [CodeAt] at hcode
+  s1_norm
+  s1_step
+
+theorem hostDiv_minNeg1 (s : Mem c) (p sp : Int)
+    (hip : s.rd 0 = p) (hsp : s.rd 1 = sp) (hcode : CodeAt s p 0 [6, 3])
+    (hb : s.rd sp = -1) (ha : s.rd (sp + 1) = c.minC)
+    (hp : 10 ≤ p) (hps : p + 2 ≤ sp) (hsN : sp + 2 ≤ c.N) :
+    step s = .fault .overflow none := by
+  apply hostDiv_overflow s p sp c.minC (-1) hip hsp hcode hb ha (by decide) _ hp hps hsN
+  rw [Int.tdiv_neg, Int.tdiv_one]
+  intro h
+  simp only [Cfg.fits, Cfg.minC, Cfg.maxC] at h; omega
+
+/-- MOD faults with `overflow` for `MIN % -1` (C: UB, since `MIN / -1` is not representable). -/
+theorem hostMod_minNeg1 (s : Mem c) (p sp : Int)
+    (hip : s.rd 0 = p) (hsp : s.rd 1 = sp) (hcode : CodeAt s p 0 [6, 4])
+    (hb : s.rd sp = -1) (ha : s.rd (sp + 1) = c.minC)
+    (hp : 10 ≤ p) (hps : p + 2 ≤ sp) (hsN : sp + 2 ≤ c.N) :
+    step s = .fault .overflow none := by
+  simp only [CodeAt] at hcode
+  s1_norm
+  s1_step
+
+/-- ALLOC faults with `overflow` when the new heap pointer `HP + n` is not representable. -/
+theorem hostAlloc_overflow (s : Mem c) (p sp n hp : Int)
+    (hip : s.rd 0 = p) (hsp : s.rd 1 = sp) (hcode : CodeAt s p 0 [6, 12])
+    (hn : s.rd sp = n) (hhp : s.rd 3 = hp) (hnfit : ¬ c.fits (hp + n))
+    (hp10 : 10 ≤ p) (hps : p + 2 ≤ sp) (hsN : sp + 1 ≤ c.N) :
+    step s = .fault .overflow none := by
+  have hcf : checkFit (c := c) (hp + n) = .error .overflow := by
     simp [checkFit, fitsB_false hnfit]
   simp only [CodeAt] at hcode
   s1_norm
