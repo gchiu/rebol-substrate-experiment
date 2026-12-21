@@ -238,3 +238,15 @@ make glon MODULES=   # in /var/tmp/glon-safety1 first
 python3 research/runtime-safety/repro/run_repros.py \
   --glon /var/tmp/glon-safety1/glon --observe
 ```
+
+
+## 8. Closeout addendum (2026-12-21)
+
+After provisional acceptance, the preservation/overhead-reduction record and
+publication handoff were added in `research/runtime-safety/GL-SAFETY1-closeout.md`
+(follow-up commit on this branch; implementation commit `50197f9` unchanged).
+It records the measured reduction from the first prototype's +1,171 runtime
+cells to +74 cells (baseline 12,926 -> final 13,000), the reusable emitter
+mechanisms behind it, the preserved evidence, and the outstanding items:
+fresh WASM verification and the pre-existing `./s1` traffic-simulator timeout.
+No push, merge or deployment was performed.

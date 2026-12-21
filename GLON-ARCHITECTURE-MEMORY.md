@@ -1630,6 +1630,13 @@ investigation/test record is `research/runtime-safety/GL-SAFETY1-report.md`.
   blocks have no per-block header, so the validator enforces region/count
   bounds rather than allocation identity for forged loader-heap pointers; a
   fresh WASM build was not run for this report.
+- **Post-acceptance closeout (2026-12-21):** overhead reduction from the
+  first prototype (+1,171 cells) to final (+74 cells) is documented with
+  measured checkpoints and reusable emitter mechanisms in
+  `research/runtime-safety/GL-SAFETY1-closeout.md`; it records fresh WASM
+  verification and the pre-existing `./s1` traffic-simulator timeout as
+  outstanding. Publication from PowerShell requires preflight commit checks
+  because the Windows repository is not accessible from this Linux VM.
 
 ## 10. Before changing the runtime
 
