@@ -6,8 +6,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Glon Programming Language</title>
-<meta name="description" content="Glon is a compact, reliable execution substrate for LLM-generated software with Rebol-family heritage. Run browser demos, read the formal grammar and railroad diagrams, or download the native Linux Glon Paint application.">
+<title>Glon: an experimental platform for reliable AI-generated software</title>
+<meta name="description" content="Glon is an experimental computing platform investigating how AI can generate reliable software economically, using a frozen seven-primitive execution substrate and composable vocabulary. Browser demos, deployed applications, Lean 4 formal verification research and an openly reported negative AI-programming pilot.">
 <link rel="canonical" href="https://gchiu.github.io/rebol-substrate-experiment/">
 <style>
   :root { --fg: #16181d; --muted: #5d6470; --bg: #fdfdfc; --panel: #f3f4f6; --line: #d9dce1;
@@ -65,6 +65,10 @@
   .status { display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em;
             border-radius: 999px; padding: 0.1rem 0.5rem; border: 1px solid var(--line); }
   .status.ok { color: var(--ok); background: color-mix(in srgb, var(--ok) 10%, transparent); }
+  table { border-collapse: collapse; width: 100%; margin: 0.8rem 0; font-size: 0.93rem; }
+  th, td { border: 1px solid var(--line); padding: 0.45rem 0.6rem; text-align: left; vertical-align: top; }
+  th { background: var(--panel); }
+  .note { border-left: 3px solid var(--accent); background: var(--accent-soft); padding: 0.7rem 1rem; border-radius: 6px; margin: 1rem 0; }
   figure { margin: 1.25rem 0 1rem; }
   figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line);
                border-radius: 8px; background: var(--panel); }
@@ -85,33 +89,108 @@
 <nav class="topnav" aria-label="Primary navigation">
   <a class="brand" href="./">Glon</a>
   <div class="navlinks">
+    <a href="#why">Why Glon</a>
+    <a href="#status">What exists</a>
     <a href="#try">Try it</a>
-    <a href="#what">What Glon is</a>
-    <a href="#execution">Execution</a>
+    <a href="#verification">Verification</a>
+    <a href="#pilot">AI pilot</a>
+    <a href="#unproven">Unproven</a>
     <a class="primary" href="language/">Language Reference</a>
-    <a href="#paint">Glon Paint</a>
-    <a href="#more">More</a>
+    <a href="#support">Support</a>
   </div>
 </nav>
 
 <header class="masthead">
   <h1>Glon</h1>
-  <p class="lede">Glon is a compact, reliable execution substrate designed primarily for
-     LLM-generated software, with a Rebol-family language and heritage.</p>
-  <p class="intro">It runs interactively in WebAssembly, right in this browser. Code is made of
-     blocks, words and values; functions are lexically bound closures; programs can
-     run as cooperative tasks; and failures are first-class <code>SIN!</code> values
-     that you <code>raise</code> and <code>judge</code>.</p>
+  <p class="lede">Glon is an experimental computing platform that investigates how AI can
+     generate reliable software economically, using a minimal, stable execution
+     substrate and composable vocabulary.</p>
+  <p class="intro">It is no longer only an architectural sketch. The frozen seven-primitive
+     substrate runs a Rebol-family language natively and in WebAssembly, and applications
+     built on it are in use: a multi-user chat server and a small Cantonese language
+     classroom. The runtime&rsquo;s abstract machine has a Lean 4 model with
+     machine-checked proofs. Glon is still a research project, not a production platform,
+     and its central question &mdash; whether it makes AI programming more economical
+     &mdash; remains <a href="#unproven">unanswered</a>.</p>
   <ul class="chips">
     <li>Alpha: <code>glon-alpha-v1</code></li>
     <li>Rebol-family syntax</li>
     <li>Frozen S1 substrate</li>
     <li>Native + WebAssembly</li>
     <li>Formal grammar and diagrams</li>
+    <li>Lean 4 model of S1</li>
+    <li>Research software: not for production or safety-critical use</li>
   </ul>
 </header>
 
 <main id="main">
+<section aria-labelledby="why">
+  <h2 id="why">Why Glon exists</h2>
+  <p>Glon is not mainly trying to win human programmers from Python, Rust, Rebol or Red.
+     Its research question is about AI-driven software development: can a small, stable
+     execution substrate plus a vocabulary of composable, well-specified words let AI
+     systems produce reliable software at lower cost &mdash; fewer tokens, fewer
+     failures, less review &mdash; than they can today?</p>
+  <p>The approach is to keep the machine tiny and frozen, build everything else as
+     ordinary vocabulary above it, write down the laws that vocabulary obeys, and test
+     whether those laws and contracts actually help. Glon has not yet shown that it gives
+     better AI programming economics; the evidence so far is described below,
+     including a negative result.</p>
+</section>
+
+<section aria-labelledby="status">
+  <h2 id="status">What has been built</h2>
+  <p>Status terms: <strong>implemented</strong> (code exists), <strong>tested</strong>
+     (automated tests pass), <strong>deployed</strong> (running for real users),
+     <strong>experimental</strong> (works, but on a research branch or preview), and
+     <strong>proposed</strong> (designed, not built). Branches other than
+     <code>main</code> hold most current work; a branch is not a production release.</p>
+  <table>
+    <thead><tr><th scope="col">Area</th><th scope="col">Status</th><th scope="col">What it is and where to look</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">S1 substrate</th><td>Implemented, tested, frozen</td>
+          <td>A 65,536-cell machine with seven primitives: <code>LIT DUP DROP @ ! 0BRANCH HOST</code>.
+              Frozen at tag <code>s1-frozen-v1</code> (<code>f90496c2</code>); every build checks it is unchanged.
+              <a href="https://github.com/gchiu/rebol-substrate-experiment/blob/main/s1.c">s1.c</a></td></tr>
+      <tr><th scope="row">Language and vocabulary</th><td>Implemented, tested</td>
+          <td>R0, a Rebol-family evaluator built on S1: blocks, words, lexical closures, cooperative
+              tasks and first-class <code>SIN!</code> failures, under the written Alpha laws
+              (<code>glon-alpha-v1</code>). <a href="language/">Language reference</a></td></tr>
+      <tr><th scope="row">Native and WebAssembly</th><td>Implemented, tested; browser demos deployed</td>
+          <td>The same Glon source runs natively (Linux and Windows builds published as pre-releases)
+              and as a small WebAssembly module in the browser demos on this site.</td></tr>
+      <tr><th scope="row">Host capabilities</th><td>Implemented; varies by build</td>
+          <td>The browser build has only browser services. Native builds add optional capabilities
+              chosen at build time, such as files, an HTTPS server and SQLite (TCP is on a development branch). The host moves
+              bytes; application logic stays in Glon.
+              <a href="language/host-abi.md">Host ABI</a></td></tr>
+      <tr><th scope="row">Glon View and GUI</th><td>Experimental</td>
+          <td>A declarative GUI dialect (Intent) on Linux with SDL2 and Cairo, the native
+              <a href="#paint">Glon Paint</a> app, and game previews.
+              <a href="view-tutorial/">View tutorial</a></td></tr>
+      <tr><th scope="row">Glon Worlds</th><td>Tested; deployed as an experiment</td>
+          <td>A multi-user chat server written in Glon: groups, invitations, messages, images and
+              an admin UI, backed by SQLite. Published source W5.10, 1,173 checks.
+              <a href="w5.10/">Worlds W5.10 documentation</a></td></tr>
+      <tr><th scope="row">Glon Languages</th><td>Cantonese: deployed. Mandarin: in supervised evaluation. Taishanese: experimental preview</td>
+          <td>A language-learning web app on the Glon HTTPS server. A Cantonese classroom is in
+              use by a small class; a 48-lesson Mandarin intermediate course is released for
+              supervised student evaluation, pending native-speaker review; a Taishanese lesson
+              exists as a private preview. <a href="https://learn.tungjung.nz/student/tutorial.html">Student tutorial and walkthrough video</a></td></tr>
+      <tr><th scope="row">Glon Shop and HTTPS</th><td>Experimental; pre-release published</td>
+          <td>A programmable HTTPS application server in under 300 KiB (Developer Preview 1) and a
+              browser storefront demo. <a href="shop/https.html">HTTPS server page</a></td></tr>
+      <tr><th scope="row">Runtime safety</th><td>Implemented and tested on a branch; not merged</td>
+          <td>Ordinary arithmetic now traps overflow and division by zero, and block access checks
+              types and bounds, raising catchable <code>SIN!</code> errors instead of wrapping or
+              crashing. S1 is unchanged. <a href="https://github.com/gchiu/rebol-substrate-experiment/blob/fix/glon-checked-arithmetic-blocks/research/runtime-safety/GL-SAFETY1-report.md">GL-SAFETY1 report</a></td></tr>
+      <tr><th scope="row">Formal verification</th><td>Research results; model-level only</td>
+          <td>A Lean 4 model of S1 with 329 machine-checked theorems.
+              <a href="#verification">Details and limits</a></td></tr>
+    </tbody>
+  </table>
+</section>
+
 <section aria-labelledby="try">
   <h2 id="try">Try it</h2>
   <ul class="cta">
@@ -142,12 +221,95 @@
     <li><a href="parse/">
       <strong>Glon Parse</strong>
       <span>Rebol 2-style parsing rules on the original seven-primitive execution core</span></a></li>
+    <li><a href="view-tutorial/">
+      <strong>Glon View tutorial</strong>
+      <span>Twelve GUI examples written in the Intent dialect, with screenshots</span></a></li>
+    <li><a href="w5.10/">
+      <strong>Glon Worlds W5.10</strong>
+      <span>The multi-user chat application: build, test and architecture docs</span></a></li>
+    <li><a href="https://learn.tungjung.nz/student/tutorial.html">
+      <strong>Glon Languages tutorial</strong>
+      <span>How the Cantonese classroom works, with a walkthrough video</span></a></li>
     <li><a href="https://github.com/gchiu/rebol-substrate-experiment">
       <strong>Source code</strong>
       <span>The runtime, the language laws and the tests</span></a></li>
   </ul>
   <p class="muted">New to Glon? Start with Saturnine. Every example there runs in a fresh
      Glon WebAssembly runtime, and you can change it and run it again.</p>
+</section>
+
+<section aria-labelledby="verification">
+  <h2 id="verification">Formal verification research</h2>
+  <p>The S1 abstract machine has a formal model in Lean 4. The research (GL-FV0 to GL-FV2)
+     proves properties of that model and checks it against the real C implementation.</p>
+  <ul class="plain">
+    <li><strong>329 machine-checked theorems</strong>, each audited to depend only on Lean&rsquo;s
+        standard axioms (no <code>sorry</code>): 275 about the S1 model and its word contracts,
+        and 54 in the Phase 3 scaling study.</li>
+    <li><strong>Execution semantics:</strong> determinism, a contract for every primitive and
+        host operation, and general CALL/EXIT behaviour.</li>
+    <li><strong>Compositional word contracts:</strong> a word is proved once from the contracts
+        of the words it calls, without unfolding their code.</li>
+    <li><strong>Differential testing:</strong> the executable Lean model was run against the
+        frozen C <code>s1.c</code> on 28 corpus programs and 60,000 random programs (35,821
+        with defined behaviour) under three compiler configurations, with 0 disagreements.</li>
+    <li><strong>Proof scaling (Phase 3):</strong> for a generated family of composed words,
+        the proof of a new word took about the same time at depth 16 as at depth 1. A program
+        executing <strong>2,271,893 instructions</strong> had its top-level proof checked in
+        about <strong>3.25 seconds</strong>, using contracts already proved for the words it calls.
+        Proving the same facts by unfolding instructions stopped completing at 65 steps.</li>
+  </ul>
+  <div class="note">
+    <p><strong>Limits.</strong> The 3.25-second figure excludes the time to build the reusable
+       proofs it relies on. The scaling result covers the tested synthetic family of
+       compositions, not all programs. The proofs are about the Lean model; they are not a
+       complete verification of the native C runtime, and differential testing is evidence,
+       not a mathematical proof that the two are equivalent. Glon is not a certified
+       safety-critical platform.</p>
+  </div>
+  <p><a href="https://github.com/gchiu/rebol-substrate-experiment/blob/research/glon-formal-verification/research/formal-verification/README.md">Research index</a> &middot;
+     <a href="https://github.com/gchiu/rebol-substrate-experiment/blob/research/glon-formal-verification/research/formal-verification/GL-FV1-report.md">GL-FV1 report</a> &middot;
+     <a href="https://github.com/gchiu/rebol-substrate-experiment/blob/research/glon-formal-verification/research/formal-verification/GL-FV2-phase3-report.md">Phase 3 scaling report</a> &middot;
+     <a href="https://github.com/gchiu/rebol-substrate-experiment/blob/research/glon-formal-verification/research/formal-verification/CHECKING-TERMS.md">What &ldquo;checked&rdquo; means here</a></p>
+</section>
+
+<section aria-labelledby="pilot">
+  <h2 id="pilot">Do contracts help AI write code? A negative pilot result</h2>
+  <p>The Phase 4 pilot asked whether giving an AI model the verified contracts of a
+     vocabulary helps it more than giving it the compact Glon source of the same words.
+     Claude Sonnet 5.5 and DeepSeek flash each answered the same 15 frozen tasks under both
+     conditions, twice, with automatic scoring fixed before any run.</p>
+  <ul class="plain">
+    <li><strong>Code generation:</strong> both models were correct on every task in both
+        conditions (14 of 14 each), checked by running the generated code.</li>
+    <li><strong>Reasoning:</strong> the only errors (2 of 16 per model, source condition)
+        came from an ambiguity in the wording of one task (CLAMP), not from the material.
+        They were left as scored.</li>
+    <li><strong>Cost:</strong> with contracts, DeepSeek produced about <strong>9.2 times</strong>
+        as many output tokens on the code-generation tasks, almost all hidden reasoning.
+        Claude showed no comparable difference.</li>
+    <li><strong>Verdict:</strong> the criteria set in advance for a larger experiment were not
+        met. On these tasks, contracts did not help either model.</li>
+    <li><strong>Spend:</strong> about US$0.12 of DeepSeek API credit, plus an existing Claude
+        subscription.</li>
+  </ul>
+  <p>One possible direction is to use different representations for different jobs:
+     compact source for AI generation and mathematical contracts for verification. That is
+     a research idea, not an established architecture.
+     <a href="https://github.com/gchiu/rebol-substrate-experiment/blob/research/glon-formal-verification/research/formal-verification/GL-FV2-phase4-pilot-report.md">Read the full pilot report</a>.</p>
+</section>
+
+<section aria-labelledby="unproven">
+  <h2 id="unproven">What remains unproven</h2>
+  <ul class="plain">
+    <li>Whether Glon makes AI-generated software cheaper or more reliable than mainstream
+        languages. This is the central question, and it is still open.</li>
+    <li>Whether formal contracts help AI programming at larger scales; the one pilot found no
+        benefit.</li>
+    <li>That the native C runtime and its compilers match the Lean model in every case.</li>
+    <li>Production readiness: Glon has no stability guarantee beyond the Alpha laws, and the
+        deployed applications are small experiments.</li>
+  </ul>
 </section>
 
 <section aria-labelledby="what">
@@ -297,12 +459,24 @@ double 21
     <li><a href="shop/">Glon demo launcher</a> &mdash; a small shop and more demos, loaded on demand</li>
     <li><a href="https://gchiu.github.io/glon-ytdl/">Glon YT-DLP</a> &mdash; a Glon browser UI that delegates downloads to a localhost yt-dlp and ffmpeg helper</li>
     <li><a href="r0-counter.html">Early R0/S1 counter demo</a> &mdash; where the WebAssembly work began</li>
+    <li><a href="https://github.com/gchiu/rebol-substrate-experiment/releases">Releases</a> &mdash; Developer Preview 1, Glon Paint and the GLON vs ALIEN game preview (all pre-releases)</li>
+    <li><a href="https://github.com/gchiu/rebol-substrate-experiment/tree/research/glon-formal-verification/research/formal-verification">Formal verification research</a>
+        &mdash; Lean 4 model, proofs, differential tests and reports</li>
+    <li><a href="https://github.com/gchiu/rebol-substrate-experiment/tree/fix/glon-checked-arithmetic-blocks/research/runtime-safety">Runtime safety research</a>
+        &mdash; GL-SAFETY1 checked arithmetic and block operations</li>
   </ul>
+</section>
+
+<section aria-labelledby="support">
+  <h2 id="support">Support the project</h2>
+  <p>Glon is developed independently. If you would like to help it continue, you can support
+     it on <a href="https://www.patreon.com/cw/glon">Patreon</a>.</p>
 </section>
 </main>
 
 <footer class="muted">
-  Glon is an open experiment. Source, issues and history:
+  Glon is an open research experiment, not production or safety-critical software.
+  <a href="https://www.patreon.com/cw/glon">Support it on Patreon</a>. Source, issues and history:
   <a href="https://github.com/gchiu/rebol-substrate-experiment">github.com/gchiu/rebol-substrate-experiment</a>.
 </footer>
 </body>
