@@ -66,6 +66,16 @@ Read this first; do not infer the language from C source.
 - Missing/extra arguments and non-block `do`/`either` are unchecked. Do not
   rely on them.
 - `case`, `parse`, strings and tasks are optional libraries, not natives.
+- **Iteration.** No loop syntax exists.
+  - **Alpha and browser builds:** use recursion. Keep it within the
+    return-stack depth (about 84 calls, fewer in tasks), and use halving to
+    get log-depth loops.
+  - **Development native builds** with `MODULES=loop`: `loop/while`,
+    `loop/repeat` and `loop/range` run at constant depth.
+  - **In a function**, declare the index (`i: 0`) and pass `'local/i`.
+  - **Never hand a body that uses locals to another function.** Pass a closure
+    instead.
+  - See [Iteration in Glon](iteration.md).
 
 ## Validate generated programs
 
