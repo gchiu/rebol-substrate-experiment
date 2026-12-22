@@ -276,9 +276,11 @@
 <section aria-labelledby="pilot">
   <h2 id="pilot">Do contracts help AI write code? A negative pilot result</h2>
   <p>The Phase 4 pilot asked whether giving an AI model the verified contracts of a
-     vocabulary helps it more than giving it the compact Glon source of the same words.
-     Claude Sonnet 5.5 and DeepSeek flash each answered the same 15 frozen tasks under both
-     conditions, twice, with automatic scoring fixed before any run.</p>
+     vocabulary helps it more than giving it the compact instruction-level source of the same
+     words. Claude Sonnet 5.5 and DeepSeek flash each answered the same 15 frozen tasks under
+     both conditions, twice, with automatic scoring fixed before any run. The tasks were small
+     S1 stack-machine programs over invented word names; they did not use the Glon language
+     itself, and the pilot compared no other languages.</p>
   <ul class="plain">
     <li><strong>Code generation:</strong> both models were correct on every task in both
         conditions (14 of 14 each), checked by running the generated code.</li>
@@ -296,6 +298,7 @@
   <p>One possible direction is to use different representations for different jobs:
      compact source for AI generation and mathematical contracts for verification. That is
      a research idea, not an established architecture.
+     <a href="https://github.com/gchiu/rebol-substrate-experiment/blob/research/glon-formal-verification/research/formal-verification/GL-FV2-phase4-pilot-report.md#what-this-experiment-did-and-did-not-establish">What the pilot did and did not establish</a> &middot;
      <a href="https://github.com/gchiu/rebol-substrate-experiment/blob/research/glon-formal-verification/research/formal-verification/GL-FV2-phase4-pilot-report.md">Read the full pilot report</a>.</p>
 </section>
 

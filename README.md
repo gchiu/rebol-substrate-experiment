@@ -98,8 +98,11 @@ Reports: [research index](https://github.com/gchiu/rebol-substrate-experiment/bl
 
 The Phase 4 pilot ([report](https://github.com/gchiu/rebol-substrate-experiment/blob/research/glon-formal-verification/research/formal-verification/GL-FV2-phase4-pilot-report.md), results
 commit `8e775641`) gave Claude Sonnet 5.5 and DeepSeek flash the same 15
-frozen tasks with either the verified contracts or the compact Glon source of
-the vocabulary, twice each, with scoring fixed before any run.
+frozen tasks with either the verified contracts or the compact instruction-level
+source of the vocabulary, twice each, with scoring fixed before any run. The
+tasks were small S1 stack-machine programs over invented word names; they did
+not use the Glon language itself, and the pilot compared no other languages.
+See the report's section *What this experiment did and did not establish*.
 
 - **Code generation:** both models were correct on every task in both
   conditions, checked by running the generated code.
