@@ -13,6 +13,15 @@ name: Glon Live host boundary
 on:
   push:
     branches: [glon-shop-g1a]
+    # GL-CI-DOCS-01: skip documentation-only pushes. Markdown, docs/ and site/
+    # are published by deploy-pages.yml; GLON-PRIMER.md stays in because
+    # `make test` checks it is not stale. Later patterns override earlier ones.
+    paths:
+      - '**'
+      - '!**.md'
+      - '!docs/**'
+      - '!site/**'
+      - 'GLON-PRIMER.md'
   workflow_dispatch:
 
 permissions:

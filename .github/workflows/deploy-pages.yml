@@ -11,6 +11,14 @@
 #   demo/shop/glon.wasm ->  docs/shop/glon.wasm   (built here by Emscripten)
 #   ... and the standalone traffic, Linda and Saturnine primer pages.
 #
+# Documentation-only pushes (GL-CI-DOCS-01): when every file changed since the
+# previous push is site/index.html, under docs/, or Markdown (except
+# GLON-PRIMER.md and GLON-TRAFFIC-MODELS.md, which feed built pages), the
+# runtime build and WASM tests are skipped. Only the landing page, language
+# reference and grammar are republished, and site/check-site.py still checks
+# the whole tree. Manual dispatch, new branches and any other change run the
+# full build.
+#
 # The W2 standalone demo (docs/standalone.html + glon.js/glon.wasm) is left
 # untouched. site/check-site.py verifies the assembled tree before publishing.
 #
@@ -37,6 +45,26 @@ jobs:
           fetch-depth: 0
           fetch-tags: true
 
+      - name: Classify the push (documentation-only or full)
+        id: scope
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          full=true
+          if [ "$EVENT" = push ] && [ -n "$BEFORE" ] && [ "${BEFORE//0/}" != "" ] \
+             && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            changed="$(git diff --name-only "$BEFORE" "$GITHUB_SHA")"
+            others="$( { printf '%s\n' "$changed" | grep -v -E '^(site/index\.html|docs/.+|(.+/)?[^/]+\.md)$' || true; \
+                         printf '%s\n' "$changed" | grep -x -E 'GLON-PRIMER\.md|GLON-TRAFFIC-MODELS\.md' || true; } )"
+            if [ -n "$changed" ] && [ -z "$(printf '%s' "$others" | tr -d '[:space:]')" ]; then
+              full=false
+            fi
+          fi
+          echo "full=$full" >> "$GITHUB_OUTPUT"
+          echo "Full build: $full"
+          [ -n "${changed:-}" ] && printf 'Changed files:\n%s\n' "$changed" || true
+
       - name: Fetch and verify frozen-S1 tag
         run: |
           git fetch origin '+refs/tags/s1-frozen-v1:refs/tags/s1-frozen-v1'
@@ -51,12 +79,15 @@ jobs:
           python3 docs/grammar/verify.py
 
       - name: Native tests
+        if: steps.scope.outputs.full == 'true'
         run: make test
 
       - name: Glon Kaka rule tests (native)
+        if: steps.scope.outputs.full == 'true'
         run: make kaka-test
 
       - name: Setup Emscripten
+        if: steps.scope.outputs.full == 'true'
         uses: mymindstorm/setup-emsdk@v14
         with:
           # Pin Emscripten: 6.0.10 (the "latest" at this time) makes the
@@ -67,54 +98,67 @@ jobs:
           version: 6.0.9
 
       - name: Build shop WASM and run G1E flow test
+        if: steps.scope.outputs.full == 'true'
         run: |
           python3 demo/shop/build.py
           make wasm-g1a-test
 
       - name: Glon Inflate page test (seven-primitive WASM)
+        if: steps.scope.outputs.full == 'true'
         run: node experiments/glon-inflate-web/test-node.mjs experiments/glon-inflate-web/glon.wasm
 
       - name: Glon PARSE page test (seven-primitive WASM)
+        if: steps.scope.outputs.full == 'true'
         run: node experiments/glon-parse-web/test-node.mjs
 
       - name: WASM closure-origin binding + CASE regression
+        if: steps.scope.outputs.full == 'true'
         run: make wasm-binding-test
 
       - name: WASM host-ABI arena regression (sustained event traffic)
+        if: steps.scope.outputs.full == 'true'
         run: make wasm-abi-test
 
       - name: Build standalone traffic page and run its test
+        if: steps.scope.outputs.full == 'true'
         run: |
           python3 demo/shop/build-traffic.py
           make wasm-traffic-test
 
       - name: Build standalone Linda page and run its test
+        if: steps.scope.outputs.full == 'true'
         run: |
           python3 demo/shop/build-linda.py
           make wasm-linda-test
 
       - name: Glon LaTeX page and infix front end -- through the fresh WASM and the vendored KaTeX
+        if: steps.scope.outputs.full == 'true'
         run: |
           node experiments/glon-latex/web/latex_node_test.mjs demo/shop/glon.wasm
           node experiments/glon-latex/web/infix_node_test.mjs demo/shop/glon.wasm
 
       - name: Build the live Glon primer and run every example through WASM
+        if: steps.scope.outputs.full == 'true'
         run: |
           python3 demo/shop/build-primer.py --check
           make wasm-primer-test
 
       - name: Build the Live Translate page and run its WASM/Node tests
+        if: steps.scope.outputs.full == 'true'
         run: |
           python3 demo/shop/build-live.py
           make wasm-live-test
 
       - name: WASM verification + tick soak for Glon Kaka
+        if: steps.scope.outputs.full == 'true'
         run: make wasm-kaka-test
 
       - name: Kaka lives / game-over / high-score tests
+        if: steps.scope.outputs.full == 'true'
         run: make kaka-life-test
 
       - name: Assemble site files
+        if: steps.scope.outputs.full == 'true'
         run: |
           rm -rf /tmp/shop && mkdir -p /tmp/shop
           cp demo/shop/app.html /tmp/shop/index.html
@@ -151,15 +195,18 @@ jobs:
           path: pages
 
       - name: Publish the site to main
+        env:
+          FULL: ${{ steps.scope.outputs.full }}
         run: |
-          mkdir -p pages/docs/shop
-          cp -r /tmp/shop/. pages/docs/shop/
           cp site/index.html pages/docs/index.html
           # Language reference and generated grammar/railroad diagrams.
           rm -rf pages/docs/language pages/docs/grammar
           cp -r docs/language pages/docs/language
           cp -r docs/grammar pages/docs/grammar
           cp docs/r0-counter.html docs/demo.js docs/demo.wasm pages/docs/
+          if [ "$FULL" = true ]; then
+          mkdir -p pages/docs/shop
+          cp -r /tmp/shop/. pages/docs/shop/
           # Glon Patrol: stage the browser demo plus the runtime files it loads.
           # The WASM is the shop build above; prelude/strings are the same shared
           # sources.  Generated runtime files are published, never committed here.
@@ -204,6 +251,7 @@ jobs:
           # seven-primitive WASM. No test files are published.
           rm -rf pages/docs/parse && mkdir -p pages/docs/parse
           cp -r /tmp/parse/. pages/docs/parse/
+          fi
           python3 site/check-site.py pages/docs
           cd pages
           git config user.name "github-actions[bot]"
