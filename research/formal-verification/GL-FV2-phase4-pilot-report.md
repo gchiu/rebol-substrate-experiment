@@ -7,6 +7,60 @@
 - **Nothing was changed after the runs:** no rerun, no rescoring, no edit to items or rules.
 - **Raw data:** `evidence/fv2-p4/`.
 
+## What this experiment did and did not establish
+
+*Added 2026-12-23 (GL-FV2-PHASE4-CLARIFICATION-01). Documentation only: the data, scoring, proofs
+and conclusions below are unchanged. Every figure here was rechecked against
+`evidence/fv2-p4/` (its `SHA256SUMS` and the pilot's `FREEZE.sha256` both verify).*
+
+**What was tested.** Two models answered 15 frozen tasks about a small stack machine (the S1
+abstract machine): 8 reasoning items (predict a result) and 7 constrained code-generation items
+(write a new word as a short sequence of `CALL`s and `LIT`/`HOST` instructions over a given
+vocabulary). The vocabulary words had invented names (`gazama`, `luveso`, …). The tasks were at
+S1's instruction level; **no task used the Glon surface language.**
+
+**It was not a zero-shot programming experiment.** Every prompt supplied context about the
+vocabulary, in one of two conditions:
+- **A, contracts:** the Lean contract statements of the vocabulary words, with a fixed legend.
+- **B, source:** the words' instruction-level source (or a disassembled listing), with a fixed
+  summary of the instruction semantics.
+
+**What it found** (frozen primary scoring, §3 and §5):
+- Both models were correct on **58 of 60** replies: Claude Sonnet 5.5 and DeepSeek flash alike.
+- Constrained code generation: **100% correct under both conditions for both models**: 14/14 in
+  each of the four model × condition cells, each checked by running the generated word.
+- All **four incorrect replies** were the CLAMP reasoning item under condition B, two per model,
+  and arose from an ambiguity in that item's wording ("M[SP+2] afterwards", §5).
+- **DeepSeek, code generation:** with contracts, it produced about **nine times** as many output
+  tokens as with source (mean 5,984 against 653; 9.2×), almost all hidden reasoning (5,927
+  against 597), **without any gain in accuracy** (14/14 in both). This applies to code
+  generation only: over all 30 calls per condition the ratio is 1.5× (3,749 against 2,570), and
+  on the reasoning items source used more (4,246 against 1,793, mostly the CLAMP replies).
+- **Why** DeepSeek's reasoning was longer under contracts **is not known**. Its reasoning text was
+  not recorded (§4 gives one untested hypothesis).
+- **Claude** showed comparatively little difference between conditions: mean output 503 against
+  508 tokens on code generation, and 506 against 950 on reasoning (563 against 732 without
+  CLAMP).
+
+**What it did not establish:**
+- **No Glon-language programming errors were observed or tested.** The Glon language
+  documentation lists general pitfalls for anyone, human or AI, writing Glon source: infix
+  operators (Glon is prefix only), `true`/`false` literals (Glon has none), and habits carried
+  over from Rebol, Red or Lisp (see `docs/language/ai-authoring.md`, "High-value traps", and
+  `docs/language/primer.md` §10). That is guidance written from the language's design. It is
+  **not** a record of what happened in this experiment. Phase 4 did not use the Glon language.
+  None of the 56 generated answers contained such constructs, and none was observed or scored.
+- **No comparison with any other language.** Glon was not compared with Python, Rebol, Rust or
+  any other language.
+- **No automatic detection of arbitrary programming errors.** Answers were scored against fixed
+  expected results, and generated words by running them on the model at three inputs. Nothing
+  here shows that contracts, Lean or Glon detect errors in programs in general.
+- **No proof about the native runtime.** Lean verifies properties of the *mathematical execution
+  model* of S1. That this model is equivalent to the native C implementation (`s1.c`) has **not**
+  been formally proved; differential testing (GL-FV1) is evidence, not proof.
+- **No general claim about contracts and AI.** The result covers these 15 small tasks, two
+  models, two repetitions and one prompt format (§7, limits 1–4).
+
 ## 1. The conditions, unblinded
 
 - **Condition A = contracts:** the verified Lean contract statements, with the fixed legend.
