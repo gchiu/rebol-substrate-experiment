@@ -1,0 +1,1647 @@
+{
+  "schema": "glon-lexicon",
+  "version": 1,
+  "canonical": "traditional",
+  "source": "integrations/glon-languages-card-lessons/taishanese/lexicon.json",
+  "words": [
+    {
+      "id": "w:ts-morning",
+      "traditional": "早晨",
+      "simplified": "早晨",
+      "jyutping": "to-sīn",
+      "gloss": "Good morning.",
+      "pos": "word/chunk",
+      "audio": "ts-dli-l04-morning",
+      "note": "Fixed morning greeting; authentic DLI Lesson 4 recording.",
+      "characters": [],
+      "lesson": "taishanese-dli-01",
+      "review": {
+        "status": "pending-native-speaker-review",
+        "pending": [
+          "vocabulary",
+          "characters",
+          "pronunciation"
+        ],
+        "reviewer": null
+      }
+    },
+    {
+      "id": "w:ts-goodbye",
+      "traditional": "再見",
+      "simplified": "再见",
+      "jyutping": "toi-kièn",
+      "gloss": "Goodbye; see you again.",
+      "pos": "word/chunk",
+      "audio": "ts-dli-l04-goodbye",
+      "note": "Fixed farewell; authentic DLI Lesson 4 recording.",
+      "characters": [],
+      "lesson": "taishanese-dli-01",
+      "review": {
+        "status": "pending-native-speaker-review",
+        "pending": [
+          "vocabulary",
+          "characters",
+          "pronunciation"
+        ],
+        "reviewer": null
+      }
+    },
+    {
+      "id": "w:ts-good",
+      "traditional": "好",
+      "simplified": "好",
+      "jyutping": "ho",
+      "gloss": "good; fine; all right; OK",
+      "pos": "word/chunk",
+      "audio": "",
+      "note": "Audio gap: no clean citation-form DLI recording; in 好咧嗎？ ho carries a question-raised rising contour and inside 好好/你好嗎 it is continuous with adjacent syllables. Native-speaker recording needed; pronunciation verified from DLI Lesson 5 vocabulary (ho).",
+      "characters": [],
+      "lesson": "taishanese-dli-01",
+      "review": {
+        "status": "pending-native-speaker-review",
+        "pending": [
+          "vocabulary",
+          "characters",
+          "pronunciation"
+        ],
+        "reviewer": null
+      }
+    },
+    {
+      "id": "w:ts-good-good",
+      "traditional": "好好",
+      "simplified": "好好",
+      "jyutping": "ho ho",
+      "gloss": "fine; good (reduplicated 好)",
+      "pos": "word/chunk",
+      "audio": "ts-dli-l05-fine",
+      "note": "Authentic DLI Lesson 5 standalone reply 好好 (ho ho).",
+      "characters": [],
+      "lesson": "taishanese-dli-01",
+      "review": {
+        "status": "pending-native-speaker-review",
+        "pending": [
+          "vocabulary",
+          "characters",
+          "pronunciation"
+        ],
+        "reviewer": null
+      }
+    },
+    {
+      "id": "w:ts-la-ma",
+      "traditional": "咧嗎",
+      "simplified": "咧吗",
+      "jyutping": "la-mà",
+      "gloss": "final particle (as in 好咧嗎？)",
+      "pos": "word/chunk",
+      "audio": "ts-dli-l05-la-ma",
+      "note": "Sentence-derived authentic DLI Lesson 5 clip from the repeat-after-me line Ho la mà?, cut at the clear l boundary after ho.",
+      "characters": [],
+      "lesson": "taishanese-dli-01",
+      "review": {
+        "status": "pending-native-speaker-review",
+        "pending": [
+          "vocabulary",
+          "characters",
+          "pronunciation"
+        ],
+        "reviewer": null
+      }
+    },
+    {
+      "id": "w:ts-you",
+      "traditional": "你",
+      "simplified": "你",
+      "jyutping": "nī (nei)",
+      "gloss": "you",
+      "pos": "word/chunk",
+      "audio": "ts-dli-l05-you",
+      "note": "Sentence-derived authentic DLI Lesson 5 clip from 好好，你呢？ (first dialogue pass), low-level nī cut before the nasal onset of ne.",
+      "characters": [],
+      "lesson": "taishanese-dli-01",
+      "review": {
+        "status": "pending-native-speaker-review",
+        "pending": [
+          "vocabulary",
+          "characters",
+          "pronunciation"
+        ],
+        "reviewer": null
+      }
+    },
+    {
+      "id": "w:ts-ne",
+      "traditional": "呢",
+      "simplified": "呢",
+      "jyutping": "ne",
+      "gloss": "final particle",
+      "pos": "word/chunk",
+      "audio": "ts-dli-l05-ne",
+      "note": "Sentence-derived authentic DLI Lesson 5 clip from 好好，你呢？, starting at the nasal onset of ne after nī.",
+      "characters": [],
+      "lesson": "taishanese-dli-01",
+      "review": {
+        "status": "pending-native-speaker-review",
+        "pending": [
+          "vocabulary",
+          "characters",
+          "pronunciation"
+        ],
+        "reviewer": null
+      }
+    },
+    {
+      "id": "w:ts-ma",
+      "traditional": "嗎",
+      "simplified": "吗",
+      "jyutping": "mà",
+      "gloss": "final particle; question particle",
+      "pos": "word/chunk",
+      "audio": "",
+      "note": "Audio gap: no clean isolated model. Phrase-final and rises in DLI Lesson 5 好咧嗎？, but flat around 160 Hz in Lesson 6 你好嗎？; question intonation changes its realization and it is attached to the preceding syllable. Native-speaker recording needed; pronunciation verified from DLI Lesson 6 vocabulary (mà).",
+      "characters": [],
+      "lesson": "taishanese-dli-01",
+      "review": {
+        "status": "pending-native-speaker-review",
+        "pending": [
+          "vocabulary",
+          "characters",
+          "pronunciation"
+        ],
+        "reviewer": null
+      }
+    },
+    {
+      "id": "w:ts-i",
+      "traditional": "我",
+      "simplified": "我",
+      "jyutping": "ngoi",
+      "gloss": "I; me",
+      "pos": "word/chunk",
+      "audio": "",
+      "note": "Audio gap: no clean isolated model. In 我好好。 and 我好好，你呢？ the ngoi diphthong runs directly into following ho with no pause or low-energy boundary. Native-speaker recording needed; pronunciation verified from DLI Lesson 6 vocabulary (ngoi).",
+      "characters": [],
+      "lesson": "taishanese-dli-01",
+      "review": {
+        "status": "pending-native-speaker-review",
+        "pending": [
+          "vocabulary",
+          "characters",
+          "pronunciation"
+        ],
+        "reviewer": null
+      }
+    },
+    {
+      "id": "w:ts-m",
+      "traditional": "唔",
+      "simplified": "唔",
+      "jyutping": "m",
+      "gloss": "not; cannot; negative prefix",
+      "pos": "word/chunk",
+      "audio": "",
+      "note": "Audio gap: no clean isolated model. Bound syllabic nasal attached to the next syllable (m-soi, m-kol, m-haaí), with context-dependent pitch (~111 Hz in m-soi vs ~137 Hz in m-kol) and no independent release. Native-speaker recording needed; pronunciation verified from DLI Lesson 5 vocabulary (m).",
+      "characters": [],
+      "lesson": "taishanese-dli-01",
+      "review": {
+        "status": "pending-native-speaker-review",
+        "pending": [
+          "vocabulary",
+          "characters",
+          "pronunciation"
+        ],
+        "reviewer": null
+      }
+    },
+    {
+      "id": "w:ts-m-soi",
+      "traditional": "唔使",
+      "simplified": "唔使",
+      "jyutping": "m-soi",
+      "gloss": "need not; it is unnecessary",
+      "pos": "word/chunk",
+      "audio": "ts-dli-l06-m-soi",
+      "note": "Sentence-derived authentic DLI Lesson 6 clip from M-soi M-kol. (first listening pass), cut after the complete oi offglide before the following m-kol.",
+      "characters": [],
+      "lesson": "taishanese-dli-01",
+      "review": {
+        "status": "pending-native-speaker-review",
+        "pending": [
+          "vocabulary",
+          "characters",
+          "pronunciation"
+        ],
+        "reviewer": null
+      }
+    },
+    {
+      "id": "w:ts-thank-you",
+      "traditional": "唔該",
+      "simplified": "唔该",
+      "jyutping": "m-kol",
+      "gloss": "thank you; excuse me; much obliged",
+      "pos": "word/chunk",
+      "audio": "ts-dli-l06-thank-you",
+      "note": "Authentic DLI Lesson 6 dialogue 10 recording (corrected from printed dialogue; one m-kol).",
+      "characters": [],
+      "lesson": "taishanese-dli-01",
+      "review": {
+        "status": "pending-native-speaker-review",
+        "pending": [
+          "vocabulary",
+          "characters",
+          "pronunciation"
+        ],
+        "reviewer": null
+      }
+    },
+    {
+      "id": "w:ts-this-piece",
+      "traditional": "該枝",
+      "simplified": "该枝",
+      "jyutping": "kw'oï chī",
+      "gloss": "this piece; this (with classifier chī for stick-like objects)",
+      "pos": "word/chunk",
+      "audio": "ts-dli-l05-this-piece",
+      "note": "Sentence-derived authentic DLI Lesson 5 clip from the repeat-after-me dialogue 7 answer (kw'oï chī before m-haaí), cut after the clear kw'oï gap and at the chī-to-nasal boundary.",
+      "characters": [],
+      "lesson": "taishanese-dli-01",
+      "review": {
+        "status": "pending-native-speaker-review",
+        "pending": [
+          "vocabulary",
+          "characters",
+          "pronunciation"
+        ],
+        "reviewer": null
+      }
+    },
+    {
+      "id": "w:ts-is",
+      "traditional": "係",
+      "simplified": "系",
+      "jyutping": "haaí",
+      "gloss": "is; are; am",
+      "pos": "word/chunk",
+      "audio": "ts-dli-l05-is",
+      "note": "Sentence-derived authentic DLI Lesson 5 clip from the repeat-after-me dialogue 2 answer Haaí, kw'oï chī haaí foon-pit., isolated by silence and the comma pause.",
+      "characters": [],
+      "lesson": "taishanese-dli-01",
+      "review": {
+        "status": "pending-native-speaker-review",
+        "pending": [
+          "vocabulary",
+          "characters",
+          "pronunciation"
+        ],
+        "reviewer": null
+      }
+    },
+    {
+      "id": "w:ts-is-it",
+      "traditional": "係唔係",
+      "simplified": "系唔系",
+      "jyutping": "haaí m-haaí",
+      "gloss": "be or not be; is it? (A-唔-A question)",
+      "pos": "word/chunk",
+      "audio": "",
+      "note": "Audio gap: no reliable isolated model. In the DLI Lesson 5 A-唔-A question the first haaí falls (~133–154 Hz) while the second haaí is raised (~184–195 Hz) and the chunk is attached to surrounding syllables. Native-speaker recording needed; form verified from DLI Lesson 5 printed dialogue (haaí m-haaí).",
+      "characters": [],
+      "lesson": "taishanese-dli-01",
+      "review": {
+        "status": "pending-native-speaker-review",
+        "pending": [
+          "vocabulary",
+          "characters",
+          "pronunciation"
+        ],
+        "reviewer": null
+      }
+    },
+    {
+      "id": "w:ts-chalk",
+      "traditional": "粉筆",
+      "simplified": "粉笔",
+      "jyutping": "foon-pit",
+      "gloss": "chalk",
+      "pos": "word/chunk",
+      "audio": "ts-dli-l05-chalk",
+      "note": "Sentence-derived authentic DLI Lesson 5 clip from the repeat-after-me dialogue 2 answer, starting in the clear valley after haaí and wrapping complete foon-pit.",
+      "characters": [],
+      "lesson": "taishanese-dli-01",
+      "review": {
+        "status": "pending-native-speaker-review",
+        "pending": [
+          "vocabulary",
+          "characters",
+          "pronunciation"
+        ],
+        "reviewer": null
+      }
+    },
+    {
+      "id": "w:sent-morning",
+      "traditional": "早晨",
+      "simplified": "早晨",
+      "jyutping": "to-sīn",
+      "gloss": "Good morning.",
+      "pos": "sentence",
+      "audio": "ts-dli-l04-morning",
+      "note": "Complete expression with authentic DLI recording; vocabulary-first preparation precedes this sentence.",
+      "characters": [],
+      "lesson": "taishanese-dli-01",
+      "review": {
+        "status": "pending-native-speaker-review",
+        "pending": [
+          "vocabulary",
+          "characters",
+          "pronunciation"
+        ],
+        "reviewer": null
+      }
+    },
+    {
+      "id": "w:sent-goodbye",
+      "traditional": "再見",
+      "simplified": "再见",
+      "jyutping": "toi-kièn",
+      "gloss": "Goodbye; see you again.",
+      "pos": "sentence",
+      "audio": "ts-dli-l04-goodbye",
+      "note": "Complete expression with authentic DLI recording; vocabulary-first preparation precedes this sentence.",
+      "characters": [],
+      "lesson": "taishanese-dli-01",
+      "review": {
+        "status": "pending-native-speaker-review",
+        "pending": [
+          "vocabulary",
+          "characters",
+          "pronunciation"
+        ],
+        "reviewer": null
+      }
+    },
+    {
+      "id": "w:sent-how-l5",
+      "traditional": "好咧嗎？",
+      "simplified": "好咧吗？",
+      "jyutping": "ho la-ma?",
+      "gloss": "How are you? / Are you well?",
+      "pos": "sentence",
+      "audio": "ts-dli-l05-how-are-you",
+      "note": "Complete expression with authentic DLI recording; vocabulary-first preparation precedes this sentence.",
+      "characters": [],
+      "lesson": "taishanese-dli-01",
+      "review": {
+        "status": "pending-native-speaker-review",
+        "pending": [
+          "vocabulary",
+          "characters",
+          "pronunciation"
+        ],
+        "reviewer": null
+      }
+    },
+    {
+      "id": "w:sent-fine-you",
+      "traditional": "好好，你呢？",
+      "simplified": "好好，你呢？",
+      "jyutping": "ho ho, ni ne?",
+      "gloss": "I am fine; and you?",
+      "pos": "sentence",
+      "audio": "ts-dli-l05-fine-and-you",
+      "note": "Complete expression with authentic DLI recording; vocabulary-first preparation precedes this sentence.",
+      "characters": [],
+      "lesson": "taishanese-dli-01",
+      "review": {
+        "status": "pending-native-speaker-review",
+        "pending": [
+          "vocabulary",
+          "characters",
+          "pronunciation"
+        ],
+        "reviewer": null
+      }
+    },
+    {
+      "id": "w:sent-fine",
+      "traditional": "好好。",
+      "simplified": "好好。",
+      "jyutping": "ho ho",
+      "gloss": "I am fine; good.",
+      "pos": "sentence",
+      "audio": "ts-dli-l05-fine",
+      "note": "Complete expression with authentic DLI recording; vocabulary-first preparation precedes this sentence.",
+      "characters": [],
+      "lesson": "taishanese-dli-01",
+      "review": {
+        "status": "pending-native-speaker-review",
+        "pending": [
+          "vocabulary",
+          "characters",
+          "pronunciation"
+        ],
+        "reviewer": null
+      }
+    },
+    {
+      "id": "w:sent-how-l6",
+      "traditional": "你好嗎？",
+      "simplified": "你好吗？",
+      "jyutping": "ni ho ma?",
+      "gloss": "How are you?",
+      "pos": "sentence",
+      "audio": "ts-dli-l06-how-are-you",
+      "note": "Complete expression with authentic DLI recording; vocabulary-first preparation precedes this sentence.",
+      "characters": [],
+      "lesson": "taishanese-dli-01",
+      "review": {
+        "status": "pending-native-speaker-review",
+        "pending": [
+          "vocabulary",
+          "characters",
+          "pronunciation"
+        ],
+        "reviewer": null
+      }
+    },
+    {
+      "id": "w:sent-im-fine",
+      "traditional": "我好好。",
+      "simplified": "我好好。",
+      "jyutping": "ngoi ho ho",
+      "gloss": "I am fine.",
+      "pos": "sentence",
+      "audio": "ts-dli-l06-im-fine",
+      "note": "Complete expression with authentic DLI recording; vocabulary-first preparation precedes this sentence.",
+      "characters": [],
+      "lesson": "taishanese-dli-01",
+      "review": {
+        "status": "pending-native-speaker-review",
+        "pending": [
+          "vocabulary",
+          "characters",
+          "pronunciation"
+        ],
+        "reviewer": null
+      }
+    },
+    {
+      "id": "w:sent-welcome",
+      "traditional": "唔使唔該",
+      "simplified": "唔使唔该",
+      "jyutping": "m-soi m-kol",
+      "gloss": "You're welcome; there is no need for thanks.",
+      "pos": "sentence",
+      "audio": "ts-dli-l06-youre-welcome",
+      "note": "Complete expression with authentic DLI recording; vocabulary-first preparation precedes this sentence.",
+      "characters": [],
+      "lesson": "taishanese-dli-01",
+      "review": {
+        "status": "pending-native-speaker-review",
+        "pending": [
+          "vocabulary",
+          "characters",
+          "pronunciation"
+        ],
+        "reviewer": null
+      }
+    },
+    {
+      "id": "w:sent-chalk-q",
+      "traditional": "該枝係唔係粉筆？",
+      "simplified": "该枝系唔系粉笔？",
+      "jyutping": "kw'oï chī haaí m-haaí foon-pit?",
+      "gloss": "Is this chalk?",
+      "pos": "sentence",
+      "audio": "ts-dli-l05-chalk-question",
+      "note": "Complete expression with authentic DLI recording; vocabulary-first preparation precedes this sentence.",
+      "characters": [],
+      "lesson": "taishanese-dli-01",
+      "review": {
+        "status": "pending-native-speaker-review",
+        "pending": [
+          "vocabulary",
+          "characters",
+          "pronunciation"
+        ],
+        "reviewer": null
+      }
+    },
+    {
+      "id": "w:sent-chalk-a",
+      "traditional": "係，該枝係粉筆。",
+      "simplified": "系，该枝系粉笔。",
+      "jyutping": "haaí, kw'oï chī haaí foon-pit.",
+      "gloss": "Yes, this is chalk.",
+      "pos": "sentence",
+      "audio": "ts-dli-l05-chalk-answer",
+      "note": "Complete expression with authentic DLI recording; vocabulary-first preparation precedes this sentence.",
+      "characters": [],
+      "lesson": "taishanese-dli-01",
+      "review": {
+        "status": "pending-native-speaker-review",
+        "pending": [
+          "vocabulary",
+          "characters",
+          "pronunciation"
+        ],
+        "reviewer": null
+      }
+    },
+    {
+      "id": "w:ts-this",
+      "traditional": "該乃",
+      "simplified": "该乃",
+      "jyutping": "kw'oï-naai",
+      "gloss": "this; these",
+      "pos": "word/chunk",
+      "audio": "",
+      "note": "DLI Lesson 4 vocabulary 2. The DLI text writes both syllables with a mouth radical (口+該, 口+乃); shown here without it. Characters provisional. Native recording pending.",
+      "characters": [],
+      "lesson": "taishanese-dli-02",
+      "review": {
+        "status": "pending-native-speaker-review",
+        "pending": [
+          "vocabulary",
+          "characters",
+          "pronunciation"
+        ],
+        "reviewer": null
+      }
+    },
+    {
+      "id": "w:ts-that",
+      "traditional": "嚀乃",
+      "simplified": "咛乃",
+      "jyutping": "nìng-naai",
+      "gloss": "that; those",
+      "pos": "word/chunk",
+      "audio": "",
+      "note": "DLI Lesson 4 vocabulary 5 (嚀 = 口+寧; the second syllable is printed 口+乃). Characters provisional. Native recording pending.",
+      "characters": [],
+      "lesson": "taishanese-dli-02",
+      "review": {
+        "status": "pending-native-speaker-review",
+        "pending": [
+          "vocabulary",
+          "characters",
+          "pronunciation"
+        ],
+        "reviewer": null
+      }
+    },
+    {
+      "id": "w:ts-which",
+      "traditional": "乃乃",
+      "simplified": "乃乃",
+      "jyutping": "naaì-naai",
+      "gloss": "which?",
+      "pos": "word/chunk",
+      "audio": "",
+      "note": "DLI Lesson 4 vocabulary 6 ('which? every'); the second syllable is printed 口+乃. Characters provisional. Native recording pending.",
+      "characters": [],
+      "lesson": "taishanese-dli-02",
+      "review": {
+        "status": "pending-native-speaker-review",
+        "pending": [
+          "vocabulary",
+          "characters",
+          "pronunciation"
+        ],
+        "reviewer": null
+      }
+    },
+    {
+      "id": "w:ts-what",
+      "traditional": "乜野",
+      "simplified": "乜野",
+      "jyutping": "mot-yé",
+      "gloss": "what?",
+      "pos": "word/chunk",
+      "audio": "",
+      "note": "DLI Lesson 4 oral material (vocabulary 4 lists mot alone). Tone of the second syllable unconfirmed. Native recording pending.",
+      "characters": [],
+      "lesson": "taishanese-dli-02",
+      "review": {
+        "status": "pending-native-speaker-review",
+        "pending": [
+          "vocabulary",
+          "characters",
+          "pronunciation"
+        ],
+        "reviewer": null
+      }
+    },
+    {
+      "id": "w:ts-book",
+      "traditional": "書",
+      "simplified": "书",
+      "jyutping": "sì",
+      "gloss": "book",
+      "pos": "word/chunk",
+      "audio": "",
+      "note": "DLI Lesson 4 vocabulary 10. Native recording pending.",
+      "characters": [],
+      "lesson": "taishanese-dli-02",
+      "review": {
+        "status": "pending-native-speaker-review",
+        "pending": [
+          "vocabulary",
+          "characters",
+          "pronunciation"
+        ],
+        "reviewer": null
+      }
+    },
+    {
+      "id": "w:ts-pen",
+      "traditional": "筆",
+      "simplified": "笔",
+      "jyutping": "pit",
+      "gloss": "pen",
+      "pos": "word/chunk",
+      "audio": "",
+      "note": "DLI Lesson 4 vocabulary 11. Native recording pending.",
+      "characters": [],
+      "lesson": "taishanese-dli-02",
+      "review": {
+        "status": "pending-native-speaker-review",
+        "pending": [
+          "vocabulary",
+          "characters",
+          "pronunciation"
+        ],
+        "reviewer": null
+      }
+    },
+    {
+      "id": "w:ts-notebook",
+      "traditional": "簿",
+      "simplified": "簿",
+      "jyutping": "poô*",
+      "gloss": "notebook; exercise book",
+      "pos": "word/chunk",
+      "audio": "",
+      "note": "DLI Lesson 4 vocabulary 12; the DLI text prints 部. Character provisional. Native recording pending.",
+      "characters": [],
+      "lesson": "taishanese-dli-02",
+      "review": {
+        "status": "pending-native-speaker-review",
+        "pending": [
+          "vocabulary",
+          "characters",
+          "pronunciation"
+        ],
+        "reviewer": null
+      }
+    },
+    {
+      "id": "w:ts-chair",
+      "traditional": "椅",
+      "simplified": "椅",
+      "jyutping": "ì",
+      "gloss": "chair",
+      "pos": "word/chunk",
+      "audio": "",
+      "note": "DLI Lesson 4 vocabulary 13. Native recording pending.",
+      "characters": [],
+      "lesson": "taishanese-dli-02",
+      "review": {
+        "status": "pending-native-speaker-review",
+        "pending": [
+          "vocabulary",
+          "characters",
+          "pronunciation"
+        ],
+        "reviewer": null
+      }
+    },
+    {
+      "id": "w:ts-paper",
+      "traditional": "紙",
+      "simplified": "纸",
+      "jyutping": "chi",
+      "gloss": "paper",
+      "pos": "word/chunk",
+      "audio": "",
+      "note": "DLI Lesson 4 vocabulary 14. Native recording pending.",
+      "characters": [],
+      "lesson": "taishanese-dli-02",
+      "review": {
+        "status": "pending-native-speaker-review",
+        "pending": [
+          "vocabulary",
+          "characters",
+          "pronunciation"
+        ],
+        "reviewer": null
+      }
+    },
+    {
+      "id": "w:ts-table",
+      "traditional": "枱",
+      "simplified": "台",
+      "jyutping": "hoì*",
+      "gloss": "table; desk",
+      "pos": "word/chunk",
+      "audio": "",
+      "note": "DLI Lesson 4 vocabulary 15; the DLI text prints 抬. Character provisional. Native recording pending.",
+      "characters": [],
+      "lesson": "taishanese-dli-02",
+      "review": {
+        "status": "pending-native-speaker-review",
+        "pending": [
+          "vocabulary",
+          "characters",
+          "pronunciation"
+        ],
+        "reviewer": null
+      }
+    },
+    {
+      "id": "w:ts-magazine",
+      "traditional": "畫報",
+      "simplified": "画报",
+      "jyutping": "wâ-pô*",
+      "gloss": "magazine",
+      "pos": "word/chunk",
+      "audio": "",
+      "note": "DLI Lesson 4 vocabulary 16. Native recording pending.",
+      "characters": [],
+      "lesson": "taishanese-dli-02",
+      "review": {
+        "status": "pending-native-speaker-review",
+        "pending": [
+          "vocabulary",
+          "characters",
+          "pronunciation"
+        ],
+        "reviewer": null
+      }
+    },
+    {
+      "id": "w:ts-tomorrow",
+      "traditional": "聽早",
+      "simplified": "听早",
+      "jyutping": "hìng-to",
+      "gloss": "tomorrow",
+      "pos": "word/chunk",
+      "audio": "",
+      "note": "DLI Lesson 5 vocabulary 15. Native recording pending.",
+      "characters": [],
+      "lesson": "taishanese-dli-02",
+      "review": {
+        "status": "pending-native-speaker-review",
+        "pending": [
+          "vocabulary",
+          "characters",
+          "pronunciation"
+        ],
+        "reviewer": null
+      }
+    },
+    {
+      "id": "w:ts-see",
+      "traditional": "見",
+      "simplified": "见",
+      "jyutping": "kièn",
+      "gloss": "to see",
+      "pos": "word/chunk",
+      "audio": "",
+      "note": "DLI Lesson 5 vocabulary 16 (variant kìng). Native recording pending.",
+      "characters": [],
+      "lesson": "taishanese-dli-02",
+      "review": {
+        "status": "pending-native-speaker-review",
+        "pending": [
+          "vocabulary",
+          "characters",
+          "pronunciation"
+        ],
+        "reviewer": null
+      }
+    },
+    {
+      "id": "w:ts-this-room",
+      "traditional": "該一間",
+      "simplified": "该一间",
+      "jyutping": "kw'oï yit-kaàn",
+      "gloss": "this one (a building or room)",
+      "pos": "word/chunk",
+      "audio": "",
+      "note": "DLI Lesson 6 oral material; 間 kaàn is the measure word for buildings and rooms (vocabulary 3). Native recording pending.",
+      "characters": [],
+      "lesson": "taishanese-dli-03",
+      "review": {
+        "status": "pending-native-speaker-review",
+        "pending": [
+          "vocabulary",
+          "characters",
+          "pronunciation"
+        ],
+        "reviewer": null
+      }
+    },
+    {
+      "id": "w:ts-that-room",
+      "traditional": "嚀一間",
+      "simplified": "咛一间",
+      "jyutping": "nìng yit-kaàn",
+      "gloss": "that one (a building or room)",
+      "pos": "word/chunk",
+      "audio": "",
+      "note": "DLI Lesson 6 oral material. Native recording pending.",
+      "characters": [],
+      "lesson": "taishanese-dli-03",
+      "review": {
+        "status": "pending-native-speaker-review",
+        "pending": [
+          "vocabulary",
+          "characters",
+          "pronunciation"
+        ],
+        "reviewer": null
+      }
+    },
+    {
+      "id": "w:ts-school",
+      "traditional": "學校",
+      "simplified": "学校",
+      "jyutping": "hôk-haaû",
+      "gloss": "school",
+      "pos": "word/chunk",
+      "audio": "",
+      "note": "DLI Lesson 6 vocabulary 4. Native recording pending.",
+      "characters": [],
+      "lesson": "taishanese-dli-03",
+      "review": {
+        "status": "pending-native-speaker-review",
+        "pending": [
+          "vocabulary",
+          "characters",
+          "pronunciation"
+        ],
+        "reviewer": null
+      }
+    },
+    {
+      "id": "w:ts-classroom",
+      "traditional": "班房",
+      "simplified": "班房",
+      "jyutping": "paàn-fòng*",
+      "gloss": "classroom",
+      "pos": "word/chunk",
+      "audio": "",
+      "note": "DLI Lesson 6 vocabulary 5. Native recording pending.",
+      "characters": [],
+      "lesson": "taishanese-dli-03",
+      "review": {
+        "status": "pending-native-speaker-review",
+        "pending": [
+          "vocabulary",
+          "characters",
+          "pronunciation"
+        ],
+        "reviewer": null
+      }
+    },
+    {
+      "id": "w:ts-teacher",
+      "traditional": "先生",
+      "simplified": "先生",
+      "jyutping": "lhìng-saàng",
+      "gloss": "teacher; Mr.; sir",
+      "pos": "word/chunk",
+      "audio": "",
+      "note": "DLI Lesson 6 vocabulary 6. Native recording pending.",
+      "characters": [],
+      "lesson": "taishanese-dli-03",
+      "review": {
+        "status": "pending-native-speaker-review",
+        "pending": [
+          "vocabulary",
+          "characters",
+          "pronunciation"
+        ],
+        "reviewer": null
+      }
+    },
+    {
+      "id": "w:ts-student",
+      "traditional": "學生",
+      "simplified": "学生",
+      "jyutping": "hôk-saàng",
+      "gloss": "student",
+      "pos": "word/chunk",
+      "audio": "",
+      "note": "DLI Lesson 6 vocabulary 7. Native recording pending.",
+      "characters": [],
+      "lesson": "taishanese-dli-03",
+      "review": {
+        "status": "pending-native-speaker-review",
+        "pending": [
+          "vocabulary",
+          "characters",
+          "pronunciation"
+        ],
+        "reviewer": null
+      }
+    },
+    {
+      "id": "w:ts-blackboard",
+      "traditional": "黑板",
+      "simplified": "黑板",
+      "jyutping": "haak-paan",
+      "gloss": "blackboard",
+      "pos": "word/chunk",
+      "audio": "",
+      "note": "DLI Lesson 6 vocabulary 8. Native recording pending.",
+      "characters": [],
+      "lesson": "taishanese-dli-03",
+      "review": {
+        "status": "pending-native-speaker-review",
+        "pending": [
+          "vocabulary",
+          "characters",
+          "pronunciation"
+        ],
+        "reviewer": null
+      }
+    },
+    {
+      "id": "w:ts-house",
+      "traditional": "屋",
+      "simplified": "屋",
+      "jyutping": "uk",
+      "gloss": "house; home",
+      "pos": "word/chunk",
+      "audio": "",
+      "note": "DLI Lesson 6 vocabulary 11. Native recording pending.",
+      "characters": [],
+      "lesson": "taishanese-dli-03",
+      "review": {
+        "status": "pending-native-speaker-review",
+        "pending": [
+          "vocabulary",
+          "characters",
+          "pronunciation"
+        ],
+        "reviewer": null
+      }
+    },
+    {
+      "id": "w:ts-window",
+      "traditional": "窗",
+      "simplified": "窗",
+      "jyutping": "t'òng",
+      "gloss": "window",
+      "pos": "word/chunk",
+      "audio": "",
+      "note": "DLI Lesson 6 vocabulary 10. Native recording pending.",
+      "characters": [],
+      "lesson": "taishanese-dli-03",
+      "review": {
+        "status": "pending-native-speaker-review",
+        "pending": [
+          "vocabulary",
+          "characters",
+          "pronunciation"
+        ],
+        "reviewer": null
+      }
+    },
+    {
+      "id": "w:ts-door",
+      "traditional": "門",
+      "simplified": "门",
+      "jyutping": "mòn",
+      "gloss": "door",
+      "pos": "word/chunk",
+      "audio": "",
+      "note": "DLI Lesson 6 vocabulary 12. Native recording pending.",
+      "characters": [],
+      "lesson": "taishanese-dli-03",
+      "review": {
+        "status": "pending-native-speaker-review",
+        "pending": [
+          "vocabulary",
+          "characters",
+          "pronunciation"
+        ],
+        "reviewer": null
+      }
+    },
+    {
+      "id": "w:ts-have",
+      "traditional": "有",
+      "simplified": "有",
+      "jyutping": "yiû",
+      "gloss": "to have; there is",
+      "pos": "word/chunk",
+      "audio": "",
+      "note": "DLI Lesson 6 vocabulary 13. Native recording pending.",
+      "characters": [],
+      "lesson": "taishanese-dli-03",
+      "review": {
+        "status": "pending-native-speaker-review",
+        "pending": [
+          "vocabulary",
+          "characters",
+          "pronunciation"
+        ],
+        "reviewer": null
+      }
+    },
+    {
+      "id": "w:ts-have-not",
+      "traditional": "冇",
+      "simplified": "冇",
+      "jyutping": "mò",
+      "gloss": "to have not; there isn't",
+      "pos": "word/chunk",
+      "audio": "",
+      "note": "DLI Lesson 6 vocabulary 14. Native recording pending.",
+      "characters": [],
+      "lesson": "taishanese-dli-03",
+      "review": {
+        "status": "pending-native-speaker-review",
+        "pending": [
+          "vocabulary",
+          "characters",
+          "pronunciation"
+        ],
+        "reviewer": null
+      }
+    },
+    {
+      "id": "w:ts-have-or-not",
+      "traditional": "有冇",
+      "simplified": "有冇",
+      "jyutping": "yiû-mò",
+      "gloss": "have or not? (yes-or-no question)",
+      "pos": "word/chunk",
+      "audio": "",
+      "note": "DLI Lesson 6 oral material 4 (yiû-mò). Native recording pending.",
+      "characters": [],
+      "lesson": "taishanese-dli-03",
+      "review": {
+        "status": "pending-native-speaker-review",
+        "pending": [
+          "vocabulary",
+          "characters",
+          "pronunciation"
+        ],
+        "reviewer": null
+      }
+    },
+    {
+      "id": "w:ts-a",
+      "traditional": "呀",
+      "simplified": "呀",
+      "jyutping": "à",
+      "gloss": "final particle (soft question)",
+      "pos": "word/chunk",
+      "audio": "",
+      "note": "DLI Lesson 6 vocabulary 17. Native recording pending.",
+      "characters": [],
+      "lesson": "taishanese-dli-03",
+      "review": {
+        "status": "pending-native-speaker-review",
+        "pending": [
+          "vocabulary",
+          "characters",
+          "pronunciation"
+        ],
+        "reviewer": null
+      }
+    },
+    {
+      "id": "s:ts02-01",
+      "traditional": "該乃係乜野？",
+      "simplified": "该乃系乜野？",
+      "jyutping": "kw'oï-naai haaí mot-yé?",
+      "gloss": "What is this?",
+      "pos": "sentence",
+      "audio": "",
+      "note": "DLI Lesson 4 oral material 2. Native recording pending.",
+      "characters": [],
+      "lesson": "taishanese-dli-02",
+      "review": {
+        "status": "pending-native-speaker-review",
+        "pending": [
+          "vocabulary",
+          "characters",
+          "pronunciation"
+        ],
+        "reviewer": null
+      }
+    },
+    {
+      "id": "s:ts02-02",
+      "traditional": "該乃係書。",
+      "simplified": "该乃系书。",
+      "jyutping": "kw'oï-naai haaí sì.",
+      "gloss": "This is a book.",
+      "pos": "sentence",
+      "audio": "",
+      "note": "DLI Lesson 4 oral material 2. Native recording pending.",
+      "characters": [],
+      "lesson": "taishanese-dli-02",
+      "review": {
+        "status": "pending-native-speaker-review",
+        "pending": [
+          "vocabulary",
+          "characters",
+          "pronunciation"
+        ],
+        "reviewer": null
+      }
+    },
+    {
+      "id": "s:ts02-03",
+      "traditional": "嚀乃係乜野？",
+      "simplified": "咛乃系乜野？",
+      "jyutping": "nìng-naai haaí mot-yé?",
+      "gloss": "What is that?",
+      "pos": "sentence",
+      "audio": "",
+      "note": "DLI Lesson 4 oral material 3. Native recording pending.",
+      "characters": [],
+      "lesson": "taishanese-dli-02",
+      "review": {
+        "status": "pending-native-speaker-review",
+        "pending": [
+          "vocabulary",
+          "characters",
+          "pronunciation"
+        ],
+        "reviewer": null
+      }
+    },
+    {
+      "id": "s:ts02-04",
+      "traditional": "嚀乃係筆。",
+      "simplified": "咛乃系笔。",
+      "jyutping": "nìng-naai haaí pit.",
+      "gloss": "That is a pen.",
+      "pos": "sentence",
+      "audio": "",
+      "note": "DLI Lesson 4 oral material 3. Native recording pending.",
+      "characters": [],
+      "lesson": "taishanese-dli-02",
+      "review": {
+        "status": "pending-native-speaker-review",
+        "pending": [
+          "vocabulary",
+          "characters",
+          "pronunciation"
+        ],
+        "reviewer": null
+      }
+    },
+    {
+      "id": "s:ts02-05",
+      "traditional": "乃乃係紙？",
+      "simplified": "乃乃系纸？",
+      "jyutping": "naaì-naai haaí chi?",
+      "gloss": "Which one is the paper?",
+      "pos": "sentence",
+      "audio": "",
+      "note": "DLI Lesson 4 oral material 6. Native recording pending.",
+      "characters": [],
+      "lesson": "taishanese-dli-02",
+      "review": {
+        "status": "pending-native-speaker-review",
+        "pending": [
+          "vocabulary",
+          "characters",
+          "pronunciation"
+        ],
+        "reviewer": null
+      }
+    },
+    {
+      "id": "s:ts02-06",
+      "traditional": "嚀乃係紙。",
+      "simplified": "咛乃系纸。",
+      "jyutping": "nìng-naai haaí chi.",
+      "gloss": "That one is the paper.",
+      "pos": "sentence",
+      "audio": "",
+      "note": "DLI Lesson 4 oral material 6. Native recording pending.",
+      "characters": [],
+      "lesson": "taishanese-dli-02",
+      "review": {
+        "status": "pending-native-speaker-review",
+        "pending": [
+          "vocabulary",
+          "characters",
+          "pronunciation"
+        ],
+        "reviewer": null
+      }
+    },
+    {
+      "id": "s:ts02-07",
+      "traditional": "聽早見。",
+      "simplified": "听早见。",
+      "jyutping": "hìng-to kièn.",
+      "gloss": "See you tomorrow.",
+      "pos": "sentence",
+      "audio": "",
+      "note": "DLI Lesson 5 oral material 10. Native recording pending.",
+      "characters": [],
+      "lesson": "taishanese-dli-02",
+      "review": {
+        "status": "pending-native-speaker-review",
+        "pending": [
+          "vocabulary",
+          "characters",
+          "pronunciation"
+        ],
+        "reviewer": null
+      }
+    },
+    {
+      "id": "s:ts02-08",
+      "traditional": "該乃係椅。",
+      "simplified": "该乃系椅。",
+      "jyutping": "kw'oï-naai haaí ì.",
+      "gloss": "This is a chair.",
+      "pos": "sentence",
+      "audio": "",
+      "note": "DLI Lesson 4 oral material 5. Native recording pending.",
+      "characters": [],
+      "lesson": "taishanese-dli-02",
+      "review": {
+        "status": "pending-native-speaker-review",
+        "pending": [
+          "vocabulary",
+          "characters",
+          "pronunciation"
+        ],
+        "reviewer": null
+      }
+    },
+    {
+      "id": "s:ts02-09",
+      "traditional": "嚀乃係簿。",
+      "simplified": "咛乃系簿。",
+      "jyutping": "nìng-naai haaí poô*.",
+      "gloss": "That is a notebook.",
+      "pos": "sentence",
+      "audio": "",
+      "note": "DLI Lesson 4 oral material 4. Native recording pending.",
+      "characters": [],
+      "lesson": "taishanese-dli-02",
+      "review": {
+        "status": "pending-native-speaker-review",
+        "pending": [
+          "vocabulary",
+          "characters",
+          "pronunciation"
+        ],
+        "reviewer": null
+      }
+    },
+    {
+      "id": "s:ts02-10",
+      "traditional": "乃乃係枱？",
+      "simplified": "乃乃系台？",
+      "jyutping": "naaì-naai haaí hoì*?",
+      "gloss": "Which one is the table?",
+      "pos": "sentence",
+      "audio": "",
+      "note": "DLI Lesson 4 oral material 7. Native recording pending.",
+      "characters": [],
+      "lesson": "taishanese-dli-02",
+      "review": {
+        "status": "pending-native-speaker-review",
+        "pending": [
+          "vocabulary",
+          "characters",
+          "pronunciation"
+        ],
+        "reviewer": null
+      }
+    },
+    {
+      "id": "s:ts02-11",
+      "traditional": "該乃係枱。",
+      "simplified": "该乃系台。",
+      "jyutping": "kw'oï-naai haaí hoì*.",
+      "gloss": "This is the table.",
+      "pos": "sentence",
+      "audio": "",
+      "note": "DLI Lesson 4 oral material 7. Native recording pending.",
+      "characters": [],
+      "lesson": "taishanese-dli-02",
+      "review": {
+        "status": "pending-native-speaker-review",
+        "pending": [
+          "vocabulary",
+          "characters",
+          "pronunciation"
+        ],
+        "reviewer": null
+      }
+    },
+    {
+      "id": "s:ts02-12",
+      "traditional": "該乃係畫報。",
+      "simplified": "该乃系画报。",
+      "jyutping": "kw'oï-naai haaí wâ-pô*.",
+      "gloss": "This is a magazine.",
+      "pos": "sentence",
+      "audio": "",
+      "note": "Adapted from DLI Lesson 4 oral material 9 (plural there); the singular is not in the DLI text. Native recording pending.",
+      "characters": [],
+      "lesson": "taishanese-dli-02",
+      "review": {
+        "status": "pending-native-speaker-review",
+        "pending": [
+          "vocabulary",
+          "characters",
+          "pronunciation"
+        ],
+        "reviewer": null
+      }
+    },
+    {
+      "id": "s:ts03-13",
+      "traditional": "該一間係唔係學校？",
+      "simplified": "该一间系唔系学校？",
+      "jyutping": "kw'oï yit-kaàn haaí m-haaí hôk-haaû?",
+      "gloss": "Is this one a school?",
+      "pos": "sentence",
+      "audio": "",
+      "note": "DLI Lesson 6 oral material 2. Native recording pending.",
+      "characters": [],
+      "lesson": "taishanese-dli-03",
+      "review": {
+        "status": "pending-native-speaker-review",
+        "pending": [
+          "vocabulary",
+          "characters",
+          "pronunciation"
+        ],
+        "reviewer": null
+      }
+    },
+    {
+      "id": "s:ts03-14",
+      "traditional": "係，該一間係學校。",
+      "simplified": "系，该一间系学校。",
+      "jyutping": "haaí, kw'oï yit-kaàn haaí hôk-haaû.",
+      "gloss": "Yes, this one is a school.",
+      "pos": "sentence",
+      "audio": "",
+      "note": "DLI Lesson 6 oral material 2. Native recording pending.",
+      "characters": [],
+      "lesson": "taishanese-dli-03",
+      "review": {
+        "status": "pending-native-speaker-review",
+        "pending": [
+          "vocabulary",
+          "characters",
+          "pronunciation"
+        ],
+        "reviewer": null
+      }
+    },
+    {
+      "id": "s:ts03-15",
+      "traditional": "嚀一間學校有冇班房呀？",
+      "simplified": "咛一间学校有冇班房呀？",
+      "jyutping": "nìng yit-kaàn hôk-haaû yiû mò paàn-fòng* à?",
+      "gloss": "Does that school have classrooms?",
+      "pos": "sentence",
+      "audio": "",
+      "note": "DLI Lesson 6 oral material 3. Native recording pending.",
+      "characters": [],
+      "lesson": "taishanese-dli-03",
+      "review": {
+        "status": "pending-native-speaker-review",
+        "pending": [
+          "vocabulary",
+          "characters",
+          "pronunciation"
+        ],
+        "reviewer": null
+      }
+    },
+    {
+      "id": "s:ts03-16",
+      "traditional": "有，嚀一間學校有班房。",
+      "simplified": "有，咛一间学校有班房。",
+      "jyutping": "yiû, nìng yit-kaàn hôk-haaû yiû paàn-fòng*.",
+      "gloss": "Yes, that school has classrooms.",
+      "pos": "sentence",
+      "audio": "",
+      "note": "DLI Lesson 6 oral material 3. Native recording pending.",
+      "characters": [],
+      "lesson": "taishanese-dli-03",
+      "review": {
+        "status": "pending-native-speaker-review",
+        "pending": [
+          "vocabulary",
+          "characters",
+          "pronunciation"
+        ],
+        "reviewer": null
+      }
+    },
+    {
+      "id": "s:ts03-17",
+      "traditional": "該一間班房有冇先生呀？",
+      "simplified": "该一间班房有冇先生呀？",
+      "jyutping": "kw'oï yit-kaàn paàn-fòng* yiû-mò lhìng-saàng à?",
+      "gloss": "Is there a teacher in this classroom?",
+      "pos": "sentence",
+      "audio": "",
+      "note": "DLI Lesson 6 oral material 4. Native recording pending.",
+      "characters": [],
+      "lesson": "taishanese-dli-03",
+      "review": {
+        "status": "pending-native-speaker-review",
+        "pending": [
+          "vocabulary",
+          "characters",
+          "pronunciation"
+        ],
+        "reviewer": null
+      }
+    },
+    {
+      "id": "s:ts03-18",
+      "traditional": "冇，嚀一間班房冇先生。",
+      "simplified": "冇，咛一间班房冇先生。",
+      "jyutping": "mò, nìng yit-kaàn paàn-fòng* mò lhìng-saàng.",
+      "gloss": "No, that classroom has no teacher.",
+      "pos": "sentence",
+      "audio": "",
+      "note": "DLI Lesson 6 oral material 4. The romanised text answers mò (no); the character text appears to print 有 — follow the romanisation; confirm with the native speaker. Native recording pending.",
+      "characters": [],
+      "lesson": "taishanese-dli-03",
+      "review": {
+        "status": "pending-native-speaker-review",
+        "pending": [
+          "vocabulary",
+          "characters",
+          "pronunciation"
+        ],
+        "reviewer": null
+      }
+    },
+    {
+      "id": "s:ts03-19",
+      "traditional": "嚀一間屋有門嗎？",
+      "simplified": "咛一间屋有门吗？",
+      "jyutping": "nìng yit-kaàn uk yiû mòn mà?",
+      "gloss": "Does that house have a door?",
+      "pos": "sentence",
+      "audio": "",
+      "note": "DLI Lesson 6 oral material 9. Native recording pending.",
+      "characters": [],
+      "lesson": "taishanese-dli-03",
+      "review": {
+        "status": "pending-native-speaker-review",
+        "pending": [
+          "vocabulary",
+          "characters",
+          "pronunciation"
+        ],
+        "reviewer": null
+      }
+    },
+    {
+      "id": "s:ts03-20",
+      "traditional": "有，該一間屋有門。",
+      "simplified": "有，该一间屋有门。",
+      "jyutping": "yiû, kw'oï yit-kaàn uk yiû mòn.",
+      "gloss": "Yes, this house has a door.",
+      "pos": "sentence",
+      "audio": "",
+      "note": "DLI Lesson 6 oral material 9. Native recording pending.",
+      "characters": [],
+      "lesson": "taishanese-dli-03",
+      "review": {
+        "status": "pending-native-speaker-review",
+        "pending": [
+          "vocabulary",
+          "characters",
+          "pronunciation"
+        ],
+        "reviewer": null
+      }
+    },
+    {
+      "id": "s:ts03-21",
+      "traditional": "嚀一間班房有冇黑板呢？",
+      "simplified": "咛一间班房有冇黑板呢？",
+      "jyutping": "nìng yit-kaàn paàn-fòng* yiû-mò haak-paan ne?",
+      "gloss": "Does that classroom have a blackboard?",
+      "pos": "sentence",
+      "audio": "",
+      "note": "DLI Lesson 6 oral material 5. Native recording pending.",
+      "characters": [],
+      "lesson": "taishanese-dli-03",
+      "review": {
+        "status": "pending-native-speaker-review",
+        "pending": [
+          "vocabulary",
+          "characters",
+          "pronunciation"
+        ],
+        "reviewer": null
+      }
+    },
+    {
+      "id": "s:ts03-22",
+      "traditional": "有，該一間班房有黑板。",
+      "simplified": "有，该一间班房有黑板。",
+      "jyutping": "yiû, kw'oï yit-kaàn paàn-fòng* yiû haak-paan.",
+      "gloss": "Yes, this classroom has a blackboard.",
+      "pos": "sentence",
+      "audio": "",
+      "note": "DLI Lesson 6 oral material 5. Native recording pending.",
+      "characters": [],
+      "lesson": "taishanese-dli-03",
+      "review": {
+        "status": "pending-native-speaker-review",
+        "pending": [
+          "vocabulary",
+          "characters",
+          "pronunciation"
+        ],
+        "reviewer": null
+      }
+    },
+    {
+      "id": "s:ts03-23",
+      "traditional": "該一間屋有窗嗎？",
+      "simplified": "该一间屋有窗吗？",
+      "jyutping": "kw'oï yit-kaàn uk yiû t'òng mà?",
+      "gloss": "Does this house have windows?",
+      "pos": "sentence",
+      "audio": "",
+      "note": "DLI Lesson 6 oral material 8. Native recording pending.",
+      "characters": [],
+      "lesson": "taishanese-dli-03",
+      "review": {
+        "status": "pending-native-speaker-review",
+        "pending": [
+          "vocabulary",
+          "characters",
+          "pronunciation"
+        ],
+        "reviewer": null
+      }
+    },
+    {
+      "id": "s:ts03-24",
+      "traditional": "冇，嚀一間屋冇窗。",
+      "simplified": "冇，咛一间屋冇窗。",
+      "jyutping": "mò, nìng yit-kaàn uk mò t'òng.",
+      "gloss": "No, that house has no windows.",
+      "pos": "sentence",
+      "audio": "",
+      "note": "DLI Lesson 6 oral material 8. Native recording pending.",
+      "characters": [],
+      "lesson": "taishanese-dli-03",
+      "review": {
+        "status": "pending-native-speaker-review",
+        "pending": [
+          "vocabulary",
+          "characters",
+          "pronunciation"
+        ],
+        "reviewer": null
+      }
+    }
+  ],
+  "override": [],
+  "lessons": {
+    "taishanese-dli-01": {
+      "title": "Taishanese DLI sample — Greetings and classroom exchange (historical)",
+      "phrases": {}
+    },
+    "taishanese-dli-02": {
+      "title": "Seyip (Taishanese) — What is this?",
+      "phrases": {}
+    },
+    "taishanese-dli-03": {
+      "title": "Seyip (Taishanese) — School and classroom",
+      "phrases": {}
+    }
+  },
+  "stats": {
+    "words": 77,
+    "usedWords": 77,
+    "missingAudio": 56,
+    "lessons": 3
+  },
+  "reviewPolicy": "Every Seyip vocabulary item, character choice and romanisation is pending native-speaker review (GL-LANG-SEYIP-02). The jyutping field holds provisional DLI romanisation, not Jyutping."
+}

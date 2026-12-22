@@ -1,0 +1,65 @@
+;; GL-L3 spaced-repetition scheduler (SM-2, fixed-point).
+;;
+;; Policy lives in Glon. The host injects the current day number (now) and the
+;; learner's self-assessment (0=Again 1=Hard 2=Good 3=Easy); the scheduler is a
+;; pure function of (state, rating, now) and returns the new state.
+;;
+;; State is a 4-integer block [interval ease100 repetitions due]:
+;;   interval    days until next review (0 = relearn today)
+;;   ease100     ease factor x100 (default 250 = 2.50; min 130)
+;;   repetitions successful streak
+;;   due         absolute day number the item is next due
+;;
+;; SM-2 (SuperMemo 2) is simple, deterministic, public-domain; recommended
+;; initial policy (FSRS is more accurate but heavier / MIT; revisit later). No
+;; AI service, no clock inside Glon. Helpers are defined BEFORE sm2. Values are
+;; computed with `do [ ... ]` (a function call cannot be a bare set-word value).
+
+sm2-clamp-ease: func [e] [
+    either < e 130 [ 130 ] [ either > e 300 [ 300 ] [ e ] ]
+]
+sm2-max1: func [n] [ either < n 1 [ 1 ] [ n ] ]
+sm2-scale: func [interval ease100] [ / * interval ease100 100 ]
+sm2-scale13: func [interval ease100] [ / * * interval ease100 13 100 10 ]
+sm2-good: func [interval reps ease100] [
+    either = reps 0 [ 1 ] [ either = reps 1 [ 6 ] [ sm2-scale interval ease100 ] ]
+]
+sm2-easy: func [interval reps ease100] [
+    either = reps 0 [ 4 ] [ sm2-scale13 interval ease100 ]
+]
+sm2-hard: func [interval] [ sm2-max1 / * interval 12 10 ]
+sm2-dec: func [e] [ sm2-clamp-ease - e 20 ]
+sm2-hard-dec: func [e] [ sm2-clamp-ease - e 15 ]
+sm2-easy-inc: func [e] [ sm2-clamp-ease + e 15 ]
+;; due = now + max(1, interval)
+sm2-due: func [now ni] [ x: do [ sm2-max1 ni ] + now x ]
+
+;; sm2 state rating now -> [interval ease100 reps due]
+sm2: func [state rating now] [
+    interval: block-at state 0
+    ease100: block-at state 1
+    reps: block-at state 2
+    ni: 0
+    ne: ease100
+    nr: reps
+    either = rating 0 [
+        ni: 0
+        ne: do [ sm2-dec ease100 ]
+        nr: 0
+    ] [
+    either = rating 1 [
+        ni: do [ sm2-hard interval ]
+        ne: do [ sm2-hard-dec ease100 ]
+        nr: do [ + reps 1 ]
+    ] [
+    either = rating 2 [
+        ni: do [ sm2-good interval reps ease100 ]
+        nr: do [ + reps 1 ]
+    ] [
+        ni: do [ sm2-easy interval reps ease100 ]
+        ne: do [ sm2-easy-inc ease100 ]
+        nr: do [ + reps 1 ]
+    ]]]
+    nd: do [ sm2-due now ni ]
+    reduce [ni ne nr nd]
+]

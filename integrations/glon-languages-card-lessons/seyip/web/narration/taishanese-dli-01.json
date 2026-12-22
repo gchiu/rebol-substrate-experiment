@@ -1,0 +1,63 @@
+{
+  "schema": "glon-narration-plan",
+  "version": 1,
+  "lessonId": "taishanese-dli-01",
+  "bundleHash": "f5ea1d32",
+  "cards": [
+    {
+      "slide": 1,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "In this lesson you greet someone, ask how they are, and ask whether something is chalk.",
+          "audio": "nar-en-7596f6deb0"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "First learn the words. Listen, repeat, then say each word from its meaning.",
+          "audio": "nar-en-5f6366ffb1"
+        }
+      ]
+    },
+    {
+      "slide": 35,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Now put the words together into complete sentences, then listen to the questions.",
+          "audio": "nar-en-7fe6f9078e"
+        }
+      ]
+    },
+    {
+      "slide": 45,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "For a yes or no question, put not between two copies of the verb, like is, not, is.",
+          "audio": "nar-en-0bdfb5a407"
+        },
+        {
+          "lang": "en",
+          "text": "To answer yes, repeat the verb.",
+          "audio": "nar-en-577b3544b4"
+        }
+      ]
+    },
+    {
+      "slide": 49,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Role-play. Say each turn aloud, then reveal the answer to check.",
+          "audio": "nar-en-63b96cf804"
+        }
+      ]
+    }
+  ]
+}

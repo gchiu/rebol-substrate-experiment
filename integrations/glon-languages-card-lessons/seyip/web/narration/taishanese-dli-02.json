@@ -1,0 +1,58 @@
+{
+  "schema": "glon-narration-plan",
+  "version": 1,
+  "lessonId": "taishanese-dli-02",
+  "bundleHash": "4b1568a7",
+  "cards": [
+    {
+      "slide": 1,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "In this lesson you ask what things are, and name things in a classroom.",
+          "audio": "nar-en-39b5c90c56"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "First learn the words. Listen, repeat, then say each word from its meaning.",
+          "audio": "nar-en-5f6366ffb1"
+        }
+      ]
+    },
+    {
+      "slide": 29,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Now put the words together into complete sentences, then listen to the questions.",
+          "audio": "nar-en-7fe6f9078e"
+        }
+      ]
+    },
+    {
+      "slide": 39,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "The question word goes where the answer will go. Swap it for the thing you name.",
+          "audio": "nar-en-d6b8a2ee69"
+        }
+      ]
+    },
+    {
+      "slide": 45,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Role-play. Say each turn aloud, then reveal the answer to check.",
+          "audio": "nar-en-63b96cf804"
+        }
+      ]
+    }
+  ]
+}

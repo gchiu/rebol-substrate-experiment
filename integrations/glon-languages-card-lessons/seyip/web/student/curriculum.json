@@ -1,0 +1,47 @@
+{
+  "course": {
+    "id": "taishanese-dli-sample",
+    "title": "Seyip (Taishanese) — development preview",
+    "language": "Taishanese",
+    "targetLanguage": "yue"
+  },
+  "defaultUnitId": "unit-taishanese-dli",
+  "defaultMainUnitId": "main-taishanese",
+  "mainUnits": [
+    {
+      "id": "main-taishanese",
+      "number": 1,
+      "title": "Seyip (Taishanese) — first steps",
+      "status": "preview"
+    }
+  ],
+  "units": [
+    {
+      "id": "unit-taishanese-dli",
+      "mainUnitId": "main-taishanese",
+      "number": 1,
+      "title": "Greetings, classroom objects and school — based on DLI Lessons 4–6",
+      "status": "preview",
+      "lessons": [
+        {
+          "id": "taishanese-dli-01",
+          "title": "Greetings and classroom exchange",
+          "bundle": "taishanese-dli-01",
+          "label": "Lesson 1"
+        },
+        {
+          "id": "taishanese-dli-02",
+          "title": "What is this?",
+          "bundle": "taishanese-dli-02",
+          "label": "Lesson 2"
+        },
+        {
+          "id": "taishanese-dli-03",
+          "title": "School and classroom",
+          "bundle": "taishanese-dli-03",
+          "label": "Lesson 3"
+        }
+      ]
+    }
+  ]
+}

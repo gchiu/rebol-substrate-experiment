@@ -1,0 +1,76 @@
+no,lesson,kind,characters,dli_romanisation,english,file,existing_audio,review_note
+1,Lesson 1,word,早晨,to-sīn,Good morning.,w-ts-morning.wav,DLI clip ts-dli-l04-morning,Fixed morning greeting; authentic DLI Lesson 4 recording.
+2,Lesson 1,word,再見,toi-kièn,Goodbye; see you again.,w-ts-goodbye.wav,DLI clip ts-dli-l04-goodbye,Fixed farewell; authentic DLI Lesson 4 recording.
+3,Lesson 1,word,好,ho,good; fine; all right; OK,w-ts-good.wav,none,Audio gap: no clean citation-form DLI recording; in 好咧嗎？ ho carries a question-raised rising contour and inside 好好/你好嗎 it is continuous with adjacent syllables. Native-speaker recording needed; pronunciation verified from DLI Lesson 5 vocabulary (ho).
+4,Lesson 1,word,好好,ho ho,fine; good (reduplicated 好),w-ts-good-good.wav,DLI clip ts-dli-l05-fine,Authentic DLI Lesson 5 standalone reply 好好 (ho ho).
+5,Lesson 1,word,咧嗎,la-mà,final particle (as in 好咧嗎？),w-ts-la-ma.wav,DLI clip ts-dli-l05-la-ma,"Sentence-derived authentic DLI Lesson 5 clip from the repeat-after-me line Ho la mà?, cut at the clear l boundary after ho."
+6,Lesson 1,word,你,nī (nei),you,w-ts-you.wav,DLI clip ts-dli-l05-you,"Sentence-derived authentic DLI Lesson 5 clip from 好好，你呢？ (first dialogue pass), low-level nī cut before the nasal onset of ne."
+7,Lesson 1,word,呢,ne,final particle,w-ts-ne.wav,DLI clip ts-dli-l05-ne,"Sentence-derived authentic DLI Lesson 5 clip from 好好，你呢？, starting at the nasal onset of ne after nī."
+8,Lesson 1,word,嗎,mà,final particle; question particle,w-ts-ma.wav,none,"Audio gap: no clean isolated model. Phrase-final and rises in DLI Lesson 5 好咧嗎？, but flat around 160 Hz in Lesson 6 你好嗎？; question intonation changes its realization and it is attached to the preceding syllable. Native-speaker recording needed; pronunciation verified from DLI Lesson 6 vocabulary (mà)."
+9,Lesson 1,word,我,ngoi,I; me,w-ts-i.wav,none,Audio gap: no clean isolated model. In 我好好。 and 我好好，你呢？ the ngoi diphthong runs directly into following ho with no pause or low-energy boundary. Native-speaker recording needed; pronunciation verified from DLI Lesson 6 vocabulary (ngoi).
+10,Lesson 1,word,唔,m,not; cannot; negative prefix,w-ts-m.wav,none,"Audio gap: no clean isolated model. Bound syllabic nasal attached to the next syllable (m-soi, m-kol, m-haaí), with context-dependent pitch (~111 Hz in m-soi vs ~137 Hz in m-kol) and no independent release. Native-speaker recording needed; pronunciation verified from DLI Lesson 5 vocabulary (m)."
+11,Lesson 1,word,唔使,m-soi,need not; it is unnecessary,w-ts-m-soi.wav,DLI clip ts-dli-l06-m-soi,"Sentence-derived authentic DLI Lesson 6 clip from M-soi M-kol. (first listening pass), cut after the complete oi offglide before the following m-kol."
+12,Lesson 1,word,唔該,m-kol,thank you; excuse me; much obliged,w-ts-thank-you.wav,DLI clip ts-dli-l06-thank-you,Authentic DLI Lesson 6 dialogue 10 recording (corrected from printed dialogue; one m-kol).
+13,Lesson 1,word,該枝,kw'oï chī,this piece; this (with classifier chī for stick-like objects),w-ts-this-piece.wav,DLI clip ts-dli-l05-this-piece,"Sentence-derived authentic DLI Lesson 5 clip from the repeat-after-me dialogue 7 answer (kw'oï chī before m-haaí), cut after the clear kw'oï gap and at the chī-to-nasal boundary."
+14,Lesson 1,word,係,haaí,is; are; am,w-ts-is.wav,DLI clip ts-dli-l05-is,"Sentence-derived authentic DLI Lesson 5 clip from the repeat-after-me dialogue 2 answer Haaí, kw'oï chī haaí foon-pit., isolated by silence and the comma pause."
+15,Lesson 1,word,係唔係,haaí m-haaí,be or not be; is it? (A-唔-A question),w-ts-is-it.wav,none,Audio gap: no reliable isolated model. In the DLI Lesson 5 A-唔-A question the first haaí falls (~133–154 Hz) while the second haaí is raised (~184–195 Hz) and the chunk is attached to surrounding syllables. Native-speaker recording needed; form verified from DLI Lesson 5 printed dialogue (haaí m-haaí).
+16,Lesson 1,word,粉筆,foon-pit,chalk,w-ts-chalk.wav,DLI clip ts-dli-l05-chalk,"Sentence-derived authentic DLI Lesson 5 clip from the repeat-after-me dialogue 2 answer, starting in the clear valley after haaí and wrapping complete foon-pit."
+17,Lesson 1,sentence,好咧嗎？,ho la-ma?,How are you? / Are you well?,w-sent-how-l5.wav,DLI clip ts-dli-l05-how-are-you,Complete expression with authentic DLI recording; vocabulary-first preparation precedes this sentence.
+18,Lesson 1,sentence,好好，你呢？,"ho ho, ni ne?",I am fine; and you?,w-sent-fine-you.wav,DLI clip ts-dli-l05-fine-and-you,Complete expression with authentic DLI recording; vocabulary-first preparation precedes this sentence.
+19,Lesson 1,sentence,你好嗎？,ni ho ma?,How are you?,w-sent-how-l6.wav,DLI clip ts-dli-l06-how-are-you,Complete expression with authentic DLI recording; vocabulary-first preparation precedes this sentence.
+20,Lesson 1,sentence,我好好。,ngoi ho ho,I am fine.,w-sent-im-fine.wav,DLI clip ts-dli-l06-im-fine,Complete expression with authentic DLI recording; vocabulary-first preparation precedes this sentence.
+21,Lesson 1,sentence,唔使唔該,m-soi m-kol,You're welcome; there is no need for thanks.,w-sent-welcome.wav,DLI clip ts-dli-l06-youre-welcome,Complete expression with authentic DLI recording; vocabulary-first preparation precedes this sentence.
+22,Lesson 1,sentence,該枝係唔係粉筆？,kw'oï chī haaí m-haaí foon-pit?,Is this chalk?,w-sent-chalk-q.wav,DLI clip ts-dli-l05-chalk-question,Complete expression with authentic DLI recording; vocabulary-first preparation precedes this sentence.
+23,Lesson 1,sentence,係，該枝係粉筆。,"haaí, kw'oï chī haaí foon-pit.","Yes, this is chalk.",w-sent-chalk-a.wav,DLI clip ts-dli-l05-chalk-answer,Complete expression with authentic DLI recording; vocabulary-first preparation precedes this sentence.
+24,Lesson 1,sentence,好好。,ho ho,I am fine; good.,w-sent-fine.wav,DLI clip ts-dli-l05-fine,Complete expression with authentic DLI recording; vocabulary-first preparation precedes this sentence.
+25,Lesson 2,word,該乃,kw'oï-naai,this; these,w-ts-this.wav,none,"DLI Lesson 4 vocabulary 2. The DLI text writes both syllables with a mouth radical (口+該, 口+乃); shown here without it. Characters provisional. Native recording pending."
+26,Lesson 2,word,嚀乃,nìng-naai,that; those,w-ts-that.wav,none,DLI Lesson 4 vocabulary 5 (嚀 = 口+寧; the second syllable is printed 口+乃). Characters provisional. Native recording pending.
+27,Lesson 2,word,乃乃,naaì-naai,which?,w-ts-which.wav,none,DLI Lesson 4 vocabulary 6 ('which? every'); the second syllable is printed 口+乃. Characters provisional. Native recording pending.
+28,Lesson 2,word,乜野,mot-yé,what?,w-ts-what.wav,none,DLI Lesson 4 oral material (vocabulary 4 lists mot alone). Tone of the second syllable unconfirmed. Native recording pending.
+29,Lesson 2,word,書,sì,book,w-ts-book.wav,none,DLI Lesson 4 vocabulary 10. Native recording pending.
+30,Lesson 2,word,筆,pit,pen,w-ts-pen.wav,none,DLI Lesson 4 vocabulary 11. Native recording pending.
+31,Lesson 2,word,簿,poô*,notebook; exercise book,w-ts-notebook.wav,none,DLI Lesson 4 vocabulary 12; the DLI text prints 部. Character provisional. Native recording pending.
+32,Lesson 2,word,椅,ì,chair,w-ts-chair.wav,none,DLI Lesson 4 vocabulary 13. Native recording pending.
+33,Lesson 2,word,紙,chi,paper,w-ts-paper.wav,none,DLI Lesson 4 vocabulary 14. Native recording pending.
+34,Lesson 2,word,枱,hoì*,table; desk,w-ts-table.wav,none,DLI Lesson 4 vocabulary 15; the DLI text prints 抬. Character provisional. Native recording pending.
+35,Lesson 2,word,畫報,wâ-pô*,magazine,w-ts-magazine.wav,none,DLI Lesson 4 vocabulary 16. Native recording pending.
+36,Lesson 2,word,聽早,hìng-to,tomorrow,w-ts-tomorrow.wav,none,DLI Lesson 5 vocabulary 15. Native recording pending.
+37,Lesson 2,word,見,kièn,to see,w-ts-see.wav,none,DLI Lesson 5 vocabulary 16 (variant kìng). Native recording pending.
+38,Lesson 2,sentence,該乃係乜野？,kw'oï-naai haaí mot-yé?,What is this?,s-ts02-01.wav,none,DLI Lesson 4 oral material 2. Native recording pending.
+39,Lesson 2,sentence,該乃係書。,kw'oï-naai haaí sì.,This is a book.,s-ts02-02.wav,none,DLI Lesson 4 oral material 2. Native recording pending.
+40,Lesson 2,sentence,嚀乃係乜野？,nìng-naai haaí mot-yé?,What is that?,s-ts02-03.wav,none,DLI Lesson 4 oral material 3. Native recording pending.
+41,Lesson 2,sentence,嚀乃係筆。,nìng-naai haaí pit.,That is a pen.,s-ts02-04.wav,none,DLI Lesson 4 oral material 3. Native recording pending.
+42,Lesson 2,sentence,乃乃係紙？,naaì-naai haaí chi?,Which one is the paper?,s-ts02-05.wav,none,DLI Lesson 4 oral material 6. Native recording pending.
+43,Lesson 2,sentence,嚀乃係紙。,nìng-naai haaí chi.,That one is the paper.,s-ts02-06.wav,none,DLI Lesson 4 oral material 6. Native recording pending.
+44,Lesson 2,sentence,聽早見。,hìng-to kièn.,See you tomorrow.,s-ts02-07.wav,none,DLI Lesson 5 oral material 10. Native recording pending.
+45,Lesson 2,sentence,該乃係椅。,kw'oï-naai haaí ì.,This is a chair.,s-ts02-08.wav,none,DLI Lesson 4 oral material 5. Native recording pending.
+46,Lesson 2,sentence,嚀乃係簿。,nìng-naai haaí poô*.,That is a notebook.,s-ts02-09.wav,none,DLI Lesson 4 oral material 4. Native recording pending.
+47,Lesson 2,sentence,乃乃係枱？,naaì-naai haaí hoì*?,Which one is the table?,s-ts02-10.wav,none,DLI Lesson 4 oral material 7. Native recording pending.
+48,Lesson 2,sentence,該乃係枱。,kw'oï-naai haaí hoì*.,This is the table.,s-ts02-11.wav,none,DLI Lesson 4 oral material 7. Native recording pending.
+49,Lesson 2,sentence,該乃係畫報。,kw'oï-naai haaí wâ-pô*.,This is a magazine.,s-ts02-12.wav,none,Adapted from DLI Lesson 4 oral material 9 (plural there); the singular is not in the DLI text. Native recording pending.
+50,Lesson 3,word,該一間,kw'oï yit-kaàn,this one (a building or room),w-ts-this-room.wav,none,DLI Lesson 6 oral material; 間 kaàn is the measure word for buildings and rooms (vocabulary 3). Native recording pending.
+51,Lesson 3,word,嚀一間,nìng yit-kaàn,that one (a building or room),w-ts-that-room.wav,none,DLI Lesson 6 oral material. Native recording pending.
+52,Lesson 3,word,學校,hôk-haaû,school,w-ts-school.wav,none,DLI Lesson 6 vocabulary 4. Native recording pending.
+53,Lesson 3,word,班房,paàn-fòng*,classroom,w-ts-classroom.wav,none,DLI Lesson 6 vocabulary 5. Native recording pending.
+54,Lesson 3,word,先生,lhìng-saàng,teacher; Mr.; sir,w-ts-teacher.wav,none,DLI Lesson 6 vocabulary 6. Native recording pending.
+55,Lesson 3,word,學生,hôk-saàng,student,w-ts-student.wav,none,DLI Lesson 6 vocabulary 7. Native recording pending.
+56,Lesson 3,word,黑板,haak-paan,blackboard,w-ts-blackboard.wav,none,DLI Lesson 6 vocabulary 8. Native recording pending.
+57,Lesson 3,word,屋,uk,house; home,w-ts-house.wav,none,DLI Lesson 6 vocabulary 11. Native recording pending.
+58,Lesson 3,word,窗,t'òng,window,w-ts-window.wav,none,DLI Lesson 6 vocabulary 10. Native recording pending.
+59,Lesson 3,word,門,mòn,door,w-ts-door.wav,none,DLI Lesson 6 vocabulary 12. Native recording pending.
+60,Lesson 3,word,有,yiû,to have; there is,w-ts-have.wav,none,DLI Lesson 6 vocabulary 13. Native recording pending.
+61,Lesson 3,word,冇,mò,to have not; there isn't,w-ts-have-not.wav,none,DLI Lesson 6 vocabulary 14. Native recording pending.
+62,Lesson 3,word,有冇,yiû-mò,have or not? (yes-or-no question),w-ts-have-or-not.wav,none,DLI Lesson 6 oral material 4 (yiû-mò). Native recording pending.
+63,Lesson 3,word,呀,à,final particle (soft question),w-ts-a.wav,none,DLI Lesson 6 vocabulary 17. Native recording pending.
+64,Lesson 3,sentence,該一間係唔係學校？,kw'oï yit-kaàn haaí m-haaí hôk-haaû?,Is this one a school?,s-ts03-13.wav,none,DLI Lesson 6 oral material 2. Native recording pending.
+65,Lesson 3,sentence,係，該一間係學校。,"haaí, kw'oï yit-kaàn haaí hôk-haaû.","Yes, this one is a school.",s-ts03-14.wav,none,DLI Lesson 6 oral material 2. Native recording pending.
+66,Lesson 3,sentence,嚀一間學校有冇班房呀？,nìng yit-kaàn hôk-haaû yiû mò paàn-fòng* à?,Does that school have classrooms?,s-ts03-15.wav,none,DLI Lesson 6 oral material 3. Native recording pending.
+67,Lesson 3,sentence,有，嚀一間學校有班房。,"yiû, nìng yit-kaàn hôk-haaû yiû paàn-fòng*.","Yes, that school has classrooms.",s-ts03-16.wav,none,DLI Lesson 6 oral material 3. Native recording pending.
+68,Lesson 3,sentence,該一間班房有冇先生呀？,kw'oï yit-kaàn paàn-fòng* yiû-mò lhìng-saàng à?,Is there a teacher in this classroom?,s-ts03-17.wav,none,DLI Lesson 6 oral material 4. Native recording pending.
+69,Lesson 3,sentence,冇，嚀一間班房冇先生。,"mò, nìng yit-kaàn paàn-fòng* mò lhìng-saàng.","No, that classroom has no teacher.",s-ts03-18.wav,none,DLI Lesson 6 oral material 4. The romanised text answers mò (no); the character text appears to print 有 — follow the romanisation; confirm with the native speaker. Native recording pending.
+70,Lesson 3,sentence,嚀一間屋有門嗎？,nìng yit-kaàn uk yiû mòn mà?,Does that house have a door?,s-ts03-19.wav,none,DLI Lesson 6 oral material 9. Native recording pending.
+71,Lesson 3,sentence,有，該一間屋有門。,"yiû, kw'oï yit-kaàn uk yiû mòn.","Yes, this house has a door.",s-ts03-20.wav,none,DLI Lesson 6 oral material 9. Native recording pending.
+72,Lesson 3,sentence,嚀一間班房有冇黑板呢？,nìng yit-kaàn paàn-fòng* yiû-mò haak-paan ne?,Does that classroom have a blackboard?,s-ts03-21.wav,none,DLI Lesson 6 oral material 5. Native recording pending.
+73,Lesson 3,sentence,有，該一間班房有黑板。,"yiû, kw'oï yit-kaàn paàn-fòng* yiû haak-paan.","Yes, this classroom has a blackboard.",s-ts03-22.wav,none,DLI Lesson 6 oral material 5. Native recording pending.
+74,Lesson 3,sentence,該一間屋有窗嗎？,kw'oï yit-kaàn uk yiû t'òng mà?,Does this house have windows?,s-ts03-23.wav,none,DLI Lesson 6 oral material 8. Native recording pending.
+75,Lesson 3,sentence,冇，嚀一間屋冇窗。,"mò, nìng yit-kaàn uk mò t'òng.","No, that house has no windows.",s-ts03-24.wav,none,DLI Lesson 6 oral material 8. Native recording pending.

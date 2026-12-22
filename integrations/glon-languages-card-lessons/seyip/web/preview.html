@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Taishanese — Historical DLI evaluation sample</title>
+<link rel="stylesheet" href="style.css?v=20261223-seyip-02">
+<style>
+  .dli-banner{margin:0;padding:.55rem 1rem;background:#fff2cf;border-bottom:1px solid #edd9a2;color:#3a2c0a;font:600 .82rem/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center}
+  .dli-banner a{color:#1b4fa8}
+</style>
+</head>
+<body class="lesson-page">
+<div class="dli-banner">Seyip (Taishanese) development preview · words, characters and pronunciation pending native-speaker review · <a href="evaluation/">About this course</a></div>
+<header class="topbar lesson-topbar">
+  <button id="exit-btn" class="icon-btn" aria-label="Exit lesson">✕</button>
+  <div class="lesson-center"><div class="lesson-id" id="lesson-id">Taishanese DLI sample</div><div class="lesson-sub" id="lesson-sub">Historical DLI Taishanese · locality unconfirmed</div></div>
+  <div class="top-actions">
+    <button id="navigator-btn" class="icon-btn" aria-label="Cards" hidden>▦</button>
+    <button id="settings-btn" class="icon-btn" aria-label="Settings" aria-expanded="false">⚙</button>
+  </div>
+  <div class="settings-popover" id="settings" hidden>
+    <h3>Settings</h3>
+    <label>Display
+      <select id="mode">
+        <option value="jyutping">Chinese + reading</option>
+        <option value="ordinary">Chinese only</option>
+        <option value="annotated">Annotated</option>
+        <option value="natural">Natural</option>
+      </select>
+    </label>
+    <label><span>Romanisation</span><input type="checkbox" id="toggle-jyutping" checked></label>
+    <label><span>English</span><input type="checkbox" id="toggle-english" checked></label>
+    <div class="settings-row">
+      <span>Text size</span>
+      <button class="btn small" id="size-dec">A-</button><button class="btn small" id="size-inc">A+</button>
+    </div>
+    <label>Speed
+      <select id="speed">
+        <option value="1" selected>1×</option>
+        <option value="0.75">0.75×</option>
+        <option value="0.5">0.5×</option>
+      </select>
+    </label>
+    <label>Script
+      <select id="script">
+        <option value="traditional">Traditional</option>
+      </select>
+    </label>
+    <label><span>English narration</span><input type="checkbox" id="narrate-instruction-toggle"></label>
+    <label><span>Target-language narration</span><input type="checkbox" id="narrate-target-toggle"></label>
+    <label><span>Target-language answers</span><input type="checkbox" id="answer-autoplay-toggle" checked></label>
+    <p class="fine">Audio settings never hide written text.</p>
+    <label><span>Auto-play audio without narration</span><input type="checkbox" id="autoplay-toggle"></label>
+    <label><span>Mute audio</span><input type="checkbox" id="mute-toggle"></label>
+    <label><span>Dark mode</span><input type="checkbox" id="theme-toggle"></label>
+    <button id="settings-done" class="btn primary settings-done">Done</button>
+  </div>
+</header>
+<div class="thin-progress"><div id="thin-progress-fill"></div></div>
+<div id="goals-screen" class="goals-screen hidden"></div>
+<main id="glon-root" class="stage lesson-root" data-glon-id="1" aria-live="polite"></main>
+<aside id="slide-drawer" class="slide-drawer hidden" aria-label="Cards" aria-hidden="true">
+  <div class="drawer-head"><span>Cards</span><button id="drawer-close" class="icon-btn" aria-label="Close card navigator">✕</button></div>
+  <div id="slide-list"></div>
+</aside>
+<div id="drawer-backdrop" class="drawer-backdrop hidden"></div>
+<footer class="bottom-bar"><div class="status" id="status">Loading lesson…</div></footer>
+<script>
+// Standalone sample using the existing player assets from the parent experimental
+// preview tree. No player/runtime code is changed; only this sample's data paths
+// and a namespaced storage prefix are supplied.
+window.__GLON_ASSET_BASE__ = "";
+window.__GLON_AUDIO_MANIFEST__ = "audio/manifest.json";
+window.__GLON_LEXICON__ = "lexicon.json";
+window.__GLON_BUNDLE_URL__ = "lesson.glon";
+window.__GLON_BUILD__ = "20261223-seyip-02";
+(function () {
+  var m = location.pathname.match(/^\/experimental\/[^/]+\/[^/]+\//) || location.pathname.match(/^\/experimental\/[^/]+\//);
+  var scope = m ? m[0] : "/";
+  var tag = scope === "/" ? "taishanese-01" : scope.replace(/^\/|\/$/g, "").replace(/[^A-Za-z0-9._-]+/g, "_");
+  window.__GLON_STORAGE_PREFIX__ = "glon-scope:" + tag + ":";
+})();
+(function () {
+  if (typeof Storage === "undefined" || window.__GLON_STORAGE_PREFIX_INSTALLED__) return;
+  window.__GLON_STORAGE_PREFIX_INSTALLED__ = true;
+  var prefix = window.__GLON_STORAGE_PREFIX__;
+  var proto = Storage.prototype;
+  var getItem = proto.getItem, setItem = proto.setItem, removeItem = proto.removeItem;
+  var clear = proto.clear, key = proto.key;
+  proto.getItem = function (k) { return getItem.call(this, prefix + String(k)); };
+  proto.setItem = function (k, v) { return setItem.call(this, prefix + String(k), v); };
+  proto.removeItem = function (k) { return removeItem.call(this, prefix + String(k)); };
+  proto.clear = function () {
+    var doomed = [];
+    for (var i = 0; i < this.length; i++) {
+      var name = key.call(this, i);
+      if (name && name.indexOf(prefix) === 0) doomed.push(name);
+    }
+    for (var j = 0; j < doomed.length; j++) removeItem.call(this, doomed[j]);
+  };
+})();
+window.glonVer = function (u) {
+  if (!u || typeof u !== "string") return u;
+  if (u.indexOf("data:") === 0 || u.indexOf("blob:") === 0) return u;
+  if (u.indexOf("?") >= 0 || u.indexOf("#") >= 0) return u;
+  return u + "?v=" + window.__GLON_BUILD__;
+};
+</script>
+<script src="host.js?v=20261223-seyip-02"></script>
+</body>
+</html>

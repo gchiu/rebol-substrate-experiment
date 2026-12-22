@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Glon Languages — Seyip (Taishanese) preview</title>
+<link rel="stylesheet" href="style.css?v=20261223-seyip-02">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="mark">台</span> Seyip (Taishanese) · Preview</div>
+  <div class="top-actions">
+    <div class="tabs">
+      <button id="tab-learn" class="tab active">LEARN</button>
+      <button id="tab-review" class="tab">REVIEW</button>
+      <a class="tab tutorial-access" href="tutorial.html" title="Open the student getting-started tutorial">TUTORIAL</a>
+    </div>
+  </div>
+</header>
+
+<main id="learn-view" class="pathway">
+  <aside class="rail">
+    <h1>Learn</h1>
+    <button id="continue-btn" class="resume"><span>▶</span> Continue learning</button>
+    <label class="track-picker fine">Lesson track
+      <select id="track-select" aria-label="Lesson track">
+        <option value="normal">Normal — learn every new word</option>
+        <option value="fast">Fast — skip familiar words</option>
+      </select>
+    </label>
+    <div class="review-box">
+      <div class="review-row"><div class="due" id="due-count">0</div><div class="fine">Cards due for Review.</div><button id="review-btn" class="btn small">Start</button></div>
+    </div>
+    <h2>Main Units</h2>
+    <ul id="unit-list" class="unit-list"></ul>
+    <div class="profile-box">
+      <h2>Learner</h2>
+      <select id="profile-select" aria-label="Learner profile"></select>
+      <div class="profile-actions">
+        <button id="new-profile" class="btn small">New</button>
+        <button id="export-btn" class="btn small">Export</button>
+        <button id="import-btn" class="btn small">Import</button>
+        <input type="file" id="import-file" accept=".json" hidden>
+      </div>
+    </div>
+  </aside>
+  <section id="main-panel" class="path-main"></section>
+</main>
+
+<section id="review-view" class="review-page hidden">
+  <div class="fine">Cantonese / Review</div>
+  <div class="review-head">
+    <div><h1>Daily Review</h1><p class="fine">Spaced review from lessons you have studied. Review is separate from lesson progression.</p></div>
+    <button id="review-back" class="btn">← Pathway</button>
+  </div>
+  <div class="review-box wide">
+    <div class="review-row"><div class="due" id="due-count-review">0</div><div class="fine">Cards due for Review.</div><button id="review-start" class="btn primary">Start review</button></div>
+  </div>
+  <div id="review-area"></div>
+  <p class="note">Voice comparison is not part of this build; only available review controls are shown.</p>
+</section>
+
+<footer class="statusbar"><span id="status">Ready</span></footer>
+
+<div id="lesson-stage" class="lesson-stage hidden">
+  <div id="lesson-loading" class="lesson-loading">
+    <div class="spinner"></div>
+    <div class="row-title" id="lesson-loading-title">Loading lesson…</div>
+    <p class="fine">First open can take a few seconds while the lesson player loads.</p>
+    <button id="lesson-cancel" class="btn">Cancel</button>
+  </div>
+  <iframe id="lesson-frame" class="lesson-frame" title="Lesson player"></iframe>
+  <div id="lesson-track-switch" class="lesson-track-switch hidden" role="group" aria-label="Lesson track switch">
+    <span class="track-switch-label">Track</span>
+    <button type="button" class="track-switch-btn" data-track="normal" aria-pressed="false" title="Normal: learn every new word">Normal · all words</button>
+    <button type="button" class="track-switch-btn" data-track="fast" aria-pressed="false" title="Fast: skip familiar vocabulary">Fast · skip familiar</button>
+  </div>
+</div>
+
+<div id="unit-goals" class="modal-backdrop hidden">
+  <div class="modal card">
+    <div class="modal-head"><h3 id="unit-goals-title">Unit goals</h3><button id="unit-goals-close" class="icon-btn">✕</button></div>
+    <div id="unit-goals-body"></div>
+  </div>
+</div>
+
+<script src="../version.js?v=20261223-seyip-02"></script>
+<script src="../register-sw.js?v=20261223-seyip-02"></script>
+<script src="learner.js"></script>
+<script src="scheduler.js"></script>
+<script src="app.js?v=20261223-seyip-02"></script>
+</body>
+</html>
