@@ -116,8 +116,10 @@ These items come from GL-FV1 §14.2–14.3. They are small, and they make the la
 - item 4: unchanged.
 
 All review findings are in `review/REVIEW-RESPONSE.md`. DeepSeek confirmed the response (`11be58d9`); Graham
-authorised Phase 3, which is reported in `GL-FV2-phase3-report.md` (2026-12-22, provisional). Phase 4 is proposed
-in `GL-FV2-phase4-proposal.md` and awaits authorisation.
+authorised Phase 3, which is reported in `GL-FV2-phase3-report.md` (2026-12-22, provisional). Phase 3 was accepted. The Phase 4
+zero-cost pilot (`GL-FV2-phase4-proposal.md`, rev. 3) was authorised and run on 2026-12-22. Results are in
+`GL-FV2-phase4-pilot-report.md`: the pilot does not support the contract-benefit hypothesis, and the gate for a
+larger experiment is not met.
 
 ## 5. Phase 3: scaling in composition depth and program size (the main experiment)
 

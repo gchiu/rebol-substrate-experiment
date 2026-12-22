@@ -15,8 +15,10 @@ findings are answered in `review/REVIEW-RESPONSE.md` (GL-FV2-R), pending DeepSee
 | `CHECKING-TERMS.md` | What kernel check, official kernel replay, second kernel implementation, genuinely independent checking and statement review each mean |
 | `GL-FV2-plan.md` | The GL-FV2 plan: Phases 0–3 are done (Phase 3 provisional); Phase 4 needs separate authorisation |
 | `GL-FV2-phase3-report.md` | Phase 3 (provisional): compositional scaling over depth 1–16 and fan-out 1–4; contract proof cost constant in depth, expansion capped at 65 steps; one-time vs reuse costs |
-| `GL-FV2-phase4-proposal.md` | Phase 4 pilot design rev. 3, frozen candidate v1 (not executed): 8 reasoning and 7 code-generation items, contracts vs source, Claude via subscription and DeepSeek off-peak (cap US$1), fixed scoring and stopping rules |
-| `phase4-pilot/` | Phase 4 pilot materials: item builder, scorer, run scripts (not run), fixed legend and semantics text, `frozen/` items and prompts, `FREEZE.sha256` |
+| `GL-FV2-phase4-proposal.md` | Phase 4 pilot design rev. 3, frozen candidate v1 (executed 2026-12-22; see the pilot report): 8 reasoning and 7 code-generation items, contracts vs source, Claude via subscription and DeepSeek off-peak (cap US$1), fixed scoring and stopping rules |
+| `GL-FV2-phase4-pilot-report.md` | Phase 4 pilot results: both models 58/60; contracts gave no accuracy gain and cost the same or more tokens (DeepSeek generation 3–5× more); gate not met; CLAMP wording defect reported; actual new spend $0 (DeepSeek $0.118 from the prepaid balance) |
+| `evidence/fv2-p4/` | Phase 4 raw replies, usage, timings, frozen-scorer scores, balance records |
+| `phase4-pilot/` | Phase 4 pilot materials: item builder, scorer, run scripts, fixed legend and semantics text, `frozen/` items and prompts, `FREEZE.sha256` |
 | `GL-FV2-phase0-report.md` | Phase 0: determinism, every primitive and HOST contract, exact SWAP, >R/R> inverses, general CALL/EXIT, non-vacuity, official kernel replay and a second kernel (partial independence) |
 | `GL-FV2-phase12-report.md` | Phases 1–2 (provisional, pending independent statement review): MAX, MIN, ABS, CLAMP, SUM, a loop calling SQ, output traces, faults, witnesses, expansion comparison and measurements |
 | `review/` | The package for independent statement review: guide, every theorem statement verbatim, the extraction script, and `REVIEW-RESPONSE.md` (GL-FV2-R: every finding and question, with resolution and evidence) |
