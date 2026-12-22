@@ -72,6 +72,7 @@
     <a class="primary" href="../grammar/">Grammar &amp; Diagrams</a>
     <a href="spec.md">Specification</a>
     <a href="evaluation.md">Evaluation</a>
+    <a href="iteration.md">Iteration</a>
     <a href="host-abi.md">Host ABI</a>
     <a href="verification.md">Verification</a>
     <a href="ai-authoring.md">AI guide</a>
@@ -127,6 +128,7 @@
       <tr><td>Functions</td><td>Lexical closures. Literal bodies capture their own scope; computed bodies keep their origin. A bare dependent block may not escape its activation.</td></tr>
       <tr><td>Failures</td><td><code>SIN!</code> is a value; <code>raise</code> propagates; <code>judge</code> catches. Machine fail-stops cannot be judged.</td></tr>
       <tr><td>Strings</td><td>Immutable byte sequences. Content equality is <code>s/=</code> or <code>str-eq</code>; <code>=</code> is identity.</td></tr>
+      <tr><td>Iteration</td><td>No loop syntax. Alpha iterates by recursion (no tail-call elimination; depth bounded by the return stack). Native development builds may add the optional constant-depth <code>loop/while</code>, <code>loop/repeat</code> and <code>loop/range</code>. <a href="iteration.md">Iteration in Glon</a>.</td></tr>
       <tr><td>Tasks</td><td>Cooperative, deterministic library tasks: <code>spawn</code>, <code>yield</code>, <code>run-tasks</code>. No pre-emption.</td></tr>
       <tr><td>Limits</td><td>64K reference machine, 7,232-cell managed heap, 256 global bindings, 16 per function, ~84 nested calls. Capacities are implementation limits, not semantics.</td></tr>
     </tbody>
@@ -143,6 +145,7 @@
         <li><a href="spec.md">Language specification</a> &mdash; complete descriptive reference</li>
         <li><a href="syntax-diagrams.md">Syntax diagrams</a> &mdash; verified EBNF and notes</li>
         <li><a href="evaluation.md">Evaluation model</a> &mdash; execution diagrams</li>
+        <li><a href="iteration.md">Iteration</a> &mdash; recursion, loop words, stack behaviour and limits</li>
       </ul>
     </div>
     <div class="card">

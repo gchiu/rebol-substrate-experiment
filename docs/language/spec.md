@@ -568,6 +568,20 @@ invoke <closure-producing-expression>
 
 `case` and `parse` are ordinary Glon libraries, not natives. See §5.
 
+**Iteration.** Glon has no loop syntax and no iteration natives.
+- **Alpha.** Iteration is recursion through `func` and `either`. Each level is
+  one activation, with no tail-call elimination. Depth is bounded by the
+  return stack (§7.3), and exhaustion is a machine fail-stop.
+- **Development line.** Native builds there can add optional library loop
+  words, which are not part of the Alpha language:
+  - `loop/while`, `loop/repeat` and `loop/range`, from `modules/loop.glon`
+    (`MODULES=loop`). They run at constant return-stack depth.
+  - `loop/for`, `loop/collect` and `loop/until`, from `list.glon`.
+
+[Iteration in Glon](iteration.md) documents each construct, with examples,
+termination, nesting, closures, the escape law, stack behaviour and
+limitations.
+
 ---
 
 ## 4. Core vocabulary
@@ -962,7 +976,9 @@ Portable language semantics end at the host operations described in
 
 - infix operators or operator precedence;
 - parentheses or comma-separated argument lists;
-- `switch`, `each`/`foreach`, `while`, `repeat`, `loop`;
+- `switch`, `each`/`foreach`, `while`, `repeat`, `loop` (recursion is the
+  Alpha iteration; see [Iteration in Glon](iteration.md) for the optional
+  library loop words of the development line);
 - Rebol-style inline-condition `case` or `case/all`;
 - full Rebol PARSE, string PARSE, PARSE actions, captures or `into`;
 - a general `type?` in ordinary sessions;
