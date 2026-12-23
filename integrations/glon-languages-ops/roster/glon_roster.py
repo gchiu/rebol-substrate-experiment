@@ -14,8 +14,10 @@ ROSTER.csv columns (header row required):
   username     optional; generated from the name when empty
   mandarin     optional: y = also give Mandarin supplementary access
 
-apply never changes an existing account: a username that already exists is
-reported and skipped (rerunning apply is safe). Every new account gets a
+apply never changes an existing account: a given username that exists, or
+(for generated usernames) an active account with the same name in the same
+class, is reported and skipped, so rerunning apply is safe. Two roster rows
+with the same name and class need explicit usernames. Every new account gets a
 temporary password that must be changed at first sign-in. Passwords appear
 only in DIR/login-slips.html (owner-only file, for printing); the result CSV
 has no passwords.
@@ -70,15 +72,18 @@ def read_roster(path):
 
 
 def existing_usernames(t):
-    names, page = set(), 1
+    """Usernames of every account, and (name, class) -> username for active ones."""
+    names, people, page = set(), {}, 1
     while True:
         st, d, _ = t.t("GET", f"/api/teacher/students?status=all&per_page=100&page={page}")
         if st != 200:
             raise SystemExit(f"cannot list students: HTTP {st}")
         for s in (d or {}).get("students", []):
             names.add(s.get("username", "").lower())
+            if s.get("status") == "active":
+                people.setdefault(((s.get("display_name") or "").strip().lower(), s.get("class_name") or ""), []).append(s["username"])
         if page >= (d or {}).get("pages", 1):
-            return names
+            return names, people
         page += 1
 
 
@@ -89,9 +94,15 @@ def classes(t):
     return {c["name"]: c for c in (d or {}).get("classes", [])}
 
 
-def assign_usernames(rows, taken):
+def assign_usernames(rows, taken, people):
     errors = []
     used = set()
+    seen = {}
+    for r in rows:
+        key = ((r["given"] + " " + r["family"]).strip().lower(), r["class"])
+        if not r["username"] and key in seen:
+            errors.append(f"line {r['line']}: same name and class as line {seen[key]}; give both a username")
+        seen.setdefault(key, r["line"])
     for r in rows:
         if r["username"]:
             if not USER_RE.match(r["username"]):
@@ -100,6 +111,12 @@ def assign_usernames(rows, taken):
                 errors.append(f"line {r['line']}: username {r['username']!r} appears twice")
             used.add(r["username"])
             r["exists"] = r["username"] in taken
+            continue
+        key = ((r["given"] + " " + r["family"]).strip().lower(), r["class"])
+        match = people.get(key, [])
+        if len(match) == 1:          # rerun: this person already has an account in this class
+            r["username"], r["exists"] = match[0], True
+            used.add(match[0])
             continue
         base = (ascii_slug(r["given"])[:12] + ascii_slug(r["family"])[:1]) or "student"
         base = base if base[0].isalpha() else "s" + base
@@ -154,8 +171,8 @@ def set_temp_password(t, username, pw):
 def cmd_check(path, apply_out=None):
     rows, by_class, errors = read_roster(path)
     t = glc.Teacher(timeout=60)
-    taken = existing_usernames(t)
-    errors += assign_usernames(rows, taken)
+    taken, people = existing_usernames(t)
+    errors += assign_usernames(rows, taken, people)
     have = classes(t)
     print(f"{len(rows)} students in {len(by_class)} classes")
     for name, ed in by_class.items():
@@ -218,11 +235,13 @@ def cmd_apply(path, out):
     stamp = __import__("time").strftime("%Y%m%dT%H%M%SZ", __import__("time").gmtime())
     if slips:
         write_private(os.path.join(out, f"login-slips-{stamp}.html"), slips_html(slips, "Glon Languages login slips"))
-    with open(os.path.join(out, f"roster-result-{stamp}.csv"), "w", newline="", encoding="utf-8") as f:
-        w = csv.writer(f)
-        w.writerow(["username", "name", "class", "result"])
-        w.writerows(result)
-    print(f"created {len(slips)} accounts, {failures} failures; slips: {out}/login-slips-{stamp}.html")
+    import io
+    buf = io.StringIO()
+    w = csv.writer(buf)
+    w.writerow(["username", "name", "class", "result"])
+    w.writerows(result)
+    write_private(os.path.join(out, f"roster-result-{stamp}.csv"), buf.getvalue())   # names: owner-only
+    print(f"created {len(slips)} accounts, {failures} failures" + (f"; slips: {out}/login-slips-{stamp}.html" if slips else "; no slips (nothing new)"))
     print("ROSTER_APPLY_OK" if not failures else "ROSTER_APPLY_INCOMPLETE")
     return 0 if not failures else 1
 
@@ -258,7 +277,7 @@ def cmd_reset(username, out):
 def cmd_list():
     t = glc.Teacher(timeout=60)
     for name, c in sorted(classes(t).items()):
-        print(f"class {c.get('id')}: {name!r} {c.get('course_id')} {c.get('status', '')} students={c.get('students', c.get('student_count', '?'))}")
+        print(f"class {c.get('id')}: {name!r} {c.get('course_id')} {c.get('status', '')}")
     return 0
 
 

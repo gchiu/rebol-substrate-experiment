@@ -1,0 +1,240 @@
+{
+ "run_id": "fb07",
+ "duration_min": 65.3,
+ "aborted": null,
+ "students": 30,
+ "second_devices": 6,
+ "classes": [
+  14,
+  15,
+  16
+ ],
+ "requests": 27262,
+ "throughput_rps": 6.96,
+ "acknowledged_saves": 22307,
+ "saves_per_s": 5.69,
+ "latency": {
+  "/api/account/password": {
+   "n": 30,
+   "p50": 0.431,
+   "p95": 1.03,
+   "p99": 1.084,
+   "max": 1.084
+  },
+  "login": {
+   "n": 102,
+   "p50": 0.482,
+   "p95": 2.886,
+   "p99": 4.263,
+   "max": 4.282
+  },
+  "save": {
+   "n": 22307,
+   "p50": 1.803,
+   "p95": 3.783,
+   "p99": 4.586,
+   "max": 6.183
+  },
+  "session": {
+   "n": 435,
+   "p50": 1.95,
+   "p95": 4.178,
+   "p99": 5.052,
+   "max": 5.619
+  },
+  "static": {
+   "n": 94,
+   "p50": 0.005,
+   "p95": 0.007,
+   "p99": 0.009,
+   "max": 0.04
+  },
+  "sync": {
+   "n": 2362,
+   "p50": 2.194,
+   "p95": 4.259,
+   "p99": 4.968,
+   "max": 6.031
+  },
+  "teacher": {
+   "n": 53,
+   "p50": 1.772,
+   "p95": 3.384,
+   "p99": 4.459,
+   "max": 5.2
+  },
+  "teacher_progress": {
+   "n": 318,
+   "p50": 1.746,
+   "p95": 3.927,
+   "p99": 4.596,
+   "max": 5.389
+  }
+ },
+ "failures": {
+  "save 409 (handled)": 1508,
+  "save 503": 13,
+  "save 401 (handled)": 36,
+  "sync 401 (handled)": 1,
+  "sync 503": 1,
+  "save 502 (planned window)": 2
+ },
+ "unplanned_failures": 14,
+ "unplanned_failure_rate": 0.00051,
+ "conflicts_409_resolved": 1508,
+ "relogins_after_expiry": 36,
+ "all_signed_in_by_s": 31.1,
+ "lost_acknowledged_saves": 0,
+ "lost_detail": [],
+ "duplicated_history_entries": 0,
+ "database_integrity": "ok",
+ "replica_app_memory_peak_mb": 59,
+ "replica_app_cpu_mean_pct": 100.8,
+ "replica_app_cpu_p95_pct": 102.3,
+ "system_mem_available_min_mb": 730,
+ "swap_pages_per_s_mean": 0.6,
+ "swap_pages_per_s_max": 171.0,
+ "psi_full10_max": 0.18,
+ "replica_restarts_total": 0,
+ "planned_restarts": 1,
+ "recovery_after_restart_s": 0.51,
+ "live_classroom": {
+  "checks": 260,
+  "ok": 260,
+  "p95_s": 0.135,
+  "max_s": 2.067
+ },
+ "events": [
+  [
+   11.8,
+   "roster ready: 30 students, classes [14, 15, 16]"
+  ],
+  [
+   45.0,
+   "all students started; second devices signing in"
+  ],
+  [
+   720.1,
+   "network interruption: ['ltfb0726', 'ltfb0725', 'ltfb0717', 'ltfb0707', 'ltfb0720'] offline 59 s"
+  ],
+  [
+   1440.2,
+   "network interruption: ['ltfb0724', 'ltfb0700', 'ltfb0726', 'ltfb0707', 'ltfb0711'] offline 80 s"
+  ],
+  [
+   2160.3,
+   "network interruption: ['ltfb0703', 'ltfb0708', 'ltfb0715', 'ltfb0729', 'ltfb0707'] offline 57 s"
+  ],
+  [
+   2880.9,
+   "planned app restart: serving again after 0.51 s"
+  ],
+  [
+   3900.0,
+   "stopping: final flush"
+  ]
+ ],
+ "checks": [
+  {
+   "check": "p95 login <= 2.0 s",
+   "pass": false,
+   "value": 2.886
+  },
+  {
+   "check": "p95 save <= 0.5 s",
+   "pass": false,
+   "value": 3.783
+  },
+  {
+   "check": "p95 sync <= 1.0 s",
+   "pass": false,
+   "value": 4.259
+  },
+  {
+   "check": "p95 session <= 0.3 s",
+   "pass": false,
+   "value": 4.178
+  },
+  {
+   "check": "p95 teacher_progress <= 1.5 s",
+   "pass": false,
+   "value": 3.927
+  },
+  {
+   "check": "p95 static <= 0.5 s",
+   "pass": true,
+   "value": 0.007
+  },
+  {
+   "check": "p99 save <= 1.5 s",
+   "pass": false,
+   "value": 4.586
+  },
+  {
+   "check": "unplanned failure rate <= 0.1%",
+   "pass": true,
+   "value": 0.00051
+  },
+  {
+   "check": "no lost acknowledged saves",
+   "pass": true,
+   "value": 0
+  },
+  {
+   "check": "no duplicated history entries",
+   "pass": true,
+   "value": 0
+  },
+  {
+   "check": "no unplanned replica restarts",
+   "pass": true,
+   "value": 0
+  },
+  {
+   "check": "replica app memory peak <= 250 MB",
+   "pass": true,
+   "value": 59
+  },
+  {
+   "check": "system MemAvailable >= 300 MB",
+   "pass": true,
+   "value": 730
+  },
+  {
+   "check": "active swapping mean <= 50 pages/s",
+   "pass": true,
+   "value": 0.6
+  },
+  {
+   "check": "replica app CPU mean <= 50%",
+   "pass": false,
+   "value": 100.8
+  },
+  {
+   "check": "live classroom p95 <= 0.5 s",
+   "pass": true,
+   "value": 0.135
+  },
+  {
+   "check": "recovery after restart <= 15 s",
+   "pass": true,
+   "value": 0.51
+  },
+  {
+   "check": "all students signed in within 90 s",
+   "pass": true,
+   "value": 31.1
+  },
+  {
+   "check": "database integrity ok",
+   "pass": true,
+   "value": "ok"
+  },
+  {
+   "check": "ran the full duration without abort",
+   "pass": true,
+   "value": 65.3
+  }
+ ],
+ "verdict": "FAIL"
+}

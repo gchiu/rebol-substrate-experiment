@@ -1,0 +1,25 @@
+{
+ "latency_p95_s": {
+  "login": 2.0,
+  "save": 0.5,
+  "sync": 1.0,
+  "session": 0.3,
+  "teacher_progress": 1.5,
+  "static": 0.5
+ },
+ "latency_p99_s": {
+  "save": 1.5
+ },
+ "unplanned_failure_rate_max": 0.001,
+ "lost_acknowledged_saves_max": 0,
+ "duplicated_history_entries_max": 0,
+ "unplanned_replica_restarts_max": 0,
+ "replica_app_memory_peak_mb_max": 250,
+ "system_mem_available_min_mb": 300,
+ "swap_pages_per_s_mean_max": 50,
+ "replica_app_cpu_mean_pct_max": 50,
+ "live_classroom_p95_s_max": 0.5,
+ "recovery_after_restart_s_max": 15,
+ "all_students_signed_in_within_s": 90,
+ "database_integrity": "ok"
+}

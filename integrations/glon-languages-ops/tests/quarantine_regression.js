@@ -29,7 +29,7 @@ const EN = 'cantonese-foundations', ZH = 'yue-for-mandarin-01';
 function call(method, path, body, headers) {
   return new Promise((resolve, reject) => {
     const req = https.request({ host: '127.0.0.1', port: PORT, servername: 'learn.tungjung.nz', path, method,
-      headers: Object.assign({ Host: 'learn.tungjung.nz' }, headers || {}), rejectUnauthorized: false }, (res) => {
+      headers: Object.assign({ Host: 'learn.tungjung.nz' }, body != null ? { 'Content-Length': Buffer.byteLength(body) } : {}, headers || {}), rejectUnauthorized: false }, (res) => {
       let raw = ''; res.on('data', (d) => { raw += d; });
       res.on('end', () => { let j = null; try { j = JSON.parse(raw); } catch (_) {} resolve({ status: res.statusCode, body: j, headers: res.headers }); });
     });
@@ -52,6 +52,7 @@ function legacyState(lesson, now) {
 (async () => {
   // 1. student with Mandarin supplementary access and legacy rows in both editions
   const h = await teacher('POST', '/api/teacher/hash', { password: pass });
+  if (h.status !== 200) throw new Error('hash ' + JSON.stringify(h.status) + ' ' + JSON.stringify(h.body));
   let r = await teacher('POST', '/api/teacher/students?' + new URLSearchParams({ username: user, display_name: 'Quarantine regression' }), { salt: h.body.salt, hash: h.body.hash });
   if (r.status !== 201) throw new Error('create ' + JSON.stringify(r));
   r = await teacher('POST', '/api/teacher/supplementary?' + new URLSearchParams({ action: 'grant', username: user, course_id: ZH }), {});

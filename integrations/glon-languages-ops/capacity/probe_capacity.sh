@@ -4,7 +4,7 @@
 #   probe_capacity.sh APP.glon RUNTIME_DIR WORKDIR PORT
 #
 # Starts the production runtime (glon-o2, web.glon) on copies of APP with
-# padding inserted before the final http/listen call, on a loopback port with
+# padding inserted in the outer block just before the final app/start call, on a loopback port with
 # a throwaway io-root, and finds the largest padding that still loads:
 #   A  top-level  "zzN: func [] [ none ]"          (4 outer-block values, 1 site, 1 global)
 #   B  nested     "do [ zzN: func [] [ none ] ]"   (inside one extra do-block: 1 site, 1 global)
@@ -15,8 +15,8 @@
 set -euo pipefail
 APP=$1 RT=$2 W=$3 PORT=$4
 mkdir -p "$W"
-LAST=$(grep -n -E '^http/listen ' "$APP" | tail -1 | cut -d: -f1)
-[ -n "$LAST" ] || { echo "no top-level http/listen line"; exit 1; }
+LAST=$(grep -n -E '^app/start$' "$APP" | tail -1 | cut -d: -f1 || true)
+[ -n "$LAST" ] || { echo "no top-level app/start line"; exit 1; }
 CERT=/home/graham/repos/glon-acct-r/tests/https-g1/.cert/server.pem
 
 variant() {   # variant KIND N -> path
@@ -27,7 +27,7 @@ variant() {   # variant KIND N -> path
     B) pad="do ["$'\n'; for i in $(seq 1 "$n"); do pad+="    zzpad$i: func [] [ none ]"$'\n'; done; pad+="]"$'\n' ;;
     D) pad="do ["$'\n'; for i in $(seq 1 "$n"); do pad+="    zzpad$i: 0"$'\n'; done; pad+="]"$'\n' ;;
   esac
-  { head -n $((LAST - 1)) "$APP"; [ "$n" -gt 0 ] && printf '%s' "$pad"; tail -n +"$LAST" "$APP" | sed "s/http\/listen 9455 /http\/listen $PORT /"; } > "$f"
+  { head -n $((LAST - 1)) "$APP"; [ "$n" -gt 0 ] && printf '%s' "$pad"; tail -n +"$LAST" "$APP"; } | sed "s/http\/listen 9455 /http\/listen $PORT /" > "$f"
   echo "$f"
 }
 loads() {     # loads FILE -> 0 if the app reaches "listening"

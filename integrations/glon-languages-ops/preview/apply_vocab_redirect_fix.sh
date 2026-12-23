@@ -32,13 +32,21 @@ diff "$F" "$NEW" || true
 env $XDG "$CADDY" validate --config "$NEW" --adapter caddyfile >/dev/null 2>&1 || { echo "candidate does not validate"; exit 1; }
 echo "candidate validates"
 [ "${1:-check}" = apply ] || exit 0
-PID=$(pgrep -u "$(id -u)" -f "caddy run --config $F" | head -1)
-[ -n "$PID" ] || { echo "preview Caddy not found"; exit 1; }
+caddy_pid() {   # only a process named exactly "caddy" whose arguments name this Caddyfile
+  local p
+  for p in $(pgrep -u "$(id -u)" -x caddy); do
+    if tr '\0' ' ' < "/proc/$p/cmdline" | grep -q -- "--config $F "; then echo "$p"; fi
+  done
+  return 0
+}
+PID=$(caddy_pid)
+[ "$(echo "$PID" | wc -w)" = 1 ] || { echo "expected exactly one preview Caddy, found: $PID"; exit 1; }
+echo "preview Caddy PID $PID ($(cat /proc/$PID/comm))"
 B="$F.pre-redirect-fix-$(date -u +%Y%m%dT%H%M%SZ)"
 cp -a "$F" "$B"; cp "$NEW" "$F"
 kill -USR1 "$PID"; sleep 2
 code=$(curl -sk -o /dev/null -w '%{http_code}' https://127.0.0.1:9481/student/ -u "canto:${CANTO_PW:?set CANTO_PW for the check}")
-if [ "$code" != 200 ] || [ "$(pgrep -u "$(id -u)" -f "caddy run --config $F" | head -1)" != "$PID" ]; then
+if [ "$code" != 200 ] || [ "$(caddy_pid)" != "$PID" ]; then
   echo "check failed ($code); restoring $B"; cp -a "$B" "$F"; kill -USR1 "$PID"; exit 1
 fi
 echo "applied; backup $B; preview Caddy PID $PID unchanged"
