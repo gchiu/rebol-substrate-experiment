@@ -276,3 +276,42 @@ Browser checks as quin on the live domain:
 
 The test takes and corrections were then purged: the store is back to 74 to
 record, 0 corrections, 0 answers.
+
+### Second login prompt: cause and fix (2026-12-23)
+
+**Cause.** The root edge strips `/experimental/vocabulary-01` before proxying to
+the loopback Caddy. That Caddy's file server redirects a directory address
+without a trailing slash (`…/taishanese-01`, `…/taishanese-01/student`,
+`…/taishanese-01/evaluation`, `…/seyip-recorder`) with `Location:
+/taishanese-01/…`, which has lost the prefix. The browser then lands on the
+shared preview at the site root. Every route on the host uses the same realm
+(`Basic realm="restricted"`). The shared preview refuses quin, so the browser
+asks for the password again.
+
+A capture of a fresh profile with only quin's login showed this redirect as the
+only 401 (217 responses, 58 of them from the service worker). Nothing else left
+`taishanese-01/` or `seyip-recorder/`. The service worker is scoped to
+`taishanese-01/`, and the pages use inline favicons.
+
+**Fix.** In the loopback Caddy, inside the `/seyip-recorder*` and `/taishanese-01*`
+handles only, add `header >Location "^/" "/experimental/vocabulary-01/"`. This
+keeps directory redirects under the prefix. Access rules are unchanged.
+Backed up to `Caddyfile.bak-20261223-seyip-location`, validated, SIGUSR1.
+The other vocabulary-01 routes have the same redirect behaviour for
+canto/teacher; that predates this milestone and is not changed here.
+
+**Test.** `tools/test_seyip_auth.py`:
+- uses a fresh profile that answers challenges only, never sending the login
+  pre-emptively;
+- covers the recorder and the three lessons (navigator, settings, audio), the
+  tutorial, the About page, every directory with and without its slash, and
+  reloads under the service worker;
+- fails on any 401, error or request outside the Seyip paths.
+
+**Credential rotation.** While diagnosing, a curl `%{redirect_url}` displayed
+quin's password inside the redirect URL, in the session output only (not Git,
+OpenViking or files). The password was rotated: the old password and hash were
+renamed `*.retired-20261223`, and a new 20-character password and hash were
+generated. The loopback Caddy was updated (3 occurrences): the old password is
+refused (401) and the new one accepted. The root edge needs the same hash swap
+(operator, sudo).
