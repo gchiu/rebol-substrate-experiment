@@ -185,6 +185,9 @@
               audio. Automated tests cover the build; full physical playtesting of this preview is
               not complete.
               <a href="https://github.com/gchiu/rebol-substrate-experiment/releases/tag/glon-vs-alien-v0.1">Windows download</a></td></tr>
+      <tr><th scope="row">Glon Fetch</th><td>Experimental; unsigned Windows development build published</td>
+          <td>A native Glon desktop application that demonstrates manifest-based authority. The app&rsquo;s manifest only requests authority. The app receives only what all three allow: what the host implements, what the manifest requests and what trusted host-side grants permit. Glon decides which authorised download runs. The host performs it as a brokered service (curl and SHA-256) and writes the bytes straight to disk, so they never pass through Glon. The interface is a browser View running the Glon WebAssembly runtime. The portable Windows bundle is built and smoke-tested in CI.
+              <a href="https://github.com/gchiu/rebol-substrate-experiment/releases/tag/glon-fetch-d10.3">Windows release</a></td></tr>
       <tr><th scope="row">Glon RAD &mdash; Tung Jung Membership</th><td>Deployed for one association; source private</td>
           <td>A metadata-driven rapid application development framework for REST-backed database
               applications, deployed for a New Zealand community association. A generic controller
@@ -482,6 +485,14 @@ double 21
   </ul>
   <p>Glon is a place for gloriously hacking both the code and the language. It is an
      experiment: expect sharp edges, and expect it to change.</p>
+</section>
+
+<section aria-labelledby="tools">
+  <h2 id="tools">Developer tools and integrations</h2>
+  <ul class="plain">
+    <li><a href="https://github.com/gchiu/rebol-substrate-experiment/tree/glon-shop-g1a/jupyter">Glon Jupyter kernel</a>
+        &mdash; A Jupyter kernel for Glon, usable from JupyterLab, Notebook and VS Code. Each kernel runs one persistent native Glon session, so definitions carry from cell to cell; values, printed output, <code>SIN!</code> errors, parse errors and resource limits map to standard Jupyter outputs. Its CI workflow builds the session host and runs the host-protocol, Jupyter-protocol and kernelspec install tests, and checks that S1 is unchanged; the latest run passed on 2026-12-22. Linux and WSL only; an interrupt restarts the session, losing its state.</li>
+  </ul>
 </section>
 
 <section aria-labelledby="more">
