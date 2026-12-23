@@ -1,0 +1,11 @@
+[Unit]
+Description=Glon Languages backup: daily 03:30 NZ (14:30 UTC), and after the classroom day 07:30 UTC; catch up after downtime
+
+[Timer]
+OnCalendar=*-*-* 14:30:00 UTC
+OnCalendar=*-*-* 07:30:00 UTC
+Persistent=true
+RandomizedDelaySec=300
+
+[Install]
+WantedBy=timers.target

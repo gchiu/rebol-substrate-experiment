@@ -11,7 +11,7 @@ set -euo pipefail
 DIR=$(cd "${1:?usage: replica_ctl.sh DIR start|stop|status}" && pwd)
 . "$DIR"/replica.env
 CADDY=${CADDY:-$HOME/.local/bin/caddy}
-TAG=$(basename "$DIR" | tr -c 'A-Za-z0-9\n' '-')
+TAG=$(basename "$DIR" | tr -c 'A-Za-z0-9\n' '-')-$(echo -n "$DIR" | sha256sum | cut -c1-6)
 U_APP=glon-replica-$TAG-app U_ACC=glon-replica-$TAG-acc U_EDGE=glon-replica-$TAG-edge
 case ${2:?start|stop|status} in
   start)

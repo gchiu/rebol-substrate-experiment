@@ -1,0 +1,9 @@
+[Unit]
+Description=GL-LANG-OPS-JAN27 Glon Languages backup (database snapshot, recordings, config; encrypted off-server archive)
+
+[Service]
+Type=oneshot
+Nice=10
+IOSchedulingClass=idle
+MemoryMax=300M
+ExecStart=/usr/bin/python3 %h/glon-ops/bin/glon_backup.py --config %h/.config/glon-ops/backup.json

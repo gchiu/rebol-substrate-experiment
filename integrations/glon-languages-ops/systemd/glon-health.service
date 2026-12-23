@@ -1,0 +1,7 @@
+[Unit]
+Description=GL-LANG-OPS-JAN27 Glon Languages health check
+
+[Service]
+Type=oneshot
+MemoryMax=100M
+ExecStart=/usr/bin/python3 %h/glon-ops/bin/glon_health.py --config %h/.config/glon-ops/health.json
