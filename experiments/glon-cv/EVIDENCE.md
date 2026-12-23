@@ -77,7 +77,7 @@ The other 384 comparisons were repeated with the new compiler: all agree.
 
 ## Windows
 
-Windows 11, native 64-bit programs. The documented build needs MSYS2, which is not on
+Native 64-bit programs. The documented build needs MSYS2, which is not on
 that computer, so Zig 0.13 was used with the unchanged sources and Makefile of
 `ci/gv-port-1-windows-demo`; that branch was not merged. The contour branch's
 own runtime, a visible window and real mouse input are untested there.
@@ -92,7 +92,8 @@ own runtime, a visible window and real mouse input are untested there.
 - The test programs needed two changes to run on Windows, now made: calls that
   Windows lacks, and backslashes in paths, which the host refuses.
 
-<!-- retest of this version: pending -->
+These results are for the first version of the compiler. The current version has
+not been run on Windows yet.
 ## What the OpenViking records say
 
 All 242 records under `glon/engineering-memory` were exported on 24 December
