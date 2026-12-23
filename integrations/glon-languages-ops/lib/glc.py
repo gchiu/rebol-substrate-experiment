@@ -41,6 +41,24 @@ def js(b):
         return None
 
 
+def lesson_state(lesson, n_items=6, reviews=1, best=None, now=None):
+    """A lesson state that passes the app's validation (app/state-check-sql):
+    items keyed "<lesson>:<card>" with SRS fields per modality, review history,
+    and the lesson summary."""
+    now = int(now or time.time() * 1000)
+    items, history = {}, []
+    for k in range(n_items):
+        key = f"{lesson}:c{k}"
+        items[key] = {"reading": {"interval": 1 + k % 3, "ease100": 250, "reps": reviews, "due": now + 86400000, "lapses": 0}}
+        for r in range(reviews):
+            history.append({"id": f"{key}-{r}-{now}", "ts": now - r, "itemKey": key, "modality": "reading",
+                            "rating": 3, "interval": 1, "due": now + 86400000})
+    st = {"items": items, "history": history}
+    if best is not None:
+        st["lesson"] = {"best": best, "reviewEnrolled": True}
+    return st
+
+
 class Device:
     """One browser tab: persistent connection, cookie and CSRF token."""
 
