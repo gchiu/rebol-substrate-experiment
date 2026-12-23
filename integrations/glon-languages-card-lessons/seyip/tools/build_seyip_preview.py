@@ -63,7 +63,12 @@ def unesc(s: str) -> str:
     return s.replace('\\"', '"').replace("\\\\", "\\")
 
 
-def sidecar(bundle: Path, narr_ids: dict) -> dict:
+def sidecar(bundle: Path, narr_ids: dict, target_ids: dict | None = None) -> dict:
+    """Narration plan for one bundle. English segments get their Kokoro audio.
+    Target-language segments (GL-LANG-SEYIP-04) get a real recording of the
+    same characters from target_ids (native first, else the DLI clip); with
+    none they stay without audio and the player leaves them out. Seyip is
+    never synthesised."""
     src = bundle.read_text(encoding="utf-8")
     slides, cards = 0, []
     for line in src.splitlines():
@@ -79,7 +84,7 @@ def sidecar(bundle: Path, narr_ids: dict) -> dict:
         for raw in SEG.findall(m.group(1)):
             lang, _, text = unesc(raw).partition(":")
             lang, text = lang.strip(), text.strip()
-            audio = narr_ids.get(text) if lang == "en" else None
+            audio = narr_ids.get(text) if lang == "en" else (target_ids or {}).get(norm_chars(text))
             if lang == "en" and not audio:
                 raise SystemExit(f"{bundle.name}: no narration audio for: {text}")
             segs.append({"lang": lang, "text": text, **({"audio": audio} if audio else {})})
@@ -130,10 +135,13 @@ def main() -> int:
     narr = json.loads((NARR / "manifest.json").read_text(encoding="utf-8"))["entries"]
     narr_ids = {e["text"]: e["resourceId"] for e in narr}
     entries, clip_map = [], {}
+    target_ids = {}  # characters -> recording, for target-language narration segments
     private = Path(a.private).expanduser() if a.private else None
     if private:
         pm = json.loads((private / "dli-clips" / "manifest.json").read_text(encoding="utf-8"))
         entries += pm["entries"]
+        for e in pm["entries"]:
+            target_ids.setdefault(norm_chars(e.get("text", "")), e["resourceId"])
         shutil.copy2(private / "dli-clips" / "audio-data.js", out / "evaluation" / "audio-data.js")
         font = private / "fonts" / "VF-Canto-Large_monochrome.ttf"
         if font.exists():
@@ -162,6 +170,7 @@ def main() -> int:
                             "itemId": e["itemId"], "provenance": e["provenance"]})
             for c in [e["characters"]] + [x["characters"] for x in e["contexts"]]:
                 by_chars[norm_chars(c)] = e["resourceId"]
+                target_ids[norm_chars(c)] = e["resourceId"]  # native recordings take priority
             for lid in e["lexIds"]:
                 w = words.get(lid)
                 if w:
@@ -193,7 +202,7 @@ def main() -> int:
             text, n = apply_recordings(b.read_text(encoding="utf-8"), by_chars)
             b.write_text(text, encoding="utf-8")
             cards_with_native += n
-            plan = json.dumps(sidecar(b, narr_ids), ensure_ascii=False, indent=2) + "\n"
+        plan = json.dumps(sidecar(b, narr_ids, target_ids), ensure_ascii=False, indent=2) + "\n"
         (out / "narration" / (b.stem + ".json")).write_text(plan, encoding="utf-8")
     shutil.copy2(out / "bundles" / "taishanese-dli-01.glon", out / "lesson.glon")
     print(f"built {out}: {len(entries)} audio entries ({'with' if private else 'without'} private DLI clips"

@@ -83,7 +83,7 @@ def main() -> int:
         wr.writerows(rows)
     words = sum(r["kind"] == "word" for r in rows)
     out = [
-        "# Seyip recording list — Lessons 1–3",
+        "# Seyip recording list — Lessons 1–4",
         "",
         f"{len(rows)} recordings: {words} words and short expressions, {len(rows) - words} complete sentences.",
         "The English narration is spoken English only and needs no Seyip recording.",
@@ -113,7 +113,7 @@ def main() -> int:
             "- Which Seyip variety and town do you speak (for example Taicheng, Doumen, Sun Wui)?",
             "- 該乃 / 嚀乃 / 乃乃 (this, that, which): the old course writes each with a mouth radical "
             "(口+該, 口+寧, 口+乃). Which characters, if any, would you write?",
-            "- In the Lesson 3 answers the old course's characters print 有 (have) where its romanisation "
+            "- In the Lesson 4 answers the old course's characters print 有 (have) where its romanisation "
             "says mò (have not). We follow mò (冇). Is that right?",
             "- 簿 (notebook) and 枱 (table): the old course prints 部 and 抬. Which do you use?",
             "- 乜野 (what?): is this how you say it, or do you say something else?",

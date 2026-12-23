@@ -2,7 +2,7 @@
   "schema": "glon-seyip-recording-queue",
   "version": 1,
   "id": "seyip-lessons-01-03",
-  "title": "Seyip Lessons 1–3",
+  "title": "Seyip Lessons 1–4",
   "source": "integrations/glon-languages-card-lessons/seyip/recording-list.csv (GL-LANG-SEYIP-02)",
   "romanisationLabel": "Romanisation (1962 DLI course, proposed)",
   "romanisationNote": "The romanisation is the 1962 U.S. Army (DLI) course's own spelling, shown as a proposal. It is not Jyutping.",
@@ -10,15 +10,15 @@
   "questions": [
     "Which Seyip variety and town do you speak (for example Taicheng, Doumen, Sun Wui)?",
     "該乃 / 嚀乃 / 乃乃 (this, that, which): the old course writes each with a mouth radical (口+該, 口+寧, 口+乃). Which characters, if any, would you write?",
-    "In the Lesson 3 answers the old course's characters print 有 (have) where its romanisation says mò (have not). We follow mò (冇). Is that right?",
+    "In the Lesson 4 answers the old course's characters print 有 (have) where its romanisation says mò (have not). We follow mò (冇). Is that right?",
     "簿 (notebook) and 枱 (table): the old course prints 部 and 抬. Which do you use?",
     "乜野 (what?): is this how you say it, or do you say something else?"
   ],
   "stats": {
-    "items": 74,
-    "merged": 1,
+    "items": 75,
+    "merged": 0,
     "words": 43,
-    "sentences": 31,
+    "sentences": 32,
     "replacesOldRecording": 18,
     "flagged": 26,
     "lexiconEntriesWithoutItem": []
@@ -143,12 +143,10 @@
     {
       "id": "w-ts-good-good",
       "listNumbers": [
-        4,
-        24
+        4
       ],
       "kinds": [
-        "word",
-        "sentence"
+        "word"
       ],
       "lessons": [
         "Lesson 1"
@@ -167,17 +165,6 @@
           "file": "w-ts-good-good.wav",
           "existingAudio": "DLI clip ts-dli-l05-fine",
           "note": "Authentic DLI Lesson 5 standalone reply 好好 (ho ho)."
-        },
-        {
-          "no": 24,
-          "lesson": "Lesson 1",
-          "kind": "sentence",
-          "characters": "好好。",
-          "romanisation": "ho ho",
-          "english": "I am fine; good.",
-          "file": "w-sent-fine.wav",
-          "existingAudio": "DLI clip ts-dli-l05-fine",
-          "note": "Complete expression with authentic DLI recording; vocabulary-first preparation precedes this sentence."
         }
       ],
       "flags": [],
@@ -914,7 +901,7 @@
     {
       "id": "w-ts-this",
       "listNumbers": [
-        25
+        24
       ],
       "kinds": [
         "word"
@@ -927,7 +914,7 @@
       "english": "this; these",
       "contexts": [
         {
-          "no": 25,
+          "no": 24,
           "lesson": "Lesson 2",
           "kind": "word",
           "characters": "該乃",
@@ -954,7 +941,7 @@
     {
       "id": "w-ts-that",
       "listNumbers": [
-        26
+        25
       ],
       "kinds": [
         "word"
@@ -967,7 +954,7 @@
       "english": "that; those",
       "contexts": [
         {
-          "no": 26,
+          "no": 25,
           "lesson": "Lesson 2",
           "kind": "word",
           "characters": "嚀乃",
@@ -994,7 +981,7 @@
     {
       "id": "w-ts-which",
       "listNumbers": [
-        27
+        26
       ],
       "kinds": [
         "word"
@@ -1007,7 +994,7 @@
       "english": "which?",
       "contexts": [
         {
-          "no": 27,
+          "no": 26,
           "lesson": "Lesson 2",
           "kind": "word",
           "characters": "乃乃",
@@ -1034,7 +1021,7 @@
     {
       "id": "w-ts-what",
       "listNumbers": [
-        28
+        27
       ],
       "kinds": [
         "word"
@@ -1047,7 +1034,7 @@
       "english": "what?",
       "contexts": [
         {
-          "no": 28,
+          "no": 27,
           "lesson": "Lesson 2",
           "kind": "word",
           "characters": "乜野",
@@ -1078,7 +1065,7 @@
     {
       "id": "w-ts-book",
       "listNumbers": [
-        29
+        28
       ],
       "kinds": [
         "word"
@@ -1091,7 +1078,7 @@
       "english": "book",
       "contexts": [
         {
-          "no": 29,
+          "no": 28,
           "lesson": "Lesson 2",
           "kind": "word",
           "characters": "書",
@@ -1113,7 +1100,7 @@
     {
       "id": "w-ts-pen",
       "listNumbers": [
-        30
+        29
       ],
       "kinds": [
         "word"
@@ -1126,7 +1113,7 @@
       "english": "pen",
       "contexts": [
         {
-          "no": 30,
+          "no": 29,
           "lesson": "Lesson 2",
           "kind": "word",
           "characters": "筆",
@@ -1148,7 +1135,7 @@
     {
       "id": "w-ts-notebook",
       "listNumbers": [
-        31
+        30
       ],
       "kinds": [
         "word"
@@ -1161,7 +1148,7 @@
       "english": "notebook; exercise book",
       "contexts": [
         {
-          "no": 31,
+          "no": 30,
           "lesson": "Lesson 2",
           "kind": "word",
           "characters": "簿",
@@ -1190,23 +1177,238 @@
       "kind": "word"
     },
     {
-      "id": "w-ts-chair",
+      "id": "s-ts02-01",
+      "listNumbers": [
+        31
+      ],
+      "kinds": [
+        "sentence"
+      ],
+      "lessons": [
+        "Lesson 2"
+      ],
+      "characters": "該乃係乜野？",
+      "romanisation": "kw'oï-naai haaí mot-yé?",
+      "english": "What is this?",
+      "contexts": [
+        {
+          "no": 31,
+          "lesson": "Lesson 2",
+          "kind": "sentence",
+          "characters": "該乃係乜野？",
+          "romanisation": "kw'oï-naai haaí mot-yé?",
+          "english": "What is this?",
+          "file": "s-ts02-01.wav",
+          "existingAudio": "none",
+          "note": "DLI Lesson 4 oral material 2. Native recording pending."
+        }
+      ],
+      "flags": [],
+      "lexIds": [
+        "s:ts02-01"
+      ],
+      "existingAudio": [],
+      "replacesOldRecording": false,
+      "kind": "sentence"
+    },
+    {
+      "id": "s-ts02-02",
       "listNumbers": [
         32
+      ],
+      "kinds": [
+        "sentence"
+      ],
+      "lessons": [
+        "Lesson 2"
+      ],
+      "characters": "該乃係書。",
+      "romanisation": "kw'oï-naai haaí sì.",
+      "english": "This is a book.",
+      "contexts": [
+        {
+          "no": 32,
+          "lesson": "Lesson 2",
+          "kind": "sentence",
+          "characters": "該乃係書。",
+          "romanisation": "kw'oï-naai haaí sì.",
+          "english": "This is a book.",
+          "file": "s-ts02-02.wav",
+          "existingAudio": "none",
+          "note": "DLI Lesson 4 oral material 2. Native recording pending."
+        }
+      ],
+      "flags": [],
+      "lexIds": [
+        "s:ts02-02"
+      ],
+      "existingAudio": [],
+      "replacesOldRecording": false,
+      "kind": "sentence"
+    },
+    {
+      "id": "s-ts02-03",
+      "listNumbers": [
+        33
+      ],
+      "kinds": [
+        "sentence"
+      ],
+      "lessons": [
+        "Lesson 2"
+      ],
+      "characters": "嚀乃係乜野？",
+      "romanisation": "nìng-naai haaí mot-yé?",
+      "english": "What is that?",
+      "contexts": [
+        {
+          "no": 33,
+          "lesson": "Lesson 2",
+          "kind": "sentence",
+          "characters": "嚀乃係乜野？",
+          "romanisation": "nìng-naai haaí mot-yé?",
+          "english": "What is that?",
+          "file": "s-ts02-03.wav",
+          "existingAudio": "none",
+          "note": "DLI Lesson 4 oral material 3. Native recording pending."
+        }
+      ],
+      "flags": [],
+      "lexIds": [
+        "s:ts02-03"
+      ],
+      "existingAudio": [],
+      "replacesOldRecording": false,
+      "kind": "sentence"
+    },
+    {
+      "id": "s-ts02-04",
+      "listNumbers": [
+        34
+      ],
+      "kinds": [
+        "sentence"
+      ],
+      "lessons": [
+        "Lesson 2"
+      ],
+      "characters": "嚀乃係筆。",
+      "romanisation": "nìng-naai haaí pit.",
+      "english": "That is a pen.",
+      "contexts": [
+        {
+          "no": 34,
+          "lesson": "Lesson 2",
+          "kind": "sentence",
+          "characters": "嚀乃係筆。",
+          "romanisation": "nìng-naai haaí pit.",
+          "english": "That is a pen.",
+          "file": "s-ts02-04.wav",
+          "existingAudio": "none",
+          "note": "DLI Lesson 4 oral material 3. Native recording pending."
+        }
+      ],
+      "flags": [],
+      "lexIds": [
+        "s:ts02-04"
+      ],
+      "existingAudio": [],
+      "replacesOldRecording": false,
+      "kind": "sentence"
+    },
+    {
+      "id": "s-ts02-09",
+      "listNumbers": [
+        35
+      ],
+      "kinds": [
+        "sentence"
+      ],
+      "lessons": [
+        "Lesson 2"
+      ],
+      "characters": "嚀乃係簿。",
+      "romanisation": "nìng-naai haaí poô*.",
+      "english": "That is a notebook.",
+      "contexts": [
+        {
+          "no": 35,
+          "lesson": "Lesson 2",
+          "kind": "sentence",
+          "characters": "嚀乃係簿。",
+          "romanisation": "nìng-naai haaí poô*.",
+          "english": "That is a notebook.",
+          "file": "s-ts02-09.wav",
+          "existingAudio": "none",
+          "note": "DLI Lesson 4 oral material 4. Native recording pending."
+        }
+      ],
+      "flags": [
+        {
+          "kind": "pronunciation",
+          "text": "The old course marks this word with * (possibly a changed tone). Please say it the way you normally would."
+        }
+      ],
+      "lexIds": [
+        "s:ts02-09"
+      ],
+      "existingAudio": [],
+      "replacesOldRecording": false,
+      "kind": "sentence"
+    },
+    {
+      "id": "s-ts02-c1",
+      "listNumbers": [
+        36
+      ],
+      "kinds": [
+        "sentence"
+      ],
+      "lessons": [
+        "Lesson 2"
+      ],
+      "characters": "乃乃係書？",
+      "romanisation": "naaì-naai haaí sì?",
+      "english": "Which one is the book?",
+      "contexts": [
+        {
+          "no": 36,
+          "lesson": "Lesson 2",
+          "kind": "sentence",
+          "characters": "乃乃係書？",
+          "romanisation": "naaì-naai haaí sì?",
+          "english": "Which one is the book?",
+          "file": "s-ts02-c1.wav",
+          "existingAudio": "none",
+          "note": "Constructed for GL-LANG-SEYIP-04 by substitution on the DLI pattern 乃乃係紙？ (Lesson 4 oral material); not in the DLI course. Romanisation joined from the DLI forms of its words. For the native speaker to confirm. Native recording pending."
+        }
+      ],
+      "flags": [],
+      "lexIds": [
+        "s:ts02-c1"
+      ],
+      "existingAudio": [],
+      "replacesOldRecording": false,
+      "kind": "sentence"
+    },
+    {
+      "id": "w-ts-chair",
+      "listNumbers": [
+        37
       ],
       "kinds": [
         "word"
       ],
       "lessons": [
-        "Lesson 2"
+        "Lesson 3"
       ],
       "characters": "椅",
       "romanisation": "ì",
       "english": "chair",
       "contexts": [
         {
-          "no": 32,
-          "lesson": "Lesson 2",
+          "no": 37,
+          "lesson": "Lesson 3",
           "kind": "word",
           "characters": "椅",
           "romanisation": "ì",
@@ -1227,21 +1429,21 @@
     {
       "id": "w-ts-paper",
       "listNumbers": [
-        33
+        38
       ],
       "kinds": [
         "word"
       ],
       "lessons": [
-        "Lesson 2"
+        "Lesson 3"
       ],
       "characters": "紙",
       "romanisation": "chi",
       "english": "paper",
       "contexts": [
         {
-          "no": 33,
-          "lesson": "Lesson 2",
+          "no": 38,
+          "lesson": "Lesson 3",
           "kind": "word",
           "characters": "紙",
           "romanisation": "chi",
@@ -1262,21 +1464,21 @@
     {
       "id": "w-ts-table",
       "listNumbers": [
-        34
+        39
       ],
       "kinds": [
         "word"
       ],
       "lessons": [
-        "Lesson 2"
+        "Lesson 3"
       ],
       "characters": "枱",
       "romanisation": "hoì*",
       "english": "table; desk",
       "contexts": [
         {
-          "no": 34,
-          "lesson": "Lesson 2",
+          "no": 39,
+          "lesson": "Lesson 3",
           "kind": "word",
           "characters": "枱",
           "romanisation": "hoì*",
@@ -1306,21 +1508,21 @@
     {
       "id": "w-ts-magazine",
       "listNumbers": [
-        35
+        40
       ],
       "kinds": [
         "word"
       ],
       "lessons": [
-        "Lesson 2"
+        "Lesson 3"
       ],
       "characters": "畫報",
       "romanisation": "wâ-pô*",
       "english": "magazine",
       "contexts": [
         {
-          "no": 35,
-          "lesson": "Lesson 2",
+          "no": 40,
+          "lesson": "Lesson 3",
           "kind": "word",
           "characters": "畫報",
           "romanisation": "wâ-pô*",
@@ -1346,21 +1548,21 @@
     {
       "id": "w-ts-tomorrow",
       "listNumbers": [
-        36
+        41
       ],
       "kinds": [
         "word"
       ],
       "lessons": [
-        "Lesson 2"
+        "Lesson 3"
       ],
       "characters": "聽早",
       "romanisation": "hìng-to",
       "english": "tomorrow",
       "contexts": [
         {
-          "no": 36,
-          "lesson": "Lesson 2",
+          "no": 41,
+          "lesson": "Lesson 3",
           "kind": "word",
           "characters": "聽早",
           "romanisation": "hìng-to",
@@ -1381,21 +1583,21 @@
     {
       "id": "w-ts-see",
       "listNumbers": [
-        37
+        42
       ],
       "kinds": [
         "word"
       ],
       "lessons": [
-        "Lesson 2"
+        "Lesson 3"
       ],
       "characters": "見",
       "romanisation": "kièn",
       "english": "to see",
       "contexts": [
         {
-          "no": 37,
-          "lesson": "Lesson 2",
+          "no": 42,
+          "lesson": "Lesson 3",
           "kind": "word",
           "characters": "見",
           "romanisation": "kièn",
@@ -1419,163 +1621,23 @@
       "kind": "word"
     },
     {
-      "id": "s-ts02-01",
-      "listNumbers": [
-        38
-      ],
-      "kinds": [
-        "sentence"
-      ],
-      "lessons": [
-        "Lesson 2"
-      ],
-      "characters": "該乃係乜野？",
-      "romanisation": "kw'oï-naai haaí mot-yé?",
-      "english": "What is this?",
-      "contexts": [
-        {
-          "no": 38,
-          "lesson": "Lesson 2",
-          "kind": "sentence",
-          "characters": "該乃係乜野？",
-          "romanisation": "kw'oï-naai haaí mot-yé?",
-          "english": "What is this?",
-          "file": "s-ts02-01.wav",
-          "existingAudio": "none",
-          "note": "DLI Lesson 4 oral material 2. Native recording pending."
-        }
-      ],
-      "flags": [],
-      "lexIds": [
-        "s:ts02-01"
-      ],
-      "existingAudio": [],
-      "replacesOldRecording": false,
-      "kind": "sentence"
-    },
-    {
-      "id": "s-ts02-02",
-      "listNumbers": [
-        39
-      ],
-      "kinds": [
-        "sentence"
-      ],
-      "lessons": [
-        "Lesson 2"
-      ],
-      "characters": "該乃係書。",
-      "romanisation": "kw'oï-naai haaí sì.",
-      "english": "This is a book.",
-      "contexts": [
-        {
-          "no": 39,
-          "lesson": "Lesson 2",
-          "kind": "sentence",
-          "characters": "該乃係書。",
-          "romanisation": "kw'oï-naai haaí sì.",
-          "english": "This is a book.",
-          "file": "s-ts02-02.wav",
-          "existingAudio": "none",
-          "note": "DLI Lesson 4 oral material 2. Native recording pending."
-        }
-      ],
-      "flags": [],
-      "lexIds": [
-        "s:ts02-02"
-      ],
-      "existingAudio": [],
-      "replacesOldRecording": false,
-      "kind": "sentence"
-    },
-    {
-      "id": "s-ts02-03",
-      "listNumbers": [
-        40
-      ],
-      "kinds": [
-        "sentence"
-      ],
-      "lessons": [
-        "Lesson 2"
-      ],
-      "characters": "嚀乃係乜野？",
-      "romanisation": "nìng-naai haaí mot-yé?",
-      "english": "What is that?",
-      "contexts": [
-        {
-          "no": 40,
-          "lesson": "Lesson 2",
-          "kind": "sentence",
-          "characters": "嚀乃係乜野？",
-          "romanisation": "nìng-naai haaí mot-yé?",
-          "english": "What is that?",
-          "file": "s-ts02-03.wav",
-          "existingAudio": "none",
-          "note": "DLI Lesson 4 oral material 3. Native recording pending."
-        }
-      ],
-      "flags": [],
-      "lexIds": [
-        "s:ts02-03"
-      ],
-      "existingAudio": [],
-      "replacesOldRecording": false,
-      "kind": "sentence"
-    },
-    {
-      "id": "s-ts02-04",
-      "listNumbers": [
-        41
-      ],
-      "kinds": [
-        "sentence"
-      ],
-      "lessons": [
-        "Lesson 2"
-      ],
-      "characters": "嚀乃係筆。",
-      "romanisation": "nìng-naai haaí pit.",
-      "english": "That is a pen.",
-      "contexts": [
-        {
-          "no": 41,
-          "lesson": "Lesson 2",
-          "kind": "sentence",
-          "characters": "嚀乃係筆。",
-          "romanisation": "nìng-naai haaí pit.",
-          "english": "That is a pen.",
-          "file": "s-ts02-04.wav",
-          "existingAudio": "none",
-          "note": "DLI Lesson 4 oral material 3. Native recording pending."
-        }
-      ],
-      "flags": [],
-      "lexIds": [
-        "s:ts02-04"
-      ],
-      "existingAudio": [],
-      "replacesOldRecording": false,
-      "kind": "sentence"
-    },
-    {
       "id": "s-ts02-05",
       "listNumbers": [
-        42
+        43
       ],
       "kinds": [
         "sentence"
       ],
       "lessons": [
-        "Lesson 2"
+        "Lesson 3"
       ],
       "characters": "乃乃係紙？",
       "romanisation": "naaì-naai haaí chi?",
       "english": "Which one is the paper?",
       "contexts": [
         {
-          "no": 42,
-          "lesson": "Lesson 2",
+          "no": 43,
+          "lesson": "Lesson 3",
           "kind": "sentence",
           "characters": "乃乃係紙？",
           "romanisation": "naaì-naai haaí chi?",
@@ -1596,21 +1658,21 @@
     {
       "id": "s-ts02-06",
       "listNumbers": [
-        43
+        44
       ],
       "kinds": [
         "sentence"
       ],
       "lessons": [
-        "Lesson 2"
+        "Lesson 3"
       ],
       "characters": "嚀乃係紙。",
       "romanisation": "nìng-naai haaí chi.",
       "english": "That one is the paper.",
       "contexts": [
         {
-          "no": 43,
-          "lesson": "Lesson 2",
+          "no": 44,
+          "lesson": "Lesson 3",
           "kind": "sentence",
           "characters": "嚀乃係紙。",
           "romanisation": "nìng-naai haaí chi.",
@@ -1629,41 +1691,6 @@
       "kind": "sentence"
     },
     {
-      "id": "s-ts02-07",
-      "listNumbers": [
-        44
-      ],
-      "kinds": [
-        "sentence"
-      ],
-      "lessons": [
-        "Lesson 2"
-      ],
-      "characters": "聽早見。",
-      "romanisation": "hìng-to kièn.",
-      "english": "See you tomorrow.",
-      "contexts": [
-        {
-          "no": 44,
-          "lesson": "Lesson 2",
-          "kind": "sentence",
-          "characters": "聽早見。",
-          "romanisation": "hìng-to kièn.",
-          "english": "See you tomorrow.",
-          "file": "s-ts02-07.wav",
-          "existingAudio": "none",
-          "note": "DLI Lesson 5 oral material 10. Native recording pending."
-        }
-      ],
-      "flags": [],
-      "lexIds": [
-        "s:ts02-07"
-      ],
-      "existingAudio": [],
-      "replacesOldRecording": false,
-      "kind": "sentence"
-    },
-    {
       "id": "s-ts02-08",
       "listNumbers": [
         45
@@ -1672,7 +1699,7 @@
         "sentence"
       ],
       "lessons": [
-        "Lesson 2"
+        "Lesson 3"
       ],
       "characters": "該乃係椅。",
       "romanisation": "kw'oï-naai haaí ì.",
@@ -1680,7 +1707,7 @@
       "contexts": [
         {
           "no": 45,
-          "lesson": "Lesson 2",
+          "lesson": "Lesson 3",
           "kind": "sentence",
           "characters": "該乃係椅。",
           "romanisation": "kw'oï-naai haaí ì.",
@@ -1699,7 +1726,7 @@
       "kind": "sentence"
     },
     {
-      "id": "s-ts02-09",
+      "id": "s-ts02-07",
       "listNumbers": [
         46
       ],
@@ -1707,32 +1734,27 @@
         "sentence"
       ],
       "lessons": [
-        "Lesson 2"
+        "Lesson 3"
       ],
-      "characters": "嚀乃係簿。",
-      "romanisation": "nìng-naai haaí poô*.",
-      "english": "That is a notebook.",
+      "characters": "聽早見。",
+      "romanisation": "hìng-to kièn.",
+      "english": "See you tomorrow.",
       "contexts": [
         {
           "no": 46,
-          "lesson": "Lesson 2",
+          "lesson": "Lesson 3",
           "kind": "sentence",
-          "characters": "嚀乃係簿。",
-          "romanisation": "nìng-naai haaí poô*.",
-          "english": "That is a notebook.",
-          "file": "s-ts02-09.wav",
+          "characters": "聽早見。",
+          "romanisation": "hìng-to kièn.",
+          "english": "See you tomorrow.",
+          "file": "s-ts02-07.wav",
           "existingAudio": "none",
-          "note": "DLI Lesson 4 oral material 4. Native recording pending."
+          "note": "DLI Lesson 5 oral material 10. Native recording pending."
         }
       ],
-      "flags": [
-        {
-          "kind": "pronunciation",
-          "text": "The old course marks this word with * (possibly a changed tone). Please say it the way you normally would."
-        }
-      ],
+      "flags": [],
       "lexIds": [
-        "s:ts02-09"
+        "s:ts02-07"
       ],
       "existingAudio": [],
       "replacesOldRecording": false,
@@ -1747,7 +1769,7 @@
         "sentence"
       ],
       "lessons": [
-        "Lesson 2"
+        "Lesson 3"
       ],
       "characters": "乃乃係枱？",
       "romanisation": "naaì-naai haaí hoì*?",
@@ -1755,7 +1777,7 @@
       "contexts": [
         {
           "no": 47,
-          "lesson": "Lesson 2",
+          "lesson": "Lesson 3",
           "kind": "sentence",
           "characters": "乃乃係枱？",
           "romanisation": "naaì-naai haaí hoì*?",
@@ -1787,7 +1809,7 @@
         "sentence"
       ],
       "lessons": [
-        "Lesson 2"
+        "Lesson 3"
       ],
       "characters": "該乃係枱。",
       "romanisation": "kw'oï-naai haaí hoì*.",
@@ -1795,7 +1817,7 @@
       "contexts": [
         {
           "no": 48,
-          "lesson": "Lesson 2",
+          "lesson": "Lesson 3",
           "kind": "sentence",
           "characters": "該乃係枱。",
           "romanisation": "kw'oï-naai haaí hoì*.",
@@ -1827,7 +1849,7 @@
         "sentence"
       ],
       "lessons": [
-        "Lesson 2"
+        "Lesson 3"
       ],
       "characters": "該乃係畫報。",
       "romanisation": "kw'oï-naai haaí wâ-pô*.",
@@ -1835,7 +1857,7 @@
       "contexts": [
         {
           "no": 49,
-          "lesson": "Lesson 2",
+          "lesson": "Lesson 3",
           "kind": "sentence",
           "characters": "該乃係畫報。",
           "romanisation": "kw'oï-naai haaí wâ-pô*.",
@@ -1871,7 +1893,7 @@
         "word"
       ],
       "lessons": [
-        "Lesson 3"
+        "Lesson 4"
       ],
       "characters": "該一間",
       "romanisation": "kw'oï yit-kaàn",
@@ -1879,7 +1901,7 @@
       "contexts": [
         {
           "no": 50,
-          "lesson": "Lesson 3",
+          "lesson": "Lesson 4",
           "kind": "word",
           "characters": "該一間",
           "romanisation": "kw'oï yit-kaàn",
@@ -1906,7 +1928,7 @@
         "word"
       ],
       "lessons": [
-        "Lesson 3"
+        "Lesson 4"
       ],
       "characters": "嚀一間",
       "romanisation": "nìng yit-kaàn",
@@ -1914,7 +1936,7 @@
       "contexts": [
         {
           "no": 51,
-          "lesson": "Lesson 3",
+          "lesson": "Lesson 4",
           "kind": "word",
           "characters": "嚀一間",
           "romanisation": "nìng yit-kaàn",
@@ -1941,7 +1963,7 @@
         "word"
       ],
       "lessons": [
-        "Lesson 3"
+        "Lesson 4"
       ],
       "characters": "學校",
       "romanisation": "hôk-haaû",
@@ -1949,7 +1971,7 @@
       "contexts": [
         {
           "no": 52,
-          "lesson": "Lesson 3",
+          "lesson": "Lesson 4",
           "kind": "word",
           "characters": "學校",
           "romanisation": "hôk-haaû",
@@ -1976,7 +1998,7 @@
         "word"
       ],
       "lessons": [
-        "Lesson 3"
+        "Lesson 4"
       ],
       "characters": "班房",
       "romanisation": "paàn-fòng*",
@@ -1984,7 +2006,7 @@
       "contexts": [
         {
           "no": 53,
-          "lesson": "Lesson 3",
+          "lesson": "Lesson 4",
           "kind": "word",
           "characters": "班房",
           "romanisation": "paàn-fòng*",
@@ -2016,7 +2038,7 @@
         "word"
       ],
       "lessons": [
-        "Lesson 3"
+        "Lesson 4"
       ],
       "characters": "先生",
       "romanisation": "lhìng-saàng",
@@ -2024,7 +2046,7 @@
       "contexts": [
         {
           "no": 54,
-          "lesson": "Lesson 3",
+          "lesson": "Lesson 4",
           "kind": "word",
           "characters": "先生",
           "romanisation": "lhìng-saàng",
@@ -2051,7 +2073,7 @@
         "word"
       ],
       "lessons": [
-        "Lesson 3"
+        "Lesson 4"
       ],
       "characters": "學生",
       "romanisation": "hôk-saàng",
@@ -2059,7 +2081,7 @@
       "contexts": [
         {
           "no": 55,
-          "lesson": "Lesson 3",
+          "lesson": "Lesson 4",
           "kind": "word",
           "characters": "學生",
           "romanisation": "hôk-saàng",
@@ -2086,7 +2108,7 @@
         "word"
       ],
       "lessons": [
-        "Lesson 3"
+        "Lesson 4"
       ],
       "characters": "黑板",
       "romanisation": "haak-paan",
@@ -2094,7 +2116,7 @@
       "contexts": [
         {
           "no": 56,
-          "lesson": "Lesson 3",
+          "lesson": "Lesson 4",
           "kind": "word",
           "characters": "黑板",
           "romanisation": "haak-paan",
@@ -2121,7 +2143,7 @@
         "word"
       ],
       "lessons": [
-        "Lesson 3"
+        "Lesson 4"
       ],
       "characters": "屋",
       "romanisation": "uk",
@@ -2129,7 +2151,7 @@
       "contexts": [
         {
           "no": 57,
-          "lesson": "Lesson 3",
+          "lesson": "Lesson 4",
           "kind": "word",
           "characters": "屋",
           "romanisation": "uk",
@@ -2156,7 +2178,7 @@
         "word"
       ],
       "lessons": [
-        "Lesson 3"
+        "Lesson 4"
       ],
       "characters": "窗",
       "romanisation": "t'òng",
@@ -2164,7 +2186,7 @@
       "contexts": [
         {
           "no": 58,
-          "lesson": "Lesson 3",
+          "lesson": "Lesson 4",
           "kind": "word",
           "characters": "窗",
           "romanisation": "t'òng",
@@ -2191,7 +2213,7 @@
         "word"
       ],
       "lessons": [
-        "Lesson 3"
+        "Lesson 4"
       ],
       "characters": "門",
       "romanisation": "mòn",
@@ -2199,7 +2221,7 @@
       "contexts": [
         {
           "no": 59,
-          "lesson": "Lesson 3",
+          "lesson": "Lesson 4",
           "kind": "word",
           "characters": "門",
           "romanisation": "mòn",
@@ -2226,7 +2248,7 @@
         "word"
       ],
       "lessons": [
-        "Lesson 3"
+        "Lesson 4"
       ],
       "characters": "有",
       "romanisation": "yiû",
@@ -2234,7 +2256,7 @@
       "contexts": [
         {
           "no": 60,
-          "lesson": "Lesson 3",
+          "lesson": "Lesson 4",
           "kind": "word",
           "characters": "有",
           "romanisation": "yiû",
@@ -2261,7 +2283,7 @@
         "word"
       ],
       "lessons": [
-        "Lesson 3"
+        "Lesson 4"
       ],
       "characters": "冇",
       "romanisation": "mò",
@@ -2269,7 +2291,7 @@
       "contexts": [
         {
           "no": 61,
-          "lesson": "Lesson 3",
+          "lesson": "Lesson 4",
           "kind": "word",
           "characters": "冇",
           "romanisation": "mò",
@@ -2296,7 +2318,7 @@
         "word"
       ],
       "lessons": [
-        "Lesson 3"
+        "Lesson 4"
       ],
       "characters": "有冇",
       "romanisation": "yiû-mò",
@@ -2304,7 +2326,7 @@
       "contexts": [
         {
           "no": 62,
-          "lesson": "Lesson 3",
+          "lesson": "Lesson 4",
           "kind": "word",
           "characters": "有冇",
           "romanisation": "yiû-mò",
@@ -2331,7 +2353,7 @@
         "word"
       ],
       "lessons": [
-        "Lesson 3"
+        "Lesson 4"
       ],
       "characters": "呀",
       "romanisation": "à",
@@ -2339,7 +2361,7 @@
       "contexts": [
         {
           "no": 63,
-          "lesson": "Lesson 3",
+          "lesson": "Lesson 4",
           "kind": "word",
           "characters": "呀",
           "romanisation": "à",
@@ -2366,7 +2388,7 @@
         "sentence"
       ],
       "lessons": [
-        "Lesson 3"
+        "Lesson 4"
       ],
       "characters": "該一間係唔係學校？",
       "romanisation": "kw'oï yit-kaàn haaí m-haaí hôk-haaû?",
@@ -2374,7 +2396,7 @@
       "contexts": [
         {
           "no": 64,
-          "lesson": "Lesson 3",
+          "lesson": "Lesson 4",
           "kind": "sentence",
           "characters": "該一間係唔係學校？",
           "romanisation": "kw'oï yit-kaàn haaí m-haaí hôk-haaû?",
@@ -2401,7 +2423,7 @@
         "sentence"
       ],
       "lessons": [
-        "Lesson 3"
+        "Lesson 4"
       ],
       "characters": "係，該一間係學校。",
       "romanisation": "haaí, kw'oï yit-kaàn haaí hôk-haaû.",
@@ -2409,7 +2431,7 @@
       "contexts": [
         {
           "no": 65,
-          "lesson": "Lesson 3",
+          "lesson": "Lesson 4",
           "kind": "sentence",
           "characters": "係，該一間係學校。",
           "romanisation": "haaí, kw'oï yit-kaàn haaí hôk-haaû.",
@@ -2436,7 +2458,7 @@
         "sentence"
       ],
       "lessons": [
-        "Lesson 3"
+        "Lesson 4"
       ],
       "characters": "嚀一間學校有冇班房呀？",
       "romanisation": "nìng yit-kaàn hôk-haaû yiû mò paàn-fòng* à?",
@@ -2444,7 +2466,7 @@
       "contexts": [
         {
           "no": 66,
-          "lesson": "Lesson 3",
+          "lesson": "Lesson 4",
           "kind": "sentence",
           "characters": "嚀一間學校有冇班房呀？",
           "romanisation": "nìng yit-kaàn hôk-haaû yiû mò paàn-fòng* à?",
@@ -2476,7 +2498,7 @@
         "sentence"
       ],
       "lessons": [
-        "Lesson 3"
+        "Lesson 4"
       ],
       "characters": "有，嚀一間學校有班房。",
       "romanisation": "yiû, nìng yit-kaàn hôk-haaû yiû paàn-fòng*.",
@@ -2484,7 +2506,7 @@
       "contexts": [
         {
           "no": 67,
-          "lesson": "Lesson 3",
+          "lesson": "Lesson 4",
           "kind": "sentence",
           "characters": "有，嚀一間學校有班房。",
           "romanisation": "yiû, nìng yit-kaàn hôk-haaû yiû paàn-fòng*.",
@@ -2516,7 +2538,7 @@
         "sentence"
       ],
       "lessons": [
-        "Lesson 3"
+        "Lesson 4"
       ],
       "characters": "該一間班房有冇先生呀？",
       "romanisation": "kw'oï yit-kaàn paàn-fòng* yiû-mò lhìng-saàng à?",
@@ -2524,7 +2546,7 @@
       "contexts": [
         {
           "no": 68,
-          "lesson": "Lesson 3",
+          "lesson": "Lesson 4",
           "kind": "sentence",
           "characters": "該一間班房有冇先生呀？",
           "romanisation": "kw'oï yit-kaàn paàn-fòng* yiû-mò lhìng-saàng à?",
@@ -2556,7 +2578,7 @@
         "sentence"
       ],
       "lessons": [
-        "Lesson 3"
+        "Lesson 4"
       ],
       "characters": "冇，嚀一間班房冇先生。",
       "romanisation": "mò, nìng yit-kaàn paàn-fòng* mò lhìng-saàng.",
@@ -2564,7 +2586,7 @@
       "contexts": [
         {
           "no": 69,
-          "lesson": "Lesson 3",
+          "lesson": "Lesson 4",
           "kind": "sentence",
           "characters": "冇，嚀一間班房冇先生。",
           "romanisation": "mò, nìng yit-kaàn paàn-fòng* mò lhìng-saàng.",
@@ -2600,7 +2622,7 @@
         "sentence"
       ],
       "lessons": [
-        "Lesson 3"
+        "Lesson 4"
       ],
       "characters": "嚀一間屋有門嗎？",
       "romanisation": "nìng yit-kaàn uk yiû mòn mà?",
@@ -2608,7 +2630,7 @@
       "contexts": [
         {
           "no": 70,
-          "lesson": "Lesson 3",
+          "lesson": "Lesson 4",
           "kind": "sentence",
           "characters": "嚀一間屋有門嗎？",
           "romanisation": "nìng yit-kaàn uk yiû mòn mà?",
@@ -2635,7 +2657,7 @@
         "sentence"
       ],
       "lessons": [
-        "Lesson 3"
+        "Lesson 4"
       ],
       "characters": "有，該一間屋有門。",
       "romanisation": "yiû, kw'oï yit-kaàn uk yiû mòn.",
@@ -2643,7 +2665,7 @@
       "contexts": [
         {
           "no": 71,
-          "lesson": "Lesson 3",
+          "lesson": "Lesson 4",
           "kind": "sentence",
           "characters": "有，該一間屋有門。",
           "romanisation": "yiû, kw'oï yit-kaàn uk yiû mòn.",
@@ -2670,7 +2692,7 @@
         "sentence"
       ],
       "lessons": [
-        "Lesson 3"
+        "Lesson 4"
       ],
       "characters": "嚀一間班房有冇黑板呢？",
       "romanisation": "nìng yit-kaàn paàn-fòng* yiû-mò haak-paan ne?",
@@ -2678,7 +2700,7 @@
       "contexts": [
         {
           "no": 72,
-          "lesson": "Lesson 3",
+          "lesson": "Lesson 4",
           "kind": "sentence",
           "characters": "嚀一間班房有冇黑板呢？",
           "romanisation": "nìng yit-kaàn paàn-fòng* yiû-mò haak-paan ne?",
@@ -2710,7 +2732,7 @@
         "sentence"
       ],
       "lessons": [
-        "Lesson 3"
+        "Lesson 4"
       ],
       "characters": "有，該一間班房有黑板。",
       "romanisation": "yiû, kw'oï yit-kaàn paàn-fòng* yiû haak-paan.",
@@ -2718,7 +2740,7 @@
       "contexts": [
         {
           "no": 73,
-          "lesson": "Lesson 3",
+          "lesson": "Lesson 4",
           "kind": "sentence",
           "characters": "有，該一間班房有黑板。",
           "romanisation": "yiû, kw'oï yit-kaàn paàn-fòng* yiû haak-paan.",
@@ -2750,7 +2772,7 @@
         "sentence"
       ],
       "lessons": [
-        "Lesson 3"
+        "Lesson 4"
       ],
       "characters": "該一間屋有窗嗎？",
       "romanisation": "kw'oï yit-kaàn uk yiû t'òng mà?",
@@ -2758,7 +2780,7 @@
       "contexts": [
         {
           "no": 74,
-          "lesson": "Lesson 3",
+          "lesson": "Lesson 4",
           "kind": "sentence",
           "characters": "該一間屋有窗嗎？",
           "romanisation": "kw'oï yit-kaàn uk yiû t'òng mà?",
@@ -2785,7 +2807,7 @@
         "sentence"
       ],
       "lessons": [
-        "Lesson 3"
+        "Lesson 4"
       ],
       "characters": "冇，嚀一間屋冇窗。",
       "romanisation": "mò, nìng yit-kaàn uk mò t'òng.",
@@ -2793,7 +2815,7 @@
       "contexts": [
         {
           "no": 75,
-          "lesson": "Lesson 3",
+          "lesson": "Lesson 4",
           "kind": "sentence",
           "characters": "冇，嚀一間屋冇窗。",
           "romanisation": "mò, nìng yit-kaàn uk mò t'òng.",

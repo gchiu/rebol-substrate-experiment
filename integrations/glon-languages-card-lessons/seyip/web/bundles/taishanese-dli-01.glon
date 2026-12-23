@@ -6,60 +6,118 @@ cards: reduce [
   explain "New words first: listen and repeat, then recall each word before the sentences."
   narrate [ "en:First learn the words. Listen, repeat, then say each word from its meaning." ]
   introduce "早晨" "Good morning." "w:ts-morning" "ts-dli-l04-morning"
+  narrate [ "en:Listen to the new word." "yue:早晨" "en:It means good morning. Say it aloud." ]
   recall "You meet someone in the morning. Greet them." "早晨" "Good morning." "ts-dli-l04-morning"
+  narrate [ "en:Say the Taishanese for this meaning. Then reveal the answer to check." ]
   introduce "再見" "Goodbye; see you again." "w:ts-goodbye" "ts-dli-l04-goodbye"
+  narrate [ "en:Listen to the new word." "yue:再見" "en:It means goodbye, or see you again. Say it aloud." ]
   recall "Someone is leaving. Say goodbye." "再見" "Goodbye; see you again." "ts-dli-l04-goodbye"
-  introduce "好" "good; fine; all right; OK. Audio unavailable" "w:ts-good" ""
-  recall "good; fine; all right; OK." "好" "good; fine; all right; OK. Audio unavailable" ""
-  introduce "好好" "fine; good" "w:ts-good-good" "ts-dli-l05-fine"
-  recall "fine; good" "好好" "fine; good." "ts-dli-l05-fine"
+  narrate [ "en:Say the Taishanese for this meaning. Then reveal the answer to check." ]
+  introduce "好" "good; fine; all right; OK." "w:ts-good" ""
+  narrate [ "en:Listen to the new word." "yue:好" "en:It means good, fine, or all right. Say it aloud." ]
+  recall "good; fine; all right; OK." "好" "good; fine; all right; OK." ""
+  narrate [ "en:Say the Taishanese for this meaning. Then reveal the answer to check." ]
+  introduce "好好" "fine; good." "w:ts-good-good" "ts-dli-l05-fine"
+  narrate [ "en:Listen to the new word." "yue:好好" "en:It means fine, or very well. Say it aloud." ]
+  recall "fine; good." "好好" "fine; good." "ts-dli-l05-fine"
+  narrate [ "en:Say the Taishanese for this meaning. Then reveal the answer to check." ]
   introduce "咧嗎" "final particle (as in 好咧嗎？)" "w:ts-la-ma" "ts-dli-l05-la-ma"
+  narrate [ "en:Listen to the new word." "yue:咧嗎" "en:It is a particle that ends a friendly question. Say it aloud." ]
   recall "final particle (as in 好咧嗎？)" "咧嗎" "final particle (as in 好咧嗎？)" "ts-dli-l05-la-ma"
-  introduce "你" "you" "w:ts-you" "ts-dli-l05-you"
-  recall "you" "你" "you." "ts-dli-l05-you"
-  introduce "呢" "final particle" "w:ts-ne" "ts-dli-l05-ne"
-  recall "final particle" "呢" "final particle." "ts-dli-l05-ne"
-  introduce "嗎" "final particle; question particle. Audio unavailable" "w:ts-ma" ""
-  recall "final particle; question particle." "嗎" "final particle; question particle. Audio unavailable" ""
-  introduce "我" "I; me. Audio unavailable" "w:ts-i" ""
-  recall "I; me." "我" "I; me. Audio unavailable" ""
-  introduce "唔" "not; cannot; negative prefix. Audio unavailable" "w:ts-m" ""
-  recall "not; cannot; negative prefix." "唔" "not; cannot; negative prefix. Audio unavailable" ""
-  introduce "唔使" "need not; it is unnecessary" "w:ts-m-soi" "ts-dli-l06-m-soi"
-  recall "need not; it is unnecessary" "唔使" "need not; it is unnecessary." "ts-dli-l06-m-soi"
-  introduce "唔該" "thank you; excuse me; much obliged" "w:ts-thank-you" "ts-dli-l06-thank-you"
-  recall "thank you; excuse me; much obliged" "唔該" "thank you; excuse me; much obliged." "ts-dli-l06-thank-you"
+  narrate [ "en:Say the Taishanese for this meaning. Then reveal the answer to check." ]
+  introduce "你" "you." "w:ts-you" "ts-dli-l05-you"
+  narrate [ "en:Listen to the new word." "yue:你" "en:It means you. Say it aloud." ]
+  recall "you." "你" "you." "ts-dli-l05-you"
+  narrate [ "en:Say the Taishanese for this meaning. Then reveal the answer to check." ]
+  introduce "呢" "final particle (as in 你呢？, and you?)" "w:ts-ne" "ts-dli-l05-ne"
+  narrate [ "en:Listen to the new word." "yue:呢" "en:It is a particle that ends a question, as in: and you? Say it aloud." ]
+  recall "final particle (as in 你呢？, and you?)" "呢" "final particle (as in 你呢？, and you?)" "ts-dli-l05-ne"
+  narrate [ "en:Say the Taishanese for this meaning. Then reveal the answer to check." ]
+  introduce "嗎" "final particle; question particle." "w:ts-ma" ""
+  narrate [ "en:Listen to the new word." "yue:嗎" "en:It is a question particle. Say it aloud." ]
+  recall "final particle; question particle." "嗎" "final particle; question particle." ""
+  narrate [ "en:Say the Taishanese for this meaning. Then reveal the answer to check." ]
+  introduce "我" "I; me." "w:ts-i" ""
+  narrate [ "en:Listen to the new word." "yue:我" "en:It means I, or me. Say it aloud." ]
+  recall "I; me." "我" "I; me." ""
+  narrate [ "en:Say the Taishanese for this meaning. Then reveal the answer to check." ]
+  introduce "唔" "not; negative prefix." "w:ts-m" ""
+  narrate [ "en:Listen to the new word." "yue:唔" "en:It means not. Say it aloud." ]
+  recall "not; negative prefix." "唔" "not; negative prefix." ""
+  narrate [ "en:Say the Taishanese for this meaning. Then reveal the answer to check." ]
+  introduce "唔使" "need not; it is unnecessary." "w:ts-m-soi" "ts-dli-l06-m-soi"
+  narrate [ "en:Listen to the new word." "yue:唔使" "en:It means there is no need. Say it aloud." ]
+  recall "need not; it is unnecessary." "唔使" "need not; it is unnecessary." "ts-dli-l06-m-soi"
+  narrate [ "en:Say the Taishanese for this meaning. Then reveal the answer to check." ]
+  introduce "唔該" "thank you; excuse me; much obliged." "w:ts-thank-you" "ts-dli-l06-thank-you"
+  narrate [ "en:Listen to the new word." "yue:唔該" "en:It means thank you, or excuse me. Say it aloud." ]
+  recall "thank you; excuse me; much obliged." "唔該" "thank you; excuse me; much obliged." "ts-dli-l06-thank-you"
+  narrate [ "en:Say the Taishanese for this meaning. Then reveal the answer to check." ]
   introduce "該枝" "this piece; this (with classifier chī)" "w:ts-this-piece" "ts-dli-l05-this-piece"
-  recall "this piece; this (with classifier chī)" "該枝" "this piece; this (with classifier chī)." "ts-dli-l05-this-piece"
-  introduce "係" "is; are; am" "w:ts-is" "ts-dli-l05-is"
-  recall "is; are; am" "係" "is; are; am." "ts-dli-l05-is"
-  introduce "係唔係" "be or not be; is it? (A-唔-A question). Audio unavailable" "w:ts-is-it" ""
-  recall "be or not be; is it? (A-唔-A question)." "係唔係" "be or not be; is it? (A-唔-A question). Audio unavailable" ""
-  introduce "粉筆" "chalk" "w:ts-chalk" "ts-dli-l05-chalk"
-  recall "chalk" "粉筆" "chalk." "ts-dli-l05-chalk"
-  explain "Build each complete expression from its parts, then listen."
-  narrate [ "en:Now put the words together into complete sentences, then listen to the questions." ]
+  narrate [ "en:Listen to the new word." "yue:該枝" "en:It means this one, for a stick-shaped thing such as chalk. Say it aloud." ]
+  recall "this piece; this (with classifier chī)" "該枝" "this piece; this (with classifier chī)" "ts-dli-l05-this-piece"
+  narrate [ "en:Say the Taishanese for this meaning. Then reveal the answer to check." ]
+  introduce "係" "is; are; am." "w:ts-is" "ts-dli-l05-is"
+  narrate [ "en:Listen to the new word." "yue:係" "en:It means is, are, or am. Say it aloud." ]
+  recall "is; are; am." "係" "is; are; am." "ts-dli-l05-is"
+  narrate [ "en:Say the Taishanese for this meaning. Then reveal the answer to check." ]
+  introduce "係唔係" "is it? (A-唔-A question)" "w:ts-is-it" ""
+  narrate [ "en:Listen to the new word." "yue:係唔係" "en:It asks: is it, or is it not? Say it aloud." ]
+  recall "is it? (A-唔-A question)" "係唔係" "is it? (A-唔-A question)" ""
+  narrate [ "en:Say the Taishanese for this meaning. Then reveal the answer to check." ]
+  introduce "粉筆" "chalk." "w:ts-chalk" "ts-dli-l05-chalk"
+  narrate [ "en:Listen to the new word." "yue:粉筆" "en:It means chalk. Say it aloud." ]
+  recall "chalk." "粉筆" "chalk." "ts-dli-l05-chalk"
+  narrate [ "en:Say the Taishanese for this meaning. Then reveal the answer to check." ]
+  explain "Build each complete expression from its parts."
+  narrate [ "en:Now put the words together into complete sentences." ]
   build ["好" "咧嗎"] "好咧嗎？" "How are you? / Are you well?" "ts-dli-l05-how-are-you"
+  narrate [ "en:Put the words in order to make the sentence. Say it aloud, then check." ]
   build ["好好" "你" "呢"] "好好，你呢？" "I am fine; and you?" "ts-dli-l05-fine-and-you"
+  narrate [ "en:Put the words in order to make the sentence. Say it aloud, then check." ]
   build ["你" "好" "嗎"] "你好嗎？" "How are you?" "ts-dli-l06-how-are-you"
+  narrate [ "en:Put the words in order to make the sentence. Say it aloud, then check." ]
   build ["我" "好好"] "我好好。" "I am fine." "ts-dli-l06-im-fine"
+  narrate [ "en:Put the words in order to make the sentence. Say it aloud, then check." ]
   build ["唔使" "唔該"] "唔使唔該" "You're welcome; there is no need for thanks." "ts-dli-l06-youre-welcome"
+  narrate [ "en:Put the words in order to make the sentence. Say it aloud, then check." ]
   build ["該枝" "係唔係" "粉筆"] "該枝係唔係粉筆？" "Is this chalk?" "ts-dli-l05-chalk-question"
+  narrate [ "en:Put the words in order to make the sentence. Say it aloud, then check." ]
   build ["係" "該枝" "係" "粉筆"] "係，該枝係粉筆。" "Yes, this is chalk." "ts-dli-l05-chalk-answer"
+  narrate [ "en:Put the words in order to make the sentence. Say it aloud, then check." ]
+  explain "Listening: hear each sentence, work out what it means, then reveal the text."
+  narrate [ "en:Listening practice. Hear each sentence and work out what it means before you reveal the text." ]
+  listen "你好嗎？" "How are you?" "ts-dli-l06-how-are-you"
+  narrate [ "en:Listen, and work out the meaning." "yue:你好嗎？" "en:Listen again if you need to. Then reveal the text." ]
+  listen "唔使唔該" "You're welcome; there is no need for thanks." "ts-dli-l06-youre-welcome"
+  narrate [ "en:Listen, and work out the meaning." "yue:唔使唔該" "en:Listen again if you need to. Then reveal the text." ]
   listen "該枝係唔係粉筆？" "Is this chalk?" "ts-dli-l05-chalk-question"
+  narrate [ "en:Listen, and work out the meaning." "yue:該枝係唔係粉筆？" "en:Listen again if you need to. Then reveal the text." ]
   listen "係，該枝係粉筆。" "Yes, this is chalk." "ts-dli-l05-chalk-answer"
+  narrate [ "en:Listen, and work out the meaning." "yue:係，該枝係粉筆。" "en:Listen again if you need to. Then reveal the text." ]
+  listen "好好，你呢？" "I am fine; and you?" "ts-dli-l05-fine-and-you"
+  narrate [ "en:Listen, and work out the meaning." "yue:好好，你呢？" "en:Listen again if you need to. Then reveal the text." ]
   explain "係 = is/are; 唔係 = is not; 係唔係 = is it? (A-唔-A question); 該枝 = this piece; 粉筆 = chalk."
   narrate [ "en:For a yes or no question, put not between two copies of the verb, like is, not, is." "en:To answer yes, repeat the verb." ]
   explain "Both 好咧嗎？ and 你好嗎？ ask how someone is. Reply 好好。 or 我好好。 唔係 = is not."
   recall "Ask if this piece is chalk." "該枝係唔係粉筆？" "Is this chalk?" "ts-dli-l05-chalk-question"
+  narrate [ "en:Say it in Taishanese. Then reveal the answer to check." ]
   recall "Say that yes, this piece is chalk." "係，該枝係粉筆。" "Yes, this is chalk." "ts-dli-l05-chalk-answer"
+  narrate [ "en:Say it in Taishanese. Then reveal the answer to check." ]
   explain "Role-play: you meet a neighbour in the morning. Say each turn aloud before revealing it."
   narrate [ "en:Role-play. Say each turn aloud, then reveal the answer to check." ]
   recall "Greet your neighbour in the morning." "早晨" "Good morning." "ts-dli-l04-morning"
+  narrate [ "en:Say it in Taishanese. Then reveal the answer to check." ]
   recall "Ask how they are." "好咧嗎？" "How are you? / Are you well?" "ts-dli-l05-how-are-you"
+  narrate [ "en:Say it in Taishanese. Then reveal the answer to check." ]
   recall "Say you are fine and ask about them." "好好，你呢？" "I am fine; and you?" "ts-dli-l05-fine-and-you"
-  recall "Say you are fine." "好好。" "I am fine; good." "ts-dli-l05-fine"
+  narrate [ "en:Say it in Taishanese. Then reveal the answer to check." ]
+  recall "Say you are fine." "我好好。" "I am fine." "ts-dli-l06-im-fine"
+  narrate [ "en:Say it in Taishanese. Then reveal the answer to check." ]
   recall "Thank them." "唔該" "Thank you; excuse me." "ts-dli-l06-thank-you"
+  narrate [ "en:Say it in Taishanese. Then reveal the answer to check." ]
   recall "Say there is no need for thanks." "唔使唔該" "You're welcome; there is no need for thanks." "ts-dli-l06-youre-welcome"
+  narrate [ "en:Say it in Taishanese. Then reveal the answer to check." ]
   recall "Say goodbye." "再見" "Goodbye; see you again." "ts-dli-l04-goodbye"
+  narrate [ "en:Say it in Taishanese. Then reveal the answer to check." ]
 ]

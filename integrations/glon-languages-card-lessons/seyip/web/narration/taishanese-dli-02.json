@@ -2,15 +2,15 @@
   "schema": "glon-narration-plan",
   "version": 1,
   "lessonId": "taishanese-dli-02",
-  "bundleHash": "4b1568a7",
+  "bundleHash": "96270915",
   "cards": [
     {
       "slide": 1,
       "segments": [
         {
           "lang": "en",
-          "text": "In this lesson you ask what things are, and name things in a classroom.",
-          "audio": "nar-en-39b5c90c56"
+          "text": "In this lesson you ask what something is, and name a book, a pen and a notebook.",
+          "audio": "nar-en-0cf0fe6d5c"
         }
       ]
     },
@@ -25,17 +25,315 @@
       ]
     },
     {
-      "slide": 29,
+      "slide": 3,
       "segments": [
         {
           "lang": "en",
-          "text": "Now put the words together into complete sentences, then listen to the questions.",
-          "audio": "nar-en-7fe6f9078e"
+          "text": "Listen to the new word.",
+          "audio": "nar-en-8fe496b169"
+        },
+        {
+          "lang": "yue",
+          "text": "該乃"
+        },
+        {
+          "lang": "en",
+          "text": "It means this, or these. Say it aloud.",
+          "audio": "nar-en-aa0949ed89"
         }
       ]
     },
     {
-      "slide": 39,
+      "slide": 4,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say the Taishanese for this meaning. Then reveal the answer to check.",
+          "audio": "nar-en-c813e59294"
+        }
+      ]
+    },
+    {
+      "slide": 5,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Listen to the new word.",
+          "audio": "nar-en-8fe496b169"
+        },
+        {
+          "lang": "yue",
+          "text": "嚀乃"
+        },
+        {
+          "lang": "en",
+          "text": "It means that, or those. Say it aloud.",
+          "audio": "nar-en-a4b11b516e"
+        }
+      ]
+    },
+    {
+      "slide": 6,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say the Taishanese for this meaning. Then reveal the answer to check.",
+          "audio": "nar-en-c813e59294"
+        }
+      ]
+    },
+    {
+      "slide": 7,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Listen to the new word.",
+          "audio": "nar-en-8fe496b169"
+        },
+        {
+          "lang": "yue",
+          "text": "乃乃"
+        },
+        {
+          "lang": "en",
+          "text": "It means which one? Say it aloud.",
+          "audio": "nar-en-eff2df75d4"
+        }
+      ]
+    },
+    {
+      "slide": 8,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say the Taishanese for this meaning. Then reveal the answer to check.",
+          "audio": "nar-en-c813e59294"
+        }
+      ]
+    },
+    {
+      "slide": 9,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Listen to the new word.",
+          "audio": "nar-en-8fe496b169"
+        },
+        {
+          "lang": "yue",
+          "text": "乜野"
+        },
+        {
+          "lang": "en",
+          "text": "It means what? Say it aloud.",
+          "audio": "nar-en-8d822f6e12"
+        }
+      ]
+    },
+    {
+      "slide": 10,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say the Taishanese for this meaning. Then reveal the answer to check.",
+          "audio": "nar-en-c813e59294"
+        }
+      ]
+    },
+    {
+      "slide": 11,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Listen to the new word.",
+          "audio": "nar-en-8fe496b169"
+        },
+        {
+          "lang": "yue",
+          "text": "書"
+        },
+        {
+          "lang": "en",
+          "text": "It means book. Say it aloud.",
+          "audio": "nar-en-f031155577"
+        }
+      ]
+    },
+    {
+      "slide": 12,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say the Taishanese for this meaning. Then reveal the answer to check.",
+          "audio": "nar-en-c813e59294"
+        }
+      ]
+    },
+    {
+      "slide": 13,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Listen to the new word.",
+          "audio": "nar-en-8fe496b169"
+        },
+        {
+          "lang": "yue",
+          "text": "筆"
+        },
+        {
+          "lang": "en",
+          "text": "It means pen. Say it aloud.",
+          "audio": "nar-en-8026de4049"
+        }
+      ]
+    },
+    {
+      "slide": 14,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say the Taishanese for this meaning. Then reveal the answer to check.",
+          "audio": "nar-en-c813e59294"
+        }
+      ]
+    },
+    {
+      "slide": 15,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Listen to the new word.",
+          "audio": "nar-en-8fe496b169"
+        },
+        {
+          "lang": "yue",
+          "text": "簿"
+        },
+        {
+          "lang": "en",
+          "text": "It means notebook, or exercise book. Say it aloud.",
+          "audio": "nar-en-fc09469d94"
+        }
+      ]
+    },
+    {
+      "slide": 16,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say the Taishanese for this meaning. Then reveal the answer to check.",
+          "audio": "nar-en-c813e59294"
+        }
+      ]
+    },
+    {
+      "slide": 17,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Two words from Lesson 1 come back now. Say each one from its meaning.",
+          "audio": "nar-en-b0b6d0805c"
+        }
+      ]
+    },
+    {
+      "slide": 18,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say the Taishanese for this meaning. Then reveal the answer to check.",
+          "audio": "nar-en-c813e59294"
+        }
+      ]
+    },
+    {
+      "slide": 19,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say the Taishanese for this meaning. Then reveal the answer to check.",
+          "audio": "nar-en-c813e59294"
+        }
+      ]
+    },
+    {
+      "slide": 20,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Now build sentences from the words you know.",
+          "audio": "nar-en-d287638ab5"
+        },
+        {
+          "lang": "en",
+          "text": "The sentence recordings are still to come, so check your answer by reading it.",
+          "audio": "nar-en-9a7c002da1"
+        }
+      ]
+    },
+    {
+      "slide": 21,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Put the words in order to make the sentence. Say it aloud, then check.",
+          "audio": "nar-en-786dedc159"
+        }
+      ]
+    },
+    {
+      "slide": 22,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Put the words in order to make the sentence. Say it aloud, then check.",
+          "audio": "nar-en-786dedc159"
+        }
+      ]
+    },
+    {
+      "slide": 23,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Put the words in order to make the sentence. Say it aloud, then check.",
+          "audio": "nar-en-786dedc159"
+        }
+      ]
+    },
+    {
+      "slide": 24,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Put the words in order to make the sentence. Say it aloud, then check.",
+          "audio": "nar-en-786dedc159"
+        }
+      ]
+    },
+    {
+      "slide": 25,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Put the words in order to make the sentence. Say it aloud, then check.",
+          "audio": "nar-en-786dedc159"
+        }
+      ]
+    },
+    {
+      "slide": 26,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Put the words in order to make the sentence. Say it aloud, then check.",
+          "audio": "nar-en-786dedc159"
+        }
+      ]
+    },
+    {
+      "slide": 27,
       "segments": [
         {
           "lang": "en",
@@ -45,12 +343,236 @@
       ]
     },
     {
-      "slide": 45,
+      "slide": 28,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Listening practice. Hear each word and work out what it means before you reveal the text.",
+          "audio": "nar-en-d856440b67"
+        }
+      ]
+    },
+    {
+      "slide": 29,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Listen, and work out the meaning.",
+          "audio": "nar-en-04def57903"
+        },
+        {
+          "lang": "yue",
+          "text": "筆"
+        },
+        {
+          "lang": "en",
+          "text": "Listen again if you need to. Then reveal the text.",
+          "audio": "nar-en-6c2dfd6cd0"
+        }
+      ]
+    },
+    {
+      "slide": 30,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Listen, and work out the meaning.",
+          "audio": "nar-en-04def57903"
+        },
+        {
+          "lang": "yue",
+          "text": "乜野"
+        },
+        {
+          "lang": "en",
+          "text": "Listen again if you need to. Then reveal the text.",
+          "audio": "nar-en-6c2dfd6cd0"
+        }
+      ]
+    },
+    {
+      "slide": 31,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Listen, and work out the meaning.",
+          "audio": "nar-en-04def57903"
+        },
+        {
+          "lang": "yue",
+          "text": "簿"
+        },
+        {
+          "lang": "en",
+          "text": "Listen again if you need to. Then reveal the text.",
+          "audio": "nar-en-6c2dfd6cd0"
+        }
+      ]
+    },
+    {
+      "slide": 32,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Listen, and work out the meaning.",
+          "audio": "nar-en-04def57903"
+        },
+        {
+          "lang": "yue",
+          "text": "嚀乃"
+        },
+        {
+          "lang": "en",
+          "text": "Listen again if you need to. Then reveal the text.",
+          "audio": "nar-en-6c2dfd6cd0"
+        }
+      ]
+    },
+    {
+      "slide": 33,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Listen, and work out the meaning.",
+          "audio": "nar-en-04def57903"
+        },
+        {
+          "lang": "yue",
+          "text": "書"
+        },
+        {
+          "lang": "en",
+          "text": "Listen again if you need to. Then reveal the text.",
+          "audio": "nar-en-6c2dfd6cd0"
+        }
+      ]
+    },
+    {
+      "slide": 34,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Listen, and work out the meaning.",
+          "audio": "nar-en-04def57903"
+        },
+        {
+          "lang": "yue",
+          "text": "該枝係唔係粉筆？"
+        },
+        {
+          "lang": "en",
+          "text": "Listen again if you need to. Then reveal the text.",
+          "audio": "nar-en-6c2dfd6cd0"
+        }
+      ]
+    },
+    {
+      "slide": 35,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say it in Taishanese. Then reveal the answer to check.",
+          "audio": "nar-en-21b16b23cb"
+        }
+      ]
+    },
+    {
+      "slide": 36,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say it in Taishanese. Then reveal the answer to check.",
+          "audio": "nar-en-21b16b23cb"
+        }
+      ]
+    },
+    {
+      "slide": 37,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say it in Taishanese. Then reveal the answer to check.",
+          "audio": "nar-en-21b16b23cb"
+        }
+      ]
+    },
+    {
+      "slide": 38,
       "segments": [
         {
           "lang": "en",
           "text": "Role-play. Say each turn aloud, then reveal the answer to check.",
           "audio": "nar-en-63b96cf804"
+        }
+      ]
+    },
+    {
+      "slide": 39,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say it in Taishanese. Then reveal the answer to check.",
+          "audio": "nar-en-21b16b23cb"
+        }
+      ]
+    },
+    {
+      "slide": 40,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say it in Taishanese. Then reveal the answer to check.",
+          "audio": "nar-en-21b16b23cb"
+        }
+      ]
+    },
+    {
+      "slide": 41,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say it in Taishanese. Then reveal the answer to check.",
+          "audio": "nar-en-21b16b23cb"
+        }
+      ]
+    },
+    {
+      "slide": 42,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say it in Taishanese. Then reveal the answer to check.",
+          "audio": "nar-en-21b16b23cb"
+        }
+      ]
+    },
+    {
+      "slide": 43,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say it in Taishanese. Then reveal the answer to check.",
+          "audio": "nar-en-21b16b23cb"
+        }
+      ]
+    },
+    {
+      "slide": 44,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say it in Taishanese. Then reveal the answer to check.",
+          "audio": "nar-en-21b16b23cb"
+        }
+      ]
+    },
+    {
+      "slide": 45,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say it in Taishanese. Then reveal the answer to check.",
+          "audio": "nar-en-21b16b23cb"
         }
       ]
     }

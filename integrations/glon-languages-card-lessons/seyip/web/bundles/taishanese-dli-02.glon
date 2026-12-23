@@ -1,61 +1,94 @@
 lesson-title: "Seyip (Taishanese) — What is this?"
-lesson-objective: "Ask what something is, point to this, that and which, and name eight classroom objects."
+lesson-objective: "Ask what something is, point to this, that and which, and name a book, a pen and a notebook."
 cards: reduce [
-  explain "Ask what things are, and name things in a classroom."
-  narrate [ "en:In this lesson you ask what things are, and name things in a classroom." ]
+  explain "Ask what something is, and name a book, a pen and a notebook."
+  narrate [ "en:In this lesson you ask what something is, and name a book, a pen and a notebook." ]
   explain "New words first: listen and repeat, then recall each word before the sentences."
   narrate [ "en:First learn the words. Listen, repeat, then say each word from its meaning." ]
-  introduce "該乃" "this; these. Audio unavailable" "w:ts-this" ""
-  recall "this; these." "該乃" "this; these. Audio unavailable" ""
-  introduce "嚀乃" "that; those. Audio unavailable" "w:ts-that" ""
-  recall "that; those." "嚀乃" "that; those. Audio unavailable" ""
-  introduce "乃乃" "which? Audio unavailable" "w:ts-which" ""
-  recall "which?" "乃乃" "which? Audio unavailable" ""
-  introduce "乜野" "what? Audio unavailable" "w:ts-what" ""
-  recall "what?" "乜野" "what? Audio unavailable" ""
-  introduce "書" "book. Audio unavailable" "w:ts-book" ""
-  recall "book" "書" "book. Audio unavailable" ""
-  introduce "筆" "pen. Audio unavailable" "w:ts-pen" ""
-  recall "pen" "筆" "pen. Audio unavailable" ""
-  introduce "簿" "notebook; exercise book. Audio unavailable" "w:ts-notebook" ""
-  recall "notebook; exercise book" "簿" "notebook; exercise book. Audio unavailable" ""
-  introduce "椅" "chair. Audio unavailable" "w:ts-chair" ""
-  recall "chair" "椅" "chair. Audio unavailable" ""
-  introduce "紙" "paper. Audio unavailable" "w:ts-paper" ""
-  recall "paper" "紙" "paper. Audio unavailable" ""
-  introduce "枱" "table; desk. Audio unavailable" "w:ts-table" ""
-  recall "table; desk" "枱" "table; desk. Audio unavailable" ""
-  introduce "畫報" "magazine. Audio unavailable" "w:ts-magazine" ""
-  recall "magazine" "畫報" "magazine. Audio unavailable" ""
-  introduce "聽早" "tomorrow. Audio unavailable" "w:ts-tomorrow" ""
-  recall "tomorrow" "聽早" "tomorrow. Audio unavailable" ""
-  introduce "見" "to see. Audio unavailable" "w:ts-see" ""
-  recall "to see" "見" "to see. Audio unavailable" ""
-  explain "Build each complete sentence from its parts, then listen."
-  narrate [ "en:Now put the words together into complete sentences, then listen to the questions." ]
+  introduce "該乃" "this; these." "w:ts-this" ""
+  narrate [ "en:Listen to the new word." "yue:該乃" "en:It means this, or these. Say it aloud." ]
+  recall "this; these." "該乃" "this; these." ""
+  narrate [ "en:Say the Taishanese for this meaning. Then reveal the answer to check." ]
+  introduce "嚀乃" "that; those." "w:ts-that" ""
+  narrate [ "en:Listen to the new word." "yue:嚀乃" "en:It means that, or those. Say it aloud." ]
+  recall "that; those." "嚀乃" "that; those." ""
+  narrate [ "en:Say the Taishanese for this meaning. Then reveal the answer to check." ]
+  introduce "乃乃" "which?" "w:ts-which" ""
+  narrate [ "en:Listen to the new word." "yue:乃乃" "en:It means which one? Say it aloud." ]
+  recall "which?" "乃乃" "which?" ""
+  narrate [ "en:Say the Taishanese for this meaning. Then reveal the answer to check." ]
+  introduce "乜野" "what?" "w:ts-what" ""
+  narrate [ "en:Listen to the new word." "yue:乜野" "en:It means what? Say it aloud." ]
+  recall "what?" "乜野" "what?" ""
+  narrate [ "en:Say the Taishanese for this meaning. Then reveal the answer to check." ]
+  introduce "書" "book." "w:ts-book" ""
+  narrate [ "en:Listen to the new word." "yue:書" "en:It means book. Say it aloud." ]
+  recall "book." "書" "book." ""
+  narrate [ "en:Say the Taishanese for this meaning. Then reveal the answer to check." ]
+  introduce "筆" "pen." "w:ts-pen" ""
+  narrate [ "en:Listen to the new word." "yue:筆" "en:It means pen. Say it aloud." ]
+  recall "pen." "筆" "pen." ""
+  narrate [ "en:Say the Taishanese for this meaning. Then reveal the answer to check." ]
+  introduce "簿" "notebook; exercise book." "w:ts-notebook" ""
+  narrate [ "en:Listen to the new word." "yue:簿" "en:It means notebook, or exercise book. Say it aloud." ]
+  recall "notebook; exercise book." "簿" "notebook; exercise book." ""
+  narrate [ "en:Say the Taishanese for this meaning. Then reveal the answer to check." ]
+  explain "From Lesson 1: 係 = is; 係唔係 = is it?"
+  narrate [ "en:Two words from Lesson 1 come back now. Say each one from its meaning." ]
+  recall "is; are; am." "係" "is; are; am." "ts-dli-l05-is"
+  narrate [ "en:Say the Taishanese for this meaning. Then reveal the answer to check." ]
+  recall "is it? (A-唔-A question)" "係唔係" "is it? (A-唔-A question)" ""
+  narrate [ "en:Say the Taishanese for this meaning. Then reveal the answer to check." ]
+  explain "Build each sentence from its words. The native-speaker recordings of these sentences are still to come: check your answer by reading it."
+  narrate [ "en:Now build sentences from the words you know." "en:The sentence recordings are still to come, so check your answer by reading it." ]
   build ["該乃" "係" "乜野"] "該乃係乜野？" "What is this?" ""
+  narrate [ "en:Put the words in order to make the sentence. Say it aloud, then check." ]
   build ["該乃" "係" "書"] "該乃係書。" "This is a book." ""
+  narrate [ "en:Put the words in order to make the sentence. Say it aloud, then check." ]
   build ["嚀乃" "係" "乜野"] "嚀乃係乜野？" "What is that?" ""
+  narrate [ "en:Put the words in order to make the sentence. Say it aloud, then check." ]
   build ["嚀乃" "係" "筆"] "嚀乃係筆。" "That is a pen." ""
-  build ["乃乃" "係" "紙"] "乃乃係紙？" "Which one is the paper?" ""
-  build ["嚀乃" "係" "紙"] "嚀乃係紙。" "That one is the paper." ""
-  build ["聽早" "見"] "聽早見。" "See you tomorrow." ""
-  listen "該乃係乜野？" "What is this?" ""
-  listen "該乃係書。" "This is a book." ""
+  narrate [ "en:Put the words in order to make the sentence. Say it aloud, then check." ]
+  build ["嚀乃" "係" "簿"] "嚀乃係簿。" "That is a notebook." ""
+  narrate [ "en:Put the words in order to make the sentence. Say it aloud, then check." ]
+  build ["乃乃" "係" "書"] "乃乃係書？" "Which one is the book?" ""
+  narrate [ "en:Put the words in order to make the sentence. Say it aloud, then check." ]
   explain "該乃 = this; 嚀乃 = that; 乃乃 = which? The question word stays where the answer goes: 該乃係乜野？ → 該乃係書。"
   narrate [ "en:The question word goes where the answer will go. Swap it for the thing you name." ]
-  recall "Say that this is a chair." "該乃係椅。" "This is a chair." ""
+  explain "Listening: hear each word, work out what it means, then reveal the text."
+  narrate [ "en:Listening practice. Hear each word and work out what it means before you reveal the text." ]
+  listen "筆" "pen." ""
+  narrate [ "en:Listen, and work out the meaning." "yue:筆" "en:Listen again if you need to. Then reveal the text." ]
+  listen "乜野" "what?" ""
+  narrate [ "en:Listen, and work out the meaning." "yue:乜野" "en:Listen again if you need to. Then reveal the text." ]
+  listen "簿" "notebook; exercise book." ""
+  narrate [ "en:Listen, and work out the meaning." "yue:簿" "en:Listen again if you need to. Then reveal the text." ]
+  listen "嚀乃" "that; those." ""
+  narrate [ "en:Listen, and work out the meaning." "yue:嚀乃" "en:Listen again if you need to. Then reveal the text." ]
+  listen "書" "book." ""
+  narrate [ "en:Listen, and work out the meaning." "yue:書" "en:Listen again if you need to. Then reveal the text." ]
+  listen "該枝係唔係粉筆？" "Is this chalk?" "ts-dli-l05-chalk-question"
+  narrate [ "en:Listen, and work out the meaning." "yue:該枝係唔係粉筆？" "en:Listen again if you need to. Then reveal the text." ]
   recall "Say that that is a notebook." "嚀乃係簿。" "That is a notebook." ""
-  recall "Ask which one is the table." "乃乃係枱？" "Which one is the table?" ""
-  recall "Say that this one is the table." "該乃係枱。" "This is the table." ""
-  recall "Say that this is a magazine." "該乃係畫報。" "This is a magazine." ""
+  narrate [ "en:Say it in Taishanese. Then reveal the answer to check." ]
+  recall "Ask which one is the book." "乃乃係書？" "Which one is the book?" ""
+  narrate [ "en:Say it in Taishanese. Then reveal the answer to check." ]
+  recall "Say that this is a book." "該乃係書。" "This is a book." ""
+  narrate [ "en:Say it in Taishanese. Then reveal the answer to check." ]
   explain "Role-play: a classmate shows you things on the desk. Say each turn aloud before revealing it."
   narrate [ "en:Role-play. Say each turn aloud, then reveal the answer to check." ]
   recall "Greet your classmate in the morning." "早晨" "Good morning." "ts-dli-l04-morning"
+  narrate [ "en:Say it in Taishanese. Then reveal the answer to check." ]
   recall "Ask what this is." "該乃係乜野？" "What is this?" ""
+  narrate [ "en:Say it in Taishanese. Then reveal the answer to check." ]
   recall "Say that it is a book." "該乃係書。" "This is a book." ""
+  narrate [ "en:Say it in Taishanese. Then reveal the answer to check." ]
   recall "Ask what that is." "嚀乃係乜野？" "What is that?" ""
+  narrate [ "en:Say it in Taishanese. Then reveal the answer to check." ]
   recall "Say that it is a pen." "嚀乃係筆。" "That is a pen." ""
+  narrate [ "en:Say it in Taishanese. Then reveal the answer to check." ]
   recall "Thank your classmate." "唔該" "Thank you." "ts-dli-l06-thank-you"
-  recall "Say see you tomorrow." "聽早見。" "See you tomorrow." ""
+  narrate [ "en:Say it in Taishanese. Then reveal the answer to check." ]
+  recall "Say goodbye." "再見" "Goodbye; see you again." "ts-dli-l04-goodbye"
+  narrate [ "en:Say it in Taishanese. Then reveal the answer to check." ]
 ]

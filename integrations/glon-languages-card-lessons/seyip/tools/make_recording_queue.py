@@ -135,7 +135,7 @@ def build() -> dict:
     return {
         "schema": "glon-seyip-recording-queue", "version": 1,
         "id": "seyip-lessons-01-03",
-        "title": "Seyip Lessons 1–3",
+        "title": "Seyip Lessons 1–4",  # the id stays seyip-lessons-01-03: recordings are filed under it
         "source": "integrations/glon-languages-card-lessons/seyip/recording-list.csv (GL-LANG-SEYIP-02)",
         "romanisationLabel": "Romanisation (1962 DLI course, proposed)",
         "romanisationNote": ("The romanisation is the 1962 U.S. Army (DLI) course's own spelling, "

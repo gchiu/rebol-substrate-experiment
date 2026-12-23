@@ -28,6 +28,10 @@ HERE = Path(__file__).resolve().parent.parent          # .../seyip
 BUNDLES = HERE / "web" / "bundles"
 OUT = HERE / "narration-audio"
 VOICE, SPEED = "af_heart", 0.95
+# Spoken respellings, used for synthesis only (the manifest keeps the written
+# text). Kokoro says "Taishanese" as "tationese"; this spelling transcribes
+# back as "Taishanese" (Whisper small.en, GL-LANG-SEYIP-04).
+SAY = {"Taishanese": "Tai-shahn-eez"}
 NARRATE = re.compile(r'^\s*narrate\s+\[([^\]]*)\]\s*$')
 SEG = re.compile(r'"((?:[^"\\]|\\.)*)"')
 
@@ -68,12 +72,16 @@ def main() -> int:
     for text, lesson in segments().items():
         r = rid(text)
         mp3 = OUT / (r + ".mp3")
-        th = hashlib.sha256(text.encode("utf-8")).hexdigest()
+        spoken = text
+        for written, said in SAY.items():
+            spoken = spoken.replace(written, said)
+        th = hashlib.sha256((text + "\x00" + spoken).encode("utf-8")).hexdigest() if spoken != text \
+            else hashlib.sha256(text.encode("utf-8")).hexdigest()
         prev = old.get(r)
         if prev and mp3.exists() and prev.get("textHash") == th and not a.force:
             entries.append(prev)
             continue
-        samples, sr = k.create(text, voice=VOICE, speed=SPEED, lang="en-us")
+        samples, sr = k.create(spoken, voice=VOICE, speed=SPEED, lang="en-us")
         with tempfile.TemporaryDirectory() as td:
             wav = Path(td) / "n.wav"
             sf.write(str(wav), samples, sr)
@@ -85,6 +93,7 @@ def main() -> int:
                                    check=True).stdout.strip())
         entries.append({
             "resourceId": r, "file": mp3.name, "lang": "en", "text": text, "textHash": th,
+            **({"spoken": spoken} if spoken != text else {}),
             "source": "tts", "provider": "kokoro-onnx v1.0 (offline)", "voice": VOICE,
             "speed": SPEED, "format": "mp3 24 kHz mono 48 kbit/s",
             "durationSeconds": round(dur, 2),

@@ -2,20 +2,30 @@
   "schema": "glon-narration-plan",
   "version": 1,
   "lessonId": "taishanese-dli-03",
-  "bundleHash": "4b28fabe",
+  "bundleHash": "ff53b1f7",
   "cards": [
     {
       "slide": 1,
       "segments": [
         {
           "lang": "en",
-          "text": "In this lesson you ask whether a school, a classroom or a house has something, and answer yes or no.",
-          "audio": "nar-en-4144310856"
+          "text": "The recordings for this lesson are still to come.",
+          "audio": "nar-en-85695c0f9c"
         }
       ]
     },
     {
       "slide": 2,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "In this lesson you name more things in a classroom, ask which one, and say see you tomorrow.",
+          "audio": "nar-en-ef71bdb19e"
+        }
+      ]
+    },
+    {
+      "slide": 3,
       "segments": [
         {
           "lang": "en",
@@ -25,32 +35,17 @@
       ]
     },
     {
-      "slide": 31,
+      "slide": 16,
       "segments": [
         {
           "lang": "en",
-          "text": "Now put the words together into complete sentences, then listen to the questions.",
-          "audio": "nar-en-7fe6f9078e"
+          "text": "Now put the words together into complete sentences.",
+          "audio": "nar-en-cc55e2ad71"
         }
       ]
     },
     {
-      "slide": 42,
-      "segments": [
-        {
-          "lang": "en",
-          "text": "To ask whether something is there, say have, not have, then the thing.",
-          "audio": "nar-en-bf08150617"
-        },
-        {
-          "lang": "en",
-          "text": "Answer with have for yes, or have not for no, and then say the whole sentence.",
-          "audio": "nar-en-d5dec824b5"
-        }
-      ]
-    },
-    {
-      "slide": 47,
+      "slide": 24,
       "segments": [
         {
           "lang": "en",

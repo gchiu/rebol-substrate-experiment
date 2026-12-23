@@ -20,7 +20,7 @@
       "id": "unit-taishanese-dli",
       "mainUnitId": "main-taishanese",
       "number": 1,
-      "title": "Greetings, classroom objects and school — based on DLI Lessons 4–6",
+      "title": "Greetings, classroom objects and school — based on DLI Lessons 4–6, with native-speaker recordings",
       "status": "preview",
       "lessons": [
         {
@@ -37,9 +37,15 @@
         },
         {
           "id": "taishanese-dli-03",
-          "title": "School and classroom",
+          "title": "More classroom things (recordings pending)",
           "bundle": "taishanese-dli-03",
           "label": "Lesson 3"
+        },
+        {
+          "id": "taishanese-dli-04",
+          "title": "School and classroom (recordings pending)",
+          "bundle": "taishanese-dli-04",
+          "label": "Lesson 4"
         }
       ]
     }

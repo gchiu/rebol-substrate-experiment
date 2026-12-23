@@ -1,4 +1,4 @@
-# Seyip recording list — Lessons 1–3
+# Seyip recording list — Lessons 1–4
 
 75 recordings: 43 words and short expressions, 32 complete sentences.
 The English narration is spoken English only and needs no Seyip recording.
@@ -40,39 +40,44 @@ Name each file as in the *File* column, or read the numbers aloud before each it
 | 21 | 唔使唔該 | m-soi m-kol | You're welcome; there is no need for thanks. | `w-sent-welcome.wav` | DLI clip ts-dli-l06-youre-welcome |
 | 22 | 該枝係唔係粉筆？ | kw'oï chī haaí m-haaí foon-pit? | Is this chalk? | `w-sent-chalk-q.wav` | DLI clip ts-dli-l05-chalk-question |
 | 23 | 係，該枝係粉筆。 | haaí, kw'oï chī haaí foon-pit. | Yes, this is chalk. | `w-sent-chalk-a.wav` | DLI clip ts-dli-l05-chalk-answer |
-| 24 | 好好。 | ho ho | I am fine; good. | `w-sent-fine.wav` | DLI clip ts-dli-l05-fine |
 
 ## Lesson 2 — What is this?
 
 | No. | Seyip | DLI romanisation | English | File | Existing audio |
 |---:|---|---|---|---|---|
-| 25 | 該乃 | kw'oï-naai | this; these | `w-ts-this.wav` | none |
-| 26 | 嚀乃 | nìng-naai | that; those | `w-ts-that.wav` | none |
-| 27 | 乃乃 | naaì-naai | which? | `w-ts-which.wav` | none |
-| 28 | 乜野 | mot-yé | what? | `w-ts-what.wav` | none |
-| 29 | 書 | sì | book | `w-ts-book.wav` | none |
-| 30 | 筆 | pit | pen | `w-ts-pen.wav` | none |
-| 31 | 簿 | poô* | notebook; exercise book | `w-ts-notebook.wav` | none |
-| 32 | 椅 | ì | chair | `w-ts-chair.wav` | none |
-| 33 | 紙 | chi | paper | `w-ts-paper.wav` | none |
-| 34 | 枱 | hoì* | table; desk | `w-ts-table.wav` | none |
-| 35 | 畫報 | wâ-pô* | magazine | `w-ts-magazine.wav` | none |
-| 36 | 聽早 | hìng-to | tomorrow | `w-ts-tomorrow.wav` | none |
-| 37 | 見 | kièn | to see | `w-ts-see.wav` | none |
-| 38 | 該乃係乜野？ | kw'oï-naai haaí mot-yé? | What is this? | `s-ts02-01.wav` | none |
-| 39 | 該乃係書。 | kw'oï-naai haaí sì. | This is a book. | `s-ts02-02.wav` | none |
-| 40 | 嚀乃係乜野？ | nìng-naai haaí mot-yé? | What is that? | `s-ts02-03.wav` | none |
-| 41 | 嚀乃係筆。 | nìng-naai haaí pit. | That is a pen. | `s-ts02-04.wav` | none |
-| 42 | 乃乃係紙？ | naaì-naai haaí chi? | Which one is the paper? | `s-ts02-05.wav` | none |
-| 43 | 嚀乃係紙。 | nìng-naai haaí chi. | That one is the paper. | `s-ts02-06.wav` | none |
-| 44 | 聽早見。 | hìng-to kièn. | See you tomorrow. | `s-ts02-07.wav` | none |
+| 24 | 該乃 | kw'oï-naai | this; these | `w-ts-this.wav` | none |
+| 25 | 嚀乃 | nìng-naai | that; those | `w-ts-that.wav` | none |
+| 26 | 乃乃 | naaì-naai | which? | `w-ts-which.wav` | none |
+| 27 | 乜野 | mot-yé | what? | `w-ts-what.wav` | none |
+| 28 | 書 | sì | book | `w-ts-book.wav` | none |
+| 29 | 筆 | pit | pen | `w-ts-pen.wav` | none |
+| 30 | 簿 | poô* | notebook; exercise book | `w-ts-notebook.wav` | none |
+| 31 | 該乃係乜野？ | kw'oï-naai haaí mot-yé? | What is this? | `s-ts02-01.wav` | none |
+| 32 | 該乃係書。 | kw'oï-naai haaí sì. | This is a book. | `s-ts02-02.wav` | none |
+| 33 | 嚀乃係乜野？ | nìng-naai haaí mot-yé? | What is that? | `s-ts02-03.wav` | none |
+| 34 | 嚀乃係筆。 | nìng-naai haaí pit. | That is a pen. | `s-ts02-04.wav` | none |
+| 35 | 嚀乃係簿。 | nìng-naai haaí poô*. | That is a notebook. | `s-ts02-09.wav` | none |
+| 36 | 乃乃係書？ | naaì-naai haaí sì? | Which one is the book? | `s-ts02-c1.wav` | none |
+
+## Lesson 3 — More classroom things (recordings pending)
+
+| No. | Seyip | DLI romanisation | English | File | Existing audio |
+|---:|---|---|---|---|---|
+| 37 | 椅 | ì | chair | `w-ts-chair.wav` | none |
+| 38 | 紙 | chi | paper | `w-ts-paper.wav` | none |
+| 39 | 枱 | hoì* | table; desk | `w-ts-table.wav` | none |
+| 40 | 畫報 | wâ-pô* | magazine | `w-ts-magazine.wav` | none |
+| 41 | 聽早 | hìng-to | tomorrow | `w-ts-tomorrow.wav` | none |
+| 42 | 見 | kièn | to see | `w-ts-see.wav` | none |
+| 43 | 乃乃係紙？ | naaì-naai haaí chi? | Which one is the paper? | `s-ts02-05.wav` | none |
+| 44 | 嚀乃係紙。 | nìng-naai haaí chi. | That one is the paper. | `s-ts02-06.wav` | none |
 | 45 | 該乃係椅。 | kw'oï-naai haaí ì. | This is a chair. | `s-ts02-08.wav` | none |
-| 46 | 嚀乃係簿。 | nìng-naai haaí poô*. | That is a notebook. | `s-ts02-09.wav` | none |
+| 46 | 聽早見。 | hìng-to kièn. | See you tomorrow. | `s-ts02-07.wav` | none |
 | 47 | 乃乃係枱？ | naaì-naai haaí hoì*? | Which one is the table? | `s-ts02-10.wav` | none |
 | 48 | 該乃係枱。 | kw'oï-naai haaí hoì*. | This is the table. | `s-ts02-11.wav` | none |
 | 49 | 該乃係畫報。 | kw'oï-naai haaí wâ-pô*. | This is a magazine. | `s-ts02-12.wav` | none |
 
-## Lesson 3 — School and classroom
+## Lesson 4 — School and classroom (recordings pending)
 
 | No. | Seyip | DLI romanisation | English | File | Existing audio |
 |---:|---|---|---|---|---|
@@ -107,6 +112,6 @@ Name each file as in the *File* column, or read the numbers aloud before each it
 
 - Which Seyip variety and town do you speak (for example Taicheng, Doumen, Sun Wui)?
 - 該乃 / 嚀乃 / 乃乃 (this, that, which): the old course writes each with a mouth radical (口+該, 口+寧, 口+乃). Which characters, if any, would you write?
-- In the Lesson 3 answers the old course's characters print 有 (have) where its romanisation says mò (have not). We follow mò (冇). Is that right?
+- In the Lesson 4 answers the old course's characters print 有 (have) where its romanisation says mò (have not). We follow mò (冇). Is that right?
 - 簿 (notebook) and 枱 (table): the old course prints 部 and 抬. Which do you use?
 - 乜野 (what?): is this how you say it, or do you say something else?
