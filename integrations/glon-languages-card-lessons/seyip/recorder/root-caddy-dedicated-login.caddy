@@ -1,34 +1,47 @@
-# GL-LANG-SEYIP-03 — optional dedicated Seyip login (operator action; NOT applied)
+# GL-LANG-SEYIP-03 — dedicated Seyip login `quin` at the root edge (operator runbook)
 #
-# Today the Seyip recorder accepts only the existing teacher preview login. That
-# login also opens the Cantonese teacher recorder. To give the native speaker a
-# login that opens only the Seyip recorder and the Seyip lessons:
+# The dedicated login lets the native speaker open the Seyip recorder and the
+# three Seyip lessons, and nothing else. It needs two layers:
 #
-# 1. Create the password and its hash on the VPS (the password never goes into
-#    Git, OpenViking or chat):
-#      umask 077; head -c 18 /dev/urandom | base64 | tr -d '/+=' > ~/glon-languages/private/.preview-seyip-password
-#      ~/.local/bin/caddy hash-password < ~/glon-languages/private/.preview-seyip-password
-# 2. In the loopback preview Caddy (/var/tmp/glon-fsi-vocab-01-preview/Caddyfile),
-#    add the line   seyip <HASH>   to the basic_auth of both /seyip-recorder
-#    handles, and add a handle for /taishanese-01/* that accepts canto, teacher
-#    and seyip. Validate, then reload with SIGUSR1 (no restart).
-# 3. In the root Caddy (/etc/caddy/Caddyfile, root only), paste the two handles
-#    below INSIDE the preview.canto.tungjung.nz { ... } site block, beside the
-#    existing /experimental/vocabulary-01/* handle. Replace <TEACHER_HASH> with
-#    the hash already used there, and <SEYIP_HASH> with the new one. Validate,
-#    then reload with SIGUSR1:
+# 1. Loopback preview Caddy (127.0.0.1:9481), owned by graham. DONE 2026-12-23:
+#    `quin` added to both /seyip-recorder handles, plus a /taishanese-01*
+#    handle for canto, teacher and quin. Backup: Caddyfile.bak-20261223-seyip-quin.
+#    Password and hash: ~/glon-languages/private/.preview-quin-password and
+#    .preview-quin-hash (mode 0600, never in Git, OpenViking or logs).
+#
+# 2. Root Caddy (/etc/caddy/Caddyfile, root only). Run on the VPS as graham:
+#
+#      TS=$(date -u +%Y%m%dT%H%M%SZ); BACKUP=/etc/caddy/Caddyfile.pre-seyip-quin-$TS
+#      CADDY=/home/graham/.local/bin/caddy
+#      sudo cp -a /etc/caddy/Caddyfile "$BACKUP" && sudo sha256sum /etc/caddy/Caddyfile "$BACKUP"
+#      sudo python3 /home/graham/glon-seyip-recorder/app/root_caddy_seyip_login.py \
+#          --input /etc/caddy/Caddyfile --output /etc/caddy/Caddyfile.new \
+#          --hash-file /home/graham/glon-languages/private/.preview-quin-hash
+#      sudo diff -u /etc/caddy/Caddyfile /etc/caddy/Caddyfile.new | sed -E 's/((canto|teacher|quin) +)\S+/\1<hash>/'
+#      sudo "$CADDY" validate --config /etc/caddy/Caddyfile.new --adapter caddyfile
+#      # continue only after "Valid configuration"
+#      PID=$(systemctl show glon-languages-caddy.service -p MainPID --value)
+#      sudo install -o root -g root -m 0600 /etc/caddy/Caddyfile.new /etc/caddy/Caddyfile
+#      sudo kill -USR1 "$PID"; sleep 2
+#      systemctl show glon-languages-caddy.service -p MainPID -p NRestarts -p ActiveState
+#      echo "backup: $BACKUP"
+#
+#    Rollback, if anything is wrong:
+#      sudo install -o root -g root -m 0600 "$BACKUP" /etc/caddy/Caddyfile
 #      sudo kill -USR1 "$(systemctl show glon-languages-caddy.service -p MainPID --value)"
-# 4. Check: seyip login -> 200 on .../seyip-recorder/ and .../taishanese-01/student/;
-#    401 on .../pronunciation-review/record.html and .../evaluation/.
 #
-# A path-specific handle is more specific than /experimental/vocabulary-01/*,
-# so Caddy uses it for these paths.
+# The helper (recorder/root_caddy_seyip_login.py) inserts the block below,
+# marked BEGIN/END GL-LANG-SEYIP-03 DEDICATED SEYIP LOGIN, before the
+# GL-LANGUAGES-VOCABULARY-01 block. It copies the canto and teacher hashes from
+# the existing /experimental/vocabulary-01/* handle, refuses to run twice, and
+# prints no hash. Caddy orders these routes before /experimental/vocabulary-01/*,
+# which accepts only canto and teacher, so quin gets 401 everywhere else.
 
     handle /experimental/vocabulary-01/seyip-recorder* {
         uri strip_prefix /experimental/vocabulary-01
         basic_auth {
             teacher <TEACHER_HASH>
-            seyip <SEYIP_HASH>
+            quin <QUIN_HASH>
         }
         reverse_proxy https://127.0.0.1:9481 {
             transport http {
@@ -36,12 +49,12 @@
             }
         }
     }
-    handle /experimental/vocabulary-01/taishanese-01/* {
+    handle /experimental/vocabulary-01/taishanese-01* {
         uri strip_prefix /experimental/vocabulary-01
         basic_auth {
             canto <CANTO_HASH>
             teacher <TEACHER_HASH>
-            seyip <SEYIP_HASH>
+            quin <QUIN_HASH>
         }
         reverse_proxy https://127.0.0.1:9481 {
             transport http {

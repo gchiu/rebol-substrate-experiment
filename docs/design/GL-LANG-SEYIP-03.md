@@ -213,3 +213,34 @@ Changed:
 - `tools/build_seyip_preview.py`: `--recordings`
 - `tools/test_seyip_preview.py`: `--mobile`, login from the environment
 - `seyip/README.md`
+
+## 9. Addendum: dedicated `quin` login (2026-12-23)
+
+- A random 20-character alphanumeric password (about 119 bits) and its bcrypt
+  hash were generated on the VPS into `~/glon-languages/private/.preview-quin-password`
+  and `.preview-quin-hash` (mode 0600). Neither was printed, logged or committed.
+- **Loopback preview Caddy (done):**
+  - `quin` was added to both `/seyip-recorder` handles;
+  - a new `/taishanese-01*` handle accepts `canto`, `teacher` and `quin`;
+  - backed up to `Caddyfile.bak-20261223-seyip-quin`, validated, reloaded with
+    SIGUSR1 (same PID).
+- Access checked against the loopback Caddy:
+
+| Path | none | canto | teacher | quin |
+|---|---|---|---|---|
+| `taishanese-01/student/`, its bundles | 401 | 200 | 200 | 200 |
+| `seyip-recorder/`, `seyip-recorder/api/state` | 401 | 401 | 200 | 200 |
+| `evaluation/`, `pronunciation-review/`, its decision API, `lexicon.json`, `student/` | 401 | 200 | 200 | 401 |
+| `pronunciation-review/record.html`, recording API | 401 | 401 | 200 | 401 |
+
+- The Seyip pages request nothing outside `taishanese-01/` and `seyip-recorder/`:
+  44 requests were recorded across the student page, a card in each lesson, the
+  tutorial, the evaluation page and the recorder.
+- **Root edge (operator, sudo):** `recorder/root_caddy_seyip_login.py` writes a
+  candidate root Caddyfile with a marked block of two handles. It copies the
+  existing `canto`/`teacher` hashes and refuses to run twice. The commands,
+  including backup, validation, SIGUSR1 reload and rollback, are in
+  `recorder/root-caddy-dedicated-login.caddy`. The helper was tested on a mock
+  root Caddyfile built from the committed vocabulary snippet: `Valid
+  configuration`, and the adapted route order puts both Seyip routes before
+  `/experimental/vocabulary-01/*`.

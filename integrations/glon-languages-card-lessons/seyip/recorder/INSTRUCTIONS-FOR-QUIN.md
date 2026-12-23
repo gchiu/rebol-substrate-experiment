@@ -7,7 +7,7 @@ about five minutes to read.
 
 - A phone, tablet or computer with Chrome, Edge or Safari.
 - A quiet room. Hold the phone or microphone about a hand's width from your mouth.
-- The web address and the login, which Graham will send you.
+- The two web addresses and your login (user name `quin` and a password), which Graham will send you.
 
 ## Opening the page
 
@@ -53,6 +53,6 @@ for example which town's Seyip you speak. Please answer them when you can.
 - Nothing you record goes into the lessons until Graham has checked it.
 - You can record an item again even after approving it. The new recording then
   waits for your approval, and the earlier one is kept.
-- To hear the lessons themselves, Graham can send you the lesson preview address.
+- The same login opens the three Seyip lessons, so you can hear how the recordings are used.
 
 If anything does not work, tell Graham what you pressed and what the page said.
