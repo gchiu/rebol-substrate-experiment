@@ -177,6 +177,26 @@
               use by a small class; a 48-lesson Mandarin intermediate course is released for
               supervised student evaluation, pending native-speaker review; a Taishanese lesson
               exists as a private preview. <a href="https://learn.tungjung.nz/student/tutorial.html">Student tutorial and walkthrough video</a></td></tr>
+      <tr><th scope="row">Glon RAD &mdash; Tung Jung Membership</th><td>Deployed for one association; source private</td>
+          <td>A metadata-driven rapid application development framework for REST-backed database
+              applications, deployed for a New Zealand community association. A generic controller
+              written in Glon turns declarative Glon application definitions into query forms with
+              typed parameters, report tables, and list-and-detail record editing. It runs in the
+              browser on the Glon WebAssembly runtime under a JavaScript host. A Python gateway
+              forwards only the requests an application declares to the association&rsquo;s REST
+              services, which hold the data in PostgreSQL. Access is role-based, and each save sends
+              only the changed fields with the record version, so a stale edit comes back as a
+              conflict. Tests boot an application definition the controller has never seen, with
+              different sources, fields and labels, and render it with no code change.</td></tr>
+      <tr><th scope="row">Glon-Mets</th><td>Public test build; experimental</td>
+          <td>A Wellington public-transport journey app for phones: choose a destination and it
+              follows the journey from your location to the stop, onto the bus and to the door.
+              Glon, on the WebAssembly runtime, holds the journey state machine and every decision:
+              stop and bus choice, leave-now advice, when to get off, and alerts. The JavaScript host
+              supplies GPS, the clock, Metlink timetables and optional realtime data, and draws what
+              Glon decides. The test build&rsquo;s bundled timetable expired on 21 November 2026; its
+              simulated journey still runs.
+              <a href="https://gchiu.github.io/glon-mets-pages/?demo=1">Simulated journey</a></td></tr>
       <tr><th scope="row">Glon Shop and HTTPS</th><td>Experimental; pre-release published</td>
           <td>A programmable HTTPS application server in under 300 KiB (Developer Preview 1) and a
               browser storefront demo. <a href="shop/https.html">HTTPS server page</a></td></tr>
@@ -230,6 +250,9 @@
     <li><a href="https://learn.tungjung.nz/student/tutorial.html">
       <strong>Glon Languages tutorial</strong>
       <span>How the Cantonese classroom works, with a walkthrough video</span></a></li>
+    <li><a href="https://gchiu.github.io/glon-mets-pages/?demo=1">
+      <strong>Glon-Mets</strong>
+      <span>A simulated Wellington bus journey, with every decision made in Glon</span></a></li>
     <li><a href="https://github.com/gchiu/rebol-substrate-experiment">
       <strong>Source code</strong>
       <span>The runtime, the language laws and the tests</span></a></li>
