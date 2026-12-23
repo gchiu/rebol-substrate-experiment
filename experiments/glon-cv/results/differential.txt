@@ -1,0 +1,5 @@
+3000 random programs and 7 contour routines, seed 7
+calls equal to the notation executed directly: masm 12018, plain Glon 12018, checked Glon 12018
+forbidden by the notation, reported by checked Glon: 822
+0 differences
+

@@ -1,0 +1,31 @@
+cv/pgm-row line 0 600 dst 0 1600 255
+  changed: 162 elements of dst, 9 scratch cells, 3 data-stack cells (deepest 8), 0 result
+  ok   stack pointers and machine registers as after the word that does nothing
+  ok   emitted code unchanged
+  ok   nothing else in S1's memory changed: no allocation, no neighbour, no runtime cell
+  ok   no collection
+cv/threshold src dst 1600 127 255 0
+  changed: 1201 elements of dst, 8 scratch cells, 2 data-stack cells (deepest 7), 0 result
+  ok   stack pointers and machine registers as after the word that does nothing
+  ok   emitted code unchanged
+  ok   nothing else in S1's memory changed: no allocation, no neighbour, no runtime cell
+  ok   no collection
+cv/find src 0 1 1600 999
+  changed: 0 elements of nothing, 4 scratch cells, 1 data-stack cells (deepest 1), 0 result
+  ok   stack pointers and machine registers as after the word that does nothing
+  ok   emitted code unchanged
+  ok   nothing else in S1's memory changed: no allocation, no neighbour, no runtime cell
+  ok   no collection
+cv/border bits 40 40 255 dst
+  changed: 799 elements of dst, 9 scratch cells, 1 data-stack cells (deepest 1), 0 result
+  ok   stack pointers and machine registers as after the word that does nothing
+  ok   emitted code unchanged
+  ok   nothing else in S1's memory changed: no allocation, no neighbour, no runtime cell
+  ok   no collection
+matrix/poke dst 7 99
+  changed: 1 elements of dst, 2 scratch cells, 0 data-stack cells (deepest 0), 0 result
+  ok   stack pointers and machine registers as after the word that does nothing
+  ok   emitted code unchanged
+  ok   nothing else in S1's memory changed: no allocation, no neighbour, no runtime cell
+  ok   no collection
+0 failures

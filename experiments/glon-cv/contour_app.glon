@@ -3,6 +3,12 @@
 do [
 cv/guard: 1024
 
+;; matrix/poke m i v: element i of matrix m is v; unchecked.  50 code cells
+matrix/poke: masm 3 [
+    LIT 16 DIV LIT SCRATCH_A ! LIT 16 DIV ADD LIT T_STRING SUB LIT 1025 ADD LIT SCRATCH_B !
+    LIT SCRATCH_A @ LIT SCRATCH_B @ ! ARITY 0 EXIT
+]
+
 ;; one line of ASCII PGM values into mat from k; answers the next k (rcvReadPBMAsciiFile)
 ;; ( text from len mat k n maxval ), 251 code cells
 cv/pgm-row: masm 7 [
@@ -67,17 +73,19 @@ cv/find: masm 5 [
 cv/left-pixel: func [mat w h value] [
     answer~: 0
     done~: 0
-    x: 0
+    x~: 0
+    p~: 0
+    x~: 0
     loop/until func [] [
-        either either done~ [ 0 ] [ < x w ] [
-            p: cv/find mat x w h value
-            either >= p 0 [
-                answer~: p
+        either either done~ [ 0 ] [ < x~ w ] [
+            p~: cv/find mat x~ w h value
+            either >= p~ 0 [
+                answer~: p~
                 done~: 1
                 0
             ] [ 0 ]
             either done~ [ 0 ] [
-                x: + x 1
+                x~: + x~ 1
                 0
             ]
             0
@@ -95,17 +103,19 @@ cv/left-pixel: func [mat w h value] [
 cv/right-pixel: func [mat w h value] [
     answer~: 0
     done~: 0
-    x: - w 1
+    x~: 0
+    p~: 0
+    x~: - w 1
     loop/until func [] [
-        either either done~ [ 0 ] [ >= x 0 ] [
-            p: cv/find mat + * - h 1 w x - 0 w h value
-            either >= p 0 [
-                answer~: p
+        either either done~ [ 0 ] [ >= x~ 0 ] [
+            p~: cv/find mat + * - h 1 w x~ - 0 w h value
+            either >= p~ 0 [
+                answer~: p~
                 done~: 1
                 0
             ] [ 0 ]
             either done~ [ 0 ] [
-                x: - x 1
+                x~: - x~ 1
                 0
             ]
             0
@@ -123,17 +133,19 @@ cv/right-pixel: func [mat w h value] [
 cv/up-pixel: func [mat w h value] [
     answer~: 0
     done~: 0
-    y: 0
+    y~: 0
+    p~: 0
+    y~: 0
     loop/until func [] [
-        either either done~ [ 0 ] [ < y h ] [
-            p: cv/find mat * y w 1 w value
-            either >= p 0 [
-                answer~: p
+        either either done~ [ 0 ] [ < y~ h ] [
+            p~: cv/find mat * y~ w 1 w value
+            either >= p~ 0 [
+                answer~: p~
                 done~: 1
                 0
             ] [ 0 ]
             either done~ [ 0 ] [
-                y: + y 1
+                y~: + y~ 1
                 0
             ]
             0
@@ -151,17 +163,19 @@ cv/up-pixel: func [mat w h value] [
 cv/down-pixel: func [mat w h value] [
     answer~: 0
     done~: 0
-    y: - h 1
+    y~: 0
+    p~: 0
+    y~: - h 1
     loop/until func [] [
-        either either done~ [ 0 ] [ >= y 0 ] [
-            p: cv/find mat - * + y 1 w 1 -1 w value
-            either >= p 0 [
-                answer~: p
+        either either done~ [ 0 ] [ >= y~ 0 ] [
+            p~: cv/find mat - * + y~ 1 w 1 -1 w value
+            either >= p~ 0 [
+                answer~: p~
                 done~: 1
                 0
             ] [ 0 ]
             either done~ [ 0 ] [
-                y: - y 1
+                y~: - y~ 1
                 0
             ]
             0
@@ -176,7 +190,7 @@ cv/down-pixel: func [mat w h value] [
 ]
 
 ;; pixels of value beside the background, in line order; answers their count (rcvMatGetBorder, rcvBorderPixel)
-;; ( mat w h value border ), 321 code cells
+;; ( mat w h value border ), 317 code cells
 cv/border: masm 5 [
     LIT T_STRING SUB LIT 1025 ADD LIT M1_S0 ! LIT 16 DIV LIT SCRATCH_F ! LIT 16 DIV
     LIT SCRATCH_C ! LIT 16 DIV LIT SCRATCH_B ! LIT T_STRING SUB LIT 1025 ADD LIT SCRATCH_A
@@ -190,9 +204,8 @@ cv/border: masm 5 [
     SUB ADD @ LIT M1_S1 @ EQ ADD LIT M1_S4 @ LIT 0 EQ ADD LIT SCRATCH_A @ LIT M1_S3 @
     LIT SCRATCH_B @ SUB ADD @ LIT M1_S1 @ EQ ADD LIT SCRATCH_A @ LIT M1_S3 @ LIT 1 ADD ADD
     @ LIT M1_S1 @ EQ ADD LIT M1_S4 @ LIT SCRATCH_B @ EQ ADD LIT M1_S4 @ LIT SCRATCH_B @ LT
-    LIT SCRATCH_A @ LIT M1_S3 @ LIT SCRATCH_B @ ADD ADD @ LIT M1_S1 @ EQ MUL ADD DUP
-    LIT M1_S6 ! ZBRANCH L7 LIT M1_S3 @ LIT M1_S0 @ LIT M1_S2 @ ADD ! LIT M1_S2 @ LIT 1 ADD
-    LIT M1_S2 !
+    LIT SCRATCH_A @ LIT M1_S3 @ LIT SCRATCH_B @ ADD ADD @ LIT M1_S1 @ EQ MUL ADD ZBRANCH L7
+    LIT M1_S3 @ LIT M1_S0 @ LIT M1_S2 @ ADD ! LIT M1_S2 @ LIT 1 ADD LIT M1_S2 !
   L7:
   L6:
     LIT M1_S3 @ LIT 1 ADD LIT M1_S3 ! LIT M1_S5 @ LIT 1 ADD LIT M1_S5 ! BRANCH L4
@@ -202,61 +215,53 @@ cv/border: masm 5 [
     LIT M1_S2 @ LIT 16 MUL ARITY 1 EXIT
 ]
 
-;; one pixel (rcvSetContourValue)
-;; ( mat pos value ), 62 code cells
-cv/set: masm 3 [
-    LIT 16 DIV LIT SCRATCH_C ! LIT 16 DIV LIT SCRATCH_B ! LIT T_STRING SUB LIT 1025 ADD
-    LIT SCRATCH_A ! LIT SCRATCH_C @ LIT SCRATCH_A @ LIT SCRATCH_B @ ADD ! LIT 0 LIT 16 MUL
-    ARITY 1 EXIT
-]
-
 ;; direction of the next contour pixel, 0 east clockwise to 7 northeast, or -1 (rcvMatGetChainCode)
 cv/chain-code: func [mat w pos value] [
     answer~: 0
     done~: 0
-    either = s/raw-at mat + cv/guard + pos 1 value [
+    either = s/raw-at mat + 1024 + pos 1 value [
         answer~: 0
         done~: 1
         0
     ] [ 0 ]
     either done~ [ 0 ] [
-        either = s/raw-at mat + cv/guard + + pos w 1 value [
+        either = s/raw-at mat + 1024 + + pos w 1 value [
             answer~: 1
             done~: 1
             0
         ] [ 0 ]
         either done~ [ 0 ] [
-            either = s/raw-at mat + cv/guard + pos w value [
+            either = s/raw-at mat + 1024 + pos w value [
                 answer~: 2
                 done~: 1
                 0
             ] [ 0 ]
             either done~ [ 0 ] [
-                either = s/raw-at mat + cv/guard - + pos w 1 value [
+                either = s/raw-at mat + 1024 - + pos w 1 value [
                     answer~: 3
                     done~: 1
                     0
                 ] [ 0 ]
                 either done~ [ 0 ] [
-                    either = s/raw-at mat + cv/guard - pos 1 value [
+                    either = s/raw-at mat + 1024 - pos 1 value [
                         answer~: 4
                         done~: 1
                         0
                     ] [ 0 ]
                     either done~ [ 0 ] [
-                        either = s/raw-at mat + cv/guard - - pos w 1 value [
+                        either = s/raw-at mat + 1024 - - pos w 1 value [
                             answer~: 5
                             done~: 1
                             0
                         ] [ 0 ]
                         either done~ [ 0 ] [
-                            either = s/raw-at mat + cv/guard - pos w value [
+                            either = s/raw-at mat + 1024 - pos w value [
                                 answer~: 6
                                 done~: 1
                                 0
                             ] [ 0 ]
                             either done~ [ 0 ] [
-                                either = s/raw-at mat + cv/guard + - pos w 1 value [
+                                either = s/raw-at mat + 1024 + - pos w 1 value [
                                     answer~: 7
                                     done~: 1
                                     0
@@ -359,12 +364,14 @@ cv/next: func [w pos d] [
 ;; every border pixel set to value in visited (getCodes)
 cv/mark: func [visited border count value] [
     answer~: 0
-    i: 0
+    i~: 0
+    p~: 0
+    i~: 0
     loop/until func [] [
-        either < i count [
-            p: s/raw-at border + cv/guard i
-            cv/set visited p value
-            i: + i 1
+        either < i~ count [
+            p~: s/raw-at border + 1024 i~
+            matrix/poke visited p~ value
+            i~: + i~ 1
             0
         ] [ 1 ]
     ]
@@ -374,24 +381,28 @@ cv/mark: func [visited border count value] [
 ;; the Freeman chain code, one direction a cell of codes; answers its length, the perimeter (getCodes)
 cv/trace: func [visited w border count codes] [
     answer~: 0
-    p: s/raw-at border + cv/guard 0
-    n: 0
-    i: 1
+    p~: 0
+    n~: 0
+    i~: 0
+    d~: 0
+    p~: s/raw-at border + 1024 0
+    n~: 0
+    i~: 1
     loop/until func [] [
-        either < i count [
-            d: cv/chain-code visited w p 255
-            cv/set visited p 0
-            either >= d 0 [
-                cv/set codes n + d 48
-                n: + n 1
+        either < i~ count [
+            d~: cv/chain-code visited w p~ 255
+            matrix/poke visited p~ 0
+            either >= d~ 0 [
+                matrix/poke codes n~ + d~ 48
+                n~: + n~ 1
                 0
             ] [ 0 ]
-            p: cv/next w p d
-            i: + i 1
+            p~: cv/next w p~ d~
+            i~: + i~ 1
             0
         ] [ 1 ]
     ]
-    answer~: n
+    answer~: n~
     answer~
 ]
 ]

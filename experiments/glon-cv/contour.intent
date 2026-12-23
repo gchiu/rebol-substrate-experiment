@@ -106,11 +106,15 @@ routine cv/border "pixels of value beside the background, in line order; answers
         x: 0
         while [x < w] [
             if mat/:pos = value [
-                edge: (x = 0) or (mat/:(pos - 1) = vbg)         ; west
-                    or (y = 0) or (mat/:(pos - w) = vbg)        ; north
-                    or (mat/:(pos + 1) = vbg)                   ; east (RedCV's x = w never holds)
-                    or (y = w) or (y < w and (mat/:(pos + w) = vbg))  ; south (RedCV compares y with w, not h)
-                if edge [ border/:count: pos  count: count + 1 ]
+                ; west, north, east (RedCV's x = w never holds), south (RedCV
+                ; compares y with w, not h)
+                if (x = 0) or (mat/:(pos - 1) = vbg)
+                    or (y = 0) or (mat/:(pos - w) = vbg)
+                    or (mat/:(pos + 1) = vbg)
+                    or (y = w) or (y < w and (mat/:(pos + w) = vbg)) [
+                    border/:count: pos
+                    count: count + 1
+                ]
             ]
             pos: pos + 1
             x: x + 1
@@ -119,9 +123,6 @@ routine cv/border "pixels of value beside the background, in line order; answers
     ]
     return count
 ]
-
-routine cv/set "one pixel (rcvSetContourValue)"
-[ mat [matrix!] pos value ] [ mat/:pos: value ]
 
 routine cv/chain-code "direction of the next contour pixel, 0 east clockwise to 7 northeast, or -1 (rcvMatGetChainCode)"
 [ mat [matrix!] w pos value ] [

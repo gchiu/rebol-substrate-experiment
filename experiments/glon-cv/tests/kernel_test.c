@@ -1,10 +1,10 @@
 /* tests/kernel_test.c -- run Glon files, then expressions, in one session and
  * time them (a test program; the application needs only the unmodified host).
  *
- *   kernel_test FILE... [-t NAME REPS EXPR | -e EXPR]...
+ *   kernel_test FILE... [-t NAME REPS EXPR | -e EXPR | -f CASES]...
  *
  * -e prints the molded results of EXPR; -t runs it REPS times and prints the
- * mean time.  Built as tests/core-v2/libload.c is (see check.sh). */
+ * mean time; -f does as -e for each line of a file.  Built as tests/core-v2/libload.c is (see check.sh). */
 #define _POSIX_C_SOURCE 200809L   /* clock_gettime */
 #include "r0_s1.h"
 #include "m1_layout.h"
@@ -31,7 +31,14 @@ static int run(const char *src, const char *what, r0_s1_outcome *oc) {
     int perr = 0; cell prog = r0_s1_parse(src, &perr);
     if (perr) { printf("PARSE ERROR in %s\n", what); return 1; }
     r0_s1_session_run_block(prog, oc);
-    if (oc->status != R0S1_OUT_OK) { printf("FAIL %s (status %d)\n", what, (int)oc->status); return 1; }
+    if (oc->status != R0S1_OUT_OK) {
+        printf("FAIL %s (status %d", what, (int)oc->status);
+        static char t[200];
+        if (oc->status == R0S1_OUT_UNCAUGHT_SIN)
+            for (int k = 0; k < 3; k++) { r0_s1_mold(k == 0 ? oc->sin_type : k == 1 ? oc->sin_id : oc->sin_arg, t, sizeof t); printf(" %s", t); }
+        printf(")\n");
+        return 1;
+    }
     return 0;
 }
 static void results(const r0_s1_outcome *oc) {
@@ -46,9 +53,22 @@ int main(int argc, char **argv) {
     r0_s1_outcome oc;
     for (int a = 1; a < argc; a++) {
         if (!strcmp(argv[a], "-e") && a + 1 < argc) {
-            if (run(argv[++a], argv[a], &oc)) return 1;
+            a++;
+            if (run(argv[a], argv[a], &oc)) return 1;
             printf("=");
             results(&oc);
+        } else if (!strcmp(argv[a], "-f") && a + 1 < argc) {
+            char *src = slurp(argv[++a]);
+            if (!src) return 1;
+            for (char *l = strtok(src, "\n"); l; l = strtok(NULL, "\n")) {
+                cell loader = M[GC_LOADER_HP];          /* the line itself is not kept */
+                if (run(l, l, &oc)) return 1;
+                printf("=");
+                results(&oc);
+                fflush(stdout);
+                M[GC_LOADER_HP] = loader;
+            }
+            free(src);
         } else if (!strcmp(argv[a], "-t") && a + 3 < argc) {
             int reps = atoi(argv[a + 2]);
             double best = 1e30, sum = 0;

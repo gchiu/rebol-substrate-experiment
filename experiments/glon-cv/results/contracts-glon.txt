@@ -1,0 +1,10 @@
+  ok   a compiled routine leaves the program's globals named like its variables alone
+  ok   the two targets answer alike
+  ok   a matrix and its elements survive collections between calls
+  ok   checked arithmetic: plain Glon raises on overflow
+  ok   checked arithmetic: plain Glon raises on division by zero
+  ok   checked arithmetic: masm wraps on overflow (raw masm, laws 6b)
+  ok   index outside the matrix: checked Glon raises
+  ok   wrong type, a number for a matrix: checked Glon raises
+  ok   three tasks interleave with compiled routines, each on its own matrix, a yield and a collection between calls
+0 failures

@@ -1,0 +1,30 @@
+leaf      6 excluded comparisons, 0 not confirmed
+    WB0  1177 border pixels with zeros,  1179 as RedCV ran (all 2 differences on the last line: yes); codes the same
+    BW1  1432 border pixels with zeros,  1331 as RedCV ran (all 101 differences on the last line: yes); codes differ, 765 and 512
+small     6 excluded comparisons, 0 not confirmed
+    WB0   291 border pixels with zeros,   291 as RedCV ran (all 0 differences on the last line: yes); codes the same
+    BW1   354 border pixels with zeros,   332 as RedCV ran (all 22 differences on the last line: yes); codes differ, 189 and 128
+square    6 excluded comparisons, 0 not confirmed
+    WB0  1031 border pixels with zeros,  1033 as RedCV ran (all 2 differences on the last line: yes); codes the same
+    BW1  1286 border pixels with zeros,  1185 as RedCV ran (all 101 differences on the last line: yes); codes differ, 765 and 512
+wide      6 excluded comparisons, 0 not confirmed
+    WB0   267 border pixels with zeros,   267 as RedCV ran (all 0 differences on the last line: yes); codes the same
+    BW1   362 border pixels with zeros,   334 as RedCV ran (all 28 differences on the last line: yes); codes differ, 237 and 144
+babo      9 excluded comparisons, 0 not confirmed
+    WB1 13336 border pixels with zeros, 13307 as RedCV ran (all 29 differences on the last line: yes); codes the same
+    BW0 13241 border pixels with zeros, 13242 as RedCV ran (all 1 differences on the last line: yes); codes the same
+lena     15 excluded comparisons, 0 not confirmed
+    WB1  2532 border pixels with zeros,  2445 as RedCV ran (all 87 differences on the last line: yes); codes differ, 766 and 576
+    WB0  1675 border pixels with zeros,  1675 as RedCV ran (all 0 differences on the last line: yes); codes the same
+    BW0  2300 border pixels with zeros,  2302 as RedCV ran (all 2 differences on the last line: yes); codes the same
+    BW1  1690 border pixels with zeros,  1679 as RedCV ran (all 11 differences on the last line: yes); codes the same
+noise0    6 excluded comparisons, 0 not confirmed
+    WB0   752 border pixels with zeros,   752 as RedCV ran (all 0 differences on the last line: yes); codes the same
+    BW1   772 border pixels with zeros,   764 as RedCV ran (all 8 differences on the last line: yes); codes differ, 140 and 138
+noise1    6 excluded comparisons, 0 not confirmed
+    WB0   762 border pixels with zeros,   762 as RedCV ran (all 0 differences on the last line: yes); codes the same
+    BW1   763 border pixels with zeros,   763 as RedCV ran (all 0 differences on the last line: yes); codes the same
+noise2    6 excluded comparisons, 0 not confirmed
+    WB0   688 border pixels with zeros,   688 as RedCV ran (all 0 differences on the last line: yes); codes the same
+    BW1   709 border pixels with zeros,   701 as RedCV ran (all 8 differences on the last line: yes); codes the same
+66 excluded comparisons confirmed, 0 failures

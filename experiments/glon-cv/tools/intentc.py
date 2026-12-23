@@ -1,239 +1,385 @@
 #!/usr/bin/env python3
 """intentc.py -- compile Intent algorithm routines (*.intent) to Glon source.
 
-    intentc.py routines.intent > routines.glon
-    intentc.py --sizes routines.intent      emitted S1 code cells per routine
-    intentc.py --plain=NAME,NAME ...        these routines (or `all`) as
-                                            ordinary Glon functions
+    intentc.py FILE.intent > FILE.glon
+    --plain=NAME,NAME|all   these routines as ordinary Glon functions, the
+                            rest as masm words
+    --checked               plain routines check every index (for testing)
+    --as=OLD:NEW            rename the prefix of every routine
+    --sizes                 print what each routine takes, not Glon
 
 Intent (view/glon/intent.glon) is a GUI dialect and has no algorithm form.
-This experiment gives it one: a REBOL-style block notation for bounded
-integer loops over matrices, compiled ahead of time to Glon source: one
-`masm` word per routine (fast, but it takes permanent code cells) or, for the
-routines named by --plain, an ordinary Glon function (slow, no code cells).
+This experiment gives it one: a REBOL-style block notation for integer loops
+over matrices, compiled ahead of time to Glon source: a `masm` word (fast,
+takes permanent code cells) or a Glon function (slow, takes none).  NOTATION.md
+is the definition: grammar, meaning, and what each target may do differently.
 Nothing here touches S1, the runtime or the host, and the compiler is not
 needed at run time.
-
-    routine NAME "doc" [ mat [matrix!] w h ] [ statements ]
-
-  statements   x: expr      m/:i: expr      return expr
-               while [cond] [..]   if cond [..]   either cond [..] [..]
-  expressions  + - * / and the comparisons = <> < > <= >= , `and`, `or`:
-               infix, strictly LEFT TO RIGHT with no precedence, as in Red,
-               so that RedCV's index arithmetic keeps its meaning; ( ) group.
-               m/:i is a matrix cell: i an integer, a variable or ( expr ).
-               name a b .. calls an earlier routine (--plain routines only).
-  Every routine answers one integer (0 without a `return`).
-
-A string! parameter is a Glon string, read by byte.  A matrix! is a managed STRING! payload of one cell a pixel, with GUARD zero
-cells before and after the pixels: neighbour reads just outside the matrix
-answer 0.  (RedCV reads whatever memory is there.)  Indexes are NOT checked;
-the Glon wrappers check sizes before they call a routine.
-
-Variables live in fixed runtime cells: the four library scratch cells, then
-M1_S0..M1_S8, which only modules/task.glon uses, inside its own words.  A
-routine never allocates, yields or calls Glon, so nothing can interleave.
 """
 import re, sys
 
-GUARD = 1024
+GUARD = 1024            # zero cells before and after a matrix's elements
+INT_MAX = 2 ** 59 - 1   # Glon's native INT range (GLON-ALPHA-LAWS.md 1)
+INT_MIN = -2 ** 59
+CTX_CAP = 16            # bindings a Glon function's context holds
+MAX_TOKENS, MAX_LABELS, MAX_REFS = 511, 64, 128     # one masm block
+# Variables of a masm word live in fixed cells: the library scratch cells
+# A/B/C/F (never D/E), then the M1 library's S0..S8, which it uses only inside
+# its own words.  A routine never allocates, yields or calls Glon, so nothing
+# else runs while they are in use.
 REGS = ['SCRATCH_A', 'SCRATCH_B', 'SCRATCH_C', 'SCRATCH_F'] + ['M1_S%d' % i for i in range(9)]
-OPS = {'+': 'ADD', '-': 'SUB', '*': 'MUL', '/': 'DIV', '=': 'EQ', '<>': 'NE', '<': 'LT', '>': 'GT',
-       '<=': 'LE', '>=': 'GE'}
+COMPARE = {'=': 'EQ', '<>': 'NE', '<': 'LT', '>': 'GT', '<=': 'LE', '>=': 'GE'}
+OPS = dict(COMPARE, **{'+': 'ADD', '-': 'SUB', '*': 'MUL', '/': 'DIV'})
+LOGIC = ('and', 'or')
 COST = {'LIT': 2, 'ARITY': 2, 'ZBRANCH': 2, 'BRANCH': 5, 'EXIT': 17, 'DUP': 1, 'DROP': 1, '@': 1, '!': 1}
 WITH_OPERAND = ('LIT', 'ARITY', 'ZBRANCH', 'BRANCH')
+KEYWORDS = {'routine', 'while', 'if', 'either', 'return', 'and', 'or'}
+NAME = re.compile(r"[A-Za-z][A-Za-z0-9?!-]*\Z")
+WORD = re.compile(r"[A-Za-z][A-Za-z0-9?!/-]*\Z")
 
 
 class Bad(Exception):
     pass
 
 
-class Cell(tuple):                              # m/:i or m/:(expr), read
-    pass
+# ---- the reader and the grammar ----------------------------------------------
+def tokens(src):
+    out, end = [], 0
+    for m in re.finditer(r'\s+|;[^\n]*|"[^"]*"|[\[\]()]|[^\s\[\]()";]+', src):
+        if m.start() != end:
+            raise Bad('unreadable text at %r' % src[end:end + 20])
+        end = m.end()
+        t = m.group()
+        if t[0] != ';' and not t.isspace():
+            out.append(t)
+    if end != len(src):
+        raise Bad('unreadable text at %r' % src[end:end + 20])
+    return out
 
 
-class Put(tuple):                               # m/:i: written
-    pass
+class Reader:
+    """One source file to a list of routines.  An expression is a tuple:
+    int N | var NAME | cell M INDEX | op SYMBOL A B | and A B | or A B |
+    call NAME ARGS; a statement: set NAME E | put M INDEX E | while C BODY |
+    if C THEN ELSE | return E."""
+    def __init__(self, src):
+        self.t, self.i, self.routines, self.name = tokens(src), 0, {}, '(top level)'
+
+    def bad(self, why):
+        raise Bad('%s: %s' % (self.name, why))
+
+    def peek(self):
+        return self.t[self.i] if self.i < len(self.t) else None
+
+    def next(self, want=None):
+        t = self.peek()
+        if t is None or (want and t != want):
+            self.bad('expected %s, got %s' % (want or 'more', t or 'the end'))
+        self.i += 1
+        return t
+
+    def program(self):
+        while self.peek():
+            self.next('routine')
+            self.name = self.next()
+            if not WORD.match(self.name) or self.name in self.routines:
+                self.bad('not a new routine name')
+            doc = self.next()
+            if doc[0] != '"':
+                self.bad('needs a description string')
+            self.params, self.kind = [], {}
+            self.next('[')
+            while self.peek() != ']':
+                p = self.next()
+                if not NAME.match(p) or p in KEYWORDS or p in self.kind:
+                    self.bad('%s is not a new parameter name' % p)
+                self.params.append(p)
+                self.kind[p] = 'int'
+                if self.peek() == '[':
+                    self.next()
+                    self.kind[p] = self.next()
+                    self.next(']')
+                    if self.kind[p] not in ('matrix!', 'string!'):
+                        self.bad('%s: unknown type %s' % (p, self.kind[p]))
+            self.next(']')
+            self.vars = []
+            body = self.block()
+            r = Routine(self.name, doc[1:-1], self.params, self.kind, self.vars, body)
+            Flow(r)
+            self.routines[self.name] = r
+        return list(self.routines.values())
+
+    def block(self):
+        self.next('[')
+        out = []
+        while self.peek() != ']':
+            out.append(self.statement())
+        self.next()
+        return out
+
+    def cell(self, t):
+        """m/:i  m/:i:  m/:( expr ), after its first token; (matrix, index)"""
+        m, i = t.split('/:', 1)
+        if self.kind.get(m) not in ('matrix!', 'string!'):
+            self.bad('%s is not a matrix or string parameter' % m)
+        if i:
+            return m, self.atom(i)
+        self.next('(')
+        e = self.expression(')')
+        return m, e
+
+    def statement(self):
+        t = self.next()
+        if t == 'while':
+            self.next('[')
+            c = self.expression(']')
+            return 'while', c, self.block()
+        if t in ('if', 'either'):
+            c = self.expression('[')
+            self.i -= 1
+            a = self.block()
+            return 'if', c, a, self.block() if t == 'either' else None
+        if t == 'return':
+            return 'return', self.expression()
+        if '/:' in t and t.endswith(':'):       # m/:i: e   m/:( e ): e
+            m, i = self.cell(t if t.endswith('/:') else t[:-1])
+            if t.endswith('/:'):
+                self.next(':')
+            if self.kind[m] == 'string!':
+                self.bad('%s is a string: it cannot be written' % m)
+            return 'put', m, i, self.expression()
+        if t.endswith(':') and NAME.match(t[:-1]) and t[:-1] not in KEYWORDS:
+            v = t[:-1]
+            if self.kind.get(v, 'int') != 'int':
+                self.bad('%s is a %s: it cannot be set' % (v, self.kind[v]))
+            e = self.expression()
+            if v not in self.kind and v not in self.vars:
+                self.vars.append(v)
+            return 'set', v, e
+        self.bad('not a statement: %s' % t)
+
+    def atom(self, t):
+        if re.fullmatch(r'-?\d+', t):
+            if not INT_MIN <= int(t) <= INT_MAX:
+                self.bad('%s is outside the integer range' % t)
+            return 'int', int(t)
+        if not NAME.match(t) or t in KEYWORDS:
+            self.bad('not a value: %s' % t)
+        if self.kind.get(t, 'int') != 'int':
+            self.bad('%s is a %s, not an integer' % (t, self.kind[t]))
+        return 'var', t
+
+    def operand(self):
+        t = self.next()
+        if t == '(':
+            return self.expression(')')
+        if '/:' in t:
+            return ('cell',) + self.cell(t)
+        if t in self.routines:
+            f, args = self.routines[t], []
+            for p in f.params:
+                if f.kind[p] == 'int':
+                    args.append(self.operand())
+                else:
+                    a = self.next()
+                    if self.kind.get(a) != f.kind[p]:
+                        self.bad('%s: %s must be a %s parameter' % (t, a, f.kind[p]))
+                    args.append(('var', a))
+            return 'call', t, tuple(args)
+        return self.atom(t)
+
+    def expression(self, close=None):
+        a = self.operand()
+        while self.peek() in OPS or self.peek() in LOGIC:
+            op = self.next()
+            b = self.operand()
+            if op in LOGIC:
+                for x in (a, b):
+                    if not logical(x):
+                        self.bad('%s takes comparisons, not integers' % op)
+                a = (op, a, b)
+            else:
+                a = ('op', op, a, b)
+        if close:
+            self.next(close)
+        return a
 
 
-def read(src):
-    toks = re.findall(r'"[^"]*"|;[^\n]*|[\[\]()]|[^\s\[\]()";]+', src)
-    stack = [[]]
-    for t in toks:
-        if t[0] == ';':
-            continue
-        if t in '[(':
-            stack.append([t])
-        elif t in '])':
-            b = stack.pop()
-            if not stack or b[0] != {']': '[', ')': '('}[t]:
-                raise Bad('unbalanced ' + t)
-            b = tuple(b)
-            if b[0] == '(' and stack[-1][-1:] and str(stack[-1][-1]).endswith('/:'):
-                b = Cell((stack[-1].pop()[:-2], b))
-            stack[-1].append(b)
-        elif '/:' in t and not t.endswith('/:'):
-            m, i = t.split('/:')
-            stack[-1].append(Put((m, i[:-1])) if i.endswith(':') else Cell((m, i)))
-        else:
-            stack[-1].append(t)
-    if len(stack) != 1:
-        raise Bad('unclosed block')
-    return stack[0]
-
-
-def block(x, what):
-    if not (type(x) is tuple and x[0] == '['):
-        raise Bad('%s needs a block, got %r' % (what, x))
-    return list(x[1:])
-
-
-def base(name, t):
-    """cells before the first element of a parameter of type block t"""
-    if t == ('[', 'matrix!'):
-        return GUARD
-    if t == ('[', 'string!'):
-        return 0
-    raise Bad('%s: unknown type %r' % (name, t))
+def logical(e):
+    return e[0] in LOGIC or (e[0] == 'op' and e[1] in COMPARE)
 
 
 class Routine:
-    def __init__(self, name, doc, params, body):
-        self.name, self.doc, self.code, self.reg, self.n = name, doc, [], {}, 0
-        self.matrices, self.params = {}, []
-        i = 0
-        while i < len(params):
-            p = params[i]
-            i += 1
-            self.params.append(p)
-            self.var(p, True)
-            if i < len(params) and type(params[i]) is tuple:
-                self.matrices[p] = base(name, params[i])
-                i += 1
-        for p in reversed(self.params):
-            if p in self.matrices:
-                self.emit('LIT T_STRING SUB LIT %d ADD' % (self.matrices[p] + 1))
+    def __init__(self, name, doc, params, kind, vars, body):
+        self.name, self.doc, self.params, self.kind, self.vars, self.body = name, doc, params, kind, vars, body
+
+
+class Flow:
+    """Every variable is set on every path before it is read, and no statement
+    follows a return: the two targets differ on anything else."""
+    def __init__(self, r):
+        self.r = r
+        self.block(r.body, frozenset(p for p in r.params))
+
+    def bad(self, why):
+        raise Bad('%s: %s' % (self.r.name, why))
+
+    def block(self, body, known):
+        for s in body:
+            if known is None:
+                self.bad('a statement follows a return')
+            if s[0] == 'set':
+                self.expr(s[2], known)
+                known |= {s[1]}
+            elif s[0] == 'put':
+                self.expr(s[2], known)
+                self.expr(s[3], known)
+            elif s[0] == 'return':
+                self.expr(s[1], known)
+                known = None
+            elif s[0] == 'while':
+                self.expr(s[1], known)
+                self.block(s[2], known)
             else:
+                self.expr(s[1], known)
+                a = self.block(s[2], known)
+                b = self.block(s[3], known) if s[3] is not None else known
+                known = b if a is None else a if b is None else a & b
+        return known
+
+    def expr(self, e, known):
+        if e[0] == 'var' and e[1] not in known:
+            self.bad('%s may be read before it is set' % e[1])
+        for x in e[1:]:
+            if type(x) is tuple:
+                for y in (x if e[0] == 'call' else (x,)):
+                    self.expr(y, known)
+
+
+def falls_through(body):
+    if not body:
+        return True
+    s = body[-1]
+    return not (s[0] == 'return' or
+                (s[0] == 'if' and s[3] is not None and not falls_through(s[2]) and not falls_through(s[3])))
+
+
+# ---- target 1: a masm word -----------------------------------------------------
+class Masm:
+    def __init__(self, r):
+        self.r, self.code, self.n, self.depth, self.deepest = r, [], 0, len(r.params), 0
+        names = r.params + r.vars
+        if len(names) > len(REGS):
+            raise Bad('%s: %d variables, and a masm word has room for %d' % (r.name, len(names), len(REGS)))
+        self.reg = dict(zip(names, REGS))
+        for p in reversed(r.params):
+            if r.kind[p] == 'int':
                 self.emit('LIT 16 DIV')
-            self.store(p)
+            else:
+                self.emit('LIT T_STRING SUB LIT %d ADD' % (1 + (GUARD if r.kind[p] == 'matrix!' else 0)))
+            self.emit('LIT %s !' % self.reg[p])
         self.end = self.label()
-        self.stmts(body)
-        if not body or len(body) < 2 or body[-2] != 'return':
+        self.stmts(r.body)
+        if falls_through(r.body):
             self.emit('LIT 0')
-        else:                                   # the last return falls through
-            assert self.code[-2:] == ['BRANCH', self.end]
-            del self.code[-2:]
+        elif self.code[-2:] == ['BRANCH', self.end]:
+            del self.code[-2:]                  # the last return falls through
         if self.end in self.code:
             self.code.append(self.end + ':')
+        self.depth = 1
         self.emit('LIT 16 MUL ARITY 1 EXIT')
-        # a variable read just after it is set: keep a copy on the stack
-        c, i = self.code, 0
+        c, i = self.code, 0                     # read just after set: keep a copy
         while i + 6 <= len(c):
             if c[i] == 'LIT' and c[i + 2] == '!' and c[i + 3:i + 6] == ['LIT', c[i + 1], '@']:
                 c[i:i + 6] = ['DUP'] + c[i:i + 3]
             i += 1
+        labels = sum(x.endswith(':') for x in c)
+        refs = sum(x in ('ZBRANCH', 'BRANCH') for x in c)
+        if len(c) > MAX_TOKENS or labels > MAX_LABELS or refs > MAX_REFS:
+            raise Bad('%s: too large for one masm block (%d/%d tokens, %d/%d labels, %d/%d references)'
+                      % (r.name, len(c), MAX_TOKENS, labels, MAX_LABELS, refs, MAX_REFS))
 
     def emit(self, s):
-        self.code += s.split()
+        """instructions, following the data stack's depth"""
+        t = s.split()
+        i = 0
+        while i < len(t):
+            op = t[i]
+            self.depth += {'LIT': 1, 'ARITY': 1, '@': 0, '!': -2, 'ZBRANCH': -1, 'BRANCH': 0, 'EXIT': 0}.get(op, -1)
+            self.deepest = max(self.deepest, self.depth)
+            i += 2 if op in WITH_OPERAND else 1
+        self.code += t
 
     def label(self):
         self.n += 1
         return 'L%d' % self.n
 
-    def var(self, v, new=False):
-        if v not in self.reg:
-            if not new:
-                raise Bad('%s: %s is used before it is set' % (self.name, v))
-            if len(self.reg) == len(REGS):
-                raise Bad('%s: more than %d variables' % (self.name, len(REGS)))
-            self.reg[v] = REGS[len(self.reg)]
-        return self.reg[v]
+    def mark(self, l):
+        self.code.append(l + ':')
 
-    def load(self, v):
-        self.emit('LIT %s @' % self.var(v))
-
-    def store(self, v):
-        self.emit('LIT %s !' % self.var(v, True))
-
-    def address(self, path):
-        m, i = path
-        if m not in self.matrices:
-            raise Bad('%s: %s is not a matrix' % (self.name, m))
-        self.load(m)
-        if i != '0':
-            self.operand(i)
+    def address(self, m, i):
+        self.emit('LIT %s @' % self.reg[m])
+        if i != ('int', 0):
+            self.expr(i)
             self.emit('ADD')
 
-    def operand(self, t):
-        if type(t) is tuple:
-            if t[0] != '(':
-                raise Bad('%s: a block is not a value' % self.name)
-            if self.expr(list(t[1:]), 0) != len(t) - 1:
-                raise Bad('%s: junk in %r' % (self.name, t))
-        elif isinstance(t, Cell):
-            self.address(t)
+    def expr(self, e, truth=False):
+        """truth: only its being 0 or not matters"""
+        k = e[0]
+        if k == 'int':
+            self.emit('LIT %d' % e[1])
+        elif k == 'var':
+            self.emit('LIT %s @' % self.reg[e[1]])
+        elif k == 'cell':
+            self.address(e[1], e[2])
             self.emit('@')
-        elif re.fullmatch(r'-?\d+', t):
-            self.emit('LIT ' + t)
-        else:
-            self.load(t)
+        elif k == 'op':
+            self.expr(e[2])
+            self.expr(e[3])
+            self.emit(OPS[e[1]])
+        elif k == 'call':
+            raise Bad('%s: calls %s, and a masm word cannot call another: use --plain' % (self.r.name, e[1]))
+        else:                                   # both sides are 0 or more
+            self.expr(e[1], True)
+            self.expr(e[2], True)
+            self.emit({'and': 'MUL', 'or': 'ADD'}[k])
+            if not truth:
+                self.emit('LIT 0 NE')
 
-    def expr(self, s, i):
-        if i >= len(s):
-            raise Bad('%s: missing expression' % self.name)
-        self.operand(s[i])
-        i += 1
-        while i < len(s) and isinstance(s[i], str) and (s[i] in OPS or s[i] in ('and', 'or')):
-            op = s[i]
-            if i + 1 >= len(s):
-                raise Bad('%s: %s needs a right side' % (self.name, op))
-            self.operand(s[i + 1])
-            # and / or take comparison results (0 or 1)
-            self.emit(OPS.get(op) or {'and': 'MUL', 'or': 'ADD'}[op])
-            i += 2
-        return i
-
-    def stmts(self, s):
-        i = 0
-        while i < len(s):
-            t = s[i]
-            if t == 'while':
-                top, out = self.label(), self.label()
-                self.code.append(top + ':')
-                c = block(s[i + 1], 'while')
-                if self.expr(c, 0) != len(c):
-                    raise Bad('%s: junk in a while condition' % self.name)
-                self.emit('ZBRANCH ' + out)
-                self.stmts(block(s[i + 2], 'while'))
-                self.emit('BRANCH ' + top)
-                self.code.append(out + ':')
-                i += 3
-            elif t in ('if', 'either'):
-                i = self.expr(s, i + 1)
-                no = self.label()
-                self.emit('ZBRANCH ' + no)
-                self.stmts(block(s[i], t))
-                i += 1
-                if t == 'either':
-                    out = self.label()
-                    self.emit('BRANCH ' + out)
-                    self.code.append(no + ':')
-                    self.stmts(block(s[i], t))
-                    i += 1
-                    no = out
-                self.code.append(no + ':')
-            elif t == 'return':
-                i = self.expr(s, i + 1)
-                self.emit('BRANCH ' + self.end)
-            elif isinstance(t, Put):
-                i = self.expr(s, i + 1)
-                self.address(t)
+    def stmts(self, body):
+        for s in body:
+            if s[0] == 'set':
+                self.expr(s[2])
+                self.emit('LIT %s !' % self.reg[s[1]])
+            elif s[0] == 'put':
+                self.expr(s[3])
+                self.address(s[1], s[2])
                 self.emit('!')
-            elif isinstance(t, str) and t.endswith(':'):
-                i = self.expr(s, i + 1)
-                self.store(t[:-1])
+            elif s[0] == 'return':
+                self.expr(s[1])
+                self.emit('BRANCH ' + self.end)
+                self.depth -= 1
+            elif s[0] == 'while':
+                top, out = self.label(), self.label()
+                self.mark(top)
+                self.expr(s[1], True)
+                self.emit('ZBRANCH ' + out)
+                self.stmts(s[2])
+                self.emit('BRANCH ' + top)
+                self.mark(out)
             else:
-                raise Bad('%s: not a statement: %r' % (self.name, t))
+                no = self.label()
+                self.expr(s[1], True)
+                self.emit('ZBRANCH ' + no)
+                self.stmts(s[2])
+                if s[3] is not None:
+                    out = self.label()
+                    if falls_through(s[2]):
+                        self.emit('BRANCH ' + out)
+                    self.mark(no)
+                    self.stmts(s[3])
+                    no = out
+                self.mark(no)
 
     def cells(self):
         n, i = 0, 0
@@ -245,16 +391,8 @@ class Routine:
             i += 1
         return n
 
-    def limits(self):
-        labels = sum(c.endswith(':') for c in self.code)
-        refs = sum(c in ('ZBRANCH', 'BRANCH') for c in self.code)
-        if len(self.code) > 511 or labels > 64 or refs > 128:
-            raise Bad('%s: too large for one masm block (%d/511 tokens, %d/64 labels, %d/128 references)'
-                      % (self.name, len(self.code), labels, refs))
-
     def glon(self):
-        out, line = [], '   '
-        i = 0
+        out, line, i = [], '   ', 0
         while i < len(self.code):
             c = self.code[i]
             if c.endswith(':'):
@@ -271,138 +409,153 @@ class Routine:
             i += k
         out.append(line)
         return ';; %s\n;; ( %s ), %d code cells\n%s: masm %d [\n%s\n]\n' % (
-            self.doc, ' '.join(self.params), self.cells(), self.name, len(self.params),
+            self.r.doc, ' '.join(self.r.params), self.cells(), self.r.name, len(self.r.params),
             '\n'.join(l for l in out if l.strip()))
 
 
-class Plain(Routine):
-    """The same routine as ordinary Glon: no code cells, evaluated word by
-    word.  A loop is loop/until (demo/shop/list.glon) over a closure."""
-    def __init__(self, name, doc, params, body, arity):
-        self.name, self.doc, self.arity = name, doc, arity
-        self.matrices = {params[i - 1]: base(name, p) for i, p in enumerate(params) if type(p) is tuple}
-        self.params = [p for p in params if type(p) is not tuple]
-        self.vars = set(self.params)
-        self.early = False
-        text = self.seq(body, 1)
-        head = '    answer~: 0\n' + ('    done~: 0\n' if self.early else '')
-        self.text = head + text + '    answer~\n'
+# ---- target 2: a Glon function ---------------------------------------------------
+class Plain:
+    """A loop is loop/until (demo/shop/list.glon) over a closure.  A variable x
+    is the local x~, made at the top of the function: a set-word would assign a
+    global of the same name, or make a new local each time round a loop."""
+    def __init__(self, r, checked=False):
+        self.r, self.checked, self.early, self.code = r, checked, False, []
+        text = self.seq(r.body, 1)
+        fixed = ['answer~'] + ['done~'] * self.early
+        if len(r.params + r.vars + fixed) > CTX_CAP:
+            raise Bad('%s: %d names, and a Glon function has room for %d'
+                      % (r.name, len(r.params + r.vars + fixed), CTX_CAP))
+        self.text = ''.join('    %s: 0\n' % v for v in fixed + [v + '~' for v in r.vars]) + text + '    answer~\n'
 
-    def value(self, t):
-        if type(t) is tuple:
-            return self.infix(list(t[1:]), 0)[0]
-        if isinstance(t, Cell):
-            if t[0] not in self.matrices:
-                raise Bad('%s: %s is not a matrix' % (self.name, t[0]))
-            return 's/raw-at %s %s%s' % (t[0], '+ cv/guard ' if self.matrices[t[0]] else '', self.value(t[1]))
-        if not re.fullmatch(r'-?\d+', t) and t not in self.vars:
-            raise Bad('%s: %s is used before it is set' % (self.name, t))
-        return t
+    def var(self, v):
+        return v if v in self.r.params else v + '~'
 
-    def operand(self, s, i):
-        if isinstance(s[i], str) and s[i] in self.arity:
-            f, n = s[i], self.arity[s[i]]
-            return ' '.join([f] + [self.value(x) for x in s[i + 1:i + 1 + n]]), i + 1 + n
-        return self.value(s[i]), i + 1
-
-    def infix(self, s, i):
-        a, i = self.operand(s, i)
-        while i < len(s) and isinstance(s[i], str) and (s[i] in OPS or s[i] in ('and', 'or')):
-            op = s[i]
-            b, i = self.operand(s, i + 1)
-            a = {'and': 'either %s [ %s ] [ 0 ]', 'or': 'either %s [ 1 ] [ %s ]'}.get(op, op + ' %s %s') % (a, b) \
-                if op != '<>' else '= 0 = %s %s' % (a, b)
-        return a, i
+    def expr(self, e):
+        k = e[0]
+        if k == 'int':
+            return str(e[1])
+        if k == 'var':
+            return self.var(e[1])
+        if k == 'cell':
+            guard = self.r.kind[e[1]] == 'matrix!'
+            if self.checked:
+                return 'matrix/at? %s %d %s' % (e[1], GUARD if guard else 0, self.expr(e[2]))
+            return 's/raw-at %s %s%s' % (e[1], '+ %d ' % GUARD if guard else '', self.expr(e[2]))
+        if k == 'call':
+            return ' '.join([e[1]] + [self.expr(a) for a in e[2]])
+        if k == 'op':
+            a, b = self.expr(e[2]), self.expr(e[3])
+            return '= 0 = %s %s' % (a, b) if e[1] == '<>' else '%s %s %s' % (e[1], a, b)
+        a, b = self.expr(e[1]), self.expr(e[2])
+        return '* %s %s' % (a, b) if k == 'and' else '> + %s %s 0' % (a, b)
 
     @staticmethod
-    def returns(s):
-        return any(x == 'return' or (type(x) is tuple and Plain.returns(x)) for x in s)
+    def returns(x):
+        return isinstance(x, (tuple, list)) and ((len(x) > 0 and x[0] == 'return') or any(Plain.returns(y) for y in x))
 
-    def seq(self, s, d):
-        pad, out, i = '    ' * d, '', 0
-        while i < len(s):
-            t, start = s[i], i
-            if t == 'while':
-                early = self.returns(s[i + 2])
-                c = self.infix(block(s[i + 1], 'while'), 0)[0]
-                if early:
-                    c = 'either done~ [ 0 ] [ %s ]' % c
-                out += '%sloop/until func [] [\n%s    either %s [\n%s%s        0\n%s    ] [ 1 ]\n%s]\n' % (
-                    pad, pad, c, self.seq(block(s[i + 2], 'while'), d + 2), pad, pad, pad)
-                i += 3
-            elif t in ('if', 'either'):
-                c, i = self.infix(s, i + 1)
-                a = self.seq(block(s[i], t), d + 1)
-                i += 1
-                b = None
-                if t == 'either':
-                    b = self.seq(block(s[i], t), d + 1)
-                    i += 1
-                out += '%seither %s [\n%s%s    0\n%s] [%s0 ]\n' % (
-                    pad, c, a, pad, pad, ' ' if b is None else '\n%s%s    ' % (b, pad))
-            elif t == 'return':
-                e, i = self.infix(s, i + 1)
-                out += '%sanswer~: %s\n' % (pad, e)
+    def seq(self, body, d):
+        pad, out = '    ' * d, ''
+        for n, s in enumerate(body):
+            if s[0] == 'set':
+                out += '%s%s: %s\n' % (pad, self.var(s[1]), self.expr(s[2]))
+            elif s[0] == 'put':
+                out += '%s%s %s %s %s\n' % (pad, 'matrix/set?' if self.checked else 'matrix/poke', s[1],
+                                            self.expr(s[2]), self.expr(s[3]))
+            elif s[0] == 'return':
+                out += '%sanswer~: %s\n' % (pad, self.expr(s[1]))
                 if d > 1:
                     self.early = True
                     out += pad + 'done~: 1\n'
-                return out
-            elif isinstance(t, Put):
-                e, i = self.infix(s, i + 1)
-                out += '%scv/set %s %s %s\n' % (pad, t[0], self.value(t[1]), e)
+            elif s[0] == 'while':
+                c = self.expr(s[1])
+                if self.returns(s[2]):
+                    c = 'either done~ [ 0 ] [ %s ]' % c
+                out += '%sloop/until func [] [\n%s    either %s [\n%s%s        0\n%s    ] [ 1 ]\n%s]\n' % (
+                    pad, pad, c, self.seq(s[2], d + 2), pad, pad, pad)
             else:
-                e, i = self.infix(s, i + 1)
-                self.vars.add(t[:-1])
-                out += '%s%s %s\n' % (pad, t, e)
-            if self.returns(s[start:i]) and i < len(s):
+                a = self.seq(s[2], d + 1)
+                b = ' ' if s[3] is None else '\n%s%s    ' % (self.seq(s[3], d + 1), pad)
+                out += '%seither %s [\n%s%s    0\n%s] [%s0 ]\n' % (pad, self.expr(s[1]), a, pad, pad, b)
+            if s[0] != 'return' and self.returns(s) and n + 1 < len(body):
                 self.early = True
-                return out + '%seither done~ [ 0 ] [\n%s%s    0\n%s]\n' % (pad, self.seq(s[i:], d + 1), pad, pad)
+                return out + '%seither done~ [ 0 ] [\n%s%s    0\n%s]\n' % (pad, self.seq(body[n + 1:], d + 1), pad, pad)
         return out
 
     def cells(self):
         return 0
 
-    def limits(self):
-        pass
-
     def glon(self):
-        return ';; %s\n%s: func [%s] [\n%s]\n' % (self.doc, self.name, ' '.join(self.params), self.text)
+        return ';; %s\n%s: func [%s] [\n%s]\n' % (self.r.doc, self.r.name, ' '.join(self.r.params), self.text)
 
 
-def compile_source(src, plain=()):
-    s, i, out, arity = read(src), 0, [], {}
-    while i < len(s):
-        if s[i] != 'routine':
-            raise Bad('expected routine, got %r' % (s[i],))
-        name, doc = s[i + 1], s[i + 2].strip('"')
-        params, body = block(s[i + 3], name), block(s[i + 4], name)
-        if name in plain or 'all' in plain:
-            r = Plain(name, doc, params, body, arity)
-        else:
-            r = Routine(name, doc, params, body)
-        r.limits()
-        out.append(r)
-        arity[name] = len(r.params)
-        i += 5
-    return out
+# the one store a Glon function needs: ( matrix i v -- ), unchecked
+POKE = """;; matrix/poke m i v: element i of matrix m is v; unchecked.  %d code cells
+matrix/poke: masm 3 [
+    LIT 16 DIV LIT SCRATCH_A ! LIT 16 DIV ADD LIT T_STRING SUB LIT %d ADD LIT SCRATCH_B !
+    LIT SCRATCH_A @ LIT SCRATCH_B @ ! ARITY 0 EXIT
+]
+"""
+POKE_CELLS = 50
+CHECKED = """;; checked reads and stores: base is the element 0's place in the string; an
+;; index may reach into the zero cells around a matrix, but not past them, and a
+;; store must be inside the matrix
+matrix/at?: func [m base i] [
+    either either >= + base i 0 [ < + base i s/length m ] [ 0 ] [ s/raw-at m + base i ] [
+        raise create-sin 'range 'matrix/at? i
+    ]
+]
+matrix/set?: func [m i v] [
+    either either >= i 0 [ < i - s/length m %d ] [ 0 ] [ matrix/poke m i v ] [
+        raise create-sin 'range 'matrix/set? i
+    ]
+]
+""" % (2 * GUARD)
+
+
+def writes(r):
+    def look(x):
+        return isinstance(x, (tuple, list)) and ((len(x) > 0 and x[0] == 'put') or any(look(y) for y in x))
+    return look(r.body)
+
+
+def compile_source(src, plain=(), checked=False):
+    """the routines, compiled, and the helpers they need as (name, cells, Glon)"""
+    routines, out = Reader(src).program(), []
+    for p in plain:
+        if p != 'all' and p not in [r.name for r in routines]:
+            raise Bad('--plain: no routine %s' % p)
+    for r in routines:
+        out.append(Plain(r, checked) if r.name in plain or 'all' in plain else Masm(r))
+    helpers = []
+    if checked or any(isinstance(c, Plain) and writes(c.r) for c in out):
+        helpers.append(('matrix/poke', POKE_CELLS, POKE % (POKE_CELLS, GUARD + 1)))
+    if checked:
+        helpers.append(('matrix/at?, matrix/set?', 0, CHECKED))
+    return out, helpers
 
 
 def main(a):
-    sizes = '--sizes' in a
-    plain = [n for x in a if x.startswith('--plain=') for n in x[8:].split(',')]
+    opt = lambda k: [n for x in a if x.startswith('--%s=' % k) for n in x.split('=', 1)[1].split(',')]
     path = [x for x in a if not x.startswith('--')][0]
+    src = open(path).read()
+    for r in opt('as'):
+        old, new = r.split(':')
+        src = re.sub(r'(?<![\w/"-])%s(?=[\w-])' % re.escape(old), new, src)
     try:
-        rs = compile_source(open(path).read(), plain)
+        out, helpers = compile_source(src, opt('plain'), '--checked' in a)
     except Bad as e:
         sys.exit('intentc: ' + str(e))
-    if sizes:
-        for r in rs:
-            print('%5d  %s' % (r.cells(), r.name))
-        print('%5d  total' % sum(r.cells() for r in rs))
+    if '--sizes' in a:
+        for c in out:
+            print('%5d  %-16s %s' % (c.cells(), c.r.name, 'masm, %d tokens, data stack at most %d'
+                                     % (len(c.code), c.deepest) if isinstance(c, Masm) else 'Glon'))
+        for n, k, _ in helpers:
+            print('%5d  %-16s helper' % (k, n))
+        print('%5d  total' % (sum(c.cells() for c in out) + sum(k for _, k, _ in helpers)))
     else:
         print(';; GENERATED by tools/intentc.py from %s: do not edit\n[' % path.split('/')[-1])
         print('cv/guard: %d\n' % GUARD)
-        print('\n'.join(r.glon() for r in rs) + ']')
+        print('\n'.join([h for _, _, h in helpers] + [c.glon() for c in out]) + ']')
 
 
 if __name__ == '__main__':
