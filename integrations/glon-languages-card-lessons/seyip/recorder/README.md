@@ -128,3 +128,16 @@ matching 1962 DLI clip from `taishanese-01/audio/manifest.json`. The item → DL
 clip links are in `review/dli-map.json`, generated from `queue.json`
 (`existingAudio`). The page only reads (GET); it cannot record, approve or change
 a take. Test: `tools/test_seyip_review.py` (fails on any non-GET request).
+
+## Repeated login prompt (favicon), fixed 2026-12-24
+
+The site root of preview.canto.tungjung.nz refuses the Seyip logins in the same
+`restricted` realm. A page with no icon makes the browser fetch `/favicon.ico`
+on its own; the 401 makes the browser drop the login just entered, and the
+next request (playing a take, reloading) asks again. The recorder and review
+pages now declare `<link rel="icon" href="data:,">`, as the lesson pages
+already did. `tools/diag_seyip_login_prompts.py USER PASSWORD_FILE [PATH]`
+reproduces a first visit in a fresh profile with Chrome's own login handling
+(set `FULL=1` for the full browser, which fetches icons; the headless shell
+does not) and counts every point where a login box would appear.
+`test_seyip_auth.py` cannot see this: Playwright answers every challenge.
