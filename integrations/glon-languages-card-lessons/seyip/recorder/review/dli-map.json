@@ -1,0 +1,61 @@
+{
+ "items": {
+  "w-sent-chalk-a": [
+   "ts-dli-l05-chalk-answer"
+  ],
+  "w-sent-chalk-q": [
+   "ts-dli-l05-chalk-question"
+  ],
+  "w-sent-fine-you": [
+   "ts-dli-l05-fine-and-you"
+  ],
+  "w-sent-how-l5": [
+   "ts-dli-l05-how-are-you"
+  ],
+  "w-sent-how-l6": [
+   "ts-dli-l06-how-are-you"
+  ],
+  "w-sent-im-fine": [
+   "ts-dli-l06-im-fine"
+  ],
+  "w-sent-welcome": [
+   "ts-dli-l06-youre-welcome"
+  ],
+  "w-ts-chalk": [
+   "ts-dli-l05-chalk"
+  ],
+  "w-ts-good-good": [
+   "ts-dli-l05-fine"
+  ],
+  "w-ts-goodbye": [
+   "ts-dli-l04-goodbye"
+  ],
+  "w-ts-is": [
+   "ts-dli-l05-is"
+  ],
+  "w-ts-la-ma": [
+   "ts-dli-l05-la-ma"
+  ],
+  "w-ts-m-soi": [
+   "ts-dli-l06-m-soi"
+  ],
+  "w-ts-morning": [
+   "ts-dli-l04-morning"
+  ],
+  "w-ts-ne": [
+   "ts-dli-l05-ne"
+  ],
+  "w-ts-thank-you": [
+   "ts-dli-l06-thank-you"
+  ],
+  "w-ts-this-piece": [
+   "ts-dli-l05-this-piece"
+  ],
+  "w-ts-you": [
+   "ts-dli-l05-you"
+  ]
+ },
+ "schema": "glon-seyip-review-dli-map",
+ "source": "seyip/recorder/queue.json (existingAudio)",
+ "version": 1
+}

@@ -117,3 +117,14 @@ python3 tools/test_seyip_recorder.py card BASE BUILT_DIR/taishanese-01 --item w-
 # afterwards, remove the disposable test takes and corrections:
 python3 recorder/seyip_recorder.py purge-test --data ~/glon-seyip-recorder/data --tag TEST-DISPOSABLE
 ```
+
+## Teacher review page (read-only)
+
+`review/index.html` is served at `/experimental/vocabulary-01/seyip-recorder/review/`
+behind the same logins as the recorder (teacher, quin). It lists the approved
+takes with characters, romanisation, English and lesson, plays each approved
+take through the existing `api/audio?which=approved` endpoint, and plays the
+matching 1962 DLI clip from `taishanese-01/audio/manifest.json`. The item → DLI
+clip links are in `review/dli-map.json`, generated from `queue.json`
+(`existingAudio`). The page only reads (GET); it cannot record, approve or change
+a take. Test: `tools/test_seyip_review.py` (fails on any non-GET request).

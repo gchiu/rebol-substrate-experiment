@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seyip recordings — review (read-only)</title>
+<style>
+  :root{--bg:#f5f6f8;--card:#fff;--text:#18202c;--muted:#5b6676;--line:#dde3eb;--blue:#2257b8;--green:#17834c;--green-bg:#e4f4ea;--amber:#8a5a00;--amber-bg:#fff1cc}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+  header{background:#17212f;color:#fff;padding:.7rem 1rem}
+  header h1{font-size:1.15rem;margin:0}
+  header p{margin:.15rem 0 0;font-size:.85rem;color:#c3ccd8}
+  main{max-width:60rem;margin:0 auto;padding:.8rem .8rem 3rem}
+  .bar{display:flex;gap:1rem;flex-wrap:wrap;align-items:center;font-size:.92rem;margin:.6rem 0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem;margin:.6rem 0;display:grid;grid-template-columns:minmax(9rem,1fr) 2fr;gap:.3rem 1rem}
+  .han{font-size:2rem;line-height:1.25;word-break:break-all}
+  .meta{font-size:.82rem;color:var(--muted)}
+  .rom{font-size:1.15rem}
+  .eng{font-size:1.05rem}
+  .label{font-size:.74rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-top:.35rem}
+  audio{width:100%;max-width:22rem;height:2.2rem}
+  .none{font-size:.88rem;color:var(--muted);font-style:italic}
+  .flag{background:var(--amber-bg);color:var(--amber);border-radius:8px;padding:.3rem .55rem;font-size:.85rem;margin-top:.35rem}
+  .ok{background:var(--green-bg);color:var(--green);border-radius:999px;padding:.05rem .55rem;font-size:.8rem}
+  .note{font-size:.85rem;color:var(--muted)}
+  @media (max-width:40rem){.card{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Seyip recordings — teacher review</h1>
+  <p>Read-only: nothing on this page records, approves or changes a recording.</p>
+</header>
+<main>
+  <div class="bar">
+    <span id="summary">Loading…</span>
+    <label><input type="checkbox" id="all"> show items not yet approved</label>
+  </div>
+  <p class="note" id="romnote"></p>
+  <div id="list"></div>
+  <p class="note">The DLI clips are from the 1962 Defense Language Institute Taishanese course
+    (speaker locality unconfirmed). Quin's recordings are the approved takes, normalised for playback.
+    The original upload of each take is kept unchanged on the server.</p>
+</main>
+<script>
+"use strict";
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+let STATE = null, DLI = {}, MAP = {};
+
+async function load() {
+  const [st, map, man] = await Promise.all([
+    fetch("../api/state?ts=" + Date.now(), { credentials: "same-origin", cache: "no-store" }),
+    fetch("dli-map.json", { credentials: "same-origin", cache: "no-store" }).catch(() => null),
+    fetch("../../taishanese-01/audio/manifest.json", { credentials: "same-origin", cache: "no-store" }).catch(() => null),
+  ]);
+  if (!st.ok) throw new Error("recorder state: HTTP " + st.status);
+  STATE = await st.json();
+  if (map && map.ok) MAP = (await map.json()).items || {};
+  if (man && man.ok) for (const e of (await man.json()).entries || []) DLI[e.resourceId] = e;
+  const q = STATE.queue || {};
+  document.getElementById("romnote").textContent = (q.romanisationLabel || "Romanisation") + (q.romanisationNote ? " — " + q.romanisationNote : "");
+  render();
+}
+
+function dliIds(it) { return MAP[it.id] || []; }
+
+function render() {
+  const all = document.getElementById("all").checked;
+  const items = (STATE.items || []).filter((it) => all || it.approvedTake);
+  const n = (STATE.items || []).filter((it) => it.approvedTake).length;
+  const withDli = (STATE.items || []).filter((it) => it.approvedTake && dliIds(it).length).length;
+  document.getElementById("summary").textContent =
+    n + " approved recordings of " + (STATE.items || []).length + " items · " + withDli + " with a DLI clip";
+  document.getElementById("list").innerHTML = items.map((it) => {
+    const t = it.approvedTake;
+    const quin = t
+      ? '<audio controls preload="none" src="../api/audio?item=' + encodeURIComponent(it.id) + '&which=approved&r=' + encodeURIComponent(t.revision) + '"></audio>' +
+        '<div class="meta">take ' + esc(t.revision) + ' · ' + esc(Number(t.durationSec || 0).toFixed(1)) + ' s' +
+        (t.approvedBy ? ' · approved by ' + esc(t.approvedBy) : "") + (t.approvedAt ? ' ' + esc(t.approvedAt.replace("T", " ").replace("Z", " UTC")) : "") + '</div>'
+      : '<div class="none">Not approved yet (' + esc(it.status) + ')</div>';
+    const ids = dliIds(it);
+    const dli = ids.length
+      ? ids.map((id) => DLI[id]
+          ? '<audio controls preload="none" src="' + esc(DLI[id].url) + '"></audio><div class="meta">' + esc(DLI[id].lesson || "") + ' · ' + esc(DLI[id].dliRomanisation || "") + '</div>'
+          : '<div class="none">DLI clip ' + esc(id) + ' not found in the lesson build</div>').join("")
+      : '<div class="none">No DLI recording</div>';
+    const ctx = (it.contexts || []).map((c) => esc(c.lesson) + " #" + esc(c.no) + (c.characters !== it.characters ? " (" + esc(c.characters) + ")" : "")).join(", ");
+    const flags = (it.flags || []).map((f) => '<div class="flag">Question for the speaker: ' + esc(typeof f === "string" ? f : f.text) + '</div>').join("");
+    const corr = (it.corrections || []).length ? '<div class="flag">' + it.corrections.length + ' correction(s) suggested</div>' : "";
+    return '<div class="card"><div>' +
+      '<div class="han" lang="zh-Hant">' + esc(it.characters) + '</div>' +
+      '<div class="rom">' + esc(it.romanisation) + '</div>' +
+      '<div class="eng">' + esc(it.english) + '</div>' +
+      '<div class="meta">' + esc(it.kind) + ' · ' + ctx + (t ? ' · <span class="ok">approved</span>' : "") + '</div>' + flags + corr +
+      '</div><div>' +
+      '<div class="label">Quin (native speaker)</div>' + quin +
+      '<div class="label">DLI 1962</div>' + dli +
+      '</div></div>';
+  }).join("");
+}
+
+document.getElementById("all").addEventListener("change", render);
+load().catch((e) => { document.getElementById("summary").textContent = "Could not load: " + e.message; });
+</script>
+</body>
+</html>
