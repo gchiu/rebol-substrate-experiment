@@ -1,0 +1,1009 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" sizes="32x32" href="/student/icons/favicon-32.png?v=20261224-pwa-01">
+<link rel="icon" type="image/png" sizes="16x16" href="/student/icons/favicon-16.png?v=20261224-pwa-01">
+<link rel="apple-touch-icon" sizes="180x180" href="/student/icons/apple-touch-icon.png?v=20261224-pwa-01">
+<title>Glon Languages — Teacher administration</title>
+<style>
+:root { color-scheme: light; --ink:#172033; --muted:#5d6b82; --line:#dce2ec; --bg:#f4f6fa; --card:#fff; --accent:#1d4f8c; --accent-soft:#eaf2fc; --danger:#9a2f1f; --ok:#23633b; }
+* { box-sizing:border-box; }
+html, body { margin:0; padding:0; }
+body { font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--ink); background:var(--bg); overflow-x:hidden; }
+a { color:var(--accent); }
+button, input, select, textarea { font:inherit; }
+button { cursor:pointer; }
+button:disabled { opacity:.5; cursor:not-allowed; }
+.topbar { background:#121a25; color:#fff; padding:.65rem 1rem; display:flex; align-items:center; justify-content:space-between; gap:.75rem; flex-wrap:wrap; }
+.topbar h1 { margin:0; font-size:1.05rem; font-weight:650; }
+.topbar .links { display:flex; gap:.8rem; flex-wrap:wrap; font-size:.88rem; }
+.topbar a { color:#cfe4ff; text-decoration:none; }
+.topbar a:hover { text-decoration:underline; }
+.shell { display:grid; grid-template-columns:190px minmax(0,1fr); min-height:calc(100vh - 46px); }
+.sidenav { background:#fff; border-right:1px solid var(--line); padding:.75rem .55rem; }
+.sidenav button { display:block; width:100%; text-align:left; padding:.65rem .75rem; margin-bottom:.25rem; border:1px solid transparent; border-radius:9px; background:transparent; color:var(--ink); font-weight:600; }
+.sidenav button.active { background:var(--accent-soft); color:var(--accent); border-color:#c8dbf3; }
+.sidenav button:hover:not(.active) { background:#f5f8fd; }
+main { padding:1rem 1.25rem 2.2rem; min-width:0; }
+.sec { display:none; }
+.sec.active { display:block; }
+h2 { font-size:1.3rem; margin:.1rem 0 .35rem; }
+h3 { font-size:1rem; margin:0 0 .45rem; }
+.fine { color:var(--muted); font-size:.88rem; }
+.problem { color:var(--danger); font-weight:600; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:.85rem; margin-bottom:.8rem; }
+.cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:.65rem; margin:.7rem 0 1rem; }
+.stat { background:#fff; border:1px solid var(--line); border-radius:11px; padding:.75rem .85rem; }
+.stat .num { font-size:1.55rem; font-weight:750; line-height:1.1; }
+.stat .label { color:var(--muted); font-size:.83rem; margin-top:.2rem; }
+.toolbar { display:flex; flex-wrap:wrap; gap:.55rem; align-items:end; margin:.55rem 0 .7rem; }
+.field { display:flex; flex-direction:column; gap:.2rem; min-width:0; }
+.field label, .field .lbl { font-size:.78rem; color:var(--muted); font-weight:600; }
+input[type="text"], input[type="search"], input[type="password"], select, textarea { border:1px solid #c8d1df; border-radius:8px; padding:.45rem .55rem; background:#fff; color:var(--ink); min-height:36px; max-width:100%; }
+input[type="search"] { min-width:220px; }
+.btn { border:1px solid #c8d1df; border-radius:8px; background:#fff; color:var(--ink); padding:.42rem .68rem; min-height:36px; }
+.btn:hover:not(:disabled) { background:#f2f6fc; }
+.btn.primary { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:650; }
+.btn.danger { color:var(--danger); border-color:#e3b7ae; }
+.btn.small { padding:.28rem .5rem; min-height:30px; font-size:.82rem; }
+.btn.active { background:var(--accent-soft); border-color:#a9c8ee; color:var(--accent); }
+.actions { display:flex; gap:.45rem; flex-wrap:wrap; align-items:center; }
+.table-wrap { overflow-x:auto; background:#fff; border:1px solid var(--line); border-radius:11px; }
+table { border-collapse:collapse; width:100%; }
+th, td { border-bottom:1px solid #e8edf5; padding:.48rem .55rem; text-align:left; vertical-align:middle; }
+th { background:#f7f9fc; color:#43516a; font-size:.8rem; white-space:nowrap; }
+th button.sort-btn { border:0; background:transparent; padding:0; font:inherit; color:inherit; font-weight:700; display:inline-flex; gap:.25rem; align-items:center; min-height:28px; }
+th button.sort-btn .arrow { font-size:.7rem; opacity:.55; }
+tr:last-child td { border-bottom:0; }
+td.name-cell { font-weight:650; }
+.compact td, .compact th { padding-top:.38rem; padding-bottom:.38rem; }
+.badge { display:inline-block; padding:.08rem .42rem; border-radius:999px; font-size:.76rem; font-weight:650; background:#eef2f8; color:#45526a; white-space:nowrap; }
+.badge.active { background:#e7f4eb; color:var(--ok); }
+.badge.inactive { background:#f6e9e6; color:var(--danger); }
+.badge.archived { background:#f1eef8; color:#5c4a82; }
+.pager { display:flex; flex-wrap:wrap; gap:.45rem; align-items:center; justify-content:space-between; margin-top:.6rem; }
+.pager .pages { display:flex; gap:.3rem; align-items:center; flex-wrap:wrap; }
+.pager .page-status { color:var(--muted); font-size:.86rem; }
+.empty { padding:1rem; color:var(--muted); text-align:center; }
+.drawer-backdrop { position:fixed; inset:0; background:rgba(18,26,37,.38); display:none; z-index:40; }
+.drawer-backdrop.open { display:block; }
+.drawer { position:fixed; top:0; right:0; width:min(480px,100vw); max-width:100vw; height:100%; background:#fff; box-shadow:-4px 0 24px rgba(0,0,0,.18); z-index:50; transform:translateX(102%); transition:transform .18s ease; display:flex; flex-direction:column; }
+.drawer.open { transform:translateX(0); }
+.drawer-head { padding:.8rem 1rem; border-bottom:1px solid var(--line); display:flex; align-items:flex-start; justify-content:space-between; gap:.75rem; flex-wrap:wrap; }
+.drawer-head > div { min-width:0; flex:1 1 auto; }
+.drawer-head h3, #student-panel-sub { overflow-wrap:anywhere; word-break:break-word; }
+.drawer-head button { flex:0 0 auto; }
+.drawer-head h3 { margin:0; font-size:1.05rem; }
+.drawer-body { padding:.85rem 1rem 1.4rem; overflow-y:auto; overflow-x:hidden; flex:1; min-width:0; }
+.panel-block { border:1px solid var(--line); border-radius:10px; padding:.7rem; margin-bottom:.7rem; min-width:0; overflow-wrap:anywhere; }
+.panel-block h4 { margin:0 0 .4rem; font-size:.9rem; }
+.panel-row { display:flex; gap:.45rem; flex-wrap:wrap; align-items:end; margin:.35rem 0; }
+.panel-row .field { flex:1 1 150px; }
+.panel-row input, .panel-row select { width:100%; min-width:0; max-width:100%; }
+.grant-item { display:flex; justify-content:space-between; align-items:center; gap:.5rem; padding:.3rem 0; border-bottom:1px dashed #e6ebf3; flex-wrap:wrap; }
+.grant-item span { min-width:0; overflow-wrap:anywhere; word-break:break-word; }
+.grant-item:last-child { border-bottom:0; }
+.status-line { min-height:1.3em; margin:.35rem 0; font-size:.88rem; color:var(--muted); overflow-wrap:anywhere; word-break:break-word; }
+.status-line.error { color:var(--danger); font-weight:600; }
+.kv { display:grid; grid-template-columns:auto minmax(0,1fr); gap:.18rem .65rem; font-size:.88rem; }
+.kv dd { min-width:0; overflow-wrap:anywhere; word-break:break-word; }
+.kv dt { color:var(--muted); }
+.kv dd { margin:0; }
+details summary { cursor:pointer; font-weight:650; padding:.2rem 0; }
+legend { font-weight:650; padding:0 .25rem; }
+td, th { overflow-wrap:anywhere; word-break:break-word; }
+.students-table td { min-width:0; max-width:100%; }
+.table-wrap { max-width:100%; }
+
+@media (max-width:860px) {
+  .shell { grid-template-columns:1fr; }
+  .sidenav { display:flex; overflow-x:auto; border-right:0; border-bottom:1px solid var(--line); padding:.35rem .45rem; gap:.2rem; position:sticky; top:0; z-index:20; }
+  .sidenav button { width:auto; margin:0; flex:0 0 auto; padding:.5rem .7rem; }
+  main { padding:.75rem .65rem 1.6rem; }
+  input[type="search"] { min-width:0; width:100%; }
+  .toolbar .field { flex:1 1 145px; }
+  .toolbar .field.search-field { flex:1 1 100%; }
+  .students-table { display:block; }
+  .students-table thead { display:none; }
+  .students-table, .students-table tbody, .students-table tr, .students-table td { display:block; width:100%; }
+  .students-table tbody { padding:.35rem; }
+  .students-table tr { border:1px solid var(--line); border-radius:9px; margin-bottom:.45rem; padding:.35rem .5rem; background:#fff; }
+  .students-table td { border:0; padding:.2rem 0; display:flex; gap:.5rem; justify-content:space-between; align-items:flex-start; min-width:0; max-width:100%; overflow-wrap:anywhere; word-break:break-word; }
+  .students-table td::before { content:attr(data-label); color:var(--muted); font-size:.76rem; font-weight:650; flex:0 0 88px; text-align:left; }
+  .students-table td.name-cell { font-size:.96rem; }
+  .students-table td.actions-cell { padding-top:.35rem; }
+  .students-table td.actions-cell .manage-btn { width:100%; }
+  .table-wrap:has(.students-table) { border:0; background:transparent; overflow:visible; }
+  .card { padding:.7rem; }
+  .drawer { width:100%; }
+}
+@media (min-width:861px) {
+  .mobile-sort { display:none; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <h1>Glon Languages — Teacher administration</h1>
+  <div class="links">
+    <a href="progress.html" id="fallback-link">Classic dashboard</a>
+    <a href="../student/">Student site</a>
+  </div>
+</header>
+<div class="shell">
+  <nav class="sidenav" aria-label="Teacher sections">
+    <button type="button" data-section="overview" class="active" aria-current="page">Overview</button>
+    <button type="button" data-section="students">Students</button>
+    <button type="button" data-section="classes">Classes</button>
+    <button type="button" data-section="progress">Progress</button>
+  </nav>
+  <main>
+    <section id="sec-overview" class="sec active" aria-labelledby="overview-title">
+      <h2 id="overview-title">Overview</h2>
+      <p class="fine">Administration summary for this classroom. Archived and quarantined accounts are excluded from the active count and hidden by default in Students.</p>
+      <div id="overview-status" class="status-line">Loading overview…</div>
+      <div class="cards">
+        <div class="stat"><div class="num" id="ov-active-students">—</div><div class="label">Active students</div></div>
+        <div class="stat"><div class="num" id="ov-other-accounts">—</div><div class="label">Archived / quarantined accounts</div></div>
+        <div class="stat"><div class="num" id="ov-active-classes">—</div><div class="label">Active classes</div></div>
+        <div class="stat"><div class="num" id="ov-archived-classes">—</div><div class="label">Archived classes</div></div>
+        <div class="stat"><div class="num" id="ov-editions">—</div><div class="label">Course editions</div></div>
+      </div>
+      <div class="card">
+        <h3>Class summary</h3>
+        <p class="fine">Each class belongs to one course edition. Students have one primary class and may have supplementary self-study grants.</p>
+        <div id="overview-classes" class="fine">Loading classes…</div>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn primary" data-goto="students">Open Students</button>
+        <button type="button" class="btn" data-goto="classes">Manage Classes</button>
+        <button type="button" class="btn" data-goto="progress">View Progress</button>
+      </div>
+    </section>
+
+    <section id="sec-students" class="sec" aria-labelledby="students-title">
+      <h2 id="students-title">Students</h2>
+      <p class="fine">Compact student directory with server-side search, filters, sorting and pagination. Archived and quarantined accounts are hidden unless you choose them. Use one Manage button to open a student's detail panel.</p>
+      <div class="card">
+        <div class="toolbar" role="search">
+          <div class="field search-field">
+            <label for="student-search">Search name or username</label>
+            <input type="search" id="student-search" placeholder="Type a name or username…" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="student-status-filter">Account status</label>
+            <select id="student-status-filter">
+              <option value="active">Active</option>
+              <option value="inactive">Archived / quarantined</option>
+              <option value="all">All accounts</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="student-class-filter">Class</label>
+            <select id="student-class-filter"><option value="">All classes</option></select>
+          </div>
+          <div class="field">
+            <label for="student-course-filter">Course</label>
+            <select id="student-course-filter"><option value="">All courses</option></select>
+          </div>
+          <button type="button" class="btn" id="student-clear-filters">Clear filters</button>
+          <div class="field mobile-sort">
+            <label for="student-sort">Sort by</label>
+            <select id="student-sort">
+              <option value="username">Username</option>
+              <option value="display_name">Student name</option>
+              <option value="status">Status</option>
+              <option value="class">Primary class</option>
+              <option value="course">Course</option>
+              <option value="supplementary">Supplementary</option>
+            </select>
+          </div>
+          <div class="field mobile-sort">
+            <label for="student-order">Order</label>
+            <select id="student-order"><option value="asc">Ascending</option><option value="desc">Descending</option></select>
+          </div>
+        </div>
+        <div id="students-status" class="status-line" role="status">Loading students…</div>
+        <div class="table-wrap">
+          <table id="students-table" class="students-table compact">
+            <thead>
+              <tr>
+                <th><button type="button" class="sort-btn" data-sort="display_name">Student <span class="arrow" aria-hidden="true"></span></button></th>
+                <th><button type="button" class="sort-btn" data-sort="username">Username <span class="arrow" aria-hidden="true"></span></button></th>
+                <th><button type="button" class="sort-btn" data-sort="status">Status <span class="arrow" aria-hidden="true"></span></button></th>
+                <th><button type="button" class="sort-btn" data-sort="class">Primary class <span class="arrow" aria-hidden="true"></span></button></th>
+                <th><button type="button" class="sort-btn" data-sort="course">Course <span class="arrow" aria-hidden="true"></span></button></th>
+                <th><button type="button" class="sort-btn" data-sort="supplementary">Supplementary <span class="arrow" aria-hidden="true"></span></button></th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="students-rows"></tbody>
+          </table>
+        </div>
+        <div class="pager" id="students-pagination">
+          <div class="pages">
+            <button type="button" class="btn small" id="students-first" aria-label="First page">« First</button>
+            <button type="button" class="btn small" id="students-prev" aria-label="Previous page">‹ Prev</button>
+            <span class="page-status" id="students-page-info">Page 1</span>
+            <button type="button" class="btn small" id="students-next" aria-label="Next page">Next ›</button>
+            <button type="button" class="btn small" id="students-last" aria-label="Last page">Last »</button>
+          </div>
+          <div class="actions">
+            <label class="fine" for="student-per-page">Per page</label>
+            <select id="student-per-page">
+              <option value="25" selected>25</option>
+              <option value="50">50</option>
+              <option value="100">100</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <details class="card" id="create-student-panel">
+        <summary>Add student</summary>
+        <form id="create-student">
+          <div class="toolbar">
+            <div class="field"><label for="new-student-username">Username</label><input type="text" id="new-student-username" name="username" required autocomplete="off"></div>
+            <div class="field"><label for="new-student-display">Display name</label><input type="text" id="new-student-display" name="display_name" required></div>
+            <div class="field"><label for="new-student-password">Temporary password (8+ bytes)</label><input type="password" id="new-student-password" name="password" required minlength="8"></div>
+            <div class="field"><label for="new-student-class">Class</label><select id="new-student-class" name="class_id" required></select></div>
+            <button type="submit" class="btn primary">Create student</button>
+          </div>
+          <div id="create-student-status" class="status-line" role="status"></div>
+        </form>
+      </details>
+    </section>
+
+    <section id="sec-classes" class="sec" aria-labelledby="classes-title">
+      <h2 id="classes-title">Classes</h2>
+      <p class="fine">Each class belongs to one course edition. Multiple classes may use the same edition; a student has one active primary class. Transfers keep the previous enrolment and progress history.</p>
+      <div class="card">
+        <div id="classes-status" class="status-line" role="status">Loading classes…</div>
+        <div class="table-wrap">
+          <table class="compact">
+            <thead><tr><th>Class</th><th>Course</th><th>Status</th><th>Enrolments</th><th>Actions</th></tr></thead>
+            <tbody id="class-rows"></tbody>
+          </table>
+        </div>
+        <details style="margin-top:.7rem"><summary>Create class</summary>
+          <form id="create-class" class="toolbar">
+            <div class="field"><label for="new-class-name">Class name</label><input type="text" id="new-class-name" name="name" required></div>
+            <div class="field"><label for="new-class-course">Course edition</label><select id="new-class-course" name="course_id" required></select></div>
+            <button type="submit" class="btn primary">Create class</button>
+            <span id="create-class-status" class="fine" role="status"></span>
+          </form>
+        </details>
+      </div>
+    </section>
+
+    <section id="sec-progress" class="sec" aria-labelledby="progress-title">
+      <h2 id="progress-title">Progress</h2>
+      <p class="fine">Lesson completion history by active class or course history. Student rows show lesson counts and last update time.</p>
+      <div class="card">
+        <div class="toolbar">
+          <div class="field search-field"><label for="progress-search">Search student</label><input type="search" id="progress-search" placeholder="Name or username…" autocomplete="off"></div>
+          <div class="field"><label for="progress-class-filter">Class view</label><select id="progress-class-filter"><option value="">All active classes</option></select></div>
+          <div class="field"><label for="progress-course-filter">Course history</label><select id="progress-course-filter"><option value="">Active class course</option></select></div>
+        </div>
+        <div id="progress-status" class="status-line" role="status">Loading progress…</div>
+        <div class="table-wrap">
+          <table class="compact">
+            <thead><tr><th>Student</th><th>Username</th><th>Primary class</th><th>Course</th><th>Started</th><th>Completed</th><th>Last update</th></tr></thead>
+            <tbody id="progress-rows"></tbody>
+          </table>
+        </div>
+        <div class="pager">
+          <div class="pages">
+            <button type="button" class="btn small" id="progress-first">« First</button>
+            <button type="button" class="btn small" id="progress-prev">‹ Prev</button>
+            <span class="page-status" id="progress-page-info">Page 1</span>
+            <button type="button" class="btn small" id="progress-next">Next ›</button>
+            <button type="button" class="btn small" id="progress-last">Last »</button>
+          </div>
+          <div class="actions">
+            <label class="fine" for="progress-per-page">Per page</label>
+            <select id="progress-per-page"><option value="25" selected>25</option><option value="50">50</option><option value="100">100</option></select>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="drawer-backdrop" id="student-backdrop"></div>
+<aside class="drawer" id="student-panel" role="dialog" aria-modal="true" aria-labelledby="student-panel-title" hidden>
+  <div class="drawer-head">
+    <div><h3 id="student-panel-title">Student details</h3><div class="fine" id="student-panel-sub"></div></div>
+    <button type="button" class="btn small" id="student-panel-close" aria-label="Close student details">Close</button>
+  </div>
+  <div class="drawer-body" id="student-panel-body"></div>
+</aside>
+
+<script>
+"use strict";
+const COURSE_NAMES = { "cantonese-foundations": "Cantonese Foundations", "yue-for-mandarin-01": "Mandarin Edition" };
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => [...document.querySelectorAll(s)];
+let apiChain = Promise.resolve();
+let classData = { editions: [], classes: [] };
+let classesReady = null;
+let activeSection = "overview";
+let selectedStudent = null;
+let studentsTicket = 0;
+let progressTicket = 0;
+const studentsState = { page:1, perPage:25, q:"", status:"active", classId:"", courseId:"", sort:"username", order:"asc" };
+const progressState = { page:1, perPage:25, q:"", classId:"", courseId:"" };
+let searchTimer = null;
+let progressSearchTimer = null;
+
+function courseName(id, fallback) {
+  if (!id) return fallback || "";
+  return COURSE_NAMES[id] || fallback || id;
+}
+function editionLabel(ed) {
+  if (!ed) return "";
+  return courseName(ed.course_id || ed.courseId, ed.title || ed.courseTitle);
+}
+function classLabel(c) {
+  if (!c) return "";
+  return c.name + " — " + courseName(c.course_id, c.course_title);
+}
+function escapeText(s) { return String(s == null ? "" : s); }
+
+const APP_BASE = (() => {
+  const marker = "/classroom/";
+  const i = window.location.pathname.indexOf(marker);
+  return i >= 0 ? window.location.pathname.slice(0, i) : "";
+})();
+window.teacherApi = function (path, options = {}) {
+  const run = async () => {
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), 30000);
+    let r;
+    try {
+      r = await fetch(APP_BASE + path, Object.assign({ credentials:"same-origin", cache:"no-store", signal:ctl.signal }, options));
+    } catch (e) {
+      if (e && e.name === "AbortError") throw new Error("The server did not answer within 30 seconds. Please try again.");
+      throw new Error("Cannot reach the server. Check your internet connection and try again.");
+    } finally { clearTimeout(timer); }
+    const type = r.headers.get("Content-Type") || "";
+    let data = null;
+    if (type.includes("application/json")) { try { data = await r.json(); } catch (_) { data = null; } }
+    if (r.ok && data) return data;
+    if (r.status === 503 || r.status === 504) throw new Error("The server is busy and took too long to answer. Please try again in a moment.");
+    if (r.status === 401 || r.status === 403) throw new Error("Your teacher sign-in is not accepted. Reload the page and sign in again.");
+    if (data && data.error) throw new Error(data.error);
+    throw new Error(r.ok ? "The server sent an unexpected reply. Please try again." : "The server reported a problem (HTTP " + r.status + "). Please try again.");
+  };
+  const p = apiChain.then(run, run);
+  apiChain = p.then(() => null, () => null);
+  return p;
+};
+
+function setStatusLine(el, text, problem, retry) {
+  el.textContent = "";
+  el.className = "status-line" + (problem ? " error" : "");
+  el.append(document.createTextNode(text));
+  if (retry) {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "btn small"; b.textContent = "Try again"; b.style.marginLeft = ".5rem";
+    b.onclick = retry;
+    el.append(b);
+  }
+}
+async function hashPassword(password) {
+  return teacherApi("/api/teacher/hash", { method:"POST", body:new URLSearchParams({ password }) });
+}
+async function manageStudent(username, action, extra = {}, query = {}) {
+  const q = new URLSearchParams(Object.assign({ username, action }, query));
+  return teacherApi("/api/teacher/manage?" + q.toString(), { method:"POST", body:new URLSearchParams(extra) });
+}
+function setSection(id) {
+  activeSection = id;
+  $$(".sidenav button").forEach((b) => {
+    const on = b.dataset.section === id;
+    b.classList.toggle("active", on);
+    if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+  });
+  $$("main .sec").forEach((s) => s.classList.toggle("active", s.id === "sec-" + id));
+  if (id === "students") ensureStudentsLoaded();
+  if (id === "progress") loadProgress();
+  if (id === "classes") renderClasses();
+  if (window.location.hash !== "#" + id) history.replaceState(null, "", "#" + id);
+}
+
+async function loadClasses() {
+  try {
+    classData = await teacherApi("/api/teacher/classes");
+    fillClassSelect($("#student-class-filter"), { placeholder:"All classes", includeUnassigned:true, preserve:false });
+    fillClassSelect($("#progress-class-filter"), { placeholder:"All active classes", preserve:false });
+    fillClassSelect($("#new-student-class"), { activeOnly:true, placeholder:"Select class", preserve:false });
+    fillEditionSelect($("#new-class-course"), null);
+    fillEditionSelect($("#student-course-filter"), "All courses");
+    fillEditionSelect($("#progress-course-filter"), "Active class course");
+    $("#student-class-filter").value = studentsState.classId;
+    $("#student-course-filter").value = studentsState.courseId;
+    $("#progress-class-filter").value = progressState.classId;
+    $("#progress-course-filter").value = progressState.courseId;
+    renderClasses();
+    renderOverview();
+    return classData;
+  } catch (e) {
+    $("#classes-status").className = "status-line error";
+    $("#classes-status").textContent = "Classes could not be loaded. " + e.message;
+    return null;
+  }
+}
+function fillClassSelect(select, opts = {}) {
+  if (!select) return;
+  const prev = select.value;
+  select.innerHTML = "";
+  if (opts.placeholder) { const o = document.createElement("option"); o.value = ""; o.textContent = opts.placeholder; select.append(o); }
+  if (opts.includeUnassigned) { const o = document.createElement("option"); o.value = "none"; o.textContent = "Unassigned"; select.append(o); }
+  for (const c of classData.classes) {
+    if (opts.activeOnly && c.status !== "active") continue;
+    const o = document.createElement("option");
+    o.value = String(c.id);
+    o.textContent = classLabel(c) + (c.status === "archived" ? " (archived)" : "");
+    select.append(o);
+  }
+  if (opts.preserve !== false && prev && [...select.options].some((o) => o.value === prev)) select.value = prev;
+}
+function fillEditionSelect(select, placeholder) {
+  if (!select) return;
+  const prev = select.value;
+  select.innerHTML = "";
+  if (placeholder) { const o = document.createElement("option"); o.value = ""; o.textContent = placeholder; select.append(o); }
+  for (const e of classData.editions) {
+    if (e.status !== "active") continue;
+    const o = document.createElement("option");
+    o.value = e.course_id;
+    o.textContent = editionLabel(e);
+    select.append(o);
+  }
+  if (prev && [...select.options].some((o) => o.value === prev)) select.value = prev;
+}
+function renderClasses() {
+  const body = $("#class-rows");
+  if (!body) return;
+  body.innerHTML = "";
+  if (!classData.classes.length) {
+    body.innerHTML = '<tr><td colspan="5" class="empty">No classes yet.</td></tr>';
+  } else {
+    for (const c of classData.classes) {
+      const tr = document.createElement("tr");
+      const td = (v) => { const x = document.createElement("td"); x.textContent = v; return x; };
+      tr.append(td(c.name), td(courseName(c.course_id, c.course_title)), td(c.status), td(c.active_students + " active / " + c.enrolments + " total"));
+      const act = document.createElement("td");
+      const rename = document.createElement("button"); rename.type="button"; rename.className="btn small"; rename.textContent="Rename";
+      rename.onclick = async () => {
+        const newName = prompt("New class name for " + c.name, c.name);
+        if (!newName) return;
+        try {
+          await teacherApi("/api/teacher/classes/manage?" + new URLSearchParams({ action:"rename", class_id:String(c.id), name:newName }), { method:"POST", body:"" });
+          await refreshAll();
+        } catch (e) { setStatusLine($("#classes-status"), "Failed: " + e.message, true); }
+      };
+      const toggle = document.createElement("button"); toggle.type="button"; toggle.className="btn small";
+      toggle.textContent = c.status === "active" ? "Archive" : "Reactivate";
+      toggle.onclick = async () => {
+        if (c.status === "active" && !confirm("Archive class " + c.name + "? Classes with active enrolments cannot be archived.")) return;
+        try {
+          await teacherApi("/api/teacher/classes/manage?" + new URLSearchParams({ action:c.status === "active" ? "archive" : "reactivate", class_id:String(c.id) }), { method:"POST", body:"" });
+          await refreshAll();
+        } catch (e) { setStatusLine($("#classes-status"), "Failed: " + e.message, true); }
+      };
+      act.className = "actions"; act.append(rename, toggle);
+      tr.append(act);
+      body.append(tr);
+    }
+  }
+  const active = classData.classes.filter((c) => c.status === "active").length;
+  const archived = classData.classes.length - active;
+  setStatusLine($("#classes-status"), classData.classes.length + " classes · " + active + " active · " + archived + " archived · " + classData.editions.length + " course editions");
+}
+
+function renderOverview() {
+  const active = classData.classes.filter((c) => c.status === "active").length;
+  const archived = classData.classes.length - active;
+  $("#ov-active-classes").textContent = String(active);
+  $("#ov-archived-classes").textContent = String(archived);
+  $("#ov-editions").textContent = String(classData.editions.length);
+  const list = $("#overview-classes");
+  list.innerHTML = "";
+  const table = document.createElement("table");
+  table.className = "compact";
+  table.innerHTML = "<thead><tr><th>Class</th><th>Course</th><th>Active students</th></tr></thead>";
+  const tb = document.createElement("tbody");
+  for (const c of classData.classes) {
+    const tr = document.createElement("tr");
+    for (const v of [c.name, courseName(c.course_id, c.course_title), String(c.active_students)]) { const td = document.createElement("td"); td.textContent = v; tr.append(td); }
+    tb.append(tr);
+  }
+  table.append(tb);
+  list.append(table);
+}
+async function loadOverviewCounts() {
+  const status = $("#overview-status");
+  status.textContent = "Loading overview…";
+  try {
+    const d = await teacherApi("/api/teacher/students?status=active&per_page=1&page=1");
+    $("#ov-active-students").textContent = String(d.active);
+    $("#ov-other-accounts").textContent = String(Math.max(0, d.total - d.active));
+    status.textContent = "Classroom summary loaded.";
+  } catch (e) {
+    setStatusLine(status, "Overview could not load. " + e.message, true, loadOverviewCounts);
+  }
+}
+async function refreshAll() {
+  await loadClasses();
+  await loadOverviewCounts();
+  if (activeSection === "students" || document.querySelector("#students-rows").children.length) await loadStudents();
+  if (activeSection === "progress") await loadProgress();
+}
+
+function initialClasses() {
+  if (!classesReady) classesReady = loadClasses();
+  return classesReady;
+}
+function ensureStudentsLoaded() {
+  if (!$("#students-rows").children.length) loadStudents();
+}
+function setStudentsStatus(text, problem, retry) {
+  setStatusLine($("#students-status"), text, problem, retry);
+}
+function updateSortIndicators() {
+  $$(".sort-btn").forEach((b) => {
+    const arrow = b.querySelector(".arrow");
+    if (b.dataset.sort === studentsState.sort) arrow.textContent = studentsState.order === "asc" ? "▲" : "▼";
+    else arrow.textContent = "";
+    const th = b.closest("th");
+    if (th) th.setAttribute("aria-sort", b.dataset.sort === studentsState.sort ? (studentsState.order === "asc" ? "ascending" : "descending") : "none");
+  });
+  $("#student-sort").value = studentsState.sort;
+  $("#student-order").value = studentsState.order;
+}
+async function loadStudents() {
+  await initialClasses();
+  const ticket = ++studentsTicket;
+  updateSortIndicators();
+  setStudentsStatus("Loading students…");
+  const q = new URLSearchParams({ status:studentsState.status, page:String(studentsState.page), per_page:String(studentsState.perPage), sort:studentsState.sort, order:studentsState.order });
+  if (studentsState.q) q.set("q", studentsState.q);
+  if (studentsState.classId) q.set("class_id", studentsState.classId);
+  if (studentsState.courseId) q.set("course_id", studentsState.courseId);
+  try {
+    const d = await teacherApi("/api/teacher/students?" + q.toString());
+    if (ticket !== studentsTicket) return;
+    renderStudents(d);
+  } catch (e) {
+    if (ticket !== studentsTicket) return;
+    setStudentsStatus("Students could not be loaded. " + e.message, true, () => loadStudents());
+  }
+}
+function statusBadge(status) {
+  const b = document.createElement("span");
+  b.className = "badge " + (status === "active" ? "active" : status === "archived" ? "archived" : "inactive");
+  b.textContent = status;
+  return b;
+}
+function renderStudents(d) {
+  const body = $("#students-rows");
+  body.innerHTML = "";
+  if (!d.students.length) {
+    const tr = document.createElement("tr");
+    const td = document.createElement("td");
+    td.colSpan = 7; td.className = "empty";
+    td.textContent = "No students match these filters.";
+    tr.append(td); body.append(tr);
+  } else {
+    for (const s of d.students) {
+      const tr = document.createElement("tr");
+      const cell = (label, content, className = "") => {
+        const td = document.createElement("td");
+        td.dataset.label = label;
+        if (className) td.className = className;
+        if (typeof content === "string") td.textContent = content; else td.append(content);
+        return td;
+      };
+      tr.append(
+        cell("Student", s.display_name || s.username, "name-cell"),
+        cell("Username", s.username),
+        cell("Status", statusBadge(s.status)),
+        cell("Primary class", s.class_id ? s.class_name : "Unassigned"),
+        cell("Course", s.class_id ? courseName(s.course_id, s.course_title) : "—"),
+        cell("Supplementary", (s.supplementary || []).length ? s.supplementary.map((g) => courseName(g.courseId, g.courseTitle)).join(", ") : "None")
+      );
+      const act = document.createElement("td");
+      act.dataset.label = "Actions"; act.className = "actions-cell";
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "btn small manage-btn"; b.textContent = "Manage";
+      b.dataset.manageStudent = s.username;
+      b.setAttribute("aria-label", "Manage " + (s.display_name || s.username));
+      b.onclick = () => openStudentPanel(s);
+      act.append(b);
+      tr.append(act);
+      body.append(tr);
+    }
+  }
+  const start = d.matched ? (d.page - 1) * d.per_page + 1 : 0;
+  const end = d.matched ? Math.min(d.matched, d.page * d.per_page) : 0;
+  setStudentsStatus("Showing " + start + "–" + end + " of " + d.matched + " matching accounts (" + d.active + " active of " + d.total + " total).");
+  $("#students-page-info").textContent = "Page " + (d.pages ? d.page : 0) + " of " + d.pages;
+  const pages = d.pages || 0;
+  $("#students-first").disabled = d.page <= 1 || !pages;
+  $("#students-prev").disabled = d.page <= 1 || !pages;
+  $("#students-next").disabled = d.page >= pages || !pages;
+  $("#students-last").disabled = d.page >= pages || !pages;
+  $("#students-pagination").dataset.page = String(d.page);
+  $("#students-pagination").dataset.pages = String(pages);
+  if (selectedStudent) {
+    const fresh = d.students.find((x) => x.username.toLowerCase() === selectedStudent.username.toLowerCase());
+    if (fresh) { selectedStudent = fresh; renderStudentPanel(); }
+  }
+}
+
+function fillPanelClassSelect(select, currentClassId) {
+  select.innerHTML = "";
+  const ph = document.createElement("option"); ph.value = ""; ph.textContent = "Select active class…"; select.append(ph);
+  for (const c of classData.classes) {
+    if (c.status !== "active") continue;
+    const o = document.createElement("option"); o.value = String(c.id); o.textContent = classLabel(c); select.append(o);
+  }
+  if (currentClassId) select.value = String(currentClassId);
+}
+function fillPanelEditionSelect(select) {
+  select.innerHTML = "";
+  const ph = document.createElement("option"); ph.value = ""; ph.textContent = "Select course edition…"; select.append(ph);
+  for (const e of classData.editions) {
+    if (e.status !== "active") continue;
+    const o = document.createElement("option"); o.value = e.course_id; o.textContent = editionLabel(e); select.append(o);
+  }
+}
+function panelStatus(text, problem) {
+  const el = $("#panel-status");
+  if (!el) return;
+  el.className = "status-line" + (problem ? " error" : "");
+  el.textContent = text;
+}
+function renderStudentPanel() {
+  const s = selectedStudent;
+  if (!s) return;
+  $("#student-panel-title").textContent = s.display_name || s.username;
+  $("#student-panel-sub").textContent = s.username + " · " + s.status;
+  const body = $("#student-panel-body");
+  body.innerHTML = "";
+  const summary = document.createElement("div");
+  summary.className = "panel-block";
+  summary.innerHTML = "<h4>Account summary</h4>";
+  const dl = document.createElement("dl"); dl.className = "kv";
+  const add = (k, v) => { const dt = document.createElement("dt"); dt.textContent = k; const dd = document.createElement("dd"); dd.textContent = v; dl.append(dt, dd); };
+  add("Username", s.username);
+  add("Display name", s.display_name || "");
+  add("Status", s.status);
+  add("Primary class", s.class_id ? s.class_name : "Unassigned");
+  add("Course", s.class_id ? courseName(s.course_id, s.course_title) : "—");
+  add("Supplementary", (s.supplementary || []).length ? s.supplementary.map((g) => courseName(g.courseId, g.courseTitle)).join(", ") : "None");
+  summary.append(dl); body.append(summary);
+
+  const editBlock = document.createElement("div"); editBlock.className = "panel-block";
+  editBlock.innerHTML = "<h4>Account details</h4>";
+  const editRow = document.createElement("div"); editRow.className = "panel-row";
+  const unField = document.createElement("div"); unField.className = "field";
+  const unLabel = document.createElement("label"); unLabel.htmlFor = "edit-username"; unLabel.textContent = "Username";
+  const unInput = document.createElement("input"); unInput.type = "text"; unInput.id = "edit-username"; unInput.value = s.username;
+  unField.append(unLabel, unInput);
+  const dnField = document.createElement("div"); dnField.className = "field";
+  const dnLabel = document.createElement("label"); dnLabel.htmlFor = "edit-display-name"; dnLabel.textContent = "Display name";
+  const dnInput = document.createElement("input"); dnInput.type = "text"; dnInput.id = "edit-display-name"; dnInput.value = s.display_name || "";
+  dnField.append(dnLabel, dnInput);
+  const editBtn = document.createElement("button"); editBtn.type = "button"; editBtn.className = "btn"; editBtn.textContent = "Save details";
+  editBtn.onclick = async () => {
+    const newUser = unInput.value.trim(); const newDisplay = dnInput.value.trim();
+    if (!newUser || !newDisplay) { panelStatus("Username and display name are required.", true); return; }
+    if (newUser !== s.username && !confirm("Change the login username from " + s.username + " to " + newUser + "?")) return;
+    try {
+      panelStatus("Saving account details…");
+      await manageStudent(s.username, "edit", {}, { new_username:newUser, display_name:newDisplay });
+      s.username = newUser; s.display_name = newDisplay;
+      await refreshAll();
+      await refreshSelectedStudent(newUser);
+      panelStatus("Account details updated.");
+    } catch (e) { panelStatus("Failed: " + e.message, true); }
+  };
+  editRow.append(unField, dnField, editBtn); editBlock.append(editRow); body.append(editBlock);
+
+  const pwBlock = document.createElement("div"); pwBlock.className = "panel-block";
+  pwBlock.innerHTML = "<h4>Reset password</h4><p class='fine'>Issues a temporary password. All existing sessions are revoked and the student must choose a new password at next sign-in. Existing passwords are never shown.</p>";
+  const pwRow = document.createElement("div"); pwRow.className = "panel-row";
+  const pwField = document.createElement("div"); pwField.className = "field";
+  const pwLabel = document.createElement("label"); pwLabel.htmlFor = "reset-password"; pwLabel.textContent = "Temporary password (8–128 bytes)";
+  const pwInput = document.createElement("input"); pwInput.type = "password"; pwInput.id = "reset-password"; pwInput.autocomplete = "new-password";
+  pwField.append(pwLabel, pwInput);
+  const pwBtn = document.createElement("button"); pwBtn.type = "button"; pwBtn.className = "btn danger"; pwBtn.id = "reset-password-btn"; pwBtn.textContent = "Reset password";
+  pwBtn.onclick = async () => {
+    const pw = pwInput.value;
+    if (pw.length < 8 || pw.length > 128) { panelStatus("Temporary password must be 8–128 bytes.", true); return; }
+    if (!confirm("Issue a temporary password for " + s.username + "? All existing sessions will be revoked and the student must change it at next sign-in.")) return;
+    try {
+      panelStatus("Setting temporary password…");
+      const h = await hashPassword(pw);
+      await manageStudent(s.username, "reset", { salt:h.salt, hash:h.hash });
+      pwInput.value = "";
+      panelStatus("Temporary password set for " + s.username + ". Existing sessions revoked; the student must change it at next sign-in.");
+    } catch (e) { panelStatus("Failed: " + e.message, true); }
+  };
+  pwRow.append(pwField, pwBtn); pwBlock.append(pwRow); body.append(pwBlock);
+
+  const statusBlock = document.createElement("div"); statusBlock.className = "panel-block";
+  statusBlock.innerHTML = "<h4>Account status</h4>";
+  const stRow = document.createElement("div"); stRow.className = "panel-row";
+  const stBtn = document.createElement("button"); stBtn.type = "button"; stBtn.className = "btn" + (s.status === "active" ? " danger" : ""); stBtn.id = "toggle-status-btn";
+  stBtn.textContent = s.status === "active" ? "Disable account" : "Enable account";
+  stBtn.onclick = async () => {
+    const target = s.status === "active" ? "quarantined" : "active";
+    const msg = target === "quarantined" ? "Disable account " + s.username + "? All existing sessions will be revoked and the student cannot sign in." : "Enable account " + s.username + "?";
+    if (!confirm(msg)) return;
+    try {
+      panelStatus(target === "quarantined" ? "Disabling account…" : "Enabling account…");
+      await manageStudent(s.username, target === "quarantined" ? "disable" : "enable");
+      s.status = target;
+      await refreshAll();
+      await refreshSelectedStudent(s.username);
+      panelStatus("Account " + (target === "quarantined" ? "disabled" : "enabled") + ".");
+    } catch (e) { panelStatus("Failed: " + e.message, true); }
+  };
+  stRow.append(stBtn); statusBlock.append(stRow); body.append(statusBlock);
+
+  const classBlock = document.createElement("div"); classBlock.className = "panel-block";
+  classBlock.innerHTML = "<h4>Primary class</h4><p class='fine'>A student has one active primary class. Changing class preserves progress history.</p>";
+  const classRow = document.createElement("div"); classRow.className = "panel-row";
+  const cs = document.createElement("select"); cs.id = "assign-class-select"; cs.className = "assign-class";
+  fillPanelClassSelect(cs, s.class_id);
+  const assignBtn = document.createElement("button"); assignBtn.type = "button"; assignBtn.className = "btn"; assignBtn.id = "assign-class-btn"; assignBtn.textContent = "Assign class";
+  assignBtn.onclick = async () => {
+    if (!cs.value) { panelStatus("Choose a class first.", true); return; }
+    if (String(cs.value) === String(s.class_id || "")) { panelStatus("Student is already in this class."); return; }
+    if (!confirm("Change " + s.username + "'s primary class from " + (s.class_name || "Unassigned") + " to " + classData.classes.find((c) => String(c.id) === cs.value).name + "? Previous progress is preserved; the active course edition changes.")) return;
+    try {
+      panelStatus("Assigning class…");
+      await teacherApi("/api/teacher/enrolments?" + new URLSearchParams({ username:s.username, action:"assign", class_id:cs.value }), { method:"POST", body:"" });
+      await refreshAll();
+      await refreshSelectedStudent(s.username);
+      panelStatus("Primary class updated.");
+    } catch (e) { panelStatus("Failed: " + e.message, true); }
+  };
+  const endBtn = document.createElement("button"); endBtn.type = "button"; endBtn.className = "btn danger"; endBtn.id = "end-enrolment-btn"; endBtn.textContent = "End enrolment"; endBtn.disabled = !s.class_id;
+  endBtn.onclick = async () => {
+    if (!confirm("End the active class enrolment for " + s.username + "? The account remains active but unassigned.")) return;
+    try {
+      panelStatus("Ending enrolment…");
+      await teacherApi("/api/teacher/enrolments?" + new URLSearchParams({ username:s.username, action:"end" }), { method:"POST", body:"" });
+      await refreshAll();
+      await refreshSelectedStudent(s.username);
+      panelStatus("Enrolment ended; the account remains active and unassigned.");
+    } catch (e) { panelStatus("Failed: " + e.message, true); }
+  };
+  classRow.append(cs, assignBtn, endBtn); classBlock.append(classRow); body.append(classBlock);
+
+  const supBlock = document.createElement("div"); supBlock.className = "panel-block";
+  supBlock.innerHTML = "<h4>Supplementary self-study access</h4><p class='fine'>Granting or revoking supplementary access keeps the primary class and historical progress.</p>";
+  const supList = document.createElement("div"); supList.id = "supplementary-list";
+  const grants = s.supplementary || [];
+  if (!grants.length) { const none = document.createElement("div"); none.className = "fine"; none.textContent = "No supplementary grants."; supList.append(none); }
+  for (const g of grants) {
+    const item = document.createElement("div"); item.className = "grant-item";
+    const label = document.createElement("span"); label.textContent = courseName(g.courseId, g.courseTitle);
+    const rev = document.createElement("button"); rev.type = "button"; rev.className = "btn small danger"; rev.textContent = "Revoke";
+    rev.onclick = async () => {
+      if (!confirm("Revoke supplementary access to " + courseName(g.courseId, g.courseTitle) + " for " + s.username + "? Historical progress is kept.")) return;
+      try {
+        panelStatus("Revoking supplementary access…");
+        await teacherApi("/api/teacher/supplementary?" + new URLSearchParams({ action:"revoke", grant_id:String(g.id) }), { method:"POST", body:"" });
+        await refreshAll();
+        await refreshSelectedStudent(s.username);
+        panelStatus("Supplementary access revoked; historical progress is kept.");
+      } catch (e) { panelStatus("Failed: " + e.message, true); }
+    };
+    item.append(label, rev); supList.append(item);
+  }
+  supBlock.append(supList);
+  const grantRow = document.createElement("div"); grantRow.className = "panel-row";
+  const gs = document.createElement("select"); gs.id = "supplementary-grant-select";
+  fillPanelEditionSelect(gs);
+  const grantBtn = document.createElement("button"); grantBtn.type = "button"; grantBtn.className = "btn"; grantBtn.id = "supplementary-grant-btn"; grantBtn.textContent = "Grant access";
+  grantBtn.onclick = async () => {
+    if (!gs.value) { panelStatus("Choose a course edition to grant.", true); return; }
+    const cname = courseName(gs.value, "");
+    if (!confirm("Grant supplementary access to " + cname + " for " + s.username + "?")) return;
+    try {
+      panelStatus("Granting supplementary access…");
+      await teacherApi("/api/teacher/supplementary?" + new URLSearchParams({ username:s.username, action:"grant", course_id:gs.value }), { method:"POST", body:"" });
+      await refreshAll();
+      await refreshSelectedStudent(s.username);
+      panelStatus("Supplementary access granted.");
+    } catch (e) { panelStatus("Failed: " + e.message, true); }
+  };
+  grantRow.append(gs, grantBtn); supBlock.append(grantRow); body.append(supBlock);
+
+  const statusEl = document.createElement("div"); statusEl.id = "panel-status"; statusEl.className = "status-line"; statusEl.setAttribute("role", "status");
+  body.append(statusEl);
+}
+async function refreshSelectedStudent(username) {
+  try {
+    const d = await teacherApi("/api/teacher/students?" + new URLSearchParams({ status:"all", q:username, per_page:"10", page:"1" }));
+    const fresh = d.students.find((x) => x.username.toLowerCase() === username.toLowerCase());
+    if (fresh) { selectedStudent = fresh; renderStudentPanel(); }
+  } catch (_) { /* keep current panel state */ }
+}
+function openStudentPanel(student) {
+  selectedStudent = student;
+  renderStudentPanel();
+  $("#student-backdrop").classList.add("open");
+  const panel = $("#student-panel");
+  panel.hidden = false;
+  requestAnimationFrame(() => panel.classList.add("open"));
+}
+function closeStudentPanel() {
+  const panel = $("#student-panel");
+  panel.classList.remove("open");
+  $("#student-backdrop").classList.remove("open");
+  setTimeout(() => { if (!panel.classList.contains("open")) panel.hidden = true; }, 190);
+  selectedStudent = null;
+}
+
+async function loadProgress() {
+  await initialClasses();
+  const ticket = ++progressTicket;
+  setStatusLine($("#progress-status"), "Loading progress…");
+  const q = new URLSearchParams({ page:String(progressState.page), per_page:String(progressState.perPage) });
+  if (progressState.q) q.set("q", progressState.q);
+  if (progressState.classId) q.set("class_id", progressState.classId);
+  else if (progressState.courseId) q.set("course", progressState.courseId);
+  try {
+    const d = await teacherApi("/api/teacher/progress?" + q.toString());
+    if (ticket !== progressTicket) return;
+    const body = $("#progress-rows");
+    body.innerHTML = "";
+    if (!d.students.length) {
+      const tr = document.createElement("tr"); const td = document.createElement("td"); td.colSpan = 7; td.className = "empty"; td.textContent = "No active students match this view."; tr.append(td); body.append(tr);
+    } else {
+      for (const s of d.students) {
+        const tr = document.createElement("tr");
+        const vals = [
+          s.display_name || s.username,
+          s.username,
+          s.class_id ? s.class_name : "Unassigned",
+          s.class_id ? courseName(s.course_id, s.course_title) : (progressState.courseId ? courseName(progressState.courseId) : "—"),
+          String(s.started),
+          String(s.completed),
+          s.last_updated ? new Date(s.last_updated * 1000).toLocaleString() : "—"
+        ];
+        for (const v of vals) { const td = document.createElement("td"); td.textContent = v; tr.append(td); }
+        body.append(tr);
+      }
+    }
+    const start = d.matched ? (d.page - 1) * d.per_page + 1 : 0;
+    const end = d.matched ? Math.min(d.matched, d.page * d.per_page) : 0;
+    setStatusLine($("#progress-status"), "Showing " + start + "–" + end + " of " + d.matched + " active students.");
+    $("#progress-page-info").textContent = "Page " + (d.pages ? d.page : 0) + " of " + d.pages;
+    const pages = d.pages || 0;
+    $("#progress-first").disabled = d.page <= 1 || !pages;
+    $("#progress-prev").disabled = d.page <= 1 || !pages;
+    $("#progress-next").disabled = d.page >= pages || !pages;
+    $("#progress-last").disabled = d.page >= pages || !pages;
+    $("#progress-per-page").value = String(progressState.perPage);
+  } catch (e) {
+    if (ticket !== progressTicket) return;
+    setStatusLine($("#progress-status"), "Progress could not be loaded. " + e.message, true, loadProgress);
+  }
+}
+
+function bindEvents() {
+  $$(".sidenav button").forEach((b) => b.onclick = () => setSection(b.dataset.section));
+  $$("[data-goto]").forEach((b) => b.onclick = () => setSection(b.dataset.goto));
+  $("#fallback-link").href = "progress.html";
+
+  $("#student-search").addEventListener("input", () => {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => { studentsState.q = $("#student-search").value.trim(); studentsState.page = 1; loadStudents(); }, 240);
+  });
+  $("#student-search").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") { e.preventDefault(); clearTimeout(searchTimer); studentsState.q = $("#student-search").value.trim(); studentsState.page = 1; loadStudents(); }
+  });
+  $("#student-status-filter").onchange = (e) => { studentsState.status = e.target.value; studentsState.page = 1; loadStudents(); };
+  $("#student-class-filter").onchange = (e) => { studentsState.classId = e.target.value; studentsState.page = 1; loadStudents(); };
+  $("#student-course-filter").onchange = (e) => { studentsState.courseId = e.target.value; studentsState.page = 1; loadStudents(); };
+  $("#student-clear-filters").onclick = () => {
+    studentsState.q = ""; studentsState.status = "active"; studentsState.classId = ""; studentsState.courseId = ""; studentsState.page = 1;
+    $("#student-search").value = ""; $("#student-status-filter").value = "active"; $("#student-class-filter").value = ""; $("#student-course-filter").value = "";
+    loadStudents();
+  };
+  $("#student-sort").onchange = (e) => { studentsState.sort = e.target.value; studentsState.page = 1; loadStudents(); };
+  $("#student-order").onchange = (e) => { studentsState.order = e.target.value; studentsState.page = 1; loadStudents(); };
+  $$(".sort-btn").forEach((b) => b.onclick = () => {
+    const key = b.dataset.sort;
+    if (studentsState.sort === key) studentsState.order = studentsState.order === "asc" ? "desc" : "asc";
+    else { studentsState.sort = key; studentsState.order = "asc"; }
+    studentsState.page = 1; loadStudents();
+  });
+  $("#student-per-page").onchange = (e) => { studentsState.perPage = parseInt(e.target.value, 10); studentsState.page = 1; loadStudents(); };
+  $("#students-first").onclick = () => { studentsState.page = 1; loadStudents(); };
+  $("#students-prev").onclick = () => { if (studentsState.page > 1) { studentsState.page -= 1; loadStudents(); } };
+  $("#students-next").onclick = () => { studentsState.page += 1; loadStudents(); };
+  $("#students-last").onclick = () => { studentsState.page = parseInt($("#students-pagination").dataset.pages || "1", 10); loadStudents(); };
+  $("#student-panel-close").onclick = closeStudentPanel;
+  $("#student-backdrop").onclick = closeStudentPanel;
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && selectedStudent) closeStudentPanel(); });
+
+  $("#create-class").onsubmit = async (e) => {
+    e.preventDefault();
+    const status = $("#create-class-status");
+    const form = e.target;
+    const f = new FormData(form);
+    status.textContent = "Creating…";
+    try {
+      await teacherApi("/api/teacher/classes?" + new URLSearchParams({ name:f.get("name"), course_id:f.get("course_id") }).toString(), { method:"POST", body:"" });
+      status.textContent = "Created class " + f.get("name");
+      form.reset();
+      await refreshAll();
+    } catch (err) { status.textContent = "Failed: " + err.message; }
+  };
+  $("#create-student").onsubmit = async (e) => {
+    e.preventDefault();
+    const status = $("#create-student-status");
+    const form = e.target;
+    const f = new FormData(form);
+    status.textContent = "Creating…";
+    try {
+      const hd = await hashPassword(f.get("password"));
+      const q = new URLSearchParams({ username:f.get("username"), display_name:f.get("display_name"), class_id:f.get("class_id") });
+      const rd = await teacherApi("/api/teacher/students?" + q.toString(), { method:"POST", body:new URLSearchParams({ salt:hd.salt, hash:hd.hash }) });
+      status.textContent = "Created " + f.get("username") + " in class #" + rd.class_id;
+      form.reset();
+      await refreshAll();
+    } catch (err) { status.textContent = "Failed: " + err.message; }
+  };
+
+  $("#progress-search").addEventListener("input", () => {
+    clearTimeout(progressSearchTimer);
+    progressSearchTimer = setTimeout(() => { progressState.q = $("#progress-search").value.trim(); progressState.page = 1; loadProgress(); }, 240);
+  });
+  $("#progress-search").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") { e.preventDefault(); clearTimeout(progressSearchTimer); progressState.q = $("#progress-search").value.trim(); progressState.page = 1; loadProgress(); }
+  });
+  $("#progress-class-filter").onchange = (e) => {
+    progressState.classId = e.target.value; progressState.page = 1;
+    if (progressState.classId) { progressState.courseId = ""; $("#progress-course-filter").value = ""; $("#progress-course-filter").disabled = true; }
+    else $("#progress-course-filter").disabled = false;
+    loadProgress();
+  };
+  $("#progress-course-filter").onchange = (e) => {
+    progressState.courseId = e.target.value; progressState.page = 1;
+    if (progressState.courseId) { progressState.classId = ""; $("#progress-class-filter").value = ""; }
+    loadProgress();
+  };
+  $("#progress-per-page").onchange = (e) => { progressState.perPage = parseInt(e.target.value, 10); progressState.page = 1; loadProgress(); };
+  $("#progress-first").onclick = () => { progressState.page = 1; loadProgress(); };
+  $("#progress-prev").onclick = () => { if (progressState.page > 1) { progressState.page -= 1; loadProgress(); } };
+  $("#progress-next").onclick = () => { progressState.page += 1; loadProgress(); };
+  $("#progress-last").onclick = () => { const txt = $("#progress-page-info").textContent.match(/of\s+(\d+)/); progressState.page = Math.max(1, parseInt(txt ? txt[1] : "1", 10)); loadProgress(); };
+}
+
+(async () => {
+  bindEvents();
+  updateSortIndicators();
+  const hash = (window.location.hash || "").replace(/^#/, "");
+  if (["overview","students","classes","progress"].includes(hash)) setSection(hash);
+  await initialClasses();
+  await loadOverviewCounts();
+  if (activeSection === "students") await loadStudents();
+  if (activeSection === "progress") await loadProgress();
+})().catch((e) => {
+  const st = document.getElementById("overview-status");
+  if (st) { st.textContent = "Teacher interface failed to start. " + e.message; st.className = "status-line error"; }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" sizes="32x32" href="/student/icons/favicon-32.png?v=20261224-pwa-01">
+<link rel="icon" type="image/png" sizes="16x16" href="/student/icons/favicon-16.png?v=20261224-pwa-01">
+<link rel="apple-touch-icon" sizes="180x180" href="/student/icons/apple-touch-icon.png?v=20261224-pwa-01">
+<title>Glon Languages — Teacher review</title>
+<link rel="stylesheet" href="style.css?v=20261216-srs9-pilot-12">
+<link rel="stylesheet" href="review.css?v=20261216-srs9-pilot-12">
+</head>
+<body class="review-body">
+<header class="classroom-bar review-bar">
+  <div class="classroom-brand"><span class="classroom-mark">粵</span><div><strong>Teacher review</strong><span>Preview content workflow</span></div></div>
+  <div class="review-bar-actions"><a class="classroom-btn" href="index.html">← Classroom</a><a class="classroom-btn" href="../author/index.html">Authoring</a><button id="review-export" class="classroom-btn primary" type="button">Export review JSON</button></div>
+</header>
+<main class="review-main">
+  <section class="review-summary">
+    <div><div class="classroom-kicker">Review progress</div><h1>Curriculum & pronunciation</h1><p class="fine">Mark preview content for approval or revision. This workflow stores review notes locally and never edits canonical curriculum, Python, JSON or Glon source files.</p></div>
+    <div class="review-counts" id="review-counts"></div>
+  </section>
+  <div class="review-toolbar">
+    <div class="review-tabs"><button type="button" id="tab-lessons" class="active">Lessons</button><button type="button" id="tab-words">Pronunciation</button></div>
+    <input id="review-search" type="search" placeholder="Search lessons, words, Jyutping or gloss">
+    <select id="review-filter"><option value="all">All statuses</option><option value="pending">Pending</option><option value="approved">Approved</option><option value="needs_changes">Needs changes</option><option value="rejected">Rejected</option></select>
+  </div>
+  <section id="review-lessons" class="review-section"></section>
+  <section id="review-words" class="review-section hidden"></section>
+</main>
+<script src="../version.js?v=20261216-srs9-pilot-12"></script>
+<script src="review.js?v=20261216-srs9-pilot-12"></script>
+</body>
+</html>

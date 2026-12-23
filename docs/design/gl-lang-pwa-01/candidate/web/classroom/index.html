@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#182235">
+<link rel="manifest" href="/student/manifest.webmanifest?v=20261224-pwa-01">
+<link rel="icon" type="image/png" sizes="32x32" href="/student/icons/favicon-32.png?v=20261224-pwa-01">
+<link rel="icon" type="image/png" sizes="16x16" href="/student/icons/favicon-16.png?v=20261224-pwa-01">
+<link rel="apple-touch-icon" sizes="180x180" href="/student/icons/apple-touch-icon.png?v=20261224-pwa-01">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Glon Languages">
+<title>Glon Languages — Classroom</title>
+<link rel="stylesheet" href="style.css?v=20261216-srs9-pilot-12">
+</head>
+<body>
+<header class="classroom-bar">
+  <div class="classroom-brand"><span class="classroom-mark">粵</span><div><strong>Classroom</strong><span>Teacher presentation</span></div></div>
+  <div class="classroom-picker">
+    <label>Chapter <select id="unit-select" aria-label="Chapter"></select></label>
+    <label>Lesson <select id="lesson-select" aria-label="Lesson"></select></label>
+    <button id="load-btn" class="classroom-btn primary">Open lesson</button>
+  </div>
+  <div class="classroom-bar-actions">
+    <a class="classroom-btn" href="progress.html">Student progress</a>
+    <a class="classroom-btn" href="review.html">Teacher review</a>
+    <a class="classroom-btn" href="../student/">Student path</a>
+    <button id="fullscreen-btn" class="classroom-btn" type="button">⛶ Present</button>
+  </div>
+</header>
+
+<main class="classroom-main">
+  <aside class="classroom-sidebar" aria-label="Classroom slides">
+    <div class="classroom-sidebar-head">
+      <div><div class="classroom-kicker">Lesson navigator</div><h2 id="navigator-title">Choose a lesson</h2></div>
+      <div class="classroom-progress" id="slide-progress">—</div>
+    </div>
+    <div id="slide-list" class="classroom-slide-list"></div>
+    <div class="temp-panel" aria-label="Temporary teaching slides">
+      <div class="temp-head"><div class="classroom-kicker">Temporary slides</div><div class="temp-actions"><button type="button" id="temp-add" data-future-feature="insert-slide" disabled>＋ Add</button><button type="button" id="temp-export" disabled>Export</button></div></div>
+      <div id="temp-list" class="temp-list"></div>
+    </div>
+  </aside>
+
+  <section class="classroom-stage">
+    <div id="classroom-empty" class="classroom-empty">
+      <div class="classroom-mark large">粵</div>
+      <h1>Classroom mode</h1>
+      <p>Choose a main unit/chapter and lesson, then open it for teacher-led presentation. Classroom activity is separate from learner progress and review.</p>
+      <p class="classroom-note">The recall timer is off by default. Use the player settings for CantoFont, Traditional/Simplified and display modes.</p>
+    </div>
+    <div id="classroom-player" class="classroom-player hidden">
+      <div class="classroom-controls" aria-label="Teacher controls">
+        <div class="control-group">
+          <button type="button" data-command="prev" title="Previous instructional slide">◀ Back</button>
+          <button type="button" data-command="next" class="primary" title="Next instructional slide">Next ▶</button>
+          <button type="button" data-command="repeat" title="Repeat this activity without advancing">↻ Repeat</button>
+          <button type="button" data-command="reveal" title="Reveal the answer or pronunciation">Reveal</button>
+          <button type="button" data-command="play-audio" title="Play the current sentence audio">▶ Audio</button>
+        </div>
+        <div class="control-group">
+          <button type="button" data-command="more" title="Increase in-lesson repetition">More repetition</button>
+          <button type="button" data-command="less" title="Decrease in-lesson repetition">Less repetition</button>
+          <button type="button" data-command="skip" title="Skip the current adaptive practice activity">Skip practice</button>
+          <button type="button" id="substitution-open" data-future-feature="substitution" disabled title="Open live grammatical substitution">Live substitution</button>
+        </div>
+        <div class="control-group">
+          <span class="control-label">Character size</span>
+          <button type="button" id="size-dec" aria-label="Smaller Chinese characters">A−</button>
+          <button type="button" id="size-inc" aria-label="Larger Chinese characters">A+</button>
+          <button type="button" data-command="goals" title="Show the lesson goals">Goals</button>
+          <button type="button" data-command="start" title="Start the lesson">Start</button>
+        </div>
+      </div>
+      <iframe id="classroom-frame" title="Classroom lesson player" allow="autoplay"></iframe>
+    </div>
+    <div id="temp-slide-stage" class="temp-slide-stage hidden" aria-live="polite">
+      <div class="temp-slide-toolbar"><button type="button" id="temp-return" class="classroom-btn">← Back to lesson</button><span id="temp-slide-kind"></span></div>
+      <div id="temp-slide-content" class="temp-slide-content"></div>
+    </div>
+  </section>
+</main>
+
+<div id="substitution-modal" class="substitution-modal hidden" role="dialog" aria-modal="true" aria-label="Live grammatical substitution">
+  <div class="substitution-card">
+    <div class="substitution-head"><div><div class="classroom-kicker">GL-PED-3</div><h2>Live grammatical substitution</h2></div><div class="substitution-head-actions"><button type="button" id="substitution-to-slide" class="classroom-btn">→ Teaching slide</button><button type="button" id="substitution-close" class="classroom-btn" aria-label="Close live substitution">✕ Close</button></div></div>
+    <iframe id="substitution-frame" title="Live grammatical substitution panel" allow="autoplay"></iframe>
+  </div>
+</div>
+
+<div id="temp-editor-modal" class="temp-modal hidden" role="dialog" aria-modal="true" aria-label="Temporary slide editor">
+  <div class="temp-editor">
+    <div class="temp-editor-head"><div><div class="classroom-kicker">Temporary teaching material</div><h2 id="temp-editor-title">Add slide</h2></div><button type="button" id="temp-cancel" class="classroom-btn">✕</button></div>
+    <div class="temp-editor-grid">
+      <label>Type<select id="temp-type"><option value="vocabulary">Vocabulary</option><option value="sentence">Sentence</option><option value="grammar">Grammar</option><option value="recall">Recall</option><option value="free">Free text</option></select></label>
+      <label>Title<input id="temp-title" placeholder="Optional title"></label>
+      <label class="wide">Chinese<textarea id="temp-zh" rows="2" placeholder="Chinese text; exact lexicon matches autofill"></textarea></label>
+      <label>Jyutping<input id="temp-jyutping" placeholder="nei5 hou2"></label>
+      <label>English<input id="temp-english" placeholder="English meaning"></label>
+      <label class="wide">Teacher note / grammar explanation<textarea id="temp-note" rows="3"></textarea></label>
+      <label class="wide">Recall answer / free text<textarea id="temp-answer" rows="3"></textarea></label>
+      <label class="wide">Audio resource id<input id="temp-audio" placeholder="word-... or ...-phrase-1"></label>
+    </div>
+    <div class="temp-editor-actions"><button type="button" id="temp-save" class="classroom-btn primary">Save slide</button><button type="button" id="temp-cancel-2" class="classroom-btn">Cancel</button></div>
+  </div>
+</div>
+
+<footer class="classroom-status">
+  <span id="classroom-status">Ready</span>
+  <span class="classroom-note">Classroom session only · no learner progress or SM-2 changes</span>
+</footer>
+
+<script src="../version.js?v=20261216-srs9-pilot-12"></script>
+<script src="../register-sw.js?v=20261216-srs9-pilot-12"></script>
+<script src="classroom.js?v=20261216-srs9-pilot-12"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+GL-LANG-PWA-01 teacher service-worker probes (replica, full Chromium new-headless, 2026-12-24)
+
+Before the sw.js exclusion (candidate v2), teacher_sw_repro.py:
+step 1: /student/ service worker: https://learn.tungjung.nz/
+step 1: /classroom/ FAILED: Page.goto: net::ERR_INVALID_AUTH_CREDENTIALS at https://learn.tungjung.nz/classroom/; login boxes: []
+step 2: /classroom/ FAILED: Page.goto: net::ERR_INVALID_AUTH_CREDENTIALS at https://learn.tungjung.nz/classroom/; login boxes: []
+
+After the exclusion (candidate v3): see repro2.txt (step 1: 200 with one login box; step 2 after restart: failed).
+
+teacher_restart_probe.py (restarted profile from repro):
+A Playwright answers challenges on every target: FAILED net::ERR_INVALID_AUTH_CREDENTIALS; workers at start []
+B no answer at all (a person who presses Cancel): FAILED net::ERR_INVALID_AUTH_CREDENTIALS; workers at start []
+
+teacher_restart_probe2.py (fresh profile that only visits /classroom/, which registers /sw.js):
+step 1: 200; first exchanges: no-auth /classroom/ -> 200 (challenge answered), then auth on /classroom/ assets
+step 2: FAILED net::ERR_INVALID_AUTH_CREDENTIALS; first exchanges: no-auth /classroom/ -> 401
+
+teacher_restart_probe3.py:
+  unregistered 1 worker(s)
+restarted profile, workers unregistered first: 200
+no-worker profile, first launch: 200
+no-worker profile, after restart: 200

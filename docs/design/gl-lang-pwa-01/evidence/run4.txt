@@ -1,0 +1,42 @@
+/home/graham/scratch/pwa01.SNwO/test_pwa_unified.py:122: SyntaxWarning: invalid escape sequence '\/'
+  if (!e) return null; return new URL(e.url || e.file, location.origin + p.replace(/audio\/manifest\.json$/, "")).href; }""", manifest_path)
+PASS A: service worker controls /student/  https://learn.tungjung.nz/
+PASS A /student/: manifest /student/manifest.webmanifest?v=20261224-pwa-01 parses without errors
+PASS A /student/: one identity (name, id, scope, start URL)  {'name': 'Glon Languages', 'id': 'https://learn.tungjung.nz/student/', 'scope': 'https://learn.tungjung.nz/', 'start': 'https://learn.tungjung.nz/student/'}
+PASS A /student/: Chromium reports installable
+PASS automatic /favicon.ico: 200 without any login  [200, 'image/x-icon']
+PASS automatic /apple-touch-icon.png: 200 without any login  [200, 'image/png']
+PASS automatic /apple-touch-icon-precomposed.png: 200 without any login  [200, 'image/png']
+PASS manifest icons: all 200 without credentials, sizes as declared  [['/student/icons/icon-192.png', 200, '192x192', '192x192'], ['/student/icons/icon-512.png', 200, '512x512', '512x512'], ['/student/icons/icon-192-maskable.png', 200, '192x192', '192x192'], ['/student/icons/icon-512-maskable.png', 200, '512x512', '512x512'], [
+PASS A: pwa-canto-01 signs in  200
+PASS A: signed in on /student/  pwa-canto-01
+PASS A Cantonese: audio plays (/audio/canto-first-greeting-1.wav)  {'t': 1.160364, 'err': None}
+PASS A: Cache Storage holds no /api/ response (26 cached assets)
+PASS A: no 401 on any automatic or page request (74 responses)
+PASS A: no login box for a student
+PASS A: session cookie Secure and HttpOnly  [('glsa_session', 1798061681.741637, 'Lax')]
+PASS A relaunch: still signed in after closing and reopening the browser  pwa-canto-01
+PASS A relaunch: no login box
+PASS A installed app: a Cantonese-class student on the Mandarin page is taken to /student/  https://learn.tungjung.nz/student/
+PASS A installed app: stays on /student/ (its own edition)  https://learn.tungjung.nz/student/
+PASS B: pwa-zh-01 signs in  200
+PASS B browser: unchanged: /student/ stays and names the class edition  ('https://learn.tungjung.nz/student/', 'Authorised course editions: Mandarin Edition (/courses/mandarin/), Mandarin Edition (/cour')
+PASS B installed app: launch at /student/ opens the class edition  https://learn.tungjung.nz/courses/mandarin/student/
+PASS B /courses/mandarin/student/: manifest /student/manifest.webmanifest?v=20261224-pwa-01 parses without errors
+PASS B /courses/mandarin/student/: one identity (name, id, scope, start URL)  {'name': 'Glon Languages', 'id': 'https://learn.tungjung.nz/student/', 'scope': 'https://learn.tungjung.nz/', 'start': 'https://learn.tungjung.nz/student/'}
+PASS B /courses/mandarin/student/: Chromium reports installable
+PASS B: Mandarin edition is inside the app scope  https://learn.tungjung.nz/courses/mandarin/student/
+PASS B: same sign-in on the Mandarin edition  pwa-zh-01
+PASS B Mandarin edition: audio plays (/courses/mandarin/audio/word-zoi3-gin3.wav)  {'t': 1.160919, 'err': None}
+PASS B: Cache Storage holds no /api/ response (40 cached assets)
+PASS B: no 401 on any automatic or page request (84 responses)
+PASS B: no login box for a student
+PASS C /classroom/: manifest /student/manifest.webmanifest?v=20261224-pwa-01 parses without errors
+PASS C /classroom/: one identity (name, id, scope, start URL)  {'name': 'Glon Languages', 'id': 'https://learn.tungjung.nz/student/', 'scope': 'https://learn.tungjung.nz/', 'start': 'https://learn.tungjung.nz/student/'}
+PASS C /classroom/: Chromium reports installable
+PASS C: teacher API works in the classroom (classes listed)  (200, ['English (default)', 'PWA Test Cantonese', 'PWA Test Mandarin'])
+PASS C: teacher sees exactly one login box (first visit)  [('Document', '/classroom/')]
+PASS C: no 401 on any automatic or page request (57 responses)
+
+37/37 checks passed
+PWA_UNIFIED_OK

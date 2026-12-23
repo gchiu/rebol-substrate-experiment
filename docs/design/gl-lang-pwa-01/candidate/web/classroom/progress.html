@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" sizes="32x32" href="/student/icons/favicon-32.png?v=20261224-pwa-01">
+<link rel="icon" type="image/png" sizes="16x16" href="/student/icons/favicon-16.png?v=20261224-pwa-01">
+<link rel="apple-touch-icon" sizes="180x180" href="/student/icons/apple-touch-icon.png?v=20261224-pwa-01">
+<title>Glon Languages — teacher progress</title>
+<style>
+body{font:16px/1.5 system-ui,sans-serif;max-width:64rem;margin:2rem auto;padding:0 1rem;color:#172033}
+table{border-collapse:collapse;width:100%;margin-top:1rem}
+th,td{border-bottom:1px solid #dde3ed;padding:.45rem;text-align:left;vertical-align:top}
+th{font-size:.9rem;color:#5d6b82}
+.fine{color:#5d6b82;font-size:.9rem}
+.problem{color:#9a2f1f}
+.problem button{margin-left:.5rem}
+.controls{display:flex;gap:1rem;flex-wrap:wrap;align-items:center;margin:.5rem 0}
+.controls label{font-size:.9rem;color:#5d6b82}
+select,input{margin:.15rem;padding:.25rem}
+</style>
+</head>
+<body>
+<h1>Teacher progress</h1>
+
+<h2>Classes</h2>
+<p class="fine">Each class belongs to one course edition. Multiple classes may use the same edition. A student has one active class; transferring keeps the old enrolment and progress history.</p>
+<p id="classes-status" class="fine">Loading classes…</p>
+<table>
+  <thead><tr><th>Class</th><th>Course edition</th><th>Status</th><th>Enrolments</th><th>Actions</th></tr></thead>
+  <tbody id="class-rows"></tbody>
+</table>
+<form id="create-class" class="fine controls">
+  <input name="name" placeholder="Class name" required>
+  <label>Course edition <select name="course_id" id="new-class-course" required></select></label>
+  <button type="submit">Create class</button>
+  <span id="create-class-status"></span>
+</form>
+
+<h2>Progress</h2>
+<p id="status" class="fine">Loading…</p>
+<div class="controls">
+  <label>Class view <select id="progress-class"><option value="">All active classes</option></select></label>
+  <label>Course history <select id="progress-course"><option value="">Active class course</option></select></label>
+</div>
+<table>
+  <thead><tr><th>Student</th><th>Active class</th><th>Progress course</th><th>Started</th><th>Completed</th><th>Last update</th></tr></thead>
+  <tbody id="rows"></tbody>
+</table>
+
+<h2>Manage students</h2>
+<p class="fine">A password reset issues a temporary password: all existing sessions are revoked, and the student must choose a new password at next sign-in. Existing passwords are never displayed or recovered. Ending an enrolment does not disable the student account.</p>
+<p id="manage-status" class="fine">Loading…</p>
+<div class="controls">
+  <label>Show
+    <select id="manage-filter">
+      <option value="active">Active students</option>
+      <option value="inactive">Archived / disabled</option>
+      <option value="all">All accounts</option>
+    </select>
+  </label>
+  <label>Class
+    <select id="manage-class"><option value="">All classes</option></select>
+  </label>
+</div>
+<table>
+  <thead><tr><th>Student</th><th>Status</th><th>Primary class / course edition</th><th>Supplementary self-study</th><th>Actions</th></tr></thead>
+  <tbody id="manage-rows"></tbody>
+</table>
+
+<h2>Create student</h2>
+<form id="create-student" class="fine controls">
+  <input name="username" placeholder="Username" required>
+  <input name="display_name" placeholder="Display name" required>
+  <input name="password" type="password" placeholder="Password (8+)" required minlength="8">
+  <label>Class <select name="class_id" id="create-student-class" required></select></label>
+  <button type="submit">Create</button>
+  <span id="create-status"></span>
+</form>
+<p><a href="index.html">Classroom</a></p>
+<script>
+// TEACHER-PROGRESS-02: one request at a time, status checked before parsing,
+// and messages a teacher can act on.  The server answers one request at a time,
+// so the dashboard never sends two together.  Class management is additive:
+// class identity is separate from course edition identity.
+const APP_BASE = (() => {
+  const marker = "/classroom/";
+  const i = window.location.pathname.indexOf(marker);
+  return i >= 0 ? window.location.pathname.slice(0, i) : "";
+})();
+window.teacherApi = async function (path, options = {}) {
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), 30000);
+  let r;
+  try {
+    r = await fetch(APP_BASE + path, Object.assign({ credentials: "same-origin", cache: "no-store", signal: ctl.signal }, options));
+  } catch (e) {
+    throw new Error(e.name === "AbortError"
+      ? "The server did not answer within 30 seconds. Please try again."
+      : "Cannot reach the server. Check your internet connection and try again.");
+  } finally { clearTimeout(timer); }
+  const type = r.headers.get("Content-Type") || "";
+  let data = null;
+  if (type.includes("application/json")) { try { data = await r.json(); } catch (_) { data = null; } }
+  if (r.ok && data) return data;
+  if (r.status === 503 || r.status === 504) throw new Error("The server is busy and took too long to answer. Please try again in a moment.");
+  if (r.status === 401 || r.status === 403) throw new Error("Your teacher sign-in is not accepted. Reload the page and sign in again.");
+  if (data && data.error) throw new Error(data.error);
+  throw new Error(r.ok ? "The server sent an unexpected reply. Please try again." : "The server reported a problem (HTTP " + r.status + "). Please try again.");
+};
+window.teacherProblem = function (el, message, retry) {
+  el.textContent = "";
+  el.className = "fine problem";
+  el.append(document.createTextNode(message));
+  if (retry) {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = "Try again"; b.onclick = retry;
+    el.append(b);
+  }
+};
+
+let classData = { editions: [], classes: [] };
+let progressClassId = "";
+let progressCourseId = "";
+let progressController = null;
+let manageClassId = "";
+let manageFilter = "active";
+
+function editionLabel(edition) {
+  if (!edition) return "";
+  return (edition.title || edition.course_id) + " (" + edition.course_id + ")";
+}
+
+function fillClassSelect(select, opts = {}) {
+  if (!select) return;
+  const previous = select.value;
+  select.innerHTML = "";
+  if (opts.placeholder) {
+    const o = document.createElement("option");
+    o.value = "";
+    o.textContent = opts.placeholder;
+    select.append(o);
+  }
+  if (opts.includeUnassigned) {
+    const o = document.createElement("option");
+    o.value = "none";
+    o.textContent = "Unassigned";
+    select.append(o);
+  }
+  for (const c of classData.classes) {
+    if (opts.activeOnly && c.status !== "active") continue;
+    const o = document.createElement("option");
+    o.value = String(c.id);
+    o.textContent = c.name + " — " + (c.course_title || c.course_id) + " (" + c.course_id + ")" + (c.status === "archived" ? " [archived]" : "");
+    select.append(o);
+  }
+  if (opts.preserve !== false && previous) {
+    const exists = [...select.options].some((o) => o.value === previous);
+    if (exists) select.value = previous;
+  }
+}
+
+function fillEditionSelect(select, placeholder) {
+  if (!select) return;
+  const previous = select.value;
+  select.innerHTML = "";
+  if (placeholder) {
+    const o = document.createElement("option");
+    o.value = "";
+    o.textContent = placeholder;
+    select.append(o);
+  }
+  for (const e of classData.editions) {
+    if (e.status !== "active") continue;
+    const o = document.createElement("option");
+    o.value = e.course_id;
+    o.textContent = editionLabel(e);
+    select.append(o);
+  }
+  if (previous && [...select.options].some((o) => o.value === previous)) select.value = previous;
+}
+
+function renderClasses() {
+  const body = document.getElementById("class-rows");
+  body.innerHTML = "";
+  if (!classData.classes.length) {
+    const tr = document.createElement("tr");
+    const td = document.createElement("td");
+    td.colSpan = 5; td.className = "fine"; td.textContent = "No classes yet.";
+    tr.append(td); body.append(tr);
+  }
+  for (const c of classData.classes) {
+    const tr = document.createElement("tr");
+    const name = document.createElement("td"); name.textContent = c.name;
+    const edition = document.createElement("td");
+    edition.textContent = (c.course_title || c.course_id) + " (" + c.course_id + ") · " + (c.edition_path || "");
+    const status = document.createElement("td"); status.textContent = c.status;
+    const enrolled = document.createElement("td");
+    enrolled.textContent = c.active_students + " active / " + c.enrolments + " total";
+    const act = document.createElement("td");
+    const rename = document.createElement("button");
+    rename.textContent = "Rename";
+    rename.onclick = async () => {
+      const newName = prompt("New class name for " + c.name, c.name);
+      if (!newName) return;
+      try {
+        await teacherApi("/api/teacher/classes/manage?" + new URLSearchParams({ action: "rename", class_id: String(c.id), name: newName }), { method: "POST", body: "" });
+        await reloadAll();
+      } catch (e) { setClassStatus("Failed: " + e.message); }
+    };
+    const toggle = document.createElement("button");
+    toggle.textContent = c.status === "active" ? "Archive" : "Reactivate";
+    toggle.onclick = async () => {
+      if (c.status === "active" && !confirm("Archive class " + c.name + "? Classes with active enrolments cannot be archived.")) return;
+      try {
+        await teacherApi("/api/teacher/classes/manage?" + new URLSearchParams({ action: c.status === "active" ? "archive" : "reactivate", class_id: String(c.id) }), { method: "POST", body: "" });
+        await reloadAll();
+      } catch (e) { setClassStatus("Failed: " + e.message); }
+    };
+    act.append(rename, document.createTextNode(" "), toggle);
+    tr.append(name, edition, status, enrolled, act);
+    body.append(tr);
+  }
+}
+
+function setClassStatus(text, problem) {
+  const el = document.getElementById("classes-status");
+  el.className = problem ? "fine problem" : "fine";
+  el.textContent = text;
+}
+
+function setStatusText(text, problem) {
+  const el = document.getElementById("status");
+  el.className = problem ? "fine problem" : "fine";
+  el.textContent = text;
+}
+
+function setManageStatus(text, problem) {
+  const el = document.getElementById("manage-status");
+  el.className = problem ? "fine problem" : "fine";
+  el.textContent = text;
+}
+
+window.loadClasses = async function () {
+  const status = document.getElementById("classes-status");
+  status.className = "fine";
+  status.textContent = "Loading classes…";
+  try {
+    classData = await teacherApi("/api/teacher/classes");
+    renderClasses();
+    setClassStatus(classData.classes.length + " classes · " + classData.editions.length + " course editions");
+    fillClassSelect(document.getElementById("progress-class"), { placeholder: "All active classes", preserve: false });
+    fillClassSelect(document.getElementById("manage-class"), { placeholder: "All classes", includeUnassigned: true, preserve: false });
+    fillClassSelect(document.getElementById("create-student-class"), { activeOnly: true, placeholder: "Select class", preserve: false });
+    fillEditionSelect(document.getElementById("new-class-course"), null);
+    fillEditionSelect(document.getElementById("progress-course"), "Active class course");
+    document.getElementById("progress-class").value = progressClassId;
+    document.getElementById("manage-class").value = manageClassId;
+    return classData;
+  } catch (e) {
+    teacherProblem(status, "Classes could not be loaded. " + e.message, () => window.reloadAll());
+    return null;
+  }
+};
+
+window.loadProgress = async function () {
+  const el = document.getElementById("rows");
+  const status = document.getElementById("status");
+  status.className = "fine";
+  status.textContent = "Loading progress…";
+  try {
+    const q = new URLSearchParams();
+    if (progressClassId) q.set("class_id", progressClassId);
+    else if (progressCourseId) q.set("course", progressCourseId);
+    const d = await teacherApi("/api/teacher/progress" + (q.toString() ? "?" + q.toString() : ""));
+    el.innerHTML = "";
+    let label = "All active classes";
+    if (progressClassId) {
+      const c = classData.classes.find((x) => String(x.id) === String(progressClassId));
+      label = c ? (c.name + " — " + (c.course_title || c.course_id)) : "class #" + progressClassId;
+    } else if (progressCourseId) {
+      const e = classData.editions.find((x) => x.course_id === progressCourseId);
+      label = "course history: " + (e ? editionLabel(e) : progressCourseId);
+    }
+    status.textContent = d.students.length + " active students · " + label;
+    const historyEdition = progressCourseId ? classData.editions.find((e) => e.course_id === progressCourseId) : null;
+    for (const s of d.students) {
+      const tr = document.createElement("tr");
+      const vals = [
+        s.display_name || s.username,
+        s.class_id ? (s.class_name + (s.course_id ? " (" + s.course_id + ")" : "")) : "Unassigned",
+        historyEdition ? editionLabel(historyEdition) : (s.course_id ? ((s.course_title || s.course_id) + " (" + s.course_id + ")") : "—"),
+        s.started,
+        s.completed,
+        s.last_updated ? new Date(s.last_updated * 1000).toLocaleString() : "—",
+      ];
+      for (const v of vals) {
+        const td = document.createElement("td"); td.textContent = v; tr.append(td);
+      }
+      el.append(tr);
+    }
+    return true;
+  } catch (e) {
+    teacherProblem(status, "Progress could not be loaded. " + e.message, () => window.loadProgress());
+    return false;
+  }
+};
+
+window.loadStudents = async function () {
+  const body = document.getElementById("manage-rows");
+  const status = document.getElementById("manage-status");
+  status.className = "fine";
+  status.textContent = manageFilter === "active" ? "Loading students…" : "Loading accounts (this list is longer and can take a few seconds)…";
+  try {
+    const q = new URLSearchParams({ status: manageFilter });
+    if (manageClassId) q.set("class_id", manageClassId);
+    const d = await teacherApi("/api/teacher/students?" + q.toString());
+    body.innerHTML = "";
+    for (const s of d.students) {
+      const tr = document.createElement("tr");
+      const name = document.createElement("td");
+      name.textContent = s.display_name ? (s.display_name + " (" + s.username + ")") : s.username;
+      const st = document.createElement("td"); st.textContent = s.status;
+      const cls = document.createElement("td");
+      cls.textContent = s.class_id
+        ? ("Primary: " + s.class_name + " — " + (s.course_title || s.course_id) + " (" + s.course_id + ")")
+        : "Unassigned";
+      const sup = document.createElement("td");
+      const supList = s.supplementary || [];
+      for (const g of supList) {
+        const item = document.createElement("div");
+        item.className = "sup-item";
+        const label = document.createElement("span");
+        label.textContent = (g.courseTitle || g.courseId) + " (" + g.courseId + ")";
+        const revoke = document.createElement("button");
+        revoke.textContent = "Revoke";
+        revoke.onclick = async () => {
+          if (!confirm("Revoke supplementary access to " + (g.courseTitle || g.courseId) + " for " + s.username + "? Historical progress is kept.")) return;
+          try {
+            await teacherApi("/api/teacher/supplementary?" + new URLSearchParams({ action: "revoke", grant_id: String(g.id) }), { method: "POST", body: "" });
+            await reloadAll();
+          } catch (e) { setManageStatus("Failed: " + e.message, true); }
+        };
+        item.append(label, document.createTextNode(" "), revoke);
+        sup.append(item);
+      }
+      const supSelect = document.createElement("select");
+      supSelect.className = "supplementary-course";
+      fillEditionSelect(supSelect, "Grant supplementary…");
+      const supGrant = document.createElement("button");
+      supGrant.textContent = "Grant access";
+      supGrant.onclick = async () => {
+        if (!supSelect.value) { setManageStatus("Choose a course edition to grant to " + s.username + ".", true); return; }
+        try {
+          await teacherApi("/api/teacher/supplementary?" + new URLSearchParams({ username: s.username, action: "grant", course_id: supSelect.value }), { method: "POST", body: "" });
+          await reloadAll();
+        } catch (e) { setManageStatus("Failed: " + e.message, true); }
+      };
+      sup.append(supSelect, document.createTextNode(" "), supGrant);
+      if (!supList.length) {
+        const none = document.createElement("div");
+        none.className = "fine";
+        none.textContent = "None";
+        sup.prepend(none);
+      }
+      const act = document.createElement("td");
+      const edit = document.createElement("button");
+      edit.textContent = "Edit";
+      edit.onclick = async () => {
+        const newName = prompt("New username for " + s.username, s.username);
+        if (!newName) return;
+        const newDisplay = prompt("New display name", s.display_name || s.username);
+        if (!newDisplay) return;
+        try { await manage(s.username, "edit", {}, { new_username: newName, display_name: newDisplay }); await reloadAll(); }
+        catch (e) { setManageStatus("Failed: " + e.message, true); }
+      };
+      const toggle = document.createElement("button");
+      toggle.textContent = s.status === "active" ? "Disable" : "Enable";
+      toggle.onclick = async () => {
+        try {
+          await manage(s.username, s.status === "active" ? "disable" : "enable");
+          await reloadAll();
+        } catch (e) { setManageStatus("Failed: " + e.message, true); }
+      };
+      const reset = document.createElement("button");
+      reset.textContent = "Reset password";
+      reset.title = "Issue a temporary password; the student must change it at next sign-in";
+      reset.onclick = async () => {
+        const pw = prompt("Temporary password for " + s.username + " (8–128 bytes). All existing sessions will be revoked and the student must change it at next sign-in.");
+        if (!pw) return;
+        try {
+          const h = await hashPassword(pw);
+          await manage(s.username, "reset", { salt: h.salt, hash: h.hash });
+          setManageStatus("Temporary password set for " + s.username + ". Existing sessions revoked; the student must change it at next sign-in.");
+        } catch (e) { setManageStatus("Failed: " + e.message, true); }
+      };
+      const classSelect = document.createElement("select");
+      classSelect.className = "assign-class";
+      fillClassSelect(classSelect, { activeOnly: true, placeholder: "Select class…", preserve: false });
+      if (s.class_id) classSelect.value = String(s.class_id);
+      const assign = document.createElement("button");
+      assign.textContent = "Assign class";
+      assign.onclick = async () => {
+        if (!classSelect.value) { setManageStatus("Choose a class for " + s.username + ".", true); return; }
+        try {
+          await teacherApi("/api/teacher/enrolments?" + new URLSearchParams({ username: s.username, action: "assign", class_id: classSelect.value }), { method: "POST", body: "" });
+          await reloadAll();
+        } catch (e) { setManageStatus("Failed: " + e.message, true); }
+      };
+      const end = document.createElement("button");
+      end.textContent = "End enrolment";
+      end.disabled = !s.class_id;
+      end.onclick = async () => {
+        if (!confirm("End the active class enrolment for " + s.username + "? The student account remains active but unassigned.")) return;
+        try {
+          await teacherApi("/api/teacher/enrolments?" + new URLSearchParams({ username: s.username, action: "end" }), { method: "POST", body: "" });
+          await reloadAll();
+        } catch (e) { setManageStatus("Failed: " + e.message, true); }
+      };
+      act.append(edit, document.createTextNode(" "), toggle, document.createTextNode(" "), reset,
+        document.createTextNode(" "), assign, document.createTextNode(" "), end);
+      act.append(classSelect);
+      tr.append(name, st, cls, sup, act); body.append(tr);
+    }
+    setManageStatus("Showing " + d.students.length + " " + (manageFilter === "active" ? "active" : manageFilter === "inactive" ? "archived or disabled" : "") +
+      " of " + d.total + " accounts (" + d.active + " active)");
+  } catch (e) {
+    teacherProblem(status, "The student list could not be loaded. " + e.message, () => window.loadStudents());
+  }
+};
+
+async function hashPassword(password) {
+  return teacherApi("/api/teacher/hash", { method: "POST", body: new URLSearchParams({ password }) });
+}
+async function manage(username, action, extra = {}, query = {}) {
+  const q = new URLSearchParams(Object.assign({ username, action }, query));
+  return teacherApi("/api/teacher/manage?" + q, { method: "POST", body: new URLSearchParams(extra) });
+}
+window.reloadStudents = window.loadStudents;
+window.reloadAll = async function () {
+  const data = await window.loadClasses();
+  if (!data) return;
+  if (progressClassId && !data.classes.some((c) => String(c.id) === String(progressClassId))) progressClassId = "";
+  if (progressCourseId && !data.editions.some((e) => e.course_id === progressCourseId)) progressCourseId = "";
+  if (manageClassId && manageClassId !== "none" && !data.classes.some((c) => String(c.id) === String(manageClassId))) manageClassId = "";
+  document.getElementById("progress-class").value = progressClassId;
+  document.getElementById("manage-class").value = manageClassId;
+  await window.loadProgress();
+  await window.loadStudents();
+};
+
+document.getElementById("progress-class").onchange = (e) => {
+  progressClassId = e.target.value;
+  if (progressClassId) {
+    document.getElementById("progress-course").value = "";
+    document.getElementById("progress-course").disabled = true;
+    progressCourseId = "";
+  } else {
+    document.getElementById("progress-course").disabled = false;
+  }
+  window.loadProgress();
+};
+document.getElementById("progress-course").onchange = (e) => {
+  progressCourseId = e.target.value;
+  if (progressCourseId) {
+    progressClassId = "";
+    document.getElementById("progress-class").value = "";
+  }
+  window.loadProgress();
+};
+document.getElementById("manage-filter").onchange = (e) => { manageFilter = e.target.value; window.loadStudents(); };
+document.getElementById("manage-class").onchange = (e) => { manageClassId = e.target.value; window.loadStudents(); };
+
+document.getElementById("create-class").onsubmit = async (e) => {
+  e.preventDefault();
+  const form = e.target;
+  const status = document.getElementById("create-class-status");
+  const f = new FormData(form);
+  status.textContent = "Creating…";
+  try {
+    const q = new URLSearchParams({ name: f.get("name"), course_id: f.get("course_id") });
+    await teacherApi("/api/teacher/classes?" + q.toString(), { method: "POST", body: "" });
+    status.textContent = "Created class " + f.get("name");
+    form.reset();
+    await window.reloadAll();
+  } catch (err) { status.textContent = "Failed: " + err.message; }
+};
+
+document.getElementById("create-student").onsubmit = async (e) => {
+  e.preventDefault();
+  const form = e.target;
+  const status = document.getElementById("create-status");
+  status.textContent = "Creating…";
+  try {
+    const f = new FormData(form);
+    const hd = await teacherApi("/api/teacher/hash", { method: "POST", body: new URLSearchParams({ password: f.get("password") }) });
+    const q = new URLSearchParams({
+      username: f.get("username"),
+      display_name: f.get("display_name"),
+      class_id: f.get("class_id")
+    });
+    const rd = await teacherApi("/api/teacher/students?" + q.toString(), { method: "POST", body: new URLSearchParams({ salt: hd.salt, hash: hd.hash }) });
+    status.textContent = "Created #" + rd.id + " in class #" + rd.class_id;
+    form.reset();
+    await window.reloadAll();
+  } catch (err) { status.textContent = "Failed: " + err.message; }
+};
+
+(async () => { await window.reloadAll(); })();
+</script>
+</body>
+</html>

@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#182235">
+<link rel="manifest" href="/student/manifest.webmanifest?v=20261224-pwa-01">
+<link rel="icon" type="image/png" sizes="32x32" href="/student/icons/favicon-32.png?v=20261224-pwa-01">
+<link rel="icon" type="image/png" sizes="16x16" href="/student/icons/favicon-16.png?v=20261224-pwa-01">
+<link rel="apple-touch-icon" sizes="180x180" href="/student/icons/apple-touch-icon.png?v=20261224-pwa-01">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Glon Languages">
+<title>Glon Languages — Teacher Authoring</title>
+<link rel="stylesheet" href="style.css?v=20261216-srs9-pilot-12">
+</head>
+<body>
+<header class="topbar">
+  <h1>Teacher Authoring</h1>
+  <div class="actions">
+    <button id="new-progressive" class="btn primary">New progressive lesson</button>
+    <button id="new-lesson" class="btn">New legacy lesson</button>
+    <button id="load-curriculum" class="btn">Load 35 progressive lessons</button>
+    <button id="import-btn" class="btn">Import package</button>
+    <input type="file" id="import-file" accept=".json,.glonlesson.json" hidden>
+    <button id="export-btn" class="btn primary">Export package</button>
+    <button id="preview-btn" class="btn primary">Preview</button>
+  </div>
+</header>
+
+<main class="layout">
+  <aside class="lessons-pane">
+    <h2>Lessons</h2>
+    <ul id="lesson-list" class="lesson-list"></ul>
+    <div class="sidebar-actions">
+      <button id="load-curriculum-side" class="btn small">Load curriculum</button>
+      <a class="btn small" href="../classroom/review.html" target="_blank" rel="noopener">Review 37 lessons + audio</a>
+      <a class="btn small" href="../classroom/index.html" target="_blank" rel="noopener">Open classroom</a>
+    </div>
+    <h2>Server saved <span id="server-count" class="count"></span></h2>
+    <button id="server-refresh" class="btn small">Refresh saved lessons</button>
+    <ul id="server-lesson-list" class="lesson-list"></ul>
+    <h2>Pilot review <span id="pilot-count" class="count"></span></h2>
+    <ul id="pilot-list" class="lesson-list"></ul>
+    <p id="save-status" class="save-status">Saved locally</p>
+  </aside>
+
+  <section class="editor-pane">
+    <div id="empty-hint" class="empty-hint">Select or create a lesson to begin.</div>
+
+    <div id="editor" hidden>
+      <div id="pilot-review" hidden>
+        <h2>Pilot review</h2>
+        <div class="field-row">
+          <label>Review status
+            <select id="f-reviewStatus">
+              <option value="draft">Draft</option>
+              <option value="changes">Changes required</option>
+              <option value="approved">Approved</option>
+            </select>
+          </label>
+        </div>
+        <label class="field">Review notes / required corrections <textarea id="f-reviewNotes" rows="2"></textarea></label>
+        <div id="pilot-issues" class="hint"></div>
+      </div>
+      <div id="lesson-meta">
+        <div class="field-row">
+          <label>Title <input id="f-title" type="text"></label>
+          <label>Language <input id="f-lang" type="text" placeholder="yue"></label>
+        </div>
+        <label class="field">Objective <input id="f-objective" type="text"></label>
+        <div class="field-row">
+          <label>Status
+            <select id="f-approval">
+              <option value="draft">Draft</option>
+              <option value="approved">Approved</option>
+            </select>
+          </label>
+          <label>Revision <input id="f-revision" type="number" readonly></label>
+        </div>
+      </div>
+
+      <div id="legacy-editor">
+        <h2 class="legacy-only">Phrases <span id="phrase-count" class="count"></span></h2>
+        <div id="phrase-list" class="phrase-list legacy-only"></div>
+        <button id="add-phrase" class="btn legacy-only">+ Add phrase</button>
+
+        <h2 class="legacy-only">Vocabulary</h2>
+        <div id="vocab-list" class="vocab-list legacy-only"></div>
+        <button id="add-vocab" class="btn legacy-only">+ Add vocabulary</button>
+
+        <h2 class="legacy-only">Grammar</h2>
+        <div id="grammar-list" class="grammar-list legacy-only"></div>
+        <button id="add-grammar" class="btn legacy-only">+ Add grammar note</button>
+
+        <h2 class="legacy-only">Exercises</h2>
+        <div id="exercise-list" class="exercise-list legacy-only"></div>
+        <button id="add-exercise" class="btn legacy-only">+ Add exercise</button>
+      </div>
+
+      <div id="progressive-editor" hidden>
+        <div class="prog-banner">
+          <div>
+            <h2>Progressive lesson</h2>
+            <p class="hint">Conversation, tokens, grammar, chunks, substitutions and the generated teaching sequence are one editable lesson package.</p>
+          </div>
+          <div class="prog-banner-actions">
+            <button id="p-generate" class="btn">Generate sequence</button>
+            <button id="p-preview" class="btn primary">Preview phrase</button>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <label>Language profile <select id="p-profile"></select></label>
+          <div id="p-profile-summary" class="profile-summary"></div>
+        </div>
+
+        <div id="p-assistant" class="prog-card assistant-card">
+          <div class="prog-card-head">
+            <h3>Generate a lesson</h3>
+            <span id="p-proposal-status" class="proposal-badge">No proposal</span>
+          </div>
+          <div class="field-row">
+            <label>Instructional language <select id="p-simple-instructional"></select></label>
+            <label>Target language <select id="p-simple-targetlang"></select></label>
+          </div>
+          <label class="field">Target sentence <textarea id="p-simple-target" rows="3" placeholder="由火車站搭的士去白雲機場大概幾耐？"></textarea></label>
+          <div class="field-row">
+            <button id="p-assistant-generate" class="btn primary">Generate Lesson</button>
+            <button id="p-advanced-toggle" class="btn">Advanced Editing</button>
+          </div>
+          <div id="p-simple-lang-warning" class="hint"></div>
+          <div id="p-proposal-summary" class="proposal-summary"></div>
+          <div class="field-row simple-proposal-actions">
+            <button id="p-simple-preview" class="btn primary" hidden>Preview complete lesson</button>
+            <button id="p-simple-approve" class="btn" hidden>Approve draft</button>
+            <button id="p-simple-publish" class="btn primary" hidden>Publish</button>
+            <span id="p-approval-state" class="proposal-badge"></span>
+            <button id="p-audio-generate" class="btn" hidden>Generate missing audio (Azure)</button>
+          </div>
+          <div id="p-spec-message" class="hint"></div>
+
+          <div class="advanced-only">
+            <div class="field-row">
+              <label>Natural translation <input id="p-simple-english" type="text" placeholder="How long does it take..."></label>
+              <label>Literal translation <input id="p-simple-literal" type="text" placeholder="From train station take taxi go Baiyun Airport approximately how long?"></label>
+            </div>
+            <div class="field-row"><label>Full pronunciation <input id="p-simple-jyutping" type="text" placeholder="jau4 fo2 ce1 zaam6 ..."></label></div>
+            <div class="field-row">
+              <button id="p-assistant-toggle" class="btn">Import AI proposal</button>
+              <button id="p-assistant-example" class="btn">Load taxi → airport example</button>
+              <button id="p-assistant-apply" class="btn primary" hidden>Apply proposal to draft</button>
+            </div>
+            <div id="p-assistant-panel" hidden>
+              <label class="field">Structured lesson specification JSON <textarea id="p-spec-json" rows="10" placeholder="Paste a glon-lesson-spec object"></textarea></label>
+              <div class="field-row">
+                <button id="p-spec-file-btn" class="btn">Choose JSON file</button>
+                <input type="file" id="p-spec-file" accept=".json,.glonlesson-spec.json" hidden>
+                <button id="p-spec-parse" class="btn primary">Review proposal</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="p-advanced-area" hidden>
+        <h2>Conversation <span id="p-conv-count" class="count"></span></h2>
+        <div id="p-conv-list" class="conv-list"></div>
+        <button id="p-add-conv" class="btn">+ Add conversation phrase</button>
+
+        <div id="p-phrase-editor" class="prog-card" hidden>
+          <div class="prog-card-head">
+            <h3>Selected phrase</h3>
+            <button id="p-del-conv" class="btn small danger">Delete phrase</button>
+          </div>
+          <div id="p-advanced-view" hidden>
+          <div class="field-row">
+            <label>Speaker <input id="p-speaker" type="text" placeholder="A"></label>
+            <label>Target <input id="p-target" type="text"></label>
+          </div>
+          <div class="field-row">
+            <label>Instructional text <input id="p-english" type="text"></label>
+            <label>Pronunciation <input id="p-jyutping" type="text"></label>
+          </div>
+          <div class="field-row">
+            <label>Audio resource <input id="p-audio" type="text"></label>
+            <label>Policy <input id="p-policy" type="text" placeholder="3 2 2 3"></label>
+            <button id="p-auto-tokens" class="btn">Auto-tokenise from lexicon</button>
+          </div>
+
+          <h3>Tokens <span id="p-token-count" class="count"></span></h3>
+          <p class="hint">Segment numbers group tokens for the coloured sentence and grammar roles. Segment 99 is punctuation.</p>
+          <div id="p-token-list" class="prog-table"></div>
+          <button id="p-add-token" class="btn small">+ Add token</button>
+
+          <h3>Grammar <span id="p-grammar-count" class="count"></span></h3>
+          <div id="p-grammar-list" class="prog-table"></div>
+          <button id="p-add-grammar" class="btn small">+ Add grammar note</button>
+
+          <h3>Chunks <span id="p-chunk-count" class="count"></span></h3>
+          <div id="p-chunk-list" class="prog-table"></div>
+          <button id="p-add-chunk" class="btn small">+ Add chunk</button>
+
+          <h3>Substitutions <span id="p-sub-count" class="count"></span></h3>
+          <div id="p-sub-list" class="prog-table"></div>
+          <button id="p-add-sub" class="btn small">+ Add substitution</button>
+
+          <h3>Teaching sequence <span id="p-seq-count" class="count"></span></h3>
+          <div id="p-sequence" class="sequence-list"></div>
+          </div>
+        </div>
+
+        <h2>Vocabulary <span id="p-vocab-count" class="count"></span></h2>
+        <div id="p-vocab-list" class="vocab-list"></div>
+        <button id="p-add-vocab" class="btn">+ Add vocabulary</button>
+
+        <h2>Temporary classroom slides <span id="p-temp-count" class="count"></span></h2>
+        <p class="hint">Temporary slides are stored with the classroom workflow and exported in this lesson package. They never alter curriculum source.</p>
+        <div id="p-temp-list" class="temp-author-list"></div>
+        <div class="field-row">
+          <select id="p-temp-type">
+            <option value="vocabulary">Vocabulary</option>
+            <option value="conversation">Conversation</option>
+            <option value="sentence">Sentence</option>
+            <option value="grammar">Grammar</option>
+            <option value="recall">Recall</option>
+            <option value="free">Free text</option>
+          </select>
+          <button id="p-temp-add" class="btn">+ Add temporary slide</button>
+        </div>
+
+        <h2>Publication</h2>
+        <div class="field-row">
+          <label>Main unit <select id="p-main-unit-select"></select></label>
+          <label>Chapter <select id="p-unit-select"></select></label>
+        </div>
+        <div class="field-row">
+          <input id="p-new-unit" type="text" placeholder="New chapter title">
+          <button id="p-create-unit" class="btn">Create chapter</button>
+        </div>
+        <div class="field-row">
+          <button id="p-publish" class="btn primary">Publish approved lesson</button>
+          <button id="p-unpublish" class="btn">Unpublish</button>
+          <select id="p-revision-select"></select>
+          <button id="p-rollback" class="btn">Rollback</button>
+        </div>
+        <p id="p-publication-status" class="hint"></p>
+
+        <h2>Package</h2>
+        <p id="p-package-summary" class="hint"></p>
+        <div class="field-row">
+          <button id="p-export" class="btn primary">Export complete lesson package</button>
+          <button id="p-import" class="btn">Import complete lesson package</button>
+          <button id="p-review" class="btn">Open 37-lesson review</button>
+        </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<template id="phrase-template">
+  <div class="phrase-card">
+    <div class="phrase-head">
+      <span class="phrase-idx"></span>
+      <span class="spacer"></span>
+      <button class="btn small move-up">▲</button>
+      <button class="btn small move-down">▼</button>
+      <button class="btn small del-phrase">Delete</button>
+    </div>
+    <label class="field">Target text <textarea class="p-target" rows="2"></textarea></label>
+    <label class="field">English <textarea class="p-english" rows="2"></textarea></label>
+    <label class="field">Pronunciation (optional) <input class="p-jyutping" type="text"></label>
+    <div class="field-row">
+      <label>Audio
+        <button class="btn small p-record">● Record</button>
+        <button class="btn small p-stop" hidden>■ Stop</button>
+        <button class="btn small p-attach">Attach</button>
+        <input type="file" class="p-file" accept="audio/*" hidden>
+        <audio class="p-audio" controls></audio>
+      </label>
+    </div>
+    <div class="p-synth synth-box"></div>
+    <div class="seg-mapper">
+      <h3>Semantic mapping</h3>
+      <p class="hint">Type or paste the target and English, click “Split”, then click one token in each column and “Link” to pair them. Colours link the same meaning across word orders. No numbers needed.</p>
+      <div class="seg-cols">
+        <div class="seg-col"><h4>Target</h4><div class="p-tokens-target tokens"></div></div>
+        <div class="seg-col"><h4>English</h4><div class="p-tokens-english tokens"></div></div>
+      </div>
+      <div class="seg-actions">
+        <button class="btn small p-split">Split</button>
+        <button class="btn small p-link">Link selected</button>
+        <button class="btn small p-clear">Clear</button>
+      </div>
+      <div class="seg-legend legend"></div>
+    </div>
+  </div>
+</template>
+
+<script src="../version.js?v=20261216-srs9-pilot-12"></script>
+<script src="../register-sw.js?v=20261216-srs9-pilot-12"></script>
+<script src="pilot.js?v=20261216-srs9-pilot-12"></script>
+<script src="progressive-lib.js?v=20261216-srs9-pilot-12"></script>
+<script src="author.js?v=20261216-srs9-pilot-12"></script>
+</body>
+</html>

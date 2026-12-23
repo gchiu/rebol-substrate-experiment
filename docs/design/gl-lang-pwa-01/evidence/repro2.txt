@@ -1,0 +1,3 @@
+step 1: /student/ service worker: https://learn.tungjung.nz/
+step 1: /classroom/ -> 200; controlled by SW: True; login boxes: ['/classroom/']
+step 2: /classroom/ FAILED: Page.goto: net::ERR_INVALID_AUTH_CREDENTIALS at https://learn.tungjung.nz/classroom/; login boxes: []
