@@ -106,9 +106,9 @@ takes 0.2 to 0.3 s, mostly drawing. Baboon has 13,000 border pixels and takes
 
 ## Portability
 
-Tested on Linux only. The application is portable Glon source, so it goes where
-a host with the Intent stack does; Windows and the browser were not tried. It
-needs the desktop-4m profile: in desktop-1m, loading the image fails for lack
+Tested on Linux, and on Windows without a visible window (`EVIDENCE.md`). The
+application is portable Glon source, so it goes where a host with the Intent
+stack does; the browser was not tried. It needs the desktop-4m profile: in desktop-1m, loading the image fails for lack
 of managed memory (six matrices of 67,584 cells).
 
 ## What Glon and Intent lack for this work

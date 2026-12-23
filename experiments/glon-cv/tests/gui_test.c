@@ -15,12 +15,26 @@
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
+#ifdef _WIN32
+#define WIN32_LEAN_AND_MEAN
+#include <windows.h>
+#include <psapi.h>
+#else
 #include <sys/resource.h>
+#endif
 
 static gv_view *v;
 static gv_backend *b;
 static gv_glon_host *h;
+#ifdef _WIN32
+static double ms(void) { LARGE_INTEGER f, c; QueryPerformanceFrequency(&f); QueryPerformanceCounter(&c); return c.QuadPart * 1e3 / f.QuadPart; }
+static long peak_kb(void) { PROCESS_MEMORY_COUNTERS u; K32GetProcessMemoryInfo(GetCurrentProcess(), &u, sizeof u); return (long)(u.PeakWorkingSetSize / 1024); }
+static void no_display(void) { if (!getenv("SDL_VIDEODRIVER")) _putenv_s("SDL_VIDEODRIVER", "dummy"); }
+#else
 static double ms(void) { struct timespec t; clock_gettime(CLOCK_MONOTONIC, &t); return t.tv_sec * 1e3 + t.tv_nsec / 1e6; }
+static long peak_kb(void) { struct rusage u; getrusage(RUSAGE_SELF, &u); return u.ru_maxrss; }
+static void no_display(void) { setenv("SDL_VIDEODRIVER", "dummy", 0); }
+#endif
 static int render(void) {
     const gv_display_list *dl = gv_glon_host_display(h);
     return !dl || b->begin_frame(b) != 0 || b->draw(b, dl) != 0 || b->end_frame(b) != 0 ? -1 : 0;
@@ -91,7 +105,7 @@ static void png(const char *prefix, const char *name) {
 int main(int argc, char **argv) {
     if (argc < 4) return 2;
     const char *prefix = argc > 4 ? argv[4] : NULL;
-    setenv("SDL_VIDEODRIVER", "dummy", 0);
+    no_display();
     double t0 = ms();
     v = gv_view_new(840, 610);
     gv_backend_config c; memset(&c, 0, sizeof c); c.width = 840; c.height = 610; c.title = "contour"; c.headless = 1;
@@ -122,7 +136,7 @@ int main(int argc, char **argv) {
     step("trace", "cv/codes!");
     for (int i = 0; i < 2; i++) { rc |= click("W&B"); rc |= click("Freeman Chain Code"); }
     show("WB1");
-    struct rusage u; getrusage(RUSAGE_SELF, &u); printf("MAXRSS_KB %ld\n", u.ru_maxrss);
+    printf("MAXRSS_KB %ld\n", peak_kb());
     printf("%s\n", rc ? "FAIL an event failed" : "DONE");
     return rc != 0;
 }

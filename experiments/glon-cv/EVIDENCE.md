@@ -74,3 +74,56 @@ chain code was run on whatever memory RedCV had read.
   still agreed.
 
 The other 384 comparisons were repeated with the new compiler: all agree.
+
+## Windows
+
+Windows 11, native 64-bit programs. The documented build needs MSYS2, which is not on
+that computer, so Zig 0.13 was used with the unchanged sources and Makefile of
+`ci/gv-port-1-windows-demo`; that branch was not merged. The contour branch's
+own runtime, a visible window and real mouse input are untested there.
+
+- The application starts, loads the image and finds the same 662 border pixels.
+- 176 of 176 comparisons with RedCV agree, on the four images in `images/`.
+- Program 579 KB, with 32 DLLs of 18.1 MB. Peak memory 97 MB.
+- On `leaf`: start 3.0 s, border 9.6 ms, trace 182 ms. Compiler and runtime
+  differ from the Linux run, so the times are not a comparison.
+- 111 code cells were free with the first version of the compiler, 12 on this
+  branch.
+- The test programs needed two changes to run on Windows, now made: calls that
+  Windows lacks, and backslashes in paths, which the host refuses.
+
+<!-- retest of this version: pending -->
+## What the OpenViking records say
+
+All 242 records under `glon/engineering-memory` were exported on 24 December
+2026 and searched; the ones below bear on this. None mentions RedCV or an
+algorithm notation.
+
+| Record | What it says | Here |
+|---|---|---|
+| `masm-vocabulary-acceleration` | A masm worker needs an ordinary Glon reference, a shared differential test and a public wrapper that validates; scratch A, B, C, F only; no yielding | The two targets are the reference and the worker, and the test exists. The wrapper is missing, and more scratch cells are used |
+| same, and `pending-decisions` | Mutable strings are deferred | The matrix is one |
+| same | Each definition is a permanent root that every collection visits. 10 unused helpers cost 18% in one test. No automatic acceleration framework without evidence | Helpers are kept to one, `matrix/poke` |
+| `architecture-and-invariants`, `gl-doc-iteration-01` | Glon has no loop syntax. Loops are optional library words, provisional | The notation has `while`; in Intent it would add a loop form to the GUI layer |
+| `glon-architecture-1.0-aspirational` | "The small system must not pay for the large system." Intent is GUI structure and actions. New capabilities are composed, not accumulated | A separate compiler costs an application nothing it does not use |
+| `game-dialect-objective`, `sql-dialect-01`, `glon-binary-dialect-01` | Each domain has its own dialect beside Intent | A precedent for a separate one |
+| `sql-dialect-01` | Glon code cannot read how a word is spelled | The notation could not be compiled inside Glon as it stands: `m/:i` has to be taken apart |
+| `task-iter-1-report` | A known collector fault can stop a program when a task collects after a yield; not fixed on every branch | Not met in the task test here |
+
+## Recommendation
+
+Keep it a separate language that targets Glon, and let Intent applications
+call its routines by name, as this one does.
+
+- Intent describes what is on the screen and what a button does. This describes
+  integer loops over matrices. They share no grammar, and Intent is read as
+  data inside Glon while this is compiled beforehand by Python.
+- In Intent, its loops and unchecked matrices would become part of the GUI
+  layer's contract, for every application, before the departures in
+  `NOTATION.md` are settled.
+- Nothing is lost by waiting. The generated file is ordinary Glon, and a later
+  decision to join them changes where a routine is written, not what it means.
+
+One application is thin evidence. The case for joining would be stronger with a
+matrix type, a checked wrapper, a compiler written in Glon, and a second
+application that uses the notation.

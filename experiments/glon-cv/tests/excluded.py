@@ -20,6 +20,11 @@ from parity import MODES, codehash  # noqa: E402
 STEP = [(1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0), (-1, -1), (0, -1), (1, -1)]
 
 
+def relative(p, root):
+    """the host takes forward slashes only, on Windows too"""
+    return os.path.relpath(p, root).replace(os.sep, '/')
+
+
 def binary(pgm, mode):
     t = [x for l in open(pgm) if not l.startswith('#') for x in l.split()]
     w, h, top = int(t[1]), int(t[2]), int(t[3])
@@ -64,11 +69,11 @@ def trace(marks, w, h, tail, head=None):
 
 def main(a):
     gui, root, edges, images = a[0], os.path.abspath(a[1]), a[2], a[3:]
-    app = os.path.relpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'build', 'contour_test.glon'), root)
+    app = relative(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'build', 'contour_test.glon'), root)
 
     def one(pgm):
         name, rows, total, bad = os.path.basename(pgm)[:-4], [], 0, []
-        out = subprocess.run([gui, root, app, os.path.relpath(os.path.abspath(pgm), root)], capture_output=True, text=True).stdout
+        out = subprocess.run([gui, root, app, relative(os.path.abspath(pgm), root)], capture_output=True, text=True).stdout
         runs, g = [], {}
         for l in out.splitlines():
             if l.startswith('GUI '):

@@ -157,5 +157,9 @@ notation could be more than an experiment.
    workers only behind a wrapper that checks. `cv.glon` calls them with matrices
    it made itself and is that wrapper in practice, but it is not enforced.
 3. **Division by zero in a masm routine stops the process** instead of raising.
-4. **The guard is a constant**, so an image wider than 1,023 could be read
+4. **Scratch cells.** The project's masm convention is scratch A, B, C and F and
+   bounded return-stack locals. A routine with more than four variables also
+   uses M1_S0 to M1_S8, the task library's scratch. That is safe only because
+   neither side yields while using them.
+5. **The guard is a constant**, so an image wider than 1,023 could be read
    outside it. `cv.glon` refuses images above 256 x 256.

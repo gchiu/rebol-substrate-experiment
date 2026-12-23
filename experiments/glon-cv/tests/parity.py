@@ -18,6 +18,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 MODES = ('WB1', 'WB0', 'BW0', 'BW1')
 
 
+def relative(p, root):
+    """the host takes forward slashes only, on Windows too"""
+    return os.path.relpath(p, root).replace(os.sep, '/')
+
+
 def reference(ref, png):
     d = {}
     for m in MODES:
@@ -61,8 +66,8 @@ def main(a):
             for l in open(store):
                 m, k, v = (l.rstrip('\n').split(' ', 2) + [''])[:3]
                 want[m, k] = v
-        r = subprocess.run([gui, root, os.path.relpath(os.path.join(HERE, '..', 'build', 'contour_test.glon'), root),
-                            os.path.relpath(os.path.abspath(p), root)], capture_output=True, text=True, timeout=170)
+        r = subprocess.run([gui, root, relative(os.path.join(HERE, '..', 'build', 'contour_test.glon'), root),
+                            relative(os.path.abspath(p), root)], capture_output=True, text=True, timeout=170)
         bad = [l for l in r.stdout.splitlines() if l.startswith('FAIL')]
         if r.returncode or not r.stdout.rstrip().endswith('DONE'):
             bad.append('exit %d %s' % (r.returncode, r.stderr[-300:]))
