@@ -244,3 +244,35 @@ Changed:
   root Caddyfile built from the committed vocabulary snippet: `Valid
   configuration`, and the adapted route order puts both Seyip routes before
   `/experimental/vocabulary-01/*`.
+
+### Root edge applied and verified (2026-12-23)
+
+The operator applied the root step: validated, installed, SIGUSR1. MainPID
+1181096 was kept, NRestarts=0, active. External results on
+`https://preview.canto.tungjung.nz` (status codes only; passwords were read
+from the mode-0600 files and not printed):
+
+| Path under `/experimental/vocabulary-01` | none | canto | teacher | quin |
+|---|---|---|---|---|
+| `taishanese-01/` student, tutorial, evaluation, bundles, audio manifest | 401 | 200 | 200 | 200 |
+| `seyip-recorder/`, `seyip-recorder/api/state` | 401 | 401 | 200 | 200 |
+| `pronunciation-review/record.html`, `api/recording/state` (Cantonese recorder) | 401 | 401 | 200 | **401** |
+| `pronunciation-review/`, `api/state`, `evaluation/`, FSI 25 `student/`, `lexicon.json`, `audio/manifest.json` | 401 | 200 | 200 | **401** |
+| shared preview `/student/` (operator-held login) | 401 | 401 | 401 | 401 |
+
+Further checks:
+- quin with a forged `X-Glon-Recording-Auth` header on the Cantonese recording API: 401.
+- quin POST to the Cantonese recording save and to the pronunciation decision API: 401.
+- A wrong password for quin: 401.
+
+Production `learn.tungjung.nz` `/`, `/student/` and `/version.js` return 200
+with TLS verified, and `canto.tungjung.nz` still redirects to `/student/`. The
+other services are active: `glon-languages`, `glon-authoring`, the Seyip
+recorder, accounts staging and the FSI preview.
+
+Browser checks as quin on the live domain:
+- `SEYIP_PREVIEW_OK`: all 163 cards, narration on 15, DLI clip plays.
+- `SEYIP_RECORDER_UI_OK`: 19 checks.
+
+The test takes and corrections were then purged: the store is back to 74 to
+record, 0 corrections, 0 answers.
