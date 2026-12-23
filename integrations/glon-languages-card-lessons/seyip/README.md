@@ -4,6 +4,10 @@ The Seyip course for Glon Languages, preserved from the private Taishanese
 evaluation sample (build `20261220-taishanese-dli-08`, which existed only on the
 development VPS) and extended under **GL-LANG-SEYIP-02**.
 
+**Deployed (GL-LANG-SEYIP-03, 2026-12-23)** to the password-protected preview
+`/experimental/vocabulary-01/taishanese-01/student/`, with the Seyip recorder at
+`/experimental/vocabulary-01/seyip-recorder/`. See `docs/design/GL-LANG-SEYIP-03.md`.
+
 **Status: development preview. Every Seyip word, character and pronunciation
 is pending native-speaker review** (Qinn Wing). The romanisation is the 1962
 DLI course's own, shown in the player's `jyutping` field; it is not Jyutping.
@@ -33,6 +37,10 @@ is spoken English only: Seyip is never synthesised.
 | `web/` | the servable preview, without the private assets: player, `bundles/`, `lexicon.json` (77 entries), `student/curriculum.json`, `narration/` sidecars, `prompt-roles/`, evaluation page |
 | `narration-audio/` | 11 English narration MP3s (offline Kokoro, voice af_heart, 0.95×) and their manifest with hashes |
 | `recording-list.md`, `.csv` | the 75 recordings needed from the native speaker, with questions for the speaker |
+| `recorder/` | the private Seyip recorder (GL-LANG-SEYIP-03): page, service, queue of 74 items, instructions for the speaker; see `recorder/README.md` |
+| `tools/make_recording_queue.py` | builds `recorder/queue.json` from the recording list and lexicon (merges identical items, flags items to check) |
+| `tools/import_seyip_recordings.py` | copies approved recordings, with provenance, into a new private asset directory |
+| `tools/test_seyip_recorder.py` | recorder API, browser workflow and lesson-card playback checks |
 | `tools/build_seyip_preview.py` | assembles a servable preview from `web/`, the narration audio and, optionally, the private archive; writes and checks the narration sidecars |
 | `tools/make_seyip_narration.py` | synthesises the narration segments found in the bundles (offline) |
 | `tools/make_recording_list.py` | regenerates the recording list from the bundles and lexicon |
@@ -63,9 +71,17 @@ python3 tools/build_seyip_preview.py --out /path/new-dir/experimental/vocabulary
     --private ~/glon-artefacts/seyip-private-20261223 --write-sidecars
 # 3. serve /path/new-dir over HTTP and walk every card (one browser, sequential)
 python3 tools/test_seyip_preview.py http://127.0.0.1:PORT /path/new-dir/experimental/vocabulary-01/taishanese-01 --private-audio
-# 4. recording list
+# 4. recording list, then the recorder queue
 python3 tools/make_recording_list.py
+python3 tools/make_recording_queue.py
+# 5. with approved native recordings (see recorder/README.md):
+python3 tools/import_seyip_recordings.py --data DATA --queue recorder/queue.json --out NEW_DIR --operator NAME
+python3 tools/build_seyip_preview.py --out ... --private ... --recordings NEW_DIR
 ```
+
+`test_seyip_preview.py` also takes `--mobile` (phone-size walk with a sideways-
+scroll check), and reads `GLON_PREVIEW_USER` and `GLON_PREVIEW_PASSWORD_FILE` for
+a password-protected preview.
 
 A narration sidecar is tied to its bundle by the player's bundle hash (FNV-1a
 over UTF-16 code units): editing a bundle without `--write-sidecars` makes the

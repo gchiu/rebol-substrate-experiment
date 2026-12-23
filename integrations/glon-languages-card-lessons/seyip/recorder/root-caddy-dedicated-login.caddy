@@ -1,0 +1,51 @@
+# GL-LANG-SEYIP-03 — optional dedicated Seyip login (operator action; NOT applied)
+#
+# Today the Seyip recorder accepts only the existing teacher preview login. That
+# login also opens the Cantonese teacher recorder. To give the native speaker a
+# login that opens only the Seyip recorder and the Seyip lessons:
+#
+# 1. Create the password and its hash on the VPS (the password never goes into
+#    Git, OpenViking or chat):
+#      umask 077; head -c 18 /dev/urandom | base64 | tr -d '/+=' > ~/glon-languages/private/.preview-seyip-password
+#      ~/.local/bin/caddy hash-password < ~/glon-languages/private/.preview-seyip-password
+# 2. In the loopback preview Caddy (/var/tmp/glon-fsi-vocab-01-preview/Caddyfile),
+#    add the line   seyip <HASH>   to the basic_auth of both /seyip-recorder
+#    handles, and add a handle for /taishanese-01/* that accepts canto, teacher
+#    and seyip. Validate, then reload with SIGUSR1 (no restart).
+# 3. In the root Caddy (/etc/caddy/Caddyfile, root only), paste the two handles
+#    below INSIDE the preview.canto.tungjung.nz { ... } site block, beside the
+#    existing /experimental/vocabulary-01/* handle. Replace <TEACHER_HASH> with
+#    the hash already used there, and <SEYIP_HASH> with the new one. Validate,
+#    then reload with SIGUSR1:
+#      sudo kill -USR1 "$(systemctl show glon-languages-caddy.service -p MainPID --value)"
+# 4. Check: seyip login -> 200 on .../seyip-recorder/ and .../taishanese-01/student/;
+#    401 on .../pronunciation-review/record.html and .../evaluation/.
+#
+# A path-specific handle is more specific than /experimental/vocabulary-01/*,
+# so Caddy uses it for these paths.
+
+    handle /experimental/vocabulary-01/seyip-recorder* {
+        uri strip_prefix /experimental/vocabulary-01
+        basic_auth {
+            teacher <TEACHER_HASH>
+            seyip <SEYIP_HASH>
+        }
+        reverse_proxy https://127.0.0.1:9481 {
+            transport http {
+                tls_insecure_skip_verify
+            }
+        }
+    }
+    handle /experimental/vocabulary-01/taishanese-01/* {
+        uri strip_prefix /experimental/vocabulary-01
+        basic_auth {
+            canto <CANTO_HASH>
+            teacher <TEACHER_HASH>
+            seyip <SEYIP_HASH>
+        }
+        reverse_proxy https://127.0.0.1:9481 {
+            transport http {
+                tls_insecure_skip_verify
+            }
+        }
+    }

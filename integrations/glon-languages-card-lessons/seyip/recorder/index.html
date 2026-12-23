@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Seyip recordings</title>
+<style>
+  :root{--bg:#f5f6f8;--card:#fff;--text:#18202c;--muted:#5b6676;--line:#dde3eb;--blue:#2257b8;--green:#17834c;--green-bg:#e4f4ea;--amber:#8a5a00;--amber-bg:#fff1cc;--red:#b42318;--red-bg:#fdecea}
+  *{box-sizing:border-box}
+  [hidden]{display:none !important}
+  body{margin:0;background:var(--bg);color:var(--text);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+  header{background:#17212f;color:#fff;padding:.7rem 1rem}
+  header h1{font-size:1.15rem;margin:0}
+  header p{margin:.15rem 0 0;font-size:.85rem;color:#c3ccd8}
+  main{max-width:46rem;margin:0 auto;padding:.8rem .8rem 3rem}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem;margin:.8rem 0}
+  .progress{height:.7rem;border-radius:99px;background:#e6eaf0;overflow:hidden;display:flex}
+  .progress span{display:block;height:100%}
+  .p-approved{background:var(--green)} .p-saved{background:#e0a400}
+  .counts{display:flex;gap:1rem;flex-wrap:wrap;font-size:.92rem;margin-top:.45rem}
+  .dot{display:inline-block;width:.7rem;height:.7rem;border-radius:50%;margin-right:.3rem;vertical-align:-.05rem}
+  .where{font-size:.9rem;color:var(--muted);display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+  .han{font-size:2.6rem;line-height:1.3;margin:.4rem 0 .2rem;word-break:break-all}
+  .label{font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-top:.6rem}
+  .rom{font-size:1.3rem}
+  .eng{font-size:1.15rem}
+  .note{border-radius:10px;padding:.6rem .75rem;margin:.7rem 0;font-size:.95rem}
+  .note.check{background:var(--amber-bg);border:1px solid #edd9a2}
+  .note.info{background:#eaf1fc;border:1px solid #c9d9f3}
+  .note ul{margin:.3rem 0 0;padding-left:1.2rem}
+  .badge{display:inline-block;border-radius:99px;padding:.1rem .6rem;font-size:.8rem;font-weight:700}
+  .b-todo{background:#e9edf2;color:#3c4757} .b-saved{background:var(--amber-bg);color:var(--amber)} .b-approved{background:var(--green-bg);color:var(--green)}
+  .btns{display:flex;flex-wrap:wrap;gap:.55rem;margin:.9rem 0 .3rem}
+  button{font:inherit;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--text);padding:.75rem 1rem;min-height:3.2rem;cursor:pointer;flex:1 1 8rem;font-weight:650}
+  button:disabled{opacity:.4;cursor:not-allowed}
+  button.rec{background:var(--red-bg);border-color:#f0b4ad;color:var(--red)}
+  button.stop{background:var(--amber-bg);border-color:#e8d08f;color:var(--amber)}
+  button.ok{background:var(--green-bg);border-color:#acdcc0;color:var(--green)}
+  button.main{background:#1d2a3c;border-color:#1d2a3c;color:#fff}
+  button.small{min-height:2.4rem;padding:.4rem .7rem;flex:0 0 auto;font-size:.9rem}
+  .status{min-height:1.5em;font-weight:600;margin:.3rem 0}
+  .status.err{color:var(--red)} .status.ok{color:var(--green)}
+  .meter{height:.6rem;background:#e6eaf0;border-radius:99px;overflow:hidden}
+  .meter span{display:block;height:100%;width:0;background:var(--green);transition:width .05s linear}
+  .take{border-top:1px solid var(--line);margin-top:.8rem;padding-top:.7rem}
+  details summary{cursor:pointer;font-weight:650;padding:.3rem 0}
+  input[type=text],textarea{font:inherit;width:100%;border:1px solid #c9d1dc;border-radius:10px;padding:.55rem .65rem;background:#fff}
+  textarea{min-height:4.5rem}
+  .field{margin:.55rem 0}
+  .field label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:.2rem}
+  .list{width:100%;border-collapse:collapse;font-size:.95rem}
+  .list td{padding:.4rem .3rem;border-top:1px solid var(--line);vertical-align:top}
+  .list tr{cursor:pointer} .list tr:hover{background:#f3f6fa}
+  .list tr.current{background:#eaf1fc}
+  .filters{display:flex;gap:.4rem;flex-wrap:wrap;margin:.4rem 0}
+  .filters button.on{background:#1d2a3c;color:#fff;border-color:#1d2a3c}
+  .sent{font-size:.88rem;color:var(--muted);margin:.25rem 0}
+  .toast{position:fixed;left:.8rem;right:.8rem;bottom:.8rem;max-width:30rem;margin:0 auto;background:#17212f;color:#fff;padding:.75rem 1rem;border-radius:12px;display:none;z-index:9}
+  .toast.err{background:var(--red)}
+  @media(max-width:480px){.han{font-size:2.2rem}button{flex:1 1 40%}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Seyip recordings · 四邑話錄音</h1>
+  <p>Private recording page for the Seyip (Taishanese) lessons</p>
+</header>
+<main>
+  <section class="card" id="intro">
+    <div class="field"><label for="speaker">Your name</label>
+      <input type="text" id="speaker" autocomplete="name" placeholder="Your name"></div>
+    <details id="how"><summary>How this works</summary>
+      <ol>
+        <li>Read the word or sentence. Press <b>● Record</b>, say it naturally, as you would at home, then press <b>■ Stop</b>.</li>
+        <li>Press <b>▶ Listen</b>. If you are not happy, press <b>● Record again</b>. When you are happy, press <b>Save</b>.</li>
+        <li>Listen to the saved recording once more and press <b>✓ Approve</b>. Then press <b>Next</b>.</li>
+        <li>If the characters, spelling or English are wrong, or you would say it differently, open <b>Suggest a correction</b>. Please still record it the way you would say it.</li>
+      </ol>
+      <p>Nothing you record is used in the lessons until Graham has checked it. You can come back at any time: your work is kept.</p>
+    </details>
+    <div class="progress" id="progress" aria-hidden="true"></div>
+    <div class="counts" id="counts"></div>
+  </section>
+
+  <section class="card" id="item-card" aria-live="polite">
+    <div class="where"><span id="where"></span><span id="item-status"></span></div>
+    <div class="han" id="han" lang="zh-Hant"></div>
+    <div class="label" id="rom-label">Romanisation</div>
+    <div class="rom" id="rom"></div>
+    <div class="label">English</div>
+    <div class="eng" id="eng"></div>
+    <div id="contexts"></div>
+    <div id="old-note" class="note info" hidden>There is an old 1962 recording of this. Please record it too, so the whole course is in your voice.</div>
+    <div id="flags" class="note check" hidden></div>
+
+    <div class="btns">
+      <button class="rec" id="btn-record">● Record</button>
+      <button class="stop" id="btn-stop" disabled>■ Stop</button>
+    </div>
+    <div class="meter"><span id="meter"></span></div>
+    <div class="status" id="status"></div>
+    <div class="btns" id="new-take" hidden>
+      <button id="btn-listen">▶ Listen</button>
+      <button class="rec" id="btn-again">● Record again</button>
+      <button class="main" id="btn-save">Save</button>
+    </div>
+    <div class="take" id="saved-take" hidden>
+      <div id="saved-text"></div>
+      <div class="btns">
+        <button id="btn-play-saved">▶ Listen to saved recording</button>
+        <button class="ok" id="btn-approve">✓ Approve</button>
+      </div>
+    </div>
+    <div class="take" id="approved-take" hidden>
+      <div id="approved-text"></div>
+      <div class="btns"><button id="btn-play-approved">▶ Listen to approved recording</button></div>
+    </div>
+
+    <details id="correct" class="take"><summary>Suggest a correction</summary>
+      <p class="sent">Change anything that is not right, or write a comment, then press Send.</p>
+      <div class="field"><label for="c-han">Characters</label><input type="text" id="c-han" lang="zh-Hant"></div>
+      <div class="field"><label for="c-rom">Romanisation</label><input type="text" id="c-rom" autocapitalize="off" spellcheck="false"></div>
+      <div class="field"><label for="c-eng">English meaning</label><input type="text" id="c-eng"></div>
+      <div class="field"><label for="c-comment">Comment (for example: "we say … instead")</label><textarea id="c-comment"></textarea></div>
+      <button class="main small" id="btn-correct">Send suggestion</button>
+      <div id="c-sent"></div>
+    </details>
+
+    <div class="btns">
+      <button id="btn-prev">← Previous</button>
+      <button id="btn-next">Next →</button>
+    </div>
+    <button class="small" id="btn-next-todo" style="width:100%">Go to the next item still to record</button>
+  </section>
+
+  <section class="card">
+    <details id="all"><summary>All items</summary>
+      <div class="filters" id="filters">
+        <button class="small on" data-f="all">All</button>
+        <button class="small" data-f="todo">To record</button>
+        <button class="small" data-f="saved">Waiting for approval</button>
+        <button class="small" data-f="approved">Approved</button>
+      </div>
+      <table class="list"><tbody id="list"></tbody></table>
+    </details>
+  </section>
+
+  <section class="card">
+    <details id="questions"><summary>Questions for you</summary>
+      <div id="q-list"></div>
+    </details>
+  </section>
+  <p class="sent" id="rom-note"></p>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+"use strict";
+const MAX_SECONDS = 30;
+let STATE = null, idx = 0, filter = "all";
+let rec = null, recording = false, takeBlob = null, takeUrl = null, timer = null, player = null, busy = false;
+const $ = (id) => document.getElementById(id);
+const speakerEl = $("speaker");
+const SPEAKER_KEY = "glon-seyip-recorder-speaker";
+try { speakerEl.value = localStorage.getItem(SPEAKER_KEY) || ""; } catch (_) {}
+speakerEl.addEventListener("change", () => { try { localStorage.setItem(SPEAKER_KEY, speakerEl.value.trim()); } catch (_) {} });
+
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+function toast(msg, err) {
+  const t = $("toast"); t.textContent = msg; t.className = "toast" + (err ? " err" : ""); t.style.display = "block";
+  clearTimeout(toast.t); toast.t = setTimeout(() => { t.style.display = "none"; }, 4000);
+}
+function status(msg, cls) { const s = $("status"); s.textContent = msg || ""; s.className = "status" + (cls ? " " + cls : ""); }
+function speaker() { return speakerEl.value.trim(); }
+function needName() {
+  if (speaker()) return false;
+  toast("Please type your name at the top first.", true); speakerEl.focus(); return true;
+}
+const LABEL = { todo: "To record", saved: "Waiting for approval", approved: "Approved" };
+function item() { return STATE ? STATE.items[idx] : null; }
+
+async function api(path, body) {
+  const opts = body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {};
+  const r = await fetch("api/" + path, { credentials: "same-origin", cache: "no-store", ...opts });
+  let data = null; try { data = await r.json(); } catch (_) {}
+  if (!r.ok || !data || data.ok === false) throw new Error((data && data.error) || ("HTTP " + r.status));
+  return data;
+}
+async function load() {
+  STATE = await api("state");
+  render();
+}
+function setState(s) { const id = item() && item().id; STATE = s; if (id) idx = Math.max(0, STATE.items.findIndex((x) => x.id === id)); render(); }
+
+function render() {
+  if (!STATE) return;
+  const c = STATE.counts, n = c.total;
+  $("progress").innerHTML = '<span class="p-approved" style="width:' + (100 * c.approved / n) + '%"></span><span class="p-saved" style="width:' + (100 * c.saved / n) + '%"></span>';
+  $("counts").innerHTML =
+    '<span><span class="dot" style="background:var(--green)"></span>' + c.approved + " approved</span>" +
+    '<span><span class="dot" style="background:#e0a400"></span>' + c.saved + " waiting for approval</span>" +
+    '<span><span class="dot" style="background:#c5cdd8"></span>' + c.todo + " to record</span>" +
+    "<span>" + n + " in total</span>";
+  $("rom-label").textContent = STATE.queue.romanisationLabel;
+  $("rom-note").textContent = STATE.queue.romanisationNote;
+  renderItem(); renderList(); renderQuestions();
+}
+function renderItem() {
+  const it = item(); if (!it) return;
+  $("where").textContent = "Item " + (idx + 1) + " of " + STATE.items.length + " · " + it.lessons.join(", ") + " · " + (it.kind === "sentence" ? "Sentence" : "Word");
+  $("item-status").innerHTML = '<span class="badge b-' + it.status + '">' + LABEL[it.status] + "</span>";
+  $("han").textContent = it.characters;
+  $("rom").textContent = it.romanisation;
+  $("eng").textContent = it.english;
+  const others = it.contexts.slice(1);
+  $("contexts").innerHTML = others.length ? '<p class="sent">Also used in ' + others.map((x) => esc(x.lesson) + " (" + esc(x.kind) + ": " + esc(x.characters) + " — " + esc(x.english) + ")").join("; ") + ".</p>" : "";
+  $("old-note").hidden = !it.replacesOldRecording;
+  $("flags").hidden = !it.flags.length;
+  $("flags").innerHTML = it.flags.length ? "<b>Please check:</b><ul>" + it.flags.map((f) => "<li>" + esc(f.text) + "</li>").join("") + "</ul>" : "";
+  const cur = it.current, ap = it.approvedTake;
+  $("saved-take").hidden = it.status !== "saved";
+  if (cur) $("saved-text").innerHTML = "<b>Saved recording</b> (take " + cur.revision + ", " + esc(cur.durationSec) + " s). Listen, then approve it, or record again.";
+  $("approved-take").hidden = !ap;
+  if (ap) $("approved-text").innerHTML = '<span class="badge b-approved">✓ Approved</span> take ' + ap.revision + " by " + esc(ap.approvedBy) + ". You can still record again if you want to change it.";
+  $("c-han").value = it.characters; $("c-rom").value = it.romanisation; $("c-eng").value = it.english; $("c-comment").value = "";
+  $("c-sent").innerHTML = it.corrections.map((x) => '<p class="sent">✓ Suggestion sent ' + esc(x.at.slice(0, 10)) + ": " +
+    esc(Object.entries(x.suggested || {}).map(([k, v]) => k + " → " + v).concat(x.comment ? ['"' + x.comment + '"'] : []).join("; ")) + "</p>").join("");
+  $("btn-prev").disabled = idx === 0;
+  $("btn-next").disabled = idx >= STATE.items.length - 1;
+  buttons();
+}
+function buttons() {
+  const it = item();
+  $("btn-record").disabled = recording || !!takeBlob || busy || !it;
+  $("btn-stop").disabled = !recording;
+  $("new-take").hidden = !takeBlob;
+  $("btn-save").disabled = busy || !takeBlob;
+  $("btn-approve").disabled = busy || !it || it.status !== "saved";
+}
+function renderList() {
+  const rows = STATE.items.map((it, i) => ({ it, i })).filter(({ it }) => filter === "all" || it.status === filter);
+  $("list").innerHTML = rows.map(({ it, i }) =>
+    '<tr data-i="' + i + '"' + (i === idx ? ' class="current"' : "") + "><td>" + (i + 1) + '</td><td lang="zh-Hant">' + esc(it.characters) + "</td><td>" + esc(it.english) +
+    '</td><td><span class="badge b-' + it.status + '">' + LABEL[it.status] + "</span>" + (it.flags.length ? " ⚑" : "") + "</td></tr>").join("") ||
+    '<tr><td colspan="4">Nothing here.</td></tr>';
+}
+function renderQuestions() {
+  $("q-list").innerHTML = STATE.queue.questions.map((q, i) => {
+    const prev = STATE.answers.filter((a) => a.itemId === "question:" + (i + 1));
+    return '<div class="field"><label for="q' + (i + 1) + '">' + esc(q) + '</label><textarea id="q' + (i + 1) + '"></textarea>' +
+      prev.map((a) => '<p class="sent">✓ Answer sent: "' + esc(a.answer) + '"</p>').join("") +
+      '<button class="small main" data-q="' + (i + 1) + '">Send answer</button></div>';
+  }).join("");
+}
+function go(i) {
+  if (recording) return;
+  dropTake(); status(""); $("correct").open = false;
+  idx = Math.max(0, Math.min(STATE.items.length - 1, i));
+  renderItem(); renderList();
+  window.scrollTo({ top: $("item-card").offsetTop - 8, behavior: "smooth" });
+}
+
+// ---- recording (Web Audio PCM capture, MediaRecorder fallback; from the Cantonese recorder) ----
+function encodeWav(float32, rate) {
+  const buf = new ArrayBuffer(44 + float32.length * 2), v = new DataView(buf);
+  const w = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+  w(0, "RIFF"); v.setUint32(4, 36 + float32.length * 2, true); w(8, "WAVE"); w(12, "fmt ");
+  v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, rate, true);
+  v.setUint32(28, rate * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, "data"); v.setUint32(40, float32.length * 2, true);
+  for (let i = 0; i < float32.length; i++) { const s = Math.max(-1, Math.min(1, float32[i])); v.setInt16(44 + i * 2, s < 0 ? s * 32768 : s * 32767, true); }
+  return new Blob([buf], { type: "audio/wav" });
+}
+function dropTake() {
+  if (takeUrl) { try { URL.revokeObjectURL(takeUrl); } catch (_) {} }
+  takeBlob = null; takeUrl = null; buttons();
+}
+function stopTracks(r) {
+  try { r.stream.getTracks().forEach((t) => t.stop()); } catch (_) {}
+  if (r.proc) { try { r.proc.onaudioprocess = null; r.proc.disconnect(); r.src.disconnect(); r.mute.disconnect(); } catch (_) {} }
+  if (r.ctx) { try { r.ctx.close(); } catch (_) {} }
+}
+async function startRecording() {
+  if (recording || !item() || needName()) return;
+  dropTake();
+  if (!window.isSecureContext || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    status("This browser cannot record here. Please use Chrome, Edge or Safari.", "err"); return;
+  }
+  status("Asking for the microphone…");
+  let stream;
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+  } catch (e) {
+    status("The microphone is not available (" + e.message + "). Please allow the microphone for this page.", "err"); return;
+  }
+  const AC = window.AudioContext || window.webkitAudioContext;
+  try {
+    const ctx = new AC();
+    if (ctx.state === "suspended") await ctx.resume();
+    if (ctx.state !== "running") throw new Error("audio is suspended");
+    const src = ctx.createMediaStreamSource(stream), proc = ctx.createScriptProcessor(4096, 1, 1), mute = ctx.createGain();
+    mute.gain.value = 0; src.connect(proc); proc.connect(mute); mute.connect(ctx.destination);
+    rec = { mode: "pcm", stream, ctx, src, proc, mute, chunks: [], total: 0, rate: ctx.sampleRate };
+    proc.onaudioprocess = (ev) => {
+      if (!recording) return;
+      const d = new Float32Array(ev.inputBuffer.getChannelData(0)); rec.chunks.push(d); rec.total += d.length;
+      let sum = 0; for (let i = 0; i < d.length; i++) sum += d[i] * d[i];
+      $("meter").style.width = Math.min(100, Math.round(Math.sqrt(sum / d.length) * 320)) + "%";
+    };
+  } catch (e) {
+    if (!window.MediaRecorder) { stream.getTracks().forEach((t) => t.stop()); status("This browser cannot record audio.", "err"); return; }
+    const mr = new MediaRecorder(stream); rec = { mode: "mr", stream, mr, parts: [] };
+    mr.ondataavailable = (ev) => { if (ev.data && ev.data.size) rec.parts.push(ev.data); };
+    mr.start();
+  }
+  recording = true; rec.started = performance.now();
+  timer = setTimeout(stopRecording, MAX_SECONDS * 1000);
+  status("Recording… say it now, then press Stop.");
+  buttons();
+}
+async function stopRecording() {
+  if (!recording) return;
+  recording = false; clearTimeout(timer); $("meter").style.width = "0";
+  const r = rec; rec = null;
+  try {
+    if (r.mode === "pcm") {
+      stopTracks(r);
+      const all = new Float32Array(r.total); let o = 0; for (const c of r.chunks) { all.set(c, o); o += c.length; }
+      if (!all.length) throw new Error("no sound was captured");
+      takeBlob = encodeWav(all, r.rate);
+    } else {
+      await new Promise((res) => { r.mr.onstop = res; r.mr.stop(); });
+      r.stream.getTracks().forEach((t) => t.stop());
+      const ab = await new Blob(r.parts).arrayBuffer();
+      const AC = window.AudioContext || window.webkitAudioContext; const ctx = new AC();
+      const buf = await ctx.decodeAudioData(ab); try { ctx.close(); } catch (_) {}
+      takeBlob = encodeWav(buf.getChannelData(0), buf.sampleRate);
+    }
+    takeUrl = URL.createObjectURL(takeBlob);
+    status("Recorded. Press ▶ Listen. If you are happy, press Save.", "ok");
+  } catch (e) {
+    status("That did not record properly (" + e.message + "). Please press Record again.", "err");
+  }
+  buttons();
+}
+function play(url) {
+  if (player) { try { player.pause(); } catch (_) {} }
+  player = new Audio(url);
+  return player.play().catch((e) => toast("Could not play: " + e.message, true));
+}
+async function playServer(which) {
+  const it = item();
+  try {
+    const r = await fetch("api/audio?item=" + encodeURIComponent(it.id) + "&which=" + which + "&ts=" + Date.now(), { credentials: "same-origin", cache: "no-store" });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const url = URL.createObjectURL(await r.blob());
+    await play(url);
+  } catch (e) { toast("Could not play the recording: " + e.message, true); }
+}
+function blobToBase64(blob) {
+  return new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(String(fr.result).split(",")[1]); fr.onerror = rej; fr.readAsDataURL(blob); });
+}
+async function save() {
+  if (!takeBlob || busy || needName()) return;
+  busy = true; buttons(); status("Saving…");
+  try {
+    const it = item();
+    const data = await api("save", { itemId: it.id, speaker: speaker(), audioBase64: await blobToBase64(takeBlob), userAgent: navigator.userAgent });
+    dropTake(); setState(data.state);
+    status("Saved. Listen to the saved recording once more, then press ✓ Approve.", "ok");
+  } catch (e) { status("Could not save: " + e.message, "err"); }
+  busy = false; buttons();
+}
+async function approve() {
+  const it = item(); if (!it || !it.current || busy || needName()) return;
+  busy = true; buttons();
+  try {
+    const data = await api("approve", { itemId: it.id, revision: it.current.revision, speaker: speaker() });
+    setState(data.state); status("Approved. Thank you! Press Next for the next item.", "ok");
+  } catch (e) { status("Could not approve: " + e.message, "err"); }
+  busy = false; buttons();
+}
+async function sendCorrection() {
+  const it = item(); if (!it || needName()) return;
+  try {
+    const data = await api("correction", { itemId: it.id, speaker: speaker(), characters: $("c-han").value, romanisation: $("c-rom").value, english: $("c-eng").value, comment: $("c-comment").value });
+    setState(data.state); $("correct").open = true; toast("Thank you. Your suggestion was sent.");
+  } catch (e) { toast(e.message, true); }
+}
+$("btn-record").onclick = startRecording;
+$("btn-stop").onclick = stopRecording;
+$("btn-listen").onclick = () => { if (takeUrl) play(takeUrl); };
+$("btn-again").onclick = () => { dropTake(); startRecording(); };
+$("btn-save").onclick = save;
+$("btn-play-saved").onclick = () => playServer("current");
+$("btn-play-approved").onclick = () => playServer("approved");
+$("btn-approve").onclick = approve;
+$("btn-correct").onclick = sendCorrection;
+$("btn-prev").onclick = () => go(idx - 1);
+$("btn-next").onclick = () => go(idx + 1);
+$("btn-next-todo").onclick = () => {
+  const n = STATE.items.length;
+  for (let k = 1; k <= n; k++) { const j = (idx + k) % n; if (STATE.items[j].status === "todo") return go(j); }
+  toast("Everything has been recorded. Thank you!");
+};
+$("list").onclick = (e) => { const tr = e.target.closest("tr[data-i]"); if (tr) go(+tr.dataset.i); };
+$("filters").onclick = (e) => {
+  const b = e.target.closest("button[data-f]"); if (!b) return;
+  filter = b.dataset.f; [...$("filters").children].forEach((x) => x.classList.toggle("on", x === b)); renderList();
+};
+$("q-list").onclick = async (e) => {
+  const b = e.target.closest("button[data-q]"); if (!b || needName()) return;
+  const n = b.dataset.q;
+  try { const data = await api("correction", { itemId: "question:" + n, speaker: speaker(), comment: $("q" + n).value }); setState(data.state); $("questions").open = true; toast("Thank you. Your answer was sent."); }
+  catch (err) { toast(err.message, true); }
+};
+window.addEventListener("beforeunload", (e) => { if (takeBlob || recording) { e.preventDefault(); e.returnValue = ""; } });
+if (!speakerEl.value) $("how").open = true;
+load().then(() => { const j = STATE.items.findIndex((x) => x.status !== "approved"); if (j > 0) go(j); })
+  .catch((e) => toast("Could not load the recording list: " + e.message, true));
+</script>
+</body>
+</html>

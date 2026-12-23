@@ -1,0 +1,2820 @@
+{
+  "schema": "glon-seyip-recording-queue",
+  "version": 1,
+  "id": "seyip-lessons-01-03",
+  "title": "Seyip Lessons 1–3",
+  "source": "integrations/glon-languages-card-lessons/seyip/recording-list.csv (GL-LANG-SEYIP-02)",
+  "romanisationLabel": "Romanisation (1962 DLI course, proposed)",
+  "romanisationNote": "The romanisation is the 1962 U.S. Army (DLI) course's own spelling, shown as a proposal. It is not Jyutping.",
+  "listItems": 75,
+  "questions": [
+    "Which Seyip variety and town do you speak (for example Taicheng, Doumen, Sun Wui)?",
+    "該乃 / 嚀乃 / 乃乃 (this, that, which): the old course writes each with a mouth radical (口+該, 口+寧, 口+乃). Which characters, if any, would you write?",
+    "In the Lesson 3 answers the old course's characters print 有 (have) where its romanisation says mò (have not). We follow mò (冇). Is that right?",
+    "簿 (notebook) and 枱 (table): the old course prints 部 and 抬. Which do you use?",
+    "乜野 (what?): is this how you say it, or do you say something else?"
+  ],
+  "stats": {
+    "items": 74,
+    "merged": 1,
+    "words": 43,
+    "sentences": 31,
+    "replacesOldRecording": 18,
+    "flagged": 26,
+    "lexiconEntriesWithoutItem": []
+  },
+  "items": [
+    {
+      "id": "w-ts-morning",
+      "listNumbers": [
+        1
+      ],
+      "kinds": [
+        "word"
+      ],
+      "lessons": [
+        "Lesson 1"
+      ],
+      "characters": "早晨",
+      "romanisation": "to-sīn",
+      "english": "Good morning.",
+      "contexts": [
+        {
+          "no": 1,
+          "lesson": "Lesson 1",
+          "kind": "word",
+          "characters": "早晨",
+          "romanisation": "to-sīn",
+          "english": "Good morning.",
+          "file": "w-ts-morning.wav",
+          "existingAudio": "DLI clip ts-dli-l04-morning",
+          "note": "Fixed morning greeting; authentic DLI Lesson 4 recording."
+        }
+      ],
+      "flags": [],
+      "lexIds": [
+        "w:ts-morning",
+        "w:sent-morning"
+      ],
+      "existingAudio": [
+        "ts-dli-l04-morning"
+      ],
+      "replacesOldRecording": true,
+      "kind": "word"
+    },
+    {
+      "id": "w-ts-goodbye",
+      "listNumbers": [
+        2
+      ],
+      "kinds": [
+        "word"
+      ],
+      "lessons": [
+        "Lesson 1"
+      ],
+      "characters": "再見",
+      "romanisation": "toi-kièn",
+      "english": "Goodbye; see you again.",
+      "contexts": [
+        {
+          "no": 2,
+          "lesson": "Lesson 1",
+          "kind": "word",
+          "characters": "再見",
+          "romanisation": "toi-kièn",
+          "english": "Goodbye; see you again.",
+          "file": "w-ts-goodbye.wav",
+          "existingAudio": "DLI clip ts-dli-l04-goodbye",
+          "note": "Fixed farewell; authentic DLI Lesson 4 recording."
+        }
+      ],
+      "flags": [],
+      "lexIds": [
+        "w:ts-goodbye",
+        "w:sent-goodbye"
+      ],
+      "existingAudio": [
+        "ts-dli-l04-goodbye"
+      ],
+      "replacesOldRecording": true,
+      "kind": "word"
+    },
+    {
+      "id": "w-ts-good",
+      "listNumbers": [
+        3
+      ],
+      "kinds": [
+        "word"
+      ],
+      "lessons": [
+        "Lesson 1"
+      ],
+      "characters": "好",
+      "romanisation": "ho",
+      "english": "good; fine; all right; OK",
+      "contexts": [
+        {
+          "no": 3,
+          "lesson": "Lesson 1",
+          "kind": "word",
+          "characters": "好",
+          "romanisation": "ho",
+          "english": "good; fine; all right; OK",
+          "file": "w-ts-good.wav",
+          "existingAudio": "none",
+          "note": "Audio gap: no clean citation-form DLI recording; in 好咧嗎？ ho carries a question-raised rising contour and inside 好好/你好嗎 it is continuous with adjacent syllables. Native-speaker recording needed; pronunciation verified from DLI Lesson 5 vocabulary (ho)."
+        }
+      ],
+      "flags": [
+        {
+          "kind": "pronunciation",
+          "text": "There is no clear old recording of this on its own. Please say it by itself, as you would when teaching the word."
+        }
+      ],
+      "lexIds": [
+        "w:ts-good"
+      ],
+      "existingAudio": [],
+      "replacesOldRecording": false,
+      "kind": "word"
+    },
+    {
+      "id": "w-ts-good-good",
+      "listNumbers": [
+        4,
+        24
+      ],
+      "kinds": [
+        "word",
+        "sentence"
+      ],
+      "lessons": [
+        "Lesson 1"
+      ],
+      "characters": "好好",
+      "romanisation": "ho ho",
+      "english": "fine; good (reduplicated 好)",
+      "contexts": [
+        {
+          "no": 4,
+          "lesson": "Lesson 1",
+          "kind": "word",
+          "characters": "好好",
+          "romanisation": "ho ho",
+          "english": "fine; good (reduplicated 好)",
+          "file": "w-ts-good-good.wav",
+          "existingAudio": "DLI clip ts-dli-l05-fine",
+          "note": "Authentic DLI Lesson 5 standalone reply 好好 (ho ho)."
+        },
+        {
+          "no": 24,
+          "lesson": "Lesson 1",
+          "kind": "sentence",
+          "characters": "好好。",
+          "romanisation": "ho ho",
+          "english": "I am fine; good.",
+          "file": "w-sent-fine.wav",
+          "existingAudio": "DLI clip ts-dli-l05-fine",
+          "note": "Complete expression with authentic DLI recording; vocabulary-first preparation precedes this sentence."
+        }
+      ],
+      "flags": [],
+      "lexIds": [
+        "w:ts-good-good",
+        "w:sent-fine"
+      ],
+      "existingAudio": [
+        "ts-dli-l05-fine"
+      ],
+      "replacesOldRecording": true,
+      "kind": "word"
+    },
+    {
+      "id": "w-ts-la-ma",
+      "listNumbers": [
+        5
+      ],
+      "kinds": [
+        "word"
+      ],
+      "lessons": [
+        "Lesson 1"
+      ],
+      "characters": "咧嗎",
+      "romanisation": "la-mà",
+      "english": "final particle (as in 好咧嗎？)",
+      "contexts": [
+        {
+          "no": 5,
+          "lesson": "Lesson 1",
+          "kind": "word",
+          "characters": "咧嗎",
+          "romanisation": "la-mà",
+          "english": "final particle (as in 好咧嗎？)",
+          "file": "w-ts-la-ma.wav",
+          "existingAudio": "DLI clip ts-dli-l05-la-ma",
+          "note": "Sentence-derived authentic DLI Lesson 5 clip from the repeat-after-me line Ho la mà?, cut at the clear l boundary after ho."
+        }
+      ],
+      "flags": [],
+      "lexIds": [
+        "w:ts-la-ma"
+      ],
+      "existingAudio": [
+        "ts-dli-l05-la-ma"
+      ],
+      "replacesOldRecording": true,
+      "kind": "word"
+    },
+    {
+      "id": "w-ts-you",
+      "listNumbers": [
+        6
+      ],
+      "kinds": [
+        "word"
+      ],
+      "lessons": [
+        "Lesson 1"
+      ],
+      "characters": "你",
+      "romanisation": "nī (nei)",
+      "english": "you",
+      "contexts": [
+        {
+          "no": 6,
+          "lesson": "Lesson 1",
+          "kind": "word",
+          "characters": "你",
+          "romanisation": "nī (nei)",
+          "english": "you",
+          "file": "w-ts-you.wav",
+          "existingAudio": "DLI clip ts-dli-l05-you",
+          "note": "Sentence-derived authentic DLI Lesson 5 clip from 好好，你呢？ (first dialogue pass), low-level nī cut before the nasal onset of ne."
+        }
+      ],
+      "flags": [
+        {
+          "kind": "pronunciation",
+          "text": "The old course gives two pronunciations, nī and nei. Please say the one you use."
+        }
+      ],
+      "lexIds": [
+        "w:ts-you"
+      ],
+      "existingAudio": [
+        "ts-dli-l05-you"
+      ],
+      "replacesOldRecording": true,
+      "kind": "word"
+    },
+    {
+      "id": "w-ts-ne",
+      "listNumbers": [
+        7
+      ],
+      "kinds": [
+        "word"
+      ],
+      "lessons": [
+        "Lesson 1"
+      ],
+      "characters": "呢",
+      "romanisation": "ne",
+      "english": "final particle",
+      "contexts": [
+        {
+          "no": 7,
+          "lesson": "Lesson 1",
+          "kind": "word",
+          "characters": "呢",
+          "romanisation": "ne",
+          "english": "final particle",
+          "file": "w-ts-ne.wav",
+          "existingAudio": "DLI clip ts-dli-l05-ne",
+          "note": "Sentence-derived authentic DLI Lesson 5 clip from 好好，你呢？, starting at the nasal onset of ne after nī."
+        }
+      ],
+      "flags": [],
+      "lexIds": [
+        "w:ts-ne"
+      ],
+      "existingAudio": [
+        "ts-dli-l05-ne"
+      ],
+      "replacesOldRecording": true,
+      "kind": "word"
+    },
+    {
+      "id": "w-ts-ma",
+      "listNumbers": [
+        8
+      ],
+      "kinds": [
+        "word"
+      ],
+      "lessons": [
+        "Lesson 1"
+      ],
+      "characters": "嗎",
+      "romanisation": "mà",
+      "english": "final particle; question particle",
+      "contexts": [
+        {
+          "no": 8,
+          "lesson": "Lesson 1",
+          "kind": "word",
+          "characters": "嗎",
+          "romanisation": "mà",
+          "english": "final particle; question particle",
+          "file": "w-ts-ma.wav",
+          "existingAudio": "none",
+          "note": "Audio gap: no clean isolated model. Phrase-final and rises in DLI Lesson 5 好咧嗎？, but flat around 160 Hz in Lesson 6 你好嗎？; question intonation changes its realization and it is attached to the preceding syllable. Native-speaker recording needed; pronunciation verified from DLI Lesson 6 vocabulary (mà)."
+        }
+      ],
+      "flags": [
+        {
+          "kind": "pronunciation",
+          "text": "There is no clear old recording of this on its own. Please say it by itself, as you would when teaching the word."
+        }
+      ],
+      "lexIds": [
+        "w:ts-ma"
+      ],
+      "existingAudio": [],
+      "replacesOldRecording": false,
+      "kind": "word"
+    },
+    {
+      "id": "w-ts-i",
+      "listNumbers": [
+        9
+      ],
+      "kinds": [
+        "word"
+      ],
+      "lessons": [
+        "Lesson 1"
+      ],
+      "characters": "我",
+      "romanisation": "ngoi",
+      "english": "I; me",
+      "contexts": [
+        {
+          "no": 9,
+          "lesson": "Lesson 1",
+          "kind": "word",
+          "characters": "我",
+          "romanisation": "ngoi",
+          "english": "I; me",
+          "file": "w-ts-i.wav",
+          "existingAudio": "none",
+          "note": "Audio gap: no clean isolated model. In 我好好。 and 我好好，你呢？ the ngoi diphthong runs directly into following ho with no pause or low-energy boundary. Native-speaker recording needed; pronunciation verified from DLI Lesson 6 vocabulary (ngoi)."
+        }
+      ],
+      "flags": [
+        {
+          "kind": "pronunciation",
+          "text": "There is no clear old recording of this on its own. Please say it by itself, as you would when teaching the word."
+        }
+      ],
+      "lexIds": [
+        "w:ts-i"
+      ],
+      "existingAudio": [],
+      "replacesOldRecording": false,
+      "kind": "word"
+    },
+    {
+      "id": "w-ts-m",
+      "listNumbers": [
+        10
+      ],
+      "kinds": [
+        "word"
+      ],
+      "lessons": [
+        "Lesson 1"
+      ],
+      "characters": "唔",
+      "romanisation": "m",
+      "english": "not; cannot; negative prefix",
+      "contexts": [
+        {
+          "no": 10,
+          "lesson": "Lesson 1",
+          "kind": "word",
+          "characters": "唔",
+          "romanisation": "m",
+          "english": "not; cannot; negative prefix",
+          "file": "w-ts-m.wav",
+          "existingAudio": "none",
+          "note": "Audio gap: no clean isolated model. Bound syllabic nasal attached to the next syllable (m-soi, m-kol, m-haaí), with context-dependent pitch (~111 Hz in m-soi vs ~137 Hz in m-kol) and no independent release. Native-speaker recording needed; pronunciation verified from DLI Lesson 5 vocabulary (m)."
+        }
+      ],
+      "flags": [
+        {
+          "kind": "pronunciation",
+          "text": "There is no clear old recording of this on its own. Please say it by itself, as you would when teaching the word."
+        }
+      ],
+      "lexIds": [
+        "w:ts-m"
+      ],
+      "existingAudio": [],
+      "replacesOldRecording": false,
+      "kind": "word"
+    },
+    {
+      "id": "w-ts-m-soi",
+      "listNumbers": [
+        11
+      ],
+      "kinds": [
+        "word"
+      ],
+      "lessons": [
+        "Lesson 1"
+      ],
+      "characters": "唔使",
+      "romanisation": "m-soi",
+      "english": "need not; it is unnecessary",
+      "contexts": [
+        {
+          "no": 11,
+          "lesson": "Lesson 1",
+          "kind": "word",
+          "characters": "唔使",
+          "romanisation": "m-soi",
+          "english": "need not; it is unnecessary",
+          "file": "w-ts-m-soi.wav",
+          "existingAudio": "DLI clip ts-dli-l06-m-soi",
+          "note": "Sentence-derived authentic DLI Lesson 6 clip from M-soi M-kol. (first listening pass), cut after the complete oi offglide before the following m-kol."
+        }
+      ],
+      "flags": [],
+      "lexIds": [
+        "w:ts-m-soi"
+      ],
+      "existingAudio": [
+        "ts-dli-l06-m-soi"
+      ],
+      "replacesOldRecording": true,
+      "kind": "word"
+    },
+    {
+      "id": "w-ts-thank-you",
+      "listNumbers": [
+        12
+      ],
+      "kinds": [
+        "word"
+      ],
+      "lessons": [
+        "Lesson 1"
+      ],
+      "characters": "唔該",
+      "romanisation": "m-kol",
+      "english": "thank you; excuse me; much obliged",
+      "contexts": [
+        {
+          "no": 12,
+          "lesson": "Lesson 1",
+          "kind": "word",
+          "characters": "唔該",
+          "romanisation": "m-kol",
+          "english": "thank you; excuse me; much obliged",
+          "file": "w-ts-thank-you.wav",
+          "existingAudio": "DLI clip ts-dli-l06-thank-you",
+          "note": "Authentic DLI Lesson 6 dialogue 10 recording (corrected from printed dialogue; one m-kol)."
+        }
+      ],
+      "flags": [],
+      "lexIds": [
+        "w:ts-thank-you"
+      ],
+      "existingAudio": [
+        "ts-dli-l06-thank-you"
+      ],
+      "replacesOldRecording": true,
+      "kind": "word"
+    },
+    {
+      "id": "w-ts-this-piece",
+      "listNumbers": [
+        13
+      ],
+      "kinds": [
+        "word"
+      ],
+      "lessons": [
+        "Lesson 1"
+      ],
+      "characters": "該枝",
+      "romanisation": "kw'oï chī",
+      "english": "this piece; this (with classifier chī for stick-like objects)",
+      "contexts": [
+        {
+          "no": 13,
+          "lesson": "Lesson 1",
+          "kind": "word",
+          "characters": "該枝",
+          "romanisation": "kw'oï chī",
+          "english": "this piece; this (with classifier chī for stick-like objects)",
+          "file": "w-ts-this-piece.wav",
+          "existingAudio": "DLI clip ts-dli-l05-this-piece",
+          "note": "Sentence-derived authentic DLI Lesson 5 clip from the repeat-after-me dialogue 7 answer (kw'oï chī before m-haaí), cut after the clear kw'oï gap and at the chī-to-nasal boundary."
+        }
+      ],
+      "flags": [],
+      "lexIds": [
+        "w:ts-this-piece"
+      ],
+      "existingAudio": [
+        "ts-dli-l05-this-piece"
+      ],
+      "replacesOldRecording": true,
+      "kind": "word"
+    },
+    {
+      "id": "w-ts-is",
+      "listNumbers": [
+        14
+      ],
+      "kinds": [
+        "word"
+      ],
+      "lessons": [
+        "Lesson 1"
+      ],
+      "characters": "係",
+      "romanisation": "haaí",
+      "english": "is; are; am",
+      "contexts": [
+        {
+          "no": 14,
+          "lesson": "Lesson 1",
+          "kind": "word",
+          "characters": "係",
+          "romanisation": "haaí",
+          "english": "is; are; am",
+          "file": "w-ts-is.wav",
+          "existingAudio": "DLI clip ts-dli-l05-is",
+          "note": "Sentence-derived authentic DLI Lesson 5 clip from the repeat-after-me dialogue 2 answer Haaí, kw'oï chī haaí foon-pit., isolated by silence and the comma pause."
+        }
+      ],
+      "flags": [],
+      "lexIds": [
+        "w:ts-is"
+      ],
+      "existingAudio": [
+        "ts-dli-l05-is"
+      ],
+      "replacesOldRecording": true,
+      "kind": "word"
+    },
+    {
+      "id": "w-ts-is-it",
+      "listNumbers": [
+        15
+      ],
+      "kinds": [
+        "word"
+      ],
+      "lessons": [
+        "Lesson 1"
+      ],
+      "characters": "係唔係",
+      "romanisation": "haaí m-haaí",
+      "english": "be or not be; is it? (A-唔-A question)",
+      "contexts": [
+        {
+          "no": 15,
+          "lesson": "Lesson 1",
+          "kind": "word",
+          "characters": "係唔係",
+          "romanisation": "haaí m-haaí",
+          "english": "be or not be; is it? (A-唔-A question)",
+          "file": "w-ts-is-it.wav",
+          "existingAudio": "none",
+          "note": "Audio gap: no reliable isolated model. In the DLI Lesson 5 A-唔-A question the first haaí falls (~133–154 Hz) while the second haaí is raised (~184–195 Hz) and the chunk is attached to surrounding syllables. Native-speaker recording needed; form verified from DLI Lesson 5 printed dialogue (haaí m-haaí)."
+        }
+      ],
+      "flags": [
+        {
+          "kind": "pronunciation",
+          "text": "There is no clear old recording of this on its own. Please say it by itself, as you would when teaching the word."
+        }
+      ],
+      "lexIds": [
+        "w:ts-is-it"
+      ],
+      "existingAudio": [],
+      "replacesOldRecording": false,
+      "kind": "word"
+    },
+    {
+      "id": "w-ts-chalk",
+      "listNumbers": [
+        16
+      ],
+      "kinds": [
+        "word"
+      ],
+      "lessons": [
+        "Lesson 1"
+      ],
+      "characters": "粉筆",
+      "romanisation": "foon-pit",
+      "english": "chalk",
+      "contexts": [
+        {
+          "no": 16,
+          "lesson": "Lesson 1",
+          "kind": "word",
+          "characters": "粉筆",
+          "romanisation": "foon-pit",
+          "english": "chalk",
+          "file": "w-ts-chalk.wav",
+          "existingAudio": "DLI clip ts-dli-l05-chalk",
+          "note": "Sentence-derived authentic DLI Lesson 5 clip from the repeat-after-me dialogue 2 answer, starting in the clear valley after haaí and wrapping complete foon-pit."
+        }
+      ],
+      "flags": [],
+      "lexIds": [
+        "w:ts-chalk"
+      ],
+      "existingAudio": [
+        "ts-dli-l05-chalk"
+      ],
+      "replacesOldRecording": true,
+      "kind": "word"
+    },
+    {
+      "id": "w-sent-how-l5",
+      "listNumbers": [
+        17
+      ],
+      "kinds": [
+        "sentence"
+      ],
+      "lessons": [
+        "Lesson 1"
+      ],
+      "characters": "好咧嗎？",
+      "romanisation": "ho la-ma?",
+      "english": "How are you? / Are you well?",
+      "contexts": [
+        {
+          "no": 17,
+          "lesson": "Lesson 1",
+          "kind": "sentence",
+          "characters": "好咧嗎？",
+          "romanisation": "ho la-ma?",
+          "english": "How are you? / Are you well?",
+          "file": "w-sent-how-l5.wav",
+          "existingAudio": "DLI clip ts-dli-l05-how-are-you",
+          "note": "Complete expression with authentic DLI recording; vocabulary-first preparation precedes this sentence."
+        }
+      ],
+      "flags": [],
+      "lexIds": [
+        "w:sent-how-l5"
+      ],
+      "existingAudio": [
+        "ts-dli-l05-how-are-you"
+      ],
+      "replacesOldRecording": true,
+      "kind": "sentence"
+    },
+    {
+      "id": "w-sent-fine-you",
+      "listNumbers": [
+        18
+      ],
+      "kinds": [
+        "sentence"
+      ],
+      "lessons": [
+        "Lesson 1"
+      ],
+      "characters": "好好，你呢？",
+      "romanisation": "ho ho, ni ne?",
+      "english": "I am fine; and you?",
+      "contexts": [
+        {
+          "no": 18,
+          "lesson": "Lesson 1",
+          "kind": "sentence",
+          "characters": "好好，你呢？",
+          "romanisation": "ho ho, ni ne?",
+          "english": "I am fine; and you?",
+          "file": "w-sent-fine-you.wav",
+          "existingAudio": "DLI clip ts-dli-l05-fine-and-you",
+          "note": "Complete expression with authentic DLI recording; vocabulary-first preparation precedes this sentence."
+        }
+      ],
+      "flags": [],
+      "lexIds": [
+        "w:sent-fine-you"
+      ],
+      "existingAudio": [
+        "ts-dli-l05-fine-and-you"
+      ],
+      "replacesOldRecording": true,
+      "kind": "sentence"
+    },
+    {
+      "id": "w-sent-how-l6",
+      "listNumbers": [
+        19
+      ],
+      "kinds": [
+        "sentence"
+      ],
+      "lessons": [
+        "Lesson 1"
+      ],
+      "characters": "你好嗎？",
+      "romanisation": "ni ho ma?",
+      "english": "How are you?",
+      "contexts": [
+        {
+          "no": 19,
+          "lesson": "Lesson 1",
+          "kind": "sentence",
+          "characters": "你好嗎？",
+          "romanisation": "ni ho ma?",
+          "english": "How are you?",
+          "file": "w-sent-how-l6.wav",
+          "existingAudio": "DLI clip ts-dli-l06-how-are-you",
+          "note": "Complete expression with authentic DLI recording; vocabulary-first preparation precedes this sentence."
+        }
+      ],
+      "flags": [],
+      "lexIds": [
+        "w:sent-how-l6"
+      ],
+      "existingAudio": [
+        "ts-dli-l06-how-are-you"
+      ],
+      "replacesOldRecording": true,
+      "kind": "sentence"
+    },
+    {
+      "id": "w-sent-im-fine",
+      "listNumbers": [
+        20
+      ],
+      "kinds": [
+        "sentence"
+      ],
+      "lessons": [
+        "Lesson 1"
+      ],
+      "characters": "我好好。",
+      "romanisation": "ngoi ho ho",
+      "english": "I am fine.",
+      "contexts": [
+        {
+          "no": 20,
+          "lesson": "Lesson 1",
+          "kind": "sentence",
+          "characters": "我好好。",
+          "romanisation": "ngoi ho ho",
+          "english": "I am fine.",
+          "file": "w-sent-im-fine.wav",
+          "existingAudio": "DLI clip ts-dli-l06-im-fine",
+          "note": "Complete expression with authentic DLI recording; vocabulary-first preparation precedes this sentence."
+        }
+      ],
+      "flags": [],
+      "lexIds": [
+        "w:sent-im-fine"
+      ],
+      "existingAudio": [
+        "ts-dli-l06-im-fine"
+      ],
+      "replacesOldRecording": true,
+      "kind": "sentence"
+    },
+    {
+      "id": "w-sent-welcome",
+      "listNumbers": [
+        21
+      ],
+      "kinds": [
+        "sentence"
+      ],
+      "lessons": [
+        "Lesson 1"
+      ],
+      "characters": "唔使唔該",
+      "romanisation": "m-soi m-kol",
+      "english": "You're welcome; there is no need for thanks.",
+      "contexts": [
+        {
+          "no": 21,
+          "lesson": "Lesson 1",
+          "kind": "sentence",
+          "characters": "唔使唔該",
+          "romanisation": "m-soi m-kol",
+          "english": "You're welcome; there is no need for thanks.",
+          "file": "w-sent-welcome.wav",
+          "existingAudio": "DLI clip ts-dli-l06-youre-welcome",
+          "note": "Complete expression with authentic DLI recording; vocabulary-first preparation precedes this sentence."
+        }
+      ],
+      "flags": [],
+      "lexIds": [
+        "w:sent-welcome"
+      ],
+      "existingAudio": [
+        "ts-dli-l06-youre-welcome"
+      ],
+      "replacesOldRecording": true,
+      "kind": "sentence"
+    },
+    {
+      "id": "w-sent-chalk-q",
+      "listNumbers": [
+        22
+      ],
+      "kinds": [
+        "sentence"
+      ],
+      "lessons": [
+        "Lesson 1"
+      ],
+      "characters": "該枝係唔係粉筆？",
+      "romanisation": "kw'oï chī haaí m-haaí foon-pit?",
+      "english": "Is this chalk?",
+      "contexts": [
+        {
+          "no": 22,
+          "lesson": "Lesson 1",
+          "kind": "sentence",
+          "characters": "該枝係唔係粉筆？",
+          "romanisation": "kw'oï chī haaí m-haaí foon-pit?",
+          "english": "Is this chalk?",
+          "file": "w-sent-chalk-q.wav",
+          "existingAudio": "DLI clip ts-dli-l05-chalk-question",
+          "note": "Complete expression with authentic DLI recording; vocabulary-first preparation precedes this sentence."
+        }
+      ],
+      "flags": [],
+      "lexIds": [
+        "w:sent-chalk-q"
+      ],
+      "existingAudio": [
+        "ts-dli-l05-chalk-question"
+      ],
+      "replacesOldRecording": true,
+      "kind": "sentence"
+    },
+    {
+      "id": "w-sent-chalk-a",
+      "listNumbers": [
+        23
+      ],
+      "kinds": [
+        "sentence"
+      ],
+      "lessons": [
+        "Lesson 1"
+      ],
+      "characters": "係，該枝係粉筆。",
+      "romanisation": "haaí, kw'oï chī haaí foon-pit.",
+      "english": "Yes, this is chalk.",
+      "contexts": [
+        {
+          "no": 23,
+          "lesson": "Lesson 1",
+          "kind": "sentence",
+          "characters": "係，該枝係粉筆。",
+          "romanisation": "haaí, kw'oï chī haaí foon-pit.",
+          "english": "Yes, this is chalk.",
+          "file": "w-sent-chalk-a.wav",
+          "existingAudio": "DLI clip ts-dli-l05-chalk-answer",
+          "note": "Complete expression with authentic DLI recording; vocabulary-first preparation precedes this sentence."
+        }
+      ],
+      "flags": [],
+      "lexIds": [
+        "w:sent-chalk-a"
+      ],
+      "existingAudio": [
+        "ts-dli-l05-chalk-answer"
+      ],
+      "replacesOldRecording": true,
+      "kind": "sentence"
+    },
+    {
+      "id": "w-ts-this",
+      "listNumbers": [
+        25
+      ],
+      "kinds": [
+        "word"
+      ],
+      "lessons": [
+        "Lesson 2"
+      ],
+      "characters": "該乃",
+      "romanisation": "kw'oï-naai",
+      "english": "this; these",
+      "contexts": [
+        {
+          "no": 25,
+          "lesson": "Lesson 2",
+          "kind": "word",
+          "characters": "該乃",
+          "romanisation": "kw'oï-naai",
+          "english": "this; these",
+          "file": "w-ts-this.wav",
+          "existingAudio": "none",
+          "note": "DLI Lesson 4 vocabulary 2. The DLI text writes both syllables with a mouth radical (口+該, 口+乃); shown here without it. Characters provisional. Native recording pending."
+        }
+      ],
+      "flags": [
+        {
+          "kind": "characters",
+          "text": "The characters are a guess: the 1962 course prints them differently. Please tell us which characters you would write."
+        }
+      ],
+      "lexIds": [
+        "w:ts-this"
+      ],
+      "existingAudio": [],
+      "replacesOldRecording": false,
+      "kind": "word"
+    },
+    {
+      "id": "w-ts-that",
+      "listNumbers": [
+        26
+      ],
+      "kinds": [
+        "word"
+      ],
+      "lessons": [
+        "Lesson 2"
+      ],
+      "characters": "嚀乃",
+      "romanisation": "nìng-naai",
+      "english": "that; those",
+      "contexts": [
+        {
+          "no": 26,
+          "lesson": "Lesson 2",
+          "kind": "word",
+          "characters": "嚀乃",
+          "romanisation": "nìng-naai",
+          "english": "that; those",
+          "file": "w-ts-that.wav",
+          "existingAudio": "none",
+          "note": "DLI Lesson 4 vocabulary 5 (嚀 = 口+寧; the second syllable is printed 口+乃). Characters provisional. Native recording pending."
+        }
+      ],
+      "flags": [
+        {
+          "kind": "characters",
+          "text": "The characters are a guess: the 1962 course prints them differently. Please tell us which characters you would write."
+        }
+      ],
+      "lexIds": [
+        "w:ts-that"
+      ],
+      "existingAudio": [],
+      "replacesOldRecording": false,
+      "kind": "word"
+    },
+    {
+      "id": "w-ts-which",
+      "listNumbers": [
+        27
+      ],
+      "kinds": [
+        "word"
+      ],
+      "lessons": [
+        "Lesson 2"
+      ],
+      "characters": "乃乃",
+      "romanisation": "naaì-naai",
+      "english": "which?",
+      "contexts": [
+        {
+          "no": 27,
+          "lesson": "Lesson 2",
+          "kind": "word",
+          "characters": "乃乃",
+          "romanisation": "naaì-naai",
+          "english": "which?",
+          "file": "w-ts-which.wav",
+          "existingAudio": "none",
+          "note": "DLI Lesson 4 vocabulary 6 ('which? every'); the second syllable is printed 口+乃. Characters provisional. Native recording pending."
+        }
+      ],
+      "flags": [
+        {
+          "kind": "characters",
+          "text": "The characters are a guess: the 1962 course prints them differently. Please tell us which characters you would write."
+        }
+      ],
+      "lexIds": [
+        "w:ts-which"
+      ],
+      "existingAudio": [],
+      "replacesOldRecording": false,
+      "kind": "word"
+    },
+    {
+      "id": "w-ts-what",
+      "listNumbers": [
+        28
+      ],
+      "kinds": [
+        "word"
+      ],
+      "lessons": [
+        "Lesson 2"
+      ],
+      "characters": "乜野",
+      "romanisation": "mot-yé",
+      "english": "what?",
+      "contexts": [
+        {
+          "no": 28,
+          "lesson": "Lesson 2",
+          "kind": "word",
+          "characters": "乜野",
+          "romanisation": "mot-yé",
+          "english": "what?",
+          "file": "w-ts-what.wav",
+          "existingAudio": "none",
+          "note": "DLI Lesson 4 oral material (vocabulary 4 lists mot alone). Tone of the second syllable unconfirmed. Native recording pending."
+        }
+      ],
+      "flags": [
+        {
+          "kind": "pronunciation",
+          "text": "The tone is not confirmed. Please say it the way you normally would."
+        },
+        {
+          "kind": "wording",
+          "text": "Is this how you say 'what?', or do you say something else?"
+        }
+      ],
+      "lexIds": [
+        "w:ts-what"
+      ],
+      "existingAudio": [],
+      "replacesOldRecording": false,
+      "kind": "word"
+    },
+    {
+      "id": "w-ts-book",
+      "listNumbers": [
+        29
+      ],
+      "kinds": [
+        "word"
+      ],
+      "lessons": [
+        "Lesson 2"
+      ],
+      "characters": "書",
+      "romanisation": "sì",
+      "english": "book",
+      "contexts": [
+        {
+          "no": 29,
+          "lesson": "Lesson 2",
+          "kind": "word",
+          "characters": "書",
+          "romanisation": "sì",
+          "english": "book",
+          "file": "w-ts-book.wav",
+          "existingAudio": "none",
+          "note": "DLI Lesson 4 vocabulary 10. Native recording pending."
+        }
+      ],
+      "flags": [],
+      "lexIds": [
+        "w:ts-book"
+      ],
+      "existingAudio": [],
+      "replacesOldRecording": false,
+      "kind": "word"
+    },
+    {
+      "id": "w-ts-pen",
+      "listNumbers": [
+        30
+      ],
+      "kinds": [
+        "word"
+      ],
+      "lessons": [
+        "Lesson 2"
+      ],
+      "characters": "筆",
+      "romanisation": "pit",
+      "english": "pen",
+      "contexts": [
+        {
+          "no": 30,
+          "lesson": "Lesson 2",
+          "kind": "word",
+          "characters": "筆",
+          "romanisation": "pit",
+          "english": "pen",
+          "file": "w-ts-pen.wav",
+          "existingAudio": "none",
+          "note": "DLI Lesson 4 vocabulary 11. Native recording pending."
+        }
+      ],
+      "flags": [],
+      "lexIds": [
+        "w:ts-pen"
+      ],
+      "existingAudio": [],
+      "replacesOldRecording": false,
+      "kind": "word"
+    },
+    {
+      "id": "w-ts-notebook",
+      "listNumbers": [
+        31
+      ],
+      "kinds": [
+        "word"
+      ],
+      "lessons": [
+        "Lesson 2"
+      ],
+      "characters": "簿",
+      "romanisation": "poô*",
+      "english": "notebook; exercise book",
+      "contexts": [
+        {
+          "no": 31,
+          "lesson": "Lesson 2",
+          "kind": "word",
+          "characters": "簿",
+          "romanisation": "poô*",
+          "english": "notebook; exercise book",
+          "file": "w-ts-notebook.wav",
+          "existingAudio": "none",
+          "note": "DLI Lesson 4 vocabulary 12; the DLI text prints 部. Character provisional. Native recording pending."
+        }
+      ],
+      "flags": [
+        {
+          "kind": "characters",
+          "text": "The characters are a guess: the 1962 course prints them differently. Please tell us which characters you would write."
+        },
+        {
+          "kind": "pronunciation",
+          "text": "The old course marks this word with * (possibly a changed tone). Please say it the way you normally would."
+        }
+      ],
+      "lexIds": [
+        "w:ts-notebook"
+      ],
+      "existingAudio": [],
+      "replacesOldRecording": false,
+      "kind": "word"
+    },
+    {
+      "id": "w-ts-chair",
+      "listNumbers": [
+        32
+      ],
+      "kinds": [
+        "word"
+      ],
+      "lessons": [
+        "Lesson 2"
+      ],
+      "characters": "椅",
+      "romanisation": "ì",
+      "english": "chair",
+      "contexts": [
+        {
+          "no": 32,
+          "lesson": "Lesson 2",
+          "kind": "word",
+          "characters": "椅",
+          "romanisation": "ì",
+          "english": "chair",
+          "file": "w-ts-chair.wav",
+          "existingAudio": "none",
+          "note": "DLI Lesson 4 vocabulary 13. Native recording pending."
+        }
+      ],
+      "flags": [],
+      "lexIds": [
+        "w:ts-chair"
+      ],
+      "existingAudio": [],
+      "replacesOldRecording": false,
+      "kind": "word"
+    },
+    {
+      "id": "w-ts-paper",
+      "listNumbers": [
+        33
+      ],
+      "kinds": [
+        "word"
+      ],
+      "lessons": [
+        "Lesson 2"
+      ],
+      "characters": "紙",
+      "romanisation": "chi",
+      "english": "paper",
+      "contexts": [
+        {
+          "no": 33,
+          "lesson": "Lesson 2",
+          "kind": "word",
+          "characters": "紙",
+          "romanisation": "chi",
+          "english": "paper",
+          "file": "w-ts-paper.wav",
+          "existingAudio": "none",
+          "note": "DLI Lesson 4 vocabulary 14. Native recording pending."
+        }
+      ],
+      "flags": [],
+      "lexIds": [
+        "w:ts-paper"
+      ],
+      "existingAudio": [],
+      "replacesOldRecording": false,
+      "kind": "word"
+    },
+    {
+      "id": "w-ts-table",
+      "listNumbers": [
+        34
+      ],
+      "kinds": [
+        "word"
+      ],
+      "lessons": [
+        "Lesson 2"
+      ],
+      "characters": "枱",
+      "romanisation": "hoì*",
+      "english": "table; desk",
+      "contexts": [
+        {
+          "no": 34,
+          "lesson": "Lesson 2",
+          "kind": "word",
+          "characters": "枱",
+          "romanisation": "hoì*",
+          "english": "table; desk",
+          "file": "w-ts-table.wav",
+          "existingAudio": "none",
+          "note": "DLI Lesson 4 vocabulary 15; the DLI text prints 抬. Character provisional. Native recording pending."
+        }
+      ],
+      "flags": [
+        {
+          "kind": "characters",
+          "text": "The characters are a guess: the 1962 course prints them differently. Please tell us which characters you would write."
+        },
+        {
+          "kind": "pronunciation",
+          "text": "The old course marks this word with * (possibly a changed tone). Please say it the way you normally would."
+        }
+      ],
+      "lexIds": [
+        "w:ts-table"
+      ],
+      "existingAudio": [],
+      "replacesOldRecording": false,
+      "kind": "word"
+    },
+    {
+      "id": "w-ts-magazine",
+      "listNumbers": [
+        35
+      ],
+      "kinds": [
+        "word"
+      ],
+      "lessons": [
+        "Lesson 2"
+      ],
+      "characters": "畫報",
+      "romanisation": "wâ-pô*",
+      "english": "magazine",
+      "contexts": [
+        {
+          "no": 35,
+          "lesson": "Lesson 2",
+          "kind": "word",
+          "characters": "畫報",
+          "romanisation": "wâ-pô*",
+          "english": "magazine",
+          "file": "w-ts-magazine.wav",
+          "existingAudio": "none",
+          "note": "DLI Lesson 4 vocabulary 16. Native recording pending."
+        }
+      ],
+      "flags": [
+        {
+          "kind": "pronunciation",
+          "text": "The old course marks this word with * (possibly a changed tone). Please say it the way you normally would."
+        }
+      ],
+      "lexIds": [
+        "w:ts-magazine"
+      ],
+      "existingAudio": [],
+      "replacesOldRecording": false,
+      "kind": "word"
+    },
+    {
+      "id": "w-ts-tomorrow",
+      "listNumbers": [
+        36
+      ],
+      "kinds": [
+        "word"
+      ],
+      "lessons": [
+        "Lesson 2"
+      ],
+      "characters": "聽早",
+      "romanisation": "hìng-to",
+      "english": "tomorrow",
+      "contexts": [
+        {
+          "no": 36,
+          "lesson": "Lesson 2",
+          "kind": "word",
+          "characters": "聽早",
+          "romanisation": "hìng-to",
+          "english": "tomorrow",
+          "file": "w-ts-tomorrow.wav",
+          "existingAudio": "none",
+          "note": "DLI Lesson 5 vocabulary 15. Native recording pending."
+        }
+      ],
+      "flags": [],
+      "lexIds": [
+        "w:ts-tomorrow"
+      ],
+      "existingAudio": [],
+      "replacesOldRecording": false,
+      "kind": "word"
+    },
+    {
+      "id": "w-ts-see",
+      "listNumbers": [
+        37
+      ],
+      "kinds": [
+        "word"
+      ],
+      "lessons": [
+        "Lesson 2"
+      ],
+      "characters": "見",
+      "romanisation": "kièn",
+      "english": "to see",
+      "contexts": [
+        {
+          "no": 37,
+          "lesson": "Lesson 2",
+          "kind": "word",
+          "characters": "見",
+          "romanisation": "kièn",
+          "english": "to see",
+          "file": "w-ts-see.wav",
+          "existingAudio": "none",
+          "note": "DLI Lesson 5 vocabulary 16 (variant kìng). Native recording pending."
+        }
+      ],
+      "flags": [
+        {
+          "kind": "pronunciation",
+          "text": "The old course gives two pronunciations, kièn and kìng. Please say the one you use."
+        }
+      ],
+      "lexIds": [
+        "w:ts-see"
+      ],
+      "existingAudio": [],
+      "replacesOldRecording": false,
+      "kind": "word"
+    },
+    {
+      "id": "s-ts02-01",
+      "listNumbers": [
+        38
+      ],
+      "kinds": [
+        "sentence"
+      ],
+      "lessons": [
+        "Lesson 2"
+      ],
+      "characters": "該乃係乜野？",
+      "romanisation": "kw'oï-naai haaí mot-yé?",
+      "english": "What is this?",
+      "contexts": [
+        {
+          "no": 38,
+          "lesson": "Lesson 2",
+          "kind": "sentence",
+          "characters": "該乃係乜野？",
+          "romanisation": "kw'oï-naai haaí mot-yé?",
+          "english": "What is this?",
+          "file": "s-ts02-01.wav",
+          "existingAudio": "none",
+          "note": "DLI Lesson 4 oral material 2. Native recording pending."
+        }
+      ],
+      "flags": [],
+      "lexIds": [
+        "s:ts02-01"
+      ],
+      "existingAudio": [],
+      "replacesOldRecording": false,
+      "kind": "sentence"
+    },
+    {
+      "id": "s-ts02-02",
+      "listNumbers": [
+        39
+      ],
+      "kinds": [
+        "sentence"
+      ],
+      "lessons": [
+        "Lesson 2"
+      ],
+      "characters": "該乃係書。",
+      "romanisation": "kw'oï-naai haaí sì.",
+      "english": "This is a book.",
+      "contexts": [
+        {
+          "no": 39,
+          "lesson": "Lesson 2",
+          "kind": "sentence",
+          "characters": "該乃係書。",
+          "romanisation": "kw'oï-naai haaí sì.",
+          "english": "This is a book.",
+          "file": "s-ts02-02.wav",
+          "existingAudio": "none",
+          "note": "DLI Lesson 4 oral material 2. Native recording pending."
+        }
+      ],
+      "flags": [],
+      "lexIds": [
+        "s:ts02-02"
+      ],
+      "existingAudio": [],
+      "replacesOldRecording": false,
+      "kind": "sentence"
+    },
+    {
+      "id": "s-ts02-03",
+      "listNumbers": [
+        40
+      ],
+      "kinds": [
+        "sentence"
+      ],
+      "lessons": [
+        "Lesson 2"
+      ],
+      "characters": "嚀乃係乜野？",
+      "romanisation": "nìng-naai haaí mot-yé?",
+      "english": "What is that?",
+      "contexts": [
+        {
+          "no": 40,
+          "lesson": "Lesson 2",
+          "kind": "sentence",
+          "characters": "嚀乃係乜野？",
+          "romanisation": "nìng-naai haaí mot-yé?",
+          "english": "What is that?",
+          "file": "s-ts02-03.wav",
+          "existingAudio": "none",
+          "note": "DLI Lesson 4 oral material 3. Native recording pending."
+        }
+      ],
+      "flags": [],
+      "lexIds": [
+        "s:ts02-03"
+      ],
+      "existingAudio": [],
+      "replacesOldRecording": false,
+      "kind": "sentence"
+    },
+    {
+      "id": "s-ts02-04",
+      "listNumbers": [
+        41
+      ],
+      "kinds": [
+        "sentence"
+      ],
+      "lessons": [
+        "Lesson 2"
+      ],
+      "characters": "嚀乃係筆。",
+      "romanisation": "nìng-naai haaí pit.",
+      "english": "That is a pen.",
+      "contexts": [
+        {
+          "no": 41,
+          "lesson": "Lesson 2",
+          "kind": "sentence",
+          "characters": "嚀乃係筆。",
+          "romanisation": "nìng-naai haaí pit.",
+          "english": "That is a pen.",
+          "file": "s-ts02-04.wav",
+          "existingAudio": "none",
+          "note": "DLI Lesson 4 oral material 3. Native recording pending."
+        }
+      ],
+      "flags": [],
+      "lexIds": [
+        "s:ts02-04"
+      ],
+      "existingAudio": [],
+      "replacesOldRecording": false,
+      "kind": "sentence"
+    },
+    {
+      "id": "s-ts02-05",
+      "listNumbers": [
+        42
+      ],
+      "kinds": [
+        "sentence"
+      ],
+      "lessons": [
+        "Lesson 2"
+      ],
+      "characters": "乃乃係紙？",
+      "romanisation": "naaì-naai haaí chi?",
+      "english": "Which one is the paper?",
+      "contexts": [
+        {
+          "no": 42,
+          "lesson": "Lesson 2",
+          "kind": "sentence",
+          "characters": "乃乃係紙？",
+          "romanisation": "naaì-naai haaí chi?",
+          "english": "Which one is the paper?",
+          "file": "s-ts02-05.wav",
+          "existingAudio": "none",
+          "note": "DLI Lesson 4 oral material 6. Native recording pending."
+        }
+      ],
+      "flags": [],
+      "lexIds": [
+        "s:ts02-05"
+      ],
+      "existingAudio": [],
+      "replacesOldRecording": false,
+      "kind": "sentence"
+    },
+    {
+      "id": "s-ts02-06",
+      "listNumbers": [
+        43
+      ],
+      "kinds": [
+        "sentence"
+      ],
+      "lessons": [
+        "Lesson 2"
+      ],
+      "characters": "嚀乃係紙。",
+      "romanisation": "nìng-naai haaí chi.",
+      "english": "That one is the paper.",
+      "contexts": [
+        {
+          "no": 43,
+          "lesson": "Lesson 2",
+          "kind": "sentence",
+          "characters": "嚀乃係紙。",
+          "romanisation": "nìng-naai haaí chi.",
+          "english": "That one is the paper.",
+          "file": "s-ts02-06.wav",
+          "existingAudio": "none",
+          "note": "DLI Lesson 4 oral material 6. Native recording pending."
+        }
+      ],
+      "flags": [],
+      "lexIds": [
+        "s:ts02-06"
+      ],
+      "existingAudio": [],
+      "replacesOldRecording": false,
+      "kind": "sentence"
+    },
+    {
+      "id": "s-ts02-07",
+      "listNumbers": [
+        44
+      ],
+      "kinds": [
+        "sentence"
+      ],
+      "lessons": [
+        "Lesson 2"
+      ],
+      "characters": "聽早見。",
+      "romanisation": "hìng-to kièn.",
+      "english": "See you tomorrow.",
+      "contexts": [
+        {
+          "no": 44,
+          "lesson": "Lesson 2",
+          "kind": "sentence",
+          "characters": "聽早見。",
+          "romanisation": "hìng-to kièn.",
+          "english": "See you tomorrow.",
+          "file": "s-ts02-07.wav",
+          "existingAudio": "none",
+          "note": "DLI Lesson 5 oral material 10. Native recording pending."
+        }
+      ],
+      "flags": [],
+      "lexIds": [
+        "s:ts02-07"
+      ],
+      "existingAudio": [],
+      "replacesOldRecording": false,
+      "kind": "sentence"
+    },
+    {
+      "id": "s-ts02-08",
+      "listNumbers": [
+        45
+      ],
+      "kinds": [
+        "sentence"
+      ],
+      "lessons": [
+        "Lesson 2"
+      ],
+      "characters": "該乃係椅。",
+      "romanisation": "kw'oï-naai haaí ì.",
+      "english": "This is a chair.",
+      "contexts": [
+        {
+          "no": 45,
+          "lesson": "Lesson 2",
+          "kind": "sentence",
+          "characters": "該乃係椅。",
+          "romanisation": "kw'oï-naai haaí ì.",
+          "english": "This is a chair.",
+          "file": "s-ts02-08.wav",
+          "existingAudio": "none",
+          "note": "DLI Lesson 4 oral material 5. Native recording pending."
+        }
+      ],
+      "flags": [],
+      "lexIds": [
+        "s:ts02-08"
+      ],
+      "existingAudio": [],
+      "replacesOldRecording": false,
+      "kind": "sentence"
+    },
+    {
+      "id": "s-ts02-09",
+      "listNumbers": [
+        46
+      ],
+      "kinds": [
+        "sentence"
+      ],
+      "lessons": [
+        "Lesson 2"
+      ],
+      "characters": "嚀乃係簿。",
+      "romanisation": "nìng-naai haaí poô*.",
+      "english": "That is a notebook.",
+      "contexts": [
+        {
+          "no": 46,
+          "lesson": "Lesson 2",
+          "kind": "sentence",
+          "characters": "嚀乃係簿。",
+          "romanisation": "nìng-naai haaí poô*.",
+          "english": "That is a notebook.",
+          "file": "s-ts02-09.wav",
+          "existingAudio": "none",
+          "note": "DLI Lesson 4 oral material 4. Native recording pending."
+        }
+      ],
+      "flags": [
+        {
+          "kind": "pronunciation",
+          "text": "The old course marks this word with * (possibly a changed tone). Please say it the way you normally would."
+        }
+      ],
+      "lexIds": [
+        "s:ts02-09"
+      ],
+      "existingAudio": [],
+      "replacesOldRecording": false,
+      "kind": "sentence"
+    },
+    {
+      "id": "s-ts02-10",
+      "listNumbers": [
+        47
+      ],
+      "kinds": [
+        "sentence"
+      ],
+      "lessons": [
+        "Lesson 2"
+      ],
+      "characters": "乃乃係枱？",
+      "romanisation": "naaì-naai haaí hoì*?",
+      "english": "Which one is the table?",
+      "contexts": [
+        {
+          "no": 47,
+          "lesson": "Lesson 2",
+          "kind": "sentence",
+          "characters": "乃乃係枱？",
+          "romanisation": "naaì-naai haaí hoì*?",
+          "english": "Which one is the table?",
+          "file": "s-ts02-10.wav",
+          "existingAudio": "none",
+          "note": "DLI Lesson 4 oral material 7. Native recording pending."
+        }
+      ],
+      "flags": [
+        {
+          "kind": "pronunciation",
+          "text": "The old course marks this word with * (possibly a changed tone). Please say it the way you normally would."
+        }
+      ],
+      "lexIds": [
+        "s:ts02-10"
+      ],
+      "existingAudio": [],
+      "replacesOldRecording": false,
+      "kind": "sentence"
+    },
+    {
+      "id": "s-ts02-11",
+      "listNumbers": [
+        48
+      ],
+      "kinds": [
+        "sentence"
+      ],
+      "lessons": [
+        "Lesson 2"
+      ],
+      "characters": "該乃係枱。",
+      "romanisation": "kw'oï-naai haaí hoì*.",
+      "english": "This is the table.",
+      "contexts": [
+        {
+          "no": 48,
+          "lesson": "Lesson 2",
+          "kind": "sentence",
+          "characters": "該乃係枱。",
+          "romanisation": "kw'oï-naai haaí hoì*.",
+          "english": "This is the table.",
+          "file": "s-ts02-11.wav",
+          "existingAudio": "none",
+          "note": "DLI Lesson 4 oral material 7. Native recording pending."
+        }
+      ],
+      "flags": [
+        {
+          "kind": "pronunciation",
+          "text": "The old course marks this word with * (possibly a changed tone). Please say it the way you normally would."
+        }
+      ],
+      "lexIds": [
+        "s:ts02-11"
+      ],
+      "existingAudio": [],
+      "replacesOldRecording": false,
+      "kind": "sentence"
+    },
+    {
+      "id": "s-ts02-12",
+      "listNumbers": [
+        49
+      ],
+      "kinds": [
+        "sentence"
+      ],
+      "lessons": [
+        "Lesson 2"
+      ],
+      "characters": "該乃係畫報。",
+      "romanisation": "kw'oï-naai haaí wâ-pô*.",
+      "english": "This is a magazine.",
+      "contexts": [
+        {
+          "no": 49,
+          "lesson": "Lesson 2",
+          "kind": "sentence",
+          "characters": "該乃係畫報。",
+          "romanisation": "kw'oï-naai haaí wâ-pô*.",
+          "english": "This is a magazine.",
+          "file": "s-ts02-12.wav",
+          "existingAudio": "none",
+          "note": "Adapted from DLI Lesson 4 oral material 9 (plural there); the singular is not in the DLI text. Native recording pending."
+        }
+      ],
+      "flags": [
+        {
+          "kind": "wording",
+          "text": "This sentence was adapted from the old course. Is this how you would say it?"
+        },
+        {
+          "kind": "pronunciation",
+          "text": "The old course marks this word with * (possibly a changed tone). Please say it the way you normally would."
+        }
+      ],
+      "lexIds": [
+        "s:ts02-12"
+      ],
+      "existingAudio": [],
+      "replacesOldRecording": false,
+      "kind": "sentence"
+    },
+    {
+      "id": "w-ts-this-room",
+      "listNumbers": [
+        50
+      ],
+      "kinds": [
+        "word"
+      ],
+      "lessons": [
+        "Lesson 3"
+      ],
+      "characters": "該一間",
+      "romanisation": "kw'oï yit-kaàn",
+      "english": "this one (a building or room)",
+      "contexts": [
+        {
+          "no": 50,
+          "lesson": "Lesson 3",
+          "kind": "word",
+          "characters": "該一間",
+          "romanisation": "kw'oï yit-kaàn",
+          "english": "this one (a building or room)",
+          "file": "w-ts-this-room.wav",
+          "existingAudio": "none",
+          "note": "DLI Lesson 6 oral material; 間 kaàn is the measure word for buildings and rooms (vocabulary 3). Native recording pending."
+        }
+      ],
+      "flags": [],
+      "lexIds": [
+        "w:ts-this-room"
+      ],
+      "existingAudio": [],
+      "replacesOldRecording": false,
+      "kind": "word"
+    },
+    {
+      "id": "w-ts-that-room",
+      "listNumbers": [
+        51
+      ],
+      "kinds": [
+        "word"
+      ],
+      "lessons": [
+        "Lesson 3"
+      ],
+      "characters": "嚀一間",
+      "romanisation": "nìng yit-kaàn",
+      "english": "that one (a building or room)",
+      "contexts": [
+        {
+          "no": 51,
+          "lesson": "Lesson 3",
+          "kind": "word",
+          "characters": "嚀一間",
+          "romanisation": "nìng yit-kaàn",
+          "english": "that one (a building or room)",
+          "file": "w-ts-that-room.wav",
+          "existingAudio": "none",
+          "note": "DLI Lesson 6 oral material. Native recording pending."
+        }
+      ],
+      "flags": [],
+      "lexIds": [
+        "w:ts-that-room"
+      ],
+      "existingAudio": [],
+      "replacesOldRecording": false,
+      "kind": "word"
+    },
+    {
+      "id": "w-ts-school",
+      "listNumbers": [
+        52
+      ],
+      "kinds": [
+        "word"
+      ],
+      "lessons": [
+        "Lesson 3"
+      ],
+      "characters": "學校",
+      "romanisation": "hôk-haaû",
+      "english": "school",
+      "contexts": [
+        {
+          "no": 52,
+          "lesson": "Lesson 3",
+          "kind": "word",
+          "characters": "學校",
+          "romanisation": "hôk-haaû",
+          "english": "school",
+          "file": "w-ts-school.wav",
+          "existingAudio": "none",
+          "note": "DLI Lesson 6 vocabulary 4. Native recording pending."
+        }
+      ],
+      "flags": [],
+      "lexIds": [
+        "w:ts-school"
+      ],
+      "existingAudio": [],
+      "replacesOldRecording": false,
+      "kind": "word"
+    },
+    {
+      "id": "w-ts-classroom",
+      "listNumbers": [
+        53
+      ],
+      "kinds": [
+        "word"
+      ],
+      "lessons": [
+        "Lesson 3"
+      ],
+      "characters": "班房",
+      "romanisation": "paàn-fòng*",
+      "english": "classroom",
+      "contexts": [
+        {
+          "no": 53,
+          "lesson": "Lesson 3",
+          "kind": "word",
+          "characters": "班房",
+          "romanisation": "paàn-fòng*",
+          "english": "classroom",
+          "file": "w-ts-classroom.wav",
+          "existingAudio": "none",
+          "note": "DLI Lesson 6 vocabulary 5. Native recording pending."
+        }
+      ],
+      "flags": [
+        {
+          "kind": "pronunciation",
+          "text": "The old course marks this word with * (possibly a changed tone). Please say it the way you normally would."
+        }
+      ],
+      "lexIds": [
+        "w:ts-classroom"
+      ],
+      "existingAudio": [],
+      "replacesOldRecording": false,
+      "kind": "word"
+    },
+    {
+      "id": "w-ts-teacher",
+      "listNumbers": [
+        54
+      ],
+      "kinds": [
+        "word"
+      ],
+      "lessons": [
+        "Lesson 3"
+      ],
+      "characters": "先生",
+      "romanisation": "lhìng-saàng",
+      "english": "teacher; Mr.; sir",
+      "contexts": [
+        {
+          "no": 54,
+          "lesson": "Lesson 3",
+          "kind": "word",
+          "characters": "先生",
+          "romanisation": "lhìng-saàng",
+          "english": "teacher; Mr.; sir",
+          "file": "w-ts-teacher.wav",
+          "existingAudio": "none",
+          "note": "DLI Lesson 6 vocabulary 6. Native recording pending."
+        }
+      ],
+      "flags": [],
+      "lexIds": [
+        "w:ts-teacher"
+      ],
+      "existingAudio": [],
+      "replacesOldRecording": false,
+      "kind": "word"
+    },
+    {
+      "id": "w-ts-student",
+      "listNumbers": [
+        55
+      ],
+      "kinds": [
+        "word"
+      ],
+      "lessons": [
+        "Lesson 3"
+      ],
+      "characters": "學生",
+      "romanisation": "hôk-saàng",
+      "english": "student",
+      "contexts": [
+        {
+          "no": 55,
+          "lesson": "Lesson 3",
+          "kind": "word",
+          "characters": "學生",
+          "romanisation": "hôk-saàng",
+          "english": "student",
+          "file": "w-ts-student.wav",
+          "existingAudio": "none",
+          "note": "DLI Lesson 6 vocabulary 7. Native recording pending."
+        }
+      ],
+      "flags": [],
+      "lexIds": [
+        "w:ts-student"
+      ],
+      "existingAudio": [],
+      "replacesOldRecording": false,
+      "kind": "word"
+    },
+    {
+      "id": "w-ts-blackboard",
+      "listNumbers": [
+        56
+      ],
+      "kinds": [
+        "word"
+      ],
+      "lessons": [
+        "Lesson 3"
+      ],
+      "characters": "黑板",
+      "romanisation": "haak-paan",
+      "english": "blackboard",
+      "contexts": [
+        {
+          "no": 56,
+          "lesson": "Lesson 3",
+          "kind": "word",
+          "characters": "黑板",
+          "romanisation": "haak-paan",
+          "english": "blackboard",
+          "file": "w-ts-blackboard.wav",
+          "existingAudio": "none",
+          "note": "DLI Lesson 6 vocabulary 8. Native recording pending."
+        }
+      ],
+      "flags": [],
+      "lexIds": [
+        "w:ts-blackboard"
+      ],
+      "existingAudio": [],
+      "replacesOldRecording": false,
+      "kind": "word"
+    },
+    {
+      "id": "w-ts-house",
+      "listNumbers": [
+        57
+      ],
+      "kinds": [
+        "word"
+      ],
+      "lessons": [
+        "Lesson 3"
+      ],
+      "characters": "屋",
+      "romanisation": "uk",
+      "english": "house; home",
+      "contexts": [
+        {
+          "no": 57,
+          "lesson": "Lesson 3",
+          "kind": "word",
+          "characters": "屋",
+          "romanisation": "uk",
+          "english": "house; home",
+          "file": "w-ts-house.wav",
+          "existingAudio": "none",
+          "note": "DLI Lesson 6 vocabulary 11. Native recording pending."
+        }
+      ],
+      "flags": [],
+      "lexIds": [
+        "w:ts-house"
+      ],
+      "existingAudio": [],
+      "replacesOldRecording": false,
+      "kind": "word"
+    },
+    {
+      "id": "w-ts-window",
+      "listNumbers": [
+        58
+      ],
+      "kinds": [
+        "word"
+      ],
+      "lessons": [
+        "Lesson 3"
+      ],
+      "characters": "窗",
+      "romanisation": "t'òng",
+      "english": "window",
+      "contexts": [
+        {
+          "no": 58,
+          "lesson": "Lesson 3",
+          "kind": "word",
+          "characters": "窗",
+          "romanisation": "t'òng",
+          "english": "window",
+          "file": "w-ts-window.wav",
+          "existingAudio": "none",
+          "note": "DLI Lesson 6 vocabulary 10. Native recording pending."
+        }
+      ],
+      "flags": [],
+      "lexIds": [
+        "w:ts-window"
+      ],
+      "existingAudio": [],
+      "replacesOldRecording": false,
+      "kind": "word"
+    },
+    {
+      "id": "w-ts-door",
+      "listNumbers": [
+        59
+      ],
+      "kinds": [
+        "word"
+      ],
+      "lessons": [
+        "Lesson 3"
+      ],
+      "characters": "門",
+      "romanisation": "mòn",
+      "english": "door",
+      "contexts": [
+        {
+          "no": 59,
+          "lesson": "Lesson 3",
+          "kind": "word",
+          "characters": "門",
+          "romanisation": "mòn",
+          "english": "door",
+          "file": "w-ts-door.wav",
+          "existingAudio": "none",
+          "note": "DLI Lesson 6 vocabulary 12. Native recording pending."
+        }
+      ],
+      "flags": [],
+      "lexIds": [
+        "w:ts-door"
+      ],
+      "existingAudio": [],
+      "replacesOldRecording": false,
+      "kind": "word"
+    },
+    {
+      "id": "w-ts-have",
+      "listNumbers": [
+        60
+      ],
+      "kinds": [
+        "word"
+      ],
+      "lessons": [
+        "Lesson 3"
+      ],
+      "characters": "有",
+      "romanisation": "yiû",
+      "english": "to have; there is",
+      "contexts": [
+        {
+          "no": 60,
+          "lesson": "Lesson 3",
+          "kind": "word",
+          "characters": "有",
+          "romanisation": "yiû",
+          "english": "to have; there is",
+          "file": "w-ts-have.wav",
+          "existingAudio": "none",
+          "note": "DLI Lesson 6 vocabulary 13. Native recording pending."
+        }
+      ],
+      "flags": [],
+      "lexIds": [
+        "w:ts-have"
+      ],
+      "existingAudio": [],
+      "replacesOldRecording": false,
+      "kind": "word"
+    },
+    {
+      "id": "w-ts-have-not",
+      "listNumbers": [
+        61
+      ],
+      "kinds": [
+        "word"
+      ],
+      "lessons": [
+        "Lesson 3"
+      ],
+      "characters": "冇",
+      "romanisation": "mò",
+      "english": "to have not; there isn't",
+      "contexts": [
+        {
+          "no": 61,
+          "lesson": "Lesson 3",
+          "kind": "word",
+          "characters": "冇",
+          "romanisation": "mò",
+          "english": "to have not; there isn't",
+          "file": "w-ts-have-not.wav",
+          "existingAudio": "none",
+          "note": "DLI Lesson 6 vocabulary 14. Native recording pending."
+        }
+      ],
+      "flags": [],
+      "lexIds": [
+        "w:ts-have-not"
+      ],
+      "existingAudio": [],
+      "replacesOldRecording": false,
+      "kind": "word"
+    },
+    {
+      "id": "w-ts-have-or-not",
+      "listNumbers": [
+        62
+      ],
+      "kinds": [
+        "word"
+      ],
+      "lessons": [
+        "Lesson 3"
+      ],
+      "characters": "有冇",
+      "romanisation": "yiû-mò",
+      "english": "have or not? (yes-or-no question)",
+      "contexts": [
+        {
+          "no": 62,
+          "lesson": "Lesson 3",
+          "kind": "word",
+          "characters": "有冇",
+          "romanisation": "yiû-mò",
+          "english": "have or not? (yes-or-no question)",
+          "file": "w-ts-have-or-not.wav",
+          "existingAudio": "none",
+          "note": "DLI Lesson 6 oral material 4 (yiû-mò). Native recording pending."
+        }
+      ],
+      "flags": [],
+      "lexIds": [
+        "w:ts-have-or-not"
+      ],
+      "existingAudio": [],
+      "replacesOldRecording": false,
+      "kind": "word"
+    },
+    {
+      "id": "w-ts-a",
+      "listNumbers": [
+        63
+      ],
+      "kinds": [
+        "word"
+      ],
+      "lessons": [
+        "Lesson 3"
+      ],
+      "characters": "呀",
+      "romanisation": "à",
+      "english": "final particle (soft question)",
+      "contexts": [
+        {
+          "no": 63,
+          "lesson": "Lesson 3",
+          "kind": "word",
+          "characters": "呀",
+          "romanisation": "à",
+          "english": "final particle (soft question)",
+          "file": "w-ts-a.wav",
+          "existingAudio": "none",
+          "note": "DLI Lesson 6 vocabulary 17. Native recording pending."
+        }
+      ],
+      "flags": [],
+      "lexIds": [
+        "w:ts-a"
+      ],
+      "existingAudio": [],
+      "replacesOldRecording": false,
+      "kind": "word"
+    },
+    {
+      "id": "s-ts03-13",
+      "listNumbers": [
+        64
+      ],
+      "kinds": [
+        "sentence"
+      ],
+      "lessons": [
+        "Lesson 3"
+      ],
+      "characters": "該一間係唔係學校？",
+      "romanisation": "kw'oï yit-kaàn haaí m-haaí hôk-haaû?",
+      "english": "Is this one a school?",
+      "contexts": [
+        {
+          "no": 64,
+          "lesson": "Lesson 3",
+          "kind": "sentence",
+          "characters": "該一間係唔係學校？",
+          "romanisation": "kw'oï yit-kaàn haaí m-haaí hôk-haaû?",
+          "english": "Is this one a school?",
+          "file": "s-ts03-13.wav",
+          "existingAudio": "none",
+          "note": "DLI Lesson 6 oral material 2. Native recording pending."
+        }
+      ],
+      "flags": [],
+      "lexIds": [
+        "s:ts03-13"
+      ],
+      "existingAudio": [],
+      "replacesOldRecording": false,
+      "kind": "sentence"
+    },
+    {
+      "id": "s-ts03-14",
+      "listNumbers": [
+        65
+      ],
+      "kinds": [
+        "sentence"
+      ],
+      "lessons": [
+        "Lesson 3"
+      ],
+      "characters": "係，該一間係學校。",
+      "romanisation": "haaí, kw'oï yit-kaàn haaí hôk-haaû.",
+      "english": "Yes, this one is a school.",
+      "contexts": [
+        {
+          "no": 65,
+          "lesson": "Lesson 3",
+          "kind": "sentence",
+          "characters": "係，該一間係學校。",
+          "romanisation": "haaí, kw'oï yit-kaàn haaí hôk-haaû.",
+          "english": "Yes, this one is a school.",
+          "file": "s-ts03-14.wav",
+          "existingAudio": "none",
+          "note": "DLI Lesson 6 oral material 2. Native recording pending."
+        }
+      ],
+      "flags": [],
+      "lexIds": [
+        "s:ts03-14"
+      ],
+      "existingAudio": [],
+      "replacesOldRecording": false,
+      "kind": "sentence"
+    },
+    {
+      "id": "s-ts03-15",
+      "listNumbers": [
+        66
+      ],
+      "kinds": [
+        "sentence"
+      ],
+      "lessons": [
+        "Lesson 3"
+      ],
+      "characters": "嚀一間學校有冇班房呀？",
+      "romanisation": "nìng yit-kaàn hôk-haaû yiû mò paàn-fòng* à?",
+      "english": "Does that school have classrooms?",
+      "contexts": [
+        {
+          "no": 66,
+          "lesson": "Lesson 3",
+          "kind": "sentence",
+          "characters": "嚀一間學校有冇班房呀？",
+          "romanisation": "nìng yit-kaàn hôk-haaû yiû mò paàn-fòng* à?",
+          "english": "Does that school have classrooms?",
+          "file": "s-ts03-15.wav",
+          "existingAudio": "none",
+          "note": "DLI Lesson 6 oral material 3. Native recording pending."
+        }
+      ],
+      "flags": [
+        {
+          "kind": "pronunciation",
+          "text": "The old course marks this word with * (possibly a changed tone). Please say it the way you normally would."
+        }
+      ],
+      "lexIds": [
+        "s:ts03-15"
+      ],
+      "existingAudio": [],
+      "replacesOldRecording": false,
+      "kind": "sentence"
+    },
+    {
+      "id": "s-ts03-16",
+      "listNumbers": [
+        67
+      ],
+      "kinds": [
+        "sentence"
+      ],
+      "lessons": [
+        "Lesson 3"
+      ],
+      "characters": "有，嚀一間學校有班房。",
+      "romanisation": "yiû, nìng yit-kaàn hôk-haaû yiû paàn-fòng*.",
+      "english": "Yes, that school has classrooms.",
+      "contexts": [
+        {
+          "no": 67,
+          "lesson": "Lesson 3",
+          "kind": "sentence",
+          "characters": "有，嚀一間學校有班房。",
+          "romanisation": "yiû, nìng yit-kaàn hôk-haaû yiû paàn-fòng*.",
+          "english": "Yes, that school has classrooms.",
+          "file": "s-ts03-16.wav",
+          "existingAudio": "none",
+          "note": "DLI Lesson 6 oral material 3. Native recording pending."
+        }
+      ],
+      "flags": [
+        {
+          "kind": "pronunciation",
+          "text": "The old course marks this word with * (possibly a changed tone). Please say it the way you normally would."
+        }
+      ],
+      "lexIds": [
+        "s:ts03-16"
+      ],
+      "existingAudio": [],
+      "replacesOldRecording": false,
+      "kind": "sentence"
+    },
+    {
+      "id": "s-ts03-17",
+      "listNumbers": [
+        68
+      ],
+      "kinds": [
+        "sentence"
+      ],
+      "lessons": [
+        "Lesson 3"
+      ],
+      "characters": "該一間班房有冇先生呀？",
+      "romanisation": "kw'oï yit-kaàn paàn-fòng* yiû-mò lhìng-saàng à?",
+      "english": "Is there a teacher in this classroom?",
+      "contexts": [
+        {
+          "no": 68,
+          "lesson": "Lesson 3",
+          "kind": "sentence",
+          "characters": "該一間班房有冇先生呀？",
+          "romanisation": "kw'oï yit-kaàn paàn-fòng* yiû-mò lhìng-saàng à?",
+          "english": "Is there a teacher in this classroom?",
+          "file": "s-ts03-17.wav",
+          "existingAudio": "none",
+          "note": "DLI Lesson 6 oral material 4. Native recording pending."
+        }
+      ],
+      "flags": [
+        {
+          "kind": "pronunciation",
+          "text": "The old course marks this word with * (possibly a changed tone). Please say it the way you normally would."
+        }
+      ],
+      "lexIds": [
+        "s:ts03-17"
+      ],
+      "existingAudio": [],
+      "replacesOldRecording": false,
+      "kind": "sentence"
+    },
+    {
+      "id": "s-ts03-18",
+      "listNumbers": [
+        69
+      ],
+      "kinds": [
+        "sentence"
+      ],
+      "lessons": [
+        "Lesson 3"
+      ],
+      "characters": "冇，嚀一間班房冇先生。",
+      "romanisation": "mò, nìng yit-kaàn paàn-fòng* mò lhìng-saàng.",
+      "english": "No, that classroom has no teacher.",
+      "contexts": [
+        {
+          "no": 69,
+          "lesson": "Lesson 3",
+          "kind": "sentence",
+          "characters": "冇，嚀一間班房冇先生。",
+          "romanisation": "mò, nìng yit-kaàn paàn-fòng* mò lhìng-saàng.",
+          "english": "No, that classroom has no teacher.",
+          "file": "s-ts03-18.wav",
+          "existingAudio": "none",
+          "note": "DLI Lesson 6 oral material 4. The romanised text answers mò (no); the character text appears to print 有 — follow the romanisation; confirm with the native speaker. Native recording pending."
+        }
+      ],
+      "flags": [
+        {
+          "kind": "characters",
+          "text": "The old course prints 有 (have) here but its pronunciation says mò (have not). We wrote 冇. Is that right?"
+        },
+        {
+          "kind": "pronunciation",
+          "text": "The old course marks this word with * (possibly a changed tone). Please say it the way you normally would."
+        }
+      ],
+      "lexIds": [
+        "s:ts03-18"
+      ],
+      "existingAudio": [],
+      "replacesOldRecording": false,
+      "kind": "sentence"
+    },
+    {
+      "id": "s-ts03-19",
+      "listNumbers": [
+        70
+      ],
+      "kinds": [
+        "sentence"
+      ],
+      "lessons": [
+        "Lesson 3"
+      ],
+      "characters": "嚀一間屋有門嗎？",
+      "romanisation": "nìng yit-kaàn uk yiû mòn mà?",
+      "english": "Does that house have a door?",
+      "contexts": [
+        {
+          "no": 70,
+          "lesson": "Lesson 3",
+          "kind": "sentence",
+          "characters": "嚀一間屋有門嗎？",
+          "romanisation": "nìng yit-kaàn uk yiû mòn mà?",
+          "english": "Does that house have a door?",
+          "file": "s-ts03-19.wav",
+          "existingAudio": "none",
+          "note": "DLI Lesson 6 oral material 9. Native recording pending."
+        }
+      ],
+      "flags": [],
+      "lexIds": [
+        "s:ts03-19"
+      ],
+      "existingAudio": [],
+      "replacesOldRecording": false,
+      "kind": "sentence"
+    },
+    {
+      "id": "s-ts03-20",
+      "listNumbers": [
+        71
+      ],
+      "kinds": [
+        "sentence"
+      ],
+      "lessons": [
+        "Lesson 3"
+      ],
+      "characters": "有，該一間屋有門。",
+      "romanisation": "yiû, kw'oï yit-kaàn uk yiû mòn.",
+      "english": "Yes, this house has a door.",
+      "contexts": [
+        {
+          "no": 71,
+          "lesson": "Lesson 3",
+          "kind": "sentence",
+          "characters": "有，該一間屋有門。",
+          "romanisation": "yiû, kw'oï yit-kaàn uk yiû mòn.",
+          "english": "Yes, this house has a door.",
+          "file": "s-ts03-20.wav",
+          "existingAudio": "none",
+          "note": "DLI Lesson 6 oral material 9. Native recording pending."
+        }
+      ],
+      "flags": [],
+      "lexIds": [
+        "s:ts03-20"
+      ],
+      "existingAudio": [],
+      "replacesOldRecording": false,
+      "kind": "sentence"
+    },
+    {
+      "id": "s-ts03-21",
+      "listNumbers": [
+        72
+      ],
+      "kinds": [
+        "sentence"
+      ],
+      "lessons": [
+        "Lesson 3"
+      ],
+      "characters": "嚀一間班房有冇黑板呢？",
+      "romanisation": "nìng yit-kaàn paàn-fòng* yiû-mò haak-paan ne?",
+      "english": "Does that classroom have a blackboard?",
+      "contexts": [
+        {
+          "no": 72,
+          "lesson": "Lesson 3",
+          "kind": "sentence",
+          "characters": "嚀一間班房有冇黑板呢？",
+          "romanisation": "nìng yit-kaàn paàn-fòng* yiû-mò haak-paan ne?",
+          "english": "Does that classroom have a blackboard?",
+          "file": "s-ts03-21.wav",
+          "existingAudio": "none",
+          "note": "DLI Lesson 6 oral material 5. Native recording pending."
+        }
+      ],
+      "flags": [
+        {
+          "kind": "pronunciation",
+          "text": "The old course marks this word with * (possibly a changed tone). Please say it the way you normally would."
+        }
+      ],
+      "lexIds": [
+        "s:ts03-21"
+      ],
+      "existingAudio": [],
+      "replacesOldRecording": false,
+      "kind": "sentence"
+    },
+    {
+      "id": "s-ts03-22",
+      "listNumbers": [
+        73
+      ],
+      "kinds": [
+        "sentence"
+      ],
+      "lessons": [
+        "Lesson 3"
+      ],
+      "characters": "有，該一間班房有黑板。",
+      "romanisation": "yiû, kw'oï yit-kaàn paàn-fòng* yiû haak-paan.",
+      "english": "Yes, this classroom has a blackboard.",
+      "contexts": [
+        {
+          "no": 73,
+          "lesson": "Lesson 3",
+          "kind": "sentence",
+          "characters": "有，該一間班房有黑板。",
+          "romanisation": "yiû, kw'oï yit-kaàn paàn-fòng* yiû haak-paan.",
+          "english": "Yes, this classroom has a blackboard.",
+          "file": "s-ts03-22.wav",
+          "existingAudio": "none",
+          "note": "DLI Lesson 6 oral material 5. Native recording pending."
+        }
+      ],
+      "flags": [
+        {
+          "kind": "pronunciation",
+          "text": "The old course marks this word with * (possibly a changed tone). Please say it the way you normally would."
+        }
+      ],
+      "lexIds": [
+        "s:ts03-22"
+      ],
+      "existingAudio": [],
+      "replacesOldRecording": false,
+      "kind": "sentence"
+    },
+    {
+      "id": "s-ts03-23",
+      "listNumbers": [
+        74
+      ],
+      "kinds": [
+        "sentence"
+      ],
+      "lessons": [
+        "Lesson 3"
+      ],
+      "characters": "該一間屋有窗嗎？",
+      "romanisation": "kw'oï yit-kaàn uk yiû t'òng mà?",
+      "english": "Does this house have windows?",
+      "contexts": [
+        {
+          "no": 74,
+          "lesson": "Lesson 3",
+          "kind": "sentence",
+          "characters": "該一間屋有窗嗎？",
+          "romanisation": "kw'oï yit-kaàn uk yiû t'òng mà?",
+          "english": "Does this house have windows?",
+          "file": "s-ts03-23.wav",
+          "existingAudio": "none",
+          "note": "DLI Lesson 6 oral material 8. Native recording pending."
+        }
+      ],
+      "flags": [],
+      "lexIds": [
+        "s:ts03-23"
+      ],
+      "existingAudio": [],
+      "replacesOldRecording": false,
+      "kind": "sentence"
+    },
+    {
+      "id": "s-ts03-24",
+      "listNumbers": [
+        75
+      ],
+      "kinds": [
+        "sentence"
+      ],
+      "lessons": [
+        "Lesson 3"
+      ],
+      "characters": "冇，嚀一間屋冇窗。",
+      "romanisation": "mò, nìng yit-kaàn uk mò t'òng.",
+      "english": "No, that house has no windows.",
+      "contexts": [
+        {
+          "no": 75,
+          "lesson": "Lesson 3",
+          "kind": "sentence",
+          "characters": "冇，嚀一間屋冇窗。",
+          "romanisation": "mò, nìng yit-kaàn uk mò t'òng.",
+          "english": "No, that house has no windows.",
+          "file": "s-ts03-24.wav",
+          "existingAudio": "none",
+          "note": "DLI Lesson 6 oral material 8. Native recording pending."
+        }
+      ],
+      "flags": [
+        {
+          "kind": "characters",
+          "text": "The old course prints 有 (have) here but its pronunciation says mò (have not). We wrote 冇. Is that right?"
+        }
+      ],
+      "lexIds": [
+        "s:ts03-24"
+      ],
+      "existingAudio": [],
+      "replacesOldRecording": false,
+      "kind": "sentence"
+    }
+  ]
+}

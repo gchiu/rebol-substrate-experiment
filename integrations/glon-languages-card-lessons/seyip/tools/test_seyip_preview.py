@@ -5,7 +5,7 @@ Serve the built preview (the player runs in preview.html, an iframe of the\nstud
   <base>/experimental/vocabulary-01/taishanese-01/
 then run, with a Python that has Playwright and Chromium:
 
-  test_seyip_preview.py <base-url> <web-dir> [--private-audio]
+  test_seyip_preview.py <base-url> <web-dir> [--private-audio] [--mobile]
 
 For every card of every lesson in student/curriculum.json it opens the direct
 card URL in one headless Chromium page (sequentially) and checks:
@@ -15,9 +15,13 @@ card URL in one headless Chromium page (sequentially) and checks:
     entry, and "Replay all" plays inline MP3 narration;
   - with --private-audio, the Play button of the first DLI-backed card
     plays an inline WAV clip.
+With --mobile the walk runs at phone size (390 x 844) and also checks that no
+card scrolls sideways. A password-protected preview: set GLON_PREVIEW_USER and
+GLON_PREVIEW_PASSWORD_FILE (a file holding only the password).
 Prints one summary line per lesson and SEYIP_PREVIEW_OK when everything passes.
 """
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -48,13 +52,17 @@ def player(page):
 def main() -> int:
     base, web = sys.argv[1].rstrip("/"), Path(sys.argv[2])
     private = "--private-audio" in sys.argv
+    mobile = "--mobile" in sys.argv
+    user, pfile = os.environ.get("GLON_PREVIEW_USER"), os.environ.get("GLON_PREVIEW_PASSWORD_FILE")
+    auth = {"username": user, "password": Path(pfile).read_text().strip()} if user and pfile else None
     root = base + "/experimental/vocabulary-01/taishanese-01/student/"
     cur = json.loads((web / "student" / "curriculum.json").read_text(encoding="utf-8"))
     lessons = [l for u in cur["units"] for l in u["lessons"]]
     failures = []
     with sync_playwright() as p:
         browser = p.chromium.launch()
-        ctx = browser.new_context(viewport={"width": 1100, "height": 900})
+        ctx = browser.new_context(viewport={"width": 390, "height": 844} if mobile else {"width": 1100, "height": 900},
+                                  http_credentials=auth, is_mobile=mobile, has_touch=mobile)
         ctx.add_init_script(HOOK)
         page = ctx.new_page()
         errors = []
@@ -79,6 +87,10 @@ def main() -> int:
                 m = re.search(r"Card (\d+) of (\d+)", text)
                 if not m or int(m.group(1)) != n or int(m.group(2)) != total:
                     failures.append(f"{lid} card {n}: counter {m.group(0) if m else 'missing'} (want of {total})")
+                if mobile:
+                    over = fr.evaluate("document.scrollingElement.scrollWidth - window.innerWidth")
+                    if over > 0:
+                        failures.append(f"{lid} card {n}: scrolls sideways by {over}px at phone width")
                 bar = fr.locator("[data-narration-play]")
                 if bar.count():
                     seen_bar.add(n)
