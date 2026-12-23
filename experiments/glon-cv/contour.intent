@@ -1,0 +1,171 @@
+; contour.intent -- the algorithms of RedCV's image contour sample, written as
+; Intent algorithm routines and compiled to Glon by tools/intentc.py.
+;
+; Derived from RedCV, https://github.com/ldci/redCV :
+;   libs/core/rcvCore.red        rcvConvert (cases 4 and 5)
+;   libs/matrix/rcvMatrix.red    rcvMakeBinaryMat, rcvImage2Mat
+;   libs/math/rcvStats.red       rcvCountNonZero
+;   libs/imgproc/rcvFreeman.red  the pixel scans, border and chain code
+;   libs/pbm/rcvPbm.red          the ASCII PGM reader's scaling
+; Copyright (C) 2016-2020 ldci. All rights reserved.
+; Distributed under the Boost Software License, Version 1.0.
+; See BSL-License.txt beside this file.
+;
+; A pixel is an index y * w + x, not a pair!.
+
+routine cv/pgm-row "one line of ASCII PGM values into mat from k; answers the next k (rcvReadPBMAsciiFile)"
+[ text [string!] from len mat [matrix!] k n maxval ] [
+    v: -1
+    while [from <= len] [
+        c: 32
+        if from < len [ c: text/:from ]
+        either (c >= 48) and (c <= 57) [
+            if v < 0 [ v: 0 ]
+            v: v * 10 + c - 48
+        ] [
+            if (v >= 0) and (k < n) [ mat/:k: v * 255 / maxval  k: k + 1 ]
+            v: -1
+        ]
+        from: from + 1
+    ]
+    return k
+]
+
+routine cv/threshold "dst is hi where src is above limit, else lo; answers the count above (rcv2BW: 127 255 0, rcv2WB: 127 0 255, rcvMakeBinaryMat and rcvCountNonZero: 0 1 0)"
+[ src [matrix!] dst [matrix!] n limit hi lo ] [
+    i: 0
+    count: 0
+    while [i < n] [
+        either src/:i > limit [ dst/:i: hi  count: count + 1 ] [ dst/:i: lo ]
+        i: i + 1
+    ]
+    return count
+]
+
+routine cv/find "first of count pixels equal to value, from pos by step, or -1 (the inner loop of the scans below)"
+[ mat [matrix!] pos step count value ] [
+    while [count > 0] [
+        if mat/:pos = value [ return pos ]
+        pos: pos + step
+        count: count - 1
+    ]
+    return -1
+]
+
+routine cv/left-pixel "first left pixel, by columns (rcvMatleftPixel)"
+[ mat [matrix!] w h value ] [
+    x: 0
+    while [x < w] [
+        p: cv/find mat x w h value
+        if p >= 0 [ return p ]
+        x: x + 1
+    ]
+    return 0
+]
+
+routine cv/right-pixel "first right pixel, by columns from the bottom (rcvMatRightPixel)"
+[ mat [matrix!] w h value ] [
+    x: w - 1
+    while [x >= 0] [
+        p: cv/find mat (h - 1 * w + x) (0 - w) h value
+        if p >= 0 [ return p ]
+        x: x - 1
+    ]
+    return 0
+]
+
+routine cv/up-pixel "first top pixel, by lines (rcvMatUpPixel)"
+[ mat [matrix!] w h value ] [
+    y: 0
+    while [y < h] [
+        p: cv/find mat (y * w) 1 w value
+        if p >= 0 [ return p ]
+        y: y + 1
+    ]
+    return 0
+]
+
+routine cv/down-pixel "first bottom pixel, by lines from the right (rcvMatDownPixel)"
+[ mat [matrix!] w h value ] [
+    y: h - 1
+    while [y >= 0] [
+        p: cv/find mat (y + 1 * w - 1) -1 w value
+        if p >= 0 [ return p ]
+        y: y - 1
+    ]
+    return 0
+]
+
+routine cv/border "pixels of value beside the background, in line order; answers their count (rcvMatGetBorder, rcvBorderPixel)"
+[ mat [matrix!] w h value border [matrix!] ] [
+    vbg: value = 0                              ; 1 or 0, the background
+    count: 0
+    pos: 0
+    y: 0
+    while [y < h] [
+        x: 0
+        while [x < w] [
+            if mat/:pos = value [
+                edge: (x = 0) or (mat/:(pos - 1) = vbg)         ; west
+                    or (y = 0) or (mat/:(pos - w) = vbg)        ; north
+                    or (mat/:(pos + 1) = vbg)                   ; east (RedCV's x = w never holds)
+                    or (y = w) or (y < w and (mat/:(pos + w) = vbg))  ; south (RedCV compares y with w, not h)
+                if edge [ border/:count: pos  count: count + 1 ]
+            ]
+            pos: pos + 1
+            x: x + 1
+        ]
+        y: y + 1
+    ]
+    return count
+]
+
+routine cv/set "one pixel (rcvSetContourValue)"
+[ mat [matrix!] pos value ] [ mat/:pos: value ]
+
+routine cv/chain-code "direction of the next contour pixel, 0 east clockwise to 7 northeast, or -1 (rcvMatGetChainCode)"
+[ mat [matrix!] w pos value ] [
+    if mat/:(pos + 1) = value [ return 0 ]      ; east
+    if mat/:(pos + w + 1) = value [ return 1 ]      ; southeast
+    if mat/:(pos + w) = value [ return 2 ]      ; south
+    if mat/:(pos + w - 1) = value [ return 3 ]      ; southwest
+    if mat/:(pos - 1) = value [ return 4 ]      ; west
+    if mat/:(pos - w - 1) = value [ return 5 ]      ; northwest
+    if mat/:(pos - w) = value [ return 6 ]      ; north
+    if mat/:(pos - w + 1) = value [ return 7 ]      ; northeast
+    return -1
+]
+
+routine cv/next "the pixel in that direction (rcvGetContours)"
+[ w pos d ] [
+    if d = 0 [ return pos + 1 ]
+    if d = 1 [ return pos + w + 1 ]
+    if d = 2 [ return pos + w ]
+    if d = 3 [ return pos + w - 1 ]
+    if d = 4 [ return pos - 1 ]
+    if d = 5 [ return pos - w - 1 ]
+    if d = 6 [ return pos - w ]
+    if d = 7 [ return pos - w + 1 ]
+    return pos
+]
+
+routine cv/mark "every border pixel set to value in visited (getCodes)"
+[ visited [matrix!] border [matrix!] count value ] [
+    i: 0
+    while [i < count] [ p: border/:i  visited/:p: value  i: i + 1 ]
+]
+
+routine cv/trace "the Freeman chain code, one direction a cell of codes; answers its length, the perimeter (getCodes)"
+[ visited [matrix!] w border [matrix!] count codes [matrix!] ] [
+    p: border/:0
+    n: 0
+    i: 1
+    while [i < count] [
+        d: cv/chain-code visited w p 255
+        visited/:p: 0                                   ; pixel is visited
+        if d >= 0 [ codes/:n: d + 48  n: n + 1 ]        ; -1: no neighbour left
+        p: cv/next w p d
+        i: i + 1
+    ]
+    return n
+]

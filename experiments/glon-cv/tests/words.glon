@@ -1,0 +1,22 @@
+;; tests/words.glon -- words for tests/gui_test.c, added to the application in
+;; build/contour_test.glon only.
+[
+;; a hash of the first n cells of m
+test/hash: func [m n] [
+    b: 0
+    loop/for 0 n func [i] [
+        b: + * b 31 cv/at m i
+        b: - b * 1000003 / b 1000003
+    ]
+    b
+]
+;; the border pixels above the last line (tests/parity.py says why)
+test/inner: func [] [
+    n: 0
+    loop/for 0 cv/count func [i] [
+        n: + n either < cv/at cv/border-list i - cv/n cv/w [ 1 ] [ 0 ]
+    ]
+    n
+]
+test/r: ""
+]
