@@ -81,7 +81,7 @@ class Device:
         h.update(self.extra)
         if self.cookie:
             h["Cookie"] = self.cookie
-        if self.csrf and method not in ("GET", "HEAD"):
+        if self.csrf and (method not in ("GET", "HEAD") or path.startswith("/api/")):   # as student/cloud.js
             h["X-CSRF-Token"] = self.csrf
         if auth:
             h["Authorization"] = auth
