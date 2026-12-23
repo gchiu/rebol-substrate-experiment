@@ -315,3 +315,23 @@ renamed `*.retired-20261223`, and a new 20-character password and hash were
 generated. The loopback Caddy was updated (3 occurrences): the old password is
 refused (401) and the new one accepted. The root edge needs the same hash swap
 (operator, sudo).
+
+### Final external verification after the rotation (2026-12-23)
+
+The operator swapped the quin hash in the root Caddyfile. MainPID 1181096 was
+kept, NRestarts=0. Externally the new password is accepted (200) and the
+retired one refused (401). Then, run sequentially as quin on
+`https://preview.canto.tungjung.nz`:
+
+- **Access matrix:** identical to the earlier table. quin gets 401 on the
+  Cantonese recorder page, its API, POST save and the decision API, including
+  with a forged header. canto and teacher are unchanged.
+- **Production and services:** production is 200 with TLS verified; all
+  services active.
+- **`SEYIP_AUTH_OK`:** fresh profile, challenge-only login, 261 responses (67
+  by the service worker), no 401. Every no-slash directory address lands on its
+  page under the prefix.
+- **`SEYIP_PREVIEW_OK`:** 163 cards.
+- **`SEYIP_RECORDER_UI_OK`.**
+
+The test takes were purged: 74 to record, 0 corrections, 0 answers.
