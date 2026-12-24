@@ -18,10 +18,10 @@ Every file in it, and with the same zlib the zip itself, is the same each time.
 
 | Part | From |
 |---|---|
-| `bin/glon_demo_4m.exe` | commit `80fd6a01` (branch `ci/gv-port-1-windows-demo`), the project's Windows port of the host. The files and the profile are those `view/Makefile` uses for `glon_demo_4m`. No source is changed |
+| `bin/glon_demo_4m.exe` | commit `80fd6a01` (branch `ci/gv-port-1-windows-demo`), the project's Windows port of the host. The files and the profile are those `view/Makefile` uses for `glon_demo_4m`. One change is applied: the pixel surfaces (`view/PIXEL-SURFACE.md`), as this branch made them after `c3868d6` |
 | Compiler | Zig 0.13.0's C compiler, from PyPI, for `x86_64-windows-gnu` |
 | Headers, import libraries and DLLs | the conda-forge packages in `packages.lock`, each with its SHA-256. Only DLLs the program needs, directly or through another DLL, are copied |
-| `glon/view`, `glon/demo`, `glon/jupyter` | the same commit as the program |
+| `glon/view`, `glon/demo`, `glon/jupyter` | the same commit as the program, with the same change |
 | `glon/experiments/glon-cv` | the last commit that changed it, as committed |
 
 The options that differ from the Makefile's: no debug information, the Windows

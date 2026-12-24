@@ -15,8 +15,12 @@ import zstandard
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 NAME = 'glon-cv-windows-x64'
-# the project's Windows port of the host (branch ci/gv-port-1-windows-demo), unmodified
+# the project's Windows port of the host (branch ci/gv-port-1-windows-demo), and
+# the one change made to it: what this branch changed in VIEW since BASE, the
+# pixel surfaces (view/PIXEL-SURFACE.md)
 HOST = '80fd6a0162b60ebbdb76f2e0b4038924c934d732'
+BASE = 'c3868d6236b1463a26291822ac20380f675b8deb'
+VIEW = ['view/include', 'view/src', 'view/glon']
 APPS = 'experiments/glon-cv'
 STAMP = (2026, 12, 24, 0, 0, 0)          # every file's time in the zip
 EXE = 'glon_demo_4m.exe'
@@ -151,13 +155,17 @@ def main(work):
     for d in (src, sdk, work + '/packages', dist):
         shutil.rmtree(d, ignore_errors=True)
         os.makedirs(d)
-    head = run('git', '-C', ROOT, 'log', '-1', '--format=%H', '--', APPS, stdout=subprocess.PIPE, text=True).stdout.strip()
-    if run('git', '-C', ROOT, 'status', '--porcelain', '--', APPS, stdout=subprocess.PIPE, text=True).stdout:
+    head = run('git', '-C', ROOT, 'log', '-1', '--format=%H', '--', APPS, *VIEW, stdout=subprocess.PIPE, text=True).stdout.strip()
+    if run('git', '-C', ROOT, 'status', '--porcelain', '--', APPS, *VIEW, stdout=subprocess.PIPE, text=True).stdout:
         print('build: WARNING: uncommitted changes are not in the package')
     # the host at HOST; the applications at the last commit that changed them
     for commit, paths in ((HOST, []), (head, [APPS])):
         tar = run('git', '-C', ROOT, 'archive', commit, *paths, stdout=subprocess.PIPE).stdout
         tarfile.open(fileobj=io.BytesIO(tar)).extractall(src, filter='data')
+
+    change = run('git', '-C', ROOT, 'diff', BASE, head, '--', *VIEW, stdout=subprocess.PIPE).stdout
+    # (src may lie inside the clone: git must not look for a repository above it)
+    run('git', 'apply', '-', cwd=src, input=change, env=dict(os.environ, GIT_CEILING_DIRECTORIES=work))
 
     packages, urls = {}, {}
     for path, url in fetch(work + '/cache'):

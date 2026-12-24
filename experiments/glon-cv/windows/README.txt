@@ -13,10 +13,9 @@ Start
   Windows 10 or 11, 64-bit.  The program is not signed, so Windows may ask
   before it runs it the first time.
 
-Hough is slow
-  Its window takes about 30 seconds to appear.  Set Threshold to 100 before
-  pressing Get Lines: at 32 it finds 499 lines and takes about a minute.
-  Windows may call it "not responding" while it works.
+Many lines take time
+  Get Lines at threshold 32 finds 499 lines and takes several seconds; they
+  appear as they are found.  At 100 it finds 4 at once.
 
 Other images
   Both read ASCII PGM (P2) files of at most 256 x 256, one image row a line.
@@ -39,7 +38,8 @@ Known faults
   screen scale is not 100 %.
 
 Sources, https://github.com/gchiu/rebol-substrate-experiment
-  the program    commit @HOST@ (unmodified)
+  the program    commit @HOST@,
+                 with the pixel surfaces of the applications' commit
   applications   commit @APPS@
 
 RedCV's algorithms are under the Boost Software License 1.0

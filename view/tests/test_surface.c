@@ -55,8 +55,9 @@ static void refused(const char *args, const char *why) {
 }
 static uint32_t *shot; static int shot_w, shot_h;
 static int draw(void) {                 /* what the window shows */
-    char p[64] = "/tmp/test_surface.png", err[200];
-    if (getenv("TMPDIR")) snprintf(p, sizeof p, "%.40s/surf.png", getenv("TMPDIR"));
+    char p[1024], err[200];
+    const char *dir = getenv("TMPDIR") ? getenv("TMPDIR") : getenv("TEMP") ? getenv("TEMP") : "/tmp";
+    snprintf(p, sizeof p, "%.900s/test_surface.png", dir);
     free(shot); shot = NULL;
     uint8_t *px = NULL;
     if (b->begin_frame(b) || b->draw(b, gv_glon_host_display(h)) || b->end_frame(b) || gv_backend_sdl_save_png(b, p) ||
@@ -73,7 +74,11 @@ static uint32_t screen(int x, int y) {
 
 int main(int argc, char **argv) {
     const char *root = argc > 1 ? argv[1] : "..";
+#ifdef _WIN32
+    if (!getenv("SDL_VIDEODRIVER")) _putenv_s("SDL_VIDEODRIVER", "dummy");
+#else
     setenv("SDL_VIDEODRIVER", "dummy", 0);
+#endif
     v = gv_view_new(300, 200);
     gv_backend_config c; memset(&c, 0, sizeof c); c.width = 300; c.height = 200; c.title = "surface"; c.headless = 1;
     b = gv_backend_sdl();
