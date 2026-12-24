@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """Write the Seyip lesson bundles (GL-LANG-SEYIP-04).
 
-Lessons 1 and 2 are built around the native speaker's approved recordings;
-Lessons 3 and 4 hold the material still waiting for recordings, so the
-speaker can check it. The lesson text lives here as data, and every card's
+All four lessons are built around the native speaker's approved recordings.
+The lesson text lives here as data, and every card's
 English narration follows the same rules:
 
   - introduce: "Listen to the new word." + the Seyip word (target-language
@@ -13,8 +12,6 @@ English narration follows the same rules:
     Seyip answer, and never plays it;
   - listen: an instruction, the Seyip recording, then "reveal the text". It
     never says the English meaning before the learner reveals it;
-  - lessons whose recordings are still to come keep section-level narration
-    only (no "listen" instruction where nothing can be heard).
 
 Target-language segments are written "yue:<characters>" (the course's
 language code). build_seyip_preview.py gives each the recording that the
@@ -221,42 +218,95 @@ def lesson2() -> Lesson:
 
 
 def lesson3() -> Lesson:
-    """Waiting for recordings: section-level narration only."""
-    L = Lesson("Seyip (Taishanese) — More classroom things (recordings pending)",
-               "Name a chair, paper, a table and a magazine, ask which one, and say see you tomorrow.",
-               narrated=True)
-    L.explain("Recordings for this lesson are still to come. It is here so the native speaker can check "
-              "the words and sentences first.",
-              "The recordings for this lesson are still to come.")
+    L = Lesson("Seyip (Taishanese) — More classroom things",
+               "Name a chair, paper, a table and a magazine, ask which one, and say see you tomorrow.")
     L.explain("Name more things in a classroom, ask which one, and say see you tomorrow.",
               "In this lesson you name more things in a classroom, ask which one, and say see you tomorrow.")
     L.explain(*WORDS_FIRST)
-    L.narrated = False
-    for chars, en, lex in (("椅", "chair", "w:ts-chair"), ("紙", "paper", "w:ts-paper"),
-                           ("枱", "table; desk", "w:ts-table"), ("畫報", "magazine", "w:ts-magazine"),
-                           ("聽早", "tomorrow", "w:ts-tomorrow"), ("見", "to see", "w:ts-see")):
-        L._card("introduce", chars, en + ". Audio unavailable", lex, "")
-        L._card("recall", en, chars, en + ". Audio unavailable", "")
-    L.narrated = True
+    L.word("椅", "chair.", "w:ts-chair", "", "It means chair.")
+    L.word("紙", "paper.", "w:ts-paper", "", "It means paper.")
+    L.word("枱", "table; desk.", "w:ts-table", "", "It means table, or desk.")
+    L.word("畫報", "magazine.", "w:ts-magazine", "", "It means magazine.")
+    L.word("天早", "tomorrow.", "w:ts-tomorrow", "", "It means tomorrow.")
+    L.word("見", "to see.", "w:ts-see", "", "It means to see.")
     L.explain("Build each complete sentence from its parts.",
               "Now put the words together into complete sentences.")
-    L.narrated = False
     L.build(["乃乃", "係", "紙"], "乃乃係紙？", "Which one is the paper?")
     L.build(["嚀乃", "係", "紙"], "嚀乃係紙。", "That one is the paper.")
     L.build(["該乃", "係", "椅"], "該乃係椅。", "This is a chair.")
-    L.build(["聽早", "見"], "聽早見。", "See you tomorrow.")
+    L.build(["天早", "見"], "天早見。", "See you tomorrow.")
+    L.explain("Listening: hear each sentence, work out what it means, then reveal the text.",
+              "Listening practice. Hear each sentence and work out what it means before you reveal the text.")
+    L.listen("嚀乃係紙。", "That one is the paper.", "")
+    L.listen("乃乃係枱？", "Which one is the table?", "")
+    L.listen("該乃係畫報。", "This is a magazine.", "")
     L.say("Ask which one is the table.", "乃乃係枱？", "Which one is the table?")
     L.say("Say that this one is the table.", "該乃係枱。", "This is the table.")
     L.say("Say that this is a magazine.", "該乃係畫報。", "This is a magazine.")
-    L.narrated = True
     L.explain("Role-play: you look for things in the classroom. Say each turn aloud before revealing it.",
               "Role-play. Say each turn aloud, then reveal the answer to check.")
-    L.narrated = False
     L.say("Greet your classmate in the morning.", "早晨", "Good morning.", "ts-dli-l04-morning")
     L.say("Ask which one is the paper.", "乃乃係紙？", "Which one is the paper?")
     L.say("Say that that one is the paper.", "嚀乃係紙。", "That one is the paper.")
     L.say("Thank your classmate.", "唔該", "Thank you.", "ts-dli-l06-thank-you")
-    L.say("Say see you tomorrow.", "聽早見。", "See you tomorrow.")
+    L.say("Say see you tomorrow.", "天早見。", "See you tomorrow.")
+    return L
+
+
+def lesson4() -> Lesson:
+    """The GL-LANG-SEYIP-02 Lesson 3, unchanged in content, now narrated card by card."""
+    L = Lesson("Seyip (Taishanese) — School and classroom",
+               "Ask whether a place has something, answer yes or no, and name the parts of a school, classroom and house.")
+    L.explain("Ask whether a school, a classroom or a house has something, and answer yes or no.",
+              "In this lesson you ask whether a school, a classroom or a house has something, and answer yes or no.")
+    L.explain(*WORDS_FIRST)
+    for chars, en, lex, spoken in (
+            ("該一間", "this one (a building or room)", "w:ts-this-room", "It means this one, for a building or a room."),
+            ("嚀一間", "that one (a building or room)", "w:ts-that-room", "It means that one, for a building or a room."),
+            ("學校", "school", "w:ts-school", "It means school."),
+            ("班房", "classroom", "w:ts-classroom", "It means classroom."),
+            ("先生", "teacher; Mr.; sir", "w:ts-teacher", "It means teacher, or sir."),
+            ("學生", "student", "w:ts-student", "It means student."),
+            ("黑板", "blackboard", "w:ts-blackboard", "It means blackboard."),
+            ("屋", "house; home", "w:ts-house", "It means house, or home."),
+            ("窗", "window", "w:ts-window", "It means window."),
+            ("門", "door", "w:ts-door", "It means door."),
+            ("有", "to have; there is", "w:ts-have", "It means to have, or there is."),
+            ("冇", "to have not; there isn't", "w:ts-have-not", "It means to have not, or there isn't."),
+            ("有冇", "have or not? (yes-or-no question)", "w:ts-have-or-not", "It asks: is there, or is there not?"),
+            ("呀", "final particle (soft question)", "w:ts-a", "It is a particle that softens a question.")):
+        L.word(chars, en, lex, "", spoken)
+    L.explain("Build each complete sentence from its parts.",
+              "Now put the words together into complete sentences.")
+    L.build(["該一間", "係唔係", "學校"], "該一間係唔係學校？", "Is this one a school?")
+    L.build(["係", "該一間", "係", "學校"], "係，該一間係學校。", "Yes, this one is a school.")
+    L.build(["嚀一間", "學校", "有冇", "班房", "呀"], "嚀一間學校有冇班房呀？", "Does that school have classrooms?")
+    L.build(["有", "嚀一間", "學校", "有", "班房"], "有，嚀一間學校有班房。", "Yes, that school has classrooms.")
+    L.build(["該一間", "班房", "有冇", "先生", "呀"], "該一間班房有冇先生呀？", "Is there a teacher in this classroom?")
+    L.build(["冇", "嚀一間", "班房", "冇", "先生"], "冇，嚀一間班房冇先生。", "No, that classroom has no teacher.")
+    L.build(["嚀一間", "屋", "有", "門", "嗎"], "嚀一間屋有門嗎？", "Does that house have a door?")
+    L.build(["有", "該一間", "屋", "有", "門"], "有，該一間屋有門。", "Yes, this house has a door.")
+    L.explain("Listening: hear each sentence, work out what it means, then reveal the text.",
+              "Listening practice. Hear each sentence and work out what it means before you reveal the text.")
+    L.listen("嚀一間學校有冇班房呀？", "Does that school have classrooms?", "")
+    L.listen("冇，嚀一間班房冇先生。", "No, that classroom has no teacher.", "")
+    L.explain("有冇 + thing = is there…? Answer 有 (yes) or 冇 (no), then repeat the sentence.",
+              "To ask whether something is there, say have, not have, then the thing.",
+              "Answer with have for yes, or have not for no, and then say the whole sentence.")
+    L.say("Ask whether that classroom has a blackboard.", "嚀一間班房有冇黑板呢？", "Does that classroom have a blackboard?")
+    L.say("Say yes, this classroom has a blackboard.", "有，該一間班房有黑板。", "Yes, this classroom has a blackboard.")
+    L.say("Ask whether this house has windows.", "該一間屋有窗嗎？", "Does this house have windows?")
+    L.say("Say no, that house has no windows.", "冇，嚀一間屋冇窗。", "No, that house has no windows.")
+    L.explain("Role-play: a visitor asks you about the school. Say each turn aloud before revealing it.",
+              "Role-play. Say each turn aloud, then reveal the answer to check.")
+    L.say("Ask how the visitor is.", "你好嗎？", "How are you?", "ts-dli-l06-how-are-you")
+    L.say("Answer that you are fine.", "我好好。", "I am fine.", "ts-dli-l06-im-fine")
+    L.say("Ask whether this one is a school.", "該一間係唔係學校？", "Is this one a school?")
+    L.say("Say yes, this one is a school.", "係，該一間係學校。", "Yes, this one is a school.")
+    L.say("Ask whether this classroom has a teacher.", "該一間班房有冇先生呀？", "Is there a teacher in this classroom?")
+    L.say("Say no, that classroom has no teacher.", "冇，嚀一間班房冇先生。", "No, that classroom has no teacher.")
+    L.say("Thank the visitor.", "唔該", "Thank you.", "ts-dli-l06-thank-you")
+    L.say("Reply that there is no need for thanks.", "唔使唔該", "You're welcome; there is no need for thanks.", "ts-dli-l06-youre-welcome")
     return L
 
 
@@ -264,7 +314,8 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
     a = ap.parse_args()
-    out = {"taishanese-dli-01": lesson1(), "taishanese-dli-02": lesson2(), "taishanese-dli-03": lesson3()}
+    out = {"taishanese-dli-01": lesson1(), "taishanese-dli-02": lesson2(), "taishanese-dli-03": lesson3(),
+           "taishanese-dli-04": lesson4()}
     stale = []
     for name, L in out.items():
         path = BUNDLES / (name + ".glon")

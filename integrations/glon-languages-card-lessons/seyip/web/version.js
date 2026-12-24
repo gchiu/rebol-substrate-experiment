@@ -25,7 +25,7 @@
     for (var j = 0; j < doomed.length; j++) removeItem.call(this, doomed[j]);
   };
 })();
-window.__GLON_BUILD__ = "20261224-seyip-04";
+window.__GLON_BUILD__ = "20261224-seyip-04b";
 // Append the build version to a same-origin static asset URL so that the
 // service worker can cache it immutably and a deploy invalidates it.
 window.glonVer = function (u) {

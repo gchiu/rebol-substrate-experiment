@@ -8,9 +8,9 @@ development VPS) and extended under **GL-LANG-SEYIP-02**.
 `/experimental/vocabulary-01/taishanese-01/student/`, with the Seyip recorder at
 `/experimental/vocabulary-01/seyip-recorder/`. See `docs/design/GL-LANG-SEYIP-03.md`.
 
-**Native-speaker lessons (GL-LANG-SEYIP-04, 2026-12-24):** Lessons 1–2 are built
-around the native speaker's approved recordings, which replace the DLI clips on
-every card they cover; four lessons in all. See `docs/design/GL-LANG-SEYIP-04.md`.
+**Native-speaker lessons (GL-LANG-SEYIP-04, 2026-12-24):** all four lessons use
+the native speaker's approved recordings (74), which replace the DLI clips on
+every card they cover. Questions for the speaker: `recorder/REVIEW-FOR-QUIN.md`. See `docs/design/GL-LANG-SEYIP-04.md`.
 
 **Status: development preview. Every Seyip word, character and pronunciation
 is pending native-speaker review** (Qinn Wing). The romanisation is the 1962
@@ -18,23 +18,23 @@ DLI course's own, shown in the player's `jyutping` field; it is not Jyutping.
 
 ## Lessons
 
-| Lesson | Bundle | Cards | Audio |
-|---|---|---:|---|
-| 1 Greetings and classroom exchange | `taishanese-dli-01` | 60 | native speaker on 48 cards; DLI clip for 再見 and 呢 (5 cards) until recorded |
-| 2 What is this? | `taishanese-dli-02` | 45 | native speaker for every word; the sentences wait for their recordings |
-| 3 More classroom things (recordings pending) | `taishanese-dli-03` | 29 | text for the speaker to check |
-| 4 School and classroom (recordings pending) | `taishanese-dli-04` | 55 | text for the speaker to check |
+| Lesson | Bundle | Cards | Cards with the speaker's recording |
+|---|---|---:|---:|
+| 1 Greetings and classroom exchange | `taishanese-dli-01` | 60 | 53 (the rest are explanations) |
+| 2 What is this? | `taishanese-dli-02` | 45 | 36; 乃乃係書？ (2 cards) awaits its recording |
+| 3 More classroom things | `taishanese-dli-03` | 32 | 27 |
+| 4 School and classroom | `taishanese-dli-04` | 56 | 50 |
 
-Counts are for the first import (28 approved recordings, 2026-12-23 snapshot).
-Lessons 1–3 are written by `tools/make_seyip_lessons.py`, which holds the
-lesson text as data and applies the narration rules to every card; Lesson 4 is
-the GL-LANG-SEYIP-02 Lesson 3 unchanged. Vocabulary first: every word is
+All four are written by `tools/make_seyip_lessons.py`, which holds the lesson
+text as data and applies the narration rules to every card. Lesson 4 keeps the
+content of the GL-LANG-SEYIP-02 Lesson 3. The speaker's correction 天早
+(tomorrow; the DLI course has 聽早) is applied. Vocabulary first: every word is
 introduced and recalled before a sentence uses it; then `build` cards (the
 learner puts the words in order), listening (audio first, text revealed
 after), spoken recall of the sentences, including substitutions made only from
 words already introduced, and a closing role-play.
 
-**Narration.** Concise English instructions on every card of Lessons 1–2 (offline
+**Narration.** Concise English instructions on every card (offline
 Kokoro; see below), in the player's existing `narrate` mechanism. On new words
 the narration plays the card's own Seyip recording between two English lines
 (`yue:` segments, given the card's recording by the build; never synthesised).
@@ -56,7 +56,7 @@ recording, and narration stops whenever card audio starts, so the two never over
 | `tools/make_recording_queue.py` | builds `recorder/queue.json` from the recording list and lexicon (merges identical items, flags items to check) |
 | `tools/import_seyip_recordings.py` | copies approved recordings, with provenance, into a new private asset directory |
 | `tools/test_seyip_recorder.py` | recorder API, browser workflow and lesson-card playback checks |
-| `tools/make_seyip_lessons.py` | writes Lessons 1–3 from the lesson data in the script (`--check`: fail if a bundle is stale) |
+| `tools/make_seyip_lessons.py` | writes Lessons 1–4 from the lesson data in the script (`--check`: fail if a bundle is stale) |
 | `tools/test_seyip_lessons.py` | audio mapping, vocabulary order, sentence tiles and narration rules (static), and narration order, overlap and the English on/off switch (browser) |
 | `tools/build_seyip_preview.py` | assembles a servable preview from `web/`, the narration audio and, optionally, the private archive; writes and checks the narration sidecars |
 | `tools/make_seyip_narration.py` | synthesises the narration segments found in the bundles (offline) |
@@ -96,7 +96,7 @@ python3 tools/make_recording_queue.py
 # 5. with approved native recordings (see recorder/README.md):
 python3 tools/import_seyip_recordings.py --data DATA --queue recorder/queue.json --out NEW_DIR --operator NAME
 python3 tools/build_seyip_preview.py --out ... --private ... --recordings NEW_DIR
-python3 tools/test_seyip_lessons.py BUILT_DIR --recordings NEW_DIR --base http://127.0.0.1:PORT
+python3 tools/test_seyip_lessons.py BUILT_DIR --recordings NEW_DIR --base http://127.0.0.1:PORT --all-audio
 ```
 
 Queue ids are the lexicon ids, and the recordings are filed under them: never
@@ -116,7 +116,7 @@ build stop with "stale sidecar".
 
 - A lesson's card block must stay under about 511 values for the Glon parser
   (a string counts as 2, a nested block as 1). `make_seyip_lessons.py` refuses
-  more than 495 by that count (the working FSI 25 lesson): Lessons 1–3 measure
-  481, 345 and 227. (GL-LANG-SEYIP-02's figures added 10.)
+  more than 495 by that count (the working FSI 25 lesson): Lessons 1–4 measure
+  481, 345, 248 and 456. (GL-LANG-SEYIP-02's figures added 10.)
 - The course still uses `targetLanguage: "yue"` and the `jyutping` field, so the
   existing player needs no change. See `docs/design/GL-LANG-SEYIP-02.md`.

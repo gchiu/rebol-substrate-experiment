@@ -12,7 +12,8 @@
     "該乃 / 嚀乃 / 乃乃 (this, that, which): the old course writes each with a mouth radical (口+該, 口+寧, 口+乃). Which characters, if any, would you write?",
     "In the Lesson 4 answers the old course's characters print 有 (have) where its romanisation says mò (have not). We follow mò (冇). Is that right?",
     "簿 (notebook) and 枱 (table): the old course prints 部 and 抬. Which do you use?",
-    "乜野 (what?): is this how you say it, or do you say something else?"
+    "乜野 (what?): is this how you say it, or do you say something else?",
+    "天早 (tomorrow): you corrected the old course's 聽早 to 天早; the lessons now use 天早."
   ],
   "stats": {
     "items": 75,
@@ -922,7 +923,7 @@
           "english": "this; these",
           "file": "w-ts-this.wav",
           "existingAudio": "none",
-          "note": "DLI Lesson 4 vocabulary 2. The DLI text writes both syllables with a mouth radical (口+該, 口+乃); shown here without it. Characters provisional. Native recording pending."
+          "note": "DLI Lesson 4 vocabulary 2. The DLI text writes both syllables with a mouth radical (口+該, 口+乃); shown here without it. Characters provisional."
         }
       ],
       "flags": [
@@ -962,7 +963,7 @@
           "english": "that; those",
           "file": "w-ts-that.wav",
           "existingAudio": "none",
-          "note": "DLI Lesson 4 vocabulary 5 (嚀 = 口+寧; the second syllable is printed 口+乃). Characters provisional. Native recording pending."
+          "note": "DLI Lesson 4 vocabulary 5 (嚀 = 口+寧; the second syllable is printed 口+乃). Characters provisional."
         }
       ],
       "flags": [
@@ -1002,7 +1003,7 @@
           "english": "which?",
           "file": "w-ts-which.wav",
           "existingAudio": "none",
-          "note": "DLI Lesson 4 vocabulary 6 ('which? every'); the second syllable is printed 口+乃. Characters provisional. Native recording pending."
+          "note": "DLI Lesson 4 vocabulary 6 ('which? every'); the second syllable is printed 口+乃. Characters provisional."
         }
       ],
       "flags": [
@@ -1042,7 +1043,7 @@
           "english": "what?",
           "file": "w-ts-what.wav",
           "existingAudio": "none",
-          "note": "DLI Lesson 4 oral material (vocabulary 4 lists mot alone). Tone of the second syllable unconfirmed. Native recording pending."
+          "note": "DLI Lesson 4 oral material (vocabulary 4 lists mot alone). Tone of the second syllable unconfirmed."
         }
       ],
       "flags": [
@@ -1086,7 +1087,7 @@
           "english": "book",
           "file": "w-ts-book.wav",
           "existingAudio": "none",
-          "note": "DLI Lesson 4 vocabulary 10. Native recording pending."
+          "note": "DLI Lesson 4 vocabulary 10."
         }
       ],
       "flags": [],
@@ -1121,7 +1122,7 @@
           "english": "pen",
           "file": "w-ts-pen.wav",
           "existingAudio": "none",
-          "note": "DLI Lesson 4 vocabulary 11. Native recording pending."
+          "note": "DLI Lesson 4 vocabulary 11."
         }
       ],
       "flags": [],
@@ -1156,7 +1157,7 @@
           "english": "notebook; exercise book",
           "file": "w-ts-notebook.wav",
           "existingAudio": "none",
-          "note": "DLI Lesson 4 vocabulary 12; the DLI text prints 部. Character provisional. Native recording pending."
+          "note": "DLI Lesson 4 vocabulary 12; the DLI text prints 部. Character provisional."
         }
       ],
       "flags": [
@@ -1200,7 +1201,7 @@
           "english": "What is this?",
           "file": "s-ts02-01.wav",
           "existingAudio": "none",
-          "note": "DLI Lesson 4 oral material 2. Native recording pending."
+          "note": "DLI Lesson 4 oral material 2."
         }
       ],
       "flags": [],
@@ -1235,7 +1236,7 @@
           "english": "This is a book.",
           "file": "s-ts02-02.wav",
           "existingAudio": "none",
-          "note": "DLI Lesson 4 oral material 2. Native recording pending."
+          "note": "DLI Lesson 4 oral material 2."
         }
       ],
       "flags": [],
@@ -1270,7 +1271,7 @@
           "english": "What is that?",
           "file": "s-ts02-03.wav",
           "existingAudio": "none",
-          "note": "DLI Lesson 4 oral material 3. Native recording pending."
+          "note": "DLI Lesson 4 oral material 3."
         }
       ],
       "flags": [],
@@ -1305,7 +1306,7 @@
           "english": "That is a pen.",
           "file": "s-ts02-04.wav",
           "existingAudio": "none",
-          "note": "DLI Lesson 4 oral material 3. Native recording pending."
+          "note": "DLI Lesson 4 oral material 3."
         }
       ],
       "flags": [],
@@ -1340,7 +1341,7 @@
           "english": "That is a notebook.",
           "file": "s-ts02-09.wav",
           "existingAudio": "none",
-          "note": "DLI Lesson 4 oral material 4. Native recording pending."
+          "note": "DLI Lesson 4 oral material 4."
         }
       ],
       "flags": [
@@ -1415,7 +1416,7 @@
           "english": "chair",
           "file": "w-ts-chair.wav",
           "existingAudio": "none",
-          "note": "DLI Lesson 4 vocabulary 13. Native recording pending."
+          "note": "DLI Lesson 4 vocabulary 13."
         }
       ],
       "flags": [],
@@ -1450,7 +1451,7 @@
           "english": "paper",
           "file": "w-ts-paper.wav",
           "existingAudio": "none",
-          "note": "DLI Lesson 4 vocabulary 14. Native recording pending."
+          "note": "DLI Lesson 4 vocabulary 14."
         }
       ],
       "flags": [],
@@ -1485,7 +1486,7 @@
           "english": "table; desk",
           "file": "w-ts-table.wav",
           "existingAudio": "none",
-          "note": "DLI Lesson 4 vocabulary 15; the DLI text prints 抬. Character provisional. Native recording pending."
+          "note": "DLI Lesson 4 vocabulary 15; the DLI text prints 抬. Character provisional."
         }
       ],
       "flags": [
@@ -1529,7 +1530,7 @@
           "english": "magazine",
           "file": "w-ts-magazine.wav",
           "existingAudio": "none",
-          "note": "DLI Lesson 4 vocabulary 16. Native recording pending."
+          "note": "DLI Lesson 4 vocabulary 16."
         }
       ],
       "flags": [
@@ -1556,7 +1557,7 @@
       "lessons": [
         "Lesson 3"
       ],
-      "characters": "聽早",
+      "characters": "天早",
       "romanisation": "hìng-to",
       "english": "tomorrow",
       "contexts": [
@@ -1564,12 +1565,12 @@
           "no": 41,
           "lesson": "Lesson 3",
           "kind": "word",
-          "characters": "聽早",
+          "characters": "天早",
           "romanisation": "hìng-to",
           "english": "tomorrow",
           "file": "w-ts-tomorrow.wav",
           "existingAudio": "none",
-          "note": "DLI Lesson 5 vocabulary 15. Native recording pending."
+          "note": "DLI Lesson 5 vocabulary 15. Characters corrected by the native speaker (2026-12-23): 天早, not the DLI course's 聽早."
         }
       ],
       "flags": [],
@@ -1604,7 +1605,7 @@
           "english": "to see",
           "file": "w-ts-see.wav",
           "existingAudio": "none",
-          "note": "DLI Lesson 5 vocabulary 16 (variant kìng). Native recording pending."
+          "note": "DLI Lesson 5 vocabulary 16 (variant kìng)."
         }
       ],
       "flags": [
@@ -1644,7 +1645,7 @@
           "english": "Which one is the paper?",
           "file": "s-ts02-05.wav",
           "existingAudio": "none",
-          "note": "DLI Lesson 4 oral material 6. Native recording pending."
+          "note": "DLI Lesson 4 oral material 6."
         }
       ],
       "flags": [],
@@ -1679,7 +1680,7 @@
           "english": "That one is the paper.",
           "file": "s-ts02-06.wav",
           "existingAudio": "none",
-          "note": "DLI Lesson 4 oral material 6. Native recording pending."
+          "note": "DLI Lesson 4 oral material 6."
         }
       ],
       "flags": [],
@@ -1714,7 +1715,7 @@
           "english": "This is a chair.",
           "file": "s-ts02-08.wav",
           "existingAudio": "none",
-          "note": "DLI Lesson 4 oral material 5. Native recording pending."
+          "note": "DLI Lesson 4 oral material 5."
         }
       ],
       "flags": [],
@@ -1736,7 +1737,7 @@
       "lessons": [
         "Lesson 3"
       ],
-      "characters": "聽早見。",
+      "characters": "天早見。",
       "romanisation": "hìng-to kièn.",
       "english": "See you tomorrow.",
       "contexts": [
@@ -1744,12 +1745,12 @@
           "no": 46,
           "lesson": "Lesson 3",
           "kind": "sentence",
-          "characters": "聽早見。",
+          "characters": "天早見。",
           "romanisation": "hìng-to kièn.",
           "english": "See you tomorrow.",
           "file": "s-ts02-07.wav",
           "existingAudio": "none",
-          "note": "DLI Lesson 5 oral material 10. Native recording pending."
+          "note": "DLI Lesson 5 oral material 10. Characters corrected by the native speaker (2026-12-23): 天早見。, not the DLI course's 聽早見。."
         }
       ],
       "flags": [],
@@ -1784,7 +1785,7 @@
           "english": "Which one is the table?",
           "file": "s-ts02-10.wav",
           "existingAudio": "none",
-          "note": "DLI Lesson 4 oral material 7. Native recording pending."
+          "note": "DLI Lesson 4 oral material 7."
         }
       ],
       "flags": [
@@ -1801,49 +1802,9 @@
       "kind": "sentence"
     },
     {
-      "id": "s-ts02-11",
-      "listNumbers": [
-        48
-      ],
-      "kinds": [
-        "sentence"
-      ],
-      "lessons": [
-        "Lesson 3"
-      ],
-      "characters": "該乃係枱。",
-      "romanisation": "kw'oï-naai haaí hoì*.",
-      "english": "This is the table.",
-      "contexts": [
-        {
-          "no": 48,
-          "lesson": "Lesson 3",
-          "kind": "sentence",
-          "characters": "該乃係枱。",
-          "romanisation": "kw'oï-naai haaí hoì*.",
-          "english": "This is the table.",
-          "file": "s-ts02-11.wav",
-          "existingAudio": "none",
-          "note": "DLI Lesson 4 oral material 7. Native recording pending."
-        }
-      ],
-      "flags": [
-        {
-          "kind": "pronunciation",
-          "text": "The old course marks this word with * (possibly a changed tone). Please say it the way you normally would."
-        }
-      ],
-      "lexIds": [
-        "s:ts02-11"
-      ],
-      "existingAudio": [],
-      "replacesOldRecording": false,
-      "kind": "sentence"
-    },
-    {
       "id": "s-ts02-12",
       "listNumbers": [
-        49
+        48
       ],
       "kinds": [
         "sentence"
@@ -1856,7 +1817,7 @@
       "english": "This is a magazine.",
       "contexts": [
         {
-          "no": 49,
+          "no": 48,
           "lesson": "Lesson 3",
           "kind": "sentence",
           "characters": "該乃係畫報。",
@@ -1864,7 +1825,7 @@
           "english": "This is a magazine.",
           "file": "s-ts02-12.wav",
           "existingAudio": "none",
-          "note": "Adapted from DLI Lesson 4 oral material 9 (plural there); the singular is not in the DLI text. Native recording pending."
+          "note": "Adapted from DLI Lesson 4 oral material 9 (plural there); the singular is not in the DLI text."
         }
       ],
       "flags": [
@@ -1879,6 +1840,46 @@
       ],
       "lexIds": [
         "s:ts02-12"
+      ],
+      "existingAudio": [],
+      "replacesOldRecording": false,
+      "kind": "sentence"
+    },
+    {
+      "id": "s-ts02-11",
+      "listNumbers": [
+        49
+      ],
+      "kinds": [
+        "sentence"
+      ],
+      "lessons": [
+        "Lesson 3"
+      ],
+      "characters": "該乃係枱。",
+      "romanisation": "kw'oï-naai haaí hoì*.",
+      "english": "This is the table.",
+      "contexts": [
+        {
+          "no": 49,
+          "lesson": "Lesson 3",
+          "kind": "sentence",
+          "characters": "該乃係枱。",
+          "romanisation": "kw'oï-naai haaí hoì*.",
+          "english": "This is the table.",
+          "file": "s-ts02-11.wav",
+          "existingAudio": "none",
+          "note": "DLI Lesson 4 oral material 7."
+        }
+      ],
+      "flags": [
+        {
+          "kind": "pronunciation",
+          "text": "The old course marks this word with * (possibly a changed tone). Please say it the way you normally would."
+        }
+      ],
+      "lexIds": [
+        "s:ts02-11"
       ],
       "existingAudio": [],
       "replacesOldRecording": false,
@@ -1908,7 +1909,7 @@
           "english": "this one (a building or room)",
           "file": "w-ts-this-room.wav",
           "existingAudio": "none",
-          "note": "DLI Lesson 6 oral material; 間 kaàn is the measure word for buildings and rooms (vocabulary 3). Native recording pending."
+          "note": "DLI Lesson 6 oral material; 間 kaàn is the measure word for buildings and rooms (vocabulary 3)."
         }
       ],
       "flags": [],
@@ -1943,7 +1944,7 @@
           "english": "that one (a building or room)",
           "file": "w-ts-that-room.wav",
           "existingAudio": "none",
-          "note": "DLI Lesson 6 oral material. Native recording pending."
+          "note": "DLI Lesson 6 oral material."
         }
       ],
       "flags": [],
@@ -1978,7 +1979,7 @@
           "english": "school",
           "file": "w-ts-school.wav",
           "existingAudio": "none",
-          "note": "DLI Lesson 6 vocabulary 4. Native recording pending."
+          "note": "DLI Lesson 6 vocabulary 4."
         }
       ],
       "flags": [],
@@ -2013,7 +2014,7 @@
           "english": "classroom",
           "file": "w-ts-classroom.wav",
           "existingAudio": "none",
-          "note": "DLI Lesson 6 vocabulary 5. Native recording pending."
+          "note": "DLI Lesson 6 vocabulary 5."
         }
       ],
       "flags": [
@@ -2053,7 +2054,7 @@
           "english": "teacher; Mr.; sir",
           "file": "w-ts-teacher.wav",
           "existingAudio": "none",
-          "note": "DLI Lesson 6 vocabulary 6. Native recording pending."
+          "note": "DLI Lesson 6 vocabulary 6."
         }
       ],
       "flags": [],
@@ -2088,7 +2089,7 @@
           "english": "student",
           "file": "w-ts-student.wav",
           "existingAudio": "none",
-          "note": "DLI Lesson 6 vocabulary 7. Native recording pending."
+          "note": "DLI Lesson 6 vocabulary 7."
         }
       ],
       "flags": [],
@@ -2123,7 +2124,7 @@
           "english": "blackboard",
           "file": "w-ts-blackboard.wav",
           "existingAudio": "none",
-          "note": "DLI Lesson 6 vocabulary 8. Native recording pending."
+          "note": "DLI Lesson 6 vocabulary 8."
         }
       ],
       "flags": [],
@@ -2158,7 +2159,7 @@
           "english": "house; home",
           "file": "w-ts-house.wav",
           "existingAudio": "none",
-          "note": "DLI Lesson 6 vocabulary 11. Native recording pending."
+          "note": "DLI Lesson 6 vocabulary 11."
         }
       ],
       "flags": [],
@@ -2193,7 +2194,7 @@
           "english": "window",
           "file": "w-ts-window.wav",
           "existingAudio": "none",
-          "note": "DLI Lesson 6 vocabulary 10. Native recording pending."
+          "note": "DLI Lesson 6 vocabulary 10."
         }
       ],
       "flags": [],
@@ -2228,7 +2229,7 @@
           "english": "door",
           "file": "w-ts-door.wav",
           "existingAudio": "none",
-          "note": "DLI Lesson 6 vocabulary 12. Native recording pending."
+          "note": "DLI Lesson 6 vocabulary 12."
         }
       ],
       "flags": [],
@@ -2263,7 +2264,7 @@
           "english": "to have; there is",
           "file": "w-ts-have.wav",
           "existingAudio": "none",
-          "note": "DLI Lesson 6 vocabulary 13. Native recording pending."
+          "note": "DLI Lesson 6 vocabulary 13."
         }
       ],
       "flags": [],
@@ -2298,7 +2299,7 @@
           "english": "to have not; there isn't",
           "file": "w-ts-have-not.wav",
           "existingAudio": "none",
-          "note": "DLI Lesson 6 vocabulary 14. Native recording pending."
+          "note": "DLI Lesson 6 vocabulary 14."
         }
       ],
       "flags": [],
@@ -2333,7 +2334,7 @@
           "english": "have or not? (yes-or-no question)",
           "file": "w-ts-have-or-not.wav",
           "existingAudio": "none",
-          "note": "DLI Lesson 6 oral material 4 (yiû-mò). Native recording pending."
+          "note": "DLI Lesson 6 oral material 4 (yiû-mò)."
         }
       ],
       "flags": [],
@@ -2368,7 +2369,7 @@
           "english": "final particle (soft question)",
           "file": "w-ts-a.wav",
           "existingAudio": "none",
-          "note": "DLI Lesson 6 vocabulary 17. Native recording pending."
+          "note": "DLI Lesson 6 vocabulary 17."
         }
       ],
       "flags": [],
@@ -2403,7 +2404,7 @@
           "english": "Is this one a school?",
           "file": "s-ts03-13.wav",
           "existingAudio": "none",
-          "note": "DLI Lesson 6 oral material 2. Native recording pending."
+          "note": "DLI Lesson 6 oral material 2."
         }
       ],
       "flags": [],
@@ -2438,7 +2439,7 @@
           "english": "Yes, this one is a school.",
           "file": "s-ts03-14.wav",
           "existingAudio": "none",
-          "note": "DLI Lesson 6 oral material 2. Native recording pending."
+          "note": "DLI Lesson 6 oral material 2."
         }
       ],
       "flags": [],
@@ -2473,7 +2474,7 @@
           "english": "Does that school have classrooms?",
           "file": "s-ts03-15.wav",
           "existingAudio": "none",
-          "note": "DLI Lesson 6 oral material 3. Native recording pending."
+          "note": "DLI Lesson 6 oral material 3."
         }
       ],
       "flags": [
@@ -2513,7 +2514,7 @@
           "english": "Yes, that school has classrooms.",
           "file": "s-ts03-16.wav",
           "existingAudio": "none",
-          "note": "DLI Lesson 6 oral material 3. Native recording pending."
+          "note": "DLI Lesson 6 oral material 3."
         }
       ],
       "flags": [
@@ -2553,7 +2554,7 @@
           "english": "Is there a teacher in this classroom?",
           "file": "s-ts03-17.wav",
           "existingAudio": "none",
-          "note": "DLI Lesson 6 oral material 4. Native recording pending."
+          "note": "DLI Lesson 6 oral material 4."
         }
       ],
       "flags": [
@@ -2593,7 +2594,7 @@
           "english": "No, that classroom has no teacher.",
           "file": "s-ts03-18.wav",
           "existingAudio": "none",
-          "note": "DLI Lesson 6 oral material 4. The romanised text answers mò (no); the character text appears to print 有 — follow the romanisation; confirm with the native speaker. Native recording pending."
+          "note": "DLI Lesson 6 oral material 4. The romanised text answers mò (no); the character text appears to print 有 — follow the romanisation; confirm with the native speaker."
         }
       ],
       "flags": [
@@ -2637,7 +2638,7 @@
           "english": "Does that house have a door?",
           "file": "s-ts03-19.wav",
           "existingAudio": "none",
-          "note": "DLI Lesson 6 oral material 9. Native recording pending."
+          "note": "DLI Lesson 6 oral material 9."
         }
       ],
       "flags": [],
@@ -2672,7 +2673,7 @@
           "english": "Yes, this house has a door.",
           "file": "s-ts03-20.wav",
           "existingAudio": "none",
-          "note": "DLI Lesson 6 oral material 9. Native recording pending."
+          "note": "DLI Lesson 6 oral material 9."
         }
       ],
       "flags": [],
@@ -2707,7 +2708,7 @@
           "english": "Does that classroom have a blackboard?",
           "file": "s-ts03-21.wav",
           "existingAudio": "none",
-          "note": "DLI Lesson 6 oral material 5. Native recording pending."
+          "note": "DLI Lesson 6 oral material 5."
         }
       ],
       "flags": [
@@ -2747,7 +2748,7 @@
           "english": "Yes, this classroom has a blackboard.",
           "file": "s-ts03-22.wav",
           "existingAudio": "none",
-          "note": "DLI Lesson 6 oral material 5. Native recording pending."
+          "note": "DLI Lesson 6 oral material 5."
         }
       ],
       "flags": [
@@ -2787,7 +2788,7 @@
           "english": "Does this house have windows?",
           "file": "s-ts03-23.wav",
           "existingAudio": "none",
-          "note": "DLI Lesson 6 oral material 8. Native recording pending."
+          "note": "DLI Lesson 6 oral material 8."
         }
       ],
       "flags": [],
@@ -2822,7 +2823,7 @@
           "english": "No, that house has no windows.",
           "file": "s-ts03-24.wav",
           "existingAudio": "none",
-          "note": "DLI Lesson 6 oral material 8. Native recording pending."
+          "note": "DLI Lesson 6 oral material 8."
         }
       ],
       "flags": [

@@ -22,55 +22,55 @@ no,lesson,kind,characters,dli_romanisation,english,file,existing_audio,review_no
 21,Lesson 1,sentence,唔使唔該,m-soi m-kol,You're welcome; there is no need for thanks.,w-sent-welcome.wav,DLI clip ts-dli-l06-youre-welcome,Complete expression with authentic DLI recording; vocabulary-first preparation precedes this sentence.
 22,Lesson 1,sentence,該枝係唔係粉筆？,kw'oï chī haaí m-haaí foon-pit?,Is this chalk?,w-sent-chalk-q.wav,DLI clip ts-dli-l05-chalk-question,Complete expression with authentic DLI recording; vocabulary-first preparation precedes this sentence.
 23,Lesson 1,sentence,係，該枝係粉筆。,"haaí, kw'oï chī haaí foon-pit.","Yes, this is chalk.",w-sent-chalk-a.wav,DLI clip ts-dli-l05-chalk-answer,Complete expression with authentic DLI recording; vocabulary-first preparation precedes this sentence.
-24,Lesson 2,word,該乃,kw'oï-naai,this; these,w-ts-this.wav,none,"DLI Lesson 4 vocabulary 2. The DLI text writes both syllables with a mouth radical (口+該, 口+乃); shown here without it. Characters provisional. Native recording pending."
-25,Lesson 2,word,嚀乃,nìng-naai,that; those,w-ts-that.wav,none,DLI Lesson 4 vocabulary 5 (嚀 = 口+寧; the second syllable is printed 口+乃). Characters provisional. Native recording pending.
-26,Lesson 2,word,乃乃,naaì-naai,which?,w-ts-which.wav,none,DLI Lesson 4 vocabulary 6 ('which? every'); the second syllable is printed 口+乃. Characters provisional. Native recording pending.
-27,Lesson 2,word,乜野,mot-yé,what?,w-ts-what.wav,none,DLI Lesson 4 oral material (vocabulary 4 lists mot alone). Tone of the second syllable unconfirmed. Native recording pending.
-28,Lesson 2,word,書,sì,book,w-ts-book.wav,none,DLI Lesson 4 vocabulary 10. Native recording pending.
-29,Lesson 2,word,筆,pit,pen,w-ts-pen.wav,none,DLI Lesson 4 vocabulary 11. Native recording pending.
-30,Lesson 2,word,簿,poô*,notebook; exercise book,w-ts-notebook.wav,none,DLI Lesson 4 vocabulary 12; the DLI text prints 部. Character provisional. Native recording pending.
-31,Lesson 2,sentence,該乃係乜野？,kw'oï-naai haaí mot-yé?,What is this?,s-ts02-01.wav,none,DLI Lesson 4 oral material 2. Native recording pending.
-32,Lesson 2,sentence,該乃係書。,kw'oï-naai haaí sì.,This is a book.,s-ts02-02.wav,none,DLI Lesson 4 oral material 2. Native recording pending.
-33,Lesson 2,sentence,嚀乃係乜野？,nìng-naai haaí mot-yé?,What is that?,s-ts02-03.wav,none,DLI Lesson 4 oral material 3. Native recording pending.
-34,Lesson 2,sentence,嚀乃係筆。,nìng-naai haaí pit.,That is a pen.,s-ts02-04.wav,none,DLI Lesson 4 oral material 3. Native recording pending.
-35,Lesson 2,sentence,嚀乃係簿。,nìng-naai haaí poô*.,That is a notebook.,s-ts02-09.wav,none,DLI Lesson 4 oral material 4. Native recording pending.
+24,Lesson 2,word,該乃,kw'oï-naai,this; these,w-ts-this.wav,none,"DLI Lesson 4 vocabulary 2. The DLI text writes both syllables with a mouth radical (口+該, 口+乃); shown here without it. Characters provisional."
+25,Lesson 2,word,嚀乃,nìng-naai,that; those,w-ts-that.wav,none,DLI Lesson 4 vocabulary 5 (嚀 = 口+寧; the second syllable is printed 口+乃). Characters provisional.
+26,Lesson 2,word,乃乃,naaì-naai,which?,w-ts-which.wav,none,DLI Lesson 4 vocabulary 6 ('which? every'); the second syllable is printed 口+乃. Characters provisional.
+27,Lesson 2,word,乜野,mot-yé,what?,w-ts-what.wav,none,DLI Lesson 4 oral material (vocabulary 4 lists mot alone). Tone of the second syllable unconfirmed.
+28,Lesson 2,word,書,sì,book,w-ts-book.wav,none,DLI Lesson 4 vocabulary 10.
+29,Lesson 2,word,筆,pit,pen,w-ts-pen.wav,none,DLI Lesson 4 vocabulary 11.
+30,Lesson 2,word,簿,poô*,notebook; exercise book,w-ts-notebook.wav,none,DLI Lesson 4 vocabulary 12; the DLI text prints 部. Character provisional.
+31,Lesson 2,sentence,該乃係乜野？,kw'oï-naai haaí mot-yé?,What is this?,s-ts02-01.wav,none,DLI Lesson 4 oral material 2.
+32,Lesson 2,sentence,該乃係書。,kw'oï-naai haaí sì.,This is a book.,s-ts02-02.wav,none,DLI Lesson 4 oral material 2.
+33,Lesson 2,sentence,嚀乃係乜野？,nìng-naai haaí mot-yé?,What is that?,s-ts02-03.wav,none,DLI Lesson 4 oral material 3.
+34,Lesson 2,sentence,嚀乃係筆。,nìng-naai haaí pit.,That is a pen.,s-ts02-04.wav,none,DLI Lesson 4 oral material 3.
+35,Lesson 2,sentence,嚀乃係簿。,nìng-naai haaí poô*.,That is a notebook.,s-ts02-09.wav,none,DLI Lesson 4 oral material 4.
 36,Lesson 2,sentence,乃乃係書？,naaì-naai haaí sì?,Which one is the book?,s-ts02-c1.wav,none,Constructed for GL-LANG-SEYIP-04 by substitution on the DLI pattern 乃乃係紙？ (Lesson 4 oral material); not in the DLI course. Romanisation joined from the DLI forms of its words. For the native speaker to confirm. Native recording pending.
-37,Lesson 3,word,椅,ì,chair,w-ts-chair.wav,none,DLI Lesson 4 vocabulary 13. Native recording pending.
-38,Lesson 3,word,紙,chi,paper,w-ts-paper.wav,none,DLI Lesson 4 vocabulary 14. Native recording pending.
-39,Lesson 3,word,枱,hoì*,table; desk,w-ts-table.wav,none,DLI Lesson 4 vocabulary 15; the DLI text prints 抬. Character provisional. Native recording pending.
-40,Lesson 3,word,畫報,wâ-pô*,magazine,w-ts-magazine.wav,none,DLI Lesson 4 vocabulary 16. Native recording pending.
-41,Lesson 3,word,聽早,hìng-to,tomorrow,w-ts-tomorrow.wav,none,DLI Lesson 5 vocabulary 15. Native recording pending.
-42,Lesson 3,word,見,kièn,to see,w-ts-see.wav,none,DLI Lesson 5 vocabulary 16 (variant kìng). Native recording pending.
-43,Lesson 3,sentence,乃乃係紙？,naaì-naai haaí chi?,Which one is the paper?,s-ts02-05.wav,none,DLI Lesson 4 oral material 6. Native recording pending.
-44,Lesson 3,sentence,嚀乃係紙。,nìng-naai haaí chi.,That one is the paper.,s-ts02-06.wav,none,DLI Lesson 4 oral material 6. Native recording pending.
-45,Lesson 3,sentence,該乃係椅。,kw'oï-naai haaí ì.,This is a chair.,s-ts02-08.wav,none,DLI Lesson 4 oral material 5. Native recording pending.
-46,Lesson 3,sentence,聽早見。,hìng-to kièn.,See you tomorrow.,s-ts02-07.wav,none,DLI Lesson 5 oral material 10. Native recording pending.
-47,Lesson 3,sentence,乃乃係枱？,naaì-naai haaí hoì*?,Which one is the table?,s-ts02-10.wav,none,DLI Lesson 4 oral material 7. Native recording pending.
-48,Lesson 3,sentence,該乃係枱。,kw'oï-naai haaí hoì*.,This is the table.,s-ts02-11.wav,none,DLI Lesson 4 oral material 7. Native recording pending.
-49,Lesson 3,sentence,該乃係畫報。,kw'oï-naai haaí wâ-pô*.,This is a magazine.,s-ts02-12.wav,none,Adapted from DLI Lesson 4 oral material 9 (plural there); the singular is not in the DLI text. Native recording pending.
-50,Lesson 4,word,該一間,kw'oï yit-kaàn,this one (a building or room),w-ts-this-room.wav,none,DLI Lesson 6 oral material; 間 kaàn is the measure word for buildings and rooms (vocabulary 3). Native recording pending.
-51,Lesson 4,word,嚀一間,nìng yit-kaàn,that one (a building or room),w-ts-that-room.wav,none,DLI Lesson 6 oral material. Native recording pending.
-52,Lesson 4,word,學校,hôk-haaû,school,w-ts-school.wav,none,DLI Lesson 6 vocabulary 4. Native recording pending.
-53,Lesson 4,word,班房,paàn-fòng*,classroom,w-ts-classroom.wav,none,DLI Lesson 6 vocabulary 5. Native recording pending.
-54,Lesson 4,word,先生,lhìng-saàng,teacher; Mr.; sir,w-ts-teacher.wav,none,DLI Lesson 6 vocabulary 6. Native recording pending.
-55,Lesson 4,word,學生,hôk-saàng,student,w-ts-student.wav,none,DLI Lesson 6 vocabulary 7. Native recording pending.
-56,Lesson 4,word,黑板,haak-paan,blackboard,w-ts-blackboard.wav,none,DLI Lesson 6 vocabulary 8. Native recording pending.
-57,Lesson 4,word,屋,uk,house; home,w-ts-house.wav,none,DLI Lesson 6 vocabulary 11. Native recording pending.
-58,Lesson 4,word,窗,t'òng,window,w-ts-window.wav,none,DLI Lesson 6 vocabulary 10. Native recording pending.
-59,Lesson 4,word,門,mòn,door,w-ts-door.wav,none,DLI Lesson 6 vocabulary 12. Native recording pending.
-60,Lesson 4,word,有,yiû,to have; there is,w-ts-have.wav,none,DLI Lesson 6 vocabulary 13. Native recording pending.
-61,Lesson 4,word,冇,mò,to have not; there isn't,w-ts-have-not.wav,none,DLI Lesson 6 vocabulary 14. Native recording pending.
-62,Lesson 4,word,有冇,yiû-mò,have or not? (yes-or-no question),w-ts-have-or-not.wav,none,DLI Lesson 6 oral material 4 (yiû-mò). Native recording pending.
-63,Lesson 4,word,呀,à,final particle (soft question),w-ts-a.wav,none,DLI Lesson 6 vocabulary 17. Native recording pending.
-64,Lesson 4,sentence,該一間係唔係學校？,kw'oï yit-kaàn haaí m-haaí hôk-haaû?,Is this one a school?,s-ts03-13.wav,none,DLI Lesson 6 oral material 2. Native recording pending.
-65,Lesson 4,sentence,係，該一間係學校。,"haaí, kw'oï yit-kaàn haaí hôk-haaû.","Yes, this one is a school.",s-ts03-14.wav,none,DLI Lesson 6 oral material 2. Native recording pending.
-66,Lesson 4,sentence,嚀一間學校有冇班房呀？,nìng yit-kaàn hôk-haaû yiû mò paàn-fòng* à?,Does that school have classrooms?,s-ts03-15.wav,none,DLI Lesson 6 oral material 3. Native recording pending.
-67,Lesson 4,sentence,有，嚀一間學校有班房。,"yiû, nìng yit-kaàn hôk-haaû yiû paàn-fòng*.","Yes, that school has classrooms.",s-ts03-16.wav,none,DLI Lesson 6 oral material 3. Native recording pending.
-68,Lesson 4,sentence,該一間班房有冇先生呀？,kw'oï yit-kaàn paàn-fòng* yiû-mò lhìng-saàng à?,Is there a teacher in this classroom?,s-ts03-17.wav,none,DLI Lesson 6 oral material 4. Native recording pending.
-69,Lesson 4,sentence,冇，嚀一間班房冇先生。,"mò, nìng yit-kaàn paàn-fòng* mò lhìng-saàng.","No, that classroom has no teacher.",s-ts03-18.wav,none,DLI Lesson 6 oral material 4. The romanised text answers mò (no); the character text appears to print 有 — follow the romanisation; confirm with the native speaker. Native recording pending.
-70,Lesson 4,sentence,嚀一間屋有門嗎？,nìng yit-kaàn uk yiû mòn mà?,Does that house have a door?,s-ts03-19.wav,none,DLI Lesson 6 oral material 9. Native recording pending.
-71,Lesson 4,sentence,有，該一間屋有門。,"yiû, kw'oï yit-kaàn uk yiû mòn.","Yes, this house has a door.",s-ts03-20.wav,none,DLI Lesson 6 oral material 9. Native recording pending.
-72,Lesson 4,sentence,嚀一間班房有冇黑板呢？,nìng yit-kaàn paàn-fòng* yiû-mò haak-paan ne?,Does that classroom have a blackboard?,s-ts03-21.wav,none,DLI Lesson 6 oral material 5. Native recording pending.
-73,Lesson 4,sentence,有，該一間班房有黑板。,"yiû, kw'oï yit-kaàn paàn-fòng* yiû haak-paan.","Yes, this classroom has a blackboard.",s-ts03-22.wav,none,DLI Lesson 6 oral material 5. Native recording pending.
-74,Lesson 4,sentence,該一間屋有窗嗎？,kw'oï yit-kaàn uk yiû t'òng mà?,Does this house have windows?,s-ts03-23.wav,none,DLI Lesson 6 oral material 8. Native recording pending.
-75,Lesson 4,sentence,冇，嚀一間屋冇窗。,"mò, nìng yit-kaàn uk mò t'òng.","No, that house has no windows.",s-ts03-24.wav,none,DLI Lesson 6 oral material 8. Native recording pending.
+37,Lesson 3,word,椅,ì,chair,w-ts-chair.wav,none,DLI Lesson 4 vocabulary 13.
+38,Lesson 3,word,紙,chi,paper,w-ts-paper.wav,none,DLI Lesson 4 vocabulary 14.
+39,Lesson 3,word,枱,hoì*,table; desk,w-ts-table.wav,none,DLI Lesson 4 vocabulary 15; the DLI text prints 抬. Character provisional.
+40,Lesson 3,word,畫報,wâ-pô*,magazine,w-ts-magazine.wav,none,DLI Lesson 4 vocabulary 16.
+41,Lesson 3,word,天早,hìng-to,tomorrow,w-ts-tomorrow.wav,none,"DLI Lesson 5 vocabulary 15. Characters corrected by the native speaker (2026-12-23): 天早, not the DLI course's 聽早."
+42,Lesson 3,word,見,kièn,to see,w-ts-see.wav,none,DLI Lesson 5 vocabulary 16 (variant kìng).
+43,Lesson 3,sentence,乃乃係紙？,naaì-naai haaí chi?,Which one is the paper?,s-ts02-05.wav,none,DLI Lesson 4 oral material 6.
+44,Lesson 3,sentence,嚀乃係紙。,nìng-naai haaí chi.,That one is the paper.,s-ts02-06.wav,none,DLI Lesson 4 oral material 6.
+45,Lesson 3,sentence,該乃係椅。,kw'oï-naai haaí ì.,This is a chair.,s-ts02-08.wav,none,DLI Lesson 4 oral material 5.
+46,Lesson 3,sentence,天早見。,hìng-to kièn.,See you tomorrow.,s-ts02-07.wav,none,"DLI Lesson 5 oral material 10. Characters corrected by the native speaker (2026-12-23): 天早見。, not the DLI course's 聽早見。."
+47,Lesson 3,sentence,乃乃係枱？,naaì-naai haaí hoì*?,Which one is the table?,s-ts02-10.wav,none,DLI Lesson 4 oral material 7.
+48,Lesson 3,sentence,該乃係畫報。,kw'oï-naai haaí wâ-pô*.,This is a magazine.,s-ts02-12.wav,none,Adapted from DLI Lesson 4 oral material 9 (plural there); the singular is not in the DLI text.
+49,Lesson 3,sentence,該乃係枱。,kw'oï-naai haaí hoì*.,This is the table.,s-ts02-11.wav,none,DLI Lesson 4 oral material 7.
+50,Lesson 4,word,該一間,kw'oï yit-kaàn,this one (a building or room),w-ts-this-room.wav,none,DLI Lesson 6 oral material; 間 kaàn is the measure word for buildings and rooms (vocabulary 3).
+51,Lesson 4,word,嚀一間,nìng yit-kaàn,that one (a building or room),w-ts-that-room.wav,none,DLI Lesson 6 oral material.
+52,Lesson 4,word,學校,hôk-haaû,school,w-ts-school.wav,none,DLI Lesson 6 vocabulary 4.
+53,Lesson 4,word,班房,paàn-fòng*,classroom,w-ts-classroom.wav,none,DLI Lesson 6 vocabulary 5.
+54,Lesson 4,word,先生,lhìng-saàng,teacher; Mr.; sir,w-ts-teacher.wav,none,DLI Lesson 6 vocabulary 6.
+55,Lesson 4,word,學生,hôk-saàng,student,w-ts-student.wav,none,DLI Lesson 6 vocabulary 7.
+56,Lesson 4,word,黑板,haak-paan,blackboard,w-ts-blackboard.wav,none,DLI Lesson 6 vocabulary 8.
+57,Lesson 4,word,屋,uk,house; home,w-ts-house.wav,none,DLI Lesson 6 vocabulary 11.
+58,Lesson 4,word,窗,t'òng,window,w-ts-window.wav,none,DLI Lesson 6 vocabulary 10.
+59,Lesson 4,word,門,mòn,door,w-ts-door.wav,none,DLI Lesson 6 vocabulary 12.
+60,Lesson 4,word,有,yiû,to have; there is,w-ts-have.wav,none,DLI Lesson 6 vocabulary 13.
+61,Lesson 4,word,冇,mò,to have not; there isn't,w-ts-have-not.wav,none,DLI Lesson 6 vocabulary 14.
+62,Lesson 4,word,有冇,yiû-mò,have or not? (yes-or-no question),w-ts-have-or-not.wav,none,DLI Lesson 6 oral material 4 (yiû-mò).
+63,Lesson 4,word,呀,à,final particle (soft question),w-ts-a.wav,none,DLI Lesson 6 vocabulary 17.
+64,Lesson 4,sentence,該一間係唔係學校？,kw'oï yit-kaàn haaí m-haaí hôk-haaû?,Is this one a school?,s-ts03-13.wav,none,DLI Lesson 6 oral material 2.
+65,Lesson 4,sentence,係，該一間係學校。,"haaí, kw'oï yit-kaàn haaí hôk-haaû.","Yes, this one is a school.",s-ts03-14.wav,none,DLI Lesson 6 oral material 2.
+66,Lesson 4,sentence,嚀一間學校有冇班房呀？,nìng yit-kaàn hôk-haaû yiû mò paàn-fòng* à?,Does that school have classrooms?,s-ts03-15.wav,none,DLI Lesson 6 oral material 3.
+67,Lesson 4,sentence,有，嚀一間學校有班房。,"yiû, nìng yit-kaàn hôk-haaû yiû paàn-fòng*.","Yes, that school has classrooms.",s-ts03-16.wav,none,DLI Lesson 6 oral material 3.
+68,Lesson 4,sentence,該一間班房有冇先生呀？,kw'oï yit-kaàn paàn-fòng* yiû-mò lhìng-saàng à?,Is there a teacher in this classroom?,s-ts03-17.wav,none,DLI Lesson 6 oral material 4.
+69,Lesson 4,sentence,冇，嚀一間班房冇先生。,"mò, nìng yit-kaàn paàn-fòng* mò lhìng-saàng.","No, that classroom has no teacher.",s-ts03-18.wav,none,DLI Lesson 6 oral material 4. The romanised text answers mò (no); the character text appears to print 有 — follow the romanisation; confirm with the native speaker.
+70,Lesson 4,sentence,嚀一間屋有門嗎？,nìng yit-kaàn uk yiû mòn mà?,Does that house have a door?,s-ts03-19.wav,none,DLI Lesson 6 oral material 9.
+71,Lesson 4,sentence,有，該一間屋有門。,"yiû, kw'oï yit-kaàn uk yiû mòn.","Yes, this house has a door.",s-ts03-20.wav,none,DLI Lesson 6 oral material 9.
+72,Lesson 4,sentence,嚀一間班房有冇黑板呢？,nìng yit-kaàn paàn-fòng* yiû-mò haak-paan ne?,Does that classroom have a blackboard?,s-ts03-21.wav,none,DLI Lesson 6 oral material 5.
+73,Lesson 4,sentence,有，該一間班房有黑板。,"yiû, kw'oï yit-kaàn paàn-fòng* yiû haak-paan.","Yes, this classroom has a blackboard.",s-ts03-22.wav,none,DLI Lesson 6 oral material 5.
+74,Lesson 4,sentence,該一間屋有窗嗎？,kw'oï yit-kaàn uk yiû t'òng mà?,Does this house have windows?,s-ts03-23.wav,none,DLI Lesson 6 oral material 8.
+75,Lesson 4,sentence,冇，嚀一間屋冇窗。,"mò, nìng yit-kaàn uk mò t'òng.","No, that house has no windows.",s-ts03-24.wav,none,DLI Lesson 6 oral material 8.

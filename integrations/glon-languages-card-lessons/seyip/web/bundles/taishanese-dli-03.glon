@@ -1,38 +1,68 @@
-lesson-title: "Seyip (Taishanese) — More classroom things (recordings pending)"
+lesson-title: "Seyip (Taishanese) — More classroom things"
 lesson-objective: "Name a chair, paper, a table and a magazine, ask which one, and say see you tomorrow."
 cards: reduce [
-  explain "Recordings for this lesson are still to come. It is here so the native speaker can check the words and sentences first."
-  narrate [ "en:The recordings for this lesson are still to come." ]
   explain "Name more things in a classroom, ask which one, and say see you tomorrow."
   narrate [ "en:In this lesson you name more things in a classroom, ask which one, and say see you tomorrow." ]
   explain "New words first: listen and repeat, then recall each word before the sentences."
   narrate [ "en:First learn the words. Listen, repeat, then say each word from its meaning." ]
-  introduce "椅" "chair. Audio unavailable" "w:ts-chair" ""
-  recall "chair" "椅" "chair. Audio unavailable" ""
-  introduce "紙" "paper. Audio unavailable" "w:ts-paper" ""
-  recall "paper" "紙" "paper. Audio unavailable" ""
-  introduce "枱" "table; desk. Audio unavailable" "w:ts-table" ""
-  recall "table; desk" "枱" "table; desk. Audio unavailable" ""
-  introduce "畫報" "magazine. Audio unavailable" "w:ts-magazine" ""
-  recall "magazine" "畫報" "magazine. Audio unavailable" ""
-  introduce "聽早" "tomorrow. Audio unavailable" "w:ts-tomorrow" ""
-  recall "tomorrow" "聽早" "tomorrow. Audio unavailable" ""
-  introduce "見" "to see. Audio unavailable" "w:ts-see" ""
-  recall "to see" "見" "to see. Audio unavailable" ""
+  introduce "椅" "chair." "w:ts-chair" ""
+  narrate [ "en:Listen to the new word." "yue:椅" "en:It means chair. Say it aloud." ]
+  recall "chair." "椅" "chair." ""
+  narrate [ "en:Say the Taishanese for this meaning. Then reveal the answer to check." ]
+  introduce "紙" "paper." "w:ts-paper" ""
+  narrate [ "en:Listen to the new word." "yue:紙" "en:It means paper. Say it aloud." ]
+  recall "paper." "紙" "paper." ""
+  narrate [ "en:Say the Taishanese for this meaning. Then reveal the answer to check." ]
+  introduce "枱" "table; desk." "w:ts-table" ""
+  narrate [ "en:Listen to the new word." "yue:枱" "en:It means table, or desk. Say it aloud." ]
+  recall "table; desk." "枱" "table; desk." ""
+  narrate [ "en:Say the Taishanese for this meaning. Then reveal the answer to check." ]
+  introduce "畫報" "magazine." "w:ts-magazine" ""
+  narrate [ "en:Listen to the new word." "yue:畫報" "en:It means magazine. Say it aloud." ]
+  recall "magazine." "畫報" "magazine." ""
+  narrate [ "en:Say the Taishanese for this meaning. Then reveal the answer to check." ]
+  introduce "天早" "tomorrow." "w:ts-tomorrow" ""
+  narrate [ "en:Listen to the new word." "yue:天早" "en:It means tomorrow. Say it aloud." ]
+  recall "tomorrow." "天早" "tomorrow." ""
+  narrate [ "en:Say the Taishanese for this meaning. Then reveal the answer to check." ]
+  introduce "見" "to see." "w:ts-see" ""
+  narrate [ "en:Listen to the new word." "yue:見" "en:It means to see. Say it aloud." ]
+  recall "to see." "見" "to see." ""
+  narrate [ "en:Say the Taishanese for this meaning. Then reveal the answer to check." ]
   explain "Build each complete sentence from its parts."
   narrate [ "en:Now put the words together into complete sentences." ]
   build ["乃乃" "係" "紙"] "乃乃係紙？" "Which one is the paper?" ""
+  narrate [ "en:Put the words in order to make the sentence. Say it aloud, then check." ]
   build ["嚀乃" "係" "紙"] "嚀乃係紙。" "That one is the paper." ""
+  narrate [ "en:Put the words in order to make the sentence. Say it aloud, then check." ]
   build ["該乃" "係" "椅"] "該乃係椅。" "This is a chair." ""
-  build ["聽早" "見"] "聽早見。" "See you tomorrow." ""
+  narrate [ "en:Put the words in order to make the sentence. Say it aloud, then check." ]
+  build ["天早" "見"] "天早見。" "See you tomorrow." ""
+  narrate [ "en:Put the words in order to make the sentence. Say it aloud, then check." ]
+  explain "Listening: hear each sentence, work out what it means, then reveal the text."
+  narrate [ "en:Listening practice. Hear each sentence and work out what it means before you reveal the text." ]
+  listen "嚀乃係紙。" "That one is the paper." ""
+  narrate [ "en:Listen, and work out the meaning." "yue:嚀乃係紙。" "en:Listen again if you need to. Then reveal the text." ]
+  listen "乃乃係枱？" "Which one is the table?" ""
+  narrate [ "en:Listen, and work out the meaning." "yue:乃乃係枱？" "en:Listen again if you need to. Then reveal the text." ]
+  listen "該乃係畫報。" "This is a magazine." ""
+  narrate [ "en:Listen, and work out the meaning." "yue:該乃係畫報。" "en:Listen again if you need to. Then reveal the text." ]
   recall "Ask which one is the table." "乃乃係枱？" "Which one is the table?" ""
+  narrate [ "en:Say it in Taishanese. Then reveal the answer to check." ]
   recall "Say that this one is the table." "該乃係枱。" "This is the table." ""
+  narrate [ "en:Say it in Taishanese. Then reveal the answer to check." ]
   recall "Say that this is a magazine." "該乃係畫報。" "This is a magazine." ""
+  narrate [ "en:Say it in Taishanese. Then reveal the answer to check." ]
   explain "Role-play: you look for things in the classroom. Say each turn aloud before revealing it."
   narrate [ "en:Role-play. Say each turn aloud, then reveal the answer to check." ]
   recall "Greet your classmate in the morning." "早晨" "Good morning." "ts-dli-l04-morning"
+  narrate [ "en:Say it in Taishanese. Then reveal the answer to check." ]
   recall "Ask which one is the paper." "乃乃係紙？" "Which one is the paper?" ""
+  narrate [ "en:Say it in Taishanese. Then reveal the answer to check." ]
   recall "Say that that one is the paper." "嚀乃係紙。" "That one is the paper." ""
+  narrate [ "en:Say it in Taishanese. Then reveal the answer to check." ]
   recall "Thank your classmate." "唔該" "Thank you." "ts-dli-l06-thank-you"
-  recall "Say see you tomorrow." "聽早見。" "See you tomorrow." ""
+  narrate [ "en:Say it in Taishanese. Then reveal the answer to check." ]
+  recall "Say see you tomorrow." "天早見。" "See you tomorrow." ""
+  narrate [ "en:Say it in Taishanese. Then reveal the answer to check." ]
 ]

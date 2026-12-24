@@ -59,7 +59,7 @@ Name each file as in the *File* column, or read the numbers aloud before each it
 | 35 | 嚀乃係簿。 | nìng-naai haaí poô*. | That is a notebook. | `s-ts02-09.wav` | none |
 | 36 | 乃乃係書？ | naaì-naai haaí sì? | Which one is the book? | `s-ts02-c1.wav` | none |
 
-## Lesson 3 — More classroom things (recordings pending)
+## Lesson 3 — More classroom things
 
 | No. | Seyip | DLI romanisation | English | File | Existing audio |
 |---:|---|---|---|---|---|
@@ -67,17 +67,17 @@ Name each file as in the *File* column, or read the numbers aloud before each it
 | 38 | 紙 | chi | paper | `w-ts-paper.wav` | none |
 | 39 | 枱 | hoì* | table; desk | `w-ts-table.wav` | none |
 | 40 | 畫報 | wâ-pô* | magazine | `w-ts-magazine.wav` | none |
-| 41 | 聽早 | hìng-to | tomorrow | `w-ts-tomorrow.wav` | none |
+| 41 | 天早 | hìng-to | tomorrow | `w-ts-tomorrow.wav` | none |
 | 42 | 見 | kièn | to see | `w-ts-see.wav` | none |
 | 43 | 乃乃係紙？ | naaì-naai haaí chi? | Which one is the paper? | `s-ts02-05.wav` | none |
 | 44 | 嚀乃係紙。 | nìng-naai haaí chi. | That one is the paper. | `s-ts02-06.wav` | none |
 | 45 | 該乃係椅。 | kw'oï-naai haaí ì. | This is a chair. | `s-ts02-08.wav` | none |
-| 46 | 聽早見。 | hìng-to kièn. | See you tomorrow. | `s-ts02-07.wav` | none |
+| 46 | 天早見。 | hìng-to kièn. | See you tomorrow. | `s-ts02-07.wav` | none |
 | 47 | 乃乃係枱？ | naaì-naai haaí hoì*? | Which one is the table? | `s-ts02-10.wav` | none |
-| 48 | 該乃係枱。 | kw'oï-naai haaí hoì*. | This is the table. | `s-ts02-11.wav` | none |
-| 49 | 該乃係畫報。 | kw'oï-naai haaí wâ-pô*. | This is a magazine. | `s-ts02-12.wav` | none |
+| 48 | 該乃係畫報。 | kw'oï-naai haaí wâ-pô*. | This is a magazine. | `s-ts02-12.wav` | none |
+| 49 | 該乃係枱。 | kw'oï-naai haaí hoì*. | This is the table. | `s-ts02-11.wav` | none |
 
-## Lesson 4 — School and classroom (recordings pending)
+## Lesson 4 — School and classroom
 
 | No. | Seyip | DLI romanisation | English | File | Existing audio |
 |---:|---|---|---|---|---|
@@ -115,3 +115,4 @@ Name each file as in the *File* column, or read the numbers aloud before each it
 - In the Lesson 4 answers the old course's characters print 有 (have) where its romanisation says mò (have not). We follow mò (冇). Is that right?
 - 簿 (notebook) and 枱 (table): the old course prints 部 and 抬. Which do you use?
 - 乜野 (what?): is this how you say it, or do you say something else?
+- 天早 (tomorrow): you corrected the old course's 聽早 to 天早; the lessons now use 天早.

@@ -558,7 +558,7 @@
       "gloss": "this; these",
       "pos": "word/chunk",
       "audio": "",
-      "note": "DLI Lesson 4 vocabulary 2. The DLI text writes both syllables with a mouth radical (口+該, 口+乃); shown here without it. Characters provisional. Native recording pending.",
+      "note": "DLI Lesson 4 vocabulary 2. The DLI text writes both syllables with a mouth radical (口+該, 口+乃); shown here without it. Characters provisional.",
       "characters": [],
       "lesson": "taishanese-dli-02",
       "review": {
@@ -579,7 +579,7 @@
       "gloss": "that; those",
       "pos": "word/chunk",
       "audio": "",
-      "note": "DLI Lesson 4 vocabulary 5 (嚀 = 口+寧; the second syllable is printed 口+乃). Characters provisional. Native recording pending.",
+      "note": "DLI Lesson 4 vocabulary 5 (嚀 = 口+寧; the second syllable is printed 口+乃). Characters provisional.",
       "characters": [],
       "lesson": "taishanese-dli-02",
       "review": {
@@ -600,7 +600,7 @@
       "gloss": "which?",
       "pos": "word/chunk",
       "audio": "",
-      "note": "DLI Lesson 4 vocabulary 6 ('which? every'); the second syllable is printed 口+乃. Characters provisional. Native recording pending.",
+      "note": "DLI Lesson 4 vocabulary 6 ('which? every'); the second syllable is printed 口+乃. Characters provisional.",
       "characters": [],
       "lesson": "taishanese-dli-02",
       "review": {
@@ -621,7 +621,7 @@
       "gloss": "what?",
       "pos": "word/chunk",
       "audio": "",
-      "note": "DLI Lesson 4 oral material (vocabulary 4 lists mot alone). Tone of the second syllable unconfirmed. Native recording pending.",
+      "note": "DLI Lesson 4 oral material (vocabulary 4 lists mot alone). Tone of the second syllable unconfirmed.",
       "characters": [],
       "lesson": "taishanese-dli-02",
       "review": {
@@ -642,7 +642,7 @@
       "gloss": "book",
       "pos": "word/chunk",
       "audio": "",
-      "note": "DLI Lesson 4 vocabulary 10. Native recording pending.",
+      "note": "DLI Lesson 4 vocabulary 10.",
       "characters": [],
       "lesson": "taishanese-dli-02",
       "review": {
@@ -663,7 +663,7 @@
       "gloss": "pen",
       "pos": "word/chunk",
       "audio": "",
-      "note": "DLI Lesson 4 vocabulary 11. Native recording pending.",
+      "note": "DLI Lesson 4 vocabulary 11.",
       "characters": [],
       "lesson": "taishanese-dli-02",
       "review": {
@@ -684,7 +684,7 @@
       "gloss": "notebook; exercise book",
       "pos": "word/chunk",
       "audio": "",
-      "note": "DLI Lesson 4 vocabulary 12; the DLI text prints 部. Character provisional. Native recording pending.",
+      "note": "DLI Lesson 4 vocabulary 12; the DLI text prints 部. Character provisional.",
       "characters": [],
       "lesson": "taishanese-dli-02",
       "review": {
@@ -705,7 +705,7 @@
       "gloss": "chair",
       "pos": "word/chunk",
       "audio": "",
-      "note": "DLI Lesson 4 vocabulary 13. Native recording pending.",
+      "note": "DLI Lesson 4 vocabulary 13.",
       "characters": [],
       "lesson": "taishanese-dli-03",
       "review": {
@@ -726,7 +726,7 @@
       "gloss": "paper",
       "pos": "word/chunk",
       "audio": "",
-      "note": "DLI Lesson 4 vocabulary 14. Native recording pending.",
+      "note": "DLI Lesson 4 vocabulary 14.",
       "characters": [],
       "lesson": "taishanese-dli-03",
       "review": {
@@ -747,7 +747,7 @@
       "gloss": "table; desk",
       "pos": "word/chunk",
       "audio": "",
-      "note": "DLI Lesson 4 vocabulary 15; the DLI text prints 抬. Character provisional. Native recording pending.",
+      "note": "DLI Lesson 4 vocabulary 15; the DLI text prints 抬. Character provisional.",
       "characters": [],
       "lesson": "taishanese-dli-03",
       "review": {
@@ -768,7 +768,7 @@
       "gloss": "magazine",
       "pos": "word/chunk",
       "audio": "",
-      "note": "DLI Lesson 4 vocabulary 16. Native recording pending.",
+      "note": "DLI Lesson 4 vocabulary 16.",
       "characters": [],
       "lesson": "taishanese-dli-03",
       "review": {
@@ -783,13 +783,13 @@
     },
     {
       "id": "w:ts-tomorrow",
-      "traditional": "聽早",
-      "simplified": "听早",
+      "traditional": "天早",
+      "simplified": "天早",
       "jyutping": "hìng-to",
       "gloss": "tomorrow",
       "pos": "word/chunk",
       "audio": "",
-      "note": "DLI Lesson 5 vocabulary 15. Native recording pending.",
+      "note": "DLI Lesson 5 vocabulary 15. Characters corrected by the native speaker (2026-12-23): 天早, not the DLI course's 聽早.",
       "characters": [],
       "lesson": "taishanese-dli-03",
       "review": {
@@ -810,7 +810,7 @@
       "gloss": "to see",
       "pos": "word/chunk",
       "audio": "",
-      "note": "DLI Lesson 5 vocabulary 16 (variant kìng). Native recording pending.",
+      "note": "DLI Lesson 5 vocabulary 16 (variant kìng).",
       "characters": [],
       "lesson": "taishanese-dli-03",
       "review": {
@@ -831,7 +831,7 @@
       "gloss": "this one (a building or room)",
       "pos": "word/chunk",
       "audio": "",
-      "note": "DLI Lesson 6 oral material; 間 kaàn is the measure word for buildings and rooms (vocabulary 3). Native recording pending.",
+      "note": "DLI Lesson 6 oral material; 間 kaàn is the measure word for buildings and rooms (vocabulary 3).",
       "characters": [],
       "lesson": "taishanese-dli-04",
       "review": {
@@ -852,7 +852,7 @@
       "gloss": "that one (a building or room)",
       "pos": "word/chunk",
       "audio": "",
-      "note": "DLI Lesson 6 oral material. Native recording pending.",
+      "note": "DLI Lesson 6 oral material.",
       "characters": [],
       "lesson": "taishanese-dli-04",
       "review": {
@@ -873,7 +873,7 @@
       "gloss": "school",
       "pos": "word/chunk",
       "audio": "",
-      "note": "DLI Lesson 6 vocabulary 4. Native recording pending.",
+      "note": "DLI Lesson 6 vocabulary 4.",
       "characters": [],
       "lesson": "taishanese-dli-04",
       "review": {
@@ -894,7 +894,7 @@
       "gloss": "classroom",
       "pos": "word/chunk",
       "audio": "",
-      "note": "DLI Lesson 6 vocabulary 5. Native recording pending.",
+      "note": "DLI Lesson 6 vocabulary 5.",
       "characters": [],
       "lesson": "taishanese-dli-04",
       "review": {
@@ -915,7 +915,7 @@
       "gloss": "teacher; Mr.; sir",
       "pos": "word/chunk",
       "audio": "",
-      "note": "DLI Lesson 6 vocabulary 6. Native recording pending.",
+      "note": "DLI Lesson 6 vocabulary 6.",
       "characters": [],
       "lesson": "taishanese-dli-04",
       "review": {
@@ -936,7 +936,7 @@
       "gloss": "student",
       "pos": "word/chunk",
       "audio": "",
-      "note": "DLI Lesson 6 vocabulary 7. Native recording pending.",
+      "note": "DLI Lesson 6 vocabulary 7.",
       "characters": [],
       "lesson": "taishanese-dli-04",
       "review": {
@@ -957,7 +957,7 @@
       "gloss": "blackboard",
       "pos": "word/chunk",
       "audio": "",
-      "note": "DLI Lesson 6 vocabulary 8. Native recording pending.",
+      "note": "DLI Lesson 6 vocabulary 8.",
       "characters": [],
       "lesson": "taishanese-dli-04",
       "review": {
@@ -978,7 +978,7 @@
       "gloss": "house; home",
       "pos": "word/chunk",
       "audio": "",
-      "note": "DLI Lesson 6 vocabulary 11. Native recording pending.",
+      "note": "DLI Lesson 6 vocabulary 11.",
       "characters": [],
       "lesson": "taishanese-dli-04",
       "review": {
@@ -999,7 +999,7 @@
       "gloss": "window",
       "pos": "word/chunk",
       "audio": "",
-      "note": "DLI Lesson 6 vocabulary 10. Native recording pending.",
+      "note": "DLI Lesson 6 vocabulary 10.",
       "characters": [],
       "lesson": "taishanese-dli-04",
       "review": {
@@ -1020,7 +1020,7 @@
       "gloss": "door",
       "pos": "word/chunk",
       "audio": "",
-      "note": "DLI Lesson 6 vocabulary 12. Native recording pending.",
+      "note": "DLI Lesson 6 vocabulary 12.",
       "characters": [],
       "lesson": "taishanese-dli-04",
       "review": {
@@ -1041,7 +1041,7 @@
       "gloss": "to have; there is",
       "pos": "word/chunk",
       "audio": "",
-      "note": "DLI Lesson 6 vocabulary 13. Native recording pending.",
+      "note": "DLI Lesson 6 vocabulary 13.",
       "characters": [],
       "lesson": "taishanese-dli-04",
       "review": {
@@ -1062,7 +1062,7 @@
       "gloss": "to have not; there isn't",
       "pos": "word/chunk",
       "audio": "",
-      "note": "DLI Lesson 6 vocabulary 14. Native recording pending.",
+      "note": "DLI Lesson 6 vocabulary 14.",
       "characters": [],
       "lesson": "taishanese-dli-04",
       "review": {
@@ -1083,7 +1083,7 @@
       "gloss": "have or not? (yes-or-no question)",
       "pos": "word/chunk",
       "audio": "",
-      "note": "DLI Lesson 6 oral material 4 (yiû-mò). Native recording pending.",
+      "note": "DLI Lesson 6 oral material 4 (yiû-mò).",
       "characters": [],
       "lesson": "taishanese-dli-04",
       "review": {
@@ -1104,7 +1104,7 @@
       "gloss": "final particle (soft question)",
       "pos": "word/chunk",
       "audio": "",
-      "note": "DLI Lesson 6 vocabulary 17. Native recording pending.",
+      "note": "DLI Lesson 6 vocabulary 17.",
       "characters": [],
       "lesson": "taishanese-dli-04",
       "review": {
@@ -1125,7 +1125,7 @@
       "gloss": "What is this?",
       "pos": "sentence",
       "audio": "",
-      "note": "DLI Lesson 4 oral material 2. Native recording pending.",
+      "note": "DLI Lesson 4 oral material 2.",
       "characters": [],
       "lesson": "taishanese-dli-02",
       "review": {
@@ -1146,7 +1146,7 @@
       "gloss": "This is a book.",
       "pos": "sentence",
       "audio": "",
-      "note": "DLI Lesson 4 oral material 2. Native recording pending.",
+      "note": "DLI Lesson 4 oral material 2.",
       "characters": [],
       "lesson": "taishanese-dli-02",
       "review": {
@@ -1167,7 +1167,7 @@
       "gloss": "What is that?",
       "pos": "sentence",
       "audio": "",
-      "note": "DLI Lesson 4 oral material 3. Native recording pending.",
+      "note": "DLI Lesson 4 oral material 3.",
       "characters": [],
       "lesson": "taishanese-dli-02",
       "review": {
@@ -1188,7 +1188,7 @@
       "gloss": "That is a pen.",
       "pos": "sentence",
       "audio": "",
-      "note": "DLI Lesson 4 oral material 3. Native recording pending.",
+      "note": "DLI Lesson 4 oral material 3.",
       "characters": [],
       "lesson": "taishanese-dli-02",
       "review": {
@@ -1209,7 +1209,7 @@
       "gloss": "Which one is the paper?",
       "pos": "sentence",
       "audio": "",
-      "note": "DLI Lesson 4 oral material 6. Native recording pending.",
+      "note": "DLI Lesson 4 oral material 6.",
       "characters": [],
       "lesson": "taishanese-dli-03",
       "review": {
@@ -1230,7 +1230,7 @@
       "gloss": "That one is the paper.",
       "pos": "sentence",
       "audio": "",
-      "note": "DLI Lesson 4 oral material 6. Native recording pending.",
+      "note": "DLI Lesson 4 oral material 6.",
       "characters": [],
       "lesson": "taishanese-dli-03",
       "review": {
@@ -1245,13 +1245,13 @@
     },
     {
       "id": "s:ts02-07",
-      "traditional": "聽早見。",
-      "simplified": "听早见。",
+      "traditional": "天早見。",
+      "simplified": "天早见。",
       "jyutping": "hìng-to kièn.",
       "gloss": "See you tomorrow.",
       "pos": "sentence",
       "audio": "",
-      "note": "DLI Lesson 5 oral material 10. Native recording pending.",
+      "note": "DLI Lesson 5 oral material 10. Characters corrected by the native speaker (2026-12-23): 天早見。, not the DLI course's 聽早見。.",
       "characters": [],
       "lesson": "taishanese-dli-03",
       "review": {
@@ -1272,7 +1272,7 @@
       "gloss": "This is a chair.",
       "pos": "sentence",
       "audio": "",
-      "note": "DLI Lesson 4 oral material 5. Native recording pending.",
+      "note": "DLI Lesson 4 oral material 5.",
       "characters": [],
       "lesson": "taishanese-dli-03",
       "review": {
@@ -1293,7 +1293,7 @@
       "gloss": "That is a notebook.",
       "pos": "sentence",
       "audio": "",
-      "note": "DLI Lesson 4 oral material 4. Native recording pending.",
+      "note": "DLI Lesson 4 oral material 4.",
       "characters": [],
       "lesson": "taishanese-dli-02",
       "review": {
@@ -1335,7 +1335,7 @@
       "gloss": "Which one is the table?",
       "pos": "sentence",
       "audio": "",
-      "note": "DLI Lesson 4 oral material 7. Native recording pending.",
+      "note": "DLI Lesson 4 oral material 7.",
       "characters": [],
       "lesson": "taishanese-dli-03",
       "review": {
@@ -1356,7 +1356,7 @@
       "gloss": "This is the table.",
       "pos": "sentence",
       "audio": "",
-      "note": "DLI Lesson 4 oral material 7. Native recording pending.",
+      "note": "DLI Lesson 4 oral material 7.",
       "characters": [],
       "lesson": "taishanese-dli-03",
       "review": {
@@ -1377,7 +1377,7 @@
       "gloss": "This is a magazine.",
       "pos": "sentence",
       "audio": "",
-      "note": "Adapted from DLI Lesson 4 oral material 9 (plural there); the singular is not in the DLI text. Native recording pending.",
+      "note": "Adapted from DLI Lesson 4 oral material 9 (plural there); the singular is not in the DLI text.",
       "characters": [],
       "lesson": "taishanese-dli-03",
       "review": {
@@ -1398,7 +1398,7 @@
       "gloss": "Is this one a school?",
       "pos": "sentence",
       "audio": "",
-      "note": "DLI Lesson 6 oral material 2. Native recording pending.",
+      "note": "DLI Lesson 6 oral material 2.",
       "characters": [],
       "lesson": "taishanese-dli-04",
       "review": {
@@ -1419,7 +1419,7 @@
       "gloss": "Yes, this one is a school.",
       "pos": "sentence",
       "audio": "",
-      "note": "DLI Lesson 6 oral material 2. Native recording pending.",
+      "note": "DLI Lesson 6 oral material 2.",
       "characters": [],
       "lesson": "taishanese-dli-04",
       "review": {
@@ -1440,7 +1440,7 @@
       "gloss": "Does that school have classrooms?",
       "pos": "sentence",
       "audio": "",
-      "note": "DLI Lesson 6 oral material 3. Native recording pending.",
+      "note": "DLI Lesson 6 oral material 3.",
       "characters": [],
       "lesson": "taishanese-dli-04",
       "review": {
@@ -1461,7 +1461,7 @@
       "gloss": "Yes, that school has classrooms.",
       "pos": "sentence",
       "audio": "",
-      "note": "DLI Lesson 6 oral material 3. Native recording pending.",
+      "note": "DLI Lesson 6 oral material 3.",
       "characters": [],
       "lesson": "taishanese-dli-04",
       "review": {
@@ -1482,7 +1482,7 @@
       "gloss": "Is there a teacher in this classroom?",
       "pos": "sentence",
       "audio": "",
-      "note": "DLI Lesson 6 oral material 4. Native recording pending.",
+      "note": "DLI Lesson 6 oral material 4.",
       "characters": [],
       "lesson": "taishanese-dli-04",
       "review": {
@@ -1503,7 +1503,7 @@
       "gloss": "No, that classroom has no teacher.",
       "pos": "sentence",
       "audio": "",
-      "note": "DLI Lesson 6 oral material 4. The romanised text answers mò (no); the character text appears to print 有 — follow the romanisation; confirm with the native speaker. Native recording pending.",
+      "note": "DLI Lesson 6 oral material 4. The romanised text answers mò (no); the character text appears to print 有 — follow the romanisation; confirm with the native speaker.",
       "characters": [],
       "lesson": "taishanese-dli-04",
       "review": {
@@ -1524,7 +1524,7 @@
       "gloss": "Does that house have a door?",
       "pos": "sentence",
       "audio": "",
-      "note": "DLI Lesson 6 oral material 9. Native recording pending.",
+      "note": "DLI Lesson 6 oral material 9.",
       "characters": [],
       "lesson": "taishanese-dli-04",
       "review": {
@@ -1545,7 +1545,7 @@
       "gloss": "Yes, this house has a door.",
       "pos": "sentence",
       "audio": "",
-      "note": "DLI Lesson 6 oral material 9. Native recording pending.",
+      "note": "DLI Lesson 6 oral material 9.",
       "characters": [],
       "lesson": "taishanese-dli-04",
       "review": {
@@ -1566,7 +1566,7 @@
       "gloss": "Does that classroom have a blackboard?",
       "pos": "sentence",
       "audio": "",
-      "note": "DLI Lesson 6 oral material 5. Native recording pending.",
+      "note": "DLI Lesson 6 oral material 5.",
       "characters": [],
       "lesson": "taishanese-dli-04",
       "review": {
@@ -1587,7 +1587,7 @@
       "gloss": "Yes, this classroom has a blackboard.",
       "pos": "sentence",
       "audio": "",
-      "note": "DLI Lesson 6 oral material 5. Native recording pending.",
+      "note": "DLI Lesson 6 oral material 5.",
       "characters": [],
       "lesson": "taishanese-dli-04",
       "review": {
@@ -1608,7 +1608,7 @@
       "gloss": "Does this house have windows?",
       "pos": "sentence",
       "audio": "",
-      "note": "DLI Lesson 6 oral material 8. Native recording pending.",
+      "note": "DLI Lesson 6 oral material 8.",
       "characters": [],
       "lesson": "taishanese-dli-04",
       "review": {
@@ -1629,7 +1629,7 @@
       "gloss": "No, that house has no windows.",
       "pos": "sentence",
       "audio": "",
-      "note": "DLI Lesson 6 oral material 8. Native recording pending.",
+      "note": "DLI Lesson 6 oral material 8.",
       "characters": [],
       "lesson": "taishanese-dli-04",
       "review": {
@@ -1654,11 +1654,11 @@
       "phrases": {}
     },
     "taishanese-dli-03": {
-      "title": "Seyip (Taishanese) — More classroom things (recordings pending)",
+      "title": "Seyip (Taishanese) — More classroom things",
       "phrases": {}
     },
     "taishanese-dli-04": {
-      "title": "Seyip (Taishanese) — School and classroom (recordings pending)",
+      "title": "Seyip (Taishanese) — School and classroom",
       "phrases": {}
     }
   },

@@ -16,7 +16,7 @@
 // network, so no private data is stored. The dev basic-auth credential that the
 // reverse proxy adds is not user data and does not prevent caching.
 "use strict";
-const VERSION = "20261224-seyip-04";
+const VERSION = "20261224-seyip-04b";
 const SCOPE_PATH = new URL(self.registration.scope).pathname;
 const SCOPE_TAG = SCOPE_PATH.replace(/^\/|\/$/g, "").replace(/[^A-Za-z0-9._-]+/g, "_");
 // At the shared preview root keep the historical glon-static-* namespace.

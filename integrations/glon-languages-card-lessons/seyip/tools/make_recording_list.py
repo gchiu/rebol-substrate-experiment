@@ -117,6 +117,7 @@ def main() -> int:
             "says mò (have not). We follow mò (冇). Is that right?",
             "- 簿 (notebook) and 枱 (table): the old course prints 部 and 抬. Which do you use?",
             "- 乜野 (what?): is this how you say it, or do you say something else?",
+            "- 天早 (tomorrow): you corrected the old course's 聽早 to 天早; the lessons now use 天早.",
             ""]
     (HERE / "recording-list.md").write_text("\n".join(out), encoding="utf-8")
     print(f"{len(rows)} recordings ({words} words, {len(rows) - words} sentences); "

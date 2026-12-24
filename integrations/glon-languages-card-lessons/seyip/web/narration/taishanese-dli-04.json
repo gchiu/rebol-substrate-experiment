@@ -2,7 +2,7 @@
   "schema": "glon-narration-plan",
   "version": 1,
   "lessonId": "taishanese-dli-04",
-  "bundleHash": "4b28fabe",
+  "bundleHash": "c160b608",
   "cards": [
     {
       "slide": 1,
@@ -25,17 +25,551 @@
       ]
     },
     {
+      "slide": 3,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Listen to the new word.",
+          "audio": "nar-en-8fe496b169"
+        },
+        {
+          "lang": "yue",
+          "text": "該一間"
+        },
+        {
+          "lang": "en",
+          "text": "It means this one, for a building or a room. Say it aloud.",
+          "audio": "nar-en-53a88ee1e2"
+        }
+      ]
+    },
+    {
+      "slide": 4,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say the Taishanese for this meaning. Then reveal the answer to check.",
+          "audio": "nar-en-c813e59294"
+        }
+      ]
+    },
+    {
+      "slide": 5,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Listen to the new word.",
+          "audio": "nar-en-8fe496b169"
+        },
+        {
+          "lang": "yue",
+          "text": "嚀一間"
+        },
+        {
+          "lang": "en",
+          "text": "It means that one, for a building or a room. Say it aloud.",
+          "audio": "nar-en-0aed141185"
+        }
+      ]
+    },
+    {
+      "slide": 6,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say the Taishanese for this meaning. Then reveal the answer to check.",
+          "audio": "nar-en-c813e59294"
+        }
+      ]
+    },
+    {
+      "slide": 7,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Listen to the new word.",
+          "audio": "nar-en-8fe496b169"
+        },
+        {
+          "lang": "yue",
+          "text": "學校"
+        },
+        {
+          "lang": "en",
+          "text": "It means school. Say it aloud.",
+          "audio": "nar-en-92ce4e52bf"
+        }
+      ]
+    },
+    {
+      "slide": 8,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say the Taishanese for this meaning. Then reveal the answer to check.",
+          "audio": "nar-en-c813e59294"
+        }
+      ]
+    },
+    {
+      "slide": 9,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Listen to the new word.",
+          "audio": "nar-en-8fe496b169"
+        },
+        {
+          "lang": "yue",
+          "text": "班房"
+        },
+        {
+          "lang": "en",
+          "text": "It means classroom. Say it aloud.",
+          "audio": "nar-en-d06a098092"
+        }
+      ]
+    },
+    {
+      "slide": 10,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say the Taishanese for this meaning. Then reveal the answer to check.",
+          "audio": "nar-en-c813e59294"
+        }
+      ]
+    },
+    {
+      "slide": 11,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Listen to the new word.",
+          "audio": "nar-en-8fe496b169"
+        },
+        {
+          "lang": "yue",
+          "text": "先生"
+        },
+        {
+          "lang": "en",
+          "text": "It means teacher, or sir. Say it aloud.",
+          "audio": "nar-en-c720cece48"
+        }
+      ]
+    },
+    {
+      "slide": 12,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say the Taishanese for this meaning. Then reveal the answer to check.",
+          "audio": "nar-en-c813e59294"
+        }
+      ]
+    },
+    {
+      "slide": 13,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Listen to the new word.",
+          "audio": "nar-en-8fe496b169"
+        },
+        {
+          "lang": "yue",
+          "text": "學生"
+        },
+        {
+          "lang": "en",
+          "text": "It means student. Say it aloud.",
+          "audio": "nar-en-f8e7840114"
+        }
+      ]
+    },
+    {
+      "slide": 14,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say the Taishanese for this meaning. Then reveal the answer to check.",
+          "audio": "nar-en-c813e59294"
+        }
+      ]
+    },
+    {
+      "slide": 15,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Listen to the new word.",
+          "audio": "nar-en-8fe496b169"
+        },
+        {
+          "lang": "yue",
+          "text": "黑板"
+        },
+        {
+          "lang": "en",
+          "text": "It means blackboard. Say it aloud.",
+          "audio": "nar-en-c76dca7cfd"
+        }
+      ]
+    },
+    {
+      "slide": 16,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say the Taishanese for this meaning. Then reveal the answer to check.",
+          "audio": "nar-en-c813e59294"
+        }
+      ]
+    },
+    {
+      "slide": 17,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Listen to the new word.",
+          "audio": "nar-en-8fe496b169"
+        },
+        {
+          "lang": "yue",
+          "text": "屋"
+        },
+        {
+          "lang": "en",
+          "text": "It means house, or home. Say it aloud.",
+          "audio": "nar-en-bf751f3b2f"
+        }
+      ]
+    },
+    {
+      "slide": 18,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say the Taishanese for this meaning. Then reveal the answer to check.",
+          "audio": "nar-en-c813e59294"
+        }
+      ]
+    },
+    {
+      "slide": 19,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Listen to the new word.",
+          "audio": "nar-en-8fe496b169"
+        },
+        {
+          "lang": "yue",
+          "text": "窗"
+        },
+        {
+          "lang": "en",
+          "text": "It means window. Say it aloud.",
+          "audio": "nar-en-5190f362eb"
+        }
+      ]
+    },
+    {
+      "slide": 20,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say the Taishanese for this meaning. Then reveal the answer to check.",
+          "audio": "nar-en-c813e59294"
+        }
+      ]
+    },
+    {
+      "slide": 21,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Listen to the new word.",
+          "audio": "nar-en-8fe496b169"
+        },
+        {
+          "lang": "yue",
+          "text": "門"
+        },
+        {
+          "lang": "en",
+          "text": "It means door. Say it aloud.",
+          "audio": "nar-en-71b2a4ce70"
+        }
+      ]
+    },
+    {
+      "slide": 22,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say the Taishanese for this meaning. Then reveal the answer to check.",
+          "audio": "nar-en-c813e59294"
+        }
+      ]
+    },
+    {
+      "slide": 23,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Listen to the new word.",
+          "audio": "nar-en-8fe496b169"
+        },
+        {
+          "lang": "yue",
+          "text": "有"
+        },
+        {
+          "lang": "en",
+          "text": "It means to have, or there is. Say it aloud.",
+          "audio": "nar-en-ac7ad83fe8"
+        }
+      ]
+    },
+    {
+      "slide": 24,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say the Taishanese for this meaning. Then reveal the answer to check.",
+          "audio": "nar-en-c813e59294"
+        }
+      ]
+    },
+    {
+      "slide": 25,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Listen to the new word.",
+          "audio": "nar-en-8fe496b169"
+        },
+        {
+          "lang": "yue",
+          "text": "冇"
+        },
+        {
+          "lang": "en",
+          "text": "It means to have not, or there isn't. Say it aloud.",
+          "audio": "nar-en-36babd777b"
+        }
+      ]
+    },
+    {
+      "slide": 26,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say the Taishanese for this meaning. Then reveal the answer to check.",
+          "audio": "nar-en-c813e59294"
+        }
+      ]
+    },
+    {
+      "slide": 27,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Listen to the new word.",
+          "audio": "nar-en-8fe496b169"
+        },
+        {
+          "lang": "yue",
+          "text": "有冇"
+        },
+        {
+          "lang": "en",
+          "text": "It asks: is there, or is there not? Say it aloud.",
+          "audio": "nar-en-d63e458c9a"
+        }
+      ]
+    },
+    {
+      "slide": 28,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say the Taishanese for this meaning. Then reveal the answer to check.",
+          "audio": "nar-en-c813e59294"
+        }
+      ]
+    },
+    {
+      "slide": 29,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Listen to the new word.",
+          "audio": "nar-en-8fe496b169"
+        },
+        {
+          "lang": "yue",
+          "text": "呀"
+        },
+        {
+          "lang": "en",
+          "text": "It is a particle that softens a question. Say it aloud.",
+          "audio": "nar-en-8e5865fb46"
+        }
+      ]
+    },
+    {
+      "slide": 30,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say the Taishanese for this meaning. Then reveal the answer to check.",
+          "audio": "nar-en-c813e59294"
+        }
+      ]
+    },
+    {
       "slide": 31,
       "segments": [
         {
           "lang": "en",
-          "text": "Now put the words together into complete sentences, then listen to the questions.",
-          "audio": "nar-en-7fe6f9078e"
+          "text": "Now put the words together into complete sentences.",
+          "audio": "nar-en-cc55e2ad71"
+        }
+      ]
+    },
+    {
+      "slide": 32,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Put the words in order to make the sentence. Say it aloud, then check.",
+          "audio": "nar-en-786dedc159"
+        }
+      ]
+    },
+    {
+      "slide": 33,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Put the words in order to make the sentence. Say it aloud, then check.",
+          "audio": "nar-en-786dedc159"
+        }
+      ]
+    },
+    {
+      "slide": 34,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Put the words in order to make the sentence. Say it aloud, then check.",
+          "audio": "nar-en-786dedc159"
+        }
+      ]
+    },
+    {
+      "slide": 35,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Put the words in order to make the sentence. Say it aloud, then check.",
+          "audio": "nar-en-786dedc159"
+        }
+      ]
+    },
+    {
+      "slide": 36,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Put the words in order to make the sentence. Say it aloud, then check.",
+          "audio": "nar-en-786dedc159"
+        }
+      ]
+    },
+    {
+      "slide": 37,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Put the words in order to make the sentence. Say it aloud, then check.",
+          "audio": "nar-en-786dedc159"
+        }
+      ]
+    },
+    {
+      "slide": 38,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Put the words in order to make the sentence. Say it aloud, then check.",
+          "audio": "nar-en-786dedc159"
+        }
+      ]
+    },
+    {
+      "slide": 39,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Put the words in order to make the sentence. Say it aloud, then check.",
+          "audio": "nar-en-786dedc159"
+        }
+      ]
+    },
+    {
+      "slide": 40,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Listening practice. Hear each sentence and work out what it means before you reveal the text.",
+          "audio": "nar-en-78f831c5e2"
+        }
+      ]
+    },
+    {
+      "slide": 41,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Listen, and work out the meaning.",
+          "audio": "nar-en-04def57903"
+        },
+        {
+          "lang": "yue",
+          "text": "嚀一間學校有冇班房呀？"
+        },
+        {
+          "lang": "en",
+          "text": "Listen again if you need to. Then reveal the text.",
+          "audio": "nar-en-6c2dfd6cd0"
         }
       ]
     },
     {
       "slide": 42,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Listen, and work out the meaning.",
+          "audio": "nar-en-04def57903"
+        },
+        {
+          "lang": "yue",
+          "text": "冇，嚀一間班房冇先生。"
+        },
+        {
+          "lang": "en",
+          "text": "Listen again if you need to. Then reveal the text.",
+          "audio": "nar-en-6c2dfd6cd0"
+        }
+      ]
+    },
+    {
+      "slide": 43,
       "segments": [
         {
           "lang": "en",
@@ -50,12 +584,132 @@
       ]
     },
     {
+      "slide": 44,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say it in Taishanese. Then reveal the answer to check.",
+          "audio": "nar-en-21b16b23cb"
+        }
+      ]
+    },
+    {
+      "slide": 45,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say it in Taishanese. Then reveal the answer to check.",
+          "audio": "nar-en-21b16b23cb"
+        }
+      ]
+    },
+    {
+      "slide": 46,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say it in Taishanese. Then reveal the answer to check.",
+          "audio": "nar-en-21b16b23cb"
+        }
+      ]
+    },
+    {
       "slide": 47,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say it in Taishanese. Then reveal the answer to check.",
+          "audio": "nar-en-21b16b23cb"
+        }
+      ]
+    },
+    {
+      "slide": 48,
       "segments": [
         {
           "lang": "en",
           "text": "Role-play. Say each turn aloud, then reveal the answer to check.",
           "audio": "nar-en-63b96cf804"
+        }
+      ]
+    },
+    {
+      "slide": 49,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say it in Taishanese. Then reveal the answer to check.",
+          "audio": "nar-en-21b16b23cb"
+        }
+      ]
+    },
+    {
+      "slide": 50,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say it in Taishanese. Then reveal the answer to check.",
+          "audio": "nar-en-21b16b23cb"
+        }
+      ]
+    },
+    {
+      "slide": 51,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say it in Taishanese. Then reveal the answer to check.",
+          "audio": "nar-en-21b16b23cb"
+        }
+      ]
+    },
+    {
+      "slide": 52,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say it in Taishanese. Then reveal the answer to check.",
+          "audio": "nar-en-21b16b23cb"
+        }
+      ]
+    },
+    {
+      "slide": 53,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say it in Taishanese. Then reveal the answer to check.",
+          "audio": "nar-en-21b16b23cb"
+        }
+      ]
+    },
+    {
+      "slide": 54,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say it in Taishanese. Then reveal the answer to check.",
+          "audio": "nar-en-21b16b23cb"
+        }
+      ]
+    },
+    {
+      "slide": 55,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say it in Taishanese. Then reveal the answer to check.",
+          "audio": "nar-en-21b16b23cb"
+        }
+      ]
+    },
+    {
+      "slide": 56,
+      "segments": [
+        {
+          "lang": "en",
+          "text": "Say it in Taishanese. Then reveal the answer to check.",
+          "audio": "nar-en-21b16b23cb"
         }
       ]
     }

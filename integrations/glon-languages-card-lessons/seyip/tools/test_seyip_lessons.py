@@ -26,6 +26,8 @@ sequential):
   - a recall card's automatic narration plays no Seyip; revealing plays the
     answer recording, and nothing overlaps;
   - a listen card hides the text while its narration plays the card recording;
+  - with --all-audio, every card that has audio plays exactly its own recording
+    (Play, or the answer played on reveal);
   - English narration switched off in Settings stays off in the next lesson
     (after a reload), while the Seyip narration segment and the card's Play
     button still play the native recording; switching it back on persists.
@@ -178,10 +180,15 @@ def static_checks(web: Path, rec_dir: Path | None, fails: list) -> dict:
     return report
 
 
-def browser_checks(base: str, web: Path, fails: list) -> None:
+def browser_checks(base: str, web: Path, fails: list, all_audio: bool = False) -> None:
     from playwright.sync_api import sync_playwright
     man = {e["resourceId"]: e for e in json.loads((web / "audio" / "manifest.json").read_text())["entries"]}
-    key = lambda url: (len(url), url[200:260])
+    def key(url: str) -> str:
+        """FNV-1a over the whole data: URL (the same function runs in the page)."""
+        h = 2166136261
+        for ch in url:
+            h = ((h ^ ord(ch)) * 16777619) & 0xFFFFFFFF
+        return "%d|%08x" % (len(url), h)
     by_key = {key(e["url"]): r for r, e in man.items() if e.get("url")}
     hook = """
     window.__log = []; window.__t0 = performance.now();
@@ -196,7 +203,9 @@ def browser_checks(base: str, web: Path, fails: list) -> None:
         el.addEventListener('ended', () => end('ended'));
       }
       const s = String(el.currentSrc || el.src);
-      el.__k = s.length + '|' + s.slice(200, 260);
+      let h = 2166136261;
+      for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+      el.__k = s.length + '|' + h.toString(16).padStart(8, '0');
       return _play.call(el).catch(() => {});
     };
     """
@@ -211,8 +220,7 @@ def browser_checks(base: str, web: Path, fails: list) -> None:
         return page.main_frame
 
     def rid_of(k):
-        n, _, mid = k.partition("|")
-        return by_key.get((int(n), mid), "?")
+        return by_key.get(k, "?")
 
     def settle(fr, page, ms=20000):
         """Wait until nothing has played for 1.5 s, then return the play log as (event, rid, t)."""
@@ -341,9 +349,40 @@ def browser_checks(base: str, web: Path, fails: list) -> None:
         print("English back on, Lesson 2 筆: stored", stored, "narration", seq)
         if stored != "true" or seq != ["en", "native", "en"]:
             fails.append(f"English back on: stored={stored}, narration {seq}")
+        ctx.close()
+
+        # 5. every card with audio plays its own recording (narration off, so only card audio plays)
+        if all_audio:
+            ctx = browser.new_context(viewport={"width": 1100, "height": 900}, http_credentials=auth)
+            ctx.add_init_script(hook)
+            ctx.add_init_script("try { localStorage.setItem('glon-narrate-instruction','false');"
+                                " localStorage.setItem('glon-narrate-target','false'); } catch (e) {}")
+            page = ctx.new_page()
+            page.on("pageerror", lambda e: errs.append(str(e)))
+            cur = json.loads((web / "student" / "curriculum.json").read_text())
+            checked = 0
+            for les in [l for u in cur["units"] for l in u["lessons"]]:
+                for c in cards_of((web / "bundles" / (les["bundle"] + ".glon")).read_text(encoding="utf-8")):
+                    if not c.get("audio") or c["audio"] not in man:
+                        continue
+                    fr = open_card(les["id"], c)
+                    fr.evaluate("window.__log = []")
+                    if c["kind"] in ("recall", "build"):
+                        fr.locator("[data-glon-event='reveal']").first.click()
+                        page.wait_for_timeout(300)
+                    if not [r for ev, r, _ in [(x["ev"], rid_of(x["src"]), 0) for x in fr.evaluate("window.__log")] if ev == "start"]:
+                        btn = fr.locator("[data-glon-event='audio-play']")
+                        if btn.count():
+                            btn.first.click()
+                    log = settle(fr, page, 8000)
+                    got = starts(log)
+                    if got[:1] != [c["audio"]]:
+                        fails.append(f"{les['id']} card {c['slide']} ({c['kind']} {c['target']}): played {got}, want {c['audio']}")
+                    checked += 1
+            print("every card's own recording played:", checked, "cards")
+            ctx.close()
         for e in errs:
             fails.append("page error: " + e)
-        ctx.close()
         browser.close()
 
 
@@ -356,7 +395,7 @@ def main() -> int:
     for k, v in report.items():
         print(k, v)
     if base:
-        browser_checks(base, web, fails)
+        browser_checks(base, web, fails, "--all-audio" in sys.argv)
     for f in fails:
         print("FAIL", f)
     print("SEYIP_LESSONS_OK" if not fails else f"SEYIP_LESSONS_FAILED ({len(fails)})")

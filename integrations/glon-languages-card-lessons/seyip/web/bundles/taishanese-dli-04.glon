@@ -5,60 +5,112 @@ cards: reduce [
   narrate [ "en:In this lesson you ask whether a school, a classroom or a house has something, and answer yes or no." ]
   explain "New words first: listen and repeat, then recall each word before the sentences."
   narrate [ "en:First learn the words. Listen, repeat, then say each word from its meaning." ]
-  introduce "該一間" "this one (a building or room). Audio unavailable" "w:ts-this-room" ""
-  recall "this one (a building or room)" "該一間" "this one (a building or room). Audio unavailable" ""
-  introduce "嚀一間" "that one (a building or room). Audio unavailable" "w:ts-that-room" ""
-  recall "that one (a building or room)" "嚀一間" "that one (a building or room). Audio unavailable" ""
-  introduce "學校" "school. Audio unavailable" "w:ts-school" ""
-  recall "school" "學校" "school. Audio unavailable" ""
-  introduce "班房" "classroom. Audio unavailable" "w:ts-classroom" ""
-  recall "classroom" "班房" "classroom. Audio unavailable" ""
-  introduce "先生" "teacher; Mr.; sir. Audio unavailable" "w:ts-teacher" ""
-  recall "teacher; Mr.; sir" "先生" "teacher; Mr.; sir. Audio unavailable" ""
-  introduce "學生" "student. Audio unavailable" "w:ts-student" ""
-  recall "student" "學生" "student. Audio unavailable" ""
-  introduce "黑板" "blackboard. Audio unavailable" "w:ts-blackboard" ""
-  recall "blackboard" "黑板" "blackboard. Audio unavailable" ""
-  introduce "屋" "house; home. Audio unavailable" "w:ts-house" ""
-  recall "house; home" "屋" "house; home. Audio unavailable" ""
-  introduce "窗" "window. Audio unavailable" "w:ts-window" ""
-  recall "window" "窗" "window. Audio unavailable" ""
-  introduce "門" "door. Audio unavailable" "w:ts-door" ""
-  recall "door" "門" "door. Audio unavailable" ""
-  introduce "有" "to have; there is. Audio unavailable" "w:ts-have" ""
-  recall "to have; there is" "有" "to have; there is. Audio unavailable" ""
-  introduce "冇" "to have not; there isn't. Audio unavailable" "w:ts-have-not" ""
-  recall "to have not; there isn't" "冇" "to have not; there isn't. Audio unavailable" ""
-  introduce "有冇" "have or not? (yes-or-no question). Audio unavailable" "w:ts-have-or-not" ""
-  recall "have or not? (yes-or-no question)" "有冇" "have or not? (yes-or-no question). Audio unavailable" ""
-  introduce "呀" "final particle (soft question). Audio unavailable" "w:ts-a" ""
-  recall "final particle (soft question)" "呀" "final particle (soft question). Audio unavailable" ""
-  explain "Build each complete sentence from its parts, then listen."
-  narrate [ "en:Now put the words together into complete sentences, then listen to the questions." ]
+  introduce "該一間" "this one (a building or room)" "w:ts-this-room" ""
+  narrate [ "en:Listen to the new word." "yue:該一間" "en:It means this one, for a building or a room. Say it aloud." ]
+  recall "this one (a building or room)" "該一間" "this one (a building or room)" ""
+  narrate [ "en:Say the Taishanese for this meaning. Then reveal the answer to check." ]
+  introduce "嚀一間" "that one (a building or room)" "w:ts-that-room" ""
+  narrate [ "en:Listen to the new word." "yue:嚀一間" "en:It means that one, for a building or a room. Say it aloud." ]
+  recall "that one (a building or room)" "嚀一間" "that one (a building or room)" ""
+  narrate [ "en:Say the Taishanese for this meaning. Then reveal the answer to check." ]
+  introduce "學校" "school" "w:ts-school" ""
+  narrate [ "en:Listen to the new word." "yue:學校" "en:It means school. Say it aloud." ]
+  recall "school" "學校" "school" ""
+  narrate [ "en:Say the Taishanese for this meaning. Then reveal the answer to check." ]
+  introduce "班房" "classroom" "w:ts-classroom" ""
+  narrate [ "en:Listen to the new word." "yue:班房" "en:It means classroom. Say it aloud." ]
+  recall "classroom" "班房" "classroom" ""
+  narrate [ "en:Say the Taishanese for this meaning. Then reveal the answer to check." ]
+  introduce "先生" "teacher; Mr.; sir" "w:ts-teacher" ""
+  narrate [ "en:Listen to the new word." "yue:先生" "en:It means teacher, or sir. Say it aloud." ]
+  recall "teacher; Mr.; sir" "先生" "teacher; Mr.; sir" ""
+  narrate [ "en:Say the Taishanese for this meaning. Then reveal the answer to check." ]
+  introduce "學生" "student" "w:ts-student" ""
+  narrate [ "en:Listen to the new word." "yue:學生" "en:It means student. Say it aloud." ]
+  recall "student" "學生" "student" ""
+  narrate [ "en:Say the Taishanese for this meaning. Then reveal the answer to check." ]
+  introduce "黑板" "blackboard" "w:ts-blackboard" ""
+  narrate [ "en:Listen to the new word." "yue:黑板" "en:It means blackboard. Say it aloud." ]
+  recall "blackboard" "黑板" "blackboard" ""
+  narrate [ "en:Say the Taishanese for this meaning. Then reveal the answer to check." ]
+  introduce "屋" "house; home" "w:ts-house" ""
+  narrate [ "en:Listen to the new word." "yue:屋" "en:It means house, or home. Say it aloud." ]
+  recall "house; home" "屋" "house; home" ""
+  narrate [ "en:Say the Taishanese for this meaning. Then reveal the answer to check." ]
+  introduce "窗" "window" "w:ts-window" ""
+  narrate [ "en:Listen to the new word." "yue:窗" "en:It means window. Say it aloud." ]
+  recall "window" "窗" "window" ""
+  narrate [ "en:Say the Taishanese for this meaning. Then reveal the answer to check." ]
+  introduce "門" "door" "w:ts-door" ""
+  narrate [ "en:Listen to the new word." "yue:門" "en:It means door. Say it aloud." ]
+  recall "door" "門" "door" ""
+  narrate [ "en:Say the Taishanese for this meaning. Then reveal the answer to check." ]
+  introduce "有" "to have; there is" "w:ts-have" ""
+  narrate [ "en:Listen to the new word." "yue:有" "en:It means to have, or there is. Say it aloud." ]
+  recall "to have; there is" "有" "to have; there is" ""
+  narrate [ "en:Say the Taishanese for this meaning. Then reveal the answer to check." ]
+  introduce "冇" "to have not; there isn't" "w:ts-have-not" ""
+  narrate [ "en:Listen to the new word." "yue:冇" "en:It means to have not, or there isn't. Say it aloud." ]
+  recall "to have not; there isn't" "冇" "to have not; there isn't" ""
+  narrate [ "en:Say the Taishanese for this meaning. Then reveal the answer to check." ]
+  introduce "有冇" "have or not? (yes-or-no question)" "w:ts-have-or-not" ""
+  narrate [ "en:Listen to the new word." "yue:有冇" "en:It asks: is there, or is there not? Say it aloud." ]
+  recall "have or not? (yes-or-no question)" "有冇" "have or not? (yes-or-no question)" ""
+  narrate [ "en:Say the Taishanese for this meaning. Then reveal the answer to check." ]
+  introduce "呀" "final particle (soft question)" "w:ts-a" ""
+  narrate [ "en:Listen to the new word." "yue:呀" "en:It is a particle that softens a question. Say it aloud." ]
+  recall "final particle (soft question)" "呀" "final particle (soft question)" ""
+  narrate [ "en:Say the Taishanese for this meaning. Then reveal the answer to check." ]
+  explain "Build each complete sentence from its parts."
+  narrate [ "en:Now put the words together into complete sentences." ]
   build ["該一間" "係唔係" "學校"] "該一間係唔係學校？" "Is this one a school?" ""
+  narrate [ "en:Put the words in order to make the sentence. Say it aloud, then check." ]
   build ["係" "該一間" "係" "學校"] "係，該一間係學校。" "Yes, this one is a school." ""
+  narrate [ "en:Put the words in order to make the sentence. Say it aloud, then check." ]
   build ["嚀一間" "學校" "有冇" "班房" "呀"] "嚀一間學校有冇班房呀？" "Does that school have classrooms?" ""
+  narrate [ "en:Put the words in order to make the sentence. Say it aloud, then check." ]
   build ["有" "嚀一間" "學校" "有" "班房"] "有，嚀一間學校有班房。" "Yes, that school has classrooms." ""
+  narrate [ "en:Put the words in order to make the sentence. Say it aloud, then check." ]
   build ["該一間" "班房" "有冇" "先生" "呀"] "該一間班房有冇先生呀？" "Is there a teacher in this classroom?" ""
+  narrate [ "en:Put the words in order to make the sentence. Say it aloud, then check." ]
   build ["冇" "嚀一間" "班房" "冇" "先生"] "冇，嚀一間班房冇先生。" "No, that classroom has no teacher." ""
+  narrate [ "en:Put the words in order to make the sentence. Say it aloud, then check." ]
   build ["嚀一間" "屋" "有" "門" "嗎"] "嚀一間屋有門嗎？" "Does that house have a door?" ""
+  narrate [ "en:Put the words in order to make the sentence. Say it aloud, then check." ]
   build ["有" "該一間" "屋" "有" "門"] "有，該一間屋有門。" "Yes, this house has a door." ""
+  narrate [ "en:Put the words in order to make the sentence. Say it aloud, then check." ]
+  explain "Listening: hear each sentence, work out what it means, then reveal the text."
+  narrate [ "en:Listening practice. Hear each sentence and work out what it means before you reveal the text." ]
   listen "嚀一間學校有冇班房呀？" "Does that school have classrooms?" ""
+  narrate [ "en:Listen, and work out the meaning." "yue:嚀一間學校有冇班房呀？" "en:Listen again if you need to. Then reveal the text." ]
   listen "冇，嚀一間班房冇先生。" "No, that classroom has no teacher." ""
+  narrate [ "en:Listen, and work out the meaning." "yue:冇，嚀一間班房冇先生。" "en:Listen again if you need to. Then reveal the text." ]
   explain "有冇 + thing = is there…? Answer 有 (yes) or 冇 (no), then repeat the sentence."
   narrate [ "en:To ask whether something is there, say have, not have, then the thing." "en:Answer with have for yes, or have not for no, and then say the whole sentence." ]
   recall "Ask whether that classroom has a blackboard." "嚀一間班房有冇黑板呢？" "Does that classroom have a blackboard?" ""
+  narrate [ "en:Say it in Taishanese. Then reveal the answer to check." ]
   recall "Say yes, this classroom has a blackboard." "有，該一間班房有黑板。" "Yes, this classroom has a blackboard." ""
+  narrate [ "en:Say it in Taishanese. Then reveal the answer to check." ]
   recall "Ask whether this house has windows." "該一間屋有窗嗎？" "Does this house have windows?" ""
+  narrate [ "en:Say it in Taishanese. Then reveal the answer to check." ]
   recall "Say no, that house has no windows." "冇，嚀一間屋冇窗。" "No, that house has no windows." ""
+  narrate [ "en:Say it in Taishanese. Then reveal the answer to check." ]
   explain "Role-play: a visitor asks you about the school. Say each turn aloud before revealing it."
   narrate [ "en:Role-play. Say each turn aloud, then reveal the answer to check." ]
   recall "Ask how the visitor is." "你好嗎？" "How are you?" "ts-dli-l06-how-are-you"
+  narrate [ "en:Say it in Taishanese. Then reveal the answer to check." ]
   recall "Answer that you are fine." "我好好。" "I am fine." "ts-dli-l06-im-fine"
+  narrate [ "en:Say it in Taishanese. Then reveal the answer to check." ]
   recall "Ask whether this one is a school." "該一間係唔係學校？" "Is this one a school?" ""
+  narrate [ "en:Say it in Taishanese. Then reveal the answer to check." ]
   recall "Say yes, this one is a school." "係，該一間係學校。" "Yes, this one is a school." ""
+  narrate [ "en:Say it in Taishanese. Then reveal the answer to check." ]
   recall "Ask whether this classroom has a teacher." "該一間班房有冇先生呀？" "Is there a teacher in this classroom?" ""
+  narrate [ "en:Say it in Taishanese. Then reveal the answer to check." ]
   recall "Say no, that classroom has no teacher." "冇，嚀一間班房冇先生。" "No, that classroom has no teacher." ""
+  narrate [ "en:Say it in Taishanese. Then reveal the answer to check." ]
   recall "Thank the visitor." "唔該" "Thank you." "ts-dli-l06-thank-you"
+  narrate [ "en:Say it in Taishanese. Then reveal the answer to check." ]
   recall "Reply that there is no need for thanks." "唔使唔該" "You're welcome; there is no need for thanks." "ts-dli-l06-youre-welcome"
+  narrate [ "en:Say it in Taishanese. Then reveal the answer to check." ]
 ]
