@@ -1,0 +1,15 @@
+[
+ {"id": "n01_opening", "text": "Welcome to Glon Languages. This demonstration shows how our interactive learning system teaches Taishanese, also called Seyip, through structured vocabulary practice and progressive sentence construction."},
+ {"id": "n02_voice", "text": "Every recording in these lessons is spoken by a native Seyip speaker. The course text is based on a Taishanese course from the early nineteen-sixties.", "sub": "Every recording in these lessons is spoken by a native Seyip speaker. | The course text is based on a Taishanese course from the early 1960s."},
+ {"id": "n03_vocab", "text": "Each lesson begins with new vocabulary. The student sees the written word, a guide to its pronunciation and its meaning, and then hears the speaker say it."},
+ {"id": "n04_replay", "text": "Any recording can be replayed as often as needed, or slowed to three-quarter speed, so that every sound can be heard clearly."},
+ {"id": "n05_guide", "text": "Short spoken English guidance explains each step. Students can switch it off in Settings, and the Taishanese recordings still play."},
+ {"id": "n06_recall", "text": "Next comes active recall. The student sees only the English, and tries to say the Taishanese aloud from memory, before revealing the answer."},
+ {"id": "n07_compare", "text": "The answer is played straight away, so students can compare their own pronunciation with the native speaker."},
+ {"id": "n08_build", "text": "Once the words are familiar, students build complete sentences. To ask, is this chalk, the student taps the words in order: this piece, is it, and chalk."},
+ {"id": "n09_hear", "text": "The finished sentence is then played, so the student hears how the words combine in natural speech."},
+ {"id": "n10_listen", "text": "In listening practice, the student hears a sentence before any text appears, and works out what it means."},
+ {"id": "n11_reveal", "text": "Only then is the text revealed, so they can check their understanding."},
+ {"id": "n12_roleplay", "text": "Finally, a short role-play brings everything together. The student takes each turn in a conversation with a neighbour, speaking first, and then revealing the expected reply."},
+ {"id": "n13_closing", "text": "Rather than simply memorising words, students progressively learn to understand and construct sentences, developing the skills needed for everyday conversation."}
+]
