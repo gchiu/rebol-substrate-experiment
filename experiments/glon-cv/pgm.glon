@@ -1,0 +1,72 @@
+;; pgm.glon -- matrices and the ASCII PGM reader, for both applications.
+;;
+;;   cv/matrix n          a matrix of n zeros
+;;   cv/open              start a new image
+;;   cv/add-line s i      one line of the PGM file, from byte i of s
+;;   cv/loaded?           1 once every pixel is in cv/grey; cv/error says why not
+;;
+;; A matrix is a managed STRING! of one cell a pixel with cv/guard zero cells
+;; before and after the pixels; it is made by doubling, which takes no code
+;; cells.  A pixel is an index y * w + x.  The application defines cv/room,
+;; which makes its matrices once cv/w and cv/h are known, and cv/row, which
+;; reads one line of values.
+[
+cv/zeros: func [n] [
+    either < n 2 [ mk-string [ 0 ] ] [
+        h: cv/zeros / + n 1 2
+        either = n * 2 s/length h [ s/+ h h ] [ s/span s/+ h h 0 n ]
+    ]
+]
+cv/matrix: func [n] [ cv/zeros + n * 2 cv/guard ]
+cv/at: func [m i] [ s/raw-at m + cv/guard i ]
+cv/text: func [m n] [ s/span m cv/guard + cv/guard n ]
+
+;; the largest side: the panes are 256 x 256, as RedCV's are
+cv/side: 256
+cv/w: 0
+cv/h: 0
+cv/n: 0
+cv/size: 0                  ;; pixels in each matrix now
+cv/grey: 0
+
+;; ---- the ASCII PGM reader (a line at a time, as the host sends them) --------
+;; want: 0 "P2", 1 "width height", 2 the largest value, 3 pixels, 4 failed
+cv/want: 0
+cv/max: 255
+cv/got: 0
+cv/error: ""
+cv/fail: func [why] [ cv/error: why  cv/want: 4 ]
+cv/open: func [] [ cv/want: 0  cv/got: 0  cv/n: 0  cv/error: "" ]
+cv/loaded?: func [] [ either = cv/want 3 [ = cv/got cv/n ] [ 0 ] ]
+cv/digit?: func [s i] [ either < i s/length s [ either >= s/at s i 48 [ <= s/at s i 57 ] [ 0 ] ] [ 0 ] ]
+cv/add-line: func [s i] [
+    either = cv/want 3 [
+        cv/got: cv/row s i
+    ] [
+        either either >= i s/length s [ 1 ] [ = s/at s i 35 ] [ 0 ] [ cv/header s i ]
+    ]
+]
+cv/header: func [s i] [
+    either = cv/want 0 [
+        either s/= s/span s i s/length s "P2" [ cv/want: 1 ] [ cv/fail "not an ASCII PGM (P2) file" ]
+    ] [ either = cv/want 1 [
+        j: s/find-byte s i 32
+        either either cv/digit? s i [ cv/digit? s + j 1 ] [ 0 ] [
+            cv/w: parse-int-at s i 0
+            cv/h: parse-int-at s + j 1 0
+            either either > cv/w cv/side [ 1 ] [ > cv/h cv/side ] [ cv/fail "larger than 256 x 256" ] [
+                either either < cv/w 2 [ 1 ] [ < cv/h 2 ] [ cv/fail "smaller than 2 x 2" ] [
+                    cv/n: * cv/w cv/h
+                    cv/room
+                    cv/want: 2
+                ]
+            ]
+        ] [ cv/fail "no width and height" ]
+    ] [ either = cv/want 2 [
+        cv/max: either cv/digit? s i [ parse-int-at s i 0 ] [ 0 ]
+        either < cv/max 1 [ cv/fail "no largest value" ] [ cv/want: 3 ]
+    ] [ 0 ] ] ]
+]
+cv/x: func [p] [ - p * / p cv/w cv/w ]
+cv/y: func [p] [ / p cv/w ]
+]

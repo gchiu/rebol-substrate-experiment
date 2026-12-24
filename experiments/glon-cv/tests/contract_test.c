@@ -2,11 +2,11 @@
  *
  *   contract_test FILE... -- the Glon files of the application, compiled routines included
  *
- * Every masm routine of contour.intent is run beside a masm word that takes
+ * Every masm routine of either application that is loaded is run beside a masm word that takes
  * the same arguments and does nothing, from the same saved memory; whatever
  * differs afterwards, in all of S1's memory, is what the routine itself did.
  * Allowed: its result, the scratch cells the compiler uses (A B C F, M1_S0 to
- * M1_S7), dead data-stack cells above the top, and elements 0 to n - 1 of the
+ * M1_S8), dead data-stack cells above the top, and elements 0 to n - 1 of the
  * matrix it is documented to write.  Built like tests/kernel_test.c. */
 #include "r0_s1.h"
 #include "m1_layout.h"
@@ -15,6 +15,7 @@
 #include <string.h>
 
 #define GUARD 1024
+_Static_assert(T_STRING == 12, "tools/intentc.py: T_STRING");
 #define N 1600                          /* 40 x 40 */
 #define CELLS ((size_t)GLON_PROFILE_MEM_CELLS)
 
@@ -48,10 +49,18 @@ static void check(int ok, const char *what) { printf("  %s %s\n", ok ? "ok  " : 
 
 static const struct { const char *name, *args; int arity; const char *writes; } T[] = {
     { "cv/pgm-row",   "line 0 600 dst 0 1600 255", 7, "dst" },
+    { "cv/pgm-row",   "line 0 600 dst 0 1600",     6, "dst" },      /* the line detection application's */
     { "cv/threshold", "src dst 1600 127 255 0",    6, "dst" },
     { "cv/find",      "src 0 1 1600 999",          5, NULL },
     { "cv/border",    "bits 40 40 255 dst",        5, "dst" },
     { "matrix/poke",  "dst 7 99",                  0, "dst" },
+    { "cv/convolve",  "src dst 40 40 kernel 3",    6, "dst" },
+    { "cv/hough",     "src dst 40 40 127 bits src 8796093022208 1600", 9, "dst" },
+    { "cv/scale",     "dst 1600 200",              3, "dst" },
+    { "cv/largest",   "src 1600",                  2, NULL },
+    { "cv/grey-votes", "src dst 1600 255 2",       5, "dst" },
+    { "cv/at-least",  "src 0 1600 999",            4, NULL },
+    { "cv/peak?",     "src 8 4 90 255",            5, NULL },
 };
 
 int main(int argc, char **argv) {
@@ -71,11 +80,23 @@ int main(int argc, char **argv) {
           " mk: func [x] [ s/+ x mk-string [] ]"
           " src: mk bytes dst: mk bytes bits: mk bytes line: grow \"12 200 7 255 \" 64"
           " nop0: masm 3 [ DROP DROP DROP ARITY 0 EXIT ]"     /* a store has no result */
+          " kernel: mk mk-string [ 0 1 0 1 1 1 0 1 0 ] kernel: s/+ s/span bytes 0 1024 s/+ kernel s/span bytes 0 1024"
+          " nop2: masm 2 [ DROP DROP LIT 0 ARITY 1 EXIT ]"
+          " nop3: masm 3 [ DROP DROP DROP LIT 0 ARITY 1 EXIT ]"
+          " nop4: masm 4 [ DROP DROP DROP DROP LIT 0 ARITY 1 EXIT ]"
+          " nop9: masm 9 [ DROP DROP DROP DROP DROP DROP DROP DROP DROP LIT 0 ARITY 1 EXIT ]"
           " nop5: masm 5 [ DROP DROP DROP DROP DROP LIT 0 ARITY 1 EXIT ]"
           " nop6: masm 6 [ DROP DROP DROP DROP DROP DROP LIT 0 ARITY 1 EXIT ]"
           " nop7: masm 7 [ DROP DROP DROP DROP DROP DROP DROP LIT 0 ARITY 1 EXIT ] 0");
     value("cv/threshold src bits 1600 127 255 0");
+    int tested = 0;
     for (size_t t = 0; t < sizeof T / sizeof *T; t++) {
+        snprintf(src, sizeof src, "e: judge [ probe: :%s 1 ] either sin? e [ 0 ] [ 1 ]", T[t].name);
+        if (value(src) == mk_int(0)) continue;          /* not in this application */
+        snprintf(src, sizeof src, ":%s", T[t].name);
+        cell word = value(src);
+        if (T[t].arity && M[r0_untag(word) + RAW_ARITY] != T[t].arity) continue;
+        tested++;
         printf("%s %s\n", T[t].name, T[t].args);
         /* one program for both, so that only the word it finds differs */
         snprintf(src, sizeof src, "probe: :%s 0", T[t].name);
@@ -86,8 +107,6 @@ int main(int argc, char **argv) {
         exec(be_idle, "probe");
         cell prog = parse(src);
         cell to = T[t].writes ? r0_untag(value(T[t].writes)) + 1 + GUARD : 0;
-        snprintf(src, sizeof src, ":%s", T[t].name);
-        cell word = value(src);
         snprintf(src, sizeof src, ":nop%d", T[t].arity);
         cell nop = value(src);
         exec(prog, "nop");                              /* settle whatever a first run changes */
@@ -108,7 +127,7 @@ int main(int argc, char **argv) {
             else if (c < M[RV_DSLIM] - R0S1_DS_GUARD) { code++; printf("    code %ld: %ld, was %ld\n", (long)c, (long)M[i], (long)m1[i]); }
             else if (c < R0S1_DS_INIT) { above++; if (R0S1_DS_INIT - c > high) high = R0S1_DS_INIT - c; }
             else if (c == RV_SCRATCH_A || c == RV_SCRATCH_B || c == RV_SCRATCH_C || c == RV_SCRATCH_F
-                     || (c >= M1_S0 && c <= M1_S0 + 7)) scratch++;
+                     || (c >= M1_S0 && c <= M1_S0 + 8)) scratch++;
             else if (to && c >= to && c < to + N) dest++;
             else if (c >= RV_RES_BUF && c < RV_RES_BUF + 4) res++;
             else { if (other++ < 8) printf("    cell %ld: %ld, was %ld\n", (long)c, (long)M[i], (long)m1[i]); }
@@ -120,6 +139,6 @@ int main(int argc, char **argv) {
         check(other == 0, "nothing else in S1's memory changed: no allocation, no neighbour, no runtime cell");
         check(M[GC_COLLECT_CNT] == collected, "no collection");
     }
-    printf("%d failures\n", fails);
-    return fails != 0;
+    printf("%d routines, %d failures\n", tested, fails);
+    return fails != 0 || !tested;
 }

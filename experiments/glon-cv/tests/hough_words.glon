@@ -1,0 +1,14 @@
+;; tests/hough_words.glon -- words for tests/hough_test.c, added to the
+;; application in build/hough_test.glon only.
+[
+;; a hash of the first n cells of m
+test/hash: func [m n] [
+    b: 0
+    loop/for 0 n func [i] [
+        b: + * b 31 cv/at m i
+        b: - b * 1000003 / b 1000003
+    ]
+    b
+]
+test/r: ""
+]

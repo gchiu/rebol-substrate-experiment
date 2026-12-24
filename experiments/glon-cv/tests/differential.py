@@ -2,7 +2,7 @@
 """differential.py KERNEL_TEST ROOT [PROGRAMS [SEED]] -- interpreted and
 compiled execution, compared.
 
-Random programs in the notation, and contour.intent's own routines on random
+Random programs in the notation, and the applications' own routines on random
 matrices, are run four ways:
 
   interp   tests/interp.py, NOTATION.md executed directly
@@ -127,7 +127,8 @@ def glon(src, *opt):
 
 
 def fill(name, cells):
-    return ' '.join('matrix/poke %s %d %d' % (name, i, v) for i, v in enumerate(cells))
+    p = ['matrix/poke %s %d %d' % (name, i, v) for i, v in enumerate(cells)]
+    return [' '.join(p[i:i + 60]) for i in range(0, len(p), 60)]
 
 
 PIECE = 24                                      # Glon prints at most 32 items of a list
@@ -146,7 +147,7 @@ def batch(kt, root, sources, calls):
     """calls: (routine, [Matrix | bytes | int]); yields (call, interp, {target: answer})"""
     src = ''.join(sources)
     it, lines, meta = Interp(src), [], []
-    poke = '[ ' + intentc.POKE % (intentc.POKE_CELLS, intentc.GUARD + 1) + ' ' + intentc.CHECKED + ' ]'
+    poke = '[ ' + intentc.POKE % (intentc.POKE_CELLS, intentc.GUARD + 1 - intentc.T_STRING) + ' ' + intentc.CHECKED + ' ]'
     text, cells = [SETUP, poke], 0
     for t, p in (('masm', 'k/'), ('plain', 'p/'), ('checked', 'c/')):
         g, c, _ = glon(src.replace('f/', p), t)
@@ -166,7 +167,7 @@ def batch(kt, root, sources, calls):
         for i, a in enumerate(args):
             if isinstance(a, Matrix):
                 w = 'z%dn%d' % (i, a.n)
-                setup.append(fill(w, a.cells()))
+                setup += fill(w, a.cells())
                 shows.append(show(w, a.n))
                 words.append(w)
             else:
@@ -230,6 +231,23 @@ def contour_calls(rnd):
     return calls
 
 
+def hough_calls(rnd):
+    calls = []
+    for _ in range(8):
+        w, h = rnd.randint(2, 6), rnd.randint(2, 6)
+        n = w * h
+        some = lambda k, lo=0, hi=255: Matrix([rnd.randint(lo, hi) for _ in range(k)])
+        text = ' '.join(str(rnd.randint(0, 255)) for _ in range(w)).encode() + b' '
+        k = rnd.choice([1, 3])
+        accu, v = some(n, 0, 9), rnd.randint(0, 9)
+        calls += [('f/pgm-row', [text, 0, len(text), some(n), rnd.randint(0, 3), n]), ('f/scale', [some(n), n, rnd.choice([255, 99])]),
+                  ('f/convolve', [some(n), some(n), w, h, some(k * k, -4, 8), k]),
+                  ('f/hough', [some(4), some(360, 0, 3), 2, 2, 127, some(180, -2 ** 40, 2 ** 40), some(180, -2 ** 40, 2 ** 40), 2 ** 41, 360]),
+                  ('f/largest', [accu, n]), ('f/grey-votes', [accu, some(n), n, 9, rnd.randint(1, 26)]),
+                  ('f/at-least', [accu, rnd.randint(0, n - 1), n, v]), ('f/peak?', [some(360, 0, 60), 2, rnd.randint(0, 1), rnd.randint(0, 179), rnd.randint(40, 60)])]
+    return calls
+
+
 def main(a):
     kt, root = os.path.abspath(a[0]), os.path.abspath(a[1])
     count, seed = int(a[2]) if len(a) > 2 else 300, int(a[3]) if len(a) > 3 else 1
@@ -240,18 +258,19 @@ def main(a):
         calls = [('f/r%d' % i, [Matrix([rnd.randint(-20, 255) for _ in range(9)]), Matrix([rnd.randint(-20, 255) for _ in range(9)]),
                                 b'Glon CV!!', rnd.randint(-30, 300), rnd.randint(-9, 9)]) for i in range(3) for _ in range(4)]
         jobs.append((srcs, calls))
-    contour = open(os.path.join(HERE, '..', 'contour.intent')).read().replace('cv/', 'f/')
-    keep = [x for x in contour.split('\nroutine ')[1:]
-            if x.split()[0][2:] in ('pgm-row', 'threshold', 'find', 'border', 'chain-code', 'next', 'mark')]
-    for k in range(10):
-        jobs.append((['routine ' + x + '\n' for x in keep], contour_calls(random.Random(seed * 77 + k))))
+    read = lambda f: [('routine ' + x + '\n') for x in open(os.path.join(HERE, '..', f)).read().replace('cv/', 'f/').split('\nroutine ')[1:]]
+    calling = ('left-pixel', 'right-pixel', 'up-pixel', 'down-pixel', 'trace', 'lines')     # these call others: Glon only
+    for app, calls in (('contour.intent', contour_calls), ('hough.intent', hough_calls)):
+        keep = [x for x in (read('common.intent') if app[0] == 'c' else []) + read(app) if x.split()[1][2:] not in calling]
+        for k in range(10):
+            jobs.append((keep, calls(random.Random(seed * 77 + k))))
     total, bad = {'k/': 0, 'p/': 0, 'c/': 0, 'fault': 0}, []
     with ThreadPoolExecutor(max(1, (os.cpu_count() or 2) - 1)) as ex:
         for n, b, _ in ex.map(lambda j: batch(kt, root, *j), jobs):
             for k in n:
                 total[k] += n[k]
             bad += b
-    print('%d random programs and 7 contour routines, seed %d' % (count // 3 * 3, seed))
+    print('%d random programs and 15 routines of the applications, seed %d' % (count // 3 * 3, seed))
     print('calls equal to the notation executed directly: masm %(k/)d, plain Glon %(p/)d, checked Glon %(c/)d' % total)
     print('forbidden by the notation, reported by checked Glon: %d' % total['fault'])
     print('%d differences' % len(bad))

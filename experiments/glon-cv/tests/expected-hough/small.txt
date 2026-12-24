@@ -1,0 +1,14 @@
+edges 983081
+bw 580625
+size 180 90
+max 25
+acc 809580
+space 1 436400
+whole 1 846940
+below 1 2 0
+space 6 304537
+whole 6 304537
+below 6 0 0
+lines 32 0
+lines 60 0
+lines 100 0

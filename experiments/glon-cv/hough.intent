@@ -1,0 +1,163 @@
+; hough.intent -- the algorithms of RedCV's Hough line detection sample,
+; written in the algorithm notation (NOTATION.md) and compiled to Glon by
+; tools/intentc.py.  cv/threshold and cv/find are in common.intent.
+;
+; Derived from RedCV, https://github.com/ldci/redCV :
+;   libs/imgproc/rcvConvolutionImg.red  rcvConvolve
+;   libs/imgproc/rcvHough.red           rcvHoughTransform, rcvHough2Image, rcvGetHoughLines
+; Copyright (C) 2016-2020 ldci. All rights reserved.
+; Distributed under the Boost Software License, Version 1.0.
+; See BSL-License.txt beside this file.
+;
+; RedCV computes angles in floating point.  Here cos and sin are matrices of 180
+; integers, one a degree, in units of 1 / 2^40 (1099511627776); so is rho, the
+; largest distance from the centre, sqrt 2 * the longer side / 2.  An angle's
+; line of votes is accu's column, a distance its row: rows of 180.
+
+routine cv/pgm-row "one line of ASCII PGM values, a space after each, into mat from k; answers the next k"
+[ text [string!] from len mat [matrix!] k n ] [
+    v: -1
+    while [from < len] [
+        c: text/:from - 48
+        either c >= 0 [
+            if v < 0 [ v: 0 ]
+            v: v * 10 + c
+        ] [
+            if (v >= 0) and (k < n) [ mat/:k: v  k: k + 1 ]
+            v: -1
+        ]
+        from: from + 1
+    ]
+    return k
+]
+
+routine cv/scale "n values of 0 to max made 0 to 255 (rcvReadPBMAsciiFile)"
+[ mat [matrix!] n max ] [
+    while [n > 0] [
+        n: n - 1
+        mat/:n: mat/:n * 255 / max
+    ]
+]
+
+routine cv/convolve "dst is src convolved with the size x size kernel, wrapped at the edges, 0 to 255 (rcvConvolve, factor 1 and delta 0, one channel)"
+[ src [matrix!] dst [matrix!] w h kernel [matrix!] size ] [
+    y: 0
+    while [y < h] [
+        x: 0
+        while [x < w] [
+            sum: 0
+            j: 0
+            while [j < size] [
+                i: 0
+                while [i < size] [
+                    px: x + i - (size / 2) + w
+                    py: y + j - (size / 2) + h
+                    sum: src/:(py - (py / h * h) * w + px - (px / w * w)) * kernel/:(j * size + i) + sum
+                    i: i + 1
+                ]
+                j: j + 1
+            ]
+            if sum < 0 [ sum: 0 ]
+            if sum > 255 [ sum: 255 ]
+            dst/:(y * w + x): sum
+            x: x + 1
+        ]
+        y: y + 1
+    ]
+]
+
+routine cv/hough "one vote an angle for each pixel above limit; base is rho + 1/2 in units of 1 / 2^41, n the size of accu (rcvHoughTransform)"
+[ mat [matrix!] accu [matrix!] w h limit cos [matrix!] sin [matrix!] base n ] [
+    y: 0
+    while [y < h] [
+        x: 0
+        while [x < w] [
+            if mat/:(y * w + x) > limit [
+                t: 0
+                while [t < 180] [
+                    i: x * 2 - w * cos/:t + (y * 2 - h * sin/:t) + base / 2199023255552 * 180 + t
+                    if (i >= 0) and (i < n) [ accu/:i: accu/:i + 1 ]
+                    t: t + 1
+                ]
+            ]
+            x: x + 1
+        ]
+        y: y + 1
+    ]
+]
+
+routine cv/largest "the largest of n elements, or 0 (rcvHough2Image)"
+[ m [matrix!] n ] [
+    max: 0
+    while [n > 0] [
+        n: n - 1
+        if m/:n > max [ max: m/:n ]
+    ]
+    return max
+]
+
+routine cv/grey-votes "dst is the votes as grey, 255 for none; max is the largest (rcvHough2Image)"
+[ accu [matrix!] dst [matrix!] n max contrast ] [
+    while [n > 0] [
+        n: n - 1
+        v: accu/:n * 255 * contrast / max
+        if v > 255 [ v: 255 ]
+        dst/:n: 255 - v
+    ]
+]
+
+routine cv/at-least "the first of the elements from pos to end - 1 that is at least limit, or end (the scan of rcvGetHoughLines)"
+[ accu [matrix!] pos end limit ] [
+    while [pos < end] [
+        if accu/:pos >= limit [ return pos ]
+        pos: pos + 1
+    ]
+    return end
+]
+
+routine cv/peak? "1 if none of the 9 x 9 votes around row r, angle t is above v, else 0 (rcvGetHoughLines)"
+[ accu [matrix!] rows r t v ] [
+    y: r - 4
+    while [y <= (r + 4)] [
+        x: t - 4
+        while [x <= (t + 4)] [
+            if (y >= 0) and (y < rows) and (x >= 0) and (x < 180) [
+                if accu/:(y * 180 + x) > v [ return 0 ]
+            ]
+            x: x + 1
+        ]
+        y: y + 1
+    ]
+    return 1
+]
+
+routine cv/lines "the ends of each line, 4 elements a line: x1 y1 x2 y2; answers the number of lines (rcvGetHoughLines)"
+[ accu [matrix!] rows limit w h cos [matrix!] sin [matrix!] rho lines [matrix!] ] [
+    n: 0
+    p: cv/at-least accu 0 (rows * 180) limit
+    while [p < (rows * 180)] [
+        r: p / 180
+        t: p - (r * 180)
+        ; RedCV means to skip an angle after a vote that is no peak, but writes
+        ; `t: t +1`, which reads as `t: t` and a lone +1: nothing is skipped
+        if (cv/peak? accu rows r t accu/:p) = 1 [
+            a: r * 1099511627776 - rho
+            either (t >= 45) and (t <= 135) [
+                y: h / 2 * sin/:t + a
+                lines/:n: 0
+                lines/:(n + 1): w / 2 * cos/:t + y / sin/:t
+                lines/:(n + 2): w
+                lines/:(n + 3): w / 2 - w * cos/:t + y / sin/:t
+            ] [
+                y: w / 2 * cos/:t + a
+                lines/:n: h / 2 * sin/:t + y / cos/:t
+                lines/:(n + 1): 0
+                lines/:(n + 2): h / 2 - h * sin/:t + y / cos/:t
+                lines/:(n + 3): h
+            ]
+            n: n + 4
+        ]
+        p: cv/at-least accu (p + 1) (rows * 180) limit
+    ]
+    return n / 4
+]

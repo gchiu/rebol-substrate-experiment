@@ -1,0 +1,70 @@
+leaf      10 comparisons, 0 differ; 490/25/0 lines at 32/60/100; 0 grey cells where RedCV loses 1 to rounding
+    TIME start 17010.0
+    CODE_FREE 15
+    TIME Load 23907.7 draw 11.5
+    TIME +5 9882.9 draw 9.5
+    TIME Get Lines 5803.6 draw 11.1
+    TIME Get Lines 2608.1 draw 6.6
+    TIME Get Lines 53762.3 draw 28.5
+    STEP read 0.02
+    STEP convolve 123.74
+    STEP bw 2787.91
+    STEP largest 1629.65
+    STEP space 2142.33
+    STEP find lines 60 1769.57
+    STEP transform 1588.94
+    MAXRSS_KB 61036
+small     10 comparisons, 0 differ; 0/0/0 lines at 32/60/100; 2 grey cells where RedCV loses 1 to rounding
+    TIME start 17600.5
+    CODE_FREE 15
+    TIME Load 11707.6 draw 14.7
+    TIME +5 5683.1 draw 5.1
+    TIME Get Lines 789.0 draw 5.2
+    TIME Get Lines 833.1 draw 4.7
+    TIME Get Lines 832.8 draw 5.0
+    STEP read 0.04
+    STEP convolve 10.52
+    STEP bw 209.23
+    STEP largest 666.96
+    STEP space 1121.24
+    STEP find lines 60 906.76
+    STEP transform 768.71
+    MAXRSS_KB 38012
+square    10 comparisons, 0 differ; 499/18/4 lines at 32/60/100; 0 grey cells where RedCV loses 1 to rounding
+    TIME start 17517.8
+    CODE_FREE 15
+    TIME Load 23887.2 draw 12.9
+    TIME +5 8237.9 draw 9.0
+    TIME Get Lines 4125.9 draw 11.8
+    TIME Get Lines 2217.3 draw 12.6
+    TIME Get Lines 44576.4 draw 32.5
+    STEP read 0.04
+    STEP convolve 122.45
+    STEP bw 1895.74
+    STEP largest 2341.97
+    STEP space 3117.80
+    STEP find lines 60 1788.74
+    STEP transform 1553.28
+    MAXRSS_KB 63928
+wide      10 comparisons, 0 differ; 0/0/0 lines at 32/60/100; 0 grey cells where RedCV loses 1 to rounding
+    TIME start 22993.2
+    CODE_FREE 15
+    TIME Load 11172.9 draw 9.3
+    TIME +5 5465.3 draw 6.1
+    TIME Get Lines 1202.3 draw 6.1
+    TIME Get Lines 1198.2 draw 6.1
+    TIME Get Lines 1233.9 draw 5.9
+    STEP read 0.04
+    STEP convolve 11.95
+    STEP bw 208.15
+    STEP largest 555.39
+    STEP space 1069.49
+    STEP find lines 60 1079.95
+    STEP transform 684.09
+    MAXRSS_KB 37988
+# images not included here
+noise0    10 comparisons, 0 differ; 10/0/0 lines at 32/60/100; 0 grey cells where RedCV loses 1 to rounding
+noise1    10 comparisons, 0 differ; 41/0/0 lines at 32/60/100; 0 grey cells where RedCV loses 1 to rounding
+noise2    10 comparisons, 0 differ; 4/2/0 lines at 32/60/100; 579 grey cells where RedCV loses 1 to rounding
+lena      10 comparisons, 0 differ; 28/1/1 lines at 32/60/100; 0 grey cells where RedCV loses 1 to rounding
+babo      10 comparisons, 0 differ; 457/52/3 lines at 32/60/100; 0 grey cells where RedCV loses 1 to rounding

@@ -3,3 +3,15 @@ calls equal to the notation executed directly: masm 12018, plain Glon 12018, che
 forbidden by the notation, reported by checked Glon: 822
 0 differences
 
+198 random programs and 15 routines of the applications, seed 1
+calls equal to the notation executed directly: masm 2215, plain Glon 2215, checked Glon 2215
+forbidden by the notation, reported by checked Glon: 57
+0 differences
+198 random programs and 15 routines of the applications, seed 2
+calls equal to the notation executed directly: masm 2208, plain Glon 2208, checked Glon 2208
+forbidden by the notation, reported by checked Glon: 64
+0 differences
+198 random programs and 15 routines of the applications, seed 3
+calls equal to the notation executed directly: masm 2207, plain Glon 2207, checked Glon 2207
+forbidden by the notation, reported by checked Glon: 65
+0 differences

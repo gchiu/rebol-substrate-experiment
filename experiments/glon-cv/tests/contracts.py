@@ -29,7 +29,7 @@ def run(kt, root, lines, tasks=False):
         names = []
         # tasks and the checked target do not both fit in the code space
         third = [] if tasks else [count, '[ ' + text('c/', 'checked') + ' ]']
-        poke = '[ ' + intentc.POKE % (intentc.POKE_CELLS, intentc.GUARD + 1) + ' ]'
+        poke = '[ ' + intentc.POKE % (intentc.POKE_CELLS, intentc.GUARD + 1 - intentc.T_STRING) + ' ]'
         for i, s in enumerate([zeros, '[ ' + text('k/', only=2 if tasks else 4) + ' ]', poke, '[ ' + text('p/', 'plain') + ' ]'] + third):
             names.append(os.path.join(d, 's%d.glon' % i))
             open(names[-1], 'w').write(s)

@@ -1,0 +1,259 @@
+;; hough_ui.glon -- the window of the line detection application, in Glon
+;; Intent, after RedCV's samples/image_detectors/hough1.red (written afresh:
+;; that file carries no licence text).  Built into hough_app.glon by build.sh.
+;;
+;; Intent has no slider, so - and + beside a field stand in for each of
+;; RedCV's two, and no line drawing, so a line is a row of rectangles.
+[
+vb/chunk: 400               ;; small command batches (membership_app.glon says why)
+
+ui/k-read: "file read"
+ui/k-next: "next"
+ui/loading: ""
+ui/q: 0
+ui/started: 0
+ui/ready: 0                 ;; the votes are in
+ui/busy: 0
+ui/thresh: 32
+ui/contrast: 1
+ui/picture: 0               ;; the picture's View node
+ui/pane1: 0                 ;; the lines over it
+ui/pane2: 0
+ui/pane3: 0
+
+ui/face: func [name] [ form/field form/current name ]
+ui/say: func [msg] [ face/set-text ui/face 'status msg ]
+ui/put: func [name s] [ face/set-text ui/face name s ]
+
+;; an image smaller than the pane is enlarged by a whole number and centred
+ui/scale: func [] [ / cv/side either > cv/w cv/h [ cv/w ] [ cv/h ] ]
+ui/ox: func [] [ / - cv/side * cv/w ui/scale 2 ]
+ui/oy: func [] [ / - cv/side * cv/h ui/scale 2 ]
+ui/clear: func [node w] [
+    view/draw-clear node
+    view/draw-rect node 0 0 w cv/side 40 44 52 255
+]
+
+;; Intent's image shows nothing over itself, and its face has no public node, so
+;; the picture and a node for the lines are made inside a box's clip node, which
+;; is the one made just before the box's own
+ui/over: func [node w h] [
+    ui/picture: view/next-id
+    view/create ui/picture - node 1 view/type-image 0 0 w h 1 1 0 0
+    ui/pane1: view/next-id
+    view/create ui/pane1 - node 1 view/type-custom 0 0 w h 1 1 0 0
+]
+
+;; ---- work in steps --------------------------------------------------------------
+;; An event's commands are built in the managed heap, and a long one would hold
+;; the window, so the work goes on over several events: the host answers "next"
+;; by starting the next one.  A step draws items ui/i to ui/end, ui/share at a
+;; time, by ui/item, or, when none are left, starts stage ui/stage + 1.
+ui/stage: 0
+ui/i: 0
+ui/end: 0
+ui/share: 8
+ui/item: 0
+ui/next: func [] [ vb/start ui/k-next vb/i vb/buf 1 vb/end ]
+ui/go: func [stage] [ ui/busy: 1  ui/stage: stage  ui/i: 0  ui/end: 0  ui/next ]
+ui/each: func [f end share] [ ui/item: :f  ui/i: 0  ui/end: end  ui/share: share ]
+ui/step: func [] [
+    either < ui/i ui/end [
+        to: either < + ui/i ui/share ui/end [ + ui/i ui/share ] [ ui/end ]
+        loop/for ui/i to :ui/item
+        ui/i: to
+        ui/next
+    ] [
+        ui/stage: + ui/stage 1
+        ui/run-stage ui/stage
+    ]
+]
+ui/run-stage: func [n] [
+    either = n 1 [ cv/edges!  ui/say "Edges"  ui/next ] [
+    either = n 2 [
+        cv/bw!
+        ui/clear ui/pane2 cv/side
+        view/draw-rect ui/pane2 ui/ox ui/oy * ui/scale cv/w * ui/scale cv/h 0 0 0 255
+        ui/each :ui/edge-line cv/h 8
+        ui/next
+    ] [
+    either = n 3 [ ui/say "Votes"  ui/next ] [
+    either = n 4 [ cv/votes!  ui/ready: 1  ui/next ] [
+    either = n 5 [
+        cv/space! ui/contrast
+        view/draw-clear ui/pane3
+        view/draw-rect ui/pane3 0 0 360 cv/side 255 255 255 255
+        ui/each :ui/space-line cv/side 4
+        ui/next
+    ] [
+    either = n 6 [ ui/done s/+ "The most votes for one line: " s/from-int cv/top ] [
+    either = n 11 [
+        view/draw-clear ui/pane1
+        cv/lines! ui/thresh
+        ui/put 'count s/from-int cv/count
+        ui/each :ui/draw-line cv/count 4
+        ui/next
+    ] [
+        ui/done s/+ s/from-int cv/count " lines"
+    ] ] ] ] ] ] ]
+]
+ui/done: func [msg] [ ui/busy: 0  ui/say msg ]
+
+;; ---- drawing: Intent has no pixel surface, so runs become rectangles -------
+;; the white pixels of line y
+ui/edge-line: func [y] [
+    p: * y cv/w
+    end: + p cv/w
+    k: ui/scale
+    loop/until func [] [
+        p: either < p end [ cv/find cv/bw p 1 - end p 255 ] [ -1 ]
+        either < p 0 [ 1 ] [
+            q: cv/find cv/bw p 1 - end p 0
+            q: either < q 0 [ end ] [ q ]
+            view/draw-rect ui/pane2 + ui/ox * k cv/x p + ui/oy * k y * k - q p k 255 255 255 255
+            p: q
+            0
+        ]
+    ]
+]
+;; line y of the Hough space pane: 180 angles, 2 wide, in 16 greys; the rows are
+;; stretched to 256 lines as RedCV's pane does
+ui/shade: func [p] [ / cv/at cv/space p 16 ]
+ui/space-line: func [y] [
+    row: * 180 / * y cv/rows cv/side
+    t: 0
+    loop/until func [] [
+        g: ui/shade + row t
+        n: 1
+        loop/until func [] [
+            either either < + t n 180 [ = g ui/shade + row + t n ] [ 0 ] [ n: + n 1  0 ] [ 1 ]
+        ]
+        v: * g 17
+        either < v 255 [ view/draw-rect ui/pane3 * t 2 y * n 2 1 v v 255 255 ] [ 0 ]
+        t: + t n
+        >= t 180
+    ]
+]
+;; line i in green on the picture, one rectangle for each run of its pixels
+ui/draw-line: func [i] [
+    x1: cv/at cv/ends * i 4
+    y1: cv/at cv/ends + 1 * i 4
+    x2: cv/at cv/ends + 2 * i 4
+    y2: cv/at cv/ends + 3 * i 4
+    either = x1 0 [ either = x2 cv/w [ ui/trace x1 y1 - x2 x1 - y2 y1 cv/h 0 ] [ ui/trace y1 x1 - y2 y1 - x2 x1 cv/w 1 ] ]
+        [ ui/trace y1 x1 - y2 y1 - x2 x1 cv/w 1 ]
+]
+;; from (u, v), du along the line's long axis and dv across it; v below limit;
+;; turned: u is y
+ui/trace: func [u v du dv limit turned] [
+    k: ui/scale
+    a: 0
+    loop/until func [] [
+        c: + v / * dv a du
+        n: 1
+        loop/until func [] [
+            either either < + a n du [ = c + v / * dv + a n du ] [ 0 ] [ n: + n 1  0 ] [ 1 ]
+        ]
+        either either >= c 0 [ < c limit ] [ 0 ] [
+            either turned [
+                view/draw-rect ui/pane1 + ui/ox * k c + ui/oy * k + u a 1 * k n 0 255 0 255
+            ] [
+                view/draw-rect ui/pane1 + ui/ox * k + u a + ui/oy * k c * k n 1 0 255 0 255
+            ]
+        ] [ 0 ]
+        a: + a n
+        >= a du
+    ]
+]
+
+;; ---- the actions ----------------------------------------------------------------
+ui/lines: func [] [ either ui/ready [ either ui/busy [ 0 ] [ ui/go 10 ] ] [ 0 ] ]
+ui/set-thresh: func [n] [
+    either ui/busy [ 0 ] [
+        ui/thresh: either < n 1 [ 1 ] [ either > n 513 [ 513 ] [ n ] ]
+        ui/lines
+    ]
+    ui/put 'thresh s/from-int ui/thresh
+]
+ui/set-contrast: func [n] [
+    either ui/busy [ 0 ] [
+        ui/contrast: either < n 1 [ 1 ] [ either > n 26 [ 26 ] [ n ] ]
+        either ui/ready [ ui/go 4 ] [ 0 ]
+    ]
+    ui/put 'contrast s/from-int ui/contrast
+]
+ui/number: func [s else] [ either cv/digit? s 0 [ parse-int s ] [ else ] ]
+ui/on-lines: func [self event] [ ui/lines ]
+ui/on-thresh: func [self event] [ ui/set-thresh ui/number face/value ui/face 'thresh ui/thresh ]
+ui/on-less: func [self event] [ ui/set-thresh - ui/thresh 8 ]
+ui/on-more: func [self event] [ ui/set-thresh + ui/thresh 8 ]
+ui/on-contrast: func [self event] [ ui/set-contrast ui/number face/value ui/face 'contrast ui/contrast ]
+ui/on-lighter: func [self event] [ ui/set-contrast - ui/contrast 5 ]
+ui/on-darker: func [self event] [ ui/set-contrast + ui/contrast 5 ]
+ui/on-load: func [self event] [ either ui/busy [ 0 ] [ ui/load face/value ui/face 'file ] ]
+
+;; ---- loading: file-line "Q|N|text" for each line, then file-done "Q|lines" --
+ui/load: func [path] [
+    ui/loading: path
+    ui/ready: 0
+    ui/busy: 1
+    ui/q: + ui/q 1
+    cv/open
+    ui/put 'count ""
+    ui/say "Loading"
+    vb/start ui/k-read vb/i vb/buf ui/q vb/s vb/buf vk/sp vb/s vb/buf path vb/end
+]
+ui/rest: func [v] [ + 1 s/find-byte v + 1 s/find-byte v 0 124 124 ]
+ui/on-line: func [v] [ either = parse-int v ui/q [ cv/add-line v ui/rest v ] [ 0 ] ]
+ui/on-done: func [v] [
+    either = parse-int v ui/q [
+        either cv/loaded? [
+            view/draw-clear ui/pane1
+            view/image ui/picture s/+ s/span ui/loading 0 - s/length ui/loading 4 ".png"
+            ui/go 0
+        ] [
+            ui/clear ui/pane2 cv/side
+            ui/clear ui/pane3 360
+            ui/done s/+ "Cannot load " s/+ ui/loading s/+ ": "
+                either s/= cv/error "" [ either = cv/want 0 [ "cannot read the file" ] [ "pixels are missing" ] ] [ cv/error ]
+        ]
+    ] [ 0 ]
+]
+
+;; ---- the window -------------------------------------------------------------------
+ui/form: layout [
+    theme light
+    margin 12
+    across
+    label 4 "File"  file: field 35 "experiments/glon-cv/images/square.pgm" on-enter ui/on-load
+    button "Load" on-click ui/on-load
+    button "Get Lines" on-click ui/on-lines
+    return
+    label 8 "Threshold"  button "-8" on-click ui/on-less
+    thresh: field 4 "32" on-enter ui/on-thresh  button "+8" on-click ui/on-more
+    label 4 "Lines"  count: field 4 fixed read-only
+    label 7 "Contrast"  button "-5" on-click ui/on-lighter
+    contrast: field 3 "1" on-enter ui/on-contrast  button "+5" on-click ui/on-darker
+    return
+    box 256 256 [ ui/over node w h ]
+    box 256 256 [ ui/pane2: node  view/draw-rect node 0 0 w h 40 44 52 255 ]
+    box 360 256 [ ui/pane3: node  view/draw-rect node 0 0 w h 40 44 52 255 ]
+    return
+    label 22 "Source and lines"  label 21 "Edges"  label 31 "Hough space (angle, distance)"
+    return
+    status: label 60 ""
+]
+do-event: [
+    either = current-event 'file-line [ ui/on-line current-value ] [
+    either = current-event 'file-done [ ui/on-done current-value ] [
+    either = current-event 'next [ ui/step ] [
+        intent/event current-event current-value
+        either either = ui/started 0 [ = current-event 'view-build ] [ 0 ] [
+            ui/started: 1
+            ui/load face/value ui/face 'file
+        ] [ 0 ]
+    ] ] ]
+    widget/flush
+]
+view ui/form
+]

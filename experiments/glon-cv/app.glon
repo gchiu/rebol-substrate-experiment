@@ -186,6 +186,8 @@ ui/load: func [path] [
     ui/ready: 0
     ui/q: + ui/q 1
     cv/open
+    cv/count: 0
+    cv/perimeter: 0
     ui/blank
     ui/put 'source ""
     vb/start ui/k-read vb/i vb/buf ui/q vb/s vb/buf vk/sp vb/s vb/buf path vb/end

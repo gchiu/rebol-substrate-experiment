@@ -19,29 +19,39 @@ random matrices: 12,018 calls for each target, comparing the answer and every
 element of every matrix. No differences. In another 822 calls the program broke
 a rule (index, overflow, division by 0); checked Glon reported every one.
 
-**Speed and code space**, on a 64 x 64 matrix:
+The second application's routines were added to the same test: 594 more random
+programs and 15 routines of both applications, 6,630 calls for each target, no
+differences, and all 186 rule-breaking calls reported.
+
+**Speed and code space**, on a 64 x 64 matrix, for both applications:
 
 | Routine | masm | plain Glon | Glon, checked | plain / masm | masm code cells |
 |---|---:|---:|---:|---:|---:|
-| `threshold` | 0.27 ms | 124 ms | 278 ms | 463 | 166 |
-| `border` | 0.28 ms | 170 ms | 293 ms | 608 | 317 |
-| `find` | 0.21 ms | 117 ms | 205 ms | 551 | 123 |
-| `pgm-row` | 0.35 ms | 130 ms | 228 ms | 373 | 251 |
-| `mark` | 0.21 ms | 90 ms | 256 ms | 433 | 115 |
-| `chain-code`, one pixel | 0.004 ms | 0.09 ms | 0.25 ms | 23 | 293 |
-| `next`, one pixel | 0.002 ms | 0.06 ms | 0.05 ms | 28 | 237 |
+| `threshold` | 0.29 ms | 164 ms | 391 ms | 566 | 158 |
+| `border` | 0.35 ms | 275 ms | 383 ms | 775 | 309 |
+| `find` | 0.23 ms | 146 ms | 234 ms | 649 | 119 |
+| `pgm-row` | 0.35 ms | 152 ms | 234 ms | 432 | 243 |
+| `mark` | 0.21 ms | 94 ms | 316 ms | 449 | 103 |
+| `chain-code`, one pixel | 0.003 ms | 0.095 ms | 0.25 ms | 32 | 289 |
+| `next`, one pixel | 0.003 ms | 0.057 ms | 0.053 ms | 19 | 237 |
+| `convolve` | 7.13 ms | 4457 ms | 5598 ms | 625 | 366 |
+| `largest` | 0.16 ms | 94 ms | 195 ms | 574 | 97 |
+| `grey-votes` | 0.33 ms | 138 ms | 346 ms | 422 | 134 |
+| `at-least` | 0.17 ms | 108 ms | 193 ms | 625 | 103 |
+| `peak?`, one 9 x 9 window | 0.012 ms | 4.23 ms | 5.73 ms | 352 | 207 |
+| `hough`, 32 pixels voting | 0.77 ms | 528 ms | 1035 ms | 683 | 307 |
 
 A plain routine takes no code cells. The routines that need masm for speed fill
-the Intent stack: 907 of its 935 free cells, 28 left. All seven as masm would
-need 1,502 with no helper, and the five routines that call others cannot be
-masm words at all. One more matrix routine does not fit.
+the Intent stack's 935 free cells: contour uses 875 and leaves 60, line
+detection uses 920 and leaves 15. Routines that call others cannot be masm
+words at all.
 
 ## The execution contracts
 
 - **Memory.** Every masm routine was run beside a word with the same arguments
   that does nothing, from the same saved memory, and all 4,194,304 cells were
   compared afterwards. The only differences were the matrix it is meant to
-  write, at most 9 scratch cells and at most 3 unused data-stack cells. Stack
+  write, at most 13 scratch cells and at most 4 unused data-stack cells. Stack
   pointers and emitted code were unchanged, and nothing was allocated or
   collected (`tests/contract_test.c`).
 - **Names, collections, tasks.** Globals named like a routine's variables keep
@@ -92,8 +102,11 @@ own runtime, a visible window and real mouse input are untested there.
 - The test programs needed two changes to run on Windows, now made: calls that
   Windows lacks, and backslashes in paths, which the host refuses.
 
-These results are for the first version of the compiler. The current version has
-not been run on Windows yet.
+The contour application was retested with commit `5b637325`, whose test programs
+run on Windows as committed: 176 of 176 comparisons agree, 127 code cells are
+free, peak memory is 71 MB, border 9.1 ms and trace 167 ms. The line detection
+application has not been run on Windows.
+
 ## What the OpenViking records say
 
 All 242 records under `glon/engineering-memory` were exported on 24 December
@@ -111,10 +124,68 @@ algorithm notation.
 | `sql-dialect-01` | Glon code cannot read how a word is spelled | The notation could not be compiled inside Glon as it stands: `m/:i` has to be taken apart |
 | `task-iter-1-report` | A known collector fault can stop a program when a task collects after a yield; not fixed on every branch | Not met in the task test here |
 
+## The second application
+
+RedCV's `hough1.red` finds straight lines: it detects edges, lets every edge
+pixel vote for each of the 180 lines through it, shows the votes as an image
+and picks the peaks. It was chosen because it needs what the contour sample did
+not: floating point, a matrix that is not an image, and routines near the
+13-variable limit.
+
+**It agrees with RedCV.** RedCV's own routines were run on the same nine images.
+In 90 comparisons (edges, binary image, accumulator, its size and maximum, the
+grey picture of the votes at three contrasts, and the lines at three
+thresholds) nothing differs beyond RedCV's rounding, described next.
+
+- RedCV's floating point can lose 1 grey level when it draws the votes: 581
+  cells on two of the images. The tests count those cells and compare Glon with
+  the exact answer.
+- RedCV means to skip an angle after a vote that is not a peak, but writes
+  `t: t +1`, which Red reads as `t: t` and a separate `+1`. Nothing is skipped.
+  The port does what RedCV does.
+
+**What it shows about the notation**
+
+| Question | Answer |
+|---|---|
+| Did the grammar have to change? | No. All of RedCV's routines are written in it as it was |
+| Floating point | Not needed for the same answers. cos, sin and sqrt 2 are whole numbers in units of 1/2^40, from a table made beforehand. That needs 59-bit integers, so it would not work in the browser build, which has 27 |
+| 13 variables a masm routine | Just enough: the convolution and the voting loop use all 13 |
+| Missing | A remainder operator, written out as `a - (a / b * b)`; a clear or fill; routines calling routines in masm |
+| Shared with the first application | `cv/threshold`, `cv/find` and the image reader |
+
+**Code space is the real limit.** All ten routines that can be masm words need
+1,785 cells and the Intent stack leaves 935. The reader, the convolution and the
+votes take 920 with their helper, and 15 are left. The rest run as plain Glon,
+which is why it is slow:
+
+| 256 x 256, `square` | Glon | RedCV |
+|---|---:|---:|
+| edges (convolution), masm | 110 ms | 9.0 ms |
+| votes, masm, with clearing and the maximum | 1,539 ms | 54.9 ms |
+| binary image, plain | 1,723 ms | 0.5 ms |
+| maximum, plain | 1,340 ms | not timed alone |
+| grey picture of the votes, plain | 2,161 ms | 0.4 ms |
+| lines at threshold 60, plain | 1,784 ms | 1.5 ms |
+
+The window takes 16 to 18 s to start or load an image and 1.8 s for Get Lines
+at threshold 100. At 32, with 499 lines to find and draw, it takes 34 s. Peak
+memory is 51 to 64 MB. RedCV is 32-bit and was timed without a window.
+
+**What Intent lacked.** A slider (there are - and + buttons), drawing a line
+(rows of rectangles), anything drawn over an image, and a public way to reach a
+face's node. None of these concerns the notation. Heap space also ran out when
+a large matrix was made anew for each run, so matrices are kept and cleared.
+
+**What this says about the question.** In both applications Intent and the
+notation meet in one place only: Glon code calls a routine by name with numbers
+and matrices. The second application needed more of Intent and more of the
+notation, and no need of one was met by the other.
+
 ## Recommendation
 
 Keep it a separate language that targets Glon, and let Intent applications
-call its routines by name, as this one does.
+call its routines by name, as both do.
 
 - Intent describes what is on the screen and what a button does. This describes
   integer loops over matrices. They share no grammar, and Intent is read as
@@ -122,9 +193,10 @@ call its routines by name, as this one does.
 - In Intent, its loops and unchecked matrices would become part of the GUI
   layer's contract, for every application, before the departures in
   `NOTATION.md` are settled.
+- The second application did not strengthen the case for joining them. It would
+  not have been shorter, faster or smaller inside Intent.
 - Nothing is lost by waiting. The generated file is ordinary Glon, and a later
   decision to join them changes where a routine is written, not what it means.
 
-One application is thin evidence. The case for joining would be stronger with a
-matrix type, a checked wrapper, a compiler written in Glon, and a second
-application that uses the notation.
+Either way, code space matters more than where the notation lives. Two hot
+loops and a file reader fill what the Intent stack leaves.

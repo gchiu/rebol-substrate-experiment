@@ -1,6 +1,6 @@
 # The algorithm notation
 
-This is the definition of the notation `contour.intent` is written in and
+This is the definition of the notation the `.intent` files are written in and
 `tools/intentc.py` compiles to Glon. It is an experiment. Whether it becomes a
 part of Intent or stays a separate language that targets Glon is undecided;
 the evidence is in `EVIDENCE.md`.
@@ -19,6 +19,8 @@ once and run either as fast compiled code or as ordinary Glon.
     ]
 
 ## 1. Grammar
+
+The compiler reads several files as one.
 
 ```ebnf
 file       = { routine } ;
@@ -93,7 +95,8 @@ whose cells are used as integers. See "Departures" below.
 
 - Operators have no precedence: `h - 1 * w + x` is `((h - 1) * w) + x`, as in
   REBOL.
-- `/` divides and drops the fraction, toward zero: `-7 / 2` is -3.
+- `/` divides and drops the fraction, toward zero: `-7 / 2` is -3. There is no
+  remainder operator (`a - (a / b * b)` gives it) and there are no fractions.
 - A comparison gives 1 or 0. So do `and` and `or`. Both of their sides are
   always worked out: `(i < n) and (m/:i = 0)` reads `m/:i` even when i is n.
 - Operands, arguments and the parts of a store are worked out from left to right.
@@ -113,7 +116,7 @@ the reference the compiled code is compared with.
 | | masm word | Glon function (`--plain=NAME`) |
 |---|---|---|
 | speed, per element | 0.05 to 0.11 us | 22 to 44 us |
-| code cells | 115 to 317 a routine, permanent | none (50 once, for `matrix/poke`) |
+| code cells | 93 to 366 a routine, permanent | none (46 once, for `matrix/poke`) |
 | calls to other routines | refused: a masm word cannot call one | yes |
 | variables, with parameters | 13 | 14, or 15 without an early return |
 | size | 511 tokens, 64 labels, 128 branches | the loader's |
@@ -137,7 +140,7 @@ source mentions it.
 | masm limits: 511 tokens, 64 labels, 128 references | counted; refused above them |
 | Only tagged values on scanned state when memory is allocated | A masm word removes every tag on entry, allocates nothing, calls nothing, and tags its one result last |
 | Scratch D and E belong to the runtime | uses A, B, C, F and M1_S0 to M1_S8 only; the M1 task words use those only inside themselves, and no compiled word yields |
-| 64 cells of data-stack guard | the depth is counted at compile time; the deepest here is 8 |
+| 64 cells of data-stack guard | the depth is counted at compile time; the deepest here is 10 |
 | Results are declared | `ARITY 1`, always one integer |
 | Checked arithmetic is Glon's; raw masm is unchecked (law 6b) | left as each target has it |
 | `s/raw-at` is for validated wrappers only (law 9a) | **departure**: see below |
@@ -148,18 +151,18 @@ These do not follow Glon's laws and would have to be settled before the
 notation could be more than an experiment.
 
 1. **A matrix is a STRING! that is written in place and holds values above
-   255.** Law 9a says a string is immutable bytes. No operation of the
+   255.** Law 9a says a string is immutable bytes. No operation of either
    application treats a matrix as text, but nothing prevents one. A real matrix
    type would need its own object kind and code cells.
 2. **A masm routine is an ordinary global word that trusts its arguments.** Glon
    code that calls `cv/find 5 0 1 10 0` reads other memory. The same routine
    as a plain Glon function does too, because `s/raw-at` does not check either. Law 9a allows raw
-   workers only behind a wrapper that checks. `cv.glon` calls them with matrices
-   it made itself and is that wrapper in practice, but it is not enforced.
+   workers only behind a wrapper that checks. The applications call them with
+   matrices they made themselves and are that wrapper in practice, but it is not enforced.
 3. **Division by zero in a masm routine stops the process** instead of raising.
 4. **Scratch cells.** The project's masm convention is scratch A, B, C and F and
    bounded return-stack locals. A routine with more than four variables also
    uses M1_S0 to M1_S8, the task library's scratch. That is safe only because
    neither side yields while using them.
 5. **The guard is a constant**, so an image wider than 1,023 could be read
-   outside it. `cv.glon` refuses images above 256 x 256.
+   outside it. `pgm.glon` refuses images above 256 x 256.

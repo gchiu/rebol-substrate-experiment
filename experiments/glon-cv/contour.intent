@@ -1,5 +1,5 @@
 ; contour.intent -- the algorithms of RedCV's image contour sample, written as
-; Intent algorithm routines and compiled to Glon by tools/intentc.py.
+; Intent algorithm routines and compiled to Glon by tools/intentc.py.  cv/threshold and cv/find are in common.intent.
 ;
 ; Derived from RedCV, https://github.com/ldci/redCV :
 ;   libs/core/rcvCore.red        rcvConvert (cases 4 and 5)
@@ -29,27 +29,6 @@ routine cv/pgm-row "one line of ASCII PGM values into mat from k; answers the ne
         from: from + 1
     ]
     return k
-]
-
-routine cv/threshold "dst is hi where src is above limit, else lo; answers the count above (rcv2BW: 127 255 0, rcv2WB: 127 0 255, rcvMakeBinaryMat and rcvCountNonZero: 0 1 0)"
-[ src [matrix!] dst [matrix!] n limit hi lo ] [
-    i: 0
-    count: 0
-    while [i < n] [
-        either src/:i > limit [ dst/:i: hi  count: count + 1 ] [ dst/:i: lo ]
-        i: i + 1
-    ]
-    return count
-]
-
-routine cv/find "first of count pixels equal to value, from pos by step, or -1 (the inner loop of the scans below)"
-[ mat [matrix!] pos step count value ] [
-    while [count > 0] [
-        if mat/:pos = value [ return pos ]
-        pos: pos + step
-        count: count - 1
-    ]
-    return -1
 ]
 
 routine cv/left-pixel "first left pixel, by columns (rcvMatleftPixel)"
