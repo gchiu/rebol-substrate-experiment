@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """timing.py KERNEL_TEST ROOT -- the applications' routines that a masm word
-can hold, on a 64 x 64 matrix (hough: 32 white
+can hold, on a 64 x 64 matrix (hough: 56 lit
 pixels of 8 x 8, 180 votes each), by target: time and code cells."""
 import os, re, subprocess, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -10,7 +10,7 @@ LIBS = ['jupyter/prelude.glon', 'demo/shop/strings.glon', 'demo/shop/strings-ext
 CASES = [('threshold', 'src dst 4096 127 255 0', 4096), ('border', 'bits 64 64 255 dst', 4096), ('scan', 'src 0 4096 64 1 64 0 255', 4096),
          ('pgm-row', 'line 0 3072 dst 0 4096 255', 3072), ('mark', 'dst marks 4096 255', 4096),
          ('chain-code', 'blank 64 999 255', 1), ('next', '64 999 7', 1),
-         ('convolve', 'src dst 64 64 src 3 1 0', 4096), ('hough', 'src 64 8 127 dst 8192 src', 5760), ('cross', '100 700 800 256 900000', 1)]
+         ('convolve', 'src dst 64 64 src 3 1 0', 4096), ('hough', 'src 64 8 0 dst 8192 src 180 180', 10080), ('above', 'src 0 4096 64 64 255', 4096), ('cross', '100 700 800 256 900000', 1)]
 WORDS = '''[ grow: func [s n] [ either < n 2 [ s ] [ grow s/+ s s / n 2 ] ]
  bytes: grow mk-string [ 0 200 127 128 255 3 90 131 ] 1024
  mk: func [x] [ s/+ x mk-string [] ] zero: grow mk-string [ 0 0 0 0 0 0 0 0 ] 1024
@@ -20,7 +20,7 @@ WORDS = '''[ grow: func [s n] [ either < n 2 [ s ] [ grow s/+ s s / n 2 ] ]
 
 def main(a):
     kt, root = os.path.abspath(a[0]), os.path.abspath(a[1])
-    src = ''.join(open(os.path.join(HERE, '..', f)).read() + '\n' for f in ('common.method', 'contour.method', 'hough.method'))
+    src = ''.join(open(os.path.join(HERE, '..', f)).read() + '\n' for f in ('contour.method', 'hough.method'))
     parts = {}
     for x in src.split('\nroutine ')[1:]:
         parts.setdefault(x.split()[0][3:], 'routine ' + x + '\n')

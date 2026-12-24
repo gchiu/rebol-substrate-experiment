@@ -36,14 +36,9 @@ static int timed_event(const char *token, const unsigned char *data, unsigned in
     char name[40];
     close_row();
     snprintf(name, sizeof name, "%s", token);
-    /* a step: the stage it works on, or starts */
-    int step = h && (!strcmp(token, "next") || (!strcmp(token, "view-tick") && number("ui/busy")));
-    if (step && !hough)
-        snprintf(name, sizeof name, number("ui/y") < number("cv/h") ? "drawing lines" : "drawing border");
-    if (step && hough) {
-        int stage = number("ui/stage"), i = number("ui/i"), end = number("ui/end");
-        if (i < end) snprintf(name, sizeof name, "stage %d drawing", stage); else snprintf(name, sizeof name, "stage %d", stage + 1);
-    }
+    /* line detection works in steps: the stage this one starts */
+    if (hough && h && (!strcmp(token, "next") || (!strcmp(token, "view-tick") && number("ui/busy"))))
+        snprintf(name, sizeof name, "stage %d", number("ui/stage") + 1);
     row *r = row_of(name);
     long gcs = r0_s1_gc_count();
     double t = ms();
@@ -80,6 +75,8 @@ int main(int argc, char **argv) {
     t = ms(); rc |= click(argv[4]); report(argv[4], ms() - t);
     for (int i = 1; i <= v->count; i++) {
         gv_node *n = gv_view_node(v, i);
+        int w, hh;
+        if (gv_view_surface(v, i, &w, &hh)) printf("node %d: a surface of %d x %d\n", i, w, hh);
         if (n && n->draw_list.count > 100) printf("node %d: %d drawing commands\n", i, (int)n->draw_list.count);
     }
     t = ms(); rc |= render(); printf("redraw: %.1f ms\n", ms() - t);

@@ -37,7 +37,7 @@ static int press(const char *caption) {
     return rc | once();
 }
 static void state(char *s, int cap) {
-    /* what is on show: every field, and a hash of the drawing commands */
+    /* what is on show: every field, and a hash of the drawing commands and pixels */
     static const char *hough[] = { "file", "thresh", "count", "contrast", 0 }, *contour[] = { "source", "surface", "perimeter", "tl", "br", 0 };
     char e[80], t[400]; int n = 0;
     s[0] = 0;
@@ -56,6 +56,9 @@ static void state(char *s, int cap) {
             hash = hash * 33 + (unsigned)c->rect.w; hash = hash * 33 + (unsigned)c->rect.h;
             hash = hash * 33 + c->color.r; hash = hash * 33 + c->color.g;
         }
+        int w = 0, hh = 0;
+        const uint32_t *p = gv_view_surface(v, i, &w, &hh);
+        for (long k = 0; k < (long)w * hh; k++) hash = hash * 33 + p[k];
         n += snprintf(s + n, (size_t)(cap - n), " %d:%d:%x", i, (int)d->draw_list.count, hash);
     }
 }

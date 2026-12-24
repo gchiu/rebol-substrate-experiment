@@ -8,6 +8,7 @@
 ;;   cv/space! contrast   cv/space, the accumulator as grey
 ;;   cv/lines! limit      cv/ends, 4 elements a line; answers their number
 ;;   cv/lines-open, cv/more-lines limit n    the same, n lines at a time
+;;   cv/plan-lines scale, cv/draw-lines i end    lines as pixels of the pane
 ;;
 ;; Derived from RedCV (hough.method has the notice); see BSL-License.txt.
 [
@@ -82,12 +83,12 @@ cv/bw!: func [] [ cv/scale cv/edge cv/bw cv/w cv/h 255 1 -32385 ]
 cv/votes!: func [] [
     ;; all zero: a new matrix each time would break up the heap
     cv/scale cv/accu cv/accu 180 cv/rows 0 1 0
-    cv/hough cv/bw cv/n cv/w 127 cv/accu cv/cells cv/turn
+    cv/hough cv/bw cv/n cv/w 0 cv/accu cv/cells cv/turn 180 180
     ;; the largest: the first above 0, the first after it above that, ...
     p: 0
     cv/top: 0
     loop/until func [] [
-        p: cv/scan cv/accu p - cv/cells p 180 1 180 0 cv/top
+        p: cv/above cv/accu p - cv/cells p 180 180 cv/top
         either < p 0 [ 1 ] [ cv/top: cv/at cv/accu p  0 ]
     ]
 ]
@@ -126,5 +127,91 @@ cv/lines!: func [limit] [
     cv/lines-open
     loop/until func [] [ cv/more-lines limit 50  < cv/peak-at 0 ]
     cv/count
+]
+;; ---- the lines as pixels ----------------------------------------------------
+;; A line between two sides of the image crosses every column (from the left side
+;; to the right) or every line of pixels (from top to bottom): du of them, and
+;; pixel a along is at v + dv * a / du across, dv * a / du without its fraction.
+;; That is a curve cv/hough can add up: the point (x, y) is (dv, v), and column t
+;; is a place along the pane.  cv/flat holds the first kind of line; cv/steep the
+;; second, turned: its rows are the pane's columns.  A cell counts the lines over
+;; it.  Rows are image pixels, each scale rows of the pane apart, and begin one
+;; image pixel early: what lies further out has no cell, and is left out.
+cv/flat: 0
+cv/steep: 0
+cv/flat-cells: 0
+cv/steep-cells: 0
+cv/flat-turn: 0
+cv/steep-turn: 0
+cv/scaled: 0
+cv/one: 2199023255552               ;; 1, in cv/hough's units
+;; for lines along du pixels, the first at pane place from
+cv/plan: func [du from] [
+    ;; rounded up, and with a little more: a whole number must not fall short
+    unit: / + cv/one - du 1 du
+    slope: func [t] [
+        a: - t from
+        a: either < a 0 [ -1 ] [ / a cv/scaled ]
+        either < a du [ a ] [ -1 ]
+    ]
+    s/+ cv/margin s/+ cv/list 0 cv/side func [t] [
+        a: slope t
+        either < a 0 [ 0 ] [ / + * a cv/one - du 1 du ]
+    ] s/+ cv/list 0 cv/side func [t] [ either < slope t 0 [ 0 ] [ unit ] ]
+    s/+ cv/list 0 cv/side func [t] [
+        a: slope t
+        either < a 0 [ - 0 * 2 cv/one ] [
+            - - + cv/one 1048576 * 512 / + * a cv/one - du 1 du * * 512 du unit
+        ]
+    ] cv/margin
+]
+;; matrices and tables for this image size, its pixels scale wide
+cv/planned: 0
+cv/plan-lines: func [scale] [
+    either = cv/planned + * 1024 cv/w cv/h [ 0 ] [
+        cv/planned: + * 1024 cv/w cv/h
+        cv/scaled: scale
+        cv/flat-cells: * * + cv/h 1 scale cv/side
+        cv/steep-cells: * * + cv/w 1 scale cv/side
+        cv/flat: 0  cv/steep: 0
+        cv/flat: cv/matrix cv/flat-cells
+        cv/steep: cv/matrix cv/steep-cells
+        cv/flat-turn: cv/plan cv/w / - cv/side * cv/w scale 2
+        cv/steep-turn: either = cv/w cv/h [ cv/flat-turn ] [ cv/plan cv/h / - cv/side * cv/h scale 2 ]
+        cv/blank: ""
+    ]
+]
+cv/no-lines: func [] [
+    cv/scale cv/flat cv/flat cv/side / cv/flat-cells cv/side 0 1 0
+    cv/scale cv/steep cv/steep cv/side / cv/steep-cells cv/side 0 1 0
+]
+;; the point of a line: dv and v, moved to be above 0, as one place in lines of
+;; 1024.  v is in parts of 1 / du; a line that goes back is rounded up
+cv/point: func [du v dv] [
+    + * 1024 + * du + v 512 either < dv 0 [ - du 1 ] [ 0 ] + dv 512
+]
+;; adds lines i to end - 1
+cv/draw-lines: func [i end] [
+    flat: ""
+    steep: ""
+    loop/for i end func [i] [
+        x1: cv/at cv/ends * i 4
+        y1: cv/at cv/ends + 1 * i 4
+        x2: cv/at cv/ends + 2 * i 4
+        y2: cv/at cv/ends + 3 * i 4
+        either either = x1 0 [ = x2 cv/w ] [ 0 ] [
+            flat: s/+ flat mk-string reduce [ cv/point cv/w y1 - y2 y1 ]
+        ] [
+            steep: s/+ steep mk-string reduce [ cv/point cv/h x1 - x2 x1 ]
+        ]
+        0
+    ]
+    cv/add-lines flat cv/flat cv/flat-cells cv/flat-turn
+    cv/add-lines steep cv/steep cv/steep-cells cv/steep-turn
+]
+cv/add-lines: func [points m cells turn] [
+    either = s/length points 0 [ 0 ] [
+        cv/hough s/+ cv/margin s/+ points cv/margin s/length points 1024 1 m cells turn cv/side * cv/scaled cv/side
+    ]
 ]
 ]

@@ -1,39 +1,10 @@
-;; draw.glon -- the parts of both windows that draw pixels and share out work.
+;; draw.glon -- how both windows show a matrix: through a pixel surface of the
+;; host (view/PIXEL-SURFACE.md).
 ;;
-;;   ui/begin             starts the work
-;;   ui/tick              for each view-tick: goes on with the work, if any
-;;   ui/next cost         after a step: the next one now, or at the next tick
-;;   ui/whites head m y   the white pixels of line y of m
-;;
-;; The application defines ui/step, which does one step and calls ui/next, or
-;; sets ui/busy to 0 when none are left.
+;;   ui/show node m palette    the image-sized matrix m; an element is a place
+;;                             in palette
+;;   ui/lay node m palette     the same, over what is there
 [
-;; ---- work in steps --------------------------------------------------------------
-;; A long event would hold the window, so the work is cut into steps, each a
-;; new event, and the steps into turns.  The host runs a step asked for with
-;; "next" before it looks at the mouse again; the window's own clock, view-tick,
-;; comes with the mouse, the keyboard and a redraw in between, at most twice a
-;; second.  So the steps of a turn follow one another by "next" until they have
-;; used up ui/turn, and the next turn waits for the clock; the first starts at
-;; once (ui/begin), unless ui/hold says that its event has been a long one already.  Glon cannot read a
-;; time: a step's cost is a guess, in units of about a millisecond on the
-;; computer this was measured on.
-ui/turn: 400
-ui/left: 0                  ;; of this turn
-ui/busy: 0
-ui/k-next: "next"
-ui/next: func [cost] [
-    ui/left: - ui/left cost
-    either > ui/left 0 [ vb/start ui/k-next vb/i vb/buf 1 vb/end ] [ 0 ]
-]
-ui/hold: 0
-ui/begin: func [] [
-    ui/busy: 1
-    either ui/hold [ ui/hold: 0 ] [ ui/left: ui/turn  ui/next 0 ]
-]
-ui/tick: func [] [ either ui/busy [ ui/left: ui/turn  ui/step ] [ 0 ] ]
-
-;; ---- drawing: Intent has no pixel surface, so runs become rectangles -------
 ;; an image smaller than the pane is enlarged by a whole number and centred
 ui/scale: func [] [ / cv/side either > cv/w cv/h [ cv/w ] [ cv/h ] ]
 ui/ox: func [] [ / - cv/side * cv/w ui/scale 2 ]
@@ -42,42 +13,25 @@ ui/clear: func [node w] [
     view/draw-clear node
     view/draw-rect node 0 0 w cv/side 40 44 52 255
 ]
-ui/black: func [node] [     ;; the pane with the image all black
+ui/show: func [node m palette] [
     ui/clear node cv/side
-    view/draw-rect node ui/ox ui/oy * ui/scale cv/w * ui/scale cv/h 0 0 0 255
+    ui/lay node m palette
 ]
-;; view/draw-rect with what stays the same, the node and the colour, as text:
-;; four numbers to write instead of nine.  Up to ui/most of these commands go
-;; between one vb/start and vb/end (each brings its own end of line, and the
-;; host passes over the empty line that vb/end leaves).
-ui/most: 60                 ;; of at most 50 bytes: a line may be 3,900
-ui/nl: mk-string [ 10 ]
-ui/head: func [node] [ s/+ "view draw-rect " s/from-int node ]
-ui/white: s/+ " 255 255 255 255" ui/nl
-ui/one: " 1"
-;; the pixels of line y of m, 0 or 255, that are 255
-ui/whites: func [head m y] [
-    p: * y cv/w
-    end: + p cv/w
-    k: ui/scale
-    left: - ui/ox * k p
-    top: + ui/oy * k y
-    n: ui/most
-    vb/start vk/empty
-    loop/until func [] [
-        p: either < p end [ cv/scan m p - end p cv/w 1 cv/w 0 0 ] [ -1 ]
-        either < p 0 [ 1 ] [
-            q: cv/scan m p - end p cv/w 1 cv/w 255 255
-            q: either < q 0 [ end ] [ q ]
-            vb/s vb/buf head
-            vb/i vb/buf + left * k p  vb/i vb/buf top  vb/i vb/buf * k - q p  vb/i vb/buf k
-            vb/s vb/buf ui/white
-            p: q
-            n: - n 1
-            either = n 0 [ vb/end  vb/start vk/empty  n: ui/most ] [ 0 ]
-            0
-        ]
-    ]
-    vb/end
+;; the same without a background
+ui/lay: func [node m palette] [
+    view/surface node cv/w cv/h
+    view/pixels node 0 0 cv/w cv/h 3 m cv/guard 1 cv/w palette
+    view/draw-surface node ui/ox ui/oy * ui/scale cv/w * ui/scale cv/h
 ]
+;; a clear node over a box's (and inside its clip node, made just before it)
+ui/overlay: func [node w h] [
+    id: view/next-id
+    view/create id - node 1 view/type-custom 0 0 w h 1 1 0 0
+    id
+]
+;; colours are alpha * 2^24 + red * 2^16 + green * 2^8 + blue
+ui/black: 4278190080
+ui/white: 4294967295
+;; for elements 0 and 255: black and white
+ui/two: s/+ mk-string reduce [ ui/black ] s/+ cv/zeros 254 mk-string reduce [ ui/white ]
 ]

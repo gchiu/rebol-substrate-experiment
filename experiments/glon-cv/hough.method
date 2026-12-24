@@ -1,6 +1,6 @@
 ; hough.method -- the algorithms of RedCV's Hough line detection sample,
 ; written in the algorithm notation (NOTATION.md) and compiled to Glon by
-; tools/methodc.py.  cv/scan is in common.method.
+; tools/methodc.py.
 ;
 ; Derived from RedCV, https://github.com/ldci/redCV :
 ;   libs/imgproc/rcvConvolutionImg.red  rcvConvolve
@@ -39,7 +39,7 @@ routine cv/convolve "dst is src convolved with the size x size kernel, wrapped a
         k: size * size
         while [k > 0] [
             k: k - 1
-            sum: src/:(k / size - (size / 2) + h + (p / w) // h * w + (k // size - (size / 2) + w + (p // w) // w)) * kernel/:k + sum
+            sum: src/:(k / size - (size / 2) + h + (p / w) // h * w + (k // size - (size / 2) + w + p // w)) * kernel/:k + sum
         ]
         sum: sum / divisor + delta
         if sum < 0 [ sum: 0 ]
@@ -48,19 +48,23 @@ routine cv/convolve "dst is src convolved with the size x size kernel, wrapped a
     ]
 ]
 
-routine cv/hough "one vote an angle for each of count pixels above limit, in lines of w; n is the size of accu (rcvHoughTransform)"
-[ mat [matrix!] count w limit accu [matrix!] n turn [matrix!] ] [
-    ; turn/:t is twice the cosine of angle t, turn/:(t + 180) twice its sine,
-    ; and turn/:(t + 360) turns their sum into a distance from the centre + rho + 1/2,
-    ; all in units of 1 / 2^41: the part that is the same for every pixel
+routine cv/hough "adds 1 to accu on the curve of every point (rcvHoughTransform): a point is the place, in lines of w, of a mat element above 0, or with list 1 that element itself"
+[ mat [matrix!] count w list accu [matrix!] n turn [matrix!] wide stride ] [
+    ; the curve of (x, y) has one cell in each column t of wide, in the row
+    ;     turn/:t * x + (turn/:(t + wide) * y) + turn/:(t + (2 * wide)) / 2^41
+    ; and rows are stride apart.  RedCV's transform has 180 columns, the angles:
+    ; twice the cosine, twice the sine, and what turns their sum into a distance
+    ; from the centre + rho + 1/2, all in units of 1 / 2^41.  The same loop
+    ; draws the lines it finds (hough.glon, cv/draw-lines)
     while [count > 0] [
         count: count - 1
-        if mat/:count > limit [
-            x: count // w
-            y: count / w
+        v: mat/:count
+        if v > 0 [
+            if list = 0 [ v: count ]
+            x: v // w
             t: 0
-            while [t < 180] [
-                i: turn/:t * x + (turn/:(t + 180) * y) + turn/:(t + 360) / 2199023255552 * 180 + t
+            while [t < wide] [
+                i: turn/:t * x + (v / w * turn/:(t + wide)) + turn/:(2 * wide + t) / 2199023255552 * stride + t
                 if (i >= 0) and (i < n) [ accu/:i: accu/:i + 1 ]
                 t: t + 1
             ]
@@ -68,9 +72,20 @@ routine cv/hough "one vote an angle for each of count pixels above limit, in lin
     ]
 ]
 
+routine cv/above "the first of n elements above high, or -1: from p in lines of count, stride apart (the loops of rcvGetHoughLines)"
+[ m [matrix!] p n count stride high ] [
+    k: 0
+    while [k < n] [
+        i: k / count * stride + (k // count) + p
+        if m/:i > high [ return i ]
+        k: k + 1
+    ]
+    return -1
+]
+
 routine cv/peak "the first cell from p on with at least limit votes and none more within 4 rows and 4 angles, or -1 (rcvGetHoughLines)"
 [ accu [matrix!] rows limit p ] [
-    p: cv/scan accu p (rows * 180 - p) 180 1 180 0 (limit - 1)
+    p: cv/above accu p (rows * 180 - p) 180 180 (limit - 1)
     while [p >= 0] [
         v: accu/:p
         t: p // 180
@@ -83,7 +98,7 @@ routine cv/peak "the first cell from p on with at least limit votes and none mor
         if (t = 0) or (accu/:(p - 1) <= v) [
             right: 179 - t
             if right > 4 [ right: 4 ]
-            q: cv/scan accu (p + 1) right 4 1 1 0 v
+            q: cv/above accu (p + 1) right 4 4 v
             if q < 0 [
                 top: p / 180 - 4
                 if top < 0 [ top: 0 ]
@@ -92,13 +107,13 @@ routine cv/peak "the first cell from p on with at least limit votes and none mor
                 left: t - 4
                 if left < 0 [ left: 0 ]
                 wide: t + right + 1 - left
-                peak: (cv/scan accu (top * 180 + left) (end - top * wide) wide 1 180 0 v) < 0
+                peak: (cv/above accu (top * 180 + left) (end - top * wide) wide 180 v) < 0
             ]
         ]
         if peak = 1 [ return p ]
         ; RedCV means to skip an angle after a peak, but writes `t: t +1`, which
         ; reads as `t: t` and a lone +1: nothing is skipped
-        if q < 0 [ q: cv/scan accu (p + 1) (rows * 180 - p - 1) 180 1 180 0 (limit - 1) ]
+        if q < 0 [ q: cv/above accu (p + 1) (rows * 180 - p - 1) 180 180 (limit - 1) ]
         p: q
     ]
     return -1

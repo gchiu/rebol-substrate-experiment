@@ -1,6 +1,6 @@
 ; contour.method -- the algorithms of RedCV's image contour sample,
 ; written in the algorithm notation (NOTATION.md) and compiled to Glon by
-; tools/methodc.py.  cv/scan is in common.method.
+; tools/methodc.py.
 ;
 ; Derived from RedCV, https://github.com/ldci/redCV :
 ;   libs/core/rcvCore.red        rcvConvert (cases 4 and 5)
@@ -13,6 +13,18 @@
 ; See BSL-License.txt beside this file.
 ;
 ; A pixel is an index y * w + x, not a pair!.
+
+routine cv/scan "the first of n elements outside low to high, or -1: from pos in lines of count, step apart in a line and stride from line to line (the loops of rcvMatleftPixel and its like)"
+[ m [matrix!] pos n count step stride low high ] [
+    k: 0
+    while [k < n] [
+        p: k / count * stride + (k // count * step) + pos
+        v: m/:p
+        if (v < low) or (v > high) [ return p ]
+        k: k + 1
+    ]
+    return -1
+]
 
 routine cv/pgm-row "one line of ASCII PGM values into mat from k; answers the next k (rcvReadPBMAsciiFile)"
 [ text [string!] from len mat [matrix!] k n maxval ] [

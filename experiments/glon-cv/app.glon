@@ -7,11 +7,13 @@ vb/chunk: 400               ;; small command batches (membership_app.glon says w
 ui/k-read: "file read"
 ui/fg: 1
 ui/start: 1                 ;; the first image is still to load
+ui/busy: 1                  ;; until it is here
 ui/loading: ""
 ui/q: 0
 ui/ready: 0                 ;; an image is loaded
 ui/pane2: 0
 ui/pane3: 0
+ui/pane4: 0                 ;; over pane2
 ui/fg-rows: reduce [ reduce [ "0" "0" ] reduce [ "1" "1" ] ]
 
 ui/face: func [name] [ form/field form/current name ]
@@ -23,39 +25,14 @@ ui/point: func [x y] [ s/+ s/from-int x s/+ "x" s/from-int y ]
 ui/put: func [name s] [ face/set-text ui/face name s ]
 
 ;; ---- drawing (draw.glon) ---------------------------------------------------------
-;; the picture under way: a pane, how its rectangles start, the matrix
-ui/node: 0
-ui/head-now: ""
-ui/m: 0
-ui/y: 0                     ;; the next line
-ui/i: 0                     ;; the next border pixel, or -1: no overlay
-ui/late-codes: 0            ;; the chain code's picture waits for the other to end
-ui/red: s/+ " 255 0 0 255" ui/nl
-;; the pixels of m that are 255 in white, on black; over: with the overlay
-ui/paint: func [node m over] [
-    ui/black node
-    ui/node: node
-    ui/head-now: ui/head node
-    ui/m: m
-    ui/y: 0
-    ui/i: either over [ 0 ] [ -1 ]
-    ui/begin
-]
-ui/step: func [] [
-    either < ui/y cv/h [
-        last: either < + ui/y 8 cv/h [ + ui/y 8 ] [ cv/h ]
-        loop/for ui/y last func [y] [ ui/whites ui/head-now ui/m y ]
-        ui/y: last
-        ui/next 15
-    ] [ either >= ui/i 0 [
-        either = ui/i 0 [ ui/bounds ui/node ] [ 0 ]
-        ui/i: ui/mark-from ui/i + ui/i 400
-        either < ui/i cv/count [ 0 ] [ ui/i: -1 ]
-        ui/next 50
-    ] [
-        ui/busy: 0
-        either ui/late-codes [ ui/late-codes: 0  ui/paint ui/pane3 cv/visited 0 ] [ 0 ]
-    ] ]
+;; the black and white image, the bounds, and over them the border in red
+ui/red: s/+ cv/zeros 255 mk-string [ 4294901760 ]
+ui/paint: func [] [
+    ui/show ui/pane2 cv/bw ui/two
+    ui/bounds ui/pane2
+    cv/mark cv/visited cv/border-list cv/count 255
+    view/draw-clear ui/pane4
+    ui/lay ui/pane4 cv/visited ui/red
 ]
 ;; the shape's bounds in green
 ui/bounds: func [node] [
@@ -68,35 +45,6 @@ ui/bounds: func [node] [
     view/draw-rect node x0 y1 + - x1 x0 1 1 0 255 0 255
     view/draw-rect node x0 y0 1 + - y1 y0 1 0 255 0 255
     view/draw-rect node x1 y0 1 + - y1 y0 1 0 255 0 255
-]
-;; border pixels from i in red, neighbours in a line as one run, until past
-;; end; answers the next i
-ui/mark-from: func [i end] [
-    k: ui/scale
-    end: either < end cv/count [ end ] [ cv/count ]
-    n: ui/most
-    vb/start vk/empty
-    loop/until func [] [
-        either >= i end [ 1 ] [
-            p: cv/at cv/border-list i
-            x: cv/x p
-            j: + i 1
-            ;; the list's cells go on with zeros
-            loop/until func [] [
-                either = cv/at cv/border-list j + p - j i [ either < + x - j i cv/w [ j: + j 1  0 ] [ 1 ] ] [ 1 ]
-            ]
-            j: either < j cv/count [ j ] [ cv/count ]
-            vb/s vb/buf ui/head-now
-            vb/i vb/buf + ui/ox * k x  vb/i vb/buf + ui/oy * k cv/y p  vb/i vb/buf * k - j i  vb/i vb/buf k
-            vb/s vb/buf ui/red
-            i: j
-            n: - n 1
-            either = n 0 [ vb/end  vb/start vk/empty  n: ui/most ] [ 0 ]
-            0
-        ]
-    ]
-    vb/end
-    i
 ]
 
 ;; ---- the actions ----------------------------------------------------------------
@@ -118,8 +66,7 @@ ui/process: func [] [
     ui/put 'perimeter ""
     ui/put 'code ""
     ui/clear ui/pane3 cv/side
-    ui/late-codes: 0
-    ui/paint ui/pane2 cv/bw 1
+    ui/paint
     ui/say s/+ s/from-int cv/count " border pixels"
 ]
 ui/convert: func [white] [
@@ -140,7 +87,7 @@ ui/on-codes: func [self event] [
     either ui/ready [
         n: cv/codes!
         cv/mark cv/visited cv/border-list cv/count 255  ;; the pane shows the whole border
-        either either ui/busy [ = ui/node ui/pane2 ] [ 0 ] [ ui/late-codes: 1 ] [ ui/paint ui/pane3 cv/visited 0 ]
+        ui/show ui/pane3 cv/visited ui/two
         ui/put 'code ui/wrap cv/text cv/codes n
         ui/put 'perimeter ui/pixels n
     ] [ 0 ]
@@ -185,6 +132,7 @@ ui/on-done: func [v] [
             ui/convert 1
         ] [
             ui/clear ui/pane2 cv/side
+            view/draw-clear ui/pane4
             ui/clear ui/pane3 cv/side
             ui/say s/+ "Cannot load " s/+ ui/loading s/+ ": "
                 either s/= cv/error "" [ either = cv/want 0 [ "cannot read the file" ] [ "pixels are missing" ] ] [ cv/error ]
@@ -210,7 +158,7 @@ ui/form: layout [
     label 8 "Perimeter"  perimeter: field 11 fixed read-only
     return
     picture: image "experiments/glon-cv/images/leaf.png" 256 256
-    box 256 256 [ ui/pane2: node  view/draw-rect node 0 0 w h 40 44 52 255 ]
+    box 256 256 [ ui/pane2: node  ui/pane4: ui/overlay node w h  view/draw-rect node 0 0 w h 40 44 52 255 ]
     box 256 256 [ ui/pane3: node  view/draw-rect node 0 0 w h 40 44 52 255 ]
     return
     label 6 "Top left"      tl: field 7 fixed read-only
@@ -225,14 +173,12 @@ ui/form: layout [
 do-event: [
     either = current-event 'file-line [ ui/on-line current-value ] [
     either = current-event 'file-done [ ui/on-done current-value ] [
-    either = current-event 'next [ either ui/busy [ ui/step ] [ 0 ] ] [
         intent/event current-event current-value
         either = current-event 'view-tick [
-            either ui/start [ ui/start: 0  ui/load face/value ui/face 'file ] [ ui/tick ]
+            either ui/start [ ui/start: 0  ui/load face/value ui/face 'file ] [ 0 ]
         ] [ 0 ]
-    ] ] ]
+    ] ]
     widget/flush
 ]
-ui/busy: 1
 view ui/form
 ]

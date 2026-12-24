@@ -242,8 +242,8 @@ def hough_calls(rnd):
         k = rnd.choice([1, 3])
         calls += [('f/pgm-row', [text, 0, len(text), some(n), rnd.randint(0, 3), n]),
                   ('f/convolve', [some(n), some(n), w, h, some(k * k, -4, 8), k, rnd.choice([1, 1, 7]), rnd.choice([0, 0, 255, -90])]),
-                  ('f/hough', [some(6), 6, 3, 127, some(360, 0, 3), 360, some(540, -2 ** 40, 2 ** 40)]),
-                  ('f/scan', [some(n, 0, 9), rnd.randint(0, n - 1), rnd.randint(0, n), w, 1, w, 0, rnd.randint(0, 9)]),
+                  ('f/hough', [some(6, -99, 99), 6, 3, rnd.randint(0, 1), some(5 * w + 4, 0, 3), 5 * w, some(3 * w, -2 ** 40, 2 ** 40), w, rnd.randint(w, w + 4)]),
+                  ('f/above', [some(n, 0, 9), rnd.randint(0, n - 1), rnd.randint(0, n), rnd.randint(1, w), w, rnd.randint(0, 9)]),
                   ('f/cross', [rnd.randint(-128, 128), rnd.randint(-2 ** 40, 2 ** 40), rnd.randint(1, 2 ** 40), w, rnd.randint(-2 ** 47, 2 ** 47)])]
     return calls
 
@@ -261,7 +261,7 @@ def main(a):
     read = lambda f: [('routine ' + x + '\n') for x in open(os.path.join(HERE, '..', f)).read().replace('cv/', 'f/').split('\nroutine ')[1:]]
     calling = ('trace', 'peak')     # these call others: Glon only
     for app, calls in (('contour.method', contour_calls), ('hough.method', hough_calls)):
-        keep = [x for x in read('common.method') + read(app) if x.split()[1][2:] not in calling]
+        keep = [x for x in read(app) if x.split()[1][2:] not in calling]
         for k in range(10):
             jobs.append((keep, calls(random.Random(seed * 77 + k))))
     total, bad = {'k/': 0, 'p/': 0, 'c/': 0, 'fault': 0}, []

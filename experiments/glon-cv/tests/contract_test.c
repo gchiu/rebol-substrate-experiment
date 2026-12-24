@@ -55,7 +55,9 @@ static const struct { const char *name, *args; int arity; const char *writes; } 
     { "cv/border",    "bits 40 40 255 dst",        5, "dst" },
     { "matrix/poke",  "dst 7 99",                  0, "dst" },
     { "cv/convolve",  "src dst 40 40 kernel 3 1 0", 8, "dst" },
-    { "cv/hough",     "src 1600 40 127 dst 1600 src", 7, "dst" },
+    { "cv/hough",     "src 1600 40 0 dst 1600 src 180 180", 9, "dst" },
+    { "cv/hough",     "src 1600 40 1 dst 1600 src 256 300", 9, "dst" },
+    { "cv/above",     "src 0 1600 40 40 255",      6, NULL },
     { "cv/cross",     "100 700 800 256 900000",    5, NULL },
 };
 
@@ -81,6 +83,7 @@ int main(int argc, char **argv) {
           " nop3: masm 3 [ DROP DROP DROP LIT 0 ARITY 1 EXIT ]"
           " nop4: masm 4 [ DROP DROP DROP DROP LIT 0 ARITY 1 EXIT ]"
           " nop8: masm 8 [ DROP DROP DROP DROP DROP DROP DROP DROP LIT 0 ARITY 1 EXIT ]"
+          " nop9: masm 9 [ DROP DROP DROP DROP DROP DROP DROP DROP DROP LIT 0 ARITY 1 EXIT ]"
           " nop5: masm 5 [ DROP DROP DROP DROP DROP LIT 0 ARITY 1 EXIT ]"
           " nop6: masm 6 [ DROP DROP DROP DROP DROP DROP LIT 0 ARITY 1 EXIT ]"
           " nop7: masm 7 [ DROP DROP DROP DROP DROP DROP DROP LIT 0 ARITY 1 EXIT ] 0");
