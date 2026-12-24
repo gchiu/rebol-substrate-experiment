@@ -165,3 +165,12 @@ Reading pixels back; formats of packed bytes; smoothing; scrolling or copying
 within a surface; more than one surface a node (use nodes on top of each
 other); sharing a surface between nodes; surfaces in Intent's own vocabulary (a
 `box` gives an application the node).
+
+## Changes since
+
+The contract was committed before the code. Since then only one sentence was
+corrected: section 4 said that a palette belongs to format 1; it is format 3's,
+and its entries are colours of format 1.
+
+`view/tests/test_surface.c` checks sections 1 to 9 (`make -C view
+test-surface`, also under AddressSanitizer).

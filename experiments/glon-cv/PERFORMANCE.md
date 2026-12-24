@@ -1,5 +1,8 @@
 # Performance: where the time and the code space went, and what changed
 
+This is the version at commit `c3868d6`, which drew with rectangles. What came
+after it, the first limit below removed, is in `SURFACES.md`.
+
 Both applications against the release `glon-cv-experimental-1`, 24 December
 2026. S1, the runtime and the host are unchanged, there is no C in either
 application, and no new release was made. Linux x86-64, one machine, one
