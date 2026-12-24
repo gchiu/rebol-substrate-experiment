@@ -84,7 +84,7 @@ The program grew by 4 KB, to 322 KB stripped.
   under AddressSanitizer.
 - The older View tests: the core, table and Glon tests pass. The GUI
   regression script has the same result, suite for suite, as at the checkpoint:
-  10 suites pass and 9 fail in both. The failures are this branch's
+  11 steps pass and 8 fail in both. The failures are this branch's
   (a missing tag, a demo that does not load, two cases of the backend test), not this change's. Because a
   suite stops at its first failure, 125 cases were also run one by one with
   two memory profiles. All ended as at the checkpoint, except four that
