@@ -7,6 +7,7 @@
 ;;   cv/votes!            the accumulator cv/accu, cv/rows rows of 180 angles
 ;;   cv/space! contrast   cv/space, the accumulator as grey
 ;;   cv/lines! limit      cv/ends, 4 elements a line; answers their number
+;;   cv/lines-open, cv/more-lines limit n    the same, n lines at a time
 ;;
 ;; Derived from RedCV (hough.method has the notice); see BSL-License.txt.
 [
@@ -20,31 +21,40 @@ cv/cells: 0                 ;; elements of the accumulator
 cv/rho: 0                   ;; sqrt 2 * the longer side / 2, in units of 1 / 2^40
 cv/top: 0                   ;; the most votes in a cell
 cv/count: 0                 ;; lines found
+cv/peak-at: 0               ;; where the search for lines goes on, or -1
 cv/root2: 1554944255988     ;; sqrt 2 in units of 1 / 2^40
 
-;; the numbers of block b from the left into matrix m
-cv/fill: func [m b] [ loop/for 0 block-len b func [i] [ matrix/poke m i block-at b i ] ]
-;; the 3 x 3 edge detection kernel, and cos and sin of 0 to 179 degrees
-cv/kernel: cv/matrix 9
-cv/fill cv/kernel [ -1 -1 -1  -1 8 -1  -1 -1 -1 ]
-cv/zero: cv/matrix 1
-cv/cos: cv/matrix 180
-cv/sin: cv/matrix 180
-loop/for 0 91 func [t] [
-    v: block-at cv/cosines t
-    matrix/poke cv/cos t v
-    matrix/poke cv/sin - 90 t v
-    either < t 90 [ matrix/poke cv/sin + 90 t v ] [ 0 ]
-    either > t 0 [ matrix/poke cv/cos - 180 t - 0 v ] [ 0 ]
+;; A matrix of given numbers: no element is ever set one by one, so the 46 code
+;; cells of matrix/poke stay free.
+cv/margin: cv/zeros cv/guard
+cv/of: func [b] [ s/+ cv/margin s/+ mk-string b cv/margin ]
+cv/list: func [a b f] [     ;; the string of f a ... f b - 1, by halves: few levels
+    either = 1 - b a [ mk-string reduce [ f a ] ] [
+        m: / + a b 2
+        s/+ cv/list a m :f cv/list m b :f
+    ]
 ]
+cv/kernel: cv/of [ -1 -1 -1  -1 8 -1  -1 -1 -1 ]        ;; edge detection
+cv/zero: cv/of [ 0 ]
+cv/white: cv/of [ 255 ]
+;; cos and sin of 0 to 179 degrees
+cv/cos: func [t] [ either > t 90 [ - 0 block-at cv/cosines - 180 t ] [ block-at cv/cosines t ] ]
+cv/sin: func [t] [ block-at cv/cosines either > t 90 [ - t 90 ] [ - 90 t ] ]
+cv/twice: s/+ cv/margin s/+ cv/list 0 180 func [t] [ * 2 cv/cos t ] cv/list 0 180 func [t] [ * 2 cv/sin t ]
+cv/turn: 0
 
 ;; one line of the file; pgm-row wants a space after every number
 cv/row: func [s i] [
     t: s/+ s " "
     k: cv/pgm-row t i s/length t cv/grey cv/got cv/n
-    either either = k cv/n [ = 0 = cv/max 255 ] [ 0 ] [ cv/scale cv/grey cv/n cv/max ] [ 0 ]
+    either either = k cv/n [ = 0 = cv/max 255 ] [ 0 ] [
+        cv/scale cv/grey cv/edge cv/w cv/h 255 cv/max 0
+        cv/scale cv/edge cv/grey cv/w cv/h 1 1 0
+    ] [ 0 ]
     k
 ]
+;; every element * factor / divisor + delta, 0 to 255: a 1 x 1 kernel
+cv/scale: func [src dst w h factor divisor delta] [ cv/convolve src dst w h cv/of reduce [ factor ] 1 divisor delta ]
 cv/room: func [] [
     cv/count: 0
     either = cv/size cv/n [ 0 ] [
@@ -58,21 +68,63 @@ cv/room: func [] [
     cv/rows: / cv/rho 549755813888
     either = cv/cells * cv/rows 180 [ 0 ] [
         cv/cells: * cv/rows 180
-        cv/accu: 0  cv/space: 0  cv/ends: 0
+        cv/accu: 0  cv/space: 0
         cv/accu: cv/matrix cv/cells
         cv/space: cv/matrix cv/cells
-        cv/ends: cv/matrix cv/cells
+    ]
+    cv/turn: s/+ cv/twice s/+ cv/list 0 180 func [t] [
+        + * 2 cv/rho - - 1099511627776 * cv/w cv/cos t * cv/h cv/sin t
+    ] cv/margin
+]
+cv/edges!: func [] [ cv/convolve cv/grey cv/edge cv/w cv/h cv/kernel 3 1 0 ]
+;; 255 where the edge is above 127, else 0
+cv/bw!: func [] [ cv/scale cv/edge cv/bw cv/w cv/h 255 1 -32385 ]
+cv/votes!: func [] [
+    ;; all zero: a new matrix each time would break up the heap
+    cv/scale cv/accu cv/accu 180 cv/rows 0 1 0
+    cv/hough cv/bw cv/n cv/w 127 cv/accu cv/cells cv/turn
+    ;; the largest: the first above 0, the first after it above that, ...
+    p: 0
+    cv/top: 0
+    loop/until func [] [
+        p: cv/scan cv/accu p - cv/cells p 180 1 180 0 cv/top
+        either < p 0 [ 1 ] [ cv/top: cv/at cv/accu p  0 ]
     ]
 ]
-cv/edges!: func [] [ cv/convolve cv/grey cv/edge cv/w cv/h cv/kernel 3 ]
-cv/bw!: func [] [ cv/threshold cv/edge cv/bw cv/n 127 255 0 ]
-cv/votes!: func [] [
-    ;; all zero: a new matrix each time would break up the heap, and a loop here
-    ;; takes 1.4 s, so the compiled convolution does it with a 1 x 1 kernel of 0
-    cv/convolve cv/space cv/accu 180 cv/rows cv/zero 1
-    cv/hough cv/bw cv/accu cv/w cv/h 127 cv/cos cv/sin + * 2 cv/rho 1099511627776 cv/cells
-    cv/top: cv/largest cv/accu cv/cells
+cv/space!: func [contrast] [
+    cv/scale cv/accu cv/space 180 cv/rows - 0 * 255 contrast either = cv/top 0 [ 1 ] [ cv/top ] 255
 ]
-cv/space!: func [contrast] [ cv/grey-votes cv/accu cv/space cv/cells either = cv/top 0 [ 1 ] [ cv/top ] contrast ]
-cv/lines!: func [limit] [ cv/count: cv/lines cv/accu cv/rows limit cv/w cv/h cv/cos cv/sin cv/rho cv/ends ]
+;; the lines: from the start, and up to n more; cv/peak-at is -1 after the last
+cv/lines-open: func [] [ cv/count: 0  cv/peak-at: 0  cv/ends: cv/margin ]
+cv/more-lines: func [limit n] [
+    new: ""
+    loop/until func [] [
+        cv/peak-at: cv/peak cv/accu cv/rows limit cv/peak-at
+        either < cv/peak-at 0 [ 1 ] [
+            new: s/+ new cv/ends-of / cv/peak-at 180 - cv/peak-at * 180 / cv/peak-at 180
+            cv/count: + cv/count 1
+            cv/peak-at: + cv/peak-at 1
+            n: - n 1
+            = n 0
+        ]
+    ]
+    cv/ends: s/+ cv/ends new
+]
+cv/ends-of: func [r t] [
+    a: - * r 1099511627776 cv/rho
+    c: cv/cos t
+    s: cv/sin t
+    either either >= t 45 [ <= t 135 ] [ 0 ] [
+        u: / cv/w 2
+        mk-string reduce [ 0 cv/cross u c s cv/h a cv/w cv/cross - u cv/w c s cv/h a ]
+    ] [
+        u: / cv/h 2
+        mk-string reduce [ cv/cross u s c cv/w a 0 cv/cross - u cv/h s c cv/w a cv/h ]
+    ]
+]
+cv/lines!: func [limit] [
+    cv/lines-open
+    loop/until func [] [ cv/more-lines limit 50  < cv/peak-at 0 ]
+    cv/count
+]
 ]

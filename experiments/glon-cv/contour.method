@@ -1,6 +1,6 @@
 ; contour.method -- the algorithms of RedCV's image contour sample,
 ; written in the algorithm notation (NOTATION.md) and compiled to Glon by
-; tools/methodc.py.  cv/threshold and cv/find are in common.method.
+; tools/methodc.py.  cv/scan is in common.method.
 ;
 ; Derived from RedCV, https://github.com/ldci/redCV :
 ;   libs/core/rcvCore.red        rcvConvert (cases 4 and 5)
@@ -21,8 +21,7 @@ routine cv/pgm-row "one line of ASCII PGM values into mat from k; answers the ne
         c: 32
         if from < len [ c: text/:from ]
         either (c >= 48) and (c <= 57) [
-            if v < 0 [ v: 0 ]
-            v: v * 10 + c - 48
+            v: v < 0 + v * 10 + c - 48          ; -1 + 1: the first digit
         ] [
             if (v >= 0) and (k < n) [ mat/:k: v * 255 / maxval  k: k + 1 ]
             v: -1
@@ -32,48 +31,15 @@ routine cv/pgm-row "one line of ASCII PGM values into mat from k; answers the ne
     return k
 ]
 
-routine cv/left-pixel "first left pixel, by columns (rcvMatleftPixel)"
-[ mat [matrix!] w h value ] [
-    x: 0
-    while [x < w] [
-        p: cv/find mat x w h value
-        if p >= 0 [ return p ]
-        x: x + 1
+routine cv/threshold "dst is hi where src is above limit, else lo; answers the count above (rcv2BW: 127 255 0, rcv2WB: 127 0 255, rcvMakeBinaryMat and rcvCountNonZero: 0 1 0)"
+[ src [matrix!] dst [matrix!] n limit hi lo ] [
+    i: 0
+    count: 0
+    while [i < n] [
+        either src/:i > limit [ dst/:i: hi  count: count + 1 ] [ dst/:i: lo ]
+        i: i + 1
     ]
-    return 0
-]
-
-routine cv/right-pixel "first right pixel, by columns from the bottom (rcvMatRightPixel)"
-[ mat [matrix!] w h value ] [
-    x: w - 1
-    while [x >= 0] [
-        p: cv/find mat (h - 1 * w + x) (0 - w) h value
-        if p >= 0 [ return p ]
-        x: x - 1
-    ]
-    return 0
-]
-
-routine cv/up-pixel "first top pixel, by lines (rcvMatUpPixel)"
-[ mat [matrix!] w h value ] [
-    y: 0
-    while [y < h] [
-        p: cv/find mat (y * w) 1 w value
-        if p >= 0 [ return p ]
-        y: y + 1
-    ]
-    return 0
-]
-
-routine cv/down-pixel "first bottom pixel, by lines from the right (rcvMatDownPixel)"
-[ mat [matrix!] w h value ] [
-    y: h - 1
-    while [y >= 0] [
-        p: cv/find mat (y + 1 * w - 1) -1 w value
-        if p >= 0 [ return p ]
-        y: y - 1
-    ]
-    return 0
+    return count
 ]
 
 routine cv/border "pixels of value beside the background, in line order; answers their count (rcvMatGetBorder, rcvBorderPixel)"

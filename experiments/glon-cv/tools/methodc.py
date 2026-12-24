@@ -30,10 +30,15 @@ MAX_TOKENS, MAX_LABELS, MAX_REFS = 511, 64, 128     # one masm block
 # else runs while they are in use.
 REGS = ['SCRATCH_A', 'SCRATCH_B', 'SCRATCH_C', 'SCRATCH_F'] + ['M1_S%d' % i for i in range(9)]
 COMPARE = {'=': 'EQ', '<>': 'NE', '<': 'LT', '>': 'GT', '<=': 'LE', '>=': 'GE'}
-OPS = dict(COMPARE, **{'+': 'ADD', '-': 'SUB', '*': 'MUL', '/': 'DIV'})
+INVERSE = {'=': 'NE', '<>': 'EQ', '<': 'GE', '>': 'LE', '<=': 'GT', '>=': 'LT'}
+OPS = dict(COMPARE, **{'+': 'ADD', '-': 'SUB', '*': 'MUL', '/': 'DIV', '//': 'MOD'})
 LOGIC = ('and', 'or')
-COST = {'LIT': 2, 'ARITY': 2, 'ZBRANCH': 2, 'BRANCH': 5, 'EXIT': 17, 'DUP': 1, 'DROP': 1, '@': 1, '!': 1}
-WITH_OPERAND = ('LIT', 'ARITY', 'ZBRANCH', 'BRANCH')
+COST = {'DUP': 1, 'DROP': 1, '@': 1, '!': 1}         # cells; every other instruction takes 2
+WITH_OPERAND = ('LIT', 'ARITY', 'ZBRANCH')
+# masm's BRANCH is 5 cells and 3 steps; a branch on a 0 is 4 and 2.  Its EXIT is
+# 17 cells; the same return written out is 15 (M[RP] is the return address).
+JUMP = 'LIT 0 ZBRANCH '
+EXIT = 'LIT REG_RP @ DUP LIT 1 ADD LIT REG_RP ! @ LIT REG_IP !'
 KEYWORDS = {'routine', 'while', 'if', 'either', 'return', 'and', 'or'}
 NAME = re.compile(r"[A-Za-z][A-Za-z0-9?!-]*\Z")
 WORD = re.compile(r"[A-Za-z][A-Za-z0-9?!/-]*\Z")
@@ -283,25 +288,32 @@ class Masm:
         self.stmts(r.body)
         if falls_through(r.body):
             self.emit('LIT 0')
-        elif self.code[-2:] == ['BRANCH', self.end]:
-            del self.code[-2:]                  # the last return falls through
+        elif self.code[-4:] == (JUMP + self.end).split():
+            del self.code[-4:]                  # the last return falls through
         if self.end in self.code:
-            self.code.append(self.end + ':')
+            self.mark(self.end)
         self.depth = 1
         if self.code[-2:] == ['LIT', '0']:      # only 0 is ever answered
-            self.emit('ARITY 1 EXIT')
+            self.emit('ARITY 1 ' + EXIT)
         else:
-            self.emit('LIT 16 MUL ARITY 1 EXIT')
-        c, i = self.code, 0                     # read just after set: keep a copy
-        while i + 6 <= len(c):
+            self.emit('LIT 16 MUL ARITY 1 ' + EXIT)
+        self.peephole()
+        labels = sum(x.endswith(':') for x in self.code)
+        refs = self.code.count('ZBRANCH')
+        if len(self.code) > MAX_TOKENS or labels > MAX_LABELS or refs > MAX_REFS:
+            raise Bad('%s: too large for one masm block (%d/%d tokens, %d/%d labels, %d/%d references)'
+                      % (r.name, len(self.code), MAX_TOKENS, labels, MAX_LABELS, refs, MAX_REFS))
+
+    def peephole(self):
+        used = {self.code[k + 1] for k, x in enumerate(self.code) if x == 'ZBRANCH'}
+        self.code = [x for x in self.code if not x.endswith(':') or x[:-1] in used]
+        c, i = self.code, 0
+        while i + 6 <= len(c):                  # read just after set: keep a copy
+            if c[i:i + 3] == ['LIT', '2', 'MUL']:
+                c[i:i + 3] = ['DUP', 'ADD']
             if c[i] == 'LIT' and c[i + 2] == '!' and c[i + 3:i + 6] == ['LIT', c[i + 1], '@']:
                 c[i:i + 6] = ['DUP'] + c[i:i + 3]
             i += 1
-        labels = sum(x.endswith(':') for x in c)
-        refs = sum(x in ('ZBRANCH', 'BRANCH') for x in c)
-        if len(c) > MAX_TOKENS or labels > MAX_LABELS or refs > MAX_REFS:
-            raise Bad('%s: too large for one masm block (%d/%d tokens, %d/%d labels, %d/%d references)'
-                      % (r.name, len(c), MAX_TOKENS, labels, MAX_LABELS, refs, MAX_REFS))
 
     def emit(self, s):
         """instructions, following the data stack's depth"""
@@ -309,7 +321,7 @@ class Masm:
         i = 0
         while i < len(t):
             op = t[i]
-            self.depth += {'LIT': 1, 'ARITY': 1, '@': 0, '!': -2, 'ZBRANCH': -1, 'BRANCH': 0, 'EXIT': 0}.get(op, -1)
+            self.depth += {'LIT': 1, 'ARITY': 1, 'DUP': 1, '@': 0, '!': -2}.get(op, -1)
             self.deepest = max(self.deepest, self.depth)
             i += 2 if op in WITH_OPERAND else 1
         self.code += t
@@ -322,13 +334,15 @@ class Masm:
         self.code.append(l + ':')
 
     def address(self, m, i):
-        self.emit('LIT %s @' % self.reg[m])
+        # the index first: it is often a variable just set, a copy of which is
+        # still on the stack (peephole)
         if i != ('int', 0):
             self.expr(i)
+        self.emit('LIT %s @' % self.reg[m])
+        if i != ('int', 0):
             self.emit('ADD')
 
-    def expr(self, e, truth=False):
-        """truth: only its being 0 or not matters"""
+    def expr(self, e):
         k = e[0]
         if k == 'int':
             self.emit('LIT %d' % e[1])
@@ -343,15 +357,53 @@ class Masm:
             self.emit(OPS[e[1]])
         elif k == 'call':
             raise Bad('%s: calls %s, and a masm word cannot call another: use --plain' % (self.r.name, e[1]))
-        else:                                   # both sides are 0 or more
-            self.expr(e[1], True)
-            self.expr(e[2], True)
+        else:                                   # both sides are comparisons, 0 or 1
+            self.expr(e[1])
+            self.expr(e[2])
             self.emit({'and': 'MUL', 'or': 'ADD'}[k])
-            if not truth:
+            if k == 'or':
                 self.emit('LIT 0 NE')
 
+    def test(self, e, to, when):
+        """jump to a label when e is false (when = False) or true.  The right
+        side of `and` and `or` is not worked out when the left one decides."""
+        if e[0] in LOGIC:
+            if (e[0] == 'or') == when:          # either side alone decides
+                self.test(e[1], to, when)
+                self.test(e[2], to, when)
+            else:
+                past = self.label()
+                self.test(e[1], past, not when)
+                self.test(e[2], to, when)
+                self.mark(past)
+        elif when and e[0] == 'op' and e[1] in COMPARE:
+            self.expr(e[2])
+            self.expr(e[3])
+            self.emit(INVERSE[e[1]] + ' ZBRANCH ' + to)
+        else:
+            self.expr(e)
+            self.emit('LIT 0 EQ ZBRANCH ' + to if when else 'ZBRANCH ' + to)
+
+    @staticmethod
+    def starts(before, c):
+        """does the loop's first test hold, by the constants set just before it?"""
+        known = {}
+        for s in reversed(before):
+            if s[0] != 'set' or s[1] in known:
+                break
+            if s[2][0] == 'int':
+                known[s[1]] = s[2][1]
+            else:
+                known[s[1]] = None
+        value = lambda e: e[1] if e[0] == 'int' else known.get(e[1]) if e[0] == 'var' else None
+        if c[0] != 'op' or c[1] not in COMPARE:
+            return False
+        a, b = value(c[2]), value(c[3])
+        return a is not None and b is not None and {
+            '=': a == b, '<>': a != b, '<': a < b, '>': a > b, '<=': a <= b, '>=': a >= b}[c[1]]
+
     def stmts(self, body):
-        for s in body:
+        for n, s in enumerate(body):
             if s[0] == 'set':
                 self.expr(s[2])
                 self.emit('LIT %s !' % self.reg[s[1]])
@@ -361,25 +413,24 @@ class Masm:
                 self.emit('!')
             elif s[0] == 'return':
                 self.expr(s[1])
-                self.emit('BRANCH ' + self.end)
+                self.emit(JUMP + self.end)
                 self.depth -= 1
-            elif s[0] == 'while':
-                top, out = self.label(), self.label()
+            elif s[0] == 'while':               # the test is at the bottom: one jump a round
+                top, test = self.label(), self.label()
+                if not self.starts(body[:n], s[1]):
+                    self.emit(JUMP + test)
                 self.mark(top)
-                self.expr(s[1], True)
-                self.emit('ZBRANCH ' + out)
                 self.stmts(s[2])
-                self.emit('BRANCH ' + top)
-                self.mark(out)
+                self.mark(test)
+                self.test(s[1], top, True)
             else:
                 no = self.label()
-                self.expr(s[1], True)
-                self.emit('ZBRANCH ' + no)
+                self.test(s[1], no, False)
                 self.stmts(s[2])
                 if s[3] is not None:
                     out = self.label()
                     if falls_through(s[2]):
-                        self.emit('BRANCH ' + out)
+                        self.emit(JUMP + out)
                     self.mark(no)
                     self.stmts(s[3])
                     no = out
@@ -449,6 +500,10 @@ class Plain:
             return ' '.join([e[1]] + [self.expr(a) for a in e[2]])
         if k == 'op':
             a, b = self.expr(e[2]), self.expr(e[3])
+            if e[1] == '//':                    # Glon has no remainder word
+                if "'call'" in repr(e[2:]):     # it would be called twice
+                    raise Bad('%s: a call beside //: set a variable to it first' % self.r.name)
+                return '- %s * / %s %s %s' % (a, a, b, b)
             return '= 0 = %s %s' % (a, b) if e[1] == '<>' else '%s %s %s' % (e[1], a, b)
         a, b = self.expr(e[1]), self.expr(e[2])
         return '* %s %s' % (a, b) if k == 'and' else '> + %s %s 0' % (a, b)

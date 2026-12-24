@@ -47,10 +47,10 @@ int main(int argc, char **argv) {
     rc |= click("W&B");
     step("convert", "cv/convert 1");
     step("binary-and-count", "cv/threshold cv/bw cv/bin cv/n 0 1 0");
-    step("left", "cv/left-pixel cv/bin cv/w cv/h 1");
-    step("right", "cv/right-pixel cv/bin cv/w cv/h 1");
-    step("up", "cv/up-pixel cv/bin cv/w cv/h 1");
-    step("down", "cv/down-pixel cv/bin cv/w cv/h 1");
+    step("left", "cv/first 0 cv/h cv/w 1 0");
+    step("right", "cv/first - cv/n 1 cv/h - 0 cv/w -1 0");
+    step("up", "cv/first 0 cv/w 1 cv/w 0");
+    step("down", "cv/first - cv/n 1 cv/w -1 - 0 cv/w 0");
     step("border", "cv/border cv/bin cv/w cv/h 1 cv/border-list");
     step("trace", "cv/codes!");
     for (int i = 0; i < 2; i++) { rc |= click("W&B"); rc |= click("Freeman Chain Code"); }

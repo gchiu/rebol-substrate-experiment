@@ -48,10 +48,10 @@ class Gen:
     def expr(self, d, known):
         s = self.operand(d, known)
         for _ in range(self.r.choice([0, 1, 1, 2, 3])):
-            op = self.r.choice('++--*/')
+            op = self.r.choice(['+', '+', '-', '-', '*', '/', '//'])
             if self.r.random() < .02:           # now and then, one that may fail
                 s += self.r.choice([' / %s' % self.operand(d, known), ' * 576460752303423487', ' + m/:%s' % self.r.choice(known)])
-            s += ' %s %s' % (op, self.r.choice(['2', '3', '-4', '9']) if op in '*/' else self.operand(d, known))
+            s += ' %s %s' % (op, self.r.choice(['2', '3', '-4', '9']) if op in ('*', '/', '//') else self.operand(d, known))
         return s
 
     def operand(self, d, known):
@@ -221,7 +221,8 @@ def contour_calls(rnd):
         any_ = lambda: Matrix([rnd.randint(0, 255) for _ in range(n)])
         v = rnd.randint(0, 1)
         calls += [('f/threshold', [any_(), any_(), n, rnd.choice([0, 127, 200]), 255, 0]),
-                  ('f/find', [bits(), rnd.randint(0, n - 1), rnd.choice([1, -1, w]), rnd.randint(-1, n // 2), v]),
+                  ('f/scan', [bits(), 0, n, h, w, 1, v, v]), ('f/scan', [bits(), n - 1, n, w, -1, -w, v, v]),
+                  ('f/scan', [any_(), rnd.randint(0, n - 1), rnd.randint(0, n), w, 1, w, rnd.randint(0, 40), rnd.randint(200, 255)]),
                   ('f/border', [bits(), w, h, v, Matrix([0] * n)]), ('f/chain-code', [bits(), w, rnd.randint(0, n - 1), 1]),
                   ('f/next', [w, rnd.randint(0, n), rnd.randint(-1, 8)]),
                   ('f/pgm-row', [' '.join(str(rnd.randint(0, 255)) for _ in range(w)).encode(), 0, 0, any_(), rnd.randint(0, 3), n, rnd.choice([255, 15])])]
@@ -239,12 +240,11 @@ def hough_calls(rnd):
         some = lambda k, lo=0, hi=255: Matrix([rnd.randint(lo, hi) for _ in range(k)])
         text = ' '.join(str(rnd.randint(0, 255)) for _ in range(w)).encode() + b' '
         k = rnd.choice([1, 3])
-        accu, v = some(n, 0, 9), rnd.randint(0, 9)
-        calls += [('f/pgm-row', [text, 0, len(text), some(n), rnd.randint(0, 3), n]), ('f/scale', [some(n), n, rnd.choice([255, 99])]),
-                  ('f/convolve', [some(n), some(n), w, h, some(k * k, -4, 8), k]),
-                  ('f/hough', [some(4), some(360, 0, 3), 2, 2, 127, some(180, -2 ** 40, 2 ** 40), some(180, -2 ** 40, 2 ** 40), 2 ** 41, 360]),
-                  ('f/largest', [accu, n]), ('f/grey-votes', [accu, some(n), n, 9, rnd.randint(1, 26)]),
-                  ('f/at-least', [accu, rnd.randint(0, n - 1), n, v]), ('f/peak?', [some(360, 0, 60), 2, rnd.randint(0, 1), rnd.randint(0, 179), rnd.randint(40, 60)])]
+        calls += [('f/pgm-row', [text, 0, len(text), some(n), rnd.randint(0, 3), n]),
+                  ('f/convolve', [some(n), some(n), w, h, some(k * k, -4, 8), k, rnd.choice([1, 1, 7]), rnd.choice([0, 0, 255, -90])]),
+                  ('f/hough', [some(6), 6, 3, 127, some(360, 0, 3), 360, some(540, -2 ** 40, 2 ** 40)]),
+                  ('f/scan', [some(n, 0, 9), rnd.randint(0, n - 1), rnd.randint(0, n), w, 1, w, 0, rnd.randint(0, 9)]),
+                  ('f/cross', [rnd.randint(-128, 128), rnd.randint(-2 ** 40, 2 ** 40), rnd.randint(1, 2 ** 40), w, rnd.randint(-2 ** 47, 2 ** 47)])]
     return calls
 
 
@@ -259,9 +259,9 @@ def main(a):
                                 b'Glon CV!!', rnd.randint(-30, 300), rnd.randint(-9, 9)]) for i in range(3) for _ in range(4)]
         jobs.append((srcs, calls))
     read = lambda f: [('routine ' + x + '\n') for x in open(os.path.join(HERE, '..', f)).read().replace('cv/', 'f/').split('\nroutine ')[1:]]
-    calling = ('left-pixel', 'right-pixel', 'up-pixel', 'down-pixel', 'trace', 'lines')     # these call others: Glon only
+    calling = ('trace', 'peak')     # these call others: Glon only
     for app, calls in (('contour.method', contour_calls), ('hough.method', hough_calls)):
-        keep = [x for x in (read('common.method') if app[0] == 'c' else []) + read(app) if x.split()[1][2:] not in calling]
+        keep = [x for x in read('common.method') + read(app) if x.split()[1][2:] not in calling]
         for k in range(10):
             jobs.append((keep, calls(random.Random(seed * 77 + k))))
     total, bad = {'k/': 0, 'p/': 0, 'c/': 0, 'fault': 0}, []
@@ -270,7 +270,7 @@ def main(a):
             for k in n:
                 total[k] += n[k]
             bad += b
-    print('%d random programs and 15 routines of the applications, seed %d' % (count // 3 * 3, seed))
+    print('%d random programs and the routines of the applications, seed %d' % (count // 3 * 3, seed))
     print('calls equal to the notation executed directly: masm %(k/)d, plain Glon %(p/)d, checked Glon %(c/)d' % total)
     print('forbidden by the notation, reported by checked Glon: %d' % total['fault'])
     print('%d differences' % len(bad))

@@ -17,7 +17,14 @@ cv/zeros: func [n] [
         either = n * 2 s/length h [ s/+ h h ] [ s/span s/+ h h 0 n ]
     ]
 ]
-cv/matrix: func [n] [ cv/zeros + n * 2 cv/guard ]
+;; copied from cv/blank, which is there while an application makes its matrices:
+;; doubling makes three times as much garbage as matrix
+cv/blank: ""
+cv/matrix: func [n] [
+    n: + n * 2 cv/guard
+    either < s/length cv/blank n [ cv/blank: cv/zeros n ] [ 0 ]
+    s/span cv/blank 0 n
+]
 cv/at: func [m i] [ s/raw-at m + cv/guard i ]
 cv/text: func [m n] [ s/span m cv/guard + cv/guard n ]
 
@@ -58,6 +65,7 @@ cv/header: func [s i] [
                 either either < cv/w 2 [ 1 ] [ < cv/h 2 ] [ cv/fail "smaller than 2 x 2" ] [
                     cv/n: * cv/w cv/h
                     cv/room
+                    cv/blank: ""
                     cv/want: 2
                 ]
             ]

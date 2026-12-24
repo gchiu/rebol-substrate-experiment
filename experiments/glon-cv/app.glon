@@ -6,12 +6,12 @@ vb/chunk: 400               ;; small command batches (membership_app.glon says w
 
 ui/k-read: "file read"
 ui/fg: 1
+ui/start: 1                 ;; the first image is still to load
 ui/loading: ""
 ui/q: 0
 ui/ready: 0                 ;; an image is loaded
 ui/pane2: 0
 ui/pane3: 0
-ui/started: 0
 ui/fg-rows: reduce [ reduce [ "0" "0" ] reduce [ "1" "1" ] ]
 
 ui/face: func [name] [ form/field form/current name ]
@@ -22,69 +22,40 @@ ui/point: func [x y] [ s/+ s/from-int x s/+ "x" s/from-int y ]
 ;; no way to change an image once it is shown)
 ui/put: func [name s] [ face/set-text ui/face name s ]
 
-;; ---- drawing: Intent has no pixel surface, so runs become rectangles -------
-;; an image smaller than the pane is enlarged by a whole number and centred
-ui/scale: func [] [ / cv/side either > cv/w cv/h [ cv/w ] [ cv/h ] ]
-ui/ox: func [] [ / - cv/side * cv/w ui/scale 2 ]
-ui/oy: func [] [ / - cv/side * cv/h ui/scale 2 ]
-;; n pixels from pixel p in one colour
-ui/run: func [node p n r g b] [
-    k: ui/scale
-    view/draw-rect node + ui/ox * k cv/x p + ui/oy * k cv/y p * k n k r g b 255
-]
-ui/clear: func [node] [
-    view/draw-clear node
-    view/draw-rect node 0 0 cv/side cv/side 40 44 52 255
-]
-;; A detailed image is tens of thousands of rectangles, and an event's commands
-;; are built in the managed heap, so drawing goes on over several events: the
-;; host answers "next" by starting the next one (membership_app.glon does this).
-ui/k-next: "next"
-ui/node: 0                  ;; the drawing under way: its pane, matrix, value
+;; ---- drawing (draw.glon) ---------------------------------------------------------
+;; the picture under way: a pane, how its rectangles start, the matrix
+ui/node: 0
+ui/head-now: ""
 ui/m: 0
-ui/v: 0
 ui/y: 0                     ;; the next line
 ui/i: 0                     ;; the next border pixel, or -1: no overlay
-ui/lines: 8                 ;; a step's share
-ui/marks: 400
-;; the pixels of m that equal v in white, on black; over: with the overlay
-ui/paint: func [node m v over] [
-    ui/clear node
-    view/draw-rect node ui/ox ui/oy * ui/scale cv/w * ui/scale cv/h 0 0 0 255
+ui/late-codes: 0            ;; the chain code's picture waits for the other to end
+ui/red: s/+ " 255 0 0 255" ui/nl
+;; the pixels of m that are 255 in white, on black; over: with the overlay
+ui/paint: func [node m over] [
+    ui/black node
     ui/node: node
+    ui/head-now: ui/head node
     ui/m: m
-    ui/v: v
     ui/y: 0
     ui/i: either over [ 0 ] [ -1 ]
-    ui/next
+    ui/begin
 ]
-ui/next: func [] [ vb/start ui/k-next vb/i vb/buf 1 vb/end ]
 ui/step: func [] [
     either < ui/y cv/h [
-        last: either < + ui/y ui/lines cv/h [ + ui/y ui/lines ] [ cv/h ]
-        loop/for ui/y last :ui/line
+        last: either < + ui/y 8 cv/h [ + ui/y 8 ] [ cv/h ]
+        loop/for ui/y last func [y] [ ui/whites ui/head-now ui/m y ]
         ui/y: last
-        ui/next
+        ui/next 15
     ] [ either >= ui/i 0 [
         either = ui/i 0 [ ui/bounds ui/node ] [ 0 ]
-        ui/i: ui/mark-from ui/node ui/i + ui/i ui/marks
+        ui/i: ui/mark-from ui/i + ui/i 400
         either < ui/i cv/count [ 0 ] [ ui/i: -1 ]
-        ui/next
-    ] [ 0 ] ]
-]
-ui/line: func [y] [
-    p: * y cv/w
-    end: + p cv/w
-    loop/until func [] [
-        p: either < p end [ cv/find ui/m p 1 - end p ui/v ] [ -1 ]
-        either < p 0 [ 1 ] [
-            q: cv/find ui/m p 1 - end p 0
-            q: either < q 0 [ end ] [ q ]
-            ui/run ui/node p - q p 255 255 255
-            p: q
-            0
-        ]
-    ]
+        ui/next 50
+    ] [
+        ui/busy: 0
+        either ui/late-codes [ ui/late-codes: 0  ui/paint ui/pane3 cv/visited 0 ] [ 0 ]
+    ] ]
 ]
 ;; the shape's bounds in green
 ui/bounds: func [node] [
@@ -100,22 +71,31 @@ ui/bounds: func [node] [
 ]
 ;; border pixels from i in red, neighbours in a line as one run, until past
 ;; end; answers the next i
-ui/mark-from: func [node i end] [
+ui/mark-from: func [i end] [
+    k: ui/scale
+    end: either < end cv/count [ end ] [ cv/count ]
+    n: ui/most
+    vb/start vk/empty
     loop/until func [] [
-        either either < i cv/count [ >= i end ] [ 1 ] [ 1 ] [
+        either >= i end [ 1 ] [
             p: cv/at cv/border-list i
-            n: 1
+            x: cv/x p
+            j: + i 1
+            ;; the list's cells go on with zeros
             loop/until func [] [
-                either either < + i n cv/count [ either = cv/at cv/border-list + i n + p n [ > cv/x + p n 0 ] [ 0 ] ] [ 0 ] [
-                    n: + n 1
-                    0
-                ] [ 1 ]
+                either = cv/at cv/border-list j + p - j i [ either < + x - j i cv/w [ j: + j 1  0 ] [ 1 ] ] [ 1 ]
             ]
-            ui/run node p n 255 0 0
-            i: + i n
+            j: either < j cv/count [ j ] [ cv/count ]
+            vb/s vb/buf ui/head-now
+            vb/i vb/buf + ui/ox * k x  vb/i vb/buf + ui/oy * k cv/y p  vb/i vb/buf * k - j i  vb/i vb/buf k
+            vb/s vb/buf ui/red
+            i: j
+            n: - n 1
+            either = n 0 [ vb/end  vb/start vk/empty  n: ui/most ] [ 0 ]
             0
         ]
     ]
+    vb/end
     i
 ]
 
@@ -137,8 +117,9 @@ ui/process: func [] [
     ui/put 'surface ui/pixels cv/surface
     ui/put 'perimeter ""
     ui/put 'code ""
-    ui/clear ui/pane3
-    ui/paint ui/pane2 cv/bw 255 1
+    ui/clear ui/pane3 cv/side
+    ui/late-codes: 0
+    ui/paint ui/pane2 cv/bw 1
     ui/say s/+ s/from-int cv/count " border pixels"
 ]
 ui/convert: func [white] [
@@ -159,7 +140,7 @@ ui/on-codes: func [self event] [
     either ui/ready [
         n: cv/codes!
         cv/mark cv/visited cv/border-list cv/count 255  ;; the pane shows the whole border
-        ui/paint ui/pane3 cv/visited 255 0
+        either either ui/busy [ = ui/node ui/pane2 ] [ 0 ] [ ui/late-codes: 1 ] [ ui/paint ui/pane3 cv/visited 0 ]
         ui/put 'code ui/wrap cv/text cv/codes n
         ui/put 'perimeter ui/pixels n
     ] [ 0 ]
@@ -184,6 +165,7 @@ ui/on-load: func [self event] [ ui/load face/value ui/face 'file ]
 ui/load: func [path] [
     ui/loading: path
     ui/ready: 0
+    ui/busy: 0
     ui/q: + ui/q 1
     cv/open
     cv/count: 0
@@ -202,8 +184,8 @@ ui/on-done: func [v] [
             view/image block-at intent/hface ui/face 'picture 8 s/+ s/span ui/loading 0 - s/length ui/loading 4 ".png"
             ui/convert 1
         ] [
-            ui/clear ui/pane2
-            ui/clear ui/pane3
+            ui/clear ui/pane2 cv/side
+            ui/clear ui/pane3 cv/side
             ui/say s/+ "Cannot load " s/+ ui/loading s/+ ": "
                 either s/= cv/error "" [ either = cv/want 0 [ "cannot read the file" ] [ "pixels are missing" ] ] [ cv/error ]
         ]
@@ -243,14 +225,14 @@ ui/form: layout [
 do-event: [
     either = current-event 'file-line [ ui/on-line current-value ] [
     either = current-event 'file-done [ ui/on-done current-value ] [
-    either = current-event 'next [ ui/step ] [
+    either = current-event 'next [ either ui/busy [ ui/step ] [ 0 ] ] [
         intent/event current-event current-value
-        either either = ui/started 0 [ = current-event 'view-build ] [ 0 ] [
-            ui/started: 1
-            ui/load face/value ui/face 'file
+        either = current-event 'view-tick [
+            either ui/start [ ui/start: 0  ui/load face/value ui/face 'file ] [ ui/tick ]
         ] [ 0 ]
     ] ] ]
     widget/flush
 ]
+ui/busy: 1
 view ui/form
 ]

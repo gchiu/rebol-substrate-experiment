@@ -8,31 +8,22 @@
 vb/chunk: 400               ;; small command batches (membership_app.glon says why)
 
 ui/k-read: "file read"
-ui/k-next: "next"
 ui/loading: ""
 ui/q: 0
-ui/started: 0
 ui/ready: 0                 ;; the votes are in
-ui/busy: 0
 ui/thresh: 32
 ui/contrast: 1
 ui/picture: 0               ;; the picture's View node
 ui/pane1: 0                 ;; the lines over it
 ui/pane2: 0
 ui/pane3: 0
+ui/head1: ""                ;; how a rectangle's command starts, for each
+ui/head2: ""
+ui/head3: ""
 
 ui/face: func [name] [ form/field form/current name ]
 ui/say: func [msg] [ face/set-text ui/face 'status msg ]
 ui/put: func [name s] [ face/set-text ui/face name s ]
-
-;; an image smaller than the pane is enlarged by a whole number and centred
-ui/scale: func [] [ / cv/side either > cv/w cv/h [ cv/w ] [ cv/h ] ]
-ui/ox: func [] [ / - cv/side * cv/w ui/scale 2 ]
-ui/oy: func [] [ / - cv/side * cv/h ui/scale 2 ]
-ui/clear: func [node w] [
-    view/draw-clear node
-    view/draw-rect node 0 0 w cv/side 40 44 52 255
-]
 
 ;; Intent's image shows nothing over itself, and its face has no public node, so
 ;; the picture and a node for the lines are made inside a box's clip node, which
@@ -42,97 +33,109 @@ ui/over: func [node w h] [
     view/create ui/picture - node 1 view/type-image 0 0 w h 1 1 0 0
     ui/pane1: view/next-id
     view/create ui/pane1 - node 1 view/type-custom 0 0 w h 1 1 0 0
+    ui/head1: ui/head ui/pane1
 ]
 
 ;; ---- work in steps --------------------------------------------------------------
-;; An event's commands are built in the managed heap, and a long one would hold
-;; the window, so the work goes on over several events: the host answers "next"
-;; by starting the next one.  A step draws items ui/i to ui/end, ui/share at a
-;; time, by ui/item, or, when none are left, starts stage ui/stage + 1.
+;; A step draws items ui/i to ui/end, ui/share at a time, by ui/item, or, when
+;; none are left, starts stage ui/stage + 1.
 ui/stage: 0
 ui/i: 0
 ui/end: 0
 ui/share: 8
+ui/cost: 0                  ;; of a share
 ui/item: 0
-ui/next: func [] [ vb/start ui/k-next vb/i vb/buf 1 vb/end ]
-ui/go: func [stage] [ ui/busy: 1  ui/stage: stage  ui/i: 0  ui/end: 0  ui/next ]
-ui/each: func [f end share] [ ui/item: :f  ui/i: 0  ui/end: end  ui/share: share ]
+ui/late-lines: 0            ;; asked for while something else was drawn
+ui/late-space: 0
+ui/go: func [stage] [ ui/stage: stage  ui/i: 0  ui/end: 0  ui/begin ]
+ui/tick: func [] [ either ui/busy [ ui/left: ui/turn  ui/step ] [ 0 ] ]
+ui/each: func [f end share cost] [ ui/item: :f  ui/i: 0  ui/end: end  ui/share: share  ui/cost: cost ]
 ui/step: func [] [
     either < ui/i ui/end [
         to: either < + ui/i ui/share ui/end [ + ui/i ui/share ] [ ui/end ]
         loop/for ui/i to :ui/item
         ui/i: to
-        ui/next
+        ui/next ui/cost
     ] [
         ui/stage: + ui/stage 1
         ui/run-stage ui/stage
     ]
 ]
 ui/run-stage: func [n] [
-    either = n 1 [ cv/edges!  ui/say "Edges"  ui/next ] [
+    either = n 0 [ ui/load face/value ui/face 'file ] [
+    either = n 1 [ cv/edges!  ui/say "Edges"  ui/next 100 ] [
     either = n 2 [
         cv/bw!
-        ui/clear ui/pane2 cv/side
-        view/draw-rect ui/pane2 ui/ox ui/oy * ui/scale cv/w * ui/scale cv/h 0 0 0 255
-        ui/each :ui/edge-line cv/h 8
-        ui/next
+        ui/black ui/pane2
+        ui/each func [y] [ ui/whites ui/head2 cv/bw y ] cv/h 8 25
+        ui/next 20
     ] [
-    either = n 3 [ ui/say "Votes"  ui/next ] [
-    either = n 4 [ cv/votes!  ui/ready: 1  ui/next ] [
+    either = n 3 [ ui/say "Votes"  ui/next 1 ] [
+    either = n 4 [ cv/votes!  ui/ready: 1  ui/next 200 ] [
     either = n 5 [
         cv/space! ui/contrast
         view/draw-clear ui/pane3
         view/draw-rect ui/pane3 0 0 360 cv/side 255 255 255 255
-        ui/each :ui/space-line cv/side 4
-        ui/next
+        ui/each :ui/space-line cv/side 4 30
+        ui/next 20
     ] [
     either = n 6 [ ui/done s/+ "The most votes for one line: " s/from-int cv/top ] [
     either = n 11 [
         view/draw-clear ui/pane1
-        cv/lines! ui/thresh
+        cv/lines-open
+        ui/drawn: 0
+        ui/next 5
+    ] [
+    either = n 12 [
+        ;; the next lines, drawn as they are found
+        cv/more-lines ui/thresh 8
+        loop/for ui/drawn cv/count :ui/draw-line
+        ui/drawn: cv/count
         ui/put 'count s/from-int cv/count
-        ui/each :ui/draw-line cv/count 4
-        ui/next
+        ui/stage: either < cv/peak-at 0 [ 12 ] [ 11 ]
+        ui/next 120
     ] [
         ui/done s/+ s/from-int cv/count " lines"
-    ] ] ] ] ] ] ]
+    ] ] ] ] ] ] ] ] ]
 ]
-ui/done: func [msg] [ ui/busy: 0  ui/say msg ]
+ui/drawn: 0
+ui/done: func [msg] [
+    ui/busy: 0
+    ui/say msg
+    either ui/late-space [ ui/late-space: 0  ui/go 4 ] [ either ui/late-lines [ ui/late-lines: 0  ui/go 10 ] [ 0 ] ]
+]
 
-;; ---- drawing: Intent has no pixel surface, so runs become rectangles -------
-;; the white pixels of line y
-ui/edge-line: func [y] [
-    p: * y cv/w
-    end: + p cv/w
-    k: ui/scale
-    loop/until func [] [
-        p: either < p end [ cv/find cv/bw p 1 - end p 255 ] [ -1 ]
-        either < p 0 [ 1 ] [
-            q: cv/find cv/bw p 1 - end p 0
-            q: either < q 0 [ end ] [ q ]
-            view/draw-rect ui/pane2 + ui/ox * k cv/x p + ui/oy * k y * k - q p k 255 255 255 255
-            p: q
-            0
-        ]
-    ]
+;; ---- drawing (draw.glon) ---------------------------------------------------------
+ui/green: s/+ " 0 255 0 255" ui/nl
+ui/blue: func [g] [ v: s/from-int * g 17  s/+ " " s/+ v s/+ " " s/+ v s/+ " 255 255" ui/nl ]
+ui/blues: reduce [
+    ui/blue 0 ui/blue 1 ui/blue 2 ui/blue 3 ui/blue 4 ui/blue 5 ui/blue 6 ui/blue 7
+    ui/blue 8 ui/blue 9 ui/blue 10 ui/blue 11 ui/blue 12 ui/blue 13 ui/blue 14
 ]
-;; line y of the Hough space pane: 180 angles, 2 wide, in 16 greys; the rows are
-;; stretched to 256 lines as RedCV's pane does
-ui/shade: func [p] [ / cv/at cv/space p 16 ]
+;; line y of the Hough space pane: 180 angles, 2 wide, in 16 greys (the lightest
+;; is the pane's own white); the rows are stretched to 256 lines as RedCV's pane
+;; does
 ui/space-line: func [y] [
     row: * 180 / * y cv/rows cv/side
-    t: 0
+    end: + row 180
+    p: row
+    n: ui/most
+    vb/start vk/empty
     loop/until func [] [
-        g: ui/shade + row t
-        n: 1
-        loop/until func [] [
-            either either < + t n 180 [ = g ui/shade + row + t n ] [ 0 ] [ n: + n 1  0 ] [ 1 ]
-        ]
-        v: * g 17
-        either < v 255 [ view/draw-rect ui/pane3 * t 2 y * n 2 1 v v 255 255 ] [ 0 ]
-        t: + t n
-        >= t 180
+        g: / cv/at cv/space p 16
+        q: cv/scan cv/space p - end p 180 1 180 * g 16 + 15 * g 16
+        q: either < q 0 [ end ] [ q ]
+        either < g 15 [
+            vb/s vb/buf ui/head3
+            vb/i vb/buf * 2 - p row  vb/i vb/buf y  vb/i vb/buf * 2 - q p
+            vb/s vb/buf ui/one  vb/s vb/buf block-at ui/blues g
+            n: - n 1
+            either = n 0 [ vb/end  vb/start vk/empty  n: ui/most ] [ 0 ]
+        ] [ 0 ]
+        p: q
+        = q end
     ]
+    vb/end
 ]
 ;; line i in green on the picture, one rectangle for each run of its pixels
 ui/draw-line: func [i] [
@@ -140,47 +143,65 @@ ui/draw-line: func [i] [
     y1: cv/at cv/ends + 1 * i 4
     x2: cv/at cv/ends + 2 * i 4
     y2: cv/at cv/ends + 3 * i 4
-    either = x1 0 [ either = x2 cv/w [ ui/trace x1 y1 - x2 x1 - y2 y1 cv/h 0 ] [ ui/trace y1 x1 - y2 y1 - x2 x1 cv/w 1 ] ]
-        [ ui/trace y1 x1 - y2 y1 - x2 x1 cv/w 1 ]
+    either either = x1 0 [ = x2 cv/w ] [ 0 ] [ ui/trace x1 y1 - x2 x1 - y2 y1 cv/h 0 ] [ ui/trace y1 x1 - y2 y1 - x2 x1 cv/w 1 ]
 ]
 ;; from (u, v), du along the line's long axis and dv across it; v below limit;
-;; turned: u is y
+;; turned: u is y.  Pixel a along is at v + dv * a / du.  Run m, the pixels with
+;; |dv| * a / du = m, starts at the first a with |dv| * a >= m * du
 ui/trace: func [u v du dv limit turned] [
     k: ui/scale
-    a: 0
-    loop/until func [] [
-        c: + v / * dv a du
-        n: 1
+    sign: either < dv 0 [ -1 ] [ 1 ]
+    dv: * dv sign
+    along: + either turned [ ui/oy ] [ ui/ox ] * k u
+    across: + either turned [ ui/ox ] [ ui/oy ] * k v
+    step: * k sign
+    ;; the runs that are inside
+    last: / * dv - du 1 du
+    m: either = sign 1 [ - 0 v ] [ - v - limit 1 ]
+    m: either < m 0 [ 0 ] [ m ]
+    end: either = sign 1 [ - - limit 1 v ] [ v ]
+    end: either < end last [ end ] [ last ]
+    either > m end [ 0 ] [
+        a: either = m 0 [ 0 ] [ / + - dv 1 * m du dv ]
+        n: ui/most
+        vb/start vk/empty
         loop/until func [] [
-            either either < + a n du [ = c + v / * dv + a n du ] [ 0 ] [ n: + n 1  0 ] [ 1 ]
-        ]
-        either either >= c 0 [ < c limit ] [ 0 ] [
+            b: either = m last [ du ] [ / + - dv 1 * + m 1 du dv ]
+            vb/s vb/buf ui/head1
             either turned [
-                view/draw-rect ui/pane1 + ui/ox * k c + ui/oy * k + u a 1 * k n 0 255 0 255
+                vb/i vb/buf + across * step m  vb/i vb/buf + along * k a  vb/s vb/buf ui/one  vb/i vb/buf * k - b a
             ] [
-                view/draw-rect ui/pane1 + ui/ox * k + u a + ui/oy * k c * k n 1 0 255 0 255
+                vb/i vb/buf + along * k a  vb/i vb/buf + across * step m  vb/i vb/buf * k - b a  vb/s vb/buf ui/one
             ]
-        ] [ 0 ]
-        a: + a n
-        >= a du
+            vb/s vb/buf ui/green
+            n: - n 1
+            either = n 0 [ vb/end  vb/start vk/empty  n: ui/most ] [ 0 ]
+            a: b
+            m: + m 1
+            > m end
+        ]
+        vb/end
     ]
 ]
 
 ;; ---- the actions ----------------------------------------------------------------
-ui/lines: func [] [ either ui/ready [ either ui/busy [ 0 ] [ ui/go 10 ] ] [ 0 ] ]
+;; a new request takes the place of the same work under way, and waits for other
+;; work to end
+ui/lines: func [] [
+    either ui/ready [ either either ui/busy [ < ui/stage 10 ] [ 0 ] [ ui/late-lines: 1 ] [ ui/go 10 ] ] [ 0 ]
+]
+ui/space: func [] [
+    either ui/ready [ either either ui/busy [ >= ui/stage 10 ] [ 0 ] [ ui/late-space: 1 ] [ ui/go 4 ] ] [ 0 ]
+]
 ui/set-thresh: func [n] [
-    either ui/busy [ 0 ] [
-        ui/thresh: either < n 1 [ 1 ] [ either > n 513 [ 513 ] [ n ] ]
-        ui/lines
-    ]
+    ui/thresh: either < n 1 [ 1 ] [ either > n 513 [ 513 ] [ n ] ]
     ui/put 'thresh s/from-int ui/thresh
+    ui/lines
 ]
 ui/set-contrast: func [n] [
-    either ui/busy [ 0 ] [
-        ui/contrast: either < n 1 [ 1 ] [ either > n 26 [ 26 ] [ n ] ]
-        either ui/ready [ ui/go 4 ] [ 0 ]
-    ]
+    ui/contrast: either < n 1 [ 1 ] [ either > n 26 [ 26 ] [ n ] ]
     ui/put 'contrast s/from-int ui/contrast
+    ui/space
 ]
 ui/number: func [s else] [ either cv/digit? s 0 [ parse-int s ] [ else ] ]
 ui/on-lines: func [self event] [ ui/lines ]
@@ -190,13 +211,15 @@ ui/on-more: func [self event] [ ui/set-thresh + ui/thresh 8 ]
 ui/on-contrast: func [self event] [ ui/set-contrast ui/number face/value ui/face 'contrast ui/contrast ]
 ui/on-lighter: func [self event] [ ui/set-contrast - ui/contrast 5 ]
 ui/on-darker: func [self event] [ ui/set-contrast + ui/contrast 5 ]
-ui/on-load: func [self event] [ either ui/busy [ 0 ] [ ui/load face/value ui/face 'file ] ]
+ui/on-load: func [self event] [ ui/load face/value ui/face 'file ]
 
 ;; ---- loading: file-line "Q|N|text" for each line, then file-done "Q|lines" --
 ui/load: func [path] [
     ui/loading: path
     ui/ready: 0
-    ui/busy: 1
+    ui/busy: 0               ;; until the file is here
+    ui/late-lines: 0
+    ui/late-space: 0
     ui/q: + ui/q 1
     cv/open
     ui/put 'count ""
@@ -210,6 +233,7 @@ ui/on-done: func [v] [
         either cv/loaded? [
             view/draw-clear ui/pane1
             view/image ui/picture s/+ s/span ui/loading 0 - s/length ui/loading 4 ".png"
+            ui/hold: 1
             ui/go 0
         ] [
             ui/clear ui/pane2 cv/side
@@ -236,8 +260,8 @@ ui/form: layout [
     contrast: field 3 "1" on-enter ui/on-contrast  button "+5" on-click ui/on-darker
     return
     box 256 256 [ ui/over node w h ]
-    box 256 256 [ ui/pane2: node  view/draw-rect node 0 0 w h 40 44 52 255 ]
-    box 360 256 [ ui/pane3: node  view/draw-rect node 0 0 w h 40 44 52 255 ]
+    box 256 256 [ ui/pane2: node  ui/head2: ui/head node  view/draw-rect node 0 0 w h 40 44 52 255 ]
+    box 360 256 [ ui/pane3: node  ui/head3: ui/head node  view/draw-rect node 0 0 w h 40 44 52 255 ]
     return
     label 22 "Source and lines"  label 21 "Edges"  label 31 "Hough space (angle, distance)"
     return
@@ -246,14 +270,13 @@ ui/form: layout [
 do-event: [
     either = current-event 'file-line [ ui/on-line current-value ] [
     either = current-event 'file-done [ ui/on-done current-value ] [
-    either = current-event 'next [ ui/step ] [
+    either = current-event 'next [ either ui/busy [ ui/step ] [ 0 ] ] [
         intent/event current-event current-value
-        either either = ui/started 0 [ = current-event 'view-build ] [ 0 ] [
-            ui/started: 1
-            ui/load face/value ui/face 'file
-        ] [ 0 ]
+        either = current-event 'view-tick [ ui/tick ] [ 0 ]
     ] ] ]
     widget/flush
 ]
+ui/stage: -1                ;; load the first image, once the window is there
+ui/busy: 1
 view ui/form
 ]

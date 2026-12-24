@@ -51,16 +51,12 @@ static const struct { const char *name, *args; int arity; const char *writes; } 
     { "cv/pgm-row",   "line 0 600 dst 0 1600 255", 7, "dst" },
     { "cv/pgm-row",   "line 0 600 dst 0 1600",     6, "dst" },      /* the line detection application's */
     { "cv/threshold", "src dst 1600 127 255 0",    6, "dst" },
-    { "cv/find",      "src 0 1 1600 999",          5, NULL },
+    { "cv/scan",      "src 0 1600 40 1 40 0 255",  8, NULL },
     { "cv/border",    "bits 40 40 255 dst",        5, "dst" },
     { "matrix/poke",  "dst 7 99",                  0, "dst" },
-    { "cv/convolve",  "src dst 40 40 kernel 3",    6, "dst" },
-    { "cv/hough",     "src dst 40 40 127 bits src 8796093022208 1600", 9, "dst" },
-    { "cv/scale",     "dst 1600 200",              3, "dst" },
-    { "cv/largest",   "src 1600",                  2, NULL },
-    { "cv/grey-votes", "src dst 1600 255 2",       5, "dst" },
-    { "cv/at-least",  "src 0 1600 999",            4, NULL },
-    { "cv/peak?",     "src 8 4 90 255",            5, NULL },
+    { "cv/convolve",  "src dst 40 40 kernel 3 1 0", 8, "dst" },
+    { "cv/hough",     "src 1600 40 127 dst 1600 src", 7, "dst" },
+    { "cv/cross",     "100 700 800 256 900000",    5, NULL },
 };
 
 int main(int argc, char **argv) {
@@ -84,11 +80,12 @@ int main(int argc, char **argv) {
           " nop2: masm 2 [ DROP DROP LIT 0 ARITY 1 EXIT ]"
           " nop3: masm 3 [ DROP DROP DROP LIT 0 ARITY 1 EXIT ]"
           " nop4: masm 4 [ DROP DROP DROP DROP LIT 0 ARITY 1 EXIT ]"
-          " nop9: masm 9 [ DROP DROP DROP DROP DROP DROP DROP DROP DROP LIT 0 ARITY 1 EXIT ]"
+          " nop8: masm 8 [ DROP DROP DROP DROP DROP DROP DROP DROP LIT 0 ARITY 1 EXIT ]"
           " nop5: masm 5 [ DROP DROP DROP DROP DROP LIT 0 ARITY 1 EXIT ]"
           " nop6: masm 6 [ DROP DROP DROP DROP DROP DROP LIT 0 ARITY 1 EXIT ]"
           " nop7: masm 7 [ DROP DROP DROP DROP DROP DROP DROP LIT 0 ARITY 1 EXIT ] 0");
-    value("cv/threshold src bits 1600 127 255 0");
+    if (value("e: judge [ probe: :cv/threshold 1 ] either sin? e [ 0 ] [ 1 ]") != mk_int(0))
+        value("cv/threshold src bits 1600 127 255 0");      /* border's input */
     int tested = 0;
     for (size_t t = 0; t < sizeof T / sizeof *T; t++) {
         snprintf(src, sizeof src, "e: judge [ probe: :%s 1 ] either sin? e [ 0 ] [ 1 ]", T[t].name);
@@ -123,7 +120,8 @@ int main(int argc, char **argv) {
             cell c = (cell)i;
             if (c < 256) { regs++; printf("    register %ld: %ld, was %ld\n", (long)c, (long)M[i], (long)m1[i]); }
             /* the evaluator's own note of which word it called */
-            else if ((M[i] == word && m1[i] == nop) || (M[i] == M[r0_untag(word)] && m1[i] == m1[r0_untag(nop)])) which++;
+            else if ((M[i] == word && m1[i] == nop) || (M[i] == M[r0_untag(word)] && m1[i] == m1[r0_untag(nop)])
+                     || (M[i] == r0_untag(word) && m1[i] == r0_untag(nop))) which++;
             else if (c < M[RV_DSLIM] - R0S1_DS_GUARD) { code++; printf("    code %ld: %ld, was %ld\n", (long)c, (long)M[i], (long)m1[i]); }
             else if (c < R0S1_DS_INIT) { above++; if (R0S1_DS_INIT - c > high) high = R0S1_DS_INIT - c; }
             else if (c == RV_SCRATCH_A || c == RV_SCRATCH_B || c == RV_SCRATCH_C || c == RV_SCRATCH_F

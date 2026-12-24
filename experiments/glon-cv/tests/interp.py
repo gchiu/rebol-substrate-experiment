@@ -36,6 +36,7 @@ def divide(a, b):
 
 
 OP = {'+': lambda a, b: a + b, '-': lambda a, b: a - b, '*': lambda a, b: a * b, '/': divide,
+      '//': lambda a, b: a - divide(a, b) * b,
       '=': lambda a, b: a == b, '<>': lambda a, b: a != b, '<': lambda a, b: a < b,
       '>': lambda a, b: a > b, '<=': lambda a, b: a <= b, '>=': lambda a, b: a >= b}
 

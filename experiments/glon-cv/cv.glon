@@ -40,14 +40,23 @@ cv/room: func [] [
 cv/convert: func [white] [
     either white [ cv/threshold cv/grey cv/bw cv/n 127 0 255 ] [ cv/threshold cv/grey cv/bw cv/n 127 255 0 ]
 ]
+;; the first pixel of cv/bin that is not bg, or 0
+cv/first: func [pos count step stride bg] [
+    p: cv/scan cv/bin pos cv/n count step stride bg bg
+    either < p 0 [ 0 ] [ p ]
+]
 cv/process: func [fg] [
     cv/threshold cv/bw cv/visited cv/n 255 0 0          ;; all zero
     n: cv/threshold cv/bw cv/bin cv/n 0 1 0             ;; rcvCountNonZero, rcvMakeBinaryMat
     cv/surface: either = fg 0 [ - cv/n n ] [ n ]
-    cv/left: cv/left-pixel cv/bin cv/w cv/h fg
-    cv/right: cv/right-pixel cv/bin cv/w cv/h fg
-    cv/top: cv/up-pixel cv/bin cv/w cv/h fg
-    cv/bottom: cv/down-pixel cv/bin cv/w cv/h fg
+    ;; the first pixel by columns, by columns from the bottom right, by lines,
+    ;; and by lines from the bottom right
+    bg: - 1 fg
+    last: - cv/n 1
+    cv/left: cv/first 0 cv/h cv/w 1 bg
+    cv/right: cv/first last cv/h - 0 cv/w -1 bg
+    cv/top: cv/first 0 cv/w 1 cv/w bg
+    cv/bottom: cv/first last cv/w -1 - 0 cv/w bg
     cv/count: cv/border cv/bin cv/w cv/h fg cv/border-list
     cv/perimeter: 0
     cv/count

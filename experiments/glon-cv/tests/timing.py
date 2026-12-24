@@ -7,11 +7,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', 'tools'))
 import methodc  # noqa: E402
 LIBS = ['jupyter/prelude.glon', 'demo/shop/strings.glon', 'demo/shop/strings-ext.glon', 'demo/shop/list.glon']
-CASES = [('threshold', 'src dst 4096 127 255 0', 4096), ('border', 'bits 64 64 255 dst', 4096), ('find', 'src 0 1 4096 999', 4096),
+CASES = [('threshold', 'src dst 4096 127 255 0', 4096), ('border', 'bits 64 64 255 dst', 4096), ('scan', 'src 0 4096 64 1 64 0 255', 4096),
          ('pgm-row', 'line 0 3072 dst 0 4096 255', 3072), ('mark', 'dst marks 4096 255', 4096),
          ('chain-code', 'blank 64 999 255', 1), ('next', '64 999 7', 1),
-         ('convolve', 'src dst 64 64 src 3', 4096), ('largest', 'src 4096', 4096), ('grey-votes', 'src dst 4096 255 2', 4096),
-         ('at-least', 'src 0 4096 999', 4096), ('peak?', 'src 8 4 90 255', 81), ('hough', 'src dst 8 8 127 src src 8796093022208 8192', 5760)]
+         ('convolve', 'src dst 64 64 src 3 1 0', 4096), ('hough', 'src 64 8 127 dst 8192 src', 5760), ('cross', '100 700 800 256 900000', 1)]
 WORDS = '''[ grow: func [s n] [ either < n 2 [ s ] [ grow s/+ s s / n 2 ] ]
  bytes: grow mk-string [ 0 200 127 128 255 3 90 131 ] 1024
  mk: func [x] [ s/+ x mk-string [] ] zero: grow mk-string [ 0 0 0 0 0 0 0 0 ] 1024

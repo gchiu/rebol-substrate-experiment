@@ -54,9 +54,10 @@ int main(int argc, char **argv) {
     step("read", "cv/pgm-row \"1 2 3 \" 0 6 cv/edge 0 3");
     step("convolve", "cv/edges!");
     step("bw", "cv/bw!");
-    step("largest", "cv/largest cv/accu cv/cells");
+    
     step("space", "cv/space! 1");
     step("find lines 60", "cv/lines! 60");
+    step("find lines 32", "cv/lines! 32");
     step("transform", "cv/votes!");
     printf("MAXRSS_KB %ld\n", peak_kb());
     printf("%s\n", rc ? "FAIL an event failed" : "DONE");
