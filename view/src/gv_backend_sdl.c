@@ -822,9 +822,9 @@ static void gv_sdl_draw_cmd(cairo_t *cr, const gv_cmd *c) {
     }
     case GV_DRAW_IMAGE: {
         if (!c->pixels || c->image_w <= 0 || c->image_h <= 0) break;
-        if (c->format == 1) {
+        if (c->format == 1 || c->format == 2) {
             /* INTENT-4B-5A: decoded once, premultiplied ARGB32: drawn as is,
-             * scaled into rect */
+             * scaled into rect (2, a pixel surface: not smoothed) */
             if (c->rect.w <= 0 || c->rect.h <= 0) break;
             cairo_surface_t *s = cairo_image_surface_create_for_data((unsigned char *)c->pixels, CAIRO_FORMAT_ARGB32,
                                                                      c->image_w, c->image_h, c->image_w * 4);
@@ -833,7 +833,7 @@ static void gv_sdl_draw_cmd(cairo_t *cr, const gv_cmd *c) {
                 cairo_translate(cr, c->rect.x, c->rect.y);
                 cairo_scale(cr, (double)c->rect.w / c->image_w, (double)c->rect.h / c->image_h);
                 cairo_set_source_surface(cr, s, 0, 0);
-                cairo_pattern_set_filter(cairo_get_source(cr), CAIRO_FILTER_GOOD);
+                cairo_pattern_set_filter(cairo_get_source(cr), c->format == 2 ? CAIRO_FILTER_NEAREST : CAIRO_FILTER_GOOD);
                 cairo_rectangle(cr, 0, 0, c->image_w, c->image_h);
                 cairo_fill(cr);
                 cairo_restore(cr);

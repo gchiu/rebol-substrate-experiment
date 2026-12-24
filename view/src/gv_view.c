@@ -180,6 +180,7 @@ void gv_view_free(gv_view *v) {
         if (n->type == GV_NODE_FREE) continue;
         free(n->text);
         free(n->native_text);
+        free(n->surface);
         gv_display_list_free(&n->draw_list);
     }
     free(v->nodes);
@@ -252,6 +253,13 @@ static void gv_image_release(gv_view *v, gv_node *n) {
     memset(e, 0, sizeof *e);
 }
 
+static void gv_surface_release(gv_view *v, gv_node *n) {
+    v->surface_pixels -= (long)n->surface_w * n->surface_h;
+    free(n->surface);
+    n->surface = NULL;
+    n->surface_w = n->surface_h = 0;
+}
+
 static void gv_destroy_node(gv_view *v, gv_node_id id) {
     gv_node *n = gv_get(v, id);
     if (!n) return;
@@ -265,6 +273,7 @@ static void gv_destroy_node(gv_view *v, gv_node_id id) {
     if (v->focus == id) v->focus = 0;
     gv_detach(v, id);
     gv_image_release(v, n);
+    gv_surface_release(v, n);
     free(n->text);
     free(n->native_text);
     gv_display_list_free(&n->draw_list);
@@ -415,6 +424,43 @@ int gv_view_image_count(gv_view *v, size_t *bytes) {
         if (v->images[i].path) { k++; b += (size_t)v->images[i].w * (size_t)v->images[i].h * 4; }
     if (bytes) *bytes = b;
     return k;
+}
+
+/* ---- pixel surfaces (PIXEL-SURFACE.md) ---- */
+gv_surface_status gv_view_surface_new(gv_view *v, gv_node_id id, int w, int h) {
+    gv_node *n = gv_get(v, id);
+    if (!n || n->type != GV_NODE_CUSTOM) return GV_SURFACE_NO_NODE;
+    uint32_t *px = NULL;
+    if (w != 0 || h != 0) {
+        if (w < 1 || h < 1) return GV_SURFACE_BAD_SIZE;
+        if (w > GV_SURFACE_MAX_SIDE || h > GV_SURFACE_MAX_SIDE || (long)w * h > GV_SURFACE_MAX_PIXELS ||
+            v->surface_pixels - (long)n->surface_w * n->surface_h + (long)w * h > GV_SURFACE_MAX_VIEW_PIXELS)
+            return GV_SURFACE_TOO_LARGE;
+        px = (uint32_t *)calloc((size_t)w * (size_t)h, sizeof *px);
+        if (!px) return GV_SURFACE_NO_MEMORY;
+    }
+    gv_surface_release(v, n);
+    n->surface = px; n->surface_w = w; n->surface_h = h;
+    v->surface_pixels += (long)w * h;
+    gv_mark_paint(v, id);
+    return GV_SURFACE_OK;
+}
+uint32_t *gv_view_surface(gv_view *v, gv_node_id id, int *w, int *h) {
+    gv_node *n = gv_get(v, id);
+    if (!n || !n->surface) return NULL;
+    if (w) *w = n->surface_w;
+    if (h) *h = n->surface_h;
+    return n->surface;
+}
+/* the command holds no pointer: gv_emit_node finds the surface of the moment */
+void gv_view_draw_surface(gv_view *v, gv_node_id id, gv_rect r) {
+    gv_node *n = gv_get(v, id);
+    if (!n || n->type != GV_NODE_CUSTOM) return;
+    gv_cmd c;
+    memset(&c, 0, sizeof c);
+    c.op = GV_DRAW_IMAGE; c.rect = r; c.format = 2;
+    gv_display_list_add(&n->draw_list, &c);
+    gv_mark_paint(v, id);
 }
 
 void gv_view_set_caret(gv_view *v, gv_node_id id, int index) {
@@ -927,7 +973,13 @@ static void gv_emit_node(gv_view *v, gv_node_id id, gv_transform parent,
         c.transform = m;
         gv_display_list_add(dl, &c);
         for (int i = 0; i < n->draw_list.count; i++) {
-            gv_display_list_add(dl, &n->draw_list.cmds[i]);
+            c = n->draw_list.cmds[i];
+            if (c.op == GV_DRAW_IMAGE && c.format == 2) {   /* the node's surface */
+                if (!n->surface || c.rect.w <= 0 || c.rect.h <= 0) continue;
+                c.pixels = (const uint8_t *)n->surface;
+                c.image_w = n->surface_w; c.image_h = n->surface_h;
+            }
+            gv_display_list_add(dl, &c);
         }
         memset(&c, 0, sizeof c);
         c.op = GV_DRAW_POP;

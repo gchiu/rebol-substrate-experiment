@@ -47,7 +47,8 @@ typedef struct gv_cmd {
     int image_w, image_h;
     gv_transform transform;
     /* INTENT-4B-5A: rect: f1 corner radius; text: font_style (bit 0 bold,
-     * bits 1-2 family); image: format 1 = premultiplied ARGB32, stride 4w
+     * bits 1-2 family); image: format 1 = premultiplied ARGB32, stride 4w;
+     * 2 = the same, each screen pixel the nearest image pixel (a surface)
      * (else RGBA8), drawn scaled into rect */
     int font_style;
     int format;

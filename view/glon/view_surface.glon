@@ -1,0 +1,32 @@
+;; view/glon/view_surface.glon -- pixel surfaces: bulk pixels from Glon to a
+;; custom View node.  PIXEL-SURFACE.md is the contract.
+;;
+;;   view/surface id w h             a transparent surface of w x h; 0 0: none
+;;   view/pixels id x y w h format cells offset step stride palette
+;;                                   copies w x h cells of the string cells to
+;;                                   (x, y): offset + row * stride + column * step
+;;                                   format 1 alpha red green blue, 2 grey,
+;;                                   3 places in palette, a string of format 1
+;;   view/draw-surface id x y w h    draws it, scaled into that rectangle
+;;
+;; The host reads cells and palette after the run that called view/pixels, and
+;; keeps neither.  A transfer that does not fit is refused whole, and the
+;; application hears view-surface "ID|reason".
+[
+vk/surface: "view surface"
+vk/draw-surface: "view draw-surface"
+view/surface: func [id w h] [ vb/start vk/surface vb/i vb/buf id vb/i vb/buf w vb/i vb/buf h vb/end ]
+view/draw-surface: func [id x y w h] [
+    vb/start vk/draw-surface vb/i vb/buf id vb/i vb/buf x vb/i vb/buf y vb/i vb/buf w vb/i vb/buf h vb/end
+]
+;; a chunk of the batch of its own, after the command lines written so far
+view/pixels: func [id x y w h format cells offset step stride palette] [
+    n: vb/len vb/buf
+    either = n 0 [ 0 ] [
+        v/sealed: reduce [ vb/prefix vb/buf n v/sealed ]
+        vb/drop vb/buf n
+    ]
+    v/sealed: reduce [ reduce [ 1 id x y w h format cells offset step stride palette ] v/sealed ]
+    0
+]
+]

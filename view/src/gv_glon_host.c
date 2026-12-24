@@ -36,6 +36,7 @@ static void gv_glon_host_call(const char *op, int op_len, const char *arg,
                               int arg_len, void *user);
 static void gv_glon_table_command(gv_glon_host *h, const char *arg, int len);
 static void gv_glon_batch_command(gv_glon_host *h, const char *arg, int len);
+static void gv_glon_surface_refuse(gv_glon_host *h, int id, const char *why);
 static void gv_glon_release_subtree(gv_glon_host *h, gv_node_id v);
 static void gv_glon_host_command(gv_glon_host *h, char *p);
 static void gv_glon_hosts_release(gv_glon_host *h, int gid);
@@ -168,6 +169,8 @@ struct gv_glon_host {
     int ref_takes;
     int ref_errors;
     int view_caps_pending;
+    char surface_refusal[48];   /* PIXEL-SURFACE.md: "ID|reason" to send, the batch's first */
+    long surface_moved;         /* pixels transferred in this batch */
     int view_query_pending;
     int view_query_id;
     int view_query_parent;
@@ -789,6 +792,17 @@ static void gv_view_command(gv_glon_host *h, const char *arg, int len) {
                 gv_view_invalidate(h->view, v, 0);
             }
         }
+    } else if (strcmp(cmd, "surface") == 0) {
+        int id, w, hh;
+        if (!gv_view_next_int(&p, &id) || !gv_view_next_int(&p, &w) || !gv_view_next_int(&p, &hh)) return;
+        static const char *why[] = { NULL, "no-surface", "bad-size", "too-large", "no-memory" };
+        gv_surface_status st = gv_view_surface_new(h->view, id > 0 && id < GV_GLON_MAX_NODES ? h->glon_to_view[id] : 0, w, hh);
+        if (st != GV_SURFACE_OK) gv_glon_surface_refuse(h, id, why[st]);
+    } else if (strcmp(cmd, "draw-surface") == 0) {
+        int id; gv_rect r;
+        if (!gv_view_next_int(&p, &id) || !gv_view_next_int(&p, &r.x) || !gv_view_next_int(&p, &r.y) ||
+            !gv_view_next_int(&p, &r.w) || !gv_view_next_int(&p, &r.h)) return;
+        if (id > 0 && id < GV_GLON_MAX_NODES) gv_view_draw_surface(h->view, h->glon_to_view[id], r);
     } else if (strcmp(cmd, "draw-text") == 0) {
         int id, x, y, size, r, g, b, a;
         char text[2048];
@@ -1002,11 +1016,80 @@ static void gv_glon_host_call(const char *op, int op_len, const char *arg,
 
 static int f1b_is(cell v, int tag) { return r0_tag(v) == tag; }
 
+/* ---- PIXEL-SURFACE.md: bulk pixel transfer ----------------------------------
+ * A chunk of a batch may be a block of 12 values,
+ *   [ 1 id x y w h format cells offset step stride palette ]
+ * The host copies w x h cells of the string into the surface of node id, or,
+ * when anything is out of bounds, nothing. */
+enum { SURF_KIND, SURF_ID, SURF_X, SURF_Y, SURF_W, SURF_H, SURF_FORMAT, SURF_CELLS, SURF_OFFSET, SURF_STEP, SURF_STRIDE,
+       SURF_PALETTE, SURF_FIELDS };
+#define SURF_MAX_PALETTE 65536
+static void gv_glon_surface_refuse(gv_glon_host *h, int id, const char *why) {
+    fprintf(stderr, "[surface] node %d: refused, %s\n", id, why);
+    if (!h->surface_refusal[0]) snprintf(h->surface_refusal, sizeof h->surface_refusal, "%d|%s", id, why);
+}
+static int surf_shape_ok(cell v) {
+    if (r0_tag(v) != T_BLOCK || M[r0_untag(v)] != SURF_FIELDS) return 0;
+    const cell *f = &M[r0_untag(v) + BLK_DATA];
+    for (int i = 0; i < SURF_FIELDS; i++)
+        if (r0_tag(f[i]) != (i == SURF_CELLS || i == SURF_PALETTE ? T_STRING : T_INT)) return 0;
+    return f[SURF_KIND] / 16 == 1;
+}
+static uint32_t surf_premultiply(uint32_t c) {
+    uint32_t a = c >> 24, r = c >> 16 & 255, g = c >> 8 & 255, b = c & 255;
+    if (a == 255) return c;
+    return a << 24 | (r * a + 127) / 255 << 16 | (g * a + 127) / 255 << 8 | (b * a + 127) / 255;
+}
+static const char *surf_transfer(gv_glon_host *h, const cell *f) {
+    int64_t n[SURF_FIELDS];
+    for (int i = 0; i < SURF_FIELDS; i++) n[i] = (int64_t)f[i] / 16;       /* (the two strings' are not used) */
+    int sw = 0, sh = 0;
+    gv_node_id v = n[SURF_ID] > 0 && n[SURF_ID] < GV_GLON_MAX_NODES ? h->glon_to_view[n[SURF_ID]] : 0;
+    uint32_t *px = gv_view_surface(h->view, v, &sw, &sh);
+    if (!px) return "no-surface";
+    int64_t x = n[SURF_X], y = n[SURF_Y], w = n[SURF_W], hh = n[SURF_H], format = n[SURF_FORMAT];
+    if (w < 1 || hh < 1) return "bad-size";
+    if (x < 0 || y < 0 || w > sw || hh > sh || x > sw - w || y > sh - hh) return "outside-surface";
+    if (format < 1 || format > 3) return "bad-format";
+    if (h->surface_moved + w * hh > GV_SURFACE_MAX_VIEW_PIXELS) return "too-large";
+    /* the smallest and the largest cell; the bound keeps the sums in range */
+    const int64_t far = (int64_t)1 << 40;
+    int64_t offset = n[SURF_OFFSET], step = n[SURF_STEP], stride = n[SURF_STRIDE];
+    if (offset < 0 || offset > far || step > far || step < -far || stride > far || stride < -far) return "outside-cells";
+    int64_t across = (w - 1) * step, down = (hh - 1) * stride;
+    int64_t low = offset + (across < 0 ? across : 0) + (down < 0 ? down : 0);
+    int64_t high = offset + (across > 0 ? across : 0) + (down > 0 ? down : 0);
+    if (low < 0 || high >= (int64_t)M[r0_untag(f[SURF_CELLS])]) return "outside-cells";
+    const cell *from = &M[r0_untag(f[SURF_CELLS]) + 1 + offset];
+    const cell *palette = &M[r0_untag(f[SURF_PALETTE]) + 1];
+    int64_t colours = M[r0_untag(f[SURF_PALETTE])];
+    if (format == 3 ? colours < 1 || colours > SURF_MAX_PALETTE : colours != 0) return "bad-format";
+    int64_t top = format == 1 ? 0xFFFFFFFFLL : format == 2 ? 255 : colours - 1;
+    /* every value first: a refused transfer changes nothing */
+    for (int64_t i = 0; i < colours; i++) if (palette[i] < 0 || (int64_t)palette[i] > 0xFFFFFFFFLL) return "bad-value";
+    for (int64_t j = 0; j < hh; j++)
+        for (int64_t i = 0; i < w; i++) {
+            int64_t c = from[j * stride + i * step];
+            if (c < 0 || c > top) return "bad-value";
+        }
+    for (int64_t j = 0; j < hh; j++) {
+        uint32_t *to = px + (y + j) * sw + x;
+        for (int64_t i = 0; i < w; i++) {
+            uint32_t c = (uint32_t)from[j * stride + i * step];
+            to[i] = format == 2 ? 0xFF000000u | c * 0x010101u : surf_premultiply(format == 3 ? (uint32_t)palette[c] : c);
+        }
+    }
+    h->surface_moved += w * hh;
+    gv_view_invalidate(h->view, v, 0);
+    return NULL;
+}
+
 #define F1B_MAX_CHUNKS 1024
 #define F1B_MAX_BYTES  (1L << 20)
 static int f1b_take(gv_glon_host *h) {
     h->take_pending = 0;
     h->ref_takes++;
+    h->surface_moved = 0;
     cell saved_lh = M[GC_LOADER_HP];
     int perr = 0;
     cell prog = r0_s1_parse("[ widget/take ]", &perr);
@@ -1029,6 +1112,11 @@ static int f1b_take(gv_glon_host *h) {
         while (w != 0) {
             if (!f1b_is(w, T_BLOCK) || M[r0_untag(w)] != 2 || nc >= F1B_MAX_CHUNKS) goto bad;
             cell sv = M[r0_untag(w) + BLK_DATA];
+            if (surf_shape_ok(sv)) {
+                chunks[nc++] = sv;
+                w = M[r0_untag(w) + BLK_DATA + 1];
+                continue;
+            }
             if (!f1b_is(sv, T_STRING)) goto bad;
             cell len = M[r0_untag(sv)];
             if (len < 0 || len >= 4096) goto bad; /* one command line max */
@@ -1043,6 +1131,12 @@ static int f1b_take(gv_glon_host *h) {
     static char buf[32768];
     for (int c = 0; c < nc; c++) {
         cell p = r0_untag(chunks[c]);
+        if (f1b_is(chunks[c], T_BLOCK)) {
+            const char *why = surf_transfer(h, &M[p + BLK_DATA]);
+            if (why) gv_glon_surface_refuse(h, (int)(M[p + BLK_DATA + SURF_ID] / 16), why);
+            h->ref_chunks++;
+            continue;
+        }
         cell len = M[p];
         for (cell i = 0; i < len; i++) {
             cell byte = M[p + 1 + i];
@@ -1204,6 +1298,8 @@ static int gv_glon_host_load_desktop_vid(gv_glon_host *h, const char *root,
         /* INTENT-4B-5A: looks (derived themes), corner radius, font style,
          * images (after view_cmd.glon, whose command buffer it writes) */
         "view/glon/vid_look.glon",
+        /* PIXEL-SURFACE.md (after view_cmd.glon, whose batch it adds to) */
+        "view/glon/view_surface.glon",
         /* INTENT-4B-2: the one text-editing core, and editable VID fields
          * (after view_cmd.glon, whose command buffer they write) */
         "view/glon/edit_core.glon",
@@ -2102,6 +2198,12 @@ static void gv_glon_send_pending_queries(gv_glon_host *h) {
             snprintf(caps, sizeof caps, "window,headless");
         h->view_caps_pending = 0;
         gv_send_text(h, "view-capabilities", caps);
+    }
+    if (h->surface_refusal[0]) {
+        char said[48];
+        memcpy(said, h->surface_refusal, sizeof said);
+        h->surface_refusal[0] = 0;
+        gv_send_text(h, "view-surface", said);
     }
     if (h->table_query_count > 0) {
         gv_table *t = gv_glon_table(h, h->table_query_id);

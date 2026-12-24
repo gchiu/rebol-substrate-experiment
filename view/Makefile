@@ -611,6 +611,14 @@ $(BUILD)/glon_demo_4m: tests/glon_demo.c $(GV_GLON_SRC) $(MS1_CORE) $(MS1_CORE_D
 glon-demo-4m: $(BUILD)/glon_demo_4m
 	SDL_VIDEODRIVER=dummy ./$(BUILD)/glon_demo_4m --root .. --app view/glon/membership.glon --vid --width 1000 --height 650 --screenshot evidence/gv2b-membership-4m.png
 
+# PIXEL-SURFACE.md
+$(BUILD)/test_surface_4m $(BUILD)/test_surface_4m_asan: tests/test_surface.c tests/fixtures/surface_app.glon $(GV_GLON_SRC) $(MS1_CORE) $(MS1_CORE_DEPS) include/gv_glon_host.h include/gv_view.h include/gv_table.h include/gv_backend.h ../s1.h ../r0_s1.h | $(BUILD)
+	$(CC) $(CFLAGS) $(CPPFLAGS) $(if $(findstring asan,$@),-fsanitize=address -fno-omit-frame-pointer) -Iinclude -I.. $(SDL_CFLAGS) $(CAIRO_CFLAGS) $(PANGO_CFLAGS) $(MS1_FLAGS_4M) -o $@ tests/test_surface.c $(GV_GLON_SRC) $(MS1_CORE) $(S1_4M) $(SDL_LIBS) $(CAIRO_LIBS) $(PANGO_LIBS) -lm
+
+test-surface: $(BUILD)/test_surface_4m $(BUILD)/test_surface_4m_asan
+	./$(BUILD)/test_surface_4m ..
+	ASAN_OPTIONS=detect_leaks=0 ./$(BUILD)/test_surface_4m_asan ..
+
 $(BUILD)/test_vid_widgets_4m: tests/test_vid_widgets.c src/gv_glon_host.c src/gv_host.c src/gv_host_x11.c src/gv_host_webkit.c src/gv_view.c src/gv_table.c src/gv_backend_headless.c $(MS1_CORE) $(MS1_CORE_DEPS) include/gv_glon_host.h include/gv_view.h include/gv_table.h ../s1.h ../r0_s1.h | $(BUILD)
 	$(CC) $(CFLAGS) $(CPPFLAGS) -Iinclude -I.. $(MS1_FLAGS_4M) -o $@ tests/test_vid_widgets.c src/gv_glon_host.c src/gv_host.c src/gv_host_x11.c src/gv_host_webkit.c src/gv_view.c src/gv_table.c src/gv_backend_headless.c $(MS1_CORE) $(S1_4M) -lm
 

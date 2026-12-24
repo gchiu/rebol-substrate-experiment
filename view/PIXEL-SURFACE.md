@@ -65,7 +65,7 @@ negative or 0.
 | 2, grey | a grey level, opaque | 0 to 255 |
 | 3, indexed | a place in `palette`, from 0 | 0 to the palette's length - 1 |
 
-`palette` is a string of 1 to 65,536 cells in format 1; for formats 1 and 2 it
+`palette` is a string of 1 to 65,536 colours (cells of format 1); for formats 1 and 2 it
 must be the empty string. It is used for this transfer only and is not kept:
 the surface holds colours.
 

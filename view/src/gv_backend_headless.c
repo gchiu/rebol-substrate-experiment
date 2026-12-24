@@ -173,6 +173,9 @@ static int gv_headless_draw(gv_backend *b, const gv_display_list *dl) {
             x->hash = gv_hash_str(x->hash, c->text, c->text_len);
             x->hash = gv_hash_i32(x->hash, c->image_w);
             x->hash = gv_hash_i32(x->hash, c->image_h);
+            if (c->op == GV_DRAW_IMAGE && c->format == 2 && c->pixels)      /* a pixel surface */
+                for (long k = 0; k < (long)c->image_w * c->image_h; k++)
+                    x->hash = gv_hash_u32(x->hash, ((const uint32_t *)(const void *)c->pixels)[k]);
         }
     }
     return 0;

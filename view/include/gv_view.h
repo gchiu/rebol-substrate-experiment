@@ -91,6 +91,11 @@ typedef struct gv_node {
     int radius;
     int font_style;
     int image;
+
+    /* PIXEL-SURFACE.md: a custom node's pixels, premultiplied ARGB32 in native
+     * byte order, surface_w a row (NULL: none); the node owns them */
+    uint32_t *surface;
+    int surface_w, surface_h;
 } gv_node;
 
 /* INTENT-4B-5A: decoded pictures, shared by every node showing the same
@@ -134,6 +139,7 @@ typedef struct gv_view {
     int draw_ops;
 
     gv_image_entry images[GV_VIEW_IMAGES];
+    long surface_pixels;        /* in all surfaces */
 } gv_view;
 
 typedef int (*gv_event_handler)(gv_view *v, gv_node_id id,
@@ -197,6 +203,18 @@ int gv_view_set_image(gv_view *v, gv_node_id id, const char *path, gv_image_deco
 int gv_view_image_size(gv_view *v, gv_node_id id, int *w, int *h);
 /* decoded pictures held and their bytes */
 int gv_view_image_count(gv_view *v, size_t *bytes);
+
+/* PIXEL-SURFACE.md: give a custom node a transparent surface in place of any it
+ * had (0 0: none).  On failure it keeps the one it had. */
+#define GV_SURFACE_MAX_SIDE 8192
+#define GV_SURFACE_MAX_PIXELS (16L * 1024 * 1024)
+#define GV_SURFACE_MAX_VIEW_PIXELS (32L * 1024 * 1024)
+typedef enum { GV_SURFACE_OK = 0, GV_SURFACE_NO_NODE, GV_SURFACE_BAD_SIZE, GV_SURFACE_TOO_LARGE, GV_SURFACE_NO_MEMORY } gv_surface_status;
+gv_surface_status gv_view_surface_new(gv_view *v, gv_node_id id, int w, int h);
+/* its pixels, to write (then gv_view_invalidate), and its size; or NULL */
+uint32_t *gv_view_surface(gv_view *v, gv_node_id id, int *w, int *h);
+/* add it to the node's drawing, scaled into r */
+void gv_view_draw_surface(gv_view *v, gv_node_id id, gv_rect r);
 
 void gv_view_invalidate(gv_view *v, gv_node_id id, int layout);
 void gv_view_layout(gv_view *v);

@@ -1,0 +1,14 @@
+;; the application of tests/test_surface.c: one box, whose nodes it names
+[
+n: 0
+box-node: 0
+said: ""
+grown: func [k] [ s: mk-string [ 1 ]  loop/until func [] [ s: s/+ s s  >= s/length s k ]  s ]
+junk: func [k] [ loop/for 0 k func [i] [ grown 5000 ] 0 ]
+form: layout [ box 200 100 [ n: node  box-node: - node 1  view/draw-rect node 0 0 w h 0 0 0 255 ] ]
+do-event: [
+    either = current-event 'view-surface [ said: current-value ] [ intent/event current-event current-value ]
+    widget/flush
+]
+view form
+]
