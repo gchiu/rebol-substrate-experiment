@@ -42,13 +42,13 @@ results.
 
 ## The algorithm notation
 
-Intent had no way to write an algorithm and there was no Intent compiler, so
-this experiment adds both, outside the runtime: a `routine` block with
+Intent has no way to write an algorithm, so this experiment adds a separate
+language that targets Glon, and its compiler, outside the runtime: a `routine` block with
 `while`, `if`, `either`, `return` and matrix access `m/:i`, with infix
 operators read left to right as in Red. `intentc.py` turns a routine into one
 `masm` word (fast, takes permanent code cells) or a plain Glon function (slow,
-takes none). `NOTATION.md` defines it. `EVIDENCE.md` has what was tested, for
-the decision whether it becomes part of Intent or stays a separate language.
+takes none). `NOTATION.md` defines it. `EVIDENCE.md` has what was tested, and
+why it is separate from Intent.
 
 ## The code-space constraint
 
@@ -128,7 +128,7 @@ matrices of 67,584 cells). Line detection was only run with desktop-4m.
 
 ## What Glon and Intent lack for this work
 
-- An algorithm form in Intent, a matrix type, and floating point.
+- A way to write algorithms (the notation here), a matrix type, and floating point.
 - Room for more than two or three compiled loops beside the Intent stack.
 - Image pixels as data: the host decodes PNG and JPEG but gives Glon no pixels.
 - A pixel surface: images are drawn as rectangles, one a run.

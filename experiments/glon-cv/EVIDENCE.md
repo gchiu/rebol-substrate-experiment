@@ -1,6 +1,7 @@
 # Should the algorithm notation be part of Intent?
 
-Evidence for that decision, 24 December 2026. The notation is defined in
+**Decided on 24 December 2026: no. It stays a separate language that targets
+Glon.** This is the evidence for that decision. The notation is defined in
 `NOTATION.md`. Nothing here is merged. S1, the runtime and the host are
 unchanged.
 
@@ -182,10 +183,10 @@ notation meet in one place only: Glon code calls a routine by name with numbers
 and matrices. The second application needed more of Intent and more of the
 notation, and no need of one was met by the other.
 
-## Recommendation
+## Decision
 
-Keep it a separate language that targets Glon, and let Intent applications
-call its routines by name, as both do.
+It stays a separate language that targets Glon, and Intent applications call
+its routines by name, as both do. The reasons:
 
 - Intent describes what is on the screen and what a button does. This describes
   integer loops over matrices. They share no grammar, and Intent is read as
@@ -195,7 +196,7 @@ call its routines by name, as both do.
   `NOTATION.md` are settled.
 - The second application did not strengthen the case for joining them. It would
   not have been shorter, faster or smaller inside Intent.
-- Nothing is lost by waiting. The generated file is ordinary Glon, and a later
+- The decision can be changed later. The generated file is ordinary Glon, and a later
   decision to join them changes where a routine is written, not what it means.
 
 Either way, code space matters more than where the notation lives. Two hot
