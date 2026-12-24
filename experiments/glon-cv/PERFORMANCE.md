@@ -3,7 +3,7 @@
 Both applications against the release `glon-cv-experimental-1`, 24 December
 2026. S1, the runtime and the host are unchanged, there is no C in either
 application, and no new release was made. Linux x86-64, one machine, one
-program at a time, unless a table says otherwise.
+program at a time, unless a section says otherwise.
 
 ## Result
 
@@ -31,6 +31,30 @@ test images, line detection at thresholds 100 and 32. The compiler was tested
 again with 546 random programs, both targets against the notation executed
 directly, without a difference, and the memory contracts hold for every masm
 routine. Peak memory of the line detection test is 67 to 72 MB; the release's was 64.
+
+## On Windows
+
+The release's own program with the release's and the new application files, in
+visible windows with real clicks. AMD Ryzen 5 7535U, Windows 11. Middle of 3
+runs, seconds; the release's Get Lines was run once.
+
+| | Release | Now |
+|---|---:|---:|
+| Line detection, window visible | 48.4 | 1.0 |
+| Line detection, first image done | 48.7 | 7.7 |
+| Get Lines at threshold 32 | 56.1 | 14.2 |
+| Contour, window visible | 2.5 | 0.9 |
+| Contour, first image complete | 2.8 | 2.6 |
+| Freeman Chain Code | 0.44 | 0.42 |
+
+The longest time without an answer is about 1.2 s at the start of line
+detection, 1.4 s in Get Lines (56 s in the release, which Windows called hung)
+and 1.0 s at the start of contour. Those are turns: one lasts about 0.4 s on the Linux
+machine and over twice that here, because Glon cannot read a clock (below).
+Polling every 50 ms showed up to 2.1 s, most likely two turns with an answer
+between them that the poll missed; the figures above are from one run that
+waited for each answer. The windows are pixel for pixel the release's. Peak
+memory is 104 MB for line detection (release 102) and 72 MB for contour (72).
 
 ## Where the time goes
 
