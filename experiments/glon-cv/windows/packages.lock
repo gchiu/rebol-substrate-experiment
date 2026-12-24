@@ -1,0 +1,30 @@
+# conda-forge packages for Windows x64: SHA-256 and URL.  build.py takes the
+# headers, import libraries and DLLs from these files and nothing else.
+acd65f17b077cab52cb2cae7f2490756d881acfc4f45f270983deda220118a6e  https://conda.anaconda.org/conda-forge/win-64/sdl2-2.30.10-hecf2515_1.conda
+f9405f583be2b9364adf12edf02a234102d378e1e06fe06f7e9427751158963f  https://conda.anaconda.org/conda-forge/win-64/cairo-1.18.6-h3b62391_3.conda
+fd4f6c4a98cfe9e13c250bce07e9ecf5a023b260557b82074d7a15239741c0e4  https://conda.anaconda.org/conda-forge/win-64/libpango-1.58.3-h27aab9d_1.conda
+3a97f8cae5a3cbcca1e63d25c18fc24e04d4bcfca0b2293114955ee38009d1e7  https://conda.anaconda.org/conda-forge/win-64/libpango-devel-1.58.3-h9218284_1.conda
+d56b35a83ff380de20073228c970ef8564540b4dcfdb67af3c561d0b557d155f  https://conda.anaconda.org/conda-forge/win-64/libglib-2.90.3-h7c262e9_0.conda
+0b68b3af3becedb661cdff02f2ae7376605ecbd8a8f161f5104ed10c80495031  https://conda.anaconda.org/conda-forge/win-64/glib-2.90.3-h387c3c0_0.conda
+12d53766094c95efac8018e2164dc7712c5cd6a816ed86991053a63a393f78a3  https://conda.anaconda.org/conda-forge/win-64/libharfbuzz-15.2.0-h9acc90c_1.conda
+38209f7834ce73791f3e5e517b975cd895acde88de03ab8a9b90dd23e2f4d5eb  https://conda.anaconda.org/conda-forge/win-64/libharfbuzz-devel-15.2.0-h9acc90c_1.conda
+9cc01c78d6aa053098b77700645da3d0630036677dc842374c0b37c4b9a721a1  https://conda.anaconda.org/conda-forge/win-64/libjpeg-turbo-3.2.2-h7a3f0e1_2.conda
+6c74dfe9537e0b310979a0b7501b0518debb40dccee267ef696d66c3bac8b7eb  https://conda.anaconda.org/conda-forge/win-64/fontconfig-2.18.4-hbf4c354_0.conda
+beb4dad871f0e1fcfb088698ec08898bca9f4b0b385053aafafe4eee352654b5  https://conda.anaconda.org/conda-forge/win-64/fribidi-1.0.18-hfd05255_0.conda
+93a59bdf944fb6f947bd7ad2f293d5d80db3a90f8ff8dfabc591e3752141e46f  https://conda.anaconda.org/conda-forge/win-64/graphite2-1.3.15-h5112557_1.conda
+f5ffc5548ff51e7fb8949eca909b919ff465401f8d8a79f5fec1d11f9d27b832  https://conda.anaconda.org/conda-forge/win-64/icu-79.1-h5112557_0.conda
+3821f2020adeeb3f9f43d25a160f97f062b75406cc66e651af62620eaeccd53b  https://conda.anaconda.org/conda-forge/win-64/libexpat-2.11.0-h5461014_0.conda
+613e8077c5cca5df7fe84ade7d5050301bee3c6c4c450ffe61d34a349ab4f11c  https://conda.anaconda.org/conda-forge/win-64/libffi-3.7.0-h3d046cb_1.conda
+00162ae28ef266276804b57b94c7925f56dd2002556e78e035ccc290a2b606a1  https://conda.anaconda.org/conda-forge/win-64/libfreetype6-2.15.0-hb26be4d_2.conda
+243d5c78c7ee737e17cf594460d774952156cca1761dae8df31262b45c93036a  https://conda.anaconda.org/conda-forge/win-64/freetype-2.15.0-h8bda4ef_2.conda
+2332665e0a51c7228def2eaaf51628ac6278c940557cb9897d9f15595932a40b  https://conda.anaconda.org/conda-forge/win-64/libfreetype-2.15.0-h11686cb_2.conda
+35e04e3ddac7720fc7c550a1c9f998604299d6a7bd1f3ec9b2825d825061daa2  https://conda.anaconda.org/conda-forge/win-64/libiconv-1.18-hc1393d2_3.conda
+85b50be2209f3b8a873830ec9894477d260f4c7ba9540e65959f5812bf7219f8  https://conda.anaconda.org/conda-forge/win-64/libintl-0.22.5-h5728263_4.conda
+36050852deae6edc98d7b71489b8d07254e2753c69bd524bf5784927cd1f0b2c  https://conda.anaconda.org/conda-forge/win-64/libpng-1.6.59-hdc8cecf_0.conda
+49fabae8c6e54e79121eebd0e627f564c6680ae7b7c8bf8c49a604f3002a8a42  https://conda.anaconda.org/conda-forge/win-64/libzlib-1.3.2-h6590445_4.conda
+78f6df5c499f668989dc8967c6ab24af3e2529d0bf53ce983c7a8d713c39239f  https://conda.anaconda.org/conda-forge/win-64/pcre2-10.49-h8466c1e_0.conda
+cad8b94c2b00264a15d469eed6dc53aac1c59c6d46f27ad1d91bfaf227cf136a  https://conda.anaconda.org/conda-forge/win-64/pixman-0.46.4-h5112557_3.conda
+ed187235399123ab072168af25ecf8be23f6d1e513a007c35b8bd2942d12eb8d  https://conda.anaconda.org/conda-forge/win-64/libbrotlicommon-1.2.1-hf02afa3_1.conda
+55a5c6ed5b70f92abee4761462b79179ddfd8aed79594bcc7dfd1e7eb6db6be3  https://conda.anaconda.org/conda-forge/win-64/libbrotlidec-1.2.1-h84f9c24_1.conda
+04767466ee9227c9c57ab2c6503e0149177d34111c7418d2f420297acb1eb229  https://conda.anaconda.org/conda-forge/win-64/bzip2-1.0.8-h0ad9c76_10.conda
+8291fefd950b3cab8770327ce3db243bb9c6cbe9a4fb9e635dd260bb2bb514d7  https://conda.anaconda.org/conda-forge/win-64/vc14_runtime-14.52.37029-h0e191be_46.conda

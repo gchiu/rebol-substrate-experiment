@@ -105,8 +105,15 @@ own runtime, a visible window and real mouse input are untested there.
 
 The contour application was retested with commit `5b637325`, whose test programs
 run on Windows as committed: 176 of 176 comparisons agree, 127 code cells are
-free, peak memory is 71 MB, border 9.1 ms and trace 167 ms. The line detection
-application has not been run on Windows.
+free, peak memory is 71 MB, border 9.1 ms and trace 167 ms.
+
+Both applications were then run in visible windows with real mouse input
+(Windows 10.0.22631, screen scale 125 %). Every control works. Contour finds the
+same 662 border pixels. Line detection finds 499, 18 and 4 lines in `square` at
+thresholds 32, 60 and 100 and 25 in `leaf` at 60, as RedCV does. It takes 30 s
+to start and 55 s for the 499 lines, and does not answer Windows for up to 26 s
+while it loads: the host runs all of an application's queued steps before it
+handles window events again. Peak memory: contour 76 MB, line detection 130 MB.
 
 ## What the OpenViking records say
 

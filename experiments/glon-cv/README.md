@@ -25,6 +25,9 @@ line, below the repository root. The source pane shows the PNG of the same
 name. `check.sh` rebuilds everything and compares it with RedCV's recorded
 results.
 
+On Windows, `windows/build.py` makes a portable package of both, with launchers
+(`windows/BUILD.md`).
+
 ## Files
 
 | File | What |
@@ -39,6 +42,7 @@ results.
 | `reference/` | the samples' calls to RedCV, without their windows |
 | `tests/` | the test drivers, the comparisons and RedCV's recorded results |
 | `results/` | what the tests printed |
+| `windows/` | the portable Windows package: build script, locked library versions |
 
 ## The algorithm notation
 
@@ -119,8 +123,8 @@ takes 0.2 to 0.3 s, mostly drawing. Baboon has 13,000 border pixels and takes
 
 ## Portability
 
-Tested on Linux, and on Windows without a visible window (`EVIDENCE.md`). Only
-contour was run on Windows. Both are portable Glon source, so they go where a
+Tested on Linux and on Windows 11, there with visible windows and a mouse
+(`EVIDENCE.md`). Both are portable Glon source, so they go where a
 host with the Intent stack does, but line detection needs 59-bit integers, which
 the browser build lacks. The browser was not tried. Contour needs the desktop-4m
 profile: in desktop-1m, loading the image fails for lack of managed memory (six
