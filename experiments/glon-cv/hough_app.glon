@@ -659,7 +659,8 @@ ui/show-space: func [] [
     view/draw-surface ui/pane3 0 0 360 cv/side
 ]
 ;; the lines so far: clear where there is none, green where there are some
-ui/greens: cv/list 0 4096 func [n] [ either n [ 4278255360 ] [ 0 ] ]
+ui/doubled: func [s k] [ either = k 0 [ s ] [ ui/doubled s/+ s s - k 1 ] ]
+ui/greens: s/+ mk-string [ 0 ] ui/doubled mk-string [ 4278255360 ] 12     ;; up to 4,096 lines
 ui/show-lines: func [] [
     k: ui/scale
     margin: + cv/guard * k cv/side

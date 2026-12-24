@@ -17,7 +17,7 @@ What a user waits for, by the clock, in the program's own loop with its rests
 
 | Seconds | Checkpoint | Surfaces |
 |---|---:|---:|
-| Line detection, first image done | 4.5 to 4.8 | 1.2 |
+| Line detection, first image done | 4.5 to 4.8 | 0.9 |
 | Line detection, Load | 4.5 to 4.6 | 1.1 to 1.2 |
 | Get Lines at threshold 32 (499 lines) | 9.0 to 9.1 | 3.8 |
 | Get Lines at threshold 60 (18 lines) | 0.7 | 0.09 |
@@ -30,7 +30,7 @@ The longest time without a look at the mouse:
 
 | Seconds | Checkpoint | Surfaces |
 |---|---:|---:|
-| Line detection, loading | 0.75 to 0.86 | 0.74 to 0.85 |
+| Line detection, loading | 0.75 to 0.86 | 0.5 to 0.85 |
 | Get Lines at 32 | 0.9 | 0.67 |
 | Another contrast | 0.73 | 0.05 |
 | Contour, loading | 0.55 to 0.9 | 0.5 |
@@ -63,6 +63,42 @@ A surface of 256 x 256 takes 256 KB in the host. Line detection has four, contou
 three. Line detection keeps two more matrices of 67,840 cells in Glon
 once lines have been asked for. The thousands of rectangles they replace took more.
 The program grew by 4 KB, to 322 KB stripped.
+
+## Windows
+
+AMD Ryzen 5 7535U, Windows 11, visible windows, real mouse clicks. Three runs of
+each version in turn; the middle one, seconds. The new program is the project's
+Windows port of the host with the same change (`windows/BUILD.md`).
+
+| | Checkpoint | Surfaces |
+|---|---:|---:|
+| Line detection, window visible | 1.03 | 1.47 (see below) |
+| Line detection, first image done | 7.78 | 3.87 |
+| Get Lines at threshold 32 | 14.40 | 4.99 |
+| - longest time without an answer, start | 1.25 | 1.34 |
+| - longest time without an answer, Get Lines | 1.39 | 1.52 |
+| - gaps of over 1 s in Get Lines | 5 | 2 |
+| - peak memory, MB | 104 | 72 (one run 97) |
+| Contour, window visible | 1.09 | 0.99 |
+| Contour, first image done | 2.78 | 2.45 |
+| Freeman Chain Code | 0.49 | 0.33 |
+| - longest time without an answer, start | 0.99 | 0.92 |
+| - longest time without an answer, Chain Code | 0.43 | 0.29 |
+| - peak memory, MB | 72 | 72 |
+
+- **The longest wait did not get shorter in line detection.** It is a turn of work, planned as
+  0.4 s on the Linux machine, and over twice that here, with a collection in
+  it. There are fewer of them.
+- **The window came 0.4 s later** because a palette of 4,096 colours was made one
+  by one at the start. That is corrected since: on Linux the start went from 0.4
+  to 0.2 s, which is the checkpoint's. It was not measured again on Windows, and the figures above are from
+  before.
+- Why one run of three peaked at 97 MB is not known.
+- `test_surface`: 148 checks pass. RedCV: 176 contour and 40 line detection
+  comparisons on four images, 0 differ. Buttons in the middle of the work: all
+  end the same.
+- All 12 pairs of windows compared, after the start and after the click, are
+  identical. Threshold +8 while lines appeared ended at 40 with RedCV's 381 lines.
 
 ## The answers and the pictures
 
@@ -111,8 +147,10 @@ The program grew by 4 KB, to 322 KB stripped.
 
 - The search for peaks: 1.9 of the 2.7 s of work in Get Lines at 32. It is ordinary Glon
   because the code space is full.
-- Reading a file without looking at the mouse, `next` before the mouse, and no
-  clock in Glon, as in `PERFORMANCE.md`. None was changed.
+- Turns of a guessed length: Glon has no clock, and the host runs `next` before
+  it looks at the mouse (`PERFORMANCE.md` has proposals). They set the longest
+  wait now.
+- Reading a file without looking at the mouse. None of these was changed.
 
 ## How to repeat it
 
