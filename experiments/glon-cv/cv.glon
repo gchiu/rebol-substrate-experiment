@@ -1,12 +1,12 @@
 ;; cv.glon -- the contour application's model: its matrices and the two steps
 ;; of RedCV's imagecontour.red (processImage and getCodes), over pgm.glon and
-;; the routines compiled from contour.intent.  No GUI here.
+;; the routines compiled from contour.method.  No GUI here.
 ;;
 ;;   cv/convert white     cv/bw from cv/grey: white 0 rcv2BW, 1 rcv2WB
 ;;   cv/process fg        surface, corners, border of the foreground (0 or 1)
 ;;   cv/codes!            the chain code; answers the perimeter
 ;;
-;; Derived from RedCV (contour.intent has the notice); see BSL-License.txt.
+;; Derived from RedCV (contour.method has the notice); see BSL-License.txt.
 [
 cv/bw: 0                    ;; 0 or 255
 cv/bin: 0                   ;; 0 or 1

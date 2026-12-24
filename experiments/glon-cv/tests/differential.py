@@ -17,7 +17,7 @@ import os, random, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.join(HERE, '..', 'tools')]
-import intentc  # noqa: E402
+import methodc  # noqa: E402
 from interp import Fault, Interp, Matrix  # noqa: E402
 
 LIBS = ['jupyter/prelude.glon', 'demo/shop/strings.glon', 'demo/shop/strings-ext.glon', 'demo/shop/list.glon']
@@ -60,7 +60,7 @@ class Gen:
         return self.atom(known)
 
     def logic(self, d, known):
-        c = lambda: '(%s %s %s)' % (self.expr(0, known), self.r.choice(list(intentc.COMPARE)), self.operand(0, known))
+        c = lambda: '(%s %s %s)' % (self.expr(0, known), self.r.choice(list(methodc.COMPARE)), self.operand(0, known))
         s = c()
         for _ in range(self.r.choice([0, 0, 1, 2]) if d else 0):
             s += ' %s %s' % (self.r.choice(['and', 'or']), c())
@@ -102,7 +102,7 @@ def program(rnd, name):
         try:
             if glon(src)[1] <= 700:
                 return src
-        except intentc.Bad:
+        except methodc.Bad:
             pass
 
 
@@ -122,7 +122,7 @@ def session(kt, root, libs, sources, lines):
 
 def glon(src, *opt):
     plain = 'all' if 'plain' in opt or 'checked' in opt else ''
-    out, helpers = intentc.compile_source(src, [plain] if plain else [], 'checked' in opt)
+    out, helpers = methodc.compile_source(src, [plain] if plain else [], 'checked' in opt)
     return '\n'.join(c.glon() for c in out), sum(c.cells() for c in out), helpers
 
 
@@ -135,7 +135,7 @@ PIECE = 24                                      # Glon prints at most 32 items o
 
 
 def show(name, n):
-    return [(i, 'reduce [ %s ]' % ' '.join('s/raw-at %s %d' % (name, intentc.GUARD + j) for j in range(i, min(n, i + PIECE))))
+    return [(i, 'reduce [ %s ]' % ' '.join('s/raw-at %s %d' % (name, methodc.GUARD + j) for j in range(i, min(n, i + PIECE))))
             for i in range(0, n, PIECE)]
 
 
@@ -147,7 +147,7 @@ def batch(kt, root, sources, calls):
     """calls: (routine, [Matrix | bytes | int]); yields (call, interp, {target: answer})"""
     src = ''.join(sources)
     it, lines, meta = Interp(src), [], []
-    poke = '[ ' + intentc.POKE % (intentc.POKE_CELLS, intentc.GUARD + 1 - intentc.T_STRING) + ' ' + intentc.CHECKED + ' ]'
+    poke = '[ ' + methodc.POKE % (methodc.POKE_CELLS, methodc.GUARD + 1 - methodc.T_STRING) + ' ' + methodc.CHECKED + ' ]'
     text, cells = [SETUP, poke], 0
     for t, p in (('masm', 'k/'), ('plain', 'p/'), ('checked', 'c/')):
         g, c, _ = glon(src.replace('f/', p), t)
@@ -155,7 +155,7 @@ def batch(kt, root, sources, calls):
         cells += c
     sizes = sorted({(i, a.n) for _, args in calls for i, a in enumerate(args) if isinstance(a, Matrix)})
     for i, n in sizes:
-        lines.append('z%dn%d: fuzz/zeros %d 0' % (i, n, n + 2 * intentc.GUARD))
+        lines.append('z%dn%d: fuzz/zeros %d 0' % (i, n, n + 2 * methodc.GUARD))
         meta.append(None)
     for f, args in calls:
         mine = [Matrix(a.cells()) if isinstance(a, Matrix) else a for a in args]
@@ -260,8 +260,8 @@ def main(a):
         jobs.append((srcs, calls))
     read = lambda f: [('routine ' + x + '\n') for x in open(os.path.join(HERE, '..', f)).read().replace('cv/', 'f/').split('\nroutine ')[1:]]
     calling = ('left-pixel', 'right-pixel', 'up-pixel', 'down-pixel', 'trace', 'lines')     # these call others: Glon only
-    for app, calls in (('contour.intent', contour_calls), ('hough.intent', hough_calls)):
-        keep = [x for x in (read('common.intent') if app[0] == 'c' else []) + read(app) if x.split()[1][2:] not in calling]
+    for app, calls in (('contour.method', contour_calls), ('hough.method', hough_calls)):
+        keep = [x for x in (read('common.method') if app[0] == 'c' else []) + read(app) if x.split()[1][2:] not in calling]
         for k in range(10):
             jobs.append((keep, calls(random.Random(seed * 77 + k))))
     total, bad = {'k/': 0, 'p/': 0, 'c/': 0, 'fault': 0}, []

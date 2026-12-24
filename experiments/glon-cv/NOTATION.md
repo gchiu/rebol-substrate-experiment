@@ -1,11 +1,11 @@
 # The algorithm notation
 
-This is the definition of the notation the `.intent` files are written in and
-`tools/intentc.py` compiles to Glon. It is a separate
-language that targets Glon, not a part of Intent (decided 24 December 2026; the
-evidence is in `EVIDENCE.md`). Intent describes the window; Glon code calls the
-routines by name. The `.intent` file names and `intentc.py` are older than the
-decision. It is still an experiment: section 7 lists what is unsettled.
+This is the definition of the notation the `.method` files are written in and
+`tools/methodc.py` compiles to Glon. It is a separate language that targets
+Glon, not a part of Intent (decided 24 December 2026; the evidence is in
+`EVIDENCE.md`). Intent describes the window; Glon code calls the routines by
+name. `.intent` is kept for Intent GUI files. It is still an experiment:
+section 7 lists what is unsettled.
 
 It has one purpose: loops over the elements of matrices, in integers, written
 once and run either as fast compiled code or as ordinary Glon.

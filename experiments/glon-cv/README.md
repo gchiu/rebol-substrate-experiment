@@ -29,8 +29,8 @@ results.
 
 | File | What |
 |---|---|
-| `common.intent`, `contour.intent`, `hough.intent` | the algorithms, in the notation |
-| `tools/intentc.py` | compiles them to Glon |
+| `common.method`, `contour.method`, `hough.method` | the algorithms, in the notation |
+| `tools/methodc.py` | compiles them to Glon |
 | `pgm.glon` | matrices and the PGM reader, for both |
 | `cv.glon`, `app.glon` | the contour application's steps, and its window in Intent |
 | `hough.glon`, `hough_ui.glon` | the same for line detection |
@@ -45,7 +45,7 @@ results.
 Intent has no way to write an algorithm, so this experiment adds a separate
 language that targets Glon, and its compiler, outside the runtime: a `routine` block with
 `while`, `if`, `either`, `return` and matrix access `m/:i`, with infix
-operators read left to right as in Red. `intentc.py` turns a routine into one
+operators read left to right as in Red. `methodc.py` turns a routine into one
 `masm` word (fast, takes permanent code cells) or a plain Glon function (slow,
 takes none). `NOTATION.md` defines it. `EVIDENCE.md` has what was tested, and
 why it is separate from Intent.
@@ -139,6 +139,6 @@ matrices of 67,584 cells). Line detection was only run with desktop-4m.
 
 ## Licence
 
-The `.intent` files, `cv.glon` and `hough.glon` derive from RedCV library files
+The `.method` files, `cv.glon` and `hough.glon` derive from RedCV library files
 under the Boost Software License 1.0 (`BSL-License.txt`). The sample files have no licence text,
 so their windows were written afresh.

@@ -5,7 +5,7 @@ pixels of 8 x 8, 180 votes each), by target: time and code cells."""
 import os, re, subprocess, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', 'tools'))
-import intentc  # noqa: E402
+import methodc  # noqa: E402
 LIBS = ['jupyter/prelude.glon', 'demo/shop/strings.glon', 'demo/shop/strings-ext.glon', 'demo/shop/list.glon']
 CASES = [('threshold', 'src dst 4096 127 255 0', 4096), ('border', 'bits 64 64 255 dst', 4096), ('find', 'src 0 1 4096 999', 4096),
          ('pgm-row', 'line 0 3072 dst 0 4096 255', 3072), ('mark', 'dst marks 4096 255', 4096),
@@ -21,7 +21,7 @@ WORDS = '''[ grow: func [s n] [ either < n 2 [ s ] [ grow s/+ s s / n 2 ] ]
 
 def main(a):
     kt, root = os.path.abspath(a[0]), os.path.abspath(a[1])
-    src = ''.join(open(os.path.join(HERE, '..', f)).read() + '\n' for f in ('common.intent', 'contour.intent', 'hough.intent'))
+    src = ''.join(open(os.path.join(HERE, '..', f)).read() + '\n' for f in ('common.method', 'contour.method', 'hough.method'))
     parts = {}
     for x in src.split('\nroutine ')[1:]:
         parts.setdefault(x.split()[0][3:], 'routine ' + x + '\n')
@@ -29,7 +29,7 @@ def main(a):
     for name, args, n in CASES:
         t = {}
         for target in ('masm', 'plain', 'checked'):
-            out, helpers = intentc.compile_source(parts[name], [] if target == 'masm' else ['all'], target == 'checked')
+            out, helpers = methodc.compile_source(parts[name], [] if target == 'masm' else ['all'], target == 'checked')
             text = '[ ' + '\n'.join([h for _, _, h in helpers] + [c.glon() for c in out]) + ' ]'
             if target == 'masm':
                 cells = out[0].cells()

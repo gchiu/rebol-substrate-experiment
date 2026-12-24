@@ -1,5 +1,5 @@
 ;; hough.glon -- the line detection application's model: the steps of RedCV's
-;; hough1.red over pgm.glon and the routines compiled from hough.intent.  No
+;; hough1.red over pgm.glon and the routines compiled from hough.method.  No
 ;; GUI here.
 ;;
 ;;   cv/edges!            cv/edge from cv/grey: the edge detection kernel
@@ -8,7 +8,7 @@
 ;;   cv/space! contrast   cv/space, the accumulator as grey
 ;;   cv/lines! limit      cv/ends, 4 elements a line; answers their number
 ;;
-;; Derived from RedCV (hough.intent has the notice); see BSL-License.txt.
+;; Derived from RedCV (hough.method has the notice); see BSL-License.txt.
 [
 cv/edge: 0
 cv/bw: 0

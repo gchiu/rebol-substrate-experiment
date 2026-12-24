@@ -3,7 +3,7 @@ compiled targets are compared with.  It shares the reader with the compiler
 and nothing else.  Every index and every result is checked."""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'tools'))
-from intentc import Reader, GUARD, INT_MIN, INT_MAX  # noqa: E402
+from methodc import Reader, GUARD, INT_MIN, INT_MAX  # noqa: E402
 
 
 class Fault(Exception):

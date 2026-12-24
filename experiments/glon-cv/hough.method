@@ -1,6 +1,6 @@
-; hough.intent -- the algorithms of RedCV's Hough line detection sample,
+; hough.method -- the algorithms of RedCV's Hough line detection sample,
 ; written in the algorithm notation (NOTATION.md) and compiled to Glon by
-; tools/intentc.py.  cv/threshold and cv/find are in common.intent.
+; tools/methodc.py.  cv/threshold and cv/find are in common.method.
 ;
 ; Derived from RedCV, https://github.com/ldci/redCV :
 ;   libs/imgproc/rcvConvolutionImg.red  rcvConvolve

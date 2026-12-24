@@ -11,8 +11,8 @@ for t in kernel_test contract_test; do
         $root/r0_s1_runtime.c $root/r0_s1_session.c $root/r0_s1_show.c $root/build/profile/desktop-4m/s1_profile.c
 done
 # every routine that can be a masm word, whichever way the applications use it
-python3 tools/intentc.py --plain=cv/left-pixel,cv/right-pixel,cv/up-pixel,cv/down-pixel,cv/trace common.intent contour.intent > build/contour_masm.glon
-python3 tools/intentc.py --plain=cv/lines common.intent hough.intent > build/hough_masm.glon
+python3 tools/methodc.py --plain=cv/left-pixel,cv/right-pixel,cv/up-pixel,cv/down-pixel,cv/trace common.method contour.method > build/contour_masm.glon
+python3 tools/methodc.py --plain=cv/lines common.method hough.method > build/hough_masm.glon
 for app in contour hough; do
     (cd $root && experiments/glon-cv/build/contract_test $libs experiments/glon-cv/build/${app}_masm.glon)
 done

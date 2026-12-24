@@ -1,5 +1,6 @@
-; contour.intent -- the algorithms of RedCV's image contour sample, written as
-; Intent algorithm routines and compiled to Glon by tools/intentc.py.  cv/threshold and cv/find are in common.intent.
+; contour.method -- the algorithms of RedCV's image contour sample,
+; written in the algorithm notation (NOTATION.md) and compiled to Glon by
+; tools/methodc.py.  cv/threshold and cv/find are in common.method.
 ;
 ; Derived from RedCV, https://github.com/ldci/redCV :
 ;   libs/core/rcvCore.red        rcvConvert (cases 4 and 5)

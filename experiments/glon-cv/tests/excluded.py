@@ -8,7 +8,7 @@ foreground touches the last line, four answers are compared:
   raw    RedCV as the sample runs it, with the memory it read past its matrices
   zero   RedCV's same routines, with zeros in that memory
   model  the border check and trace written here from rcvFreeman.red, given
-         either memory (it shares nothing with contour.intent or the compiler)
+         either memory (it shares nothing with contour.method or the compiler)
   Glon   the application's fields
 
 and must agree as raw = model(what RedCV read), zero = model(zeros) = Glon."""

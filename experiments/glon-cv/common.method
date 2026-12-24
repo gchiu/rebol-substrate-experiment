@@ -1,4 +1,4 @@
-; common.intent -- algorithm routines that both RedCV applications use.
+; common.method -- algorithm routines that both RedCV applications use.
 ;
 ; Derived from RedCV, https://github.com/ldci/redCV :
 ;   libs/core/rcvCore.red       rcvConvert (cases 4 and 5)

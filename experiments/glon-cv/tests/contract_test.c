@@ -15,7 +15,7 @@
 #include <string.h>
 
 #define GUARD 1024
-_Static_assert(T_STRING == 12, "tools/intentc.py: T_STRING");
+_Static_assert(T_STRING == 12, "tools/methodc.py: T_STRING");
 #define N 1600                          /* 40 x 40 */
 #define CELLS ((size_t)GLON_PROFILE_MEM_CELLS)
 

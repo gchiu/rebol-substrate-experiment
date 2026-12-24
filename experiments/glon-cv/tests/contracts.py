@@ -4,7 +4,7 @@ names, tasks, collections, errors.  (contract_test.c checks memory.)"""
 import os, subprocess, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', 'tools'))
-import intentc  # noqa: E402
+import methodc  # noqa: E402
 LIBS = ['jupyter/prelude.glon', 'demo/shop/strings.glon', 'demo/shop/strings-ext.glon', 'demo/shop/list.glon']
 SRC = '''
 routine %(p)ssum "sum of n elements" [ m [matrix!] n ] [ i: 0 s: 0 while [i < n] [ s: s + m/:i i: i + 1 ] return s ]
@@ -16,7 +16,7 @@ routine %(p)smul "a * b" [ a b ] [ return a * b ]
 
 def text(prefix, *opt, only=4):
     src = '\n'.join((SRC % {'p': prefix}).strip().splitlines()[:only])
-    out, helpers = intentc.compile_source(src, ['all'] if opt else [], 'checked' in opt)
+    out, helpers = methodc.compile_source(src, ['all'] if opt else [], 'checked' in opt)
     return '\n'.join([h for _, _, h in helpers if 'checked' in opt and 'poke' not in h[:14]] + [c.glon() for c in out])
 
 
@@ -29,7 +29,7 @@ def run(kt, root, lines, tasks=False):
         names = []
         # tasks and the checked target do not both fit in the code space
         third = [] if tasks else [count, '[ ' + text('c/', 'checked') + ' ]']
-        poke = '[ ' + intentc.POKE % (intentc.POKE_CELLS, intentc.GUARD + 1 - intentc.T_STRING) + ' ]'
+        poke = '[ ' + methodc.POKE % (methodc.POKE_CELLS, methodc.GUARD + 1 - methodc.T_STRING) + ' ]'
         for i, s in enumerate([zeros, '[ ' + text('k/', only=2 if tasks else 4) + ' ]', poke, '[ ' + text('p/', 'plain') + ' ]'] + third):
             names.append(os.path.join(d, 's%d.glon' % i))
             open(names[-1], 'w').write(s)
