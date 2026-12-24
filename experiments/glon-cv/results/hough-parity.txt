@@ -1,70 +1,144 @@
 leaf      10 comparisons, 0 differ; 490/25/0 lines at 32/60/100; 0 grey cells where RedCV loses 1 to rounding
-    TIME start 17010.0
-    CODE_FREE 15
-    TIME Load 23907.7 draw 11.5
-    TIME +5 9882.9 draw 9.5
-    TIME Get Lines 5803.6 draw 11.1
-    TIME Get Lines 2608.1 draw 6.6
-    TIME Get Lines 53762.3 draw 28.5
+    TIME start 3750.3
+    CODE_FREE 5
+    TIME Load 4767.9 draw 10.7
+    TIME +5 1084.2 draw 5.7
+    TIME Get Lines 540.9 draw 6.6
+    TIME Get Lines 23.7 draw 5.3
+    TIME Get Lines 8169.1 draw 16.5
     STEP read 0.02
-    STEP convolve 123.74
-    STEP bw 2787.91
-    STEP largest 1629.65
-    STEP space 2142.33
-    STEP find lines 60 1769.57
-    STEP transform 1588.94
-    MAXRSS_KB 61036
+    STEP convolve 81.84
+    STEP bw 15.04
+    STEP space 14.97
+    STEP find lines 60 16.22
+    STEP find lines 32 1972.27
+    STEP transform 207.27
+    MAXRSS_KB 56076
 small     10 comparisons, 0 differ; 0/0/0 lines at 32/60/100; 2 grey cells where RedCV loses 1 to rounding
-    TIME start 17600.5
-    CODE_FREE 15
-    TIME Load 11707.6 draw 14.7
-    TIME +5 5683.1 draw 5.1
-    TIME Get Lines 789.0 draw 5.2
-    TIME Get Lines 833.1 draw 4.7
-    TIME Get Lines 832.8 draw 5.0
-    STEP read 0.04
-    STEP convolve 10.52
-    STEP bw 209.23
-    STEP largest 666.96
-    STEP space 1121.24
-    STEP find lines 60 906.76
-    STEP transform 768.71
-    MAXRSS_KB 38012
+    TIME start 3750.9
+    CODE_FREE 5
+    TIME Load 2829.4 draw 8.4
+    TIME +5 517.6 draw 3.3
+    TIME Get Lines 21.0 draw 3.1
+    TIME Get Lines 16.9 draw 2.7
+    TIME Get Lines 16.6 draw 2.5
+    STEP read 0.02
+    STEP convolve 5.11
+    STEP bw 1.15
+    STEP space 3.84
+    STEP find lines 60 1.67
+    STEP find lines 32 1.68
+    STEP transform 19.52
+    MAXRSS_KB 41692
 square    10 comparisons, 0 differ; 499/18/4 lines at 32/60/100; 0 grey cells where RedCV loses 1 to rounding
-    TIME start 17517.8
-    CODE_FREE 15
-    TIME Load 23887.2 draw 12.9
-    TIME +5 8237.9 draw 9.0
-    TIME Get Lines 4125.9 draw 11.8
-    TIME Get Lines 2217.3 draw 12.6
-    TIME Get Lines 44576.4 draw 32.5
-    STEP read 0.04
-    STEP convolve 122.45
-    STEP bw 1895.74
-    STEP largest 2341.97
-    STEP space 3117.80
-    STEP find lines 60 1788.74
-    STEP transform 1553.28
-    MAXRSS_KB 63928
+    TIME start 3806.5
+    CODE_FREE 5
+    TIME Load 3896.2 draw 7.9
+    TIME +5 2877.9 draw 11.6
+    TIME Get Lines 351.1 draw 8.4
+    TIME Get Lines 27.4 draw 7.6
+    TIME Get Lines 8258.3 draw 19.0
+    STEP read 0.02
+    STEP convolve 82.36
+    STEP bw 14.85
+    STEP space 14.79
+    STEP find lines 60 15.31
+    STEP find lines 32 1835.58
+    STEP transform 202.56
+    MAXRSS_KB 71244
 wide      10 comparisons, 0 differ; 0/0/0 lines at 32/60/100; 0 grey cells where RedCV loses 1 to rounding
-    TIME start 22993.2
-    CODE_FREE 15
-    TIME Load 11172.9 draw 9.3
-    TIME +5 5465.3 draw 6.1
-    TIME Get Lines 1202.3 draw 6.1
-    TIME Get Lines 1198.2 draw 6.1
-    TIME Get Lines 1233.9 draw 5.9
-    STEP read 0.04
-    STEP convolve 11.95
-    STEP bw 208.15
-    STEP largest 555.39
-    STEP space 1069.49
-    STEP find lines 60 1079.95
-    STEP transform 684.09
-    MAXRSS_KB 37988
-# images not included here
-noise0    10 comparisons, 0 differ; 10/0/0 lines at 32/60/100; 0 grey cells where RedCV loses 1 to rounding
-noise1    10 comparisons, 0 differ; 41/0/0 lines at 32/60/100; 0 grey cells where RedCV loses 1 to rounding
-noise2    10 comparisons, 0 differ; 4/2/0 lines at 32/60/100; 579 grey cells where RedCV loses 1 to rounding
-lena      10 comparisons, 0 differ; 28/1/1 lines at 32/60/100; 0 grey cells where RedCV loses 1 to rounding
+    TIME start 4133.6
+    CODE_FREE 5
+    TIME Load 2243.2 draw 9.4
+    TIME +5 1075.3 draw 3.8
+    TIME Get Lines 22.1 draw 3.7
+    TIME Get Lines 20.1 draw 3.6
+    TIME Get Lines 17.6 draw 3.5
+    STEP read 0.02
+    STEP convolve 5.75
+    STEP bw 1.28
+    STEP space 5.94
+    STEP find lines 60 2.44
+    STEP find lines 32 2.47
+    STEP transform 24.31
+    MAXRSS_KB 42176
 babo      10 comparisons, 0 differ; 457/52/3 lines at 32/60/100; 0 grey cells where RedCV loses 1 to rounding
+    TIME start 6123.4
+    CODE_FREE 5
+    TIME Load 5978.2 draw 9.9
+    TIME +5 4112.1 draw 15.5
+    TIME Get Lines 483.6 draw 10.9
+    TIME Get Lines 302.8 draw 10.0
+    TIME Get Lines 8439.6 draw 21.1
+    STEP read 0.02
+    STEP convolve 80.97
+    STEP bw 15.15
+    STEP space 14.45
+    STEP find lines 60 68.09
+    STEP find lines 32 1759.36
+    STEP transform 212.26
+    MAXRSS_KB 71432
+lena      10 comparisons, 0 differ; 28/1/1 lines at 32/60/100; 0 grey cells where RedCV loses 1 to rounding
+    TIME start 6493.6
+    CODE_FREE 5
+    TIME Load 3761.2 draw 7.6
+    TIME +5 3186.8 draw 9.2
+    TIME Get Lines 44.5 draw 13.1
+    TIME Get Lines 35.2 draw 13.1
+    TIME Get Lines 427.2 draw 9.3
+    STEP read 0.02
+    STEP convolve 83.31
+    STEP bw 15.31
+    STEP space 15.36
+    STEP find lines 60 7.60
+    STEP find lines 32 44.41
+    STEP transform 79.23
+    MAXRSS_KB 42132
+noise0    10 comparisons, 0 differ; 10/0/0 lines at 32/60/100; 0 grey cells where RedCV loses 1 to rounding
+    TIME start 6445.3
+    CODE_FREE 5
+    TIME Load 3892.6 draw 10.7
+    TIME +5 942.7 draw 3.0
+    TIME Get Lines 22.5 draw 3.0
+    TIME Get Lines 17.0 draw 3.0
+    TIME Get Lines 102.8 draw 3.2
+    STEP read 0.02
+    STEP convolve 2.01
+    STEP bw 0.56
+    STEP space 2.48
+    STEP find lines 60 1.13
+    STEP find lines 32 7.57
+    STEP transform 23.37
+    MAXRSS_KB 41944
+noise1    10 comparisons, 0 differ; 41/0/0 lines at 32/60/100; 0 grey cells where RedCV loses 1 to rounding
+    TIME start 7162.9
+    CODE_FREE 5
+    TIME Load 5127.5 draw 8.6
+    TIME +5 441.5 draw 3.4
+    TIME Get Lines 31.4 draw 3.3
+    TIME Get Lines 24.7 draw 3.3
+    TIME Get Lines 364.2 draw 4.4
+    STEP read 0.04
+    STEP convolve 2.79
+    STEP bw 0.79
+    STEP space 4.27
+    STEP find lines 60 1.99
+    STEP find lines 32 206.13
+    STEP transform 39.07
+    MAXRSS_KB 42136
+noise2    10 comparisons, 0 differ; 4/2/0 lines at 32/60/100; 579 grey cells where RedCV loses 1 to rounding
+    TIME start 6048.0
+    CODE_FREE 5
+    TIME Load 1711.0 draw 4.2
+    TIME +5 2062.5 draw 6.7
+    TIME Get Lines 27.3 draw 7.1
+    TIME Get Lines 19.6 draw 6.7
+    TIME Get Lines 24.1 draw 6.6
+    STEP read 0.02
+    STEP convolve 3.32
+    STEP bw 0.80
+    STEP space 4.79
+    STEP find lines 60 2.88
+    STEP find lines 32 5.20
+    STEP transform 23.46
+    MAXRSS_KB 42528

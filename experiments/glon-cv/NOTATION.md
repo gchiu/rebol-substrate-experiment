@@ -10,7 +10,7 @@ section 7 lists what is unsettled.
 It has one purpose: loops over the elements of matrices, in integers, written
 once and run either as fast compiled code or as ordinary Glon.
 
-    routine cv/find "first of count pixels equal to value, from pos by step, or -1"
+    routine cv/first "first of count pixels equal to value, from pos by step, or -1"
     [ mat [matrix!] pos step count value ] [
         while [count > 0] [
             if mat/:pos = value [ return pos ]
@@ -38,7 +38,7 @@ statement  = name , ":" , expression                        (* set a variable *)
            | "return" , expression ;
 
 expression = operand , { operator , operand } ;             (* left to right *)
-operator   = "+" | "-" | "*" | "/"
+operator   = "+" | "-" | "*" | "/" | "//"
            | "=" | "<>" | "<" | ">" | "<=" | ">="
            | "and" | "or" ;
 operand    = integer | name | element | call | "(" , expression , ")" ;
@@ -75,7 +75,9 @@ The compiler refuses a file in which:
   no times, so it does not count as setting anything after it);
 - a statement follows a `return` in its block;
 - a call names a routine that is not defined earlier in the file. So there is
-  no recursion.
+  no recursion;
+- a routine for the plain Glon target has a call beside `//`: that target works
+  the left side out twice. Set a variable to it first.
 
 ## 3. Values
 
@@ -97,10 +99,12 @@ whose cells are used as integers. See "Departures" below.
 
 - Operators have no precedence: `h - 1 * w + x` is `((h - 1) * w) + x`, as in
   REBOL.
-- `/` divides and drops the fraction, toward zero: `-7 / 2` is -3. There is no
-  remainder operator (`a - (a / b * b)` gives it) and there are no fractions.
-- A comparison gives 1 or 0. So do `and` and `or`. Both of their sides are
-  always worked out: `(i < n) and (m/:i = 0)` reads `m/:i` even when i is n.
+- `/` divides and drops the fraction, toward zero: `-7 / 2` is -3. `//` is
+  the remainder of that, with the sign of the left side: `-7 // 2` is -1. There are
+  no fractions.
+- A comparison gives 1 or 0. So do `and` and `or`. Both of their sides
+  must be free of errors: `(i < n) and (m/:i = 0)` may read `m/:i` even when i is n.
+  A target may leave out the right side when the left one decides.
 - Operands, arguments and the parts of a store are worked out from left to right.
 - `if`, `either` and `while` take any integer; 0 is false and the rest true.
 - `while` works out its condition before every round.
@@ -117,8 +121,8 @@ the reference the compiled code is compared with.
 
 | | masm word | Glon function (`--plain=NAME`) |
 |---|---|---|
-| speed, per element | 0.05 to 0.11 us | 22 to 44 us |
-| code cells | 93 to 366 a routine, permanent | none (46 once, for `matrix/poke`) |
+| speed, per element | 0.05 to 0.11 us | 22 to 61 us |
+| code cells | 86 to 306 a routine, permanent | none (46 once, for `matrix/poke`) |
 | calls to other routines | refused: a masm word cannot call one | yes |
 | variables, with parameters | 13 | 14, or 15 without an early return |
 | size | 511 tokens, 64 labels, 128 branches | the loader's |
@@ -142,7 +146,7 @@ source mentions it.
 | masm limits: 511 tokens, 64 labels, 128 references | counted; refused above them |
 | Only tagged values on scanned state when memory is allocated | A masm word removes every tag on entry, allocates nothing, calls nothing, and tags its one result last |
 | Scratch D and E belong to the runtime | uses A, B, C, F and M1_S0 to M1_S8 only; the M1 task words use those only inside themselves, and no compiled word yields |
-| 64 cells of data-stack guard | the depth is counted at compile time; the deepest here is 10 |
+| 64 cells of data-stack guard | the depth is counted at compile time; the deepest here is 9 |
 | Results are declared | `ARITY 1`, always one integer |
 | Checked arithmetic is Glon's; raw masm is unchecked (law 6b) | left as each target has it |
 | `s/raw-at` is for validated wrappers only (law 9a) | **departure**: see below |
@@ -157,7 +161,7 @@ notation could be more than an experiment.
    application treats a matrix as text, but nothing prevents one. A real matrix
    type would need its own object kind and code cells.
 2. **A masm routine is an ordinary global word that trusts its arguments.** Glon
-   code that calls `cv/find 5 0 1 10 0` reads other memory. The same routine
+   code that calls `cv/scan 5 0 10 10 1 10 0 0` reads other memory. The same routine
    as a plain Glon function does too, because `s/raw-at` does not check either. Law 9a allows raw
    workers only behind a wrapper that checks. The applications call them with
    matrices they made themselves and are that wrapper in practice, but it is not enforced.

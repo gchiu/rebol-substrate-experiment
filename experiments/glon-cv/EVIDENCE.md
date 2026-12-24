@@ -1,5 +1,9 @@
 # Should the algorithm notation be part of Intent?
 
+The times and code cells below are those of the release
+`glon-cv-experimental-1`, on which the decision was made. Both applications were
+then made faster: `PERFORMANCE.md`.
+
 **Decided on 24 December 2026: no. It stays a separate language that targets
 Glon.** This is the evidence for that decision. The notation is defined in
 `NOTATION.md`. Nothing here is merged. S1, the runtime and the host are

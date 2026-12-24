@@ -1,17 +1,15 @@
-3000 random programs and 7 contour routines, seed 7
-calls equal to the notation executed directly: masm 12018, plain Glon 12018, checked Glon 12018
-forbidden by the notation, reported by checked Glon: 822
+198 random programs and the routines of the applications, seed 2
+calls equal to the notation executed directly: masm 2191, plain Glon 2191, checked Glon 2191
+forbidden by the notation, reported by checked Glon: 81
 0 differences
 
-198 random programs and 15 routines of the applications, seed 1
-calls equal to the notation executed directly: masm 2215, plain Glon 2215, checked Glon 2215
-forbidden by the notation, reported by checked Glon: 57
+198 random programs and the routines of the applications, seed 3
+calls equal to the notation executed directly: masm 2225, plain Glon 2225, checked Glon 2225
+forbidden by the notation, reported by checked Glon: 47
 0 differences
-198 random programs and 15 routines of the applications, seed 2
-calls equal to the notation executed directly: masm 2208, plain Glon 2208, checked Glon 2208
-forbidden by the notation, reported by checked Glon: 64
+
+150 random programs and the routines of the applications, seed 4
+calls equal to the notation executed directly: masm 2042, plain Glon 2042, checked Glon 2042
+forbidden by the notation, reported by checked Glon: 38
 0 differences
-198 random programs and 15 routines of the applications, seed 3
-calls equal to the notation executed directly: masm 2207, plain Glon 2207, checked Glon 2207
-forbidden by the notation, reported by checked Glon: 65
-0 differences
+
