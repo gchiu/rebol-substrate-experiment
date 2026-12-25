@@ -347,7 +347,7 @@ class Session:
         en = english or w.gloss
         s = self._card("introduce", w.chars, en, w.lex_id, w.audio or w.lex_id)
         self._align(s, [(w.chars, w)], w.chars)
-        self._narrate("en:New meaning." if new_meaning else "en:New word.", ("yue:" + w.chars) if w.audio else "",
+        self._narrate("en:Here is a new meaning." if new_meaning else "en:New word.", ("yue:" + w.chars) if w.audio else "",
                       "en:" + spoken + " Say it aloud.")
         self._audio_stat(w.audio, w.chars, w.jyut, en, "word", "new word in this lesson")
         s = self._card("recall", prompt or en, w.chars, en, w.audio or w.lex_id)

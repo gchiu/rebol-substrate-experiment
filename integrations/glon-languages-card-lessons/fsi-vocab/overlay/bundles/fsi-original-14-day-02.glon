@@ -22,7 +22,7 @@ cards: reduce [
   recall "once; one time" "一次" "once; one time" "word-jat1-ci3"
   narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
   introduce "都" "even (with a negative); all; also" "w:cm-124" "word-cm-124"
-  narrate [ "en:New meaning." "yue:都" "en:With a negative, it means: not even. Say it aloud." ]
+  narrate [ "en:Here is a new meaning." "yue:都" "en:With a negative, it means: not even. Say it aloud." ]
   recall "even (with a negative); all; also" "都" "even (with a negative); all; also" "word-cm-124"
   narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
   build [ "一次" "都" "未" "食" "過" ] "一次都未食過。" "I haven't eaten it even once." "w:一次都未食過。"

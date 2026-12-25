@@ -19,12 +19,12 @@ cards: reduce [
   narrate [ "en:New word." "yue:壺" "en:It means a pot, a potful. Say it aloud." ]
   recall "pot; measure word for a potful" "壺" "pot; measure word for a potful" "word-wu2"
   narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
-  introduce "阿四" "A Sei (a servant's name)" "w:阿四" "w:阿四"
-  narrate [ "en:New word." "en:It is a name: A Sei, the servant. Say it aloud." ]
-  recall "A Sei (a servant's name)" "阿四" "A Sei (a servant's name)" "w:阿四"
+  introduce "阿四" "Ah Sei (a servant's name)" "w:阿四" "w:阿四"
+  narrate [ "en:New word." "en:It is a name: Ah Sei, the servant. Say it aloud." ]
+  recall "Ah Sei (a servant's name)" "阿四" "Ah Sei (a servant's name)" "w:阿四"
   narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
-  build [ "阿四" "唔該" "你" "沖" "壺" "茶" "畀" "我" "啦" ] "阿四，唔該你沖壺茶畀我啦。" "A Sei, would you please make me a pot of tea?" "w:阿四，唔該你沖壺茶畀我啦。"
-  narrate [ "en:Build the sentence: A Sei, would you please make me a pot of tea?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "阿四" "唔該" "你" "沖" "壺" "茶" "畀" "我" "啦" ] "阿四，唔該你沖壺茶畀我啦。" "Ah Sei, would you please make me a pot of tea?" "w:阿四，唔該你沖壺茶畀我啦。"
+  narrate [ "en:Build the sentence: Ah Sei, would you please make me a pot of tea?" "en:Tap the words in order to build the sentence, then say it aloud." ]
   build [ "喺" "邊度" "飲" "呀" "太太" ] "喺邊度飲呀，太太？" "Where would you like to drink it, ma'am?" "w:喺邊度飲呀，太太？"
   narrate [ "en:Build the sentence: Where would you like to drink it, ma'am?" "en:Tap the words in order to build the sentence, then say it aloud." ]
   introduce "騎樓" "veranda; balcony" "w:騎樓" "w:騎樓"
@@ -47,17 +47,17 @@ cards: reduce [
   narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
   build [ "好似" "會" "落雨" "噃" ] "好似會落雨噃。" "It looks like it's going to rain." "w:好似會落雨噃。"
   narrate [ "en:Build the sentence: It looks like it's going to rain." "en:Tap the words in order to build the sentence, then say it aloud." ]
-  explain "會 before a verb means 'likely to, will probably': 會落雨 'it's likely to rain'. 太太 is how a servant addresses the mistress of the house. A Sei is a servant's name."
+  explain "會 before a verb means 'likely to, will probably': 會落雨 'it's likely to rain'. 太太 is how a servant addresses the mistress of the house. Ah Sei is a servant's name."
   narrate [ "en:Likely to, before a verb, says what will probably happen: it is likely to rain." "en:Missus is how a servant addresses the mistress of the house." ]
   explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
-  recall "You are Mrs Brown. Ask A Sei to make you a pot of tea." "阿四，唔該你沖壺茶畀我啦。" "A Sei, would you please make me a pot of tea?" "w:阿四，唔該你沖壺茶畀我啦。"
-  narrate [ "en:You are Mrs Brown. Ask A Sei to make you a pot of tea." "en:Say it in Cantonese. Then reveal the answer to check." ]
-  recall "You are A Sei. Ask where she would like to drink it." "喺邊度飲呀，太太？" "Where would you like to drink it, ma'am?" "w:喺邊度飲呀，太太？"
-  narrate [ "en:You are A Sei. Ask where she would like to drink it." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "You are Mrs Brown. Ask the servant to make you a pot of tea." "阿四，唔該你沖壺茶畀我啦。" "Ah Sei, would you please make me a pot of tea?" "w:阿四，唔該你沖壺茶畀我啦。"
+  narrate [ "en:You are Mrs Brown. Ask the servant to make you a pot of tea." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "You are the servant. Ask where she would like to drink it." "喺邊度飲呀，太太？" "Where would you like to drink it, ma'am?" "w:喺邊度飲呀，太太？"
+  narrate [ "en:You are the servant. Ask where she would like to drink it." "en:Say it in Cantonese. Then reveal the answer to check." ]
   recall "As Mrs Brown, say it's cooler on the veranda." "騎樓涼啲，出去騎樓啦。" "It's cooler on the veranda: I'll go out there." "w:騎樓涼啲，出去騎樓啦。"
   narrate [ "en:As Mrs Brown, say it's cooler on the veranda." "en:Say it in Cantonese. Then reveal the answer to check." ]
-  recall "As A Sei, say it looks like rain." "好似會落雨噃。" "It looks like it's going to rain." "w:好似會落雨噃。"
-  narrate [ "en:As A Sei, say it looks like rain." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the servant, say it looks like rain." "好似會落雨噃。" "It looks like it's going to rain." "w:好似會落雨噃。"
+  narrate [ "en:As the servant, say it looks like rain." "en:Say it in Cantonese. Then reveal the answer to check." ]
   character "沖茶" "w:沖茶"
   narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
 ]

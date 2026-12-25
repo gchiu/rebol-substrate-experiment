@@ -33,8 +33,8 @@ cards: reduce [
   narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
   recall "Say there aren't any towels in the bathroom." "沖涼房冇毛巾。" "There aren't any towels in the bathroom." "w:沖涼房冇毛巾。"
   narrate [ "en:Say there aren't any towels in the bathroom." "en:Say it in Cantonese. Then reveal the answer to check." ]
-  recall "They ask A Sei to take some towels into the bathroom." "阿四，唔該你拎啲毛巾入沖涼房啦。" "A Sei, would you please take some towels into the bathroom." "w:阿四，唔該你拎啲毛巾入沖涼房啦。"
-  narrate [ "en:They ask A Sei to take some towels into the bathroom." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "They ask the servant to take some towels into the bathroom." "阿四，唔該你拎啲毛巾入沖涼房啦。" "Ah Sei, would you please take some towels into the bathroom." "w:阿四，唔該你拎啲毛巾入沖涼房啦。"
+  narrate [ "en:They ask the servant to take some towels into the bathroom." "en:Say it in Cantonese. Then reveal the answer to check." ]
   character "落雨" "w:落雨"
   narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
 ]

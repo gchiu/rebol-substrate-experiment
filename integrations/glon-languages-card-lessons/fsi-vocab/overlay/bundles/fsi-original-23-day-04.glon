@@ -14,7 +14,7 @@ cards: reduce [
   recall "soap" "番梘" "soap" "w:番梘"
   narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
   introduce "舊" "measure word for a lump (of soap)" "w:舊" "w:舊"
-  narrate [ "en:New meaning." "en:It is also the measure word for a lump, like a bar of soap. Say it aloud." ]
+  narrate [ "en:Here is a new meaning." "en:It is also the measure word for a lump, like a bar of soap. Say it aloud." ]
   recall "measure word for a lump (of soap)" "舊" "measure word for a lump (of soap)" "w:舊"
   narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
   build [ "唔該" "你" "拎" "多" "條" "毛巾" "同" "一" "舊" "番梘" "嚟" "啦" ] "唔該你拎多條毛巾同一舊番梘嚟啦。" "Would you please bring another towel and a bar of soap." "w:唔該你拎多條毛巾同一舊番梘嚟啦。"

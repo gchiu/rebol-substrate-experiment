@@ -24,7 +24,7 @@ cards: reduce [
   build [ "佢哋" "點解" "唔" "同" "張" "先生" "一齊" "去" "呢" ] "佢哋點解唔同張先生一齊去呢？" "Why didn't they go with Mr Cheung?" "w:佢哋點解唔同張先生一齊去呢？"
   narrate [ "en:Build the sentence: Why didn't they go with Mr Cheung?" "en:Tap the words in order to build the sentence, then say it aloud." ]
   introduce "得" "verb suffix: able to" "w:得" "word-dak1"
-  narrate [ "en:New meaning." "yue:得" "en:After a verb, it means able to. Say it aloud." ]
+  narrate [ "en:Here is a new meaning." "yue:得" "en:After a verb, it means able to. Say it aloud." ]
   recall "verb suffix: able to" "得" "verb suffix: able to" "word-dak1"
   narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
   introduce "唔去得" "be unable to go" "w:唔去得" "w:唔去得"

@@ -2571,7 +2571,7 @@
      "sourceSession": 1,
      "goals": {
       "conversational": [
-       "Say 'A Sei, would you please make me a pot of tea?'",
+       "Say 'Ah Sei, would you please make me a pot of tea?'",
        "Say 'it looks like it's going to rain'."
       ],
       "grammar": [

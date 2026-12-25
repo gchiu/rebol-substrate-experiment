@@ -20,7 +20,7 @@ cards: reduce [
   recall "have lunch" "食晏" "have lunch" "word-sik6-aan3"
   narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
   introduce "要" "going to; intend to (definitely)" "w:要" "word-jiu3"
-  narrate [ "en:New meaning." "yue:要" "en:Before a verb it means going to: she has decided to. Say it aloud." ]
+  narrate [ "en:Here is a new meaning." "yue:要" "en:Before a verb it means going to: she has decided to. Say it aloud." ]
   recall "going to; intend to (definitely)" "要" "going to; intend to (definitely)" "word-jiu3"
   narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
   build [ "佢" "要" "返嚟" "食晏" "嘅" ] "佢要返嚟食晏嘅。" "She's going to come home for lunch." "w:佢要返嚟食晏嘅。"

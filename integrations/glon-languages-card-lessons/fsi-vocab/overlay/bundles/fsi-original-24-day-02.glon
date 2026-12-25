@@ -48,8 +48,8 @@ cards: reduce [
   explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
   recall "As Mrs Brown, say here in the living room, then." "噉，就喺客廳呢度啦。" "Well, here in the living room then." "w:噉，就喺客廳呢度啦。"
   narrate [ "en:As Mrs Brown, say here in the living room, then." "en:Say it in Cantonese. Then reveal the answer to check." ]
-  recall "As A Sei, say you'll put it on this table: all right?" "擺喺呢張枱，好唔好呀？" "I'll put it on this table: is that all right?" "w:擺喺呢張枱，好唔好呀？"
-  narrate [ "en:As A Sei, say you'll put it on this table: all right?" "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the servant, say you'll put it on this table: all right?" "擺喺呢張枱，好唔好呀？" "I'll put it on this table: is that all right?" "w:擺喺呢張枱，好唔好呀？"
+  narrate [ "en:As the servant, say you'll put it on this table: all right?" "en:Say it in Cantonese. Then reveal the answer to check." ]
   recall "As Mrs Brown, say oh, it is raining! Please hurry and close the windows." "呀，真係落雨添噃！唔該你快啲同我去閂咗啲窗先啦。" "Oh-oh, it is raining! Please hurry and close the windows for me." "w:呀，真係落雨添噃！唔該你快啲同我去閂咗啲窗先啦。"
   narrate [ "en:As Mrs Brown, say oh, it is raining! Please hurry and close the windows." "en:Say it in Cantonese. Then reveal the answer to check." ]
   introduce "茶壺" "teapot" "w:茶壺" "word-caa4-wu2"

@@ -16,7 +16,7 @@ cards: reduce [
   listen "賣" "sell" "word-cm-16"
   narrate [ "en:Listen, and work out what it means." "yue:賣" "en:Listen again if you need to. Then reveal the text." ]
   introduce "點" "how" "w:點:how" "word-dim2-how"
-  narrate [ "en:New meaning." "yue:點" "en:It means how. Say it aloud." ]
+  narrate [ "en:Here is a new meaning." "yue:點" "en:It means how. Say it aloud." ]
   recall "how" "點" "how" "word-dim2-how"
   narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
   build [ "啲" "橙" "點" "賣" "呢" ] "啲橙點賣呢？" "What do the oranges sell for?" "w:啲橙點賣呢？"

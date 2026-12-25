@@ -24,7 +24,7 @@ cards: reduce [
   build [ "係" "唔" "係" "呢度" "呀" ] "係唔係呢度呀？" "Is this the place?" "w:係唔係呢度呀？"
   narrate [ "en:Build the sentence: Is this the place?" "en:Tap the words in order to build the sentence, then say it aloud." ]
   introduce "添" "particle: still more; in addition" "w:添" "word-tim1"
-  narrate [ "en:New meaning." "yue:添" "en:At the end it can mean: still more. Say it aloud." ]
+  narrate [ "en:Here is a new meaning." "yue:添" "en:At the end it can mean: still more. Say it aloud." ]
   recall "particle: still more; in addition" "添" "particle: still more; in addition" "word-tim1"
   narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
   build [ "唔" "係" "過啲" "添" ] "唔係，過啲添。" "No, still farther." "w:唔係，過啲添。"

@@ -1,8 +1,8 @@
 lesson-title: "The tea's gone cold"
 lesson-objective: "Say something has become cold, and ask for a replacement or one more."
 cards: reduce [
-  explain "A Sei feels the teapot."
-  narrate [ "en:A Sei feels the teapot." ]
+  explain "The servant feels the teapot."
+  narrate [ "en:The servant feels the teapot." ]
   explain "New words first: listen, repeat, then say each word from its meaning."
   narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
   build [ "啲" "茶" "凍" "咗" "嘞" ] "啲茶凍咗嘞。" "The tea's gotten cold." "w:啲茶凍咗嘞。"
@@ -38,8 +38,8 @@ cards: reduce [
   explain "An adjective + 咗 describes a change: 凍咗 'has gone cold'. Verb + 過 + measure means 'another, to replace it'; verb + 多 + measure, 'one more, in addition'. 嚟 between two verb phrases means 'in order to': 拎布嚟抹."
   narrate [ "en:An adjective, and the suffix for done, describes a change: it has gone cold." "en:A verb, pass, and a measure word, means another, to replace it. A verb, more, and a measure word, means one more." "en:Come, between two verb phrases, means in order to." ]
   explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
-  recall "As A Sei, say the tea's gone cold: let me make you another hot one." "啲茶凍咗嘞。等我同你沖過壺熱嘅啦。" "The tea's gotten cold. Let me make you another hot one." "w:啲茶凍咗嘞。等我同你沖過壺熱嘅啦。"
-  narrate [ "en:As A Sei, say the tea's gone cold: let me make you another hot one." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the servant, say the tea's gone cold: let me make you another hot one." "啲茶凍咗嘞。等我同你沖過壺熱嘅啦。" "The tea's gotten cold. Let me make you another hot one." "w:啲茶凍咗嘞。等我同你沖過壺熱嘅啦。"
+  narrate [ "en:As the servant, say the tea's gone cold: let me make you another hot one." "en:Say it in Cantonese. Then reveal the answer to check." ]
   recall "As Mrs Brown, say thanks." "唔該。" "Thanks." "word-m4-goi1"
   narrate [ "en:As Mrs Brown, say thanks." "en:Say it in Cantonese. Then reveal the answer to check." ]
   recall "Say the tea's all drunk up: please make another potful." "啲茶飲晒嘞，沖多壺嚟啦。" "The tea's all drunk up. Please make an additional potful." "w:啲茶飲晒嘞，沖多壺嚟啦。"

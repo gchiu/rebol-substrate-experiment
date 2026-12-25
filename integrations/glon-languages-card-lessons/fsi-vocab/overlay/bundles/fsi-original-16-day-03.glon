@@ -6,7 +6,7 @@ cards: reduce [
   explain "New words first: listen, repeat, then say each word from its meaning."
   narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
   introduce "嚟" "particle: have been (and come back); that's what I did" "w:嚟" "word-lai4"
-  narrate [ "en:New meaning." "yue:嚟" "en:After a verb phrase it means: have been there, and come back. Say it aloud." ]
+  narrate [ "en:Here is a new meaning." "yue:嚟" "en:After a verb phrase it means: have been there, and come back. Say it aloud." ]
   recall "particle: have been (and come back); that's what I did" "嚟" "particle: have been (and come back); that's what I did" "word-lai4"
   narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
   build [ "你哋" "呢" "琴日" "去" "邊度" "嚟" "呀" ] "你哋呢？琴日去邊度嚟呀？" "How about you two? Where did you go yesterday?" "w:你哋呢？琴日去邊度嚟呀？"

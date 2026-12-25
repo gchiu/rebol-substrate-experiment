@@ -14,7 +14,7 @@ cards: reduce [
   build [ "係" "呀" "今日" "凍" "過" "琴日" "好" "多" ] "係呀。今日凍過琴日好多。" "Sure is. Today is a lot colder than yesterday." "w:係呀。今日凍過琴日好多。"
   narrate [ "en:Build the sentence: Sure is. Today is a lot colder than yesterday." "en:Tap the words in order to build the sentence, then say it aloud." ]
   introduce "至" "most (before an adjective)" "w:至" "word-zi3"
-  narrate [ "en:New meaning." "yue:至" "en:Before an adjective, it means most. Say it aloud." ]
+  narrate [ "en:Here is a new meaning." "yue:至" "en:Before an adjective, it means most. Say it aloud." ]
   recall "most (before an adjective)" "至" "most (before an adjective)" "word-zi3"
   narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
   introduce "時時" "always; all the time" "w:時時" "w:時時"

@@ -34,7 +34,7 @@ cards: reduce [
   build [ "轉" "入去" "啦" ] "轉入去啦。" "Turn in." "w:轉入去啦。"
   narrate [ "en:Build the sentence: Turn in." "en:Tap the words in order to build the sentence, then say it aloud." ]
   introduce "位" "place; space; seat" "w:位" "w:位"
-  narrate [ "en:New meaning." "en:It means a place, a space, or a seat. Say it aloud." ]
+  narrate [ "en:Here is a new meaning." "en:It means a place, a space, or a seat. Say it aloud." ]
   recall "place; space; seat" "位" "place; space; seat" "w:位"
   narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
   introduce "泊車" "park a car" "w:泊車" "w:泊車"

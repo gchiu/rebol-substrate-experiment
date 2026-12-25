@@ -117,7 +117,7 @@ def sessions(c, Session):
     s.explain("A 同 B 一樣 'A is the same as B'; 差唔多 'about the same'. A 冇 B 咁 + adjective 'A is not as … as B'. "
               "A 比 B + adjective 'A is more … than B'. 重 + adjective + 啲 添 'even more'.",
               "A with B the same, means A is the same as B.",
-              "A not have B so damp, means A is not as damp as B.",
+              "Word for word, A does not have B's dampness: A is not as damp as B.",
               "A compared with B, better, means A is better than B.")
     s.listen("同 呢度 差唔多 ， 但係 冇 呢度 咁 濕 。", "About the same as here, but not as damp as here.")
     s.explain(*ROLE)

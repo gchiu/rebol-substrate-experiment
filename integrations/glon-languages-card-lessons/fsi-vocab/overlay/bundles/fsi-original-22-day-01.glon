@@ -6,7 +6,7 @@ cards: reduce [
   explain "New words first: listen, repeat, then say each word from its meaning."
   narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
   introduce "得" "after a verb: in such a way (how it is done)" "w:得" "word-dak1"
-  narrate [ "en:New meaning." "yue:得" "en:After a verb, before an adjective, it tells how it is done. Say it aloud." ]
+  narrate [ "en:Here is a new meaning." "yue:得" "en:After a verb, before an adjective, it tells how it is done. Say it aloud." ]
   recall "after a verb: in such a way (how it is done)" "得" "after a verb: in such a way (how it is done)" "word-dak1"
   narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
   build [ "你" "嘅" "廣東話" "而家" "講" "得" "幾" "好" "噃" ] "你嘅廣東話而家講得幾好噃。" "Say! Your Cantonese is pretty good now." "w:你嘅廣東話而家講得幾好噃。"

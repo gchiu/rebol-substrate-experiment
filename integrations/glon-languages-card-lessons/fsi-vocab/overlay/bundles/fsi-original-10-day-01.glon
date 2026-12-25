@@ -42,7 +42,7 @@ cards: reduce [
   recall "over there; that side" "嗰便" "over there; that side" "w:嗰便"
   narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
   introduce "呢" "there! (pointing something out)" "w:呢:ne1" "w:呢:ne1"
-  narrate [ "en:New meaning." "en:Said while pointing, it means: there! Say it aloud." ]
+  narrate [ "en:Here is a new meaning." "en:Said while pointing, it means: there! Say it aloud." ]
   recall "there! (pointing something out)" "呢" "there! (pointing something out)" "w:呢:ne1"
   narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
   build [ "呢" "喺" "嗰便" ] "呢，喺嗰便。" "There! Over there." "w:呢，喺嗰便。"

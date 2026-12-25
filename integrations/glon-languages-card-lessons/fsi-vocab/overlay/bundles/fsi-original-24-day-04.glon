@@ -1,8 +1,8 @@
 lesson-title: "Be careful!"
 lesson-objective: "Warn someone, react to an accident, and say it could have been worse."
 cards: reduce [
-  explain "A Sei brings the fresh tea."
-  narrate [ "en:A Sei brings the fresh tea." ]
+  explain "The servant brings the fresh tea."
+  narrate [ "en:The servant brings the fresh tea." ]
   explain "New words first: listen, repeat, then say each word from its meaning."
   narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
   introduce "倒瀉" "spill" "w:倒瀉" "w:倒瀉"
@@ -42,8 +42,8 @@ cards: reduce [
   explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
   recall "As Mrs Brown, say be careful, don't spill it!" "小心呀，唔好倒瀉呀！" "Be careful! Don't spill it!" "w:小心呀，唔好倒瀉呀！"
   narrate [ "en:As Mrs Brown, say be careful, don't spill it!" "en:Say it in Cantonese. Then reveal the answer to check." ]
-  recall "As A Sei, say blast, I did spill it!" "弊喇！真係倒瀉咗添！" "Blast! I did spill it!" "w:弊喇！真係倒瀉咗添！"
-  narrate [ "en:As A Sei, say blast, I did spill it!" "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the servant, say blast, I did spill it!" "弊喇！真係倒瀉咗添！" "Blast! I did spill it!" "w:弊喇！真係倒瀉咗添！"
+  narrate [ "en:As the servant, say blast, I did spill it!" "en:Say it in Cantonese. Then reveal the answer to check." ]
   recall "As Mrs Brown, say hurry and get a cloth to wipe it up." "快啲拎塊布嚟抹啦。" "Hurry and get a cloth to wipe it up." "w:快啲拎塊布嚟抹啦。"
   narrate [ "en:As Mrs Brown, say hurry and get a cloth to wipe it up." "en:Say it in Cantonese. Then reveal the answer to check." ]
   recall "Say it's lucky she didn't break the cup." "好彩冇跌爛隻杯啫。" "It's lucky that you didn't break the cup." "w:好彩冇跌爛隻杯啫。"

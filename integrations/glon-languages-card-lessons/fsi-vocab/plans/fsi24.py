@@ -1,6 +1,6 @@
 """FSI Cantonese Basic Course, Volume 2 (1970), Lesson 24: tea on the veranda (Vol. 2 pp. 195-218).
 
-One hot summer afternoon Mrs Brown asks A Sei, her servant, to make tea; it looks like
+One hot summer afternoon Mrs Brown asks Ah Sei, her servant, to make tea; it looks like
 rain, the windows must be closed, the tea goes cold, the cup nearly breaks. The grammar
 is 會 'likely to; will probably' (會落雨), 擺 'put' + place, 快啲 'hurry and …' or
 '… faster', 啦 for friendly advice, 好彩…啫 'luckily…, at least', adjective + 咗 'has
@@ -28,7 +28,7 @@ WORDS = {
     "份": ("fan6", "measure word for a newspaper or document", "classifier"),
     "托盤": ("tok3 pun2", "tray", "noun"),
     "低": ("dai1", "down (after a verb)", "particle"),
-    "阿四": ("aa3 sei3", "A Sei (a servant's name)", "name"),
+    "阿四": ("aa3 sei3", "Ah Sei (a servant's name)", "name"),
     "沖": ("cung1", "make (tea); infuse", "verb"),
     "沖茶": ("cung1 caa4", "make tea", "verb"),
     "壺": ("wu2", "pot; measure word for a potful", "classifier"),
@@ -66,7 +66,7 @@ def sessions(c, Session):
     # ---- Session 1: a pot of tea (BC 1-6) -----------------------------------------------------------------------------------
     s = Session(c, 24, 1, "A pot of tea",
                 "Ask for tea to be made, say where you'll drink it, and say it looks like rain.",
-                ["Say 'A Sei, would you please make me a pot of tea?'", "Say 'it looks like it's going to rain'."],
+                ["Say 'Ah Sei, would you please make me a pot of tea?'", "Say 'it looks like it's going to rain'."],
                 ["會 + verb 'likely to'.", "涼啲 'cooler'."])
     s.explain("FSI Lesson 24. At home one hot summer afternoon, Mrs Brown realises she is thirsty.",
               "Lesson twenty-four. At home one hot summer afternoon, Mrs Brown realises she is thirsty.")
@@ -75,8 +75,8 @@ def sessions(c, Session):
     s.word("沖茶", "It means make tea.")
     s.word("沖", "It means make, of tea.")
     s.word("壺", "It means a pot, a potful.")
-    s.word("阿四", "It is a name: A Sei, the servant.")
-    s.build("阿四 ， 唔該 你 沖 壺 茶 畀 我 啦 。", "A Sei, would you please make me a pot of tea?")
+    s.word("阿四", "It is a name: Ah Sei, the servant.")
+    s.build("阿四 ， 唔該 你 沖 壺 茶 畀 我 啦 。", "Ah Sei, would you please make me a pot of tea?")
     s.build("喺 邊度 飲 呀 ， 太太 ？", "Where would you like to drink it, ma'am?")
     s.word("騎樓", "It means a veranda.")
     s.word("涼", "It means cool.")
@@ -85,16 +85,16 @@ def sessions(c, Session):
     s.word("落雨", "It means rain.")
     s.build("好似 會 落雨 噃 。", "It looks like it's going to rain.")
     s.explain("會 before a verb means 'likely to, will probably': 會落雨 'it's likely to rain'. 太太 is how a servant addresses the "
-              "mistress of the house. A Sei is a servant's name.",
+              "mistress of the house. Ah Sei is a servant's name.",
               "Likely to, before a verb, says what will probably happen: it is likely to rain.",
               "Missus is how a servant addresses the mistress of the house.")
     s.listen("好似 會 落雨 噃 。", "It looks like it's going to rain.")
     s.explain(*ROLE)
-    s.say("You are Mrs Brown. Ask A Sei to make you a pot of tea.", "阿四 ， 唔該 你 沖 壺 茶 畀 我 啦 。",
-          "A Sei, would you please make me a pot of tea?")
-    s.say("You are A Sei. Ask where she would like to drink it.", "喺 邊度 飲 呀 ， 太太 ？", "Where would you like to drink it, ma'am?")
+    s.say("You are Mrs Brown. Ask the servant to make you a pot of tea.", "阿四 ， 唔該 你 沖 壺 茶 畀 我 啦 。",
+          "Ah Sei, would you please make me a pot of tea?")
+    s.say("You are the servant. Ask where she would like to drink it.", "喺 邊度 飲 呀 ， 太太 ？", "Where would you like to drink it, ma'am?")
     s.say("As Mrs Brown, say it's cooler on the veranda.", "騎樓 涼 啲 ， 出去 騎樓 啦 。", "It's cooler on the veranda: I'll go out there.")
-    s.say("As A Sei, say it looks like rain.", "好似 會 落雨 噃 。", "It looks like it's going to rain.")
+    s.say("As the servant, say it looks like rain.", "好似 會 落雨 噃 。", "It looks like it's going to rain.")
     s.character("沖茶")
     out.append(s)
 
@@ -126,7 +126,7 @@ def sessions(c, Session):
     s.listen("唔該 你 快啲 同 我 去 閂 咗 啲 窗 先 啦 。", "Please hurry and close the windows for me.")
     s.explain(*ROLE)
     s.say("As Mrs Brown, say here in the living room, then.", "噉 ， 就 喺 客廳 呢度 啦 。", "Well, here in the living room then.")
-    s.say("As A Sei, say you'll put it on this table: all right?", "擺 喺 呢 張 枱 ， 好 唔 好 呀 ？",
+    s.say("As the servant, say you'll put it on this table: all right?", "擺 喺 呢 張 枱 ， 好 唔 好 呀 ？",
           "I'll put it on this table: is that all right?")
     s.say("As Mrs Brown, say oh, it is raining! Please hurry and close the windows.",
           "呀 ， 真係 落雨 添 噃 ！ 唔該 你 快啲 同 我 去 閂 咗 啲 窗 先 啦 。",
@@ -142,7 +142,7 @@ def sessions(c, Session):
                 "Say something has become cold, and ask for a replacement or one more.",
                 ["Say 'the tea's gotten cold: let me make you another hot one'.", "Say 'the tea's all drunk up: please make another potful'."],
                 ["Adjective + 咗 'has become'.", "Verb + 過 + measure 'a replacement'; verb + 多 + measure 'one more'."])
-    s.explain("A Sei feels the teapot.", "A Sei feels the teapot.")
+    s.explain("The servant feels the teapot.", "The servant feels the teapot.")
     s.explain(*WORDS_FIRST)
     s.build("啲 茶 凍 咗 嘞 。", "The tea's gotten cold.")
     s.word("沖過", "It means make another, as a replacement.")
@@ -163,7 +163,7 @@ def sessions(c, Session):
               "Come, between two verb phrases, means in order to.")
     s.listen("等 我 同 你 沖過 壺 熱 嘅 啦 。", "Let me make you another hot one.")
     s.explain(*ROLE)
-    s.say("As A Sei, say the tea's gone cold: let me make you another hot one.", "啲 茶 凍 咗 嘞 。 等 我 同 你 沖過 壺 熱 嘅 啦 。",
+    s.say("As the servant, say the tea's gone cold: let me make you another hot one.", "啲 茶 凍 咗 嘞 。 等 我 同 你 沖過 壺 熱 嘅 啦 。",
           "The tea's gotten cold. Let me make you another hot one.")
     s.say("As Mrs Brown, say thanks.", "唔該 。", "Thanks.")
     s.say("Say the tea's all drunk up: please make another potful.", "啲 茶 飲 晒 嘞 ， 沖 多 壺 嚟 啦 。",
@@ -178,7 +178,7 @@ def sessions(c, Session):
                 "Warn someone, react to an accident, and say it could have been worse.",
                 ["Say 'be careful! Don't spill it!' and 'blast! I did spill it!'", "Say 'it's lucky you didn't break the cup'."],
                 ["小心呀，唔好… 'be careful, don't…'.", "好彩…啫 'luckily, at least…'; result compounds 跌爛, 倒瀉."])
-    s.explain("A Sei brings the fresh tea.", "A Sei brings the fresh tea.")
+    s.explain("The servant brings the fresh tea.", "The servant brings the fresh tea.")
     s.explain(*WORDS_FIRST)
     s.word("倒瀉", "It means spill.")
     s.build("小心 呀 ， 唔好 倒瀉 呀 ！", "Be careful! Don't spill it!")
@@ -199,7 +199,7 @@ def sessions(c, Session):
     s.listen("好彩 冇 跌爛 隻 杯 啫 。", "It's lucky that you didn't break the cup.")
     s.explain(*ROLE)
     s.say("As Mrs Brown, say be careful, don't spill it!", "小心 呀 ， 唔好 倒瀉 呀 ！", "Be careful! Don't spill it!")
-    s.say("As A Sei, say blast, I did spill it!", "弊喇 ！ 真係 倒瀉 咗 添 ！", "Blast! I did spill it!")
+    s.say("As the servant, say blast, I did spill it!", "弊喇 ！ 真係 倒瀉 咗 添 ！", "Blast! I did spill it!")
     s.say("As Mrs Brown, say hurry and get a cloth to wipe it up.", "快啲 拎 塊 布 嚟 抹 啦 。", "Hurry and get a cloth to wipe it up.")
     s.say("Say it's lucky she didn't break the cup.", "好彩 冇 跌爛 隻 杯 啫 。", "It's lucky that you didn't break the cup.")
     s.say("Say be careful, don't break the dishes.", "小心 呀 ， 唔好 跌爛 啲 碟 呀 ！", "Be careful not to break the dishes!")
@@ -289,8 +289,8 @@ def sessions(c, Session):
     s.say("They say just a water glass, that's all.", "跌爛 咗 隻 玻璃 杯 啫 。", "Just a water glass, that's all.")
     s.word("沖涼房", "It means the bathroom.")
     s.say("Say there aren't any towels in the bathroom.", "沖涼房 冇 毛巾 。", "There aren't any towels in the bathroom.")
-    s.say("They ask A Sei to take some towels into the bathroom.", "阿四 ， 唔該 你 拎 啲 毛巾 入 沖涼房 啦 。",
-          "A Sei, would you please take some towels into the bathroom.")
+    s.say("They ask the servant to take some towels into the bathroom.", "阿四 ， 唔該 你 拎 啲 毛巾 入 沖涼房 啦 。",
+          "Ah Sei, would you please take some towels into the bathroom.")
     s.character("落雨")
     out.append(s)
     return out

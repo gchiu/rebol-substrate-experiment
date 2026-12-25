@@ -14,7 +14,7 @@ cards: reduce [
   build [ "呀" "有" "架" "車" "嚟" "嘞" ] "呀，有架車嚟嘞。" "Oh, there's a bus coming." "w:呀，有架車嚟嘞。"
   narrate [ "en:Build the sentence: Oh, there's a bus coming." "en:Tap the words in order to build the sentence, then say it aloud." ]
   introduce "號" "number (of a bus, a house)" "w:號" "word-hou6"
-  narrate [ "en:New meaning." "yue:號" "en:It means number: of a bus, or a house. Say it aloud." ]
+  narrate [ "en:Here is a new meaning." "yue:號" "en:It means number: of a bus, or a house. Say it aloud." ]
   recall "number (of a bus, a house)" "號" "number (of a bus, a house)" "word-hou6"
   narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
   build [ "係" "唔" "係" "八" "號" "呀" ] "係唔係八號呀？" "Is it a Number 8?" "w:係唔係八號呀？"
