@@ -3,7 +3,7 @@ Templates.lean - the code that glon-to-masm writes for each operation does what 
 
 An operation is a few instructions over the data stack and the cells SCRATCH_A, _B, _D and _E.  `run` says what they do; the
 arithmetic is that of the pinned model of frozen S1 with results that wrap (`Aot.arith`, ../../s1-aot/lean).  prove.sh compares
-the text of each list below, printed by CheckTemplates.lean, with what the compiler and support.glon have.
+the text of each list below, printed by ShowTemplates.lean, with what the compiler and support.glon have.
 
 Not proved here: that S1 running the cells is `run` (that masm puts these instructions there, that SP, RP and the scratch cells
 are not each other), calls, variables, loops, `return`, linking, and that the evaluator follows the rules (`Rule` below).
