@@ -196,6 +196,7 @@ def main():
         w('#ifdef S1_AOT_TABLES')
         w('#define S1_AOT_ID "%s"' % h.hexdigest()[:16])
         w('enum { CODE_END = %d, EVALUATOR_END = %d, BLOCKS = %d, IMAGES = %d };' % (top, base, len(blocks), len(images) if base else 0))
+        if any(not -2 ** 31 <= x < 2 ** 31 for b in blocks for x in b.cells): w('_Static_assert(sizeof(cell) == 8, "these numbers need cells of 64 bits");')
         w('static const struct { const char *name; int end; } image[] = { %s };' % ', '.join('{"%s", %d}' % (n, e) for n, _, e in images[:32]))
         w('static const struct s1_block block[BLOCKS + 1] = { {0, 0, 0, 0},')
         for b in blocks:

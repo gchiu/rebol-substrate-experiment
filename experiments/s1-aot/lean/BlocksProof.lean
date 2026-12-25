@@ -733,7 +733,7 @@ theorem neg_ok (h : At CE sp s0 g s l 6) (ha : s.rd (g.ip + 1) = 5) (h2 : c.inMe
   · apply wstep_next; rw [e1, hf]; simp only [hs']
   · rw [wstep_over (x := none) (by rw [e1, hf])]
     unfold wrapStep
-    simp only [h.ip, h.op, ha, ne_eq, not_true, show ¬((5 : Int) = 0) by decide, show ¬((5 : Int) = 1) by decide, show ¬((5 : Int) = 2) by decide,
+    simp only [h.ip, h.op, ha, ne_eq, not_true, show ¬((6 : Int) = 2) by decide, show ¬((5 : Int) = 0) by decide, show ¬((5 : Int) = 1) by decide, show ¬((5 : Int) = 2) by decide,
       show ¬((5 : Int) = 3) by decide, if_false, if_true, q1, bind, Except.bind, ← v1, hs', pure, Except.pure]
 
 theorem host_ok {arg : Int} (h : At CE sp s0 g s l 6) (ha : s.rd (g.ip + 1) = arg) (h2 : c.inMem (g.ip + 1))

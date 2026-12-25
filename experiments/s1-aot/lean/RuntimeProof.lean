@@ -1,7 +1,7 @@
 /-
 RuntimeProof.lean - the runtime of Runtime.lean is right: whatever blocks there are, and whatever a
 program does to its own code, s1_run does what frozen S1 does.  The statements are at the end:
-`s1_run_correct`, `s1_run_complete` and `later_run`.
+`s1_run_correct` and `s1_run_complete`.
 -/
 import Runtime
 import BlocksProof
@@ -560,6 +560,9 @@ theorem wrapStep_inv {s s' : Mem c} (ho : after (wrapStep s) = some s') {x : Int
   have hsp : ((s.wr 0 (s.rd 0 + 1)).wr 0 (s.rd 0 + 2)).rd 1 = s.rd 1 := by rw [wr_ne _ _ (by decide), wr_ne _ _ (by decide)]
   have hx : ((s.wr 0 (s.rd 0 + 1)).wr 0 (s.rd 0 + 2)).rd x = s.rd x := by rw [wr_ne _ _ (by omega), wr_ne _ _ (by omega)]
   unfold wrapStep at ho; simp only at ho
+  by_cases h2 : s.rd (s.rd 0) = 2
+  · rw [if_pos h2] at ho; cases ho; rw [wr_ne _ _ (by omega), wr_ne _ _ (by omega)]
+  rw [if_neg h2] at ho
   generalize (s.wr 0 (s.rd 0 + 1)).wr 0 (s.rd 0 + 2) = s1 at *
   have two {f : Int → Int → Except Fault Int} {o : Outcome c} (h : (fun s => Outcome.next s none) <$> binop s1 f = .ok o)
       (ho : after o = some s') : s'.rd x = s.rd x := by
@@ -1034,6 +1037,10 @@ theorem frozen_done {n k : Nat} {s : Mem c} {o : Outcome c} {tr : List Event} (h
       simp only [ih (s := s1) (o := (frozen n s1).1) (tr := (frozen n s1).2) rfl hne]
     | halt s1 => rw [e] at h; exact h
     | fault f x => rw [e] at h; exact h
+
+/-- The first call in C looks at everything instead of comparing: the same as comparing with a table just made. -/
+theorem first_begin (bl : List Blk) (CE : Int) (m : Int → Int) : begin_ bl CE m (look bl m) = look bl m := by
+  unfold begin_; split <;> rfl
 
 theorem fresh_table (bl : List Blk) (m : Int → Int) : Table bl (look bl m) := (look_ok bl m).1
 

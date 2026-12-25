@@ -5,3 +5,4 @@ tree       research/formal-verification
 model      research/formal-verification/lean/S1/Model.lean b7281327406eeb1c8e471e12add6dbe28d8104c0
 toolchain  leanprover/lean4:v4.33.1
 frozen     s1-frozen-v1 f90496c26dc45c7a387d8fc8639cd2781507d3d2
+linux-x86  of lean-4.33.1-linux.tar.zst, SHA-256 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235

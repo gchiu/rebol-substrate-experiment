@@ -35,6 +35,7 @@ struct s1_block { int at, cells, was; unsigned images; };
 #undef S1_AOT_TABLES
 
 /* prove-blocks.sh checks that no block asks for more than 4,096 cells of stack */
+_Static_assert(CODE_BASE == 256 && BLOCKS <= 65535, "FORMAL.md, and the 16 bits of native[] and covered[]");
 _Static_assert(CODE_END >= CODE_BASE && CODE_END + 4096 <= MEM_CELLS, "no room for a stack above the code");
 
 static unsigned short native[CODE_END];         /* the live block that starts here, or 0 */

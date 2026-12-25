@@ -154,12 +154,13 @@ def interp (CE ip sp : Int) (m : Mem c) : I c :=
 `link n a`: whether block `n` goes on to `a` with `GO(k, a)`, and which `k`; if not, with `GO_ANY(a)`.
 Whatever translate.py wrote there is right, so this is left open. -/
 def turn (bl : List Blk) (CE : Int) (link : Nat → Int → Option Nat) (r : RS c) : Turn c :=
-  let slow := careful bl CE r.ip r.sp r.m r.t
-  let next : Turn c := match interp CE r.ip r.sp r.m with
-    | .slow => slow
+  -- `(_ : Unit)`: worked out only where it is asked for
+  let slow (_ : Unit) := careful bl CE r.ip r.sp r.m r.t
+  let next (_ : Unit) : Turn c := match interp CE r.ip r.sp r.m with
+    | .slow => slow ()
     | .halt => .stop (.halt ((r.m.wr 0 (r.ip + 1)).wr 1 r.sp)) r.t
     | .on mode ip sp m => .go ⟨mode, ip, sp, m, r.t⟩ none
-  let entered := if ¬ (Clear c r.ip ∧ Stacked c CE r.sp) then slow else next      -- enter_synced
+  let entered (_ : Unit) := if ¬ (Clear c r.ip ∧ Stacked c CE r.sp) then slow () else next ()      -- enter_synced
   let run (n : Nat) : Turn c := match bl[n - 1]? with
     | none => .stop (.fault .unsequenced none) r.t                                -- no such label: `turn_ok`
     | some b =>
@@ -167,12 +168,12 @@ def turn (bl : List Blk) (CE : Int) (link : Nat → Int → Option Nat) (r : RS 
       if x.halted then .stop (.halt x.state) r.t
       else if x.slow then careful bl CE x.ip x.sp x.m r.t
       else .go ⟨match link n x.ip with | some k => .go k | none => .jump, x.ip, x.sp, x.m, r.t⟩ none
-  let jump := if (0 ≤ r.ip ∧ r.ip < CE) ∧ r.t.native r.ip ≠ 0 then run (r.t.native r.ip) else entered
+  let jump (_ : Unit) := if (0 ≤ r.ip ∧ r.ip < CE) ∧ r.t.native r.ip ≠ 0 then run (r.t.native r.ip) else entered ()
   match r.mode with
-  | .next => next
-  | .enter => if ¬ (Clear c r.ip ∧ Stacked c CE r.sp) then slow else jump
-  | .jump => jump
-  | .go n => if n ≠ 0 ∧ r.t.native r.ip = n then run n else entered
+  | .next => next ()
+  | .enter => if ¬ (Clear c r.ip ∧ Stacked c CE r.sp) then slow () else jump ()
+  | .jump => jump ()
+  | .go n => if n ≠ 0 ∧ r.t.native r.ip = n then run n else entered ()
 
 /-- `s1_run(start)`, on a machine whose M is `m` and whose tables are `t`. -/
 def begin (bl : List Blk) (CE start : Int) (m : Mem c) (t : Tab) : RS c :=

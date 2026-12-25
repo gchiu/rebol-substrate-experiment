@@ -1,0 +1,68 @@
+# The AOT backend for S1 (experiments/s1-aot): Lean 4 proofs, and that the generated code and s1_aot.c are what was
+# proved.  Everything it runs is in experiments/s1-aot/ci.sh and can be run by hand.
+#
+# Independent of the other workflows; publishes nothing.  Lean and the model are pinned in
+# experiments/s1-aot/MODEL-PIN, by hash.
+name: Glon AOT proofs
+
+on:
+  push:
+    branches: [experiment/s1-aot]
+  pull_request:
+    paths:
+      - 'experiments/s1-aot/**'
+      - 'experiments/s1-fast/**'
+      - 's1.[ch]'
+      - 'r0_s1*'
+      - '.github/workflows/glon-aot-verify.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: glon-aot-verify-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  S1_FROZEN: f90496c26dc45c7a387d8fc8639cd2781507d3d2
+
+jobs:
+  verify:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: proofs and generated code, run: proof }
+          - { name: random programs, run: tests }
+          - { name: mistakes and stale translations are noticed, run: changes }
+          - { name: 'real programs: fib, traffic', run: apps, recipes: recipes/fib.aot recipes/traffic.aot }
+          - { name: 'real programs: LaTeX, DEFLATE', run: apps, recipes: recipes/glon.aot }
+          - { name: 'real programs: JSON', run: apps, recipes: recipes/json.aot }
+          - { name: 'real programs: Patrol, Kaka', run: apps, recipes: recipes/patrol.aot recipes/kaka.aot }
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Fetch the frozen tag and the branch with the model
+        run: |
+          git fetch origin '+refs/tags/s1-frozen-v1:refs/tags/s1-frozen-v1'
+          test "$(git rev-parse 's1-frozen-v1^{commit}')" = "$S1_FROZEN"
+          git fetch origin research/glon-formal-verification
+
+      - name: 32-bit C library
+        if: matrix.run == 'tests'
+        run: sudo apt-get update && sudo apt-get install -y gcc-multilib
+
+      - name: Lean
+        if: matrix.run != 'changes'
+        run: experiments/s1-aot/lean-install.sh "$RUNNER_TEMP/lean" >> "$GITHUB_PATH"
+
+      - name: ${{ matrix.name }}
+        run: experiments/s1-aot/ci.sh ${{ matrix.run }} "$RUNNER_TEMP/work" ${{ matrix.recipes }}

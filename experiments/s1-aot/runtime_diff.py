@@ -2,12 +2,13 @@
 """runtime_diff.py WORK SEED COUNT [FLAGS...] -- is lean/Runtime.lean what s1_aot.c does?
 
 RuntimeProof.lean proves the rules of Runtime.lean right.  This compares them with the C text, turn
-by turn, on COUNT random programs of each of diff_driver's two kinds: where s1_run is, IP, SP, which
-blocks are live and what covers each cell, and at the end all of M.  A copy of s1_aot.c is made to say
-these things; no line of it is changed otherwise.  Each program runs twice in a row, then once
+by turn, on COUNT random programs of each of diff_driver's two kinds: where s1_run is, IP and SP; after every
+frozen turn which blocks are live and how many cover each cell; at the end all of M and what was
+printed.  A copy of s1_aot.c is made to say these things (said.py).  Each program runs twice in a row, then once
 with its stack at the end of the code, give or take 3 cells; the tables stay from one run to the next.  WORK is a directory made by lean-setup.sh, in which
 prove-blocks.sh has run."""
 import collections, concurrent.futures as cf, os, re, shlex, subprocess, sys
+import said
 H = os.path.dirname(os.path.abspath(__file__)); R = os.path.abspath(H + '/../..')
 W, seed, count = os.path.abspath(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3])
 flags = sys.argv[4:] or ['-O1']; BATCH = 16
@@ -15,33 +16,19 @@ cc = [*shlex.split(os.environ.get('CC', 'cc')), '-std=gnu17', '-fwrapv', '-w', '
 width = 32 if '-m32' in cc + flags else 64
 T = '%s/run-runtime-%d' % (W, width); L = W + '/research/formal-verification/lean'; os.makedirs(T, exist_ok=True)
 
-SAY = r'''
-#include <stdint.h>
-#include <stdlib.h>
-static FILE *say; static int quiet, runs;
-static uint64_t mix(uint64_t h, cell v) { return h * 1099511628211u + (uint64_t)(int64_t)v; }
-static uint64_t tables(void) { uint64_t h = 0; for (int i = 0; i < CODE_END; i++) h = mix(mix(h, native[i]), covered[i]); return h; }
-#define SAID(...) do { if (quiet) quiet = 0; else fprintf(say, __VA_ARGS__); } while (0)
-'''
-# what is said, and where: each text is in s1_aot.c exactly so many times
-PLACES = [
-    (1, '/* One frozen turn from', SAY + '/* One frozen turn from'),
-    (1, 'while (!CLEAR(IP)', r'while (({ SAID("E %lld %lld %llu\n", (long long)IP, (long long)SP, (unsigned long long)tables()); 0; }) || !CLEAR(IP)'),
-    (3, 'goto jump;', r'do { SAID("J %lld %lld\n", (long long)ip, (long long)sp); goto jump; } while (0);'),
-    (1, 'do { if (native[a] == (n))', r'do { SAID("G %d %lld %lld\n", n, (long long)(a), (long long)sp); if (native[a] == (n))'),
-    (1, '#define NEXT do { cell op_;', r'#define NEXT do { SAID("N %lld %lld\n", (long long)ip, (long long)sp); cell op_;'),
-    (1, '#define NEXT goto next', r'#define NEXT do { SAID("N %lld %lld\n", (long long)ip, (long long)sp); goto next; } while (0)'),
-    (1, 'enter_synced:\n', 'enter_synced:\n    quiet = 1;\n'),       # the turn has been told of
-    (1, 'void s1_run(cell start) {', 'static void quiet_run(cell start) {'),
-]
-END = r'''
-void s1_run(cell start) {
+SAID = r'''
+static FILE *say; static int runs;
+static void said(char at, int n, cell ip, cell sp) {
+    if (at == 'G') fprintf(say, "G %d %lld %lld\n", n, (long long)ip, (long long)sp);
+    else if (at == 'E') fprintf(say, "E %lld %lld %llu\n", (long long)ip, (long long)sp, (unsigned long long)tables());
+    else fprintf(say, "%c %lld %lld\n", at, (long long)ip, (long long)sp);
+}
+static void begins(cell start) {
     if (!say) say = fopen(getenv("SAY_TO"), "w");
     fprintf(say, "P %d\n", runs++);
-    quiet_run(start);
-    uint64_t h = 0;
-    for (int i = 0; i < MEM_CELLS; i++) h = mix(h, M[i]);
-    fprintf(say, "X %lld %lld %llu %llu\n", (long long)IP, (long long)SP, (unsigned long long)tables(), (unsigned long long)h);
+}
+static void ends(void) {
+    fprintf(say, "X %lld %lld %llu %llu\n", (long long)IP, (long long)SP, (unsigned long long)tables(), (unsigned long long)memory());
 }
 '''
 
@@ -53,12 +40,7 @@ def sh(*a, stdin=None, out=None, env=None, cwd=None):
     return p.stdout
 
 
-text = open(H + '/s1_aot.c').read()
-for n, old, new in PLACES:
-    if text.count(old) != n: sys.exit('s1_aot.c has %r %d times, not %d' % (old, text.count(old), n))
-    text = text.replace(old, new)
-text = text.replace('"../s1-fast/s1_fast.c"', '"%s/../s1-fast/s1_fast.c"' % H) + END
-open(T + '/said.c', 'w').write(text)
+open(T + '/said.c', 'w').write(said.text(SAID))
 sh(*cc, '-O1', H + '/diff_driver.c', H + '/../s1-fast/s1_fast.c', '-o', T + '/make')
 sh(*cc, '-O2', '-c', H + '/run_images.c', '-o', T + '/run.o')
 
@@ -96,13 +78,16 @@ def one(job):
     open(b + '.img', 'w').write(''.join(images))
     sh(*cc, *flags, '-DS1_AOT_BLOCKS="%s.h"' % b, T + '/said.c', T + '/run.o', '-o', b + '.x')
     sh(b + '.x', b + '.res', stdin=b + '.img', env={'SAY_TO': b + '.c.txt'})
-    sh('lean', '--run', H + '/lean/TraceRuntime.lean', '65536', str(width), b + '.h', stdin=b + '.img', out=b + '.lean.txt', cwd=L,
+    sh('lean', '--run', H + '/lean/TraceRuntime.lean', '65536', str(width), str(width), b + '.h', stdin=b + '.img', out=b + '.lean.txt', cwd=L,
        env={'LEAN_PATH': '%s/blocks:%s/.lake/build/lib/lean' % (W, L)})
+    # what was printed: `O` standard output, `X` the dumps, without s1.c's two messages, which the model leaves out
+    res = [(l[2:], '\n'.join(d for d in bytes.fromhex(x[2:]).decode().split('\n') if d[:4] != 's1: ')) for l, x in re.findall(r'^(O .*)\n(X .*)$', open(b + '.res').read(), re.M)]
     split = lambda t: [x.splitlines()[1:] for x in ('\n' + t).split('\nP ')[1:]]
     x, y = split(open(b + '.c.txt').read()), split(open(b + '.lean.txt').read())
     if len(x) != len(images) or len(y) != len(x): sys.exit(b + ': runs are missing')
     bad = []
-    for n, (p, q) in enumerate(zip(x, y)):
+    for n, (p, q, (o, e)) in enumerate(zip(x, y, res)):
+        p += ['O ' + o, 'D ' + e.encode().hex()]
         if p != q:
             k = next((k for k, (u, v) in enumerate(zip(p, q)) if u != v), min(len(p), len(q)))
             bad.append('%s run %d turn %d: C %s, Lean %s' % (b, n, k, p[k:k + 1], q[k:k + 1]))

@@ -1,0 +1,20 @@
+# ./runtime_apps.py WORK OUT 32 20000: places drawn at random in real programs, followed in Lean
+glon.aot: translation 462d109905328aae: 14425 cells of code, 1006 blocks, evaluator, latex, deflate
+  latex    all blocks     of 2494544 turns (42 at enter, 0 in the interpreter, 6 calls of s1_run) followed 210435 from 15 places: enter 42, jump 13609, GO 196784, interpreter 0; 5 returns, 545 targets; 0 DIFFERENT
+  deflate  all blocks     of 6533912 turns (39 at enter, 0 in the interpreter, 7 calls of s1_run) followed 207755 from 16 places: enter 33, jump 14992, GO 192730, interpreter 0; 6 returns, 628 targets; 0 DIFFERENT
+  latex    evaluator only of 2793619 turns (42 at enter, 317552 in the interpreter, 6 calls of s1_run) followed 334856 from 22 places: enter 42, jump 19730, GO 272847, interpreter 42237; 6 returns, 624 targets; 0 DIFFERENT
+  deflate  evaluator only of 6873015 turns (39 at enter, 359145 in the interpreter, 7 calls of s1_run) followed 328233 from 22 places: enter 33, jump 21252, GO 262442, interpreter 44506; 6 returns, 556 targets; 0 DIFFERENT
+patrol.aot: translation 5975a282b4cee3da: 13931 cells of code, 979 blocks, evaluator, patrol
+  patrol   all blocks     of 425741489 turns (2005 at enter, 0 in the interpreter, 2005 calls of s1_run) followed 481995 from 25 places: enter 17, jump 31006, GO 450972, interpreter 0; 1 returns, 492 targets; 0 DIFFERENT
+  patrol   evaluator only of 552936574 turns (2005 at enter, 134877139 in the interpreter, 2005 calls of s1_run) followed 624332 from 33 places: enter 17, jump 36837, GO 462811, interpreter 124667; 2 returns, 415 targets; 0 DIFFERENT
+kaka.aot: translation 1caa3acdbf79c78d: 14634 cells of code, 1017 blocks, evaluator, kaka
+  kaka     all blocks     of 131991778 turns (210 at enter, 0 in the interpreter, 210 calls of s1_run) followed 471340 from 25 places: enter 17, jump 29060, GO 442263, interpreter 0; 2 returns, 491 targets; 0 DIFFERENT
+  kaka     evaluator only of 148000510 turns (210 at enter, 16856458 in the interpreter, 210 calls of s1_run) followed 601779 from 33 places: enter 17, jump 36408, GO 494150, interpreter 71204; 4 returns, 514 targets; 0 DIFFERENT
+json.aot: translation 911dad14b21e360d: 15572 cells of code, 1091 blocks, evaluator, json
+  json     all blocks     of 136966965 turns (315 at enter, 0 in the interpreter, 7 calls of s1_run) followed 306524 from 20 places: enter 134, jump 23849, GO 282541, interpreter 0; 5 returns, 537 targets; 0 DIFFERENT
+  json     evaluator only of 222660896 turns (315 at enter, 91671549 in the interpreter, 7 calls of s1_run) followed 466492 from 27 places: enter 135, jump 31206, GO 293643, interpreter 141508; 4 returns, 485 targets; 0 DIFFERENT
+traffic.aot: translation 3b086376605f290c: 13783 cells of code, 968 blocks, evaluator, traffic
+  traffic  all blocks     of 144153353 turns (15 at enter, 0 in the interpreter, 15 calls of s1_run) followed 400000 from 20 places: enter 12, jump 19464, GO 380524, interpreter 0; 0 returns, 369 targets; 0 DIFFERENT
+  traffic  evaluator only of 144900565 turns (15 at enter, 771397 in the interpreter, 15 calls of s1_run) followed 540000 from 27 places: enter 11, jump 25287, GO 504908, interpreter 9794; 0 returns, 355 targets; 0 DIFFERENT
+fib.aot: translation 9f67fd5b48d20b88: 13000 cells of code, 930 blocks, evaluator, fib
+  fib      all blocks     of 1056219752 turns (20 at enter, 0 in the interpreter, 20 calls of s1_run) followed 400000 from 20 places: enter 12, jump 29374, GO 370614, interpreter 0; 0 returns, 257 targets; 0 DIFFERENT

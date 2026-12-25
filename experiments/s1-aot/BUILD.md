@@ -14,26 +14,26 @@ this commit's sources, on 64-bit Linux:
 
 | Recipe | Translation | Blocks |
 |---|---|---|
-| `fib.aot` | `22c800fa8f0066d2` | 930 |
-| `traffic.aot` | `200ab3d12ac2ef95` | 968 |
-| `glon.aot` | `abd467ca6b7e3987` | 1006 |
-| `json.aot` | `94cf35ebdfb847ee` | 1091 |
-| `patrol.aot` | `c69a6522e49d4bc4` | 979 |
-| `kaka.aot` | `8cae9b7f75d97342` | 1017 |
+| `fib.aot` | `9f67fd5b48d20b88` | 930 |
+| `traffic.aot` | `3b086376605f290c` | 968 |
+| `glon.aot` | `462d109905328aae` | 1006 |
+| `json.aot` | `911dad14b21e360d` | 1091 |
+| `patrol.aot` | `5975a282b4cee3da` | 979 |
+| `kaka.aot` | `1caa3acdbf79c78d` | 1017 |
 
 `check-stale.py` builds in two directories and wants the same translation and the same program, byte for
 byte. Another C compiler gives another program from the same `blocks.h`.
 
 ## The proof
 
-Install Lean 4.33.1 (its `lean` and `lake` in the PATH) and get the branch with the model:
+`./lean-install.sh DIR` gets the pinned Lean 4.33.1 and says what to put in the PATH. Then get the branch with the model:
 
     git fetch origin research/glon-formal-verification
     ./lean-setup.sh WORK                         # refuses any model but the one in MODEL-PIN
     ./prove-blocks.sh WORK OUT/blocks.h          # checks the proof, then the file
 
-Expected: `depends on axioms: [propext, Classical.choice, Quot.sound]` for `block_correct`, `s1_run_correct` and
-`s1_run_complete`, and `all as proved` for
+Expected: `depends on axioms: [propext, Classical.choice, Quot.sound]` for `block_correct`, `block_inside`,
+`s1_run_correct` and `s1_run_complete`, and `all as proved` for
 each file. `results/proof.txt` has the output for the evaluator in every profile and for every recipe.
 
 ## The tests
@@ -43,13 +43,17 @@ each file. `results/proof.txt` has the output for the evaluator in every profile
     ./check-mistakes.py
     ./check-stale.py
     ./runtime_diff.py WORK 1000 700              # the proved rules against s1_aot.c; after prove-blocks.sh
+    ./runtime_apps.py WORK OUT 16 10000          # the same inside real programs
     ./check-rules.py WORK                        # wrong rules must have no proof
+    ./check-header.py WORK EV/default.h          # changed files must be refused; EV as below
     ./lean_diff.py WORK 48 600 32 -O1            # against the model; also 64, windows, or a profile's name
 
 For `windows`, `WINCC` names a compiler for x86_64 Windows and `WINE` what runs its programs.
 
 The regression suite with native code: `./evaluators.sh EV`, then with `S1_AOT_BLOCKS=EV` in the environment and `cc-aot`
 standing in for `cc` in the PATH (`S1_AOT_CC` names the real one), `bash scripts/ci/native-suite.sh`.
+
+`./ci.sh proof|tests|changes|apps WORK` runs all of this as the workflow `glon-aot-verify.yml` does.
 
 ## The timings
 

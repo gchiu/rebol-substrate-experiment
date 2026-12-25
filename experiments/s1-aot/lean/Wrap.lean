@@ -1,6 +1,6 @@
 /-
-Wrap.lean - the pinned model of frozen S1 with the one thing that -fwrapv adds to C: + - * NEG and
-ALLOC whose result does not fit a cell wrap round.  Glon and every backend are built with that
+Wrap.lean - the pinned model of frozen S1 with the one thing that -fwrapv adds to C: + - * NEG,
+ALLOC and the SP++ of DROP wrap round where the result does not fit a cell.  Glon and every backend are built with that
 flag.  The model stops there with `overflow`.  Everywhere else `wstep` is the model's `step`.
 -/
 import S1.Model
@@ -11,7 +11,7 @@ variable {c : Cfg}
 /-- Two's complement, `w` bits. -/
 def wrap (c : Cfg) (v : Int) : Int := Int.bmod v (2 ^ c.w)
 
-/-- The HOST instruction at IP, with results that wrap.  The smallest cell divided by -1 still
+/-- The instruction at IP, with results that wrap.  The smallest cell divided by -1 still
 has no meaning: the processor traps.  (Another quotient fits if its operands do.) -/
 def wrapStep (s : Mem c) : Outcome c :=
   let ip := s.rd 0
@@ -34,7 +34,8 @@ def wrapStep (s : Mem c) : Outcome c :=
       let s ← push (s.wr 3 (wrap c (a + n))) a
       return .next s none
     else .error .overflow
-  match r with
+  if s.rd ip = 2 then .next ((s.wr 0 (ip + 1)).wr 1 (wrap c (s.rd 1 + 1))) none
+  else match r with
   | .ok o => o
   | .error f => .fault f none
 
