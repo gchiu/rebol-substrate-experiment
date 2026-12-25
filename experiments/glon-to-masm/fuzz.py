@@ -162,7 +162,7 @@ def run(glon, files, limit):
 
 def keep_sum(name, *runs):
     """For comparing machines: with SUMS=DIR, a file for each program says what both its runs did, as a hash, or that one took too long"""
-    if os.environ.get('SUMS'): open('%s/%s' % (os.environ['SUMS'], name), 'w').write('slow' if any(r[0] == 'slow' for r in runs) else hashlib.sha256(repr([r[:3] for r in runs]).encode()).hexdigest())
+    if os.environ.get('SUMS'): open('%s/%s' % (os.environ['SUMS'], name), 'w').write('slow' if any(r[0] == 'slow' for r in runs) else hashlib.sha256(repr([(r[0], r[1], re.sub(r'\S+[/\\](?=\w+\.glon)', '', r[2])) for r in runs]).encode()).hexdigest())
 
 
 def judge(a, b):
