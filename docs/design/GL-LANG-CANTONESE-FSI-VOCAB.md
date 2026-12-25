@@ -116,7 +116,7 @@ in main unit 2.
 ## 6. Tests
 
 Test tree: a copy of the vocabulary-01 preview with the overlay, build
-`20261225-fsi05-24-vocab-04`, served only on the VPS loopback interface. The browser run was Playwright Chromium on the VPS, one chapter per process (FSI 5-24, 60 runs, 26 Dec 2026, 09:55-15:34 UTC), with no retries needed. Production
+`20261225-fsi05-24-vocab-04`, served only on the VPS loopback interface. The browser run was Playwright Chromium on the VPS, one chapter per process (FSI 5-24, 60 runs, 25 Dec 2026, 09:55-15:34 UTC, that is 25-26 Dec NZ time), with no retries needed. Production
 and the shared previews were not changed.
 
 | Check | Result |
