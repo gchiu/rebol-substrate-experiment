@@ -299,7 +299,7 @@ class Fn:
     def load(self, v):
         self.new_var(v); self.at(self.slot(v)); self.say('@'); self.push(); self.k = 0 if v in self.whole else self.kind_of(v); self.known = v
         if v not in self.sure:
-            self.need_unset(v); self.say('DUP LIT -2 NE ZBRANCH %s' % self.u.error('word:' + v))
+            self.need_unset(v); self.say('DUP LIT -2 NE ZBRANCH %s' % self.u.error(v))
 
     def call(self, f, b, i):
         params = self.u.src.functions[f][0]; self.u.calls.setdefault(self.name, set()).add(f)
@@ -313,66 +313,53 @@ class Fn:
             self.out.remove(mark); self.late.add(k); self.say('%s COPY:%s:%d' % (mark, k, len(params))); more = ':%d' % len(params)
         self.under.pop(); self.say('JSR %s RESTORE:%s:%s%s' % (self.u.entry(f), f, k, more)); self.d -= len(params); self.push(); self.k = self.u.result.get(f, 0); self.known = None; return i
 
-    # ---- arithmetic: the operands go to SCRATCH_A and SCRATCH_B, or the second is a number k ----
-    def check(self, cell, kind, op, known):
-        k, v = known
-        if k: self.say('LIT %s @ LIT 16 MOD LIT 0 EQ ZBRANCH %s' % (cell, self.error(kind, op)))
-        if k and v: self.whole.add(v)
+    # ---- arithmetic: the operands stay on the stack, or the second is a number k ----
+    def check(self, op, one, two=None):
+        """Are they integers?  one, two: what is known of a value, and the variable it came from"""
+        if one[0] or two and two[0]: self.say('LIT %d JSR %s' % (WORDS.index(op), '{integers}' if two else '{integer}'))
+        for k, v in (one, two or (0, None)):
+            if k and v: self.whole.add(v)
 
     def two(self, op, b, i, check=True):
-        i = self.value(b, i); one = self.k, self.known; k = None; binds = self.binds
-        if i < len(b) and kind(b[i]) == 'number' and -HIGH - 1 <= int(b[i]) <= HIGH: k = int(b[i]); i += 1; self.say('LIT SCRATCH_A !'); self.d -= 1; two = 0, None
-        else:
-            i = self.value(b, i); two = self.k, self.known; self.say('LIT SCRATCH_B ! LIT SCRATCH_A !'); self.d -= 2
+        i = self.value(b, i); one = self.k, self.known; k = two = None; binds = self.binds
+        if i < len(b) and kind(b[i]) == 'number' and -HIGH - 1 <= int(b[i]) <= HIGH: k = int(b[i]); i += 1; self.d -= 1
+        else: i = self.value(b, i); two = self.k, self.known; self.d -= 2
         if self.binds != binds: one = one[0], None                       # the second argument gave a variable another value
-        if check: self.check('SCRATCH_A', 0, op, one); self.check('SCRATCH_B', 1, op, two)
-        self.kinds = one[0], two[0]; return i, k
+        if check: self.check(op, one, two)
+        self.kinds = one[0], two[0] if two else 0; return i, k
 
     def got(self, k): self.push(); self.k = k; self.known = None
 
     def do_add(self, op, b, i):
-        i, k = self.two(op, b, i); over = self.error(2, op)
-        if k is not None and abs(k) < 2 ** 40:
-            if op == '-': k = -k
-            self.say('LIT SCRATCH_A @ INT %d %s ZBRANCH %s' % ((HIGH - k, 'LE', over) if k >= 0 else (-HIGH - 1 - k, 'GE', over)))
-            self.say('LIT SCRATCH_A @ INT %d ADD' % k)
-        else:
-            self.say('LIT SCRATCH_A @ LIT 16 DIV %s %s' % ('LIT SCRATCH_B @ LIT 16 DIV' if k is None else 'LIT %d' % k, 'ADD' if op == '+' else 'SUB'))
-            self.say('DUP LIT %d LE ZBRANCH %s DUP LIT %d GE ZBRANCH %s LIT 16 MUL' % (HIGH, over, -HIGH - 1, over))
+        i, k = self.two(op, b, i)
+        if k is not None and op == '-': k = -k
+        if k is None: self.say('JSR ' + ('{add}' if op == '+' else '{subtract}'))
+        elif k > HIGH: self.say('INT %d JSR {subtract}' % -k)            # less the lowest number: its opposite is not a number
+        else: self.say('DUP INT %d %s ZBRANCH {over} INT %d ADD' % (HIGH - k if k >= 0 else -HIGH - 1 - k, 'LE' if k >= 0 else 'GE', k))
         self.got(0); return i
 
-    def do_multiply(self, op, b, i):
-        i, k = self.two(op, b, i); slow, end = self.label(), self.label()
-        if k is not None: self.say('INT %d LIT SCRATCH_B !' % k)
-        self.say('LIT SCRATCH_A @ INT 536870912 DIV LIT 0 EQ ZBRANCH %s' % slow)
-        if k is None or abs(k) >= 2 ** 29: self.say('LIT SCRATCH_B @ INT 536870912 DIV LIT 0 EQ ZBRANCH %s' % slow)
-        self.say('LIT SCRATCH_A @ LIT SCRATCH_B @ LIT 16 DIV MUL BRANCH %s %s: CALL {multiply} %s:' % (end, slow, end)); self.got(0); return i
+    def routine(self, name, k): self.say(('' if k is None else 'INT %d ' % k) + 'JSR {%s}' % name)
+
+    def do_multiply(self, op, b, i): i, k = self.two(op, b, i); self.routine('multiply', k); self.got(0); return i
 
     def do_divide(self, op, b, i):
         i, k = self.two(op, b, i)
-        if k is not None and k not in (0, -1): self.say('LIT SCRATCH_A @ LIT 16 DIV LIT %d DIV LIT 16 MUL' % k); self.got(0); return i
-        if k is not None: self.say('INT %d LIT SCRATCH_B ! CALL {divide}' % k); self.got(0); return i
-        slow, end = self.label(), self.label()
-        self.say('LIT SCRATCH_B @ LIT 16 DIV LIT 1 ADD LIT 2 DIV ZBRANCH %s' % slow)
-        self.say('LIT SCRATCH_A @ LIT 16 DIV LIT SCRATCH_B @ LIT 16 DIV DIV LIT 16 MUL BRANCH %s %s: CALL {divide} %s:' % (end, slow, end)); self.got(0); return i
+        if k in (None, 0, -1): self.routine('divide', k)
+        else: self.say('INT %d DIV LIT 16 MUL' % k)
+        self.got(0); return i
 
     def do_compare(self, op, b, i, tagged=True):
-        i, k = self.two(op, b, i)
-        self.say('LIT SCRATCH_A @ %s %s' % ('LIT SCRATCH_B @' if k is None else 'INT %d' % k, COMPARE[op]))
-        if tagged: self.say('LIT 16 MUL')
-        self.got(0); return i
+        i, k = self.two(op, b, i); self.say(('' if k is None else 'INT %d ' % k) + COMPARE[op] + (' LIT 16 MUL' if tagged else '')); self.got(0); return i
 
     def do_equal(self, op, b, i, tagged=True):
         i, k = self.two(op, b, i, False)
-        if k is not None: self.say('LIT SCRATCH_A @ INT %d EQ' % k)
-        elif 0 in self.kinds: self.say('LIT SCRATCH_A @ LIT SCRATCH_B @ EQ')
-        else: self.say('CALL {equal}')
+        if k is None and 0 not in self.kinds: self.routine('equal', k)
+        else: self.say(('' if k is None else 'INT %d ' % k) + 'EQ')
         if tagged: self.say('LIT 16 MUL')
         self.got(0); return i
 
     def do_print(self, op, b, i):
-        i = self.value(b, i); self.say('LIT SCRATCH_A !'); self.d -= 1; self.check('SCRATCH_A', 0, op, (self.k, self.known))
-        self.say('LIT SCRATCH_A @ LIT 16 DIV PRINT LIT -1'); self.got(2); return i
+        i = self.value(b, i); self.d -= 1; self.check(op, (self.k, self.known)); self.say('LIT 16 DIV PRINT LIT -1'); self.got(2); return i
 
     # ---- control ----
     def truth(self, b, i):
@@ -381,7 +368,7 @@ class Fn:
         if x is not None and kind(x) == 'word' and self.what(x)[0] == 'native' and (x in COMPARE or x == '='):
             self.u.guard(x); return (self.do_equal if x == '=' else self.do_compare)(x, b, i + 1, False)
         i = self.value(b, i)
-        if self.k: self.say('LIT SCRATCH_A ! LIT SCRATCH_A @ LIT 0 NE LIT SCRATCH_A @ NONE NE MUL')
+        if self.k: self.say('LIT 2 DIV')                                # 0 and none, which is 1, become 0
         return i
 
     def do_either(self, op, b, i):
@@ -438,8 +425,8 @@ class Fn:
     def hide(self): self.hidden += 1; self.most_hidden = max(self.most_hidden, self.hidden); return self.u.places.get(self.name, 0) + self.hidden - 1
 
     def do_repeat(self, op, b, i):
-        i = self.value(b, i); body = self.literal(b, i, op); self.say('LIT SCRATCH_A !'); self.d -= 1; self.check('SCRATCH_A', 0, op, (self.k, self.known))
-        n = self.hide(); top, out = self.label(), self.label(); self.say('LIT SCRATCH_A @'); self.at(n); self.say('!')
+        i = self.value(b, i); body = self.literal(b, i, op); self.d -= 1; self.check(op, (self.k, self.known))
+        n = self.hide(); top, out = self.label(), self.label(); self.at(n); self.say('!')
 
         def inside():
             self.say('%s:' % top); self.at(n); self.say('@ LIT 0 GT ZBRANCH %s' % out)
@@ -453,10 +440,9 @@ class Fn:
         if w in self.params: v = w
         elif w in self.u.src.functions or w in NATIVE + LOOP + KEYWORD + OTHERS: raise No('assigns %s' % w)
         else: v = w
-        i = self.value(b, i + 1); one = self.k; i = self.value(b, i); two = self.k; body = self.literal(b, i, op); self.say('LIT SCRATCH_B ! LIT SCRATCH_A !'); self.d -= 2
-        self.check('SCRATCH_A', 0, op, (one, None)); self.check('SCRATCH_B', 1, op, (two, None))
+        i = self.value(b, i + 1); one = self.k; i = self.value(b, i); two = self.k; body = self.literal(b, i, op); self.d -= 2; self.check(op, (one, None), (two, None))
         n = self.hide(); m = self.hide(); top, out = self.label(), self.label()
-        self.say('LIT SCRATCH_A @'); self.at(n); self.say('! LIT SCRATCH_B @'); self.at(m); self.say('!'); t = w in self.u.src.data and w not in self.params
+        self.at(m); self.say('!'); self.at(n); self.say('!'); t = w in self.u.src.data and w not in self.params
 
         def inside():
             if not t: self.whole.discard(v)
@@ -512,16 +498,13 @@ class Unit:
         if w not in self.guards: self.guards.append(w)
     def plain(self, w):
         if w not in self.plains: self.plains.append(w)
-    def error(self, code):
-        if code not in self.errors: self.errors[code] = 'E%d' % (len(self.errors) + 1)
-        return self.errors[code]
+    def error(self, word):
+        if word not in self.errors: self.errors[word] = 'E%d' % (len(self.errors) + 1)
+        return self.errors[word]
 
     def stubs(self):
-        out = []
-        for code, l in self.errors.items():
-            if isinstance(code, str): out += ['%s:' % l, 'LIT', '{%s}' % code, 'LIT', 'SCRATCH_A', '!', 'LIT', '128', 'LIT', 'SCRATCH_D', '!', 'BRANCH', '{raise}']
-            else: out += ['%s:' % l, 'LIT', '%d' % code, 'LIT', 'SCRATCH_D', '!', 'BRANCH', '{raise}']
-        return out
+        """What the reads of variables without a value jump to"""
+        return ' '.join('%s: LIT {word:%s} LIT SCRATCH_A ! LIT 128 BRANCH {raise}' % (l, w) for w, l in self.errors.items()).split()
 
 
 def chunks(words):
@@ -570,8 +553,8 @@ class Writer:
             a = op[1]
             if op[0] == 'GO': row.append('LIT REG_IP !'); at += 3; continue
             if op[0] == 'JSR':
-                self.fill.append((self.piece(p), at + 1, '.%d' % (at + 7))); far = self.place[a][0] != p
-                if far: self.fill.append((self.piece(p), at + 3, '@' + a))
+                self.fill.append((self.piece(p), at + 1, '.%d' % (at + 7))); far = a[0] == '{' or self.place[a][0] != p
+                if far: self.fill.append((self.piece(p), at + 3, a[1:-1] if a[0] == '{' else '@' + a))
                 row.append('LIT 0 BRANCH ' + ('0' if far else a)); at += 7; continue
             if a and a[0] == '{': self.fill.append((self.piece(p), at + OPERAND[op[0]], a[1:-1])); a = '0'
             elif op[0] in ('ZBRANCH', 'BRANCH', 'CALL') and self.place[a][0] != p: self.fill.append((self.piece(p), at + OPERAND[op[0]], '@' + a)); a = '0'

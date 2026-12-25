@@ -81,9 +81,11 @@ g2m/same-function?: masm 2 [
 ]
 
 ;; ---- called by compiled code ----
-;; g2m/raise: raises the SIN! the evaluator would.  SCRATCH_D is 32 * kind + word; the kinds are
+;; g2m/raise: raises the SIN! the evaluator would.  On the stack is 32 * kind + word; the kinds are
 ;;   0 the first operand has the wrong type   1 the second has   2 overflow   3 division by zero   4 unbound word
-g2m/raise: masm 0 [ LIT 0 @ LIT REG_SP ! again: LIT 0 CALL run-block BRANCH again ]
+g2m/raise: masm 0 [ LIT SCRATCH_D ! LIT 0 @ LIT REG_SP ! again: LIT 0 CALL run-block BRANCH again ]
+;; g2m/over ( first operand ): overflow, whose SIN! has that operand
+g2m/over: masm 0 [ LIT SCRATCH_A ! LIT 64 BRANCH 0 ]
 g2m/sin-type: masm 0 [ LIT SCRATCH_D @ LIT 32 DIV LIT 0 ADD @ ARITY 1 EXIT ]
 g2m/sin-id: masm 0 [
     LIT SCRATCH_D @ LIT 128 LT ZBRANCH si-unbound
@@ -105,40 +107,75 @@ g2m/sin-arg: masm 0 [
 ]
 ;; g2m/deep: there is no room for another call.  The evaluator's own check stops the machine, or raises in a task
 g2m/deep: masm 0 [ LIT 0 @ LIT REG_SP ! again: LIT 0 CALL run-block BRANCH again ]
-;; the general cases of * and /: integers in SCRATCH_A and SCRATCH_B
+;; ---- arithmetic ----
+;; Compiled code goes to these with ( operands, where to go on ), and has ( result ) when it goes on.
+;; g2m/integers ( a b operation -> a b ), g2m/integer ( a operation -> a ): are they integers?
+g2m/integers: masm 0 [
+    LIT SCRATCH_C ! LIT SCRATCH_D ! LIT SCRATCH_B ! LIT SCRATCH_A !
+    LIT SCRATCH_A @ LIT 16 MOD LIT 0 EQ ZBRANCH in-first
+    LIT SCRATCH_B @ LIT 16 MOD LIT 0 EQ ZBRANCH in-second
+    LIT SCRATCH_A @ LIT SCRATCH_B @ LIT SCRATCH_C @ LIT REG_IP !
+  in-first:
+    LIT SCRATCH_D @ BRANCH 0
+  in-second:
+    LIT SCRATCH_D @ LIT 32 ADD BRANCH 0
+]
+g2m/integer: masm 0 [
+    LIT SCRATCH_C ! LIT SCRATCH_D ! LIT SCRATCH_A !
+    LIT SCRATCH_A @ LIT 16 MOD LIT 0 EQ ZBRANCH in-not
+    LIT SCRATCH_A @ LIT SCRATCH_C @ LIT REG_IP !
+  in-not:
+    LIT SCRATCH_D @ BRANCH 0
+]
+g2m/add: masm 0 [
+    LIT SCRATCH_C ! LIT 16 DIV
+  ad-both:
+    LIT SCRATCH_B ! LIT SCRATCH_A ! LIT SCRATCH_A @ LIT 16 DIV LIT SCRATCH_B @ ADD
+    DUP LIT 576460752303423487 LE ZBRANCH ad-over
+    DUP LIT -576460752303423488 GE ZBRANCH ad-over
+    LIT 16 MUL LIT SCRATCH_C @ LIT REG_IP !
+  ad-over:
+    LIT 64 BRANCH 0
+]
+g2m/subtract: masm 0 [ LIT SCRATCH_C ! LIT -16 DIV BRANCH 0 ]
 g2m/multiply: masm 0 [
-    LIT SCRATCH_B @ ZBRANCH mu-zero
+    LIT SCRATCH_C ! LIT SCRATCH_B ! LIT SCRATCH_A !
+    LIT SCRATCH_A @ INT 536870912 DIV LIT 0 EQ ZBRANCH mu-slow
+    LIT SCRATCH_B @ INT 536870912 DIV LIT 0 EQ ZBRANCH mu-slow
+  mu-product:
+    LIT SCRATCH_A @ LIT SCRATCH_B @ LIT 16 DIV MUL LIT SCRATCH_C @ LIT REG_IP !
+  mu-slow:
+    LIT SCRATCH_B @ ZBRANCH mu-product
     LIT SCRATCH_A @ LIT 0 LT LIT SCRATCH_B @ LIT 0 LT NE LIT SCRATCH_D !
     LIT 1 LIT SCRATCH_B @ LIT 0 LT LIT 2 MUL SUB LIT SCRATCH_B @ LIT 16 DIV MUL LIT SCRATCH_E !
     LIT 1 LIT SCRATCH_A @ LIT 0 LT LIT 2 MUL SUB LIT SCRATCH_A @ LIT 16 DIV MUL
     LIT 576460752303423487 LIT SCRATCH_D @ ADD LIT SCRATCH_E @ DIV LE ZBRANCH mu-over
-    LIT SCRATCH_A @ LIT SCRATCH_B @ LIT 16 DIV MUL EXIT
-  mu-zero:
-    LIT 0 EXIT
+    BRANCH mu-product
   mu-over:
-    LIT 64 LIT SCRATCH_D ! BRANCH 0
+    LIT 64 BRANCH 0
 ]
 g2m/divide: masm 0 [
-    LIT SCRATCH_B @ ZBRANCH di-zero
-    LIT SCRATCH_A @ INT -576460752303423488 EQ LIT SCRATCH_B @ LIT -16 EQ MUL LIT 0 EQ ZBRANCH di-over
-    LIT SCRATCH_A @ LIT 16 DIV LIT SCRATCH_B @ LIT 16 DIV DIV LIT 16 MUL EXIT
+    LIT SCRATCH_C ! DUP ZBRANCH di-zero
+    DIV DUP LIT 576460752303423487 LE ZBRANCH di-over
+    LIT 16 MUL LIT SCRATCH_C @ LIT REG_IP !
   di-zero:
-    LIT 96 LIT SCRATCH_D ! BRANCH 0
+    DROP LIT SCRATCH_A ! LIT 96 BRANCH 0
   di-over:
-    LIT 64 LIT SCRATCH_D ! BRANCH 0
+    INT -576460752303423488 LIT SCRATCH_A ! LIT 64 BRANCH 0
 ]
-;; = of any two values: words of every kind are equal if their symbols are
+;; = of any two values, 1 or 0: words of every kind are equal if their symbols are
 g2m/equal: masm 0 [
+    LIT SCRATCH_C ! LIT SCRATCH_B ! LIT SCRATCH_A !
     LIT SCRATCH_A @ LIT SCRATCH_B @ EQ ZBRANCH eq-words
-    LIT 1 EXIT
+    LIT 1 LIT SCRATCH_C @ LIT REG_IP !
   eq-words:
     LIT SCRATCH_A @ LIT 16 MOD DUP LIT 2 GE ZBRANCH eq-no LIT 5 LE ZBRANCH eq-not
     LIT SCRATCH_B @ LIT 16 MOD DUP LIT 2 GE ZBRANCH eq-no LIT 5 LE ZBRANCH eq-not
-    LIT SCRATCH_A @ LIT 16 DIV LIT SCRATCH_B @ LIT 16 DIV EQ EXIT
+    LIT SCRATCH_A @ LIT 16 DIV LIT SCRATCH_B @ LIT 16 DIV EQ LIT SCRATCH_C @ LIT REG_IP !
   eq-no:
     DROP
   eq-not:
-    LIT 0 EXIT
+    LIT 0 LIT SCRATCH_C @ LIT REG_IP !
 ]
 ;; a value that a word can hold without being run or escaping: a number, none, a word, a string or a SIN!
 g2m/plain: masm 0 [
