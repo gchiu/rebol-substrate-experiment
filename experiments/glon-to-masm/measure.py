@@ -5,7 +5,9 @@ does it.  A time is the best of ROUNDS whole processes, less the best that only 
 TIMES times, to be long enough to measure.  Memory is the most the process had resident."""
 import os, re, subprocess, sys, time
 H = os.path.dirname(os.path.abspath(__file__)); R = os.path.abspath(H + '/../..'); A = R + '/experiments/s1-aot'
-PROGRAMS = [('fib', 'fib 24', 15), ('gcd', 'sum-gcd 2000 144', 40), ('collatz', 'longest 300', 20), ('primes', 'primes 1500', 20), ('mandelbrot', 'mandelbrot 24 16 60', 20)]
+PROGRAMS = [('fib', 'fib 24', 15), ('gcd', 'sum-gcd 2000 144', 40), ('collatz', 'longest 300', 20), ('primes', 'primes 1500', 20), ('mandelbrot', 'mandelbrot 24 16 60', 20),
+            ('nasch', "nasch-init-seed 1 nasch-init loop/range 'i 0 200 [ nasch-step ] nasch-seed", 20)]      # the traffic simulation: 200 steps
+PLACE = {'nasch': R + '/demo/shop/demos/nasch.glon'}
 RUNTIME = ['glon.c', 'r0_s1_runtime.c', 'r0_s1_session.c', 'r0_s1_show.c']
 
 
@@ -41,8 +43,8 @@ def main():
     print('| program | call | back end | evaluated | compiled | times faster | memory, evaluated | memory, compiled |\n|---|---|---|---|---|---|---|---|'); sizes = []
     for name, call, times in PROGRAMS:
         if only and name not in only: continue
-        source = '%s/programs/%s.glon' % (H, name); masm = '%s/%s.masm.glon' % (work, name)
-        r = subprocess.run([sys.executable, H + '/reference.py', source, masm], capture_output=True, text=True, check=True); cells = int(re.search(r'(\d+) cells', r.stdout)[1])
+        source = PLACE.get(name, '%s/programs/%s.glon' % (H, name)); masm = '%s/%s.masm.glon' % (work, name)
+        r = subprocess.run([sys.executable, H + '/reference.py', source, masm, '--partial'], capture_output=True, text=True, check=True); cells = int(re.search(r'(\d+) cells', r.stdout)[1])
         files = {'evaluated': [source], 'compiled': [source, H + '/support.glon', H + '/link.glon', masm]}
         calls = {'none': '[ 0 ]', 'evaluated': '[ %s ]' % call, 'compiled': '[ %s ]' % ' '.join([call] * times)}
         for k, v in calls.items(): open('%s/%s.%s.glon' % (work, name, k), 'w').write(v + '\n')
