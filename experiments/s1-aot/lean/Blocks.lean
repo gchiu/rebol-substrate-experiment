@@ -89,9 +89,10 @@ def runs (CE sp : Int) : List St → L c → L c ⊕ (L c × Int × Int)
     | .inr x => .inr x
 
 /-- How a block is left: with the C variables `ip` and `sp`, and M, in which cells 0 and 1 are
-old.  `halted`: s1_run returns. -/
+old.  `halted`: s1_run returns.  `slow`: HAND_OVER, the instruction at `ip` is still to be done. -/
 structure Exit (c : Cfg) where
   halted : Bool
+  slow : Bool
   ip : Int
   sp : Int
   m : Mem c
@@ -100,12 +101,12 @@ structure Exit (c : Cfg) where
 def Exit.state (x : Exit c) : Mem c := (x.m.wr 0 x.ip).wr 1 x.sp
 
 def End.run (sp : Int) (l : L c) : End → Exit c
-  | .go off a => ⟨false, a, sp + off, l.m⟩
-  | .goAny off v => ⟨false, v.get l.e, sp + off, l.m⟩
-  | .setSp v a => ⟨false, a, v.get l.e, l.m⟩
-  | .branch off x a b => ⟨false, if x.get l.e = 0 then a else b, sp + off, l.m⟩
-  | .handOver a off => ⟨false, a, sp + off, l.m⟩
-  | .halt a off => ⟨true, a, sp + off, l.m⟩
+  | .go off a => ⟨false, false, a, sp + off, l.m⟩
+  | .goAny off v => ⟨false, false, v.get l.e, sp + off, l.m⟩
+  | .setSp v a => ⟨false, false, a, v.get l.e, l.m⟩
+  | .branch off x a b => ⟨false, false, if x.get l.e = 0 then a else b, sp + off, l.m⟩
+  | .handOver a off => ⟨false, true, a, sp + off, l.m⟩
+  | .halt a off => ⟨true, false, a, sp + off, l.m⟩
 
 /-! ## The translation -/
 
@@ -232,8 +233,8 @@ def Block.run (b : Block) (CE sp : Int) (l : L c) : Exit c :=
   if CE + b.up ≤ sp ∧ sp ≤ c.N - b.down then
     match runs CE sp b.body l with
     | .inl l => b.last.run sp l
-    | .inr (l, a, off) => ⟨false, a, sp + off, l.m⟩
-  else ⟨false, b.at_, sp, l.m⟩
+    | .inr (l, a, off) => ⟨false, true, a, sp + off, l.m⟩
+  else ⟨false, true, b.at_, sp, l.m⟩
 
 /-! ## The C text -/
 

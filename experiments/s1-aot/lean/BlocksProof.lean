@@ -205,7 +205,7 @@ end
 /-- What leaving a block with `x` has to do with the model's state `s`: it is that state, or the
 one after the instruction there. -/
 def Leaves (x : Exit c) (s : Mem c) : Prop :=
-  (x.halted = false ∧ (x.state = s ∨ wstep s = .next x.state none)) ∨ (x.halted = true ∧ wstep s = .halt x.state)
+  (x.halted = false ∧ (x.slow = true ∧ x.state = s ∨ wstep s = .next x.state none)) ∨ (x.halted = true ∧ wstep s = .halt x.state)
 
 /-- The code region is as it was. -/
 def Keeps (CE : Int) (s0 m : Mem c) : Prop := ∀ a, 256 ≤ a → a < CE → m.rd a = s0.rd a
@@ -226,7 +226,7 @@ structure At (CE sp : Int) (s0 : Mem c) (g : G) (s : Mem c) (l : L c) (op : Int)
   ip : s.rd 0 = g.ip
   op : s.rd g.ip = op
   ce : 256 ≤ CE
-  lo : 256 ≤ g.ip
+  lo : 4 ≤ g.ip
   hi : c.inMem g.ip
 
 theorem At.s1 {op : Int} (h : At CE sp s0 g s l op) (h7 : 0 ≤ op ∧ op ≤ 7) :
@@ -742,7 +742,7 @@ theorem host_ok {arg : Int} (h : At CE sp s0 g s l 6) (ha : s.rd (g.ip + 1) = ar
   · subst h5; exact neg_ok h ha h2 hd hu
   by_cases hr : 0 ≤ arg ∧ arg ≤ 11
   · exact two_ok h ha h2 hr h5 hd hu
-  · refine .stop l (.handOver g.ip g.off) (by simp [one, h5, hr, runs]) (by simp [one, h5, hr]) (.inl ⟨rfl, .inl ?_⟩) (h.rel.keeps h.ce)
+  · refine .stop l (.handOver g.ip g.off) (by simp [one, h5, hr, runs]) (by simp [one, h5, hr]) (.inl ⟨rfl, .inl ⟨rfl, ?_⟩⟩) (h.rel.keeps h.ce)
     exact same_state h rfl
 
 /-- Any instruction inside a block. -/
@@ -834,23 +834,24 @@ theorem block_down (more : Bool) (n : Nat) (g : G) (cells : List Int) : g.down �
 
 /-- What a block may do, against `wexec`, the model run for some number of steps from `s`: the
 state it leaves is the model's after that many steps, or both halt with it.  And the code
-region of C's M is that of `s0`. -/
-def Right (CE : Int) (s0 : Mem c) (x : Exit c) (s : Mem c) : Prop :=
-  (∃ n, (x.halted = false ∧ wexec n s = .running x.state []) ∨ (x.halted = true ∧ wexec n s = .halted x.state [])) ∧ Keeps CE s0 x.m
+region of C's M is that of `s0`.  `ne`, that the block has an instruction: unless it hands
+over, it does at least one. -/
+def Right (CE : Int) (s0 : Mem c) (ne : Prop) (x : Exit c) (s : Mem c) : Prop :=
+  (∃ n, (x.halted = false ∧ (x.slow = false → ne → 1 ≤ n) ∧ wexec n s = .running x.state []) ∨ (x.halted = true ∧ wexec n s = .halted x.state [])) ∧ Keeps CE s0 x.m
 
-theorem Leaves.right {CE : Int} {s0 : Mem c} {x : Exit c} {s : Mem c} (h : Leaves x s) (k : Keeps CE s0 x.m) : Right CE s0 x s := by
+theorem Leaves.right {CE : Int} {s0 : Mem c} {ne : Prop} {x : Exit c} {s : Mem c} (h : Leaves x s) (k : Keeps CE s0 x.m) : Right CE s0 ne x s := by
   refine ⟨?_, k⟩
-  rcases h with ⟨h, h' | h'⟩ | ⟨h, h'⟩
-  · exact ⟨0, .inl ⟨h, by rw [h']; rfl⟩⟩
-  · exact ⟨1, .inl ⟨h, by simp only [wexec, h']; rfl⟩⟩
+  rcases h with ⟨h, ⟨hs, h'⟩ | h'⟩ | ⟨h, h'⟩
+  · exact ⟨0, .inl ⟨h, (fun (e : x.slow = false) => absurd (hs.symm.trans e) (by decide)), by rw [h']; rfl⟩⟩
+  · exact ⟨1, .inl ⟨h, fun _ _ => Nat.le_refl 1, by simp only [wexec, h']; rfl⟩⟩
   · exact ⟨1, .inr ⟨h, by simp only [wexec, h']⟩⟩
 
-theorem Right.next {CE : Int} {s0 : Mem c} {x : Exit c} {s s' : Mem c} (h : Right CE s0 x s') (hs : wstep s = .next s' none) : Right CE s0 x s := by
+theorem Right.next {CE : Int} {s0 : Mem c} {ne : Prop} {x : Exit c} {s s' : Mem c} {ne' : Prop} (h : Right CE s0 ne' x s') (hs : wstep s = .next s' none) : Right CE s0 ne x s := by
   obtain ⟨⟨n, h⟩, k⟩ := h
   refine ⟨⟨n + 1, ?_⟩, k⟩
   simp only [wexec, hs, Option.toList]
-  rcases h with ⟨h, h'⟩ | ⟨h, h'⟩
-  · exact .inl ⟨h, by rw [h']; rfl⟩
+  rcases h with ⟨h, -, h'⟩ | ⟨h, h'⟩
+  · exact .inl ⟨h, fun _ _ => Nat.le_add_left 1 n, by rw [h']; rfl⟩
   · exact .inr ⟨h, by rw [h']; rfl⟩
 
 theorem End.run_m (e : End) (sp : Int) (l : L c) : (e.run sp l).m = l.m := by cases e <;> rfl
@@ -859,26 +860,26 @@ theorem End.run_m (e : End) (sp : Int) (l : L c) : (e.run sp l).m = l.m := by ca
 def leave (CE sp : Int) (l : List St) (e : End) (x : L c) : Exit c :=
   match runs CE sp l x with
   | .inl l => e.run sp l
-  | .inr (l, a, off) => ⟨false, a, sp + off, l.m⟩
+  | .inr (l, a, off) => ⟨false, true, a, sp + off, l.m⟩
 
 theorem leave_inl {CE sp : Int} {ls : List St} {e : End} {l l' : L c} (h : runs CE sp ls l = .inl l') : leave CE sp ls e l = e.run sp l' := by
   unfold leave; rw [h]
 theorem leave_inr {CE sp a off : Int} {ls : List St} {e : End} {l l' : L c} (h : runs CE sp ls l = .inr (l', a, off)) :
-    leave CE sp ls e l = ⟨false, a, sp + off, l'.m⟩ := by unfold leave; rw [h]
+    leave CE sp ls e l = ⟨false, true, a, sp + off, l'.m⟩ := by unfold leave; rw [h]
 
 theorem block_ok (more : Bool) (n : Nat) {CE sp : Int} {s0 s : Mem c} {g : G} {l : L c} {cells : List Int}
     (h : Rel CE sp s0 g s l) (hi : s.rd 0 = g.ip) (hC : 256 ≤ CE) (hN' : CE ≤ c.N) (lo : 256 ≤ g.ip) (hi' : g.ip + cells.length ≤ CE)
     (hc : ∀ (i : Nat) v, cells[i]? = some v → s0.rd (g.ip + i) = v)
     (hd : sp + (block more n g cells).2.1.down ≤ c.N) (hu : ∀ o ∈ pushesOf (block more n g cells).1, CE ≤ sp + o) :
-    Right CE s0 (leave CE sp (block more n g cells).1 (block more n g cells).2.2 l) s := by
+    Right CE s0 (cells ≠ []) (leave CE sp (block more n g cells).1 (block more n g cells).2.2 l) s := by
   induction n generalizing s g l cells with
   | zero =>
-    refine Leaves.right (x := ⟨false, g.ip, sp + g.off, l.m⟩) (.inl ⟨rfl, .inl (sync hi h.sp_eq h.mem)⟩) (h.keeps hC)
+    refine Leaves.right (x := ⟨false, true, g.ip, sp + g.off, l.m⟩) (.inl ⟨rfl, .inl ⟨rfl, sync hi h.sp_eq h.mem⟩⟩) (h.keeps hC)
   | succ n ih =>
-    have here (e : End) (he : e.run sp l = ⟨false, g.ip, sp + g.off, l.m⟩) : Right CE s0 (leave CE sp [] e l) s := by
-      have : leave CE sp [] e l = ⟨false, g.ip, sp + g.off, l.m⟩ := he
+    have here (e : End) (he : e.run sp l = ⟨false, true, g.ip, sp + g.off, l.m⟩) : Right CE s0 (cells ≠ []) (leave CE sp [] e l) s := by
+      have : leave CE sp [] e l = ⟨false, true, g.ip, sp + g.off, l.m⟩ := he
       rw [this]
-      exact Leaves.right (.inl ⟨rfl, .inl (sync hi h.sp_eq h.mem)⟩) (h.keeps hC)
+      exact Leaves.right (.inl ⟨rfl, .inl ⟨rfl, sync hi h.sp_eq h.mem⟩⟩) (h.keeps hC)
     have on (op arg : Int) (rest : List Int) (h7 : 0 ≤ op ∧ op ≤ 7) (ho : s.rd g.ip = op)
         (ha : op = 0 ∨ op = 5 ∨ op = 6 → s.rd (g.ip + 1) = arg ∧ c.inMem (g.ip + 1)) (hlt : g.ip < CE)
         (hr : g.ip + (if op = 0 ∨ op = 5 ∨ op = 6 then (2 : Int) else 1) + rest.length ≤ CE)
@@ -886,8 +887,8 @@ theorem block_ok (more : Bool) (n : Nat) {CE sp : Int} {s0 s : Mem c} {g : G} {l
         (r : List St × G × End)
         (hb : r = follow (one g op arg) (fun g => block more n g rest))
         (hd : sp + r.2.1.down ≤ c.N) (hu : ∀ o ∈ pushesOf r.1, CE ≤ sp + o) :
-        Right CE s0 (leave CE sp r.1 r.2.2 l) s := by
-      have A : At CE sp s0 g s l op := ⟨h, hi, ho, hC, lo, by omega⟩
+        Right CE s0 (cells ≠ []) (leave CE sp r.1 r.2.2 l) s := by
+      have A : At CE sp s0 g s l op := ⟨h, hi, ho, hC, by omega, by omega⟩
       have hg := one_goes g op arg
       have hone := one_ok (arg := arg) A h7 ha hN'
       have same_code {m : Mem c} (hS : (m.wr 0 g.ip).wr 1 (sp + g.off) = s) : Keeps CE s0 m := by
@@ -903,7 +904,7 @@ theorem block_ok (more : Bool) (n : Nat) {CE sp : Int} {s0 s : Mem c} {g : G} {l
         subst hb
         cases hone hd hu with
         | early l' hR hS => 
-          rw [show leave CE sp (follow (ls, g', some e) _).1 _ l = _ from leave_inr hR]; exact Leaves.right (.inl ⟨rfl, .inl hS⟩) (same_code hS)
+          rw [show leave CE sp (follow (ls, g', some e) _).1 _ l = _ from leave_inr hR]; exact Leaves.right (.inl ⟨rfl, .inl ⟨rfl, hS⟩⟩) (same_code hS)
         | on l' s' _ hn => cases hn
         | stop l' e' hR he hL hK => 
           cases he; rw [show leave CE sp (follow (ls, g', some e) _).1 _ l = _ from leave_inl hR]; exact Leaves.right hL (by rw [End.run_m]; exact hK)
@@ -912,11 +913,11 @@ theorem block_ok (more : Bool) (n : Nat) {CE sp : Int} {s0 s : Mem c} {g : G} {l
         have hd' := block_down more n g' rest
         have hd : sp + (block more n g' rest).2.1.down ≤ c.N := hd
         have hu : ∀ o ∈ pushesOf (ls ++ (block more n g' rest).1), CE ≤ sp + o := hu
-        show Right CE s0 (leave CE sp (ls ++ (block more n g' rest).1) (block more n g' rest).2.2 l) s
+        show Right CE s0 (cells ≠ []) (leave CE sp (ls ++ (block more n g' rest).1) (block more n g' rest).2.2 l) s
         have hone := hone (by show sp + (g'.down : Int) ≤ c.N; omega) (fun o ho => hu o (by rw [pushesOf_append, List.mem_append]; exact .inl ho))
         cases hone with
         | early l' hR hS => 
-          rw [leave_inr (by rw [runs_append, show runs CE sp ls l = _ from hR])]; exact Leaves.right (.inl ⟨rfl, .inl hS⟩) (same_code hS)
+          rw [leave_inr (by rw [runs_append, show runs CE sp ls l = _ from hR])]; exact Leaves.right (.inl ⟨rfl, .inl ⟨rfl, hS⟩⟩) (same_code hS)
         | on l' s' hR _ hs hrel hip =>
           have hp := hg.2 rfl
           have hR : runs CE sp ls l = .inl l' := hR
@@ -924,7 +925,7 @@ theorem block_ok (more : Bool) (n : Nat) {CE sp : Int} {s0 s : Mem c} {g : G} {l
           have hip : s'.rd 0 = g'.ip := hip
           have hp : g'.ip = _ := hp
           have := ih hrel hip (by rw [hp]; split <;> omega) (by rw [hp]; exact hr) (by rw [hp]; exact hcr) hd (mem_tail hu)
-          refine Right.next ?_ hs
+          refine Right.next (ne' := rest ≠ []) ?_ hs
           simp only [leave] at this ⊢
           rw [runs_append, hR]; exact this
         | stop l' e' _ he _ _ => cases he
@@ -935,7 +936,12 @@ theorem block_ok (more : Bool) (n : Nat) {CE sp : Int} {s0 s : Mem c} {g : G} {l
         · rw [List.getElem?_eq_none h] at hv; cases hv
       rw [h.code _ (by omega) (by omega)]; exact hc i v hv
     cases cells with
-    | nil => cases more <;> exact here _ rfl
+    | nil =>
+      cases more
+      · exact here _ rfl
+      · refine ⟨⟨0, .inl ⟨rfl, fun _ hne => absurd rfl hne, ?_⟩⟩, h.keeps hC⟩
+        show Result.running s [] = _
+        congr 1; exact (sync hi h.sp_eq h.mem).symm
     | cons op rest =>
       have h0 : s.rd g.ip = op := by have := cell 0 op rfl; simpa using this
       simp only [List.length_cons] at hi'
@@ -985,7 +991,7 @@ theorem block_correct (more : Bool) (start : Int) (cells : List Int) (CE : Int) 
     (hC : 256 ≤ CE) (hN : CE ≤ c.N) (lo : 256 ≤ start) (hi : start + cells.length ≤ CE)
     (ip : s.rd 0 = start) (old : ∀ a, a ≠ 0 → a ≠ 1 → s.rd a = m.rd a)
     (same : ∀ (i : Nat) v, cells[i]? = some v → s.rd (start + i) = v) :
-    Right CE s ((translate more start cells).run CE (s.rd 1) ⟨e, m⟩) s := by
+    Right CE s (cells ≠ []) ((translate more start cells).run CE (s.rd 1) ⟨e, m⟩) s := by
   unfold Block.run
   split
   · rename_i hb
@@ -997,15 +1003,15 @@ theorem block_correct (more : Bool) (start : Int) (cells : List Int) (CE : Int) 
       · intro i n hv; simp at hv
     exact block_ok more (cells.length + 1) R ip hC hN lo hi same (by omega)
       (fun o ho => by have := upOf_ok _ o ho; omega)
-  · exact Leaves.right (.inl ⟨rfl, .inl (sync ip rfl old)⟩) (fun a _ _ => (old a (by omega) (by omega)).symm)
+  · exact Leaves.right (.inl ⟨rfl, .inl ⟨rfl, sync ip rfl old⟩⟩) (fun a _ _ => (old a (by omega) (by omega)).symm)
 
 /-- The same against the pinned model's own `exec`: right, or the model stops at a result that does not fit a cell. -/
-theorem block_correct_exec {CE : Int} {s : Mem c} {x : Exit c} (h : Right CE s x s) :
+theorem block_correct_exec {CE : Int} {s : Mem c} {x : Exit c} {ne : Prop} (h : Right CE s ne x s) :
     ∃ n, exec n s = .running x.state [] ∨ exec n s = .halted x.state [] ∨ ∃ tr, exec n s = .faulted .overflow tr := by
   obtain ⟨⟨n, h⟩, -⟩ := h
   refine ⟨n, ?_⟩
   rcases wexec_eq n s with e | e
-  · rcases h with ⟨-, h⟩ | ⟨-, h⟩
+  · rcases h with ⟨-, -, h⟩ | ⟨-, h⟩
     · exact .inl (e ▸ h)
     · exact .inr (.inl (e ▸ h))
   · exact .inr (.inr e)
