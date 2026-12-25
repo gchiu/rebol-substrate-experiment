@@ -51,8 +51,9 @@ t/label: func [label] [
     either either t/is n 3 [ = label s/raw-at t/value - t/count n ] [ 0 ] [ t/remove n ] [ none ]
     t/put -1 0 label
 ]
+t/none?: func [i] [ either s/raw-at t/op i [ 0 ] [ either = 1 s/raw-at t/type i [ = -1 s/raw-at t/value i ] [ 0 ] ] ]     ;; LIT -1
 t/drop: func [] [
-    either either t/is 1 1 [ 1 ] [ either t/is 1 21 [ 1 ] [ t/is 1 6 ] ] [ t/less 1 ] [
+    either either t/is 1 1 [ 1 ] [ either t/is 1 21 [ 1 ] [ either t/is 1 6 [ 1 ] [ t/none? - t/count 1 ] ] ] [ t/less 1 ] [
     either either t/is 1 8 [ t/cell? 2 ] [ 0 ] [ t/less 2 ] [
         ;; a value given to a variable and not used further
         n: 0
@@ -84,7 +85,6 @@ t/add: func [op type value] [
 ;; ---- what is wanted after each call ----
 y/live: b/make 26100              ;; variables that are wanted at a label
 y/changed: 0
-bit/or: func [a b] [ either = a b [ a ] [ - + a b bit/and a b ] ]
 y/more: func [array i set] [ either = set s/raw-at array i [ none ] [ b/set array i set  y/changed: 1 ] ]
 y/kept: func [call wanted] [ bit/or wanted s/raw-at k/wanted call ]
 y/scan: func [from i] [
@@ -133,7 +133,7 @@ y/instead: func [type value] [
     either = type 12 [ either s/raw-at k/late value [ none ] [ y/save s/raw-at k/wanted value ] ] [
     either = type 13 [ y/restore value s/raw-at k/wanted value ] [
     either = type 14 [ y/save s/raw-at k/wanted value  y/again value s/raw-at k/wanted value ] [
-    either = type 15 [ y/leave value ] [ either y/recursive? [ say [ LIT REG_SP @ LIT SCRATCH_F @ GE ZBRANCH {deep} ] ] [ none ] ]
+    either = type 15 [ y/leave value ] [ either y/recursive? [ say [ LIT REG_SP @ LIT {floor} @ GE ZBRANCH {deep} ] ] [ none ] ]
     ] ] ]
 ]
 y/count: func [set] [ n: 0  loop/while [ set ] [ n: + n bit/odd set  set: / set 2 ] n ]

@@ -143,6 +143,7 @@ b/set bit/of 0 1
 loop/while [ < c/n 58 ] [ b/set bit/of c/n * 2 s/raw-at bit/of - c/n 1  c/n: + c/n 1 ]
 bit/has: func [set v] [ bit/odd / set s/raw-at bit/of v ]
 bit/with: func [set v] [ either bit/has set v [ set ] [ + set s/raw-at bit/of v ] ]
+bit/or: func [a b] [ either = a b [ a ] [ either a [ either b [ - + a b bit/and a b ] [ a ] ] [ b ] ] ]
 bit/less: func [set v] [ either bit/has set v [ - set s/raw-at bit/of v ] [ set ] ]
 
 ;; ---- instructions as they are said: function.glon explains ----
@@ -208,7 +209,7 @@ n/texts: b/make 30000
 n/start: b/make n/most
 n/count: 0
 n/function: b/make n/most         ;; 1 + its number, if the source defines it as a function
-n/data: b/make n/most             ;; the source defines it as 1: anything else, 2: a block or code
+n/data: b/make n/most             ;; the source defines it as 1: anything else, 2: code, 3: a masm word
 n/word: b/make n/most             ;; what the evaluator makes of it: see n/known
 n/local: b/make n/most            ;; the name local/x, or 0
 n/new: func [] [
@@ -257,10 +258,10 @@ n/local?: func [name] [
     ]
 ]
 
-;; the evaluator's own words: 1 to 12 natives, 13 to 15 loops, 16 to 22 keywords, 23 others
+;; the evaluator's own words: 1 to 12 natives, 13 to 15 loops, 16 to 22 keywords, 23 others, 24 and 25 block-at and block-len
 n/known: reduce [ "+" "-" "*" "/" "<" ">" "<=" ">=" "=" "print" "either" ""  "loop/while" "loop/repeat" "loop/range"
     "func" "return" "raw" "masm" "vocabulary" "set" "none"
-    "values" "do" "invoke" "reduce" "create-sin" "sin?" "sin-type" "sin-id" "sin-arg" "raise" "judge" "block-len" "block-at" "does" "lambda"
+    "values" "do" "invoke" "reduce" "create-sin" "sin?" "sin-type" "sin-id" "sin-arg" "raise" "judge" "does" "lambda"
     "case" "get" "layout" "panel" "form" "tabs" ]
 n/start-words: func [] [
     n/of ""                                                               ;; name 0
@@ -271,13 +272,16 @@ n/start-words: func [] [
     ]
 ]
 n/start-words
+n/block-at: n/of "block-at"
+n/block-len: n/of "block-len"
+b/set n/word n/block-at 24
+b/set n/word n/block-len 25
 n/return: n/of "return"
 n/none: n/of "none"
 n/set: n/of "set"
 n/func: n/of "func"
 n/do: n/of "do"
 n/masm: n/of "masm"
-n/reduce: n/of "reduce"
 n/vocabulary: n/of "vocabulary"
 n/range: n/of "loop/range"
 n/colon: n/of ":"

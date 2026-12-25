@@ -1,0 +1,21 @@
+use-calls: not compiled: calls uses CALL
+use-leaves: not compiled: leaves uses REG_IP
+use-stack-moved: not compiled: stack-moved uses REG_SP
+use-by-number: not compiled: by-number uses a cell by its number
+use-below: not compiled: below takes more than its arguments
+use-fetches-none: not compiled: fetches-none takes more than its arguments
+use-leaves-more: not compiled: leaves-more does not end with ARITY 0 or 1 and nothing else
+use-two-results: not compiled: two-results does not end with ARITY 0 or 1 and nothing else
+use-either-way: not compiled: either-way does not end with ARITY 0 or 1 and nothing else
+use-uneven: not compiled: uneven has a stack that is not clear
+use-no-label: not compiled: no-label has a jump to no label
+use-never: not compiled: never has code that is not reached
+use-no-exit: not compiled: no-exit does not end with ARITY 0 or 1 and nothing else
+use-deep: not compiled: deep has a stack that is too deep
+use-too-many: not compiled: too-many has too many arguments
+use-a-string: not compiled: a-string uses "x"
+use-a-block: not compiled: a-block has a block
+use-task-cell: not compiled: task-cell uses M1_S3
+use-short: not compiled: short has code that is not reached
+use-loops: not compiled: loops does not end with ARITY 0 or 1 and nothing else
+in-a-loop: not compiled: below takes more than its arguments

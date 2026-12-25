@@ -4,18 +4,19 @@
 ;; o/type and o/value hold one item for each token of the masm to be written:
 ;;   1 a number   2 a label, here   3 a label, gone to   4 a word of op/names   5 an address of support.glon, of op/fills
 ;;   6 the place of a global   7 where a function was made   8 a word as a value   9 a place in the same piece, in write.glon alone
+;;   10 the code of a masm word
 ;;   11 a cell of a function's own: 64 * function + its number, which is c/back for the address to go back to
 ;; and what settle.glon puts code in the place of, with the number of a call in k/from:
 ;;   12 before its arguments   13 after it   14 after its arguments, if one gives a variable a value
 ;;   15 before a return's jump: 1024 * (1 + the innermost call whose arguments it is in) + values under the one returned   16 where a function begins
 ;; labels: L1.. are 1.., E1.. are 20001.., F1.. are 22001.., P1.. are 24001..
-op/words: [ LIT INT ZBRANCH BRANCH JSR GO DUP DROP @ ! ADD SUB MUL DIV MOD EQ NE LT GT LE GE NONE PRINT REG_SP SCRATCH_A SCRATCH_F ]
+op/words: [ LIT INT ZBRANCH BRANCH JSR GO DUP DROP @ ! ADD SUB MUL DIV MOD EQ NE LT GT LE GE NONE PRINT REG_SP SCRATCH_A ]
 op/names: reduce [ "LIT" "INT" "ZBRANCH" "BRANCH" "" "" "DUP" "DROP" "@" "!" "ADD" "SUB" "MUL" "DIV" "MOD" "EQ" "NE" "LT" "GT" "LE" "GE" "NONE" "PRINT"
-    "REG_SP" "SCRATCH_A" "SCRATCH_F" ]
+    "REG_SP" "SCRATCH_A" ]
 ;; JSR is LIT and where to go on, BRANCH; GO is LIT REG_IP !
 op/sizes: [ 2 2 2 5 7 3 1 1 1 1 2 2 2 2 2 2 2 2 2 2 2 2 2 ]
-op/fills: [ {deep} {raise} {astray} {over} {integers} {integer} {add} {subtract} {multiply} {divide} {equal} ]
-op/fill-names: reduce [ "deep" "raise" "astray" "over" "integers" "integer" "add" "subtract" "multiply" "divide" "equal" ]
+op/fills: [ {deep} {raise} {astray} {over} {integers} {integer} {add} {subtract} {multiply} {divide} {equal} {hold} {block-at} {block-len} {run} {floor} ]
+op/fill-names: reduce [ "deep" "raise" "astray" "over" "integers" "integer" "add" "subtract" "multiply" "divide" "equal" "hold" "block-at" "block-len" "run" "floor" ]
 op/teach: func [words type from] [
     i: 0
     loop/while [ < i block-len words ] [ b/set o/words o/symbol block-at words i + type * 16 + from i  i: + i 1 ]
@@ -27,6 +28,134 @@ ref: func [label] [ o/add 3 label ]
 def: func [label] [ o/add 2 label ]
 c/back: 57
 at: func [k] [ say [ LIT ] o/add 11 + * 64 c/f k ]
+
+;; ---- masm words that compiled code can call ----
+;; Such a word may use the data stack, SCRATCH_A to SCRATCH_F and memory, and nothing that calls, allocates, switches tasks or leaves elsewhere; and
+;; the stack must come out right on every way through it
+m/args: b/make n/most             ;; its arguments, or -1: it is not such a word
+m/results: b/make n/most          ;; 0 or 1
+m/form: b/make n/most             ;; where it is written: after the word masm
+m/end: b/make n/most
+m/op: b/make n/most
+m/depth: b/make n/most            ;; 100 * serial + the stack at a label
+m/here: b/make n/most             ;; serial: the label is there
+m/serial: 0
+m/goes: b/make 600                ;; the labels gone to
+m/count: 0
+m/teach: func [names op] [ i: 0  loop/while [ < i block-len names ] [ b/set m/op n/of block-at names i op  i: + i 1 ] ]
+m/teach reduce [ "LIT" ] 1
+m/teach reduce [ "INT" ] 2
+m/teach reduce [ "ARITY" ] 3
+m/teach reduce [ "ZBRANCH" ] 4
+m/teach reduce [ "BRANCH" ] 5
+m/teach reduce [ "NONE" ] 6
+m/teach reduce [ "EXIT" ] 7
+m/teach reduce [ "@" ] 8
+m/teach reduce [ "!" ] 9
+m/teach reduce [ "DROP" ] 12
+m/teach reduce [ "DUP" ] 13
+m/teach reduce [ "ADD" "SUB" "MUL" "DIV" "MOD" "EQ" "NE" "LT" "GT" "LE" "GE" ] 10
+m/teach reduce [ "SCRATCH_A" "SCRATCH_B" "SCRATCH_C" "SCRATCH_D" "SCRATCH_E" "SCRATCH_F" ] 11
+m/needs: [ 0 0 0 0 1 0 0 0 1 2 2 0 1 1 ]
+m/gives: [ 0 0 0 0 0 0 1 0 1 0 1 0 0 2 ]      ;; for those from NONE on
+n/begins?: func [name text] [
+    i: 0
+    loop/while [ either < i s/length text [ = n/char name i s/raw-at text i ] [ 0 ] ] [ i: + i 1 ]
+    = i s/length text
+]
+m/name: 0
+m/no: func [s] [ c/no "" put/some n/texts s/raw-at n/start m/name n/length m/name put/byte 32 put/text s c/refuse ]
+m/uses: func [i] [ c/no "" put/some n/texts s/raw-at n/start m/name n/length m/name put/text " uses " put/some c/src s/raw-at f/start i s/raw-at f/length i c/refuse ]
+m/stack: -1                       ;; values on it, or -1: nothing comes here
+m/back: 0                         ;; the word before: 1 a number, 2 ARITY 0, 3 ARITY 1
+m/label: func [n] [
+    ;; the stack is as at every other jump to it
+    either = m/serial / s/raw-at m/depth n 100 [ none ] [ b/set m/depth n + * 100 m/serial m/stack ]
+    either = s/raw-at m/depth n + * 100 m/serial m/stack [ none ] [ m/no "has a stack that is not clear" ]
+]
+m/at: func [n] [
+    b/set m/here n m/serial
+    either < m/stack 0 [
+        either = m/serial / s/raw-at m/depth n 100 [ m/stack: - s/raw-at m/depth n * 100 m/serial ] [ m/no "has a stack that is not clear" ]
+    ] [ m/label n ]
+]
+m/operand: func [op i e] [
+    either < i e [ none ] [ m/no "ends too early" ]
+    kind: s/raw-at f/kind i
+    n: s/raw-at f/value i
+    either = kind 6 [ m/no "has a block" ] [ none ]
+    either > op 3 [
+        either = kind 5 [ none ] [ m/no "has a jump to no label" ]
+        either = op 4 [ m/stack: - m/stack 1 ] [ none ]
+        m/label n
+        either < m/count 600 [ none ] [ c/never "too many jumps in a masm word" ]
+        b/set m/goes m/count n
+        m/count: + m/count 1
+        either = op 5 [ m/stack: -1 ] [ none ]
+        0
+    ] [
+        m/stack: + m/stack 1
+        cell: either = kind 5 [ either = 11 s/raw-at m/op n [ 1 ] [ n/begins? n "G1_" ] ] [ 0 ]
+        either = kind 0 [ either = op 3 [ either = n 0 [ 2 ] [ either = n 1 [ 3 ] [ 0 ] ] ] [ 1 ] ] [
+            either either = op 1 [ either cell [ 1 ] [ either = kind 5 [ n/begins? n "T_" ] [ 0 ] ] ] [ 0 ] [ - 1 cell ] [ m/uses i ]
+        ]
+    ]
+]
+m/word: func [i e] [
+    ;; answers how many forms it takes
+    op: either = 5 s/raw-at f/kind i [ s/raw-at m/op s/raw-at f/value i ] [ 0 ]
+    back: m/back
+    m/back: 0
+    n: 1
+    either < m/stack 0 [ m/no "has code that is not reached" ] [ none ]
+    either > m/stack 30 [ m/no "has a stack that is too deep" ] [ none ]
+    either < m/stack block-at m/needs op [ m/no "takes more than its arguments" ] [ none ]
+    either either < op 1 [ 1 ] [ = op 11 ] [ m/uses i ] [
+    either < op 6 [ none ] [
+    either = op 7 [
+        n: - back 2
+        either either >= n 0 [ either = m/stack + n 1 [ either < m/result 0 [ 1 ] [ = m/result n ] ] [ 0 ] ] [ 0 ] [ none ] [ m/no m/ends ]
+        m/result: n
+        m/stack: -1
+    ] [
+        either either < op 10 [ = back 1 ] [ 0 ] [ m/no "uses a cell by its number" ] [ none ]
+        m/stack: + - m/stack block-at m/needs op block-at m/gives op
+    ] ] ]
+    either < op 6 [ m/back: m/operand op + i 1 e  2 ] [ 1 ]
+]
+m/ends: "does not end with ARITY 0 or 1 and nothing else"
+m/result: -1
+m/look: func [name] [
+    ;; answers its arguments, or refuses
+    m/name: name
+    i: s/raw-at m/form name
+    e: s/raw-at m/end name
+    n: 0
+    either either < i e [ = 0 s/raw-at f/kind i ] [ 0 ] [ n: s/raw-at f/value i  either s/raw-at f/big i [ n: 17 ] [ none ]  i: + i 1 ] [ none ]
+    either f/block? i e [ none ] [ m/no "is not written out" ]
+    either either >= n 0 [ <= n 16 ] [ 0 ] [ none ] [ m/no "has too many arguments" ]
+    m/serial: + m/serial 1  m/count: 0  m/stack: n  m/result: -1  m/back: 0
+    e: s/raw-at f/next i
+    i: + i 1
+    loop/while [ < i e ] [
+        either = 6 s/raw-at f/kind i [ m/no "has a block" ] [ none ]
+        either = 4 s/raw-at f/kind i [ m/at s/raw-at f/value i  m/back: 0  i: + i 1 ] [
+            i: + i m/word i e
+        ]
+    ]
+    either either >= m/stack 0 [ 1 ] [ < m/result 0 ] [ m/no m/ends ] [ none ]
+    i: 0
+    loop/while [ < i m/count ] [ either = m/serial s/raw-at m/here s/raw-at m/goes i [ none ] [ m/no "has a jump to no label" ]  i: + i 1 ]
+    n
+]
+m/define: func [name i e] [
+    b/set m/form name i
+    b/set m/end name e
+    n: judge [ m/look name ]
+    either sin? n [ either s/raw-length c/why [ n: -1 ] [ raise n ]  b/length! c/why 0 ] [ none ]
+    b/set m/args name n
+    b/set m/results name m/result
+]
 
 ;; ---- functions of the source, from 0 ----
 u/most: 250
@@ -51,13 +180,15 @@ u/reasons: b/make 20000
 b/length! u/reasons 0
 u/refused: 0
 u/plain: b/make n/most            ;; the pass in which this global was used
-u/guard: b/make 24                ;; the pass in which this native or loop was used
+u/guard: b/make 26                ;; the pass in which this native or loop was used
+u/run: b/make n/most              ;; and this masm word
 u/pass: 0
 u/changed: 0
 u/labels: 0
 ;; variables: 20 for each function
 v/name: b/make 5000
-v/kind: b/make 5000               ;; 0 an integer  1 any plain value  2 or no result
+v/kind: b/make 5000               ;; 0 an integer  1 a value that a variable can hold  + 2 or no result  + 4 or anything a block can hold
+v/block: b/make 5000              ;; 1: used as a block or a word
 v/unset: b/make 5000              ;; 1: may be used before it has a value
 ;; calls, once each time one is said
 k/most: 10000
@@ -122,7 +253,7 @@ c/what: func [name] [
             either c/ranged? name [ 1 ] [
                 either s/raw-at n/function name [ 2 ] [ either s/raw-at n/data name [ 3 ] [
                     w: s/raw-at n/word name
-                    either either < 0 w [ < w 12 ] [ 0 ] [ 4 ] [ either either < 12 w [ < w 16 ] [ 0 ] [ 5 ] [ 0 ] ]
+                    either either < 0 w [ either < w 12 [ 1 ] [ > w 23 ] ] [ 0 ] [ 4 ] [ either either < 12 w [ < w 16 ] [ 0 ] [ 5 ] [ 0 ] ]
                 ] ]
             ]
         ]
@@ -141,8 +272,17 @@ c/new-variable: func [name] [
     ] [ none ]
     i
 ]
-c/raise-to: func [array i k] [ either > k s/raw-at array i [ b/set array i k  u/changed: 1 ] [ none ] ]
+c/raise-to: func [array i k] [
+    k: bit/or k s/raw-at array i
+    either = k s/raw-at array i [ none ] [ b/set array i k  u/changed: 1 ]
+]
 c/join: func [v k] [ c/raise-to v/kind c/var v k ]
+c/block-in: func [known] [
+    ;; the variable known - 1 is used as a block, or a word: so it is not to be taken for an integer, nor is what gives it its value
+    either known [ c/raise-to v/block c/var - known 1 1  c/join - known 1 1 ] [ none ]
+]
+;; before a value goes into a variable
+c/hold: func [] [ either > c/k 3 [ say [ JSR {hold} ]  c/k: 1 ] [ none ] ]
 c/need-unset: func [v] [ c/raise-to v/unset c/var v 1 ]
 c/touch: func [] [ c/touched: 1  c/raise-to u/touch c/f 1 ]
 
@@ -223,6 +363,7 @@ c/assign: func [name] [
     either = t 3 [ c/slot-store name ] [
         either = t 1 [
             v: c/new-variable c/is
+            either s/raw-at v/block c/var v [ c/block-in c/known ] [ none ]
             c/join v c/k
             say [ DUP ]
             c/bind v

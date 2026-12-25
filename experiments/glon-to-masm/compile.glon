@@ -20,12 +20,13 @@ u/define: func [name i] [
         b/set u/arity u/count n
         u/count: + u/count 1
         b/set n/function name u/count
-    ] [ b/set n/data name either u/odd? i [ 2 ] [ 1 ] ]
+    ] [ b/set n/data name u/what name i ]
 ]
 u/end: 0
-;; a block or code, which g2m/enter does not take for the value of a global: every call would go back to the evaluator
-u/odd?: func [i] [
-    either < i u/end [ either = 6 s/raw-at f/kind i [ 1 ] [ either f/is i n/func [ 1 ] [ either f/is i n/masm [ 1 ] [ f/is i n/reduce ] ] ] ] [ 0 ]
+;; what the value of a global is: 1 what a variable can hold, as far as can be seen; 2 code, for which g2m/enter would send every call back to the
+;; evaluator; 3 a masm word
+u/what: func [name i] [
+    either < i u/end [ either f/is i n/func [ 2 ] [ either f/is i n/masm [ m/define name + i 1 u/end 3 ] [ 1 ] ] ] [ 1 ]
 ]
 u/function-at?: func [i] [
     either either < i u/end [ f/is i n/func ] [ 0 ] [

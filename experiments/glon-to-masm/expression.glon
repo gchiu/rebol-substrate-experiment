@@ -16,7 +16,7 @@ c/block: func [b] [
 c/body: func [b] [ c/block b say [ DROP ] c/pop 1 ]
 c/plainly: func [] [
     ;; an argument: no result counts as none
-    either = c/k 2 [ l: c/label  say [ DUP LIT -1 EQ ZBRANCH ] ref l say [ DROP NONE ] def l  c/k: 1 ] [ none ]
+    either bit/odd / c/k 2 [ l: c/label  say [ DUP LIT -1 EQ ZBRANCH ] ref l say [ DROP NONE ] def l  c/k: - c/k 2 ] [ none ]
 ]
 c/value: func [i e] [ i: c/expression i e  c/plainly  i ]
 c/literal: func [i e op] [ either f/block? i e [ i ] [ c/no-name "" op " needs a block written out" ] ]
@@ -40,6 +40,11 @@ c/finish-two: func [op k known binds second tagged] [
     ;; both arguments are on the stack, or the second is a number; c/number? is set
     either = binds c/binds [ none ] [ known: 0 ]                       ;; the second argument gave a variable another value
     either c/number? [ c/pop 1  c/k: -1  c/known: 0 ] [ c/pop 2 ]
+    either = op 9 [
+        ;; = with something that is no integer: nor is the other, then
+        either either c/number? [ 0 ] [ either k [ = 0 c/k ] [ 0 ] ] [ c/block-in c/known ] [ none ]
+        either either c/number? [ 0 ] [ either k [ 0 ] [ c/k ] ] [ c/block-in known ] [ none ]
+    ] [ none ]
     c/k1: k
     c/k2: c/k
     c/second: second
@@ -72,7 +77,7 @@ c/print: func [] [
     c/pop 1
     c/check 10 c/k c/known -1 0
     say [ LIT 16 DIV PRINT LIT -1 ]
-    c/got 2
+    c/got 3
 ]
 
 ;; ---- control ----
@@ -98,7 +103,7 @@ c/either: func [name i e] [
     def end
     c/sure: bit/and c/sure sure
     c/whole: bit/and c/whole whole
-    either > k c/k [ c/k: k ] [ none ]
+    c/k: bit/or k c/k
     c/known: 0
     s/raw-at f/next no
 ]
@@ -164,7 +169,8 @@ c/skip: func [i e] [
                 t: c/what n
                 more: 0
                 either = t 2 [ more: s/raw-at u/arity - s/raw-at n/function n 1 ] [
-                    either > t 3 [ w: s/raw-at n/word n  more: either = w 10 [ 1 ] [ either = w 11 [ 3 ] [ either = w 15 [ 4 ] [ 2 ] ] ] ] [ none ]
+                    either > t 3 [ w: s/raw-at n/word n  more: either either = w 10 [ 1 ] [ = w 25 ] [ 1 ] [ either = w 11 [ 3 ] [ either = w 15 [ 4 ] [ 2 ] ] ] ] [
+                        either either = t 3 [ = 3 s/raw-at n/data n ] [ 0 ] [ more: s/raw-at m/args n ] [ none ] ]
                 ]
                 loop/while [ > more 0 ] [ j: c/skip j e  more: - more 1 ]
                 j
@@ -318,27 +324,23 @@ c/unknown: func [name] [
         ] [ 0 ] [ c/no-name "" name ": names with local/ and global/ are not supported" ] [ c/no-name "" name " is not defined in this source" ]
     ]
 ]
-n/begins?: func [name text] [
-    i: 0
-    loop/while [ either < i s/length text [ = n/char name i s/raw-at text i ] [ 0 ] ] [ i: + i 1 ]
-    = i s/length text
-]
 c/word: func [name i e] [
-    ;; what has no expression in it is said here: answers 0.  Else 1 word: 2 set 3 return 4 a function 5 two arguments 6 print 7 the others
+    ;; what has no expression in it is said here: answers 0.  Else 1 word: 2 set 3 return 4 a function 5 two arguments 6 print 7 a loop or either 8 blocks and masm words
     either = name n/none [ say [ NONE ] c/push  c/k: 1  0 ] [
         t: c/what name
         either either = name n/set [ either f/lit? i e [ = t 0 ] [ 0 ] ] [ 0 ] [ c/settable s/raw-at f/value i  2 ] [
         either = name n/return [ 3 ] [
         either = t 1 [ c/load c/is  0 ] [
         either = t 2 [ 4 ] [
-        either either = t 3 [ = 2 s/raw-at n/data name ] [ 0 ] [ c/no-name "" name " holds a block or code" ] [ none ]
+        either either = t 3 [ = 2 s/raw-at n/data name ] [ 0 ] [ c/no-name "" name " holds code" ] [ none ]
+        either either = t 3 [ = 3 s/raw-at n/data name ] [ 0 ] [ either < s/raw-at m/args name 0 [ m/look name ] [ none ]  8 ] [
         either = t 3 [ b/set u/plain name u/pass  say [ LIT ] o/add 6 name say [ @ ] c/push  c/k: 1  0 ] [
         either t [
             t: s/raw-at n/word name
             b/set u/guard t u/pass
-            either < t 10 [ 5 ] [ either = t 10 [ 6 ] [ 7 ] ]
+            either < t 10 [ 5 ] [ either = t 10 [ 6 ] [ either < t 24 [ 7 ] [ 8 ] ] ]
         ] [ c/unknown name ]
-        ] ] ] ] ]
+        ] ] ] ] ] ]
     ]
 ]
 c/simple: func [i] [
@@ -351,9 +353,30 @@ c/simple: func [i] [
     ] [ either = kind 3 [
         either = 1 c/what s/raw-at f/value i [ c/load c/is ] [ c/no-name "takes the value of " s/raw-at f/value i " without using it" ]
     ] [ either = kind 1 [ c/never "a string" ] [ either = kind 6 [ c/never "a block as a value" ] [
-        c/no "a word as a value: " put/form i c/refuse
+        n: s/raw-at f/value i
+        either either = 0 n/length n [ 1 ] [ either n/slash? n [ 1 ] [ < b/find-in n 58 s/raw-at n/start + n 1 ] ] [ c/no "a word as a value: " put/form i c/refuse ] [ none ]
+        say [ LIT ] o/add 8 n c/push
+        c/k: 1
     ] ] ] ]
     s/raw-at f/next i
+]
+c/block-args: func [name] [ either = name n/block-at [ 2 ] [ either = name n/block-len [ 1 ] [ s/raw-at m/args name ] ] ]
+c/block-op: func [name n] [
+    either = name n/block-at [ c/pop n say [ JSR {block-at} ] c/got 5 ] [
+    either = name n/block-len [ c/pop n say [ JSR {block-len} ] c/got 0 ] [
+        b/set u/run name u/pass
+        c/push c/push c/pop + n 2
+        say [ LIT ] o/add 10 name say [ JSR {run} DROP ]
+        either s/raw-at m/results name [ c/got 5 ] [ say [ LIT -1 ] c/got 3 ]
+    ] ]
+]
+c/argument: func [g j] [
+    ;; the value of a function's parameter j
+    c/plainly
+    c/hold
+    j: + * 20 g j
+    either s/raw-at v/block j [ c/block-in c/known ] [ none ]
+    c/raise-to v/kind j c/k
 ]
 c/expression: func [i e] [
     either < i e [ none ] [ c/never c/missing ]
@@ -382,17 +405,26 @@ c/expression: func [i e] [
         j: 0
         loop/while [ < j s/raw-at u/arity k ] [
             i: c/expression i e
-            c/plainly
-            c/raise-to v/kind + * 20 k j c/k
+            c/argument k j
             j: + j 1
         ]
         c/call k number binds
+    ] [ either = how 8 [
+        k: c/block-args name
+        j: 0
+        loop/while [ < j k ] [
+            i: c/expression i e
+            c/plainly
+            either j [ none ] [ c/block-in c/known ]                   ;; the first is a block, or usually one
+            j: + j 1
+        ]
+        c/block-op name k
     ] [ either how [
         either = how 3 [ c/return-begins ] [ none ]
         either = how 2 [ name: s/raw-at f/value i  i: + i 1 ] [ none ]
         i: c/expression i e
-        either = how 3 [ c/return ] [ c/plainly  either = how 1 [ c/assign name ] [ either = how 2 [ c/slot-store name ] [ c/print ] ] ]
-    ] [ none ] ] ] ]
+        either = how 3 [ c/return ] [ c/plainly  either = how 1 [ c/hold c/assign name ] [ either = how 2 [ c/hold c/slot-store name ] [ c/print ] ] ]
+    ] [ none ] ] ] ] ]
     either truth [
         c/plainly
         either c/k [ say [ LIT 2 DIV ] ] [ none ]
@@ -459,6 +491,7 @@ b/clear: func [array n] [ i: 0 loop/while [ < i n ] [ b/set array i 0  i: + i 1 
 u/over-again: func [] [
     b/clear v/kind * 20 u/count
     b/clear v/unset * 20 u/count
+    b/clear v/block * 20 u/count
     b/clear u/result u/count
     b/clear u/touch u/count
     b/clear u/returns u/count

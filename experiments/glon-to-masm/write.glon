@@ -200,11 +200,15 @@ w/depth: func [] [
     loop/while [ < i w/count ] [ f: s/raw-at w/names i  n: + + + n 3 s/raw-at u/deepest f s/raw-at u/saved f  i: + i 1 ]
     n
 ]
+w/masm-words: func [] [ i: 0  loop/while [ < i n/count ] [ either = u/pass s/raw-at u/run i [ w/sort-in i ] [ none ]  i: + i 1 ] ]
 w/table: func [] [
     line "do ["
     put/base put/text ".table: g2m/unit " put/int w/depth put/text " ["
     i: 0
     loop/while [ < i 15 ] [ either = u/pass s/raw-at u/guard + i 1 [ w/sort-in n/of block-at n/known i ] [ none ]  i: + i 1 ]
+    either = u/pass s/raw-at u/guard 24 [ w/sort-in n/block-at ] [ none ]
+    either = u/pass s/raw-at u/guard 25 [ w/sort-in n/block-len ] [ none ]
+    w/masm-words
     either w/many [ w/say-sorted put/byte 32 ] [ none ]
     put/text "create-sin raise " w/say-functions put/text "] ["
     i: 0
@@ -255,11 +259,12 @@ w/base: func [j] [
     type: s/raw-at x/type j
     value: s/raw-at x/value j
     either = type 3 [ put/text "g2m/code :" put/piece - s/raw-at l/piece value 1 ] [
-    either = type 5 [ put/text "g2m/code :g2m/" put/text block-at op/fill-names value ] [
+    either = type 5 [ either = value 15 [ put/text "+ 33 g2m/words-at" ] [ put/text "g2m/code :g2m/" put/text block-at op/fill-names value ] ] [
+    either = type 10 [ put/text "g2m/code :" put/name value ] [
     either = type 6 [ put/text "g2m/slot '" put/name value ] [
     either = type 7 [ put/text "g2m/number-at + 3 g2m/at :" put/function value ] [
     either = type 9 [ put/text "g2m/code :" put/piece s/raw-at x/code j ] [ put/text "+ 1 g2m/at " put/function / value 64 put/text ".entry" ]
-    ] ] ] ]
+    ] ] ] ] ]
 ]
 w/word: func [j] [
     either = 8 s/raw-at x/type j [
@@ -293,6 +298,12 @@ w/link: func [] [
     w/times x/count :w/word
     w/times x/count func [j] [ either s/raw-at x/said j [ none ] [ w/group j ] ]
     w/end
+    w/masm-words
+    w/times w/many func [j] [
+        f: s/raw-at w/sorted j
+        w/begin put/text "g2m/check-masm '" put/name f put/text " :" put/name f put/byte 32 put/int s/raw-at m/args f nl
+    ]
+    w/many: 0
     w/times w/count func [j] [ f: s/raw-at w/names j  w/begin put/text "g2m/check '" put/function f put/text " :" put/function f put/text " :" put/function f line ".copy" ]
     w/times w/count func [j] [
         f: s/raw-at w/names j

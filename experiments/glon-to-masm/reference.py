@@ -102,42 +102,48 @@ def masm_word(b, i):
     if i < len(b) and not isinstance(b[i], Block) and kind(b[i]) == 'number': n = int(b[i]); i += 1
     if i >= len(b) or not isinstance(b[i], Block): return 'is not written out'
     if not 0 <= n <= 16: return 'has too many arguments'
-    code = b[i]; at = {}; depth = n; results = None; i = 0; back = ''
+    code = b[i]; at = {}; here = set(); depth = n; results = None; i = 0; back = ''
     while i < len(code):
-        w = code[i]; a = code[i + 1] if i + 1 < len(code) else ''; i += 1
+        w = code[i]; i += 1
         if isinstance(w, Block): return 'has a block'
         if kind(w) == 'set':
-            w = w[:-1]
+            w = w[:-1]; here.add(w)
             if depth is None: depth = at.get(w)
             if depth is None or at.setdefault(w, depth) != depth: return 'has a stack that is not clear'
             back = ''; continue
         if depth is None: return 'has code that is not reached'
+        now = ''
+        if depth > 30: return 'has a stack that is too deep'
+        if depth < NEEDS.get(w, 2 if w in PLAIN else 0): return 'takes more than its arguments'
         if w in ('LIT', 'INT', 'ARITY', 'ZBRANCH', 'BRANCH'):
-            i += 1
+            if i >= len(code): return 'ends too early'
+            a = code[i]; i += 1
             if isinstance(a, Block): return 'has a block'
-            if w in ('LIT', 'INT', 'ARITY') and kind(a) != 'number' and not (w == 'LIT' and (a in SCRATCH or a[:2] == 'T_' or a[:3] == 'G1_')): return 'uses ' + a if a else 'ends too early'
             if w in ('ZBRANCH', 'BRANCH'):
                 if kind(a) != 'word': return 'has a jump to no label'
                 depth -= w == 'ZBRANCH'
                 if at.setdefault(a, depth) != depth: return 'has a stack that is not clear'
                 if w == 'BRANCH': depth = None
-            else: depth += 1
+            else:
+                scratch = kind(a) == 'word' and (a in SCRATCH or a[:3] == 'G1_')
+                if kind(a) != 'number' and not (w == 'LIT' and (scratch or kind(a) == 'word' and a[:2] == 'T_')): return 'uses ' + a
+                depth += 1; now = 'results %d' % int(a) if w == 'ARITY' and kind(a) == 'number' else '' if scratch else 'number'
         elif w == 'NONE': depth += 1
         elif w == 'EXIT':
-            if back not in ('ARITY 0', 'ARITY 1') or depth != 1 + int(back[6:]) or results not in (None, depth - 1): return 'does not end with ARITY 0 or 1 and nothing else'
+            if back not in ('results 0', 'results 1') or depth != 1 + int(back[8:]) or results not in (None, depth - 1): return 'does not end with ARITY 0 or 1 and nothing else'
             results = depth - 1; depth = None
         elif w in ('@', '!'):
-            if back[:4] in ('LIT ', 'INT ') and back[4:] not in SCRATCH and back[4:7] != 'G1_': return 'uses a cell by its number'
+            if back == 'number': return 'uses a cell by its number'
             depth -= 0 if w == '@' else 2
         elif w in PLAIN: depth += {'DUP': 1}.get(w, -1)
         else: return 'uses ' + w
-        if depth is not None and depth < 0: return 'takes more than its arguments'
-        back = w + ' ' + a if w in ('LIT', 'INT', 'ARITY') else ''
+        back = now
     if depth is not None or results is None: return 'does not end with ARITY 0 or 1 and nothing else'
-    if set(at) - {w[:-1] for w in code if kind(w) == 'set'}: return 'has a jump to no label'
+    if set(at) - here: return 'has a jump to no label'
     return n, results
 
 
+NEEDS = {'@': 1, '!': 2, 'DUP': 1, 'DROP': 1, 'ZBRANCH': 1}
 SCRATCH = ['SCRATCH_A', 'SCRATCH_B', 'SCRATCH_C', 'SCRATCH_D', 'SCRATCH_E', 'SCRATCH_F']
 
 
@@ -369,8 +375,7 @@ class Fn:
         for p in params:
             i = self.value(b, i); self.hold()
             if not isinstance(p, Block) and (f, p) in self.u.blocks: self.block_in(self.known)
-            old = self.u.kind.get((f, p), 0)
-            if not isinstance(p, Block) and self.k & ~old: self.u.kind[f, p] = self.k | old; self.u.changed = True
+            if not isinstance(p, Block) and self.k & ~self.u.kind.get((f, p), 0): self.u.kind[f, p] = self.k | self.u.kind.get((f, p), 0); self.u.changed = True
         if self.binds != binds:                                          # an argument gives a variable a value: it is kept after them, and they are said again
             self.out.remove(mark); self.late.add(k); self.say('%s COPY:%s:%d' % (mark, k, len(params))); more = ':%d' % len(params)
         self.under.pop(); self.say('JSR %s RESTORE:%s:%s%s' % (self.u.entry(f), f, k, more)); self.d -= len(params); self.push(); self.k = self.u.result.get(f, 0); self.known = None; return i
@@ -731,7 +736,7 @@ class Writer:
         for (code, base), cells in many.items():
             for i in range(0, len(cells), 200): single.append('g2m/address :%s %s [ %s ]' % (code, base, ' '.join(cells[i:i + 200])))
         self.does(single)
-        self.does(["g2m/check-masm '%s :%s %d" % (w, w, u.src.masm[w][0]) for w in u.guards if w in u.src.masm] + ["g2m/check '%s :%s :%s.copy" % (n, n, n) for n in names] + ['g2m/install %s.table :%s :%s.copy :%s.stub' % (self.base, n, n, n) for n in names] + ['none'])
+        self.does(["g2m/check-masm '%s :%s %d" % (w, w, u.src.masm[w][0]) for w in sorted(u.guards) if w in u.src.masm] + ["g2m/check '%s :%s :%s.copy" % (n, n, n) for n in names] + ['g2m/install %s.table :%s :%s.copy :%s.stub' % (self.base, n, n, n) for n in names] + ['none'])
 
     def does(self, lines):
         """The reader takes at most 512 values in a block: none of these lines has more than 10, and the entry of a function 22 in three"""
