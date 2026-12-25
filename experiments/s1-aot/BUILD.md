@@ -32,7 +32,8 @@ Install Lean 4.33.1 (its `lean` and `lake` in the PATH) and get the branch with 
     ./lean-setup.sh WORK                         # refuses any model but the one in MODEL-PIN
     ./prove-blocks.sh WORK OUT/blocks.h          # checks the proof, then the file
 
-Expected: `'Aot.block_correct' depends on axioms: [propext, Classical.choice, Quot.sound]`, and `all as proved` for
+Expected: `depends on axioms: [propext, Classical.choice, Quot.sound]` for `block_correct`, `s1_run_correct` and
+`s1_run_complete`, and `all as proved` for
 each file. `results/proof.txt` has the output for the evaluator in every profile and for every recipe.
 
 ## The tests
@@ -41,6 +42,8 @@ each file. `results/proof.txt` has the output for the evaluator in every profile
     CC="cc -m32" ./random_diff.py 914 6000 16    # 32-bit cells; needs gcc-multilib
     ./check-mistakes.py
     ./check-stale.py
+    ./runtime_diff.py WORK 1000 700              # the proved rules against s1_aot.c; after prove-blocks.sh
+    ./check-rules.py WORK                        # wrong rules must have no proof
     ./lean_diff.py WORK 48 600 32 -O1            # against the model; also 64, windows, or a profile's name
 
 For `windows`, `WINCC` names a compiler for x86_64 Windows and `WINE` what runs its programs.

@@ -74,8 +74,10 @@ reports nothing.
 
 | Test | Result |
 |---|---|
-| `prove-blocks.sh`: Lean 4 proves what a block does, and finds every block of a generated file to be the proved translation (`FORMAL.md`) | the evaluator for each profile and every recipe, 930 to 1,091 blocks each: all (`results/proof.txt`) |
+| `prove-blocks.sh`: Lean 4 proves what a block does and that the rules for choosing, dropping and interpreting give whole runs like S1's, and finds every block of a generated file to be the proved translation (`FORMAL.md`) | the evaluator for each profile and every recipe, 930 to 1,091 blocks each: all (`results/proof.txt`) |
 | `random_diff.py`: random programs, half of them changing their own code. Each runs as it is, after C has replaced its code, and with one cell changed. All of M, output, signal | 79,554 runs, 0 differ. GCC -O0 and -O1, Clang -O2 (Zig), the form without computed jumps, and 32-bit cells |
+| `runtime_diff.py`: the rules proved in Lean against `s1_aot.c`, at every turn: position, IP, SP, live blocks, and M at the end | 4,652 runs, 115,724 turns, 0 differ (`results/runtime.txt`) |
+| `check-rules.py`: 12 wrong rules in the Lean text | none can be proved |
 | `check-mistakes.py`: 14 mistakes put in on purpose | all noticed |
 | `lean_diff.py`: the pinned Lean model, with cells of 64 and 32 bits, Windows' `long`, and three sizes of memory (`MODEL-COVERAGE.md`) | 0 differ |
 | `check-stale.py`: reproducible, and every way to be stale is noticed | 19 of 19 |
@@ -126,4 +128,4 @@ LaTeX and DEFLATE are short, and their times include starting the program.
 The backend: `s1_aot.c`, `s1_aot.h`. Making blocks: `aot.py`, `recipes/`, `translate.py`, `code_dump.c`,
 `evaluator.c`, `evaluators.sh`, `cc-aot`. The proof: `lean/`, `prove-blocks.sh`, `FORMAL.md`. Tests:
 `random_diff.py` and `diff_driver.c`, `check-mistakes.py`, `check-stale.py`; against the model `lean_diff.py`,
-`lean-setup.sh`, `run_images.c`, `ExtRunner.lean`, `MODEL-PIN`, `MODEL-COVERAGE.md`. Timings: `build_apps.sh`, `bench_apps.py`, `results/`.
+`lean-setup.sh`, `runtime_diff.py`, `check-rules.py`, `run_images.c`, `ExtRunner.lean`, `MODEL-PIN`, `MODEL-COVERAGE.md`. Timings: `build_apps.sh`, `bench_apps.py`, `results/`.

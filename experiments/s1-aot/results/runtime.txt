@@ -1,0 +1,6 @@
+# ./runtime_diff.py WORK 1000 700            64-bit cells, GCC -O1
+2398 runs, 56974 turns (at enter 29620, jump 3889, GO 306, in the interpreter 23159); the live blocks changed inside a run 1488 times; 0 DIFFERENT
+# CC="cc -m32" ./runtime_diff.py WORK 4000 350 -O0            32-bit cells
+1222 runs, 25813 turns (at enter 15951, jump 1689, GO 200, in the interpreter 7973); the live blocks changed inside a run 777 times; 0 DIFFERENT
+# ./runtime_diff.py WORK 7000 300 -O2 -DS1_FAST_SWITCH        without computed jumps
+1032 runs, 32937 turns (at enter 19169, jump 1850, GO 149, in the interpreter 11769); the live blocks changed inside a run 650 times; 0 DIFFERENT

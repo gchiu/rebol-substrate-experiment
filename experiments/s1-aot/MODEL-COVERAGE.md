@@ -61,5 +61,6 @@ the model, or do not end. Frozen S1 went through the same and agrees as well.
   is still trusted.
 - **M between instructions.** The model has M[0] and M[1] right after every step, translated code only
   where something can read them. Proved for every way out of a block.
-- **When a block may run.** Proved: native code itself writes nothing in the code region. **Open**: that
-  `s1_aot.c` compares and drops blocks correctly is tested (`check-mistakes.py`), not proved.
+- **When a block may run, and whole runs.** Proved for the rules (`lean/RuntimeProof.lean`): choosing and dropping blocks,
+  the interpreter, going from block to block, and later runs. That `s1_aot.c` follows these rules is tested turn by
+  turn (`runtime_diff.py`), not proved.

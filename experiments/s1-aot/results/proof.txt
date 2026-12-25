@@ -1,5 +1,7 @@
 # ./prove-blocks.sh WORK ...: the evaluator for each profile, and each recipe
 'Aot.block_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aot.s1_run_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aot.s1_run_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
 evaluators/constrained-notask.h: 930 blocks (13000 cells): all as proved
 evaluators/constrained.h: 930 blocks (13000 cells): all as proved
 evaluators/default.h: 930 blocks (13000 cells): all as proved
