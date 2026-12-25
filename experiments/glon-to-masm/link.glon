@@ -22,12 +22,12 @@ g2m/fill: func [i words] [
     j: 0
     loop/while [ < j block-len words ] [ g2m/put-value + g2m/words-at + i j block-at words j  j: + j 1 ]
 ]
-g2m/fill 0 [ type type math math unbound-word ]
-g2m/fill 5 [ none none overflow divide-by-zero ]
-g2m/fill 10 [ + - * / < > <= >= print loop/repeat loop/range ]
+g2m/fill 0 [ type type math math unbound-word range g2m ]
+g2m/fill 7 [ none none overflow divide-by-zero ]
+g2m/fill 14 [ + - * / < > <= >= print loop/repeat loop/range block-at block-len not-compiled ]
 g2m/put :g2m/sin-type 8 g2m/words-at
-g2m/put :g2m/sin-id 26 + g2m/words-at 10
-g2m/put :g2m/sin-id 43 + g2m/words-at 5
+g2m/put :g2m/sin-id 38 + g2m/words-at 14
+g2m/put :g2m/sin-id 55 + g2m/words-at 7
 g2m/put-block :g2m/raise 10 [ raise create-sin g2m/sin-type g2m/sin-id g2m/sin-arg ]
 g2m/put-block :g2m/deep 7 [ none ]
 g2m/raises: func [code cells] [ i: 0  loop/while [ < i block-len cells ] [ g2m/put :code block-at cells i g2m/code :g2m/raise  i: + i 1 ] ]
@@ -37,15 +37,20 @@ g2m/raises :g2m/integer [ 35 ]
 g2m/raises :g2m/add [ 52 ]
 g2m/raises :g2m/multiply [ 59 ]
 g2m/raises :g2m/divide [ 32 44 ]
+g2m/raises :g2m/block-at [ 89 96 103 ]
+g2m/raises :g2m/block-len [ 40 ]
+g2m/raises :g2m/hold [ 73 ]
 g2m/put :g2m/subtract 8 + g2m/code :g2m/add 7
 g2m/put :g2m/enter 95 + g2m/code :g2m/enter 106
-g2m/put :g2m/enter 335 + g2m/code :g2m/enter 403
-g2m/put :g2m/enter 429 + g2m/code :g2m/enter 441
-;; three cells that last: 30 the record of the function entered   31 where the data stack then was   32 where its room ends
+g2m/put :g2m/enter 335 + g2m/code :g2m/enter 431
+g2m/put :g2m/enter 457 + g2m/code :g2m/enter 469
+;; four cells that last: 30 the record of the function entered   31 where the data stack then was   32 where its room ends
+;; 33 the lowest SP at which a function that may call itself may begin
 g2m/lasts: func [code i cells] [ j: 0  loop/while [ < j block-len cells ] [ g2m/put :code block-at cells j + g2m/words-at i  j: + j 1 ] ]
-g2m/lasts :g2m/enter 30 [ 1 4 307 486 493 ]
+g2m/lasts :g2m/enter 30 [ 1 4 307 514 521 ]
 g2m/lasts :g2m/enter 31 [ 297 ]
 g2m/lasts :g2m/enter 32 [ 270 ]
+g2m/lasts :g2m/enter 33 [ 290 300 ]
 g2m/lasts :g2m/raise 31 [ 4 ]
 g2m/lasts :g2m/deep 32 [ 1 ]
 g2m/lasts :g2m/astray 31 [ 4 ]
@@ -54,7 +59,7 @@ g2m/put-block :g2m/astray 13 g2m/astray-block
 g2m/put-block :g2m/astray 20 g2m/astray-block
 
 ;; ---- a unit ----
-g2m/natives: [ + 0 - 1 * 2 / 3 = 6 < 8 > 9 <= 10 >= 11 print 14 either 101 create-sin 105 raise 110 ]
+g2m/natives: [ + 0 - 1 * 2 / 3 = 6 < 8 > 9 <= 10 >= 11 print 14 either 101 create-sin 105 raise 110 block-len 112 block-at 113 ]
 g2m/native-of: func [word] [
     i: 0
     n: none
@@ -147,6 +152,12 @@ g2m/same-function?: func [f copy] [
         ] [ none ]
     ]
     ok
+]
+;; a masm word of the source: its text was looked at, so it must still be one, of as many arguments
+g2m/check-masm: func [word f arity] [
+    g2m/put-value g2m/pairs :f
+    either = 10 g2m/tag-at g2m/pairs [ none ] [ g2m/fail 'not-a-masm-word word ]
+    either = arity g2m/number-at + 1 g2m/at :f [ none ] [ g2m/fail 'not-the-masm-word-compiled word ]
 ]
 g2m/check: func [word f copy] [
     g2m/put-value g2m/pairs :f

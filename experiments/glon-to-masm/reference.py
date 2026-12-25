@@ -4,18 +4,19 @@ both must write the same file (compare.py).  README.md says what is compiled and
 
 A function is compiled to masm.  A value takes one cell of the data stack; parameters, locals and the counters of loops are on the
 return stack, below the return address.  Checks that cannot fail are left out: `kind` says what is known of a value,
-  0 an integer   1 any plain value   2 any plain value, or NOTHING (-1): no result, as print gives
+  0 an integer   1 a value that a variable can hold   + 2 or NOTHING (-1): no result, as print gives   + 4 or anything a block can hold
 and is worked out for every parameter, variable and function by going over the source until nothing changes."""
 import hashlib, re, sys
 HIGH = 2 ** 59 - 1; NOTHING = -1; UNSET = -2
 SITE = 24619; HASHED = 4         # RV_SITE and HASH_MIN of the evaluator: see Fn.bind
 ARITH = ['+', '-', '*', '/']; COMPARE = {'<': 'LT', '>': 'GT', '<=': 'LE', '>=': 'GE'}
-WORDS = ['+', '-', '*', '/', '<', '>', '<=', '>=', 'print', 'loop/repeat', 'loop/range']      # as in link.glon
-NATIVE = ARITH + list(COMPARE) + ['=', 'print', 'either']; LOOP = ['loop/while', 'loop/repeat', 'loop/range']
+WORDS = ['+', '-', '*', '/', '<', '>', '<=', '>=', 'print', 'loop/repeat', 'loop/range', 'block-at', 'block-len']      # as in link.glon
+NATIVE = ARITH + list(COMPARE) + ['=', 'print', 'either', 'block-at', 'block-len']; LOOP = ['loop/while', 'loop/repeat', 'loop/range']
 KEYWORD = ['func', 'return', 'raw', 'masm', 'vocabulary', 'set', 'none']
-OTHERS = ['values', 'do', 'invoke', 'reduce', 'create-sin', 'sin?', 'sin-type', 'sin-id', 'sin-arg', 'raise', 'judge', 'block-len', 'block-at', 'does', 'lambda',
+OTHERS = ['values', 'do', 'invoke', 'reduce', 'create-sin', 'sin?', 'sin-type', 'sin-id', 'sin-arg', 'raise', 'judge', 'does', 'lambda',
           'case', 'get', 'layout', 'panel', 'form', 'tabs']
 SIZE = {'LIT': 2, 'INT': 2, 'ARITY': 2, 'ZBRANCH': 2, 'BRANCH': 5, 'CALL': 21, 'DUP': 1, 'DROP': 1, '@': 1, '!': 1, 'EXIT': 17, 'JSR': 7, 'GO': 3}
+PLAIN = ['DUP', 'DROP', 'ADD', 'SUB', 'MUL', 'DIV', 'MOD', 'EQ', 'NE', 'LT', 'GT', 'LE', 'GE']      # what a masm word may use, with some of the others
 OPERAND = {'LIT': 1, 'ZBRANCH': 1, 'BRANCH': 1, 'CALL': 17, 'JSR': 3}
 
 
@@ -75,7 +76,7 @@ class Source:
     def __init__(self, text):
         b = read(text)
         if len(b) != 1 or not isinstance(b[0], Block): raise No('a source must be one block: [ ... ]')   # outside one, the reader binds no parameters
-        b = b[0]; self.functions, self.data, self.odd = {}, [], []; self.top(b)
+        b = b[0]; self.functions, self.data, self.odd, self.masm = {}, [], [], {}; self.top(b)
 
     def top(self, b):
         i = 0
@@ -89,8 +90,55 @@ class Source:
                 if b[i + 1:i + 2] == ['func'] and i + 3 < len(b) and isinstance(b[i + 2], Block) and isinstance(b[i + 3], Block):
                     self.functions[n] = (b[i + 2], b[i + 3]); i += 4; continue
                 self.data.append(n)
-                if i + 1 < len(b) and (isinstance(b[i + 1], Block) or b[i + 1] in ('masm', 'reduce', 'func')): self.odd.append(n)   # g2m/enter would send every call back
+                if b[i + 1:i + 2] == ['func']: self.odd.append(n)        # code: g2m/enter would send every call back
+                if b[i + 1:i + 2] == ['masm']: self.masm[n] = masm_word(b, i + 2)
             i += 1
+
+
+def masm_word(b, i):
+    """A masm word that compiled code can call: (arguments, results), or why not.  It may use the data stack, SCRATCH_A to SCRATCH_F and
+    memory, and nothing that calls, allocates, switches tasks or leaves elsewhere; and the stack must come out right on every way through it"""
+    n = 0
+    if i < len(b) and not isinstance(b[i], Block) and kind(b[i]) == 'number': n = int(b[i]); i += 1
+    if i >= len(b) or not isinstance(b[i], Block): return 'is not written out'
+    if not 0 <= n <= 16: return 'has too many arguments'
+    code = b[i]; at = {}; depth = n; results = None; i = 0; back = ''
+    while i < len(code):
+        w = code[i]; a = code[i + 1] if i + 1 < len(code) else ''; i += 1
+        if isinstance(w, Block): return 'has a block'
+        if kind(w) == 'set':
+            w = w[:-1]
+            if depth is None: depth = at.get(w)
+            if depth is None or at.setdefault(w, depth) != depth: return 'has a stack that is not clear'
+            back = ''; continue
+        if depth is None: return 'has code that is not reached'
+        if w in ('LIT', 'INT', 'ARITY', 'ZBRANCH', 'BRANCH'):
+            i += 1
+            if isinstance(a, Block): return 'has a block'
+            if w in ('LIT', 'INT', 'ARITY') and kind(a) != 'number' and not (w == 'LIT' and (a in SCRATCH or a[:2] == 'T_' or a[:3] == 'G1_')): return 'uses ' + a if a else 'ends too early'
+            if w in ('ZBRANCH', 'BRANCH'):
+                if kind(a) != 'word': return 'has a jump to no label'
+                depth -= w == 'ZBRANCH'
+                if at.setdefault(a, depth) != depth: return 'has a stack that is not clear'
+                if w == 'BRANCH': depth = None
+            else: depth += 1
+        elif w == 'NONE': depth += 1
+        elif w == 'EXIT':
+            if back not in ('ARITY 0', 'ARITY 1') or depth != 1 + int(back[6:]) or results not in (None, depth - 1): return 'does not end with ARITY 0 or 1 and nothing else'
+            results = depth - 1; depth = None
+        elif w in ('@', '!'):
+            if back[:4] in ('LIT ', 'INT ') and back[4:] not in SCRATCH and back[4:7] != 'G1_': return 'uses a cell by its number'
+            depth -= 0 if w == '@' else 2
+        elif w in PLAIN: depth += {'DUP': 1}.get(w, -1)
+        else: return 'uses ' + w
+        if depth is not None and depth < 0: return 'takes more than its arguments'
+        back = w + ' ' + a if w in ('LIT', 'INT', 'ARITY') else ''
+    if depth is not None or results is None: return 'does not end with ARITY 0 or 1 and nothing else'
+    if set(at) - {w[:-1] for w in code if kind(w) == 'set'}: return 'has a jump to no label'
+    return n, results
+
+
+SCRATCH = ['SCRATCH_A', 'SCRATCH_B', 'SCRATCH_C', 'SCRATCH_D', 'SCRATCH_E', 'SCRATCH_F']
 
 
 class Fn:
@@ -123,7 +171,7 @@ class Fn:
     # ---- variables ----
     def kind_of(self, v): return self.u.kind.get((self.name, v), 0)
     def join(self, v, k):
-        if k > self.kind_of(v): self.u.kind[self.name, v] = k; self.u.changed = True
+        if k & ~self.kind_of(v): self.u.kind[self.name, v] = k | self.kind_of(v); self.u.changed = True
 
     def new_var(self, v):
         if v not in self.vars:
@@ -170,6 +218,7 @@ class Fn:
         t, v = self.what(w)
         if t == 'global': self.u.plain(v); self.say('DUP LIT {slot:%s} !' % v)
         elif t == 'var':
+            if (self.name, v) in self.u.blocks: self.block_in(self.known)
             self.new_var(v); self.join(v, self.k); self.say('DUP'); self.bind(v)
             if self.k == 0: self.whole.add(v)
             else: self.whole.discard(v)
@@ -214,7 +263,7 @@ class Fn:
         order = lambda x: sorted(x, key=lambda v: 999 if v == 'r' else int(v)); self.out = []; self.saved = 0
         for w in code:
             if w == 'ROOM':
-                if recursive: self.say('LIT REG_SP @ LIT SCRATCH_F @ GE ZBRANCH {deep}')
+                if recursive: self.say('LIT REG_SP @ LIT {floor} @ GE ZBRANCH {deep}')
             elif w[:5] == 'SAVE:':
                 x = order(wanted.get(w.split(':')[2], ())); self.saved += len(x)
                 for v in x: self.at(v); self.say('@')
@@ -238,7 +287,8 @@ class Fn:
             elif x == 'loop/range' and is_lit(b, i + 1): yield bare(b[i + 1])
 
     def result(self, k):
-        if k > self.u.result.get(self.name, 0): self.u.result[self.name] = k; self.u.changed = True
+        old = self.u.result.get(self.name, 0)
+        if k & ~old: self.u.result[self.name] = k | old; self.u.changed = True
 
     def block(self, b):
         """Every expression of a block; the last one's value stays.  Answers its kind"""
@@ -252,8 +302,12 @@ class Fn:
     def value(self, b, i):
         """An argument: no result counts as none"""
         i = self.expr(b, i)
-        if self.k == 2: l = self.label(); self.say('DUP LIT -1 EQ ZBRANCH %s DROP NONE %s:' % (l, l)); self.k = 1
+        if self.k & 2: l = self.label(); self.say('DUP LIT -1 EQ ZBRANCH %s DROP NONE %s:' % (l, l)); self.k -= 2
         return i
+
+    def hold(self):
+        """Before a value goes into a variable"""
+        if self.k & 4: self.say('JSR {hold}'); self.k = 1
 
     def literal(self, b, i, what):
         if i >= len(b) or not isinstance(b[i], Block): raise No('%s needs a block written out' % what)
@@ -268,18 +322,20 @@ class Fn:
             if not -HIGH - 1 <= n <= HIGH: raise No('a number too large: ' + x)
             self.say('INT %d' % n); self.push(); self.k = 0; return i
         if t == 'string': raise No('a string')
-        if t == 'lit': raise No('a word as a value: ' + x)
+        if t == 'lit':
+            if len(x) < 2 or ':' in x or '/' in x: raise No('a word as a value: ' + x)
+            self.say('LIT {word:%s}' % x[1:]); self.push(); self.k = 1; return i
         if x == 'none': self.say('NONE'); self.push(); self.k = 1; return i
         if t == 'get':
             t, v = self.what(x[1:])
             if t != 'var': raise No('takes the value of %s without using it' % x[1:])
             self.load(v); return i
-        if t == 'set': i = self.value(b, i); self.assign(bare(x)); return i
+        if t == 'set': i = self.value(b, i); self.hold(); self.assign(bare(x)); return i
         if x == 'set' and is_lit(b, i) and self.what(x)[0] == '':
             w = bare(b[i])
             if w not in self.u.src.data: raise No('sets %s, which is not a variable of this source' % w)
             if w in self.params: raise No('sets %s, a parameter' % w)
-            i = self.value(b, i + 1); self.u.plain(w); self.say('DUP LIT {slot:%s} !' % w); return i
+            i = self.value(b, i + 1); self.hold(); self.u.plain(w); self.say('DUP LIT {slot:%s} !' % w); return i
         if x == 'return':
             self.u.returns.add(self.name); self.touch(); self.say('LIT {site:%s} LIT %d !' % (self.name, SITE)); self.touched = False
             called = len(self.called); i = self.expr(b, i); self.result(self.k); self.returned |= set(self.called[called:])
@@ -289,11 +345,13 @@ class Fn:
             self.say('BRANCH %s' % self.finish); self.k = 0; return i
         t, v = self.what(x)
         if t == 'var': self.load(v); return i
-        if t == 'global' and v in self.u.src.odd: raise No('%s holds a block or code' % x)
+        if t == 'global' and v in self.u.src.masm: return self.run(v, b, i)
+        if t == 'global' and v in self.u.src.odd: raise No('%s holds code' % x)
         if t == 'global': self.u.plain(v); self.say('LIT {slot:%s} @' % v); self.push(); self.k = 1; return i
         if t == 'function': return self.call(v, b, i)
         if t: self.u.guard(v); return getattr(self, 'do_' + {'+': 'add', '-': 'add', '*': 'multiply', '/': 'divide', '=': 'equal', 'print': 'print', 'either': 'either',
-                                                             'loop/while': 'while', 'loop/repeat': 'repeat', 'loop/range': 'range'}.get(v, 'compare'))(v, b, i)
+                                                             'loop/while': 'while', 'loop/repeat': 'repeat', 'loop/range': 'range',
+                                                             'block-at': 'block_at', 'block-len': 'block_len'}.get(v, 'compare'))(v, b, i)
         if x in OTHERS or x in KEYWORD: raise No('%s is not supported' % x)
         if '/' in x and x.split('/')[0] in ('local', 'global'): raise No('%s: names with local/ and global/ are not supported' % x)
         raise No('%s is not defined in this source' % x)
@@ -309,8 +367,10 @@ class Fn:
         if f in self.u.touch: self.touch()
         self.saves += 1; k = str(self.saves); mark = 'SAVE:%s:%s' % (f, k); self.say(mark); self.under.append(k); binds = self.binds; more = ''
         for p in params:
-            i = self.value(b, i)
-            if not isinstance(p, Block) and self.k > self.u.kind.get((f, p), 0): self.u.kind[f, p] = self.k; self.u.changed = True
+            i = self.value(b, i); self.hold()
+            if not isinstance(p, Block) and (f, p) in self.u.blocks: self.block_in(self.known)
+            old = self.u.kind.get((f, p), 0)
+            if not isinstance(p, Block) and self.k & ~old: self.u.kind[f, p] = self.k | old; self.u.changed = True
         if self.binds != binds:                                          # an argument gives a variable a value: it is kept after them, and they are said again
             self.out.remove(mark); self.late.add(k); self.say('%s COPY:%s:%d' % (mark, k, len(params))); more = ':%d' % len(params)
         self.under.pop(); self.say('JSR %s RESTORE:%s:%s%s' % (self.u.entry(f), f, k, more)); self.d -= len(params); self.push(); self.k = self.u.result.get(f, 0); self.known = None; return i
@@ -328,7 +388,10 @@ class Fn:
         else: i = self.value(b, i); two = self.k, self.known; self.d -= 2
         if self.binds != binds: one = one[0], None                       # the second argument gave a variable another value
         if check: self.check(op, one, two)
-        self.kinds = one[0], two[0] if two else 0; return i, k
+        self.kinds = one[0], two[0] if two else 0
+        if not check and two and not one[0] and two[0]: self.block_in(one[1])         # = with something that is no integer: nor is the other, then
+        if not check and two and one[0] and not two[0]: self.block_in(two[1])
+        return i, k
 
     def got(self, k): self.push(); self.k = k; self.known = None
 
@@ -361,7 +424,27 @@ class Fn:
         self.got(0); return i
 
     def do_print(self, op, b, i):
-        i = self.value(b, i); self.d -= 1; self.check(op, (self.k, self.known)); self.say('LIT 16 DIV PRINT LIT -1'); self.got(2); return i
+        i = self.value(b, i); self.d -= 1; self.check(op, (self.k, self.known)); self.say('LIT 16 DIV PRINT LIT -1'); self.got(3); return i
+
+    # ---- blocks ----
+    def block_in(self, v):
+        """The variable v is used as a block, or a word: so it is not to be taken for an integer, nor is what gives it its value"""
+        if v and (self.name, v) not in self.u.blocks: self.u.blocks.add((self.name, v)); self.u.changed = True
+        if v: self.join(v, 1)
+
+    def do_block_at(self, op, b, i): i = self.value(b, i); self.block_in(self.known); i = self.value(b, i); self.d -= 2; self.say('JSR {block-at}'); self.got(5); return i
+    def do_block_len(self, op, b, i): i = self.value(b, i); self.block_in(self.known); self.d -= 1; self.say('JSR {block-len}'); self.got(0); return i
+
+    def run(self, w, b, i):
+        """A masm word of the source"""
+        how = self.u.src.masm[w]
+        if isinstance(how, str): raise No('%s %s' % (w, how))
+        for j in range(how[0]):
+            i = self.value(b, i)
+            if not j: self.block_in(self.known)                          # the first is usually a block
+        self.u.guard(w); self.push(); self.push(); self.say('LIT {masm:%s} JSR {run} DROP' % w); self.d -= how[0] + 2
+        if not how[1]: self.say('LIT -1')
+        self.got(5 if how[1] else 3); return i
 
     # ---- control ----
     def truth(self, b, i):
@@ -377,7 +460,7 @@ class Fn:
         i = self.truth(b, i); other, end = self.label(), self.label(); yes, no = self.literal(b, i, op), self.literal(b, i + 1, op)
         self.say('ZBRANCH %s' % other); self.d -= 1; d = self.d; sure, whole = set(self.sure), set(self.whole)
         k = self.block(yes); self.say('BRANCH %s %s:' % (end, other)); self.d = d; sure, self.sure = self.sure, sure; whole, self.whole = self.whole, whole
-        k = max(k, self.block(no)); self.say('%s:' % end); self.sure &= sure; self.whole &= whole; self.k = k; self.known = None; return i + 2
+        k |= self.block(no); self.say('%s:' % end); self.sure &= sure; self.whole &= whole; self.k = k; self.known = None; return i + 2
 
     def assigned(self, b):
         """The variables a loop may give another value"""
@@ -420,7 +503,8 @@ class Fn:
         if x == 'set' and is_lit(b, i): return self.skip(b, i + 1)
         t, v = self.what(x); n = 0
         if t == 'function': n = len(self.u.src.functions[v][0])
-        if t in ('native', 'loop'): n = {'print': 1, 'either': 3, 'loop/range': 4}.get(v, 2)
+        if t in ('native', 'loop'): n = {'print': 1, 'either': 3, 'loop/range': 4, 'block-len': 1}.get(v, 2)
+        if t == 'global' and v in self.u.src.masm and not isinstance(self.u.src.masm[v], str): n = self.u.src.masm[v][0]
         for _ in range(n): i = self.skip(b, i)
         return i
 
@@ -462,7 +546,7 @@ class Unit:
         self.text, self.src = text, Source(text); self.why = {}
         self.data = self.src.data; every = dict(self.src.functions)
         while True:
-            try_ = [n for n in every if n not in self.why]; self.kind, self.result, self.unset, self.calls, self.places = {}, {}, set(), {}, {}; self.touch = set(); self.returns = set(); before = len(self.why)
+            try_ = [n for n in every if n not in self.why]; self.kind, self.result, self.unset, self.calls, self.places = {}, {}, set(), {}, {}; self.blocks = set(); self.touch = set(); self.returns = set(); before = len(self.why)
             while True:
                 self.changed = False; self.labels = 0; self.errors = {}; self.guards, self.plains = [], []; self.out = []; self.fns = {}
                 for n in try_:
@@ -534,7 +618,7 @@ def shorter(ops):
             if back(n) == ('BRANCH', w): del out[-n]
         elif back(1)[0] in ('BRANCH', 'GO'): continue                    # nothing comes here
         elif w == 'DROP':
-            if back(1)[0] in ('INT', 'NONE', 'DUP'): out.pop(); continue
+            if back(1)[0] in ('INT', 'NONE', 'DUP') or back(1) == ('LIT', '-1'): out.pop(); continue
             if back(1) == get and cell(back(2)): del out[-2:]; continue
             if back(1) == put and cell(back(2)):                         # a value given to a variable and not used further
                 n = 6 if back(3) == put and back(4) == ('LIT', '%d' % SITE) else 3
@@ -639,13 +723,15 @@ class Writer:
             elif what[:2] == 'v:': f, v = what[2:].split(':'); f = u.fns[f]; base = '+ 1 g2m/at %s.entry' % f.name; off = 4 + len(f.params) + (f.size - 1 if v == 'r' else int(v))
             elif what[:5] == 'slot:': base = "g2m/slot '" + what[5:]; off = 0
             elif what[:5] == 'site:': base = 'g2m/number-at + 3 g2m/at :' + what[5:]; off = 0
+            elif what[:5] == 'masm:': base = 'g2m/code :' + what[5:]; off = 0
             elif what[:5] == 'word:': single.append("g2m/put-word :%s %d '%s" % (code, at, what[5:])); continue
+            elif what == 'floor': base = '+ 33 g2m/words-at'; off = 0
             else: base = 'g2m/code :g2m/' + what; off = 0
             many.setdefault((code, base), []).append('%d %d' % (at, off))
         for (code, base), cells in many.items():
             for i in range(0, len(cells), 200): single.append('g2m/address :%s %s [ %s ]' % (code, base, ' '.join(cells[i:i + 200])))
         self.does(single)
-        self.does(["g2m/check '%s :%s :%s.copy" % (n, n, n) for n in names] + ['g2m/install %s.table :%s :%s.copy :%s.stub' % (self.base, n, n, n) for n in names] + ['none'])
+        self.does(["g2m/check-masm '%s :%s %d" % (w, w, u.src.masm[w][0]) for w in u.guards if w in u.src.masm] + ["g2m/check '%s :%s :%s.copy" % (n, n, n) for n in names] + ['g2m/install %s.table :%s :%s.copy :%s.stub' % (self.base, n, n, n) for n in names] + ['none'])
 
     def does(self, lines):
         """The reader takes at most 512 values in a block: none of these lines has more than 10, and the entry of a function 22 in three"""

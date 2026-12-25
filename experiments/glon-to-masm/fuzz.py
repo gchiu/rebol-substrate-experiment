@@ -14,8 +14,20 @@ from concurrent.futures import ThreadPoolExecutor
 H = os.path.dirname(os.path.abspath(__file__))
 NUMBERS = [0, 1, -1, 2, 3, 7, -5, 10, 16, 536870911, 536870912, -536870912, -536870913, 2 ** 40, -2 ** 40, 2 ** 58, -2 ** 58, 2 ** 59 - 1, -2 ** 59, 2 ** 59 - 2, 759250124, 759250125]
 SMALL = [0, 1, 2, 3, -1, 5]
-OTHER = ['none', "'red", "'green", '"text"', ':f0', '[ 1 2 ]', 'mark', ':+', 'block-at [ green: ] 0', 'block-at [ :red ] 0', "judge [ raise create-sin 'a 'b 3 ]"]
+OTHER = ['none', "'red", "'green", '"text"', ':f0', '[ 1 2 ]', 'mark', ':+', 'block-at [ green: ] 0', 'block-at [ :red ] 0', "judge [ raise create-sin 'a 'b 3 ]", 'cells', 'grid', 'odds', 'block-at nest 1']
 GLOBALS = ['count', 'total', 'app/state', 'mark']
+BLOCKS = """cells: [ 3 1 4 1 5 ]
+grid: [ [ 1 2 ] [ 3 4 5 ] 7 ]
+nest: [ [ 6 7 ] [ 8 9 10 ] ]
+odds: [ 1 none red 'green "t" [ 7 ] -5 ]
+box: 0
+made: reduce [ 4 5 ]
+put!: masm 3 [ LIT SCRATCH_C ! LIT SCRATCH_B ! DUP LIT 16 MOD SUB LIT SCRATCH_A ! LIT SCRATCH_C @ LIT SCRATCH_A @ LIT 2 ADD LIT SCRATCH_B @ LIT 16 DIV ADD ! ARITY 0 EXIT ]
+trade!: masm 3 [
+    LIT SCRATCH_F ! LIT 16 DIV ADD LIT 4 SUB LIT SCRATCH_E ! LIT SCRATCH_E @ @ LIT 0 LIT 1 SUB ZBRANCH never
+    LIT SCRATCH_F @ LIT SCRATCH_E @ ! ARITY 1 EXIT
+  never: ARITY 1 EXIT ]
+first-of: masm 1 [ LIT 4 SUB @ ARITY 1 EXIT ]"""
 
 
 class Gen:
@@ -32,6 +44,7 @@ class Gen:
             if y < .68: return ':' + r.choice(self.vars) if self.vars else '1'
             if y < .71: return 'none'
             return self.num()
+        if self.blocks and r.random() < .3: return self.on_blocks(d)
         if x < .33 and self.vars:                               # two values that are often no integers, or a large number written out
             v = r.choice(self.vars); w = r.choice(self.vars + ['mark', 'mark', '536870912', '1152921504606847', '576460752303423487', '-576460752303423488'])
             return '%s %s %s' % (r.choice('+ * < = = /'.split()), v, w)
@@ -43,6 +56,23 @@ class Gen:
         if x < .90: return 'return ' + self.expr(d - 1)
         if x < .93 and self.loops < 2: return self.loop(d)
         return self.call(d)
+
+    def block(self):
+        r = self.r; x = r.random()
+        if x < .7 or not self.vars: return r.choice(['cells', 'cells', 'cells', 'grid', 'odds', 'box', 'made', 'block-at grid %d' % r.randrange(3), 'block-at nest %d' % r.randrange(2)])
+        return r.choice(self.vars)
+
+    def on_blocks(self, d):
+        """put! and trade! do not look where they write, so they get only blocks and places that are sure to be there.  No block gets into itself"""
+        r = self.r; x = r.random()
+        if x < .5: return 'block-at %s %s' % (self.block(), str(r.randrange(-1, 6)) if r.random() < .6 else self.expr(d - 1))
+        if x < .6: return 'block-len ' + self.block()
+        if x < .65: return 'first-of ' + r.choice(['cells', 'grid', 'odds', 'made', 'block-at nest 1'])
+        if x < .78: return r.choice(['box: ', "set 'box ", self.r.choice(self.locals + self.free) + ': ']) + self.block()
+        if x < .82: return '= %s %s' % (self.block(), self.block())
+        b, n = r.choice([('cells', 5), ('cells', 5), ('odds', 7), ('block-at nest 0', 2), ('block-at nest 1', 3), ('grid', 3), ('made', 2)])
+        v = r.choice(['cells', 'odds', 'made', '9']) if b == 'grid' else r.choice([self.num(), "'blue", 'none', '+ 1 ' + self.expr(d - 1), '* 1 ' + self.expr(d - 1)])
+        return '%s %s %d %s' % (r.choice(['put!', 'put!', 'trade!']), b, r.randrange(n), v)
 
     def call(self, d):
         r = self.r; own = self.calls < 2 and self.fuel and not self.loops
@@ -88,8 +118,8 @@ class Gen:
         self.fns.append((self.name, len(self.params), self.fuel)); return '%s: func [ %s ] [ %s %s ]' % (self.name, ' '.join(self.params), start, b)
 
     def program(self):
-        self.heads = [(self.r.random() < .5, self.r.randrange(4)) for _ in range(3)]
-        src = '[\n%s\n%s\n]\n' % ('\n'.join('%s: %s' % (g, "'green" if g == 'mark' else i) for i, g in enumerate(GLOBALS)), '\n'.join(self.function(i) for i in range(3)))
+        self.blocks = self.r.random() < .75; self.heads = [(self.r.random() < .5, self.r.randrange(4)) for _ in range(3)]
+        src = '[\n%s\n%s\n%s\n]\n' % (BLOCKS, '\n'.join('%s: %s' % (g, "'green" if g == 'mark' else i) for i, g in enumerate(GLOBALS)), '\n'.join(self.function(i) for i in range(3)))
         calls = []; r = self.r
         for k in range(30):
             n, p, fuel = r.choice(self.fns); a = [r.choice(OTHER) if r.random() < .2 else str(r.choice(NUMBERS if r.random() < .4 else SMALL)) for _ in range(p)]
@@ -97,16 +127,17 @@ class Gen:
             c = ' '.join([n] + a); x = r.random()
             c = 'invoke :%s' % c if x < .1 else '+ 1 ' + c if x < .2 else 'either 1 [ %s ] [ 0 ]' % c if x < .3 else c
             calls.append('[ judge [ %s ] ]' % c if x < .99 else '[ w: func [ ] [ return %s ] judge [ w ] ]' % c)
+            if self.blocks and p and not fuel and r.random() < .06: calls.append('[ w: func [ q ] [ judge [ %s ] ] w 3 ]' % ' '.join([n, '[ + q 1 ]'] + a[1:]))       # a block that belongs to a call
             if k == 20: calls.append(r.choice(['[ keep: :f1 f1: func [%s] [ 5 ] none ]' % ' '.join('abc'[:self.fns[1][1]]), '[ old: :+ +: func [ a b ] [ - a b ] none ]', "[ app/state: [ 1 ] none ]", '[ x: 5 i: 7 none ]',
-                                                "[ total: :f0 none ]", '[ none ]']))
-            if k % 5 == 4: calls += ['[ %s ]' % g for g in GLOBALS if g != 'total'] + ['[ :total ]']
+                                                "[ total: :f0 none ]", '[ none ]', '[ put! cells %d :f0 none ]' % r.randrange(5), '[ put! odds %d :+ none ]' % r.randrange(5), '[ box: cells none ]', '[ cells: 5 none ]']))
+            if k % 5 == 4: calls += ['[ %s ]' % g for g in GLOBALS if g != 'total'] + ['[ :total ]'] + ['[ %s ]' % g for g in ('cells', 'grid', 'nest', 'odds', 'made', ':box')]
         return src, calls
 
 
 def cases():
     """What random programs meet too seldom.  Many calls to a run, but one to a run if it may stop the machine"""
     for f in sorted(glob.glob(H + '/cases/*.txt')):
-        l = open(f).read().split('\n')[:-1]; n = 1 if 'return' in f else 40
+        l = open(f).read().split('\n')[:-1]; n = 1 if 'return' in f else 20 if 'blocks' in f else 40
         for i in range(0, len(l), n): yield f[:-4] + '.glon', l[i:i + n]
     for f in 'add', 'subtract', 'multiply', 'divide': yield H + '/cases/arithmetic.glon', ['[ judge [ %s %d %d ] ]' % (f, a, b) for a in NUMBERS for b in NUMBERS]
     f = H + '/cases/constants.glon'; names = re.findall(r'^(\S+): func', open(f).read(), re.M)
@@ -117,6 +148,7 @@ def run(glon, files, limit):
     """How it ends (end, stop, space, slow), the lines it printed, and more: where the machine stopped and what its RP was"""
     try: q = subprocess.run([glon, *files], capture_output=True, encoding='latin-1', timeout=limit); out, err = q.stdout, q.stderr
     except subprocess.TimeoutExpired as e: return 'slow', (e.stdout or b'').decode('latin-1').split('\n')[:-1], ''
+    out, err = (re.sub(r'(SIN! escape \w+) \d+', r'\1 #', x) for x in (out, err))        # the number of a function's place in all that is loaded
     lines = re.sub(r'#\[word \d+\]|(?<=\[ 1536 )\d+(?= 0 0 0)', '#', out).split('\n')        # the numbers symbols have inside
     if 'code space exhausted' in err: return 'space', lines, ''
     if 'halted' in err:
@@ -124,12 +156,14 @@ def run(glon, files, limit):
         if not m: return 'stop', lines, err, 0
         ip, sp, rp = map(int, m.groups())
         return 'stop', lines, 'IP=%d %s' % (ip, err.split('glon: ')[-1]), rp
-    return 'end', lines + [str(q.returncode)], err if q.returncode else ''
+    return 'end', lines + [str(q.returncode)], re.sub(r'.*?glon: ', '', err, flags=re.S) if q.returncode else ''
 
 
 def judge(a, b):
     """What two runs say together.  How deep endless recursion gets, and how far an endless loop, may differ"""
     if b[0] == 'space': return 'space'
+    k = next((i for i, l in enumerate(b[1]) if 'g2m not-compiled' in l), -1)
+    if k >= 0: return 'cannot keep a function' if a[1][:k] == b[1][:k] and re.search(r'not-compiled (#\[|\[)', b[1][k]) else 'DIFFERENT'
     if 'slow' in (a[0], b[0]):
         n = min(len(a[1]), len(b[1])); short = a[1] if len(a[1]) <= len(b[1]) else b[1]
         if a[1][:n] != b[1][:n]: return 'DIFFERENT'

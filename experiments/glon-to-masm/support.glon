@@ -2,8 +2,7 @@
 ;;
 ;; Compiled code keeps its parameters, locals and the address to return to in cells of the function's own, after its record; the values of
 ;; an expression are on the data stack, and so is what a call that may come back to the function must not lose.
-;; Between instructions it uses SCRATCH_A and SCRATCH_B (operands), SCRATCH_D (what went wrong) and SCRATCH_F (the lowest SP at
-;; which a function that may call itself may begin).  Nothing outside runs while it runs.
+;; Between instructions it uses SCRATCH_A and SCRATCH_B (operands) and SCRATCH_D (what went wrong).  Nothing outside runs while it runs.
 ;;
 ;; A unit is what was compiled from one source.  Its table is an array of cells in a STRING!, which the collector does not move:
 ;;   0 how many globals there were when last checked   1 a guard has failed   3 data stack cells that all functions together need
@@ -52,14 +51,15 @@ g2m/find: masm 1 [
 
 ;; ---- called by compiled code ----
 ;; g2m/raise: raises the SIN! the evaluator would.  On the stack is 32 * kind + word; the kinds are
-;;   0 the first operand has the wrong type   1 the second has   2 overflow   3 division by zero   4 unbound word
+;;   0 the first operand has the wrong type   1 the second has   2 overflow   3 division by zero   4 unbound word   5 the second is out of range
+;;   6 a value from a block that compiled code cannot keep: see g2m/hold
 g2m/raise: masm 0 [ LIT SCRATCH_D ! LIT 0 @ LIT REG_SP ! again: LIT 0 CALL run-block BRANCH again ]
 ;; g2m/over ( first operand ): overflow, whose SIN! has that operand
 g2m/over: masm 0 [ LIT SCRATCH_A ! LIT 64 BRANCH 0 ]
 g2m/sin-type: masm 0 [ LIT SCRATCH_D @ LIT 32 DIV LIT 0 ADD @ ARITY 1 EXIT ]
 g2m/sin-id: masm 0 [
-    LIT SCRATCH_D @ LIT 128 LT ZBRANCH si-unbound
-    LIT SCRATCH_D @ LIT 64 LT ZBRANCH si-math
+    LIT SCRATCH_D @ LIT 32 DIV LIT 4 NE ZBRANCH si-unbound
+    LIT SCRATCH_D @ LIT 32 DIV LIT 5 MOD LIT 2 LT ZBRANCH si-math
     LIT SCRATCH_D @ LIT 32 MOD LIT 0 ADD @ BRANCH si-end
   si-math:
     LIT SCRATCH_D @ LIT 32 DIV LIT 0 ADD @ BRANCH si-end
@@ -69,8 +69,8 @@ g2m/sin-id: masm 0 [
     ARITY 1 EXIT
 ]
 g2m/sin-arg: masm 0 [
-    LIT SCRATCH_D @ LIT 128 LT ZBRANCH sa-none
-    LIT SCRATCH_D @ LIT 32 DIV LIT 1 EQ ZBRANCH sa-first
+    LIT SCRATCH_D @ LIT 32 DIV LIT 4 NE ZBRANCH sa-none
+    LIT SCRATCH_D @ LIT 32 DIV LIT 4 MOD LIT 1 EQ ZBRANCH sa-first
     LIT SCRATCH_B @ BRANCH sa-end
   sa-first:
     LIT SCRATCH_A @ BRANCH sa-end
@@ -149,10 +149,55 @@ g2m/equal: masm 0 [
   eq-not:
     LIT 0 LIT SCRATCH_C @ LIT REG_IP !
 ]
+;; ---- blocks: the value of one less 6 is where its count is, then its site, below 0 if it belongs to a call, then its values ----
+;; g2m/block-at ( block index -> value ), g2m/block-len ( block -> count )
+g2m/block-at: masm 0 [
+    LIT SCRATCH_C ! LIT SCRATCH_B ! LIT SCRATCH_A !
+    LIT SCRATCH_A @ LIT 16 MOD LIT 6 EQ ZBRANCH ba-block
+    LIT SCRATCH_B @ LIT 16 MOD LIT 0 EQ ZBRANCH ba-index
+    LIT SCRATCH_B @ LIT 0 GE ZBRANCH ba-range
+    LIT SCRATCH_B @ LIT 16 DIV LIT SCRATCH_A @ LIT 6 SUB @ LT ZBRANCH ba-range
+    LIT SCRATCH_A @ LIT 4 SUB LIT SCRATCH_B @ LIT 16 DIV ADD @ LIT SCRATCH_C @ LIT REG_IP !
+  ba-block:
+    LIT 11 BRANCH 0
+  ba-index:
+    LIT 43 BRANCH 0
+  ba-range:
+    LIT 171 BRANCH 0
+]
+g2m/block-len: masm 0 [
+    LIT SCRATCH_C ! LIT SCRATCH_A !
+    LIT SCRATCH_A @ LIT 16 MOD LIT 6 EQ ZBRANCH bl-block
+    LIT SCRATCH_A @ LIT 6 SUB @ LIT 16 MUL LIT SCRATCH_C @ LIT REG_IP !
+  bl-block:
+    LIT 12 BRANCH 0
+]
+;; g2m/hold ( value -> value ): before a value from a block goes into a variable.  A function there would be called when the variable is
+;; read, with arguments that no compiler can know, so it is a SIN! instead: [ g2m not-compiled value ].  So is a block that belongs to a call
+g2m/hold: masm 0 [
+    LIT SCRATCH_C ! LIT SCRATCH_A !
+    LIT SCRATCH_A @ LIT 16 MOD DUP LIT 6 LT ZBRANCH ho-more
+    DROP
+  ho-yes:
+    LIT SCRATCH_A @ LIT SCRATCH_C @ LIT REG_IP !
+  ho-more:
+    DUP LIT 6 EQ ZBRANCH ho-other
+    DROP LIT SCRATCH_A @ LIT 5 SUB @ LIT 0 LT ZBRANCH ho-yes
+    BRANCH ho-no
+  ho-other:
+    LIT 12 SUB DUP LIT 2 SUB MUL ZBRANCH ho-yes
+  ho-no:
+    LIT 205 BRANCH 0
+]
+;; g2m/run ( arguments code -> results count ): a masm word of the source, which goes back to the caller by its own EXIT
+g2m/run: masm 0 [
+    LIT REG_RP @ LIT 1 SUB LIT REG_RP !
+    LIT REG_RP @ ! LIT REG_IP !
+]
 ;; g2m/enter ( arguments record -> result count ): where the evaluator's word for each compiled function goes.  The record of a function is
 ;; an array like a unit's: 0 the unit's table   1 how many parameters   2 where its code begins   3 a block for the evaluator to run
 ;; instead   then from 4 what each parameter must be: 0 an integer, 1 a plain value.
-;; May the compiled code run?  Then SCRATCH_C and SCRATCH_F are set
+;; May the compiled code run?  Then the cells that last are set
 g2m/enter: masm 0 [
     LIT 0 ! LIT 0 @ @ LIT SCRATCH_D !
     LIT SCRATCH_D @ LIT 8 ADD LIT SCRATCH_E !
@@ -192,8 +237,8 @@ g2m/enter: masm 0 [
     LIT 24631 @ LIT 64 ADD LIT SCRATCH_C !
   re-floor:
     LIT SCRATCH_C @ LIT 1 SUB LIT 0 !
-    LIT SCRATCH_C @ LIT 40 ADD LIT SCRATCH_D @ LIT 3 ADD @ ADD LIT SCRATCH_F !
-    LIT REG_SP @ DUP LIT 0 ! LIT SCRATCH_F @ GE ZBRANCH re-no
+    LIT SCRATCH_C @ LIT 40 ADD LIT SCRATCH_D @ LIT 3 ADD @ ADD LIT 0 !
+    LIT REG_SP @ DUP LIT 0 ! LIT 0 @ GE ZBRANCH re-no
   re-yes:
     LIT 0 @ LIT SCRATCH_E !
     LIT SCRATCH_E @ LIT 1 ADD @ LIT SCRATCH_B !
@@ -201,13 +246,20 @@ g2m/enter: masm 0 [
   en-each:
     LIT SCRATCH_B @ ZBRANCH en-call
     LIT 0 LIT SCRATCH_A @ @ LIT SCRATCH_E @ LIT 3 ADD LIT SCRATCH_B @ ADD @ ZBRANCH en-integer
-    ;; a value that a word can hold without being run or escaping: a number, none, a word, a string or a SIN!.  Below it, where to go on
+    ;; a value that a word can hold without being run or escaping: a number, none, a word, a string, a SIN!, or a block that belongs to no
+    ;; call.  Below it, where to go on
   en-plain:
-    LIT 16 MOD DUP LIT 6 LT ZBRANCH en-more
-    DROP LIT REG_IP !
+    DUP LIT 16 MOD DUP LIT 6 LT ZBRANCH en-more
+    DROP DROP LIT REG_IP !
   en-more:
-    LIT 12 SUB DUP LIT 2 SUB MUL ZBRANCH en-go
+    DUP LIT 6 EQ ZBRANCH en-other
+    DROP LIT 5 SUB @ LIT 0 LT ZBRANCH en-go
     BRANCH en-not
+  en-other:
+    LIT 12 SUB DUP LIT 2 SUB MUL ZBRANCH en-fine
+    DROP BRANCH en-not
+  en-fine:
+    DROP
   en-go:
     LIT REG_IP !
   en-integer:
