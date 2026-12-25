@@ -1,0 +1,10 @@
+[
+mod: func [a b] [ - a * b / a b ]
+gcd: func [a b] [ either = b 0 [ a ] [ gcd b mod a b ] ]
+sum-gcd: func [n] [
+    i: 1
+    s: 0
+    loop/while [ < i n ] [ s: + s gcd n i  i: + i 1 ]
+    s
+]
+]

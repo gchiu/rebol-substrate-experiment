@@ -1,0 +1,21 @@
+[
+collatz: func [n] [
+    steps: 0
+    loop/while [ > n 1 ] [
+        half: / n 2
+        either = n * half 2 [ n: half ] [ n: + * n 3 1 ]
+        steps: + steps 1
+    ]
+    steps
+]
+longest: func [limit] [
+    best: 0
+    i: 1
+    loop/while [ < i limit ] [
+        s: collatz i
+        either > s best [ best: s ] [ none ]
+        i: + i 1
+    ]
+    best
+]
+]

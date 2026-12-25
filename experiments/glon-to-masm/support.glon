@@ -1,0 +1,240 @@
+;; support.glon -- what every compiled source needs: loaded before the first file compile.glon makes.
+;;
+;; Compiled code keeps its parameters and locals on the return stack and the values of an expression on the data stack.
+;; Between instructions it uses SCRATCH_A and SCRATCH_B (operands), SCRATCH_C (the floor of the data stack), SCRATCH_D (what
+;; went wrong) and SCRATCH_F (the lowest RP at which a call may begin).  Nothing outside runs while it runs.
+;;
+;; A unit is what was compiled from one source.  Its table is an array of cells in a STRING!, which the collector does not move:
+;;   0 how many globals there were when last checked   1 a guard has failed   2 return stack cells per call   3 data stack cells per call
+;;   4 guards   5 plain globals   6 locals   7 functions   then from 8: (slot, value) for each guard, slot for each plain global, word for
+;;   each local, (function, copy of the original) for each function
+[
+;; ---- reading and writing cells; addresses are integers ----
+g2m/code: masm 1 [ DUP LIT 16 MOD SUB @ LIT 16 MUL ARITY 1 EXIT ]
+g2m/arity: masm 1 [ DUP LIT 16 MOD SUB LIT 1 ADD @ LIT 16 MUL ARITY 1 EXIT ]
+g2m/tag: masm 1 [ LIT 16 MOD LIT 16 MUL ARITY 1 EXIT ]
+g2m/at: masm 1 [ DUP LIT 16 MOD SUB LIT 16 MUL ARITY 1 EXIT ]
+g2m/put-number: masm 2 [ LIT 16 DIV LIT SCRATCH_A ! LIT 16 DIV LIT SCRATCH_B ! LIT SCRATCH_A @ LIT SCRATCH_B @ ! ARITY 0 EXIT ]
+g2m/put-value: masm 2 [ LIT SCRATCH_A ! LIT 16 DIV LIT SCRATCH_B ! LIT SCRATCH_A @ LIT SCRATCH_B @ ! ARITY 0 EXIT ]
+g2m/copy-cell: masm 2 [ LIT 16 DIV LIT SCRATCH_B ! LIT 16 DIV @ LIT SCRATCH_B @ ! ARITY 0 EXIT ]
+g2m/holds?: masm 2 [ LIT 16 DIV LIT SCRATCH_A ! LIT 16 DIV @ LIT SCRATCH_A @ EQ LIT 16 MUL ARITY 1 EXIT ]
+g2m/tag-at: masm 1 [ LIT 16 DIV @ LIT 16 MOD LIT 16 MUL ARITY 1 EXIT ]
+g2m/table: masm 1 [
+    LIT 16 DIV LIT SCRATCH_F !
+    LIT SCRATCH_F @ LIT 16 ADD LIT 16 DIV LIT 16 MUL LIT GC_KIND_STRING CALL alloc LIT SCRATCH_C !
+    LIT SCRATCH_F @ LIT SCRATCH_C @ !
+  tb-loop:
+    LIT SCRATCH_F @ ZBRANCH tb-done
+    LIT 0 LIT SCRATCH_C @ LIT SCRATCH_F @ ADD !
+    LIT SCRATCH_F @ LIT 1 SUB LIT SCRATCH_F !
+    BRANCH tb-loop
+  tb-done:
+    LIT SCRATCH_C @ LIT T_STRING ADD ARITY 1 EXIT
+]
+;; g2m/find ( word -> address ): where the value of a global is, or 0
+g2m/find: masm 1 [
+    LIT SCRATCH_C !
+    LIT GC_GLOBAL_CTX @ LIT 7 SUB LIT SCRATCH_A !
+    LIT SCRATCH_A @ LIT 1 ADD @ LIT SCRATCH_B !
+    LIT SCRATCH_A @ LIT 3 ADD LIT SCRATCH_A !
+  fi-loop:
+    LIT SCRATCH_B @ ZBRANCH fi-no
+    LIT SCRATCH_A @ @ LIT SCRATCH_C @ EQ ZBRANCH fi-next
+    LIT SCRATCH_A @ LIT 1 ADD LIT 16 MUL ARITY 1 EXIT
+  fi-next:
+    LIT SCRATCH_A @ LIT 2 ADD LIT SCRATCH_A !
+    LIT SCRATCH_B @ LIT 1 SUB LIT SCRATCH_B !
+    BRANCH fi-loop
+  fi-no:
+    INT 0 ARITY 1 EXIT
+]
+;; g2m/same-function? ( :f :g -> 1|0 ): the same parameters, body and place of binding, cell by cell
+g2m/same-function?: masm 2 [
+    LIT 8 SUB LIT SCRATCH_B ! LIT 8 SUB LIT SCRATCH_A !
+    LIT REG_SP @ LIT SCRATCH_F !
+    LIT SCRATCH_A @ LIT 2 ADD @ LIT SCRATCH_B @ LIT 2 ADD @ EQ ZBRANCH sf-no
+    LIT SCRATCH_A @ LIT 4 ADD @ LIT SCRATCH_B @ LIT 4 ADD @ EQ ZBRANCH sf-no
+    LIT 0
+    LIT SCRATCH_A @ @ LIT SCRATCH_B @ @
+    LIT SCRATCH_A @ LIT 1 ADD @ LIT SCRATCH_B @ LIT 1 ADD @
+  sf-pair:
+    DUP ZBRANCH sf-yes
+    LIT SCRATCH_D ! LIT SCRATCH_C !
+    LIT SCRATCH_C @ LIT 16 MOD LIT 6 EQ ZBRANCH sf-no
+    LIT SCRATCH_D @ LIT 16 MOD LIT 6 EQ ZBRANCH sf-no
+    LIT SCRATCH_C @ LIT 6 SUB LIT SCRATCH_C ! LIT SCRATCH_D @ LIT 6 SUB LIT SCRATCH_D !
+    LIT SCRATCH_C @ @ LIT SCRATCH_D @ @ EQ ZBRANCH sf-no
+    LIT SCRATCH_C @ LIT 1 ADD @ LIT 0 LT LIT SCRATCH_D @ LIT 1 ADD @ LIT 0 LT EQ ZBRANCH sf-no
+    LIT SCRATCH_C @ @ LIT SCRATCH_E !
+  sf-cell:
+    LIT SCRATCH_E @ ZBRANCH sf-pair
+    LIT SCRATCH_C @ LIT 1 ADD LIT SCRATCH_E @ ADD @ LIT SCRATCH_D @ LIT 1 ADD LIT SCRATCH_E @ ADD @ NE ZBRANCH sf-next
+    LIT SCRATCH_C @ LIT 1 ADD LIT SCRATCH_E @ ADD @ LIT SCRATCH_D @ LIT 1 ADD LIT SCRATCH_E @ ADD @
+  sf-next:
+    LIT SCRATCH_E @ LIT 1 SUB LIT SCRATCH_E !
+    BRANCH sf-cell
+  sf-no:
+    LIT SCRATCH_F @ LIT REG_SP ! INT 0 ARITY 1 EXIT
+  sf-yes:
+    LIT SCRATCH_F @ LIT REG_SP ! INT 1 ARITY 1 EXIT
+]
+
+;; ---- called by compiled code ----
+;; g2m/raise: raises the SIN! the evaluator would.  SCRATCH_D is 32 * kind + word; the kinds are
+;;   0 the first operand has the wrong type   1 the second has   2 overflow   3 division by zero   4 unbound word
+g2m/raise: masm 0 [ again: LIT 0 CALL run-block BRANCH again ]
+g2m/sin-type: masm 0 [ LIT SCRATCH_D @ LIT 32 DIV LIT 0 ADD @ ARITY 1 EXIT ]
+g2m/sin-id: masm 0 [
+    LIT SCRATCH_D @ LIT 128 LT ZBRANCH si-unbound
+    LIT SCRATCH_D @ LIT 64 LT ZBRANCH si-math
+    LIT SCRATCH_D @ LIT 32 MOD LIT 0 ADD @ ARITY 1 EXIT
+  si-math:
+    LIT SCRATCH_D @ LIT 32 DIV LIT 0 ADD @ ARITY 1 EXIT
+  si-unbound:
+    LIT SCRATCH_A @ ARITY 1 EXIT
+]
+g2m/sin-arg: masm 0 [
+    LIT SCRATCH_D @ LIT 128 LT ZBRANCH sa-none
+    LIT SCRATCH_D @ LIT 32 DIV LIT 1 EQ ZBRANCH sa-first
+    LIT SCRATCH_B @ ARITY 1 EXIT
+  sa-first:
+    LIT SCRATCH_A @ ARITY 1 EXIT
+  sa-none:
+    NONE ARITY 1 EXIT
+]
+;; g2m/deep: there is no room for another call.  The evaluator's own check stops the machine, or raises in a task
+g2m/deep: masm 0 [
+    LIT REG_RP @ LIT 24634 @ LT ZBRANCH dp-data
+  dp-run:
+    LIT 0 CALL run-block BRANCH dp-run
+  dp-data:
+    LIT SCRATCH_C @ LIT 1 SUB LIT REG_SP ! BRANCH dp-run
+]
+;; the general cases of * and /: integers in SCRATCH_A and SCRATCH_B
+g2m/multiply: masm 0 [
+    LIT SCRATCH_B @ ZBRANCH mu-zero
+    LIT SCRATCH_A @ LIT 0 LT LIT SCRATCH_B @ LIT 0 LT NE LIT SCRATCH_D !
+    LIT 1 LIT SCRATCH_B @ LIT 0 LT LIT 2 MUL SUB LIT SCRATCH_B @ LIT 16 DIV MUL LIT SCRATCH_E !
+    LIT 1 LIT SCRATCH_A @ LIT 0 LT LIT 2 MUL SUB LIT SCRATCH_A @ LIT 16 DIV MUL
+    LIT 576460752303423487 LIT SCRATCH_D @ ADD LIT SCRATCH_E @ DIV LE ZBRANCH mu-over
+    LIT SCRATCH_A @ LIT SCRATCH_B @ LIT 16 DIV MUL EXIT
+  mu-zero:
+    LIT 0 EXIT
+  mu-over:
+    LIT 64 LIT SCRATCH_D ! BRANCH 0
+]
+g2m/divide: masm 0 [
+    LIT SCRATCH_B @ ZBRANCH di-zero
+    LIT SCRATCH_A @ INT -576460752303423488 EQ LIT SCRATCH_B @ LIT -16 EQ MUL LIT 0 EQ ZBRANCH di-over
+    LIT SCRATCH_A @ LIT 16 DIV LIT SCRATCH_B @ LIT 16 DIV DIV LIT 16 MUL EXIT
+  di-zero:
+    LIT 96 LIT SCRATCH_D ! BRANCH 0
+  di-over:
+    LIT 64 LIT SCRATCH_D ! BRANCH 0
+]
+;; = of any two values: words of every kind are equal if their symbols are
+g2m/equal: masm 0 [
+    LIT SCRATCH_A @ LIT SCRATCH_B @ EQ ZBRANCH eq-words
+    LIT 1 EXIT
+  eq-words:
+    LIT SCRATCH_A @ LIT 16 MOD DUP LIT 2 GE ZBRANCH eq-no LIT 5 LE ZBRANCH eq-not
+    LIT SCRATCH_B @ LIT 16 MOD DUP LIT 2 GE ZBRANCH eq-no LIT 5 LE ZBRANCH eq-not
+    LIT SCRATCH_A @ LIT 16 DIV LIT SCRATCH_B @ LIT 16 DIV EQ EXIT
+  eq-no:
+    DROP
+  eq-not:
+    LIT 0 EXIT
+]
+;; a value that a word can hold without being run or escaping: a number, none, a word, a string or a SIN!
+g2m/plain: masm 0 [
+    LIT 16 MOD DUP LIT 6 LT ZBRANCH pl-more
+    DROP LIT 1 EXIT
+  pl-more:
+    DUP LIT 12 EQ ZBRANCH pl-sin
+    DROP LIT 1 EXIT
+  pl-sin:
+    LIT 14 EQ EXIT
+]
+;; g2m/ready ( table -> 1|0 ): may the compiled code run?  Sets SCRATCH_C and SCRATCH_F
+g2m/ready: masm 0 [
+    LIT SCRATCH_D !
+    LIT SCRATCH_D @ LIT 8 ADD LIT SCRATCH_E !
+    LIT SCRATCH_D @ LIT 4 ADD @ LIT SCRATCH_C !
+  re-guard:
+    LIT SCRATCH_C @ ZBRANCH re-guarded
+    LIT SCRATCH_E @ @ @ LIT SCRATCH_E @ LIT 1 ADD @ EQ ZBRANCH re-failed
+    LIT SCRATCH_E @ LIT 2 ADD LIT SCRATCH_E !
+    LIT SCRATCH_C @ LIT 1 SUB LIT SCRATCH_C !
+    BRANCH re-guard
+  re-guarded:
+    LIT SCRATCH_D @ LIT 5 ADD @ LIT SCRATCH_C !
+  re-plain:
+    LIT SCRATCH_C @ ZBRANCH re-names
+    LIT SCRATCH_E @ @ @ CALL 0 ZBRANCH re-no
+    LIT SCRATCH_E @ LIT 1 ADD LIT SCRATCH_E !
+    LIT SCRATCH_C @ LIT 1 SUB LIT SCRATCH_C !
+    BRANCH re-plain
+  re-names:
+    LIT SCRATCH_D @ @ LIT GC_GLOBAL_CTX @ LIT 6 SUB @ LT ZBRANCH re-room
+    LIT GC_GLOBAL_CTX @ LIT 4 SUB LIT SCRATCH_D @ @ LIT 2 MUL ADD @ LIT SCRATCH_A !
+    LIT SCRATCH_D @ LIT 6 ADD @ LIT SCRATCH_C !
+  re-name:
+    LIT SCRATCH_C @ ZBRANCH re-named
+    LIT SCRATCH_C @ LIT 1 SUB LIT SCRATCH_C !
+    LIT SCRATCH_E @ LIT SCRATCH_C @ ADD @ LIT SCRATCH_A @ NE ZBRANCH re-failed
+    BRANCH re-name
+  re-named:
+    LIT SCRATCH_D @ @ LIT 1 ADD LIT SCRATCH_D @ !
+    BRANCH re-names
+  re-room:
+    LIT 24630 @ LIT SCRATCH_C !
+    LIT REG_SP @ LIT M1_ARENA_BASE LT ZBRANCH re-task
+    BRANCH re-floor
+  re-task:
+    LIT 24631 @ LIT 64 ADD LIT SCRATCH_C !
+  re-floor:
+    LIT REG_SP @ LIT SCRATCH_C @ SUB LIT 40 SUB DUP LIT 0 GE ZBRANCH re-tight
+    LIT SCRATCH_D @ LIT 3 ADD @ DIV LIT SCRATCH_D @ LIT 2 ADD @ MUL LIT SCRATCH_F !
+    LIT REG_RP @ LIT SCRATCH_F @ SUB LIT SCRATCH_F !
+    LIT SCRATCH_F @ LIT 24634 @ LT ZBRANCH re-yes
+    LIT 24634 @ LIT SCRATCH_F !
+  re-yes:
+    LIT 1 EXIT
+  re-tight:
+    DROP
+  re-no:
+    LIT 0 EXIT
+  re-failed:
+    LIT 1 LIT SCRATCH_D @ LIT 1 ADD ! LIT 0 EXIT
+]
+
+;; ---- back to the evaluator ----
+;; g2m/pick ( table :copy -> copy ): the function for the evaluator to run.  If a guard has failed, every function of
+;; the unit first gets its own body back, for good
+g2m/pick: masm 2 [
+    LIT SCRATCH_E !
+    LIT 11 SUB LIT SCRATCH_D !
+    LIT SCRATCH_D @ LIT 1 ADD @ ZBRANCH pi-done
+    LIT SCRATCH_D @ LIT 7 ADD @ LIT SCRATCH_C !
+    LIT SCRATCH_D @ LIT 8 ADD LIT SCRATCH_D @ LIT 4 ADD @ LIT 2 MUL ADD LIT SCRATCH_D @ LIT 5 ADD @ ADD LIT SCRATCH_D @ LIT 6 ADD @ ADD LIT SCRATCH_F !
+  pi-function:
+    LIT SCRATCH_C @ ZBRANCH pi-done
+    LIT SCRATCH_F @ @ LIT SCRATCH_A ! LIT SCRATCH_F @ LIT 1 ADD @ LIT SCRATCH_B !
+    LIT SCRATCH_B @ @ LIT SCRATCH_A @ !
+    LIT SCRATCH_B @ LIT 1 ADD @ LIT SCRATCH_A @ LIT 1 ADD !
+    LIT SCRATCH_B @ LIT 2 ADD @ LIT SCRATCH_A @ LIT 2 ADD !
+    LIT SCRATCH_B @ LIT 3 ADD @ LIT SCRATCH_A @ LIT 3 ADD !
+    LIT SCRATCH_B @ LIT 4 ADD @ LIT SCRATCH_A @ LIT 4 ADD !
+    LIT SCRATCH_F @ LIT 2 ADD LIT SCRATCH_F !
+    LIT SCRATCH_C @ LIT 1 SUB LIT SCRATCH_C !
+    BRANCH pi-function
+  pi-done:
+    LIT SCRATCH_E @ ARITY 1 EXIT
+]
+;; g2m/arg ( n -> value ): in a block run for a function of n parameters, the next of them.  Those already given lie above
+;; the others, so the next one is always as deep
+g2m/arg: masm 1 [ LIT 16 DIV LIT REG_SP @ ADD @ ARITY 1 EXIT ]
+;; g2m/stop: the machine's own stop, HOST DUMP and HALT, where the evaluator has it too.  masm has no word for either, so link.glon
+;; writes the two cells
+g2m/stop: masm 0 [ ADD DUP ARITY 0 EXIT ]
+]

@@ -1,0 +1,103 @@
+;; link.glon -- the rest of what a compiled source needs: run once, when it is loaded.
+[
+g2m/fail: func [why what] [ raise create-sin 'g2m why what ]
+g2m/number-at: masm 1 [ LIT 16 DIV @ LIT 16 MUL ARITY 1 EXIT ]
+g2m/slot: func [word] [
+    a: g2m/find word
+    either a [ a ] [ g2m/fail 'not-defined word ]
+]
+g2m/put: func [code offset number] [ g2m/put-number + g2m/code :code offset number ]
+g2m/put-block: func [code offset block] [ g2m/put-value + g2m/code :code offset :block ]
+g2m/put-word: func [code offset word] [ g2m/put-value + g2m/code :code offset word ]
+
+;; ---- support.glon's own addresses ----
+g2m/words: g2m/table 40
+g2m/words-at: + 1 g2m/at g2m/words
+g2m/fill: func [i words] [
+    j: 0
+    loop/while [ < j block-len words ] [ g2m/put-value + g2m/words-at + i j block-at words j  j: + j 1 ]
+]
+g2m/fill 0 [ type type math math unbound-word ]
+g2m/fill 5 [ none none overflow divide-by-zero ]
+g2m/fill 10 [ + - * / < > <= >= print loop/repeat loop/range ]
+g2m/put :g2m/sin-type 8 g2m/words-at
+g2m/put :g2m/sin-id 26 + g2m/words-at 10
+g2m/put :g2m/sin-id 57 + g2m/words-at 5
+g2m/put-block :g2m/raise 1 [ raise create-sin g2m/sin-type g2m/sin-id g2m/sin-arg ]
+g2m/put-block :g2m/deep 11 [ none ]
+g2m/put :g2m/multiply 145 g2m/code :g2m/raise
+g2m/put :g2m/divide 70 g2m/code :g2m/raise
+g2m/put :g2m/divide 80 g2m/code :g2m/raise
+g2m/put :g2m/ready 109 g2m/code :g2m/plain
+g2m/put :g2m/stop 1 15
+g2m/put :g2m/stop 2 7
+
+;; ---- a unit ----
+g2m/natives: [ + 0 - 1 * 2 / 3 = 6 < 8 > 9 <= 10 >= 11 print 14 either 101 create-sin 105 raise 110 ]
+g2m/native-of: func [word] [
+    i: 0
+    n: none
+    loop/while [ < i block-len g2m/natives ] [
+        n: either = word block-at g2m/natives i [ block-at g2m/natives + i 1 ] [ n ]
+        i: + i 2
+    ]
+    n
+]
+g2m/loops: [ loop/while 2 loop/repeat 2 loop/range 4 ]
+;; the word must mean what the compiler took it to mean
+g2m/check-guard: func [word slot] [
+    n: g2m/native-of word
+    either = n none [
+        i: 0
+        loop/while [ < i block-len g2m/loops ] [
+            either = word block-at g2m/loops i [
+                either = 10 g2m/tag-at slot [ none ] [ g2m/fail 'not-the-loop-module word ]
+            ] [ none ]
+            i: + i 2
+        ]
+    ] [ either g2m/holds? slot + * n 16 9 [ none ] [ g2m/fail 'redefined word ] ]
+]
+g2m/unit: func [calls depth guards plains locals functions] [
+    t: g2m/table + + + + 8 * 2 block-len guards block-len plains block-len locals * 2 block-len functions
+    a: + 1 g2m/at t
+    g2m/put-number + a 2 calls
+    g2m/put-number + a 3 depth
+    g2m/put-number + a 4 block-len guards
+    g2m/put-number + a 5 block-len plains
+    g2m/put-number + a 6 block-len locals
+    p: + a 8
+    i: 0
+    loop/while [ < i block-len guards ] [
+        s: g2m/slot block-at guards i
+        g2m/check-guard block-at guards i s
+        g2m/put-number p s
+        g2m/copy-cell s + p 1
+        p: + p 2
+        i: + i 1
+    ]
+    i: 0
+    loop/while [ < i block-len plains ] [ g2m/put-number p g2m/slot block-at plains i  p: + p 1  i: + i 1 ]
+    i: 0
+    loop/while [ < i block-len locals ] [ g2m/put-value p block-at locals i  p: + p 1  i: + i 1 ]
+    t
+]
+g2m/check: func [word f copy] [
+    either = 8 g2m/tag :f [ none ] [ g2m/fail 'not-a-function word ]
+    either g2m/same-function? :f :copy [ none ] [ g2m/fail 'not-the-function-compiled word ]
+]
+;; f gets the body of the stub; the copy gets f's own
+g2m/install: func [unit f copy stub] [
+    a: + 1 g2m/at unit
+    n: g2m/number-at + a 7
+    p: + + a 8 + * 2 n + + * 2 g2m/number-at + a 4 g2m/number-at + a 5 g2m/number-at + a 6
+    g2m/put-number p g2m/at :f
+    g2m/put-number + p 1 g2m/at :copy
+    g2m/put-number + a 7 + n 1
+    i: 0
+    loop/while [ < i 5 ] [
+        g2m/copy-cell + g2m/at :f i + g2m/at :copy i
+        g2m/copy-cell + g2m/at :stub i + g2m/at :f i
+        i: + i 1
+    ]
+]
+]
