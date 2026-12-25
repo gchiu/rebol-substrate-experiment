@@ -1,0 +1,5 @@
+[
+;; a parameter that is not a plain word: the function is refused, and so is the one that calls it
+odd: func [ a [ ] b ] [ + a b ]
+uses: func [ n ] [ odd n 2 n ]
+]

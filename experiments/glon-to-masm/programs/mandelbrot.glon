@@ -1,0 +1,24 @@
+[
+;; fixed point: 1 is 4096.  How many steps before x + iy leaves the circle, at most `most`
+escape: func [cx cy most] [
+    x: 0
+    y: 0
+    n: 0
+    loop/while [ either < n most [ < + / * x x 4096 / * y y 4096 16384 ] [ 0 ] ] [
+        t: + - / * x x 4096 / * y y 4096 cx
+        y: + / * x y 2048 cy
+        x: t
+        n: + n 1
+    ]
+    n
+]
+mandelbrot: func [width height most] [
+    sum: 0
+    loop/range 'row 0 height [
+        loop/range 'col 0 width [
+            sum: + sum escape - / * col 12288 width 8192 - / * row 8192 height 4096 most
+        ]
+    ]
+    sum
+]
+]

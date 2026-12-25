@@ -264,7 +264,7 @@ class Fn:
         if f in self.u.touch: self.touch()
         for p in params:
             i = self.value(b, i)
-            if self.k > self.u.kind.get((f, p), 0): self.u.kind[f, p] = self.k; self.u.changed = True
+            if not isinstance(p, Block) and self.k > self.u.kind.get((f, p), 0): self.u.kind[f, p] = self.k; self.u.changed = True
         self.say('CALL %s' % self.u.entry(f)); self.d -= len(params); self.push(); self.k = self.u.result.get(f, 0); self.known = None; return i
 
     # ---- arithmetic: the operands go to SCRATCH_A and SCRATCH_B, or the second is a number k ----

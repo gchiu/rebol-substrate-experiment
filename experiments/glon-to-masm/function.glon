@@ -1,4 +1,4 @@
-;; function.glon -- the Glon-to-masm compiler, part 2 of 4: goes over the body of each function and says its code.
+;; function.glon -- the Glon-to-masm compiler, part 2 of 5: goes over the body of each function and says its code.
 [
 ;; ---- what is said ----
 ;; o/type and o/value hold one item for each token of the masm to be written:

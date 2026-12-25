@@ -1,0 +1,14 @@
+[
+prime?: func [n] [
+    loop/range 'd 2 n [
+        either > * d d n [ return 1 ] [ none ]
+        either = * d / n d n [ return 0 ] [ none ]
+    ]
+    1
+]
+primes: func [limit] [
+    count: 0
+    loop/range 'n 2 limit [ count: + count prime? n ]
+    count
+]
+]
