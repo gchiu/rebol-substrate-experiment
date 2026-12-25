@@ -1,0 +1,5 @@
+# the command line, with the masm of two libraries' tests
+program glon
+source  glon.c r0_s1_session.c r0_s1_show.c r0_s1_runtime.c
+app     latex   experiments/glon-latex/latex.glon experiments/glon-latex/test-helpers.glon experiments/glon-latex/latex-tests.glon
+app     deflate demo/shop/strings-ext.glon experiments/glon-deflate/f2buf.glon experiments/glon-deflate/inflate.glon experiments/glon-deflate/tests/unit-tests.glon

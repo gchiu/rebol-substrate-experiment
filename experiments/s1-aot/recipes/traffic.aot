@@ -1,0 +1,4 @@
+program traffic
+source  r0_s1_traffic_bench.c r0_s1_runtime.c
+flags   -include experiments/s1-fast/win-clock.h
+app     traffic 300 25

@@ -1,0 +1,27 @@
+#!/bin/sh
+# cc-aot ... - the C compiler, with another S1 wherever a build names s1.c or a profile's
+# s1_profile.c.  No makefile changes.
+#   S1_AOT_BLOCKS=FILE cc-aot ...   the backend with the blocks translate.py put in FILE
+#                                   or, if FILE is a directory (evaluators.sh), in FILE/PROFILE.h
+#   S1_AOT_DUMP=1 cc-aot ...        the fast interpreter, which writes the code image to
+#                                   $S1_DUMP when the program ends (code_dump.c)
+# The compiler itself is $S1_AOT_CC, or cc.
+here=$(cd "$(dirname "$0")" && pwd)
+n=$#
+while [ "$n" -gt 0 ]; do
+    a=$1; shift; n=$((n - 1))
+    case $a in
+        s1.c|*/s1.c|s1_profile.c|*/s1_profile.c)
+            s1=$(cd "$(dirname "$a")" && pwd)/$(basename "$a")
+            if [ -n "${S1_AOT_DUMP:-}" ]; then set -- "$@" "-DS1_FROZEN_SOURCE=\"$s1\"" "$here/code_dump.c"
+            else
+                blocks=${S1_AOT_BLOCKS:?}
+                if [ -d "$blocks" ]; then
+                    p=default; [ "$(basename "$s1")" = s1.c ] || p=$(basename "$(dirname "$s1")")
+                    [ -e "$blocks/$p.h" ] || p=default; blocks=$blocks/$p.h
+                fi
+                set -- "$@" "-DS1_FROZEN_SOURCE=\"$s1\"" "-DS1_AOT_BLOCKS=\"$blocks\"" "$here/s1_aot.c"; fi ;;
+        *) set -- "$@" "$a" ;;
+    esac
+done
+exec ${S1_AOT_CC:-cc} "$@"

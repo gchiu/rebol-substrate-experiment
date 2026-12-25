@@ -1,0 +1,4 @@
+program fib
+source  r0_s1_p6b_bench.c r0_s1_runtime.c
+flags   -include experiments/s1-fast/win-clock.h
+app     fib

@@ -1,0 +1,4 @@
+program glon-large
+profile large
+source  glon.c r0_s1_session.c r0_s1_show.c r0_s1_runtime.c
+app     json    glon-lib/strings-ext.glon modules/json.glon tests/json-j2/reference.glon tests/json-j2/tests.glon

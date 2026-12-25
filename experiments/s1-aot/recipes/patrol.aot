@@ -1,0 +1,3 @@
+program patrol
+source  demos/patrol/patrol_tests.c r0_s1_g1a.c r0_s1_runtime.c
+app     patrol
