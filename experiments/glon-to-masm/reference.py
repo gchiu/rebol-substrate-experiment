@@ -91,7 +91,8 @@ class Source:
                     self.functions[n] = (b[i + 2], b[i + 3]); i += 4; continue
                 self.data.append(n)
                 if b[i + 1:i + 2] == ['func']: self.odd.append(n)        # code: g2m/enter would send every call back
-                if b[i + 1:i + 2] == ['masm']: self.masm[n] = masm_word(b, i + 2)
+                if b[i + 1:i + 2] in (['masm'], ['raw']):                # one word, new and old
+                    self.masm[n] = masm_word(b, i + 2)
             i += 1
 
 

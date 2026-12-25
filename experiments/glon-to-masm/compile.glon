@@ -26,7 +26,7 @@ u/end: 0
 ;; what the value of a global is: 1 what a variable can hold, as far as can be seen; 2 code, for which g2m/enter would send every call back to the
 ;; evaluator; 3 a masm word
 u/what: func [name i] [
-    either < i u/end [ either f/is i n/func [ 2 ] [ either f/is i n/masm [ m/define name + i 1 u/end 3 ] [ 1 ] ] ] [ 1 ]
+    either < i u/end [ either f/is i n/func [ 2 ] [ either either f/is i n/masm [ 1 ] [ f/is i n/raw ] [ m/define name + i 1 u/end 3 ] [ 1 ] ] ] [ 1 ]
 ]
 u/function-at?: func [i] [
     either either < i u/end [ f/is i n/func ] [ 0 ] [
