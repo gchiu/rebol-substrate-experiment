@@ -1,0 +1,365 @@
+;; read.glon -- the Glon-to-masm compiler, part 1 of 4: words over arrays, and the source as a list of forms.
+;;
+;; The compiler is reference.py again, in Glon: read.glon, function.glon, write.glon, compile.glon, loaded in this order after
+;; ../s1-aot-glon/cells.glon (arrays, text, SHA-256).  Both write the same file.  What is compiled and why is said in README.md.
+;;
+;; A source becomes arrays indexed by form: its kind, its number or name, and where the next form of the same block is.  A name is
+;; a number too, given when it is first seen; its text is in one array for all names.  A set of variables is an integer, a bit each.
+[
+;; ---- words over arrays ----
+;; c/span ( array i end how -> j ): the first j of [i, end) that is not: how 0 a space; 1 part of a word; 2 a digit
+c/span: masm 4 [
+    LIT 16 DIV LIT SCRATCH_C !
+    LIT 16 DIV LIT SCRATCH_B !
+    LIT 16 DIV LIT SCRATCH_A !
+    LIT T_STRING SUB LIT 1 ADD LIT SCRATCH_F !
+  cs-loop:
+    LIT SCRATCH_A @ LIT SCRATCH_B @ LT ZBRANCH cs-done
+    LIT SCRATCH_F @ LIT SCRATCH_A @ ADD @ LIT SCRATCH_D !
+    LIT SCRATCH_C @ LIT 2 EQ ZBRANCH cs-space
+    LIT SCRATCH_D @ LIT 48 GE LIT SCRATCH_D @ LIT 57 LE MUL ZBRANCH cs-done
+    BRANCH cs-next
+  cs-space:
+    LIT SCRATCH_D @ LIT 32 EQ LIT SCRATCH_D @ LIT 9 GE LIT SCRATCH_D @ LIT 13 LE MUL ADD
+    LIT SCRATCH_C @ ZBRANCH cs-is
+    LIT SCRATCH_D @ LIT 91 EQ ADD LIT SCRATCH_D @ LIT 93 EQ ADD LIT 0 EQ
+  cs-is:
+    ZBRANCH cs-done
+  cs-next:
+    LIT SCRATCH_A @ LIT 1 ADD LIT SCRATCH_A !
+    BRANCH cs-loop
+  cs-done:
+    LIT SCRATCH_A @ LIT 16 MUL ARITY 1 EXIT
+]
+;; c/strip ( array -> ): takes every `;;` and what follows it on its line out
+c/strip: masm 1 [
+    LIT T_STRING SUB DUP LIT SCRATCH_A ! DUP LIT SCRATCH_B ! LIT SCRATCH_C !
+    LIT SCRATCH_A @ @ LIT SCRATCH_F !
+  st-loop:
+    LIT SCRATCH_F @ LIT 0 GT ZBRANCH st-done
+    LIT SCRATCH_A @ LIT 1 ADD @ LIT 59 EQ LIT SCRATCH_F @ LIT 1 GT MUL ZBRANCH st-keep
+    LIT SCRATCH_A @ LIT 2 ADD @ LIT 59 EQ ZBRANCH st-keep
+  st-skip:
+    LIT SCRATCH_F @ LIT 0 GT ZBRANCH st-done
+    LIT SCRATCH_A @ LIT 1 ADD @ LIT 10 NE ZBRANCH st-loop
+    LIT SCRATCH_A @ LIT 1 ADD LIT SCRATCH_A !
+    LIT SCRATCH_F @ LIT 1 SUB LIT SCRATCH_F !
+    BRANCH st-skip
+  st-keep:
+    LIT SCRATCH_A @ LIT 1 ADD DUP LIT SCRATCH_A !
+    LIT SCRATCH_B @ LIT 1 ADD DUP LIT SCRATCH_B !
+    LIT SCRATCH_D ! @ LIT SCRATCH_D @ !
+    LIT SCRATCH_F @ LIT 1 SUB LIT SCRATCH_F !
+    BRANCH st-loop
+  st-done:
+    LIT SCRATCH_B @ LIT SCRATCH_C @ SUB LIT SCRATCH_C @ ! ARITY 0 EXIT
+]
+;; c/number ( array i end -> n | none ): the digits as an integer; none if it is above 2^59
+c/number: masm 3 [
+    LIT 16 DIV LIT SCRATCH_B !
+    LIT 16 DIV LIT SCRATCH_A !
+    LIT T_STRING SUB LIT 1 ADD LIT SCRATCH_F !
+    LIT 0 LIT SCRATCH_C !
+  nu-loop:
+    LIT SCRATCH_A @ LIT SCRATCH_B @ LT ZBRANCH nu-done
+    LIT SCRATCH_C @ LIT 57646075230342349 GT ZBRANCH nu-take
+    NONE ARITY 1 EXIT
+  nu-take:
+    LIT SCRATCH_C @ LIT 10 MUL LIT SCRATCH_F @ LIT SCRATCH_A @ ADD @ ADD LIT 48 SUB LIT SCRATCH_C !
+    LIT SCRATCH_A @ LIT 1 ADD LIT SCRATCH_A !
+    BRANCH nu-loop
+  nu-done:
+    LIT SCRATCH_C @ LIT 576460752303423487 GT ZBRANCH nu-fits
+    LIT SCRATCH_C @ LIT 1 SUB LIT 576460752303423487 EQ ZBRANCH nu-large
+    LIT 0 LIT 16 SUB ARITY 1 EXIT
+  nu-large:
+    NONE ARITY 1 EXIT
+  nu-fits:
+    LIT SCRATCH_C @ LIT 16 MUL ARITY 1 EXIT
+]
+;; c/find-name ( texts starts count -> id ): the name whose text is that of name `count`, or count.  Name i is from starts[i] to starts[i + 1]
+c/find-name: masm 3 [
+    LIT 16 DIV LIT SCRATCH_C !
+    LIT T_STRING SUB LIT 1 ADD LIT SCRATCH_B !
+    LIT T_STRING SUB LIT 1 ADD LIT SCRATCH_A !
+    LIT SCRATCH_B @ LIT SCRATCH_C @ ADD @ LIT 29600 !
+    LIT SCRATCH_B @ LIT SCRATCH_C @ ADD LIT 1 ADD @ LIT 29600 @ SUB LIT 29601 !
+    LIT 0 LIT SCRATCH_D !
+  fn-loop:
+    LIT SCRATCH_B @ LIT SCRATCH_D @ ADD @ LIT 29602 !
+    LIT SCRATCH_B @ LIT SCRATCH_D @ ADD LIT 1 ADD @ LIT 29602 @ SUB LIT 29601 @ EQ ZBRANCH fn-next
+    LIT 29601 @ LIT SCRATCH_F !
+  fn-same:
+    LIT SCRATCH_F @ ZBRANCH fn-done
+    LIT SCRATCH_F @ LIT 1 SUB LIT SCRATCH_F !
+    LIT SCRATCH_A @ LIT 29602 @ ADD LIT SCRATCH_F @ ADD @
+    LIT SCRATCH_A @ LIT 29600 @ ADD LIT SCRATCH_F @ ADD @ EQ ZBRANCH fn-next
+    BRANCH fn-same
+  fn-next:
+    LIT SCRATCH_D @ LIT 1 ADD LIT SCRATCH_D !
+    BRANCH fn-loop
+  fn-done:
+    LIT SCRATCH_D @ LIT 16 MUL ARITY 1 EXIT
+]
+;; c/before? ( array i i-end j j-end -> 1|0 ): the text from i comes before the text from j
+c/before?: masm 5 [
+    LIT 16 DIV LIT SCRATCH_D !
+    LIT 16 DIV LIT SCRATCH_C !
+    LIT 16 DIV LIT SCRATCH_B !
+    LIT 16 DIV LIT SCRATCH_A !
+    LIT T_STRING SUB LIT 1 ADD LIT SCRATCH_F !
+  be-loop:
+    LIT SCRATCH_C @ LIT SCRATCH_D @ LT ZBRANCH be-no
+    LIT SCRATCH_A @ LIT SCRATCH_B @ LT ZBRANCH be-yes
+    LIT SCRATCH_F @ LIT SCRATCH_A @ ADD @ LIT SCRATCH_F @ LIT SCRATCH_C @ ADD @ LT ZBRANCH be-more
+  be-yes:
+    INT 1 ARITY 1 EXIT
+  be-more:
+    LIT SCRATCH_F @ LIT SCRATCH_A @ ADD @ LIT SCRATCH_F @ LIT SCRATCH_C @ ADD @ EQ ZBRANCH be-no
+    LIT SCRATCH_A @ LIT 1 ADD LIT SCRATCH_A !
+    LIT SCRATCH_C @ LIT 1 ADD LIT SCRATCH_C !
+    BRANCH be-loop
+  be-no:
+    INT 0 ARITY 1 EXIT
+]
+
+;; ---- sets of variables ----
+bit/odd: masm 1 [ LIT 16 DIV LIT 2 MOD LIT 16 MUL ARITY 1 EXIT ]
+bit/and: masm 2 [
+    LIT 16 DIV LIT SCRATCH_B ! LIT 16 DIV LIT SCRATCH_A !
+    LIT 1 LIT SCRATCH_C ! LIT 0 LIT SCRATCH_D !
+  ba-loop:
+    LIT SCRATCH_A @ LIT 0 NE LIT SCRATCH_B @ LIT 0 NE MUL ZBRANCH ba-done
+    LIT SCRATCH_A @ LIT 2 MOD LIT SCRATCH_B @ LIT 2 MOD MUL LIT SCRATCH_C @ MUL LIT SCRATCH_D @ ADD LIT SCRATCH_D !
+    LIT SCRATCH_A @ LIT 2 DIV LIT SCRATCH_A ! LIT SCRATCH_B @ LIT 2 DIV LIT SCRATCH_B !
+    LIT SCRATCH_C @ LIT 2 MUL LIT SCRATCH_C !
+    BRANCH ba-loop
+  ba-done:
+    LIT SCRATCH_D @ LIT 16 MUL ARITY 1 EXIT
+]
+bit/of: b/make 20
+c/i: 0
+c/n: 1
+loop/while [ < c/i 20 ] [ b/set bit/of c/i c/n  c/n: + c/n c/n  c/i: + c/i 1 ]
+bit/has: func [set v] [ bit/odd / set s/raw-at bit/of v ]
+bit/with: func [set v] [ either bit/has set v [ set ] [ + set s/raw-at bit/of v ] ]
+bit/less: func [set v] [ either bit/has set v [ - set s/raw-at bit/of v ] [ set ] ]
+
+;; ---- instructions as they are said: function.glon explains ----
+o/most: 24000
+o/type: b/make o/most
+o/value: b/make o/most
+c/place: masm 2 [ LIT 16 DIV LIT 29603 ADD LIT SCRATCH_A ! LIT T_STRING SUB LIT 1 ADD LIT SCRATCH_A @ ! ARITY 0 EXIT ]
+o/words: b/make 8192              ;; symbol number -> what the word says: its type + 16 * its value, or 0
+c/place o/type 0
+c/place o/value 1
+c/place o/words 2
+o/n: masm 0 [ LIT 29606 @ LIT 16 MUL ARITY 1 EXIT ]
+o/n!: masm 1 [ LIT 16 DIV LIT 29606 ! ARITY 0 EXIT ]
+o/add: masm 2 [
+    LIT 16 DIV LIT 29604 @ LIT 29606 @ ADD !
+    LIT 16 DIV LIT 29603 @ LIT 29606 @ ADD !
+    LIT 29606 @ LIT 1 ADD LIT 29606 ! ARITY 0 EXIT
+]
+o/symbol: masm 1 [ LIT 16 DIV LIT 16 MUL ARITY 1 EXIT ]
+;; say ( block -> ): each number and word of it; a set-word is a label
+say: masm 1 [
+    LIT 16 DIV LIT 16 MUL LIT SCRATCH_A !
+    LIT SCRATCH_A @ @ LIT SCRATCH_F !
+    LIT SCRATCH_A @ LIT 2 ADD LIT SCRATCH_A !
+  sy-loop:
+    LIT SCRATCH_F @ ZBRANCH sy-done
+    LIT SCRATCH_A @ @ LIT SCRATCH_B !
+    LIT SCRATCH_B @ LIT 16 MOD ZBRANCH sy-number
+    LIT 29605 @ LIT SCRATCH_B @ LIT 16 DIV ADD @ LIT SCRATCH_C !
+    LIT SCRATCH_C @ LIT 16 MOD LIT SCRATCH_B @ LIT 16 MOD LIT 3 EQ SUB LIT 29603 @ LIT 29606 @ ADD !
+    LIT SCRATCH_C @ LIT 16 DIV LIT 29604 @ LIT 29606 @ ADD !
+    BRANCH sy-next
+  sy-number:
+    LIT 1 LIT 29603 @ LIT 29606 @ ADD !
+    LIT SCRATCH_B @ LIT 16 DIV LIT 29604 @ LIT 29606 @ ADD !
+  sy-next:
+    LIT 29606 @ LIT 1 ADD LIT 29606 !
+    LIT SCRATCH_A @ LIT 1 ADD LIT SCRATCH_A !
+    LIT SCRATCH_F @ LIT 1 SUB LIT SCRATCH_F !
+    BRANCH sy-loop
+  sy-done:
+    ARITY 0 EXIT
+]
+
+;; ---- the text ----
+c/most: 40000
+c/text: b/make c/most             ;; the file as it is
+c/src: b/make c/most              ;; and without its comments
+c/line: b/make 150000             ;; what is written
+b/length! c/text 0
+b/length! c/line 0
+c/why: b/make 1000                ;; why something is refused
+put/on: c/line                    ;; the array that text is added to
+to: func [array] [ put/on: array put/to array ]
+put/some: func [array i n] [ b/copy put/on s/raw-length put/on array i n b/length! put/on + s/raw-length put/on n ]
+c/no: func [s] [ b/length! c/why 0 to c/why put/text s ]               ;; begins a reason
+c/refuse: func [] [ to c/line raise create-sin 'no 'no none ]          ;; and ends it
+c/never: func [s] [ c/no s c/refuse ]
+
+;; ---- names ----
+n/most: 3000
+n/texts: b/make 30000
+n/start: b/make n/most
+n/count: 0
+n/function: b/make n/most         ;; 1 + its number, if the source defines it as a function
+n/data: b/make n/most             ;; 1: the source defines it as anything else
+n/word: b/make n/most             ;; what the evaluator makes of it: see n/known
+n/local: b/make n/most            ;; the name local/x, or 0
+n/new: func [] [
+    ;; the text of a new name has been added to n/texts
+    b/set n/start + n/count 1 s/raw-length n/texts
+    id: c/find-name n/texts n/start n/count
+    either < id n/count [ b/length! n/texts s/raw-at n/start n/count ] [
+        either > n/count - n/most 3 [ c/never "too many names" ] [ n/count: + n/count 1 ]
+    ]
+    id
+]
+b/length! n/texts 0
+n/of: func [string] [ to n/texts put/text string to c/line n/new ]
+n/from-source: func [i n] [
+    b/copy n/texts s/raw-length n/texts c/src i n
+    b/length! n/texts + s/raw-length n/texts n
+    n/new
+]
+n/length: func [name] [ - s/raw-at n/start + name 1 s/raw-at n/start name ]
+n/char: func [name i] [ s/raw-at n/texts + s/raw-at n/start name i ]
+n/slash?: func [name] [ < b/find-in name 47 s/raw-at n/start + name 1 ]
+b/find-in: func [name c] [
+    i: s/raw-at n/start name
+    loop/while [ either < i s/raw-at n/start + name 1 [ - c s/raw-at n/texts i ] [ 0 ] ] [ i: + i 1 ]
+    i
+]
+n/before?: func [a b] [
+    c/before? n/texts s/raw-at n/start a s/raw-at n/start + a 1 s/raw-at n/start b s/raw-at n/start + b 1
+]
+;; the local that a set-word x: in a function makes
+n/local-of: func [name] [
+    either s/raw-at n/local name [ s/raw-at n/local name ] [
+        to n/texts put/text "local/" to c/line
+        b/copy n/texts s/raw-length n/texts n/texts s/raw-at n/start name n/length name
+        b/length! n/texts + s/raw-length n/texts n/length name
+        id: n/new
+        b/set n/local name id
+        id
+    ]
+]
+n/local?: func [name] [
+    either < n/length name 6 [ 0 ] [
+        i: 0
+        loop/while [ either < i 6 [ = n/char name i s/raw-at "local/" i ] [ 0 ] ] [ i: + i 1 ]
+        = i 6
+    ]
+]
+
+;; the evaluator's own words: 1 to 12 natives, 13 to 15 loops, 16 to 22 keywords, 23 others
+n/known: reduce [ "+" "-" "*" "/" "<" ">" "<=" ">=" "=" "print" "either" ""  "loop/while" "loop/repeat" "loop/range"
+    "func" "return" "raw" "masm" "vocabulary" "set" "none"
+    "values" "do" "invoke" "reduce" "create-sin" "sin?" "sin-type" "sin-id" "sin-arg" "raise" "judge" "block-len" "block-at" "does" "lambda"
+    "case" "get" "layout" "panel" "form" "tabs" ]
+n/start-words: func [] [
+    n/of ""                                                               ;; name 0
+    i: 0
+    loop/while [ < i block-len n/known ] [
+        either = i 11 [ none ] [ b/set n/word n/of block-at n/known i either > i 21 [ 23 ] [ + i 1 ] ]
+        i: + i 1
+    ]
+]
+n/start-words
+n/return: n/of "return"
+n/none: n/of "none"
+n/set: n/of "set"
+n/func: n/of "func"
+n/do: n/of "do"
+n/vocabulary: n/of "vocabulary"
+n/range: n/of "loop/range"
+n/colon: n/of ":"
+
+;; ---- forms ----
+f/most: 9000
+f/kind: b/make f/most             ;; 0 number 1 string 2 'word 3 :word 4 word: 5 word 6 block
+f/value: b/make f/most            ;; the number, or the name without its mark
+f/next: b/make f/most             ;; the form after it in its block; what is in a block begins after it
+f/start: b/make f/most
+f/length: b/make f/most
+f/count: 0
+f/big: b/make f/most              ;; 1: a number too large
+f/add: func [kind value start end] [
+    either < f/count f/most [ none ] [ c/never "too many forms" ]
+    b/set f/kind f/count kind
+    b/set f/value f/count value
+    b/set f/start f/count start
+    b/set f/length f/count - end start
+    f/count: + f/count 1
+    b/set f/next - f/count 1 f/count
+]
+f/number: func [i end] [
+    minus: = 45 s/raw-at c/src i
+    n: c/number c/src + i minus end
+    b/set f/big f/count 0
+    f/add 0 0 i end
+    either = n none [ b/set f/big - f/count 1 1 ] [
+        ;; 2^59 itself comes as -1: only its negative is an integer
+        either < n 0 [ either minus [ b/set f/value - f/count 1 - - 0 576460752303423487 1 ] [ b/set f/big - f/count 1 1 ] ] [
+            b/set f/value - f/count 1 either minus [ - 0 n ] [ n ]
+        ]
+    ]
+]
+f/word: func [i end] [
+    either > - end i 60 [ c/no "a word of more than 60 letters: " put/some c/src i - end i c/refuse ] [ none ]
+    c: s/raw-at c/src i
+    many: > - end i 1
+    either = c 39 [ f/add 2 n/from-source + i 1 - - end i 1 i end ] [
+        either either = c 58 [ many ] [ 0 ] [ f/add 3 n/from-source + i 1 - - end i 1 i end ] [
+            either either = 58 s/raw-at c/src - end 1 [ many ] [ 0 ] [ f/add 4 n/from-source i - - end i 1 i end ] [
+                f/add 5 n/from-source i - end i i end
+            ]
+        ]
+    ]
+]
+f/digit?: func [i] [ either < i s/raw-length c/src [ < i c/span c/src i + i 1 2 ] [ 0 ] ]
+;; the form at i, which is no space; answers where it ends
+f/form: func [i] [
+    c: s/raw-at c/src i
+    size: s/raw-length c/src
+    either = c 34 [
+        end: + 1 b/find c/src + i 1 size 34
+        either > end size [ c/never "a string without its end" ] [ f/add 1 0 i end ]
+    ] [
+        either either = c 45 [ f/digit? + i 1 ] [ f/digit? i ] [
+            end: c/span c/src + i 1 size 2
+            f/number i end
+        ] [ end: c/span c/src i size 1  f/word i end ]
+    ]
+    end
+]
+f/open: b/make 1000               ;; the blocks not yet closed
+f/depth: 0
+f/read: func [] [
+    i: 0
+    size: s/raw-length c/src
+    c: 0
+    loop/while [ i: c/span c/src i size 0  < i size ] [
+        c: s/raw-at c/src i
+        either = c 91 [
+            either > f/depth 900 [ c/never "blocks too deep" ] [ none ]
+            b/set f/open f/depth f/count  f/depth: + f/depth 1  f/add 6 0 i + i 1  i: + i 1
+        ] [
+            either = c 93 [
+                either f/depth [ none ] [ c/never "] without [" ]
+                f/depth: - f/depth 1  b/set f/next s/raw-at f/open f/depth f/count  i: + i 1
+            ] [ i: f/form i ]
+        ]
+    ]
+    either f/depth [ c/never "[ without ]" ] [ none ]
+]
+f/lit?: func [i end] [ either < i end [ = 2 s/raw-at f/kind i ] [ 0 ] ]
+f/is: func [i name] [ either = 5 s/raw-at f/kind i [ = name s/raw-at f/value i ] [ 0 ] ]
+f/block?: func [i end] [ either < i end [ = 6 s/raw-at f/kind i ] [ 0 ] ]
+none
+]

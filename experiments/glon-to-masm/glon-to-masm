@@ -1,0 +1,16 @@
+#!/bin/sh
+# glon-to-masm FILE.glon OUT.glon [--partial]
+# The compiler in Glon.  $GLON is the program that runs it: OUT/glon of build.sh, or a faster one of the same profile.
+# Exits 1, and writes no OUT, if a function cannot be compiled; --partial leaves such functions, and those that call them, to the evaluator.
+set -eu
+usage() { sed -n '2,4s/^# //p' "$0" >&2; exit 2; }
+[ -n "${GLON:-}" ] || usage
+partial=0; case ${3-} in --partial) partial=1 ;; '') ;; *) usage ;; esac
+[ $# -ge 2 ] && [ $# -le 3 ] || usage
+H=$(cd "$(dirname "$0")" && pwd); W=$(mktemp -d); trap 'rm -rf "$W"' EXIT          # Glon may read and write only in here
+cp "$1" "$W/in.glon"; echo "c/compile \"in.glon\" \"out.glon\" \"report.txt\" $partial" > "$W/job.glon"
+"$GLON" --io-root "$W" --allow-file-read --allow-file-write "$H/../s1-aot-glon/cells.glon" \
+    "$H/read.glon" "$H/function.glon" "$H/expression.glon" "$H/write.glon" "$H/compile.glon" "$W/job.glon" > "$W/said" || { cat "$W/said" >&2; exit 3; }
+cat "$W/report.txt"
+[ -f "$W/out.glon" ] || exit 1
+cp "$W/out.glon" "$2"

@@ -1,0 +1,18 @@
+# server-https with room for 1,024 globals and 4,096 symbols: the compiler has some 400 names of its own.
+NAME=glon-to-masm
+STATUS=provisional
+MEM_CELLS=auto
+CODE_CAP=20480
+MANAGED_CELLS=1048576
+WORKLIST=after-heap
+WORKLIST_CELLS=40000
+LOADER_CELLS=500000
+TAIL_CELLS=1024
+TASKS=3
+TASK_CELLS=3400
+TASK_DS_OFF=400
+TASK_RS_OFF=3400
+GLOBAL_CAP=1024
+SYM_CAP=4096
+SITES=after-worklist
+SITE_CAP=1024

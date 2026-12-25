@@ -1,0 +1,524 @@
+;; expression.glon -- the Glon-to-masm compiler, part 3 of 5: the code of each expression, and going over all functions until nothing
+;; changes.  A word that takes i and e takes the form where something begins and the end of its block, and answers where it ends.
+;;
+;; A call of a Glon function takes some 90 of the return stack's 4,096 cells, so c/expression does all that has expressions in it
+;; itself, but for blocks: an operation in an operation is then one call deeper.
+[
+c/missing: "an argument is missing"
+c/block: func [b] [
+    ;; every expression of a block; the last one's value stays
+    i: + b 1
+    e: s/raw-at f/next b
+    either < i e [
+        loop/while [ i: c/expression i e  < i e ] [ say [ DROP ] c/pop 1 ]
+    ] [ say [ NONE ] c/push  c/k: 1 ]
+]
+c/body: func [b] [ c/block b say [ DROP ] c/pop 1 ]
+c/plainly: func [] [
+    ;; an argument: no result counts as none
+    either = c/k 2 [ l: c/label  say [ DUP LIT -1 EQ ZBRANCH ] ref l say [ DROP NONE ] def l  c/k: 1 ] [ none ]
+]
+c/value: func [i e] [ i: c/expression i e  c/plainly  i ]
+c/literal: func [i e op] [ either f/block? i e [ i ] [ c/no-name "" op " needs a block written out" ] ]
+c/type: func [cell op kind k known] [
+    ;; the check that the value in SCRATCH_A or _B is an integer
+    either k [
+        say [ LIT ] o/add 4 cell say [ @ LIT 16 MOD LIT 0 EQ ZBRANCH ] ref c/op-error kind op
+        either known [ c/whole: bit/with c/whole - known 1 ] [ none ]
+    ] [ none ]
+]
+c/in-a: 25
+c/in-b: 26
+
+;; ---- arithmetic ----
+c/number?: 0                      ;; 1: the second argument is the number c/second
+c/second: 0
+c/k1: 0
+c/k2: 0
+c/plain-number?: func [i e] [ either < i e [ either s/raw-at f/kind i [ 0 ] [ = 0 s/raw-at f/big i ] ] [ 0 ] ]
+c/finish-two: func [op k known binds second tagged] [
+    ;; both arguments are said; c/number? is set
+    either c/number? [ say [ LIT SCRATCH_A ! ] c/pop 1  c/k: 0  c/known: 0 ] [ say [ LIT SCRATCH_B ! LIT SCRATCH_A ! ] c/pop 2 ]
+    either = binds c/binds [ none ] [ known: 0 ]                       ;; the second argument gave a variable another value
+    c/k1: k
+    c/k2: c/k
+    c/second: second
+    either = op 9 [ none ] [ c/type c/in-a op 0 k known  c/type c/in-b op 1 c/k c/known ]
+    either < op 3 [ c/add op ] [ either = op 3 [ c/multiply ] [ either = op 4 [ c/divide ] [ c/compare op tagged ] ] ]
+    c/got 0
+]
+c/small?: func [n limit] [ either < n limit [ > n - 0 limit ] [ 0 ] ]
+c/high: 576460752303423487
+c/low: - - 0 c/high 1
+c/add: func [op] [
+    over: c/error 64
+    k: c/second
+    either either c/number? [ c/small? k 1099511627776 ] [ 0 ] [
+        either = op 2 [ k: - 0 k ] [ none ]
+        say [ LIT SCRATCH_A @ INT ]
+        either >= k 0 [ num - c/high k say [ LE ZBRANCH ] ] [ num - c/low k say [ GE ZBRANCH ] ]
+        ref over say [ LIT SCRATCH_A @ INT ] num k say [ ADD ]
+    ] [
+        say [ LIT SCRATCH_A @ LIT 16 DIV ]
+        either c/number? [ say [ LIT ] num k ] [ say [ LIT SCRATCH_B @ LIT 16 DIV ] ]
+        either = op 1 [ say [ ADD ] ] [ say [ SUB ] ]
+        say [ DUP LIT ] num c/high say [ LE ZBRANCH ] ref over say [ DUP LIT ] num c/low say [ GE ZBRANCH ] ref over say [ LIT 16 MUL ]
+    ]
+]
+c/multiply: func [] [
+    slow: c/label
+    end: c/label
+    either c/number? [ say [ INT ] num c/second say [ LIT SCRATCH_B ! ] ] [ none ]
+    say [ LIT SCRATCH_A @ INT 536870912 DIV LIT 0 EQ ZBRANCH ] ref slow
+    either either c/number? [ c/small? c/second 536870912 ] [ 0 ] [ none ] [ say [ LIT SCRATCH_B @ INT 536870912 DIV LIT 0 EQ ZBRANCH ] ref slow ]
+    say [ LIT SCRATCH_A @ LIT SCRATCH_B @ LIT 16 DIV MUL BRANCH ] ref end def slow say [ CALL {multiply} ] def end
+]
+c/divide: func [] [
+    k: c/second
+    either c/number? [
+        either either = k 0 [ 1 ] [ = k -1 ] [ say [ INT ] num k say [ LIT SCRATCH_B ! CALL {divide} ] ] [
+            say [ LIT SCRATCH_A @ LIT 16 DIV LIT ] num k say [ DIV LIT 16 MUL ] ]
+    ] [
+        slow: c/label
+        end: c/label
+        say [ LIT SCRATCH_B @ LIT 16 DIV LIT 1 ADD LIT 2 DIV ZBRANCH ] ref slow
+        say [ LIT SCRATCH_A @ LIT 16 DIV LIT SCRATCH_B @ LIT 16 DIV DIV LIT 16 MUL BRANCH ] ref end def slow say [ CALL {divide} ] def end
+    ]
+]
+c/compare: func [op tagged] [
+    either either = op 9 [ either c/number? [ 0 ] [ either c/k1 [ c/k2 ] [ 0 ] ] ] [ 0 ] [ say [ CALL {equal} ] ] [
+        say [ LIT SCRATCH_A @ ]
+        either c/number? [ say [ INT ] num c/second ] [ say [ LIT SCRATCH_B @ ] ]
+        o/add 4 either = op 9 [ 15 ] [ + op 12 ]
+    ]
+    either tagged [ say [ LIT 16 MUL ] ] [ none ]
+]
+c/print: func [] [
+    say [ LIT SCRATCH_A ! ] c/pop 1
+    c/type c/in-a 10 0 c/k c/known
+    say [ LIT SCRATCH_A @ LIT 16 DIV PRINT LIT -1 ]
+    c/got 2
+]
+
+;; ---- control ----
+c/truth?: 0                       ;; 1: the next expression is wanted as 0 or not 0
+c/either: func [name i e] [
+    c/truth?: 1
+    i: c/expression i e
+    other: c/label
+    end: c/label
+    yes: c/literal i e name
+    no: c/literal + 0 s/raw-at f/next i e name
+    say [ ZBRANCH ] ref other c/pop 1
+    d: c/d
+    sure: c/sure
+    whole: c/whole
+    c/block yes
+    k: c/k
+    say [ BRANCH ] ref end def other
+    c/d: d
+    yes: c/sure   c/sure: sure     sure: yes
+    yes: c/whole  c/whole: whole   whole: yes
+    c/block no
+    def end
+    c/sure: bit/and c/sure sure
+    c/whole: bit/and c/whole whole
+    either > k c/k [ c/k: k ] [ none ]
+    c/known: 0
+    s/raw-at f/next no
+]
+;; does something for each name that a block may give a value
+c/each-assigned: func [i e do-it] [
+    loop/while [ < i e ] [
+        kind: s/raw-at f/kind i
+        either = kind 6 [ c/each-assigned + i 1 s/raw-at f/next i :do-it ] [
+            either = kind 4 [ c/what s/raw-at f/value i  do-it c/is ] [
+                either either f/is i n/range [ f/lit? + i 1 e ] [ 0 ] [ c/what s/raw-at f/value + i 1  do-it c/is ] [ none ]
+            ]
+        ]
+        i: s/raw-at f/next i
+    ]
+]
+c/may-one: func [name] [
+    either either = c/serial s/raw-at v/param name [ 1 ] [ either n/local? name [ 1 ] [ c/ranged? name ] ] [
+        v: c/new-variable name
+        c/maybe: bit/with c/maybe v
+    ] [ none ]
+]
+c/not-whole: func [name] [ v: c/variable name  either < v 0 [ none ] [ c/whole: bit/less c/whole v ] ]
+c/looked: 0
+c/found: 0
+c/look: func [name] [ either = name c/looked [ c/found: 1 ] [ none ] ]
+c/in-block: func [b do-it] [ c/each-assigned + b 1 s/raw-at f/next b :do-it ]
+c/may: func [b] [ c/in-block b :c/may-one ]
+c/while: func [name i e] [
+    cond: c/literal i e name
+    body: c/literal + 0 s/raw-at f/next i e name
+    top: c/label
+    out: c/label
+    c/may cond
+    c/may body
+    c/in-block cond :c/not-whole
+    c/in-block body :c/not-whole
+    def top
+    i: + cond 1
+    e: s/raw-at f/next cond
+    either < i e [ none ] [ say [ LIT 0 ] c/push ]
+    loop/while [ < i e ] [
+        either < c/skip i e e [ i: c/expression i e  say [ DROP ] c/pop 1 ] [ c/truth?: 1  i: c/expression i e ]
+    ]
+    say [ ZBRANCH ] ref out c/pop 1
+    sure: c/sure
+    whole: c/whole
+    c/body body
+    say [ BRANCH ] ref top def out say [ NONE ]
+    c/sure: sure
+    c/whole: whole
+    c/got 1
+    s/raw-at f/next body
+]
+;; where the expression at i ends
+c/skip: func [i e] [
+    either < i e [ none ] [ c/never c/missing ]
+    kind: s/raw-at f/kind i
+    n: s/raw-at f/value i
+    j: s/raw-at f/next i
+    either either < kind 4 [ 1 ] [ either = kind 6 [ 1 ] [ either = kind 5 [ = n n/none ] [ 0 ] ] ] [ j ] [
+        either either = kind 4 [ 1 ] [ = n n/return ] [ c/skip j e ] [
+            either either = n n/set [ f/lit? j e ] [ 0 ] [ c/skip + j 1 e ] [
+                t: c/what n
+                more: 0
+                either = t 2 [ more: s/raw-at u/arity - s/raw-at n/function n 1 ] [
+                    either > t 3 [ w: s/raw-at n/word n  more: either = w 10 [ 1 ] [ either = w 11 [ 3 ] [ either = w 15 [ 4 ] [ 2 ] ] ] ] [ none ]
+                ]
+                loop/while [ > more 0 ] [ j: c/skip j e  more: - more 1 ]
+                j
+            ]
+        ]
+    ]
+]
+c/hide: func [] [
+    c/hidden: + c/hidden 1
+    either > c/hidden c/most-hidden [ c/most-hidden: c/hidden ] [ none ]
+    - + s/raw-at u/places c/f c/hidden 1
+]
+c/repeat: func [name i e] [
+    i: c/value i e
+    body: c/literal i e name
+    say [ LIT SCRATCH_A ! ] c/pop 1
+    c/type c/in-a 14 0 c/k c/known
+    n: c/hide
+    top: c/label
+    out: c/label
+    say [ LIT SCRATCH_A @ ] at n say [ ! ]
+    c/may body
+    c/in-block body :c/not-whole
+    sure: c/sure
+    whole: c/whole
+    def top at n say [ @ LIT 0 GT ZBRANCH ] ref out
+    at n say [ @ LIT 16 SUB ] at n say [ ! ]
+    c/body body
+    say [ BRANCH ] ref top
+    c/sure: sure
+    c/whole: whole
+    def out say [ NONE ]
+    c/hidden: - c/hidden 1
+    c/got 1
+    s/raw-at f/next body
+]
+c/range-word: func [i e] [
+    either either f/lit? i e [ > s/raw-at f/length i 1 ] [ 0 ] [ none ] [ c/never "loop/range needs a word written out" ]
+    w: s/raw-at f/value i
+    either either n/slash? w [ 1 ] [ = 58 n/char w - n/length w 1 ] [ c/no-name "loop/range with " w "" ] [ none ]
+    either = c/serial s/raw-at v/param w [ none ] [
+        either + s/raw-at n/function w s/raw-at n/word w [ c/no-name "assigns " w "" ] [ none ]
+    ]
+    w
+]
+c/bounds: func [i e] [
+    ;; the two bounds, and what they are checked for
+    i: c/value i e
+    k: c/k
+    i: c/value i e
+    k2: c/k
+    either f/block? i e [ none ] [ c/never "loop/range needs a block written out" ]
+    say [ LIT SCRATCH_B ! LIT SCRATCH_A ! ] c/pop 2
+    c/type c/in-a 15 0 k 0
+    c/type c/in-b 15 1 k2 0
+    i
+]
+c/range-start: func [n m] [ say [ LIT SCRATCH_A @ ] at n say [ ! LIT SCRATCH_B @ ] at m say [ ! ] ]
+c/range-step: func [top n m out] [ def top at n say [ @ ] at m say [ @ LT ZBRANCH ] ref out at n say [ @ ] ]
+c/range-give: func [w global] [
+    either global [ b/set u/plain w u/pass  say [ LIT ] o/add 6 w say [ ! ] ] [
+        v: c/new-variable w
+        c/join v 0
+        c/bind v
+        c/whole: bit/with c/whole v
+    ]
+]
+c/range: func [name i e] [
+    w: c/range-word i e
+    body: c/bounds + i 1 e
+    n: c/hide
+    m: c/hide
+    top: c/label
+    out: c/label
+    c/range-start n m
+    global: either = c/serial s/raw-at v/param w [ 0 ] [ s/raw-at n/data w ]
+    v: c/variable w
+    before: either < v 0 [ 0 ] [ bit/has c/whole v ]
+    c/may body
+    c/in-block body :c/not-whole
+    c/range-around w global top n m out body
+    c/looked: w
+    c/found: 0
+    c/in-block body :c/look
+    either either before [ = 0 + global c/found ] [ 0 ] [ c/whole: bit/with c/whole v ] [ none ]
+    def out say [ NONE ]
+    c/hidden: - c/hidden 2
+    c/got 1
+    s/raw-at f/next body
+]
+c/range-around: func [w global top n m out body] [
+    sure: c/sure
+    whole: c/whole
+    either global [ none ] [ c/not-whole w ]
+    c/range-step top n m out
+    c/range-give w global
+    at n say [ @ LIT 16 ADD ] at n say [ ! ]
+    c/body body
+    say [ BRANCH ] ref top
+    c/sure: sure
+    c/whole: whole
+]
+
+;; ---- any expression ----
+c/call-begins: func [name] [
+    ;; answers which function it is
+    g: - s/raw-at n/function name 1
+    either < k/count k/most [ none ] [ c/never "too many calls" ]
+    b/set k/from k/count c/f
+    b/set k/to k/count g
+    k/count: + k/count 1
+    either s/raw-at u/touch g [ c/touch ] [ none ]
+    g
+]
+c/call: func [g] [ say [ CALL ] ref + 22001 g  c/pop s/raw-at u/arity g  c/got s/raw-at u/result g ]
+c/return-begins: func [] [ c/touch  say [ LIT ] o/add 7 c/f say [ LIT 24619 ! ]  c/touched: 0 ]
+c/return: func [] [
+    c/raise-to u/result c/f c/k
+    either c/touched [ say [ LIT 24619 @ LIT ] o/add 7 c/f say [ EQ ZBRANCH {stop} ] ] [ none ]
+    c/touched: 1
+    either > c/d 1 [ say [ LIT SCRATCH_A ! LIT REG_SP @ LIT ] num - c/d 1 say [ ADD LIT REG_SP ! LIT SCRATCH_A @ ] ] [ none ]
+    say [ BRANCH ] ref c/finish
+    c/k: 0
+]
+c/settable: func [name] [
+    either s/raw-at n/data name [ none ] [ c/no-name "sets " name ", which is not a variable of this source" ]
+    either = c/serial s/raw-at v/param name [ c/no-name "sets " name ", a parameter" ] [ none ]
+]
+c/control: func [w name i e] [
+    either = w 11 [ c/either name i e ] [ either = w 13 [ c/while name i e ] [ either = w 14 [ c/repeat name i e ] [ c/range name i e ] ] ]
+]
+c/unknown: func [name] [
+    slash: b/find-in name 47
+    start: s/raw-at n/start name
+    either > s/raw-at n/word name 0 [ c/no-name "" name " is not supported" ] [
+        either either n/slash? name [
+            either = 5 - slash start [ n/local? name ] [ either = 6 - slash start [ n/begins? name "global" ] [ 0 ] ]
+        ] [ 0 ] [ c/no-name "" name ": names with local/ and global/ are not supported" ] [ c/no-name "" name " is not defined in this source" ]
+    ]
+]
+n/begins?: func [name text] [
+    i: 0
+    loop/while [ either < i s/length text [ = n/char name i s/raw-at text i ] [ 0 ] ] [ i: + i 1 ]
+    = i s/length text
+]
+c/word: func [name i e] [
+    ;; what has no expression in it is said here: answers 0.  Else 1 word: 2 set 3 return 4 a function 5 two arguments 6 print 7 the others
+    either = name n/none [ say [ NONE ] c/push  c/k: 1  0 ] [
+        t: c/what name
+        either either = name n/set [ either f/lit? i e [ = t 0 ] [ 0 ] ] [ 0 ] [ c/settable s/raw-at f/value i  2 ] [
+        either = name n/return [ 3 ] [
+        either = t 1 [ c/load c/is  0 ] [
+        either = t 2 [ 4 ] [
+        either = t 3 [ b/set u/plain name u/pass  say [ LIT ] o/add 6 name say [ @ ] c/push  c/k: 1  0 ] [
+        either t [
+            t: s/raw-at n/word name
+            b/set u/guard t u/pass
+            either < t 10 [ 5 ] [ either = t 10 [ 6 ] [ 7 ] ]
+        ] [ c/unknown name ]
+        ] ] ] ] ]
+    ]
+]
+c/simple: func [i] [
+    ;; a number, string, 'word, :word or block
+    kind: s/raw-at f/kind i
+    either = kind 0 [
+        either s/raw-at f/big i [ c/no "a number too large: " put/form i c/refuse ] [ none ]
+        say [ INT ] num s/raw-at f/value i c/push
+        c/k: 0
+    ] [ either = kind 3 [
+        either = 1 c/what s/raw-at f/value i [ c/load c/is ] [ c/no-name "takes the value of " s/raw-at f/value i " without using it" ]
+    ] [ either = kind 1 [ c/never "a string" ] [ either = kind 6 [ c/never "a block as a value" ] [
+        c/no "a word as a value: " put/form i c/refuse
+    ] ] ] ]
+    s/raw-at f/next i
+]
+c/expression: func [i e] [
+    either < i e [ none ] [ c/never c/missing ]
+    truth: c/truth?
+    c/truth?: 0
+    c/known: 0
+    kind: s/raw-at f/kind i
+    name: s/raw-at f/value i
+    how: either = kind 5 [ c/word name + i 1 e ] [ either = kind 4 [ 1 ] [ c/simple i  0 ] ]
+    i: s/raw-at f/next i
+    either = how 5 [
+        i: c/expression i e
+        c/plainly
+        k: c/k
+        known: c/known
+        binds: c/binds
+        number: c/plain-number? i e
+        j: i
+        either number [ i: + i 1 ] [ i: c/expression i e  c/plainly ]
+        c/number?: number
+        c/finish-two s/raw-at n/word name k known binds s/raw-at f/value j - 1 truth
+    ] [ either = how 7 [ i: c/control s/raw-at n/word name name i e ] [ either = how 4 [
+        k: c/call-begins name
+        j: 0
+        loop/while [ < j s/raw-at u/arity k ] [
+            i: c/expression i e
+            c/plainly
+            c/raise-to v/kind + * 20 k j c/k
+            j: + j 1
+        ]
+        c/call k
+    ] [ either how [
+        either = how 3 [ c/return-begins ] [ none ]
+        either = how 2 [ name: s/raw-at f/value i  i: + i 1 ] [ none ]
+        i: c/expression i e
+        either = how 3 [ c/return ] [ c/plainly  either = how 1 [ c/assign name ] [ either = how 2 [ c/slot-store name ] [ c/print ] ] ]
+    ] [ none ] ] ] ]
+    either truth [
+        c/plainly
+        either c/k [ say [ LIT SCRATCH_A ! LIT SCRATCH_A @ LIT 0 NE LIT SCRATCH_A @ NONE NE MUL ] ] [ none ]
+    ] [ none ]
+    i
+]
+
+;; ---- a function, and all of them ----
+c/temp: b/make 400
+c/ahead: func [from middle] [
+    ;; what was said from `middle` on goes before what was said from `from` on
+    end: o/n
+    n: - end middle
+    c/turn o/type from middle n
+    c/turn o/value from middle n
+]
+c/turn: func [array from middle n] [
+    b/copy c/temp 0 array middle n
+    b/copy array + from n array from - middle from
+    b/copy array from c/temp 0 n
+]
+c/function: func [f] [
+    c/f: f
+    c/serial: + c/serial 1
+    c/vars: 0  c/d: 0  c/deepest: 1  c/hidden: 0  c/most-hidden: 0  c/binds: 0  c/touched: 0  c/whole: 0
+    c/parameters
+    b: s/raw-at u/body f
+    c/find-locals + b 1 s/raw-at f/next b
+    n: c/vars
+    c/sure: - s/raw-at bit/of n 1
+    c/maybe: c/sure
+    c/finish: c/label
+    from: o/n
+    c/block b
+    c/raise-to u/result f c/k
+    middle: o/n
+    c/enter n
+    c/ahead from middle
+    def c/finish
+    n: + c/vars c/most-hidden
+    either n [ say [ LIT REG_RP @ LIT ] num n say [ ADD LIT REG_RP ! ] ] [ none ]
+    say [ EXIT ]
+    b/set u/size f n
+    b/set u/vars f c/vars
+    b/set u/deepest f c/deepest
+]
+c/enter: func [params] [
+    n: + c/vars c/most-hidden
+    def + 22001 c/f say [ LIT SCRATCH_F @ LIT REG_RP @ LE ZBRANCH {deep} ]
+    either n [ say [ LIT REG_RP @ LIT ] num n say [ SUB LIT REG_RP ! ] ] [ none ]
+    j: params
+    loop/while [ > j 0 ] [ j: - j 1  at j say [ ! ] ]
+    loop/while [ < j c/vars ] [
+        either s/raw-at v/unset c/var j [ say [ LIT -2 ] at j say [ ! ] ] [ none ]
+        j: + j 1
+    ]
+    either >= params 4 [ c/touch say [ LIT 4 LIT 24619 ! ] ] [ none ]
+]
+u/refuse: func [f] [
+    ;; c/why is why this function is not compiled
+    b/set u/why f + 1 s/raw-length u/reasons
+    to u/reasons put/some c/why 0 s/raw-length c/why to c/line
+    b/set u/why-end f s/raw-length u/reasons
+    u/refused: + u/refused 1
+]
+b/clear: func [array n] [ i: 0 loop/while [ < i n ] [ b/set array i 0  i: + i 1 ] ]
+u/over-again: func [] [
+    b/clear v/kind * 20 u/count
+    b/clear v/unset * 20 u/count
+    b/clear u/result u/count
+    b/clear u/touch u/count
+    b/clear u/places u/count
+    k/count: 0
+    before: u/refused
+    u/changed: 1
+    loop/while [ either = before u/refused [ u/changed ] [ 0 ] ] [ u/over ]
+    f: 0
+    loop/while [ < f u/count ] [ either s/raw-at u/why f [ none ] [ u/calls-refused f ]  f: + f 1 ]
+    either = before u/refused [ none ] [ u/over-again ]
+]
+u/over: func [] [
+    u/changed: 0  u/labels: 0  e/count: 0  k/count: 0
+    u/pass: + u/pass 1
+    o/n! 0
+    f: 0
+    loop/while [ < f u/count ] [
+        either s/raw-at u/why f [ none ] [
+            from: o/n
+            either sin? judge [ c/function f none ] [
+                either s/raw-length c/why [ none ] [ raise create-sin 'compiler 'failed s/raw-at u/name f ]
+                u/refuse f
+                o/n! from
+            ] [
+                either = s/raw-at u/places f c/vars [ none ] [ b/set u/places f c/vars  u/changed: 1 ]
+            ]
+            b/length! c/why 0
+        ]
+        f: + f 1
+    ]
+]
+u/calls-refused: func [f] [
+    ;; the first, by name, of the refused functions it calls
+    i: 0
+    found: -1
+    loop/while [ < i k/count ] [
+        g: s/raw-at k/to i
+        either either = f s/raw-at k/from i [ s/raw-at u/why g ] [ 0 ] [
+            either either < found 0 [ 1 ] [ n/before? s/raw-at u/name g s/raw-at u/name found ] [ found: g ] [ none ]
+        ] [ none ]
+        i: + i 1
+    ]
+    either < found 0 [ none ] [
+        c/no "calls " put/name s/raw-at u/name found put/text ", which is not compiled" to c/line
+        u/refuse f
+        b/length! c/why 0
+    ]
+]
+b/length! c/why 0
+none
+]

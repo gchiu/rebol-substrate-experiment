@@ -1,0 +1,228 @@
+;; function.glon -- the Glon-to-masm compiler, part 2 of 4: goes over the body of each function and says its code.
+[
+;; ---- what is said ----
+;; o/type and o/value hold one item for each token of the masm to be written:
+;;   1 a number   2 a label, here   3 a label, gone to   4 a word of op/names   5 an address of support.glon, of op/fills
+;;   6 the place of a global   7 where a function was made   8 a word as a value   9 g.again   10 the table
+;; labels: L1.. are 1.., E1.. are 20001.., F1.. are 22001.., P1.. are 24001.., and the three of a function's own word 26000..
+op/words: [ LIT INT ZBRANCH BRANCH CALL EXIT DUP DROP @ ! ADD SUB MUL DIV MOD EQ NE LT GT LE GE NONE PRINT
+    REG_RP REG_SP SCRATCH_A SCRATCH_B SCRATCH_D SCRATCH_F run-block ]
+op/names: reduce [ "LIT" "INT" "ZBRANCH" "BRANCH" "CALL" "EXIT" "DUP" "DROP" "@" "!" "ADD" "SUB" "MUL" "DIV" "MOD" "EQ" "NE" "LT" "GT" "LE" "GE" "NONE" "PRINT"
+    "REG_RP" "REG_SP" "SCRATCH_A" "SCRATCH_B" "SCRATCH_D" "SCRATCH_F" "run-block" ]
+op/sizes: [ 2 2 2 5 21 17 1 1 1 1 2 2 2 2 2 2 2 2 2 2 2 2 2 ]
+op/fills: [ {deep} {raise} {stop} {plain} {multiply} {divide} {equal} {ready} ]
+op/fill-names: reduce [ "deep" "raise" "stop" "plain" "multiply" "divide" "equal" "ready" ]
+op/labels: [ no one zero ]
+op/teach: func [words type from] [
+    i: 0
+    loop/while [ < i block-len words ] [ b/set o/words o/symbol block-at words i + type * 16 + from i  i: + i 1 ]
+]
+op/teach op/words 4 0
+op/teach op/fills 5 0
+op/teach op/labels 3 26000
+num: func [n] [ o/add 1 n ]
+ref: func [label] [ o/add 3 label ]
+def: func [label] [ o/add 2 label ]
+at: func [k] [ say [ LIT REG_RP @ LIT ] num k say [ ADD ] ]
+
+;; ---- functions of the source, from 0 ----
+u/most: 250
+u/count: 0
+u/name: b/make u/most
+u/params: b/make u/most           ;; the form that is its parameter block
+u/body: b/make u/most
+u/arity: b/make u/most
+u/vars: b/make u/most             ;; parameters and locals, in this pass
+u/places: b/make u/most           ;; and in the last
+u/size: b/make u/most             ;; cells of the return stack
+u/deepest: b/make u/most          ;; and of the data stack
+u/result: b/make u/most           ;; what is known of its result, as v/kind
+u/touch: b/make u/most            ;; 1: changes RV_SITE
+u/why: b/make u/most              ;; 0, or 1 + where the reason begins in u/reasons
+u/why-end: b/make u/most
+u/reasons: b/make 20000
+b/length! u/reasons 0
+u/refused: 0
+u/plain: b/make n/most            ;; the pass in which this global was used
+u/guard: b/make 24                ;; the pass in which this native or loop was used
+u/pass: 0
+u/changed: 0
+u/labels: 0
+;; variables: 20 for each function
+v/name: b/make 5000
+v/kind: b/make 5000               ;; 0 an integer  1 any plain value  2 or no result
+v/unset: b/make 5000              ;; 1: may be used before it has a value
+;; calls, once each time one is said
+k/most: 10000
+k/count: 0
+k/from: b/make k/most
+k/to: b/make k/most
+;; errors: 32 * kind + word, or 1000 + a name
+e/most: 1500
+e/count: 0
+e/code: b/make e/most
+c/error: func [code] [
+    i: b/find-end e/code e/count code
+    either < i e/count [ none ] [
+        either < e/count e/most [ none ] [ c/never "too many errors" ]
+        b/set e/code e/count code
+        e/count: + e/count 1
+    ]
+    + 20001 i
+]
+b/find-end: func [array n x] [ i: 0 loop/while [ either < i n [ - x s/raw-at array i ] [ 0 ] ] [ i: + i 1 ] i ]
+;; native word -> its place in link.glon's words
+c/op-error: func [kind op] [ c/error + * 32 kind either < op 9 [ - op 1 ] [ either = op 10 [ 8 ] [ - op 5 ] ] ]
+
+;; ---- the function being gone over ----
+c/f: 0
+c/serial: 0                       ;; a number for each time a function is gone over; the next four hold it for a name that is
+v/param: b/make n/most            ;; a parameter
+v/local: b/make n/most            ;; a local/x
+v/ranged: b/make n/most           ;; the word of a loop/range
+v/index: b/make n/most            ;; 32 * serial + the variable's number
+c/vars: 0
+c/sure: 0                         ;; variables that have a value here
+c/maybe: 0                        ;; and those that may
+c/whole: 0                        ;; and those that hold an integer
+c/k: 0                            ;; what is known of the value just said: as v/kind
+c/known: 0                        ;; 1 + the variable it came from, or 0
+c/d: 0                            ;; values on the data stack
+c/deepest: 0
+c/hidden: 0                       ;; counters of loops
+c/most-hidden: 0
+c/binds: 0
+c/touched: 0
+c/finish: 0
+c/label: func [] [ either < u/labels 19990 [ none ] [ c/never "too many labels" ] u/labels: + u/labels 1  u/labels ]
+c/push: func [] [ c/d: + c/d 1  either > c/d c/deepest [ c/deepest: c/d ] [ none ] ]
+c/pop: func [n] [ c/d: - c/d n ]
+c/got: func [k] [ c/push c/k: k  c/known: 0 ]
+c/var: func [i] [ + * 20 c/f i ]
+;; what a name is here: 0 nothing, 1 a variable, 2 a function, 3 a global, 4 a native, 5 a loop.  c/is is its name in the code
+c/is: 0
+c/what: func [name] [
+    l: s/raw-at n/local name
+    c/is: name
+    either = c/serial s/raw-at v/param name [ 1 ] [
+        either either l [ = c/serial s/raw-at v/local l ] [ 0 ] [ c/is: l 1 ] [
+            either c/ranged? name [ 1 ] [
+                either s/raw-at n/function name [ 2 ] [ either s/raw-at n/data name [ 3 ] [
+                    w: s/raw-at n/word name
+                    either either < 0 w [ < w 12 ] [ 0 ] [ 4 ] [ either either < 12 w [ < w 16 ] [ 0 ] [ 5 ] [ 0 ] ]
+                ] ]
+            ]
+        ]
+    ]
+]
+c/ranged?: func [name] [ either = c/serial s/raw-at v/ranged name [ = 0 + s/raw-at n/data name s/raw-at n/function name ] [ 0 ] ]
+c/variable: func [name] [ i: - s/raw-at v/index name * 32 c/serial  either either >= i 0 [ < i c/vars ] [ 0 ] [ i ] [ -1 ] ]
+c/new-variable: func [name] [
+    i: c/variable name
+    either < i 0 [
+        i: c/vars
+        c/vars: + i 1
+        either > c/vars 16 [ c/never "more than 16 parameters and locals" ] [ none ]
+        b/set v/index name + * 32 c/serial i
+        b/set v/name c/var i name
+    ] [ none ]
+    i
+]
+c/raise-to: func [array i k] [ either > k s/raw-at array i [ b/set array i k  u/changed: 1 ] [ none ] ]
+c/join: func [v k] [ c/raise-to v/kind c/var v k ]
+c/need-unset: func [v] [ c/raise-to v/unset c/var v 1 ]
+c/touch: func [] [ c/touched: 1  c/raise-to u/touch c/f 1 ]
+
+;; ---- before the code: which names are local ----
+c/set-name?: func [i] [ either = 4 s/raw-at f/kind i [ = 0 n/slash? s/raw-at f/value i ] [ 0 ] ]
+c/find-locals: func [i e] [
+    loop/while [ < i e ] [
+        either = 6 s/raw-at f/kind i [ c/find-locals + i 1 s/raw-at f/next i ] [
+            either c/set-name? i [ c/find-local s/raw-at f/value i ] [
+                either either f/is i n/range [ f/lit? + i 1 e ] [ 0 ] [ b/set v/ranged s/raw-at f/value + i 1 c/serial ] [ none ]
+            ]
+        ]
+        i: s/raw-at f/next i
+    ]
+]
+c/find-local: func [n] [
+    either either = c/serial s/raw-at v/param n [ 1 ] [ + s/raw-at n/data n s/raw-at n/function n ] [ none ] [
+        b/set v/local n/local-of n c/serial
+    ]
+]
+c/parameters: func [] [
+    b: s/raw-at u/params c/f
+    i: + b 1
+    twice: 0
+    loop/while [ < i s/raw-at f/next b ] [
+        n: s/raw-at f/value i
+        w: s/raw-at n/word n
+        either either = 5 s/raw-at f/kind i [ either = n n/colon [ 0 ] [ either n/slash? n [ 0 ] [ = 0 either > w 15 [ < w 23 ] [ 0 ] ] ] ] [ 0 ] [ none ] [
+            c/never "a parameter that is not a plain word" ]
+        either = c/serial s/raw-at v/param n [ twice: 1 ] [ none ]
+        b/set v/param n c/serial
+        i: + i 1
+    ]
+    either twice [ c/never "two parameters of one name" ] [ none ]
+    i: + b 1
+    loop/while [ < i s/raw-at f/next b ] [ c/new-variable s/raw-at f/value i  i: + i 1 ]
+]
+
+;; ---- variables ----
+;; The value on the stack becomes that of v.  A call's fourth name makes the evaluator build an index, which overwrites RV_SITE,
+;; where `return` keeps its function while its argument is worked out: such a return stops the machine, here too.
+c/site: 24619
+c/bind: func [v] [
+    i: 0
+    others: 0
+    count: 0
+    loop/while [ < i c/vars ] [
+        either either = i v [ 0 ] [ bit/has c/maybe i ] [ others: + others 1  count: + count bit/has c/sure i ] [ none ]
+        i: + i 1
+    ]
+    either either bit/has c/sure v [ 0 ] [ either < count 4 [ >= others 3 ] [ 0 ] ] [
+        c/touch
+        l: c/label
+        either + - others count bit/has c/maybe v [
+            say [ LIT ] num count
+            i: 0
+            loop/while [ < i c/vars ] [
+                either either either = i v [ 0 ] [ bit/has c/maybe i ] [ = 0 bit/has c/sure i ] [ 0 ] [ c/count-unset i say [ ADD ] ] [ none ]
+                i: + i 1
+            ]
+            either bit/has c/maybe v [ c/count-unset v say [ LIT 16 MUL ADD ] ] [ none ]
+            say [ LIT 3 EQ ZBRANCH ] ref l
+            say [ LIT 4 LIT 24619 ! ] def l
+        ] [ say [ LIT 4 LIT 24619 ! ] ]
+    ] [ none ]
+    c/binds: + c/binds 1
+    at v say [ ! ]
+    c/sure: bit/with c/sure v
+    c/maybe: bit/with c/maybe v
+]
+c/count-unset: func [v] [ c/need-unset v at v say [ @ LIT -2 NE ] ]
+c/slot-store: func [name] [ b/set u/plain name u/pass  say [ DUP LIT ] o/add 6 name say [ ! ] ]
+c/no-name: func [before name after] [ c/no before put/name name put/text after c/refuse ]
+put/name: func [name] [ put/some n/texts s/raw-at n/start name n/length name ]
+put/form: func [i] [ put/some c/src s/raw-at f/start i s/raw-at f/length i ]
+c/assign: func [name] [
+    t: c/what name
+    either = t 3 [ c/slot-store name ] [
+        either = t 1 [
+            v: c/new-variable c/is
+            c/join v c/k
+            say [ DUP ]
+            c/bind v
+            c/whole: either c/k [ bit/less c/whole v ] [ bit/with c/whole v ]
+        ] [ either t [ c/no-name "assigns " name "" ] [ c/no-name "assigns " name ", which this source does not define" ] ]
+    ]
+]
+c/load: func [name] [
+    v: c/new-variable name
+    at v say [ @ ] c/push
+    c/k: either bit/has c/whole v [ 0 ] [ s/raw-at v/kind c/var v ]
+    c/known: + v 1
+    either bit/has c/sure v [ none ] [ c/need-unset v say [ DUP LIT -2 NE ZBRANCH ] ref c/error + 1000 name ]
+]
+none
+]

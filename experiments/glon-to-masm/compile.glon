@@ -1,0 +1,165 @@
+;; compile.glon -- the Glon-to-masm compiler, part 5 of 5.
+;;
+;;   c/compile SOURCE OUT REPORT PARTIAL      three file names; PARTIAL 1: compile the functions that can be, 0: all or none
+;;
+;; OUT is made only if something is compiled.  REPORT says what was, and why the rest was not.
+;; glon-to-masm is its command line.  Needs the file and loop modules, a profile with a large managed heap (compiler.profile), and
+;; ../s1-aot-glon/cells.glon and the four other parts before it.
+[
+;; ---- the top level of the source ----
+u/define: func [name i] [
+    either + s/raw-at n/function name s/raw-at n/data name [ c/no-name "" name " is defined twice" ] [ none ]
+    either u/function-at? i [
+        either < u/count u/most [ none ] [ c/never "too many functions" ]
+        b/set u/name u/count name
+        b/set u/params u/count + i 1
+        b/set u/body u/count s/raw-at f/next + i 1
+        b: + i 2
+        n: 0
+        loop/while [ < b s/raw-at f/next + i 1 ] [ b: s/raw-at f/next b  n: + n 1 ]
+        b/set u/arity u/count n
+        u/count: + u/count 1
+        b/set n/function name u/count
+    ] [ b/set n/data name 1 ]
+]
+u/end: 0
+u/function-at?: func [i] [
+    either either < i u/end [ f/is i n/func ] [ 0 ] [
+        either f/block? + i 1 u/end [ f/block? s/raw-at f/next + i 1 u/end ] [ 0 ]
+    ] [ 0 ]
+]
+u/top: func [i e] [
+    n: 0
+    loop/while [ < i e ] [
+        either f/is i n/vocabulary [ c/never "vocabulary is not supported" ] [ none ]
+        either either f/is i n/do [ f/block? + i 1 e ] [ 0 ] [
+            u/top + i 2 s/raw-at f/next + i 1
+            i: s/raw-at f/next + i 1
+        ] [
+            either = 4 s/raw-at f/kind i [
+                n: u/count
+                u/end: e
+                u/define s/raw-at f/value i + i 1
+                i: either > u/count n [ s/raw-at f/next s/raw-at u/body n ] [ + i 1 ]
+            ] [ i: s/raw-at f/next i ]
+        ]
+    ]
+]
+u/read: func [] [
+    b/copy c/src 0 c/text 0 s/raw-length c/text
+    b/length! c/src s/raw-length c/text
+    c/strip c/src
+    f/read
+    either either f/count [ either = 6 s/raw-at f/kind 0 [ = f/count s/raw-at f/next 0 ] [ 0 ] ] [ 0 ] [ none ] [
+        c/never "a source must be one block: [ ... ]" ]
+    u/top 1 f/count
+]
+
+;; ---- the whole of it ----
+c/head: " made by glon-to-masm; do not edit.  Load it after its source."
+c/make: func [] [
+    f: 0
+    loop/while [ < f u/count ] [
+        either s/raw-at u/why f [ none ] [ b/set w/names w/count f  w/count: + w/count 1 ]
+        f: + f 1
+    ]
+    c/stubs
+    q/make
+    q/place
+    c/comment line c/head
+    c/comment put/text " source " h/of c/text s/raw-length c/line nl
+    c/head-end: s/raw-length c/line
+    w/times q/count :w/piece
+    w/times w/count func [j] [ w/function s/raw-at w/names j ]
+    w/link
+    ;; the hash of all this goes between the head and the rest
+    n: s/raw-length c/line
+    c/comment put/text " content "
+    size: s/raw-length c/line
+    b/length! c/line n
+    h/of c/line size
+    nl
+    size: - s/raw-length c/line n
+    b/copy h/tail 0 c/line n size
+    b/copy c/line + c/head-end size c/line c/head-end - n c/head-end
+    b/copy c/line c/head-end h/tail 0 size
+]
+c/head-end: 0
+c/comment: func [] [ put/byte 59 put/byte 59 ]                  ;; two semicolons in a string would begin a comment
+c/stubs: func [] [
+    i: 0
+    code: 0
+    loop/while [ < i e/count ] [
+        code: s/raw-at e/code i
+        def + 20001 i
+        either < code 1000 [ say [ LIT ] num code ] [ say [ LIT ] o/add 8 - code 1000 say [ LIT SCRATCH_A ! LIT 128 ] ]
+        say [ LIT SCRATCH_D ! BRANCH {raise} ]
+        i: + i 1
+    ]
+]
+c/report: func [] [
+    ;; answers the number compiled
+    f: 0
+    to r/report
+    loop/while [ < f u/count ] [
+        either s/raw-at u/why f [
+            put/function f put/text ": not compiled: "
+            put/some u/reasons - s/raw-at u/why f 1 - + s/raw-at u/why-end f 1 s/raw-at u/why f nl
+        ] [ none ]
+        f: + f 1
+    ]
+    to c/line
+    - u/count u/refused
+]
+r/report: b/make 30000
+b/length! r/report 0
+r/partial: 0
+c/work: func [] [
+    u/read
+    either u/count [ u/over-again ] [ none ]
+    n: c/report
+    either either n [ either u/refused [ r/partial ] [ 1 ] ] [ 0 ] [
+        c/make
+        to r/report
+        put/numbers r/report n 1 2  put/text " of " put/numbers r/report u/count 1 2
+        put/text " functions compiled, " put/numbers r/report w/cells 1 2 line " cells of code"
+    ] [
+        to r/report
+        either u/count [ either either u/refused [ - 1 r/partial ] [ 0 ] [ none ] [ line "nothing to compile" ] ] [ line "no functions" ]
+    ]
+]
+c/fail: func [e] [ raise e ]
+c/write-all: func [name array then] [ io/open name 'write func [h] [ c/write-more h array 0 :then ] :c/fail ]
+c/write-more: func [h array from then] [
+    n: - s/raw-length array from
+    either n [
+        io/write h s/slice array from either > n 4096 [ 4096 ] [ n ] func [n] [ c/write-more h array + from n :then ] :c/fail
+    ] [ io/close h func [x] [ then ] :c/fail ]
+]
+c/read-more: func [h then] [
+    io/read h 4096 func [piece] [
+        either s/length piece [
+            either > + s/raw-length c/text s/length piece c/most [ raise create-sin 'compile 'source-too-large c/most ] [ none ]
+            to c/text put/text piece to c/line
+            c/read-more h :then
+        ] [ io/close h func [x] [ then ] :c/fail ]
+    ] :c/fail
+]
+c/used: 0
+c/compile: func [source out report partial] [
+    either c/used [ raise create-sin 'compile 'once-in-a-session none ] [ c/used: 1 ]
+    r/partial: partial
+    io/open source 'read func [h] [ c/read-more h func [] [ c/then out report ] ] :c/fail
+]
+c/then: func [out report] [
+    e: judge [ c/work none ]
+    either sin? e [
+        either s/raw-length c/why [ none ] [ raise e ]
+        b/length! c/line 0
+        to r/report put/some c/why 0 s/raw-length c/why line ""
+    ] [ none ]
+    either s/raw-length c/line [ c/write-all out c/line func [] [ c/write-all report r/report func [] [ none ] ] ] [
+        c/write-all report r/report func [] [ none ] ]
+]
+none
+]
