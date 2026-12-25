@@ -15,8 +15,8 @@ NATIVE = ARITH + list(COMPARE) + ['=', 'print', 'either']; LOOP = ['loop/while',
 KEYWORD = ['func', 'return', 'raw', 'masm', 'vocabulary', 'set', 'none']
 OTHERS = ['values', 'do', 'invoke', 'reduce', 'create-sin', 'sin?', 'sin-type', 'sin-id', 'sin-arg', 'raise', 'judge', 'block-len', 'block-at', 'does', 'lambda',
           'case', 'get', 'layout', 'panel', 'form', 'tabs']
-SIZE = {'LIT': 2, 'INT': 2, 'ARITY': 2, 'ZBRANCH': 2, 'BRANCH': 5, 'CALL': 21, 'DUP': 1, 'DROP': 1, '@': 1, '!': 1, 'EXIT': 17}
-OPERAND = {'LIT': 1, 'ZBRANCH': 1, 'BRANCH': 1, 'CALL': 17}
+SIZE = {'LIT': 2, 'INT': 2, 'ARITY': 2, 'ZBRANCH': 2, 'BRANCH': 5, 'CALL': 21, 'DUP': 1, 'DROP': 1, '@': 1, '!': 1, 'EXIT': 17, 'JSR': 7, 'GO': 3}
+OPERAND = {'LIT': 1, 'ZBRANCH': 1, 'BRANCH': 1, 'CALL': 17, 'JSR': 3}
 
 
 class No(Exception): pass
@@ -100,7 +100,7 @@ class Fn:
             if kind(p) != 'word' or p == ':' or '/' in p or p in KEYWORD: raise No('a parameter that is not a plain word')
         if len(set(self.params)) != len(self.params): raise No('two parameters of one name')
         self.vars = list(self.params); self.local = []; self.find_locals(self.body)
-        self.hidden = self.most_hidden = 0; self.touched = False; self.d = self.binds = 0; self.deepest = 1; self.called = []; self.returned = set()
+        self.hidden = self.most_hidden = 0; self.touched = False; self.d = self.binds = 0; self.deepest = 1; self.called = []; self.returned = set(); self.under = []; self.late = set(); self.saves = 0
 
     def find_locals(self, b):
         for x in b:
@@ -117,7 +117,7 @@ class Fn:
     def error(self, kind, op): return self.u.error(32 * kind + WORDS.index(op) if kind < 2 else 32 * kind)
 
     def slot(self, v): return self.vars.index(v) if v in self.vars else 0
-    def at(self, k): self.say('LIT REG_RP @ LIT %d ADD' % k)
+    def at(self, k): self.say('LIT {v:%s:%s}' % (self.name, k))       # the cell of a variable, of a loop's counter, or r: of the return address
 
     # ---- variables ----
     def kind_of(self, v): return self.u.kind.get((self.name, v), 0)
@@ -179,16 +179,57 @@ class Fn:
     def go(self):
         self.ranged = set(self.find_ranged(self.body)); self.sure = set(self.params); self.maybe = set(self.params); self.whole = set(); self.finish = self.label()
         self.d = 0; k = self.block(self.body); self.result(k); body = self.out; self.out = []
-        n = len(self.vars) + self.most_hidden; self.size = n
-        self.say('%s: LIT SCRATCH_F @ LIT REG_RP @ LE ZBRANCH {deep}' % self.u.entry(self.name))
-        if n: self.say('LIT REG_RP @ LIT %d SUB LIT REG_RP !' % n)
+        self.size = len(self.vars) + self.most_hidden + 1
+        self.say('%s:' % self.u.entry(self.name)); self.at('r'); self.say('! ROOM')
         for j in reversed(range(len(self.params))): self.at(j); self.say('!')
         for v in self.vars:
             if (self.name, v) in self.u.unset: self.say('LIT %d' % UNSET); self.at(self.slot(v)); self.say('!')
         if len(self.params) >= HASHED: self.touch(); self.say('LIT %d LIT %d !' % (HASHED, SITE))
-        self.out += body; self.say(self.finish + ':')
-        if n: self.say('LIT REG_RP @ LIT %d ADD LIT REG_RP !' % n)
-        self.say('EXIT')
+        self.out += body; self.say(self.finish + ':'); self.at('r'); self.say('@ GO')
+
+    # ---- what a call must not lose ----
+    def settle(self, recursive):
+        """The variables of a function are cells of its own, so a call that may come back to it (`recursive`: those functions) must keep what is still
+        wanted after it.  SAVE:j before the arguments and RESTORE:j after the call become that; ROOM a check that the data stack has room; DROPS:n:j,.. the
+        end of what lies under a returned value"""
+        code = self.out; at, use, give, to = {}, {}, {}, {}; wanted = {}; n = len(code)
+        for i, w in enumerate(code):
+            if w[-1] == ':': at[w[:-1]] = i
+            elif w[:3] == '{v:' and code[i - 1] == 'LIT': (use if code[i + 1] == '@' else give)[i] = w[3:-1].split(':')[1]
+            elif w in ('BRANCH', 'ZBRANCH'): to[i] = code[i + 1]
+        live = [frozenset()] * (n + 1); again = True
+        while again:
+            again = False
+            for i in range(n - 1, -1, -1):
+                w = code[i]; x = live[i + 1]
+                if i in use: x = x | {use[i]}
+                elif i in give: x = x - {give[i]}
+                elif i in to: x = (x if w == 'ZBRANCH' else frozenset()) | (live[at[to[i]]] if to[i] in at else frozenset())
+                elif w[:8] == 'RESTORE:':
+                    g, k = w.split(':')[1:3]
+                    if g in recursive: wanted[k] = x; x = frozenset()
+                elif w[:5] == 'SAVE:' and w.split(':')[2] in wanted: x = x | wanted[w.split(':')[2]]
+                if x != live[i]: live[i] = x; again = True
+        order = lambda x: sorted(x, key=lambda v: 999 if v == 'r' else int(v)); self.out = []; self.saved = 0
+        for w in code:
+            if w == 'ROOM':
+                if recursive: self.say('LIT REG_SP @ LIT SCRATCH_F @ GE ZBRANCH {deep}')
+            elif w[:5] == 'SAVE:':
+                x = order(wanted.get(w.split(':')[2], ())); self.saved += len(x)
+                for v in x: self.at(v); self.say('@')
+            elif w[:8] == 'RESTORE:':
+                x = order(wanted.get(w.split(':')[2], ()))
+                if x:
+                    self.say('LIT SCRATCH_A !')
+                    for v in reversed(x): self.at(v); self.say('!')
+                    self.say('DROP ' * int((w.split(':') + ['0'])[3]) + 'LIT SCRATCH_A @')
+            elif w[:5] == 'COPY:':
+                k, m = w[5:].split(':'); x = wanted.get(k, ())
+                if x: self.saved += int(m); self.say(('LIT REG_SP @ LIT %d ADD @ ' % (len(x) + int(m) - 1)) * int(m))
+            elif w[:6] == 'DROPS:':
+                k, under = w[6:].split(':'); k = int(k) + sum(len(wanted.get(j, ())) for j in under.split(',') if j and j not in self.late)
+                if k: self.say('LIT SCRATCH_A ! ' + ('DROP ' * k if k <= 10 else 'LIT REG_SP @ LIT %d ADD LIT REG_SP ! ' % k) + 'LIT SCRATCH_A @')
+            else: self.out.append(w)
 
     def find_ranged(self, b):
         for i, x in enumerate(b):
@@ -243,7 +284,7 @@ class Fn:
             called = len(self.called); i = self.expr(b, i); self.result(self.k); self.returned |= set(self.called[called:])
             if self.touched: self.say('LIT %d @ LIT {site:%s} EQ ZBRANCH {astray}' % (SITE, self.name))
             self.touched = True
-            if self.d > 1: self.say('LIT SCRATCH_A ! LIT REG_SP @ LIT %d ADD LIT REG_SP ! LIT SCRATCH_A @' % (self.d - 1))
+            self.say('DROPS:%d:%s' % (self.d - 1, ','.join(self.under)))
             self.say('BRANCH %s' % self.finish); self.k = 0; return i
         t, v = self.what(x)
         if t == 'var': self.load(v); return i
@@ -264,10 +305,13 @@ class Fn:
         params = self.u.src.functions[f][0]; self.u.calls.setdefault(self.name, set()).add(f)
         self.called.append(f)
         if f in self.u.touch: self.touch()
+        self.saves += 1; k = str(self.saves); mark = 'SAVE:%s:%s' % (f, k); self.say(mark); self.under.append(k); binds = self.binds; more = ''
         for p in params:
             i = self.value(b, i)
             if not isinstance(p, Block) and self.k > self.u.kind.get((f, p), 0): self.u.kind[f, p] = self.k; self.u.changed = True
-        self.say('CALL %s' % self.u.entry(f)); self.d -= len(params); self.push(); self.k = self.u.result.get(f, 0); self.known = None; return i
+        if self.binds != binds:                                          # an argument gives a variable a value: it is kept after them, and they are said again
+            self.out.remove(mark); self.late.add(k); self.say('%s COPY:%s:%d' % (mark, k, len(params))); more = ':%d' % len(params)
+        self.under.pop(); self.say('JSR %s RESTORE:%s:%s%s' % (self.u.entry(f), f, k, more)); self.d -= len(params); self.push(); self.k = self.u.result.get(f, 0); self.known = None; return i
 
     # ---- arithmetic: the operands go to SCRATCH_A and SCRATCH_B, or the second is a number k ----
     def check(self, cell, kind, op, known):
@@ -445,7 +489,8 @@ class Unit:
                 for c in sorted(self.calls.get(n, ())):
                     if c in self.why and n not in self.why: self.why[n] = 'calls %s, which is not compiled' % c
             if len(self.why) == before: break
-        self.every = every
+        self.every = every; self.out = []
+        for n, f in self.fns.items(): f.settle({g for g in self.calls.get(n, ()) if n in self.reach([g])}); self.out += f.out
 
     def reach(self, names):
         names = set(names); todo = list(names)
@@ -487,8 +532,9 @@ def chunks(words):
         if w[-1] == ':': n = 1; item = (w[:-1], None)
         elif w in OPERAND or w in ('INT', 'ARITY'): n = 2; item = (w, words[i + 1])
         else: n = 1; item = (w, '')
+        if w in ('JSR', 'GO'): tokens += 2
         if tokens + n > 500 or labels > 60 or refs > 120: pieces.append([]); tokens = labels = refs = 0
-        pieces[-1].append(item); tokens += n; labels += item[1] is None; refs += w in ('ZBRANCH', 'BRANCH', 'CALL'); i += n
+        pieces[-1].append(item); tokens += n; labels += item[1] is None; refs += w in ('ZBRANCH', 'BRANCH', 'CALL', 'JSR'); i += n
     return pieces
 
 
@@ -502,7 +548,7 @@ class Writer:
         for p, piece in enumerate(pieces):                     # a piece must not run past its end
             if p + 1 < len(pieces):
                 l = 'P%d' % (p + 2); pieces[p + 1].insert(0, (l, None))
-                if piece[-1][0] not in ('EXIT', 'BRANCH'): piece.append(('BRANCH', l))
+                if piece[-1][0] not in ('EXIT', 'BRANCH', 'GO'): piece.append(('BRANCH', l))
             at = 0
             for op in piece:
                 if op[1] is None: self.place[op[0]] = (p, at)
@@ -522,6 +568,11 @@ class Writer:
         for op in piece:
             if op[1] is None: self.lines += [' '.join(row)] if row else []; row = [op[0] + ':']; continue
             a = op[1]
+            if op[0] == 'GO': row.append('LIT REG_IP !'); at += 3; continue
+            if op[0] == 'JSR':
+                self.fill.append((self.piece(p), at + 1, '.%d' % (at + 7))); far = self.place[a][0] != p
+                if far: self.fill.append((self.piece(p), at + 3, '@' + a))
+                row.append('LIT 0 BRANCH ' + ('0' if far else a)); at += 7; continue
             if a and a[0] == '{': self.fill.append((self.piece(p), at + OPERAND[op[0]], a[1:-1])); a = '0'
             elif op[0] in ('ZBRANCH', 'BRANCH', 'CALL') and self.place[a][0] != p: self.fill.append((self.piece(p), at + OPERAND[op[0]], '@' + a)); a = '0'
             row.append(op[0] + (' ' + a if a else '')); at += size(op)
@@ -552,24 +603,28 @@ class Writer:
     def link(self, names):
         u, say = self.u, self.lines.append; params = set()
         locals_ = sorted({v for f in u.fns.values() for v in f.vars if v not in f.params})
-        calls = min(1 + f.size for f in u.fns.values()); depth = max(f.deepest for f in u.fns.values()) + 1
-        say('do ['); say('%s.table: g2m/unit %d %d [%s] [%s] [%s] [%s]' % (self.base, calls, depth, ' '.join(sorted(u.guards) + ['create-sin', 'raise'] + names),
+        depth = sum(f.deepest + f.saved + 3 for f in u.fns.values())
+        say('do ['); say('%s.table: g2m/unit %d [%s] [%s] [%s] [%s]' % (self.base, depth, ' '.join(sorted(u.guards) + ['create-sin', 'raise'] + names),
                                                                              ' '.join(sorted(u.plains)), ' '.join(locals_), ' '.join(names))); say(']')
         say('do [')
         for n in names:
-            f = u.fns[n]; p, off = self.place[u.entry(n)]; kinds = ' '.join('%d' % min(1, u.kind.get((n, x), 0)) for x in f.params)
-            say('%s.entry: g2m/entry %s.table [%s] + g2m/code :%s %d %s.again' % (n, self.base, kinds, self.piece(p), off, n))
+            f = u.fns[n]; p, off = self.place[u.entry(n)]; size = f.size; kinds = ' '.join('%d' % min(1, u.kind.get((n, x), 0)) for x in f.params)
+            say('%s.entry: g2m/entry %s.table %d [%s] + g2m/code :%s %d %s.again' % (n, self.base, size, kinds, self.piece(p), off, n))
             say('g2m/put :%s.in 1 + 1 g2m/at %s.entry' % (n, n)); say('g2m/put :%s.in 3 g2m/code :g2m/enter' % n)
         say(']')
-        for i in range(0, len(self.fill), 60):
-            say('do [')
-            for code, at, what in self.fill[i:i + 60]:
-                if what[0] == '@': p, off = self.place[what[1:]]; say('g2m/put :%s %d + g2m/code :%s %d' % (code, at, self.piece(p), off))
-                elif what[:5] == 'slot:': say("g2m/put :%s %d g2m/slot '%s" % (code, at, what[5:]))
-                elif what[:5] == 'site:': say('g2m/put :%s %d g2m/number-at + 3 g2m/at :%s' % (code, at, what[5:]))
-                elif what[:5] == 'word:': say("g2m/put-word :%s %d '%s" % (code, at, what[5:]))
-                else: say('g2m/put :%s %d g2m/code :g2m/%s' % (code, at, what))
-            say(']')
+        many, single = {}, []
+        for code, at, what in self.fill:
+            if what[0] == '@': p, off = self.place[what[1:]]; base = 'g2m/code :' + self.piece(p)
+            elif what[0] == '.': base = 'g2m/code :' + code; off = int(what[1:])
+            elif what[:2] == 'v:': f, v = what[2:].split(':'); f = u.fns[f]; base = '+ 1 g2m/at %s.entry' % f.name; off = 4 + len(f.params) + (f.size - 1 if v == 'r' else int(v))
+            elif what[:5] == 'slot:': base = "g2m/slot '" + what[5:]; off = 0
+            elif what[:5] == 'site:': base = 'g2m/number-at + 3 g2m/at :' + what[5:]; off = 0
+            elif what[:5] == 'word:': single.append("g2m/put-word :%s %d '%s" % (code, at, what[5:])); continue
+            else: base = 'g2m/code :g2m/' + what; off = 0
+            many.setdefault((code, base), []).append('%d %d' % (at, off))
+        for (code, base), cells in many.items():
+            for i in range(0, len(cells), 200): single.append('g2m/address :%s %s [ %s ]' % (code, base, ' '.join(cells[i:i + 200])))
+        for i in range(0, len(single), 60): say('do ['); self.lines += single[i:i + 60]; say(']')
         say('do [')
         for n in names: say("g2m/check '%s :%s :%s.copy" % (n, n, n))
         for n in names: say('g2m/install %s.table :%s :%s.copy :%s.stub' % (self.base, n, n, n))

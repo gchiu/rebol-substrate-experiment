@@ -1,11 +1,12 @@
 ;; support.glon -- what every compiled source needs: loaded before the first file compile.glon makes.
 ;;
-;; Compiled code keeps its parameters and locals on the return stack and the values of an expression on the data stack.
-;; Between instructions it uses SCRATCH_A and SCRATCH_B (operands), SCRATCH_C (the floor of the data stack), SCRATCH_D (what
-;; went wrong) and SCRATCH_F (the lowest RP at which a call may begin).  Nothing outside runs while it runs.
+;; Compiled code keeps its parameters, locals and the address to return to in cells of the function's own, after its record; the values of
+;; an expression are on the data stack, and so is what a call that may come back to the function must not lose.
+;; Between instructions it uses SCRATCH_A and SCRATCH_B (operands), SCRATCH_D (what went wrong) and SCRATCH_F (the lowest SP at
+;; which a function that may call itself may begin).  Nothing outside runs while it runs.
 ;;
 ;; A unit is what was compiled from one source.  Its table is an array of cells in a STRING!, which the collector does not move:
-;;   0 how many globals there were when last checked   1 a guard has failed   2 return stack cells per call   3 data stack cells per call
+;;   0 how many globals there were when last checked   1 a guard has failed   3 data stack cells that all functions together need
 ;;   4 guards   5 plain globals   6 locals   7 functions   then from 8: (slot, value) for each guard, slot for each plain global, word for
 ;;   each local, (function, copy of the original) for each function
 [
@@ -82,7 +83,7 @@ g2m/same-function?: masm 2 [
 ;; ---- called by compiled code ----
 ;; g2m/raise: raises the SIN! the evaluator would.  SCRATCH_D is 32 * kind + word; the kinds are
 ;;   0 the first operand has the wrong type   1 the second has   2 overflow   3 division by zero   4 unbound word
-g2m/raise: masm 0 [ again: LIT 0 CALL run-block BRANCH again ]
+g2m/raise: masm 0 [ LIT 0 @ LIT REG_SP ! again: LIT 0 CALL run-block BRANCH again ]
 g2m/sin-type: masm 0 [ LIT SCRATCH_D @ LIT 32 DIV LIT 0 ADD @ ARITY 1 EXIT ]
 g2m/sin-id: masm 0 [
     LIT SCRATCH_D @ LIT 128 LT ZBRANCH si-unbound
@@ -103,13 +104,7 @@ g2m/sin-arg: masm 0 [
     NONE ARITY 1 EXIT
 ]
 ;; g2m/deep: there is no room for another call.  The evaluator's own check stops the machine, or raises in a task
-g2m/deep: masm 0 [
-    LIT REG_RP @ LIT 24634 @ LT ZBRANCH dp-data
-  dp-run:
-    LIT 0 CALL run-block BRANCH dp-run
-  dp-data:
-    LIT SCRATCH_C @ LIT 1 SUB LIT REG_SP ! BRANCH dp-run
-]
+g2m/deep: masm 0 [ LIT 0 @ LIT REG_SP ! again: LIT 0 CALL run-block BRANCH again ]
 ;; the general cases of * and /: integers in SCRATCH_A and SCRATCH_B
 g2m/multiply: masm 0 [
     LIT SCRATCH_B @ ZBRANCH mu-zero
@@ -196,11 +191,9 @@ g2m/enter: masm 0 [
   re-task:
     LIT 24631 @ LIT 64 ADD LIT SCRATCH_C !
   re-floor:
-    LIT REG_SP @ LIT SCRATCH_C @ SUB LIT 40 SUB DUP LIT 0 GE ZBRANCH re-tight
-    LIT SCRATCH_D @ LIT 3 ADD @ DIV LIT SCRATCH_D @ LIT 2 ADD @ MUL LIT SCRATCH_F !
-    LIT REG_RP @ LIT SCRATCH_F @ SUB LIT SCRATCH_F !
-    LIT SCRATCH_F @ LIT 24634 @ LT ZBRANCH re-yes
-    LIT 24634 @ LIT SCRATCH_F !
+    LIT SCRATCH_C @ LIT 1 SUB LIT 0 !
+    LIT SCRATCH_C @ LIT 40 ADD LIT SCRATCH_D @ LIT 3 ADD @ ADD LIT SCRATCH_F !
+    LIT REG_SP @ DUP LIT 0 ! LIT SCRATCH_F @ GE ZBRANCH re-no
   re-yes:
     LIT 0 @ LIT SCRATCH_E !
     LIT SCRATCH_E @ LIT 1 ADD @ LIT SCRATCH_B !
@@ -217,7 +210,7 @@ g2m/enter: masm 0 [
     LIT SCRATCH_B @ LIT 1 SUB LIT SCRATCH_B !
     BRANCH en-each
   en-call:
-    LIT 0 >R LIT SCRATCH_E @ LIT 2 ADD @ LIT 0 !
+    LIT 0 LIT SCRATCH_E @ LIT 2 ADD @ LIT 0 !
   en-back:
     DUP LIT -1 EQ ZBRANCH en-one
     DROP LIT 0 EXIT
@@ -225,8 +218,6 @@ g2m/enter: masm 0 [
     LIT 16 EXIT
   re-failed:
     LIT 1 LIT SCRATCH_D @ LIT 1 ADD ! BRANCH re-no
-  re-tight:
-    DROP
   re-no:
     LIT 0 @ LIT 16 MUL LIT 0 @ LIT 3 ADD @ CALL run-block
     LIT SCRATCH_A ! LIT SCRATCH_A @ ZBRANCH en-none
@@ -269,7 +260,7 @@ g2m/arg: masm 1 [ LIT 16 DIV LIT REG_SP @ ADD @ ARITY 1 EXIT ]
 ;; the function that RV_SITE names, or stops the machine if there is none.  So it does here: it runs [return g2m/held], with that
 ;; function's number put into the block as its own  (a block value less 5 is where that number is)
 g2m/astray: masm 0 [
-    LIT SCRATCH_A ! LIT 24619 @ LIT 0 LIT 5 SUB !
+    LIT SCRATCH_A ! LIT 0 @ LIT REG_SP ! LIT 24619 @ LIT 0 LIT 5 SUB !
   again:
     LIT 0 CALL run-block BRANCH again
 ]

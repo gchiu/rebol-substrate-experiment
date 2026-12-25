@@ -7,6 +7,11 @@ g2m/slot: func [word] [
     either a [ a ] [ g2m/fail 'not-defined word ]
 ]
 g2m/put: func [code offset number] [ g2m/put-number + g2m/code :code offset number ]
+g2m/address: func [code base cells] [
+    i: 0
+    a: g2m/code :code
+    loop/while [ < i block-len cells ] [ g2m/put-number + a block-at cells i + base block-at cells + i 1  i: + i 2 ]
+]
 g2m/put-block: func [code offset block] [ g2m/put-value + g2m/code :code offset :block ]
 g2m/put-word: func [code offset word] [ g2m/put-value + g2m/code :code offset word ]
 
@@ -23,19 +28,25 @@ g2m/fill 10 [ + - * / < > <= >= print loop/repeat loop/range ]
 g2m/put :g2m/sin-type 8 g2m/words-at
 g2m/put :g2m/sin-id 26 + g2m/words-at 10
 g2m/put :g2m/sin-id 57 + g2m/words-at 5
-g2m/put-block :g2m/raise 1 [ raise create-sin g2m/sin-type g2m/sin-id g2m/sin-arg ]
-g2m/put-block :g2m/deep 11 [ none ]
+g2m/put-block :g2m/raise 7 [ raise create-sin g2m/sin-type g2m/sin-id g2m/sin-arg ]
+g2m/put-block :g2m/deep 7 [ none ]
 g2m/put :g2m/multiply 145 g2m/code :g2m/raise
 g2m/put :g2m/divide 70 g2m/code :g2m/raise
 g2m/put :g2m/divide 80 g2m/code :g2m/raise
 g2m/put :g2m/enter 116 g2m/code :g2m/plain
-g2m/put :g2m/enter 411 g2m/code :g2m/plain
-g2m/put :g2m/enter 458 + g2m/code :g2m/enter 484
-g2m/fill-at: func [i cells] [ j: 0  loop/while [ < j block-len cells ] [ g2m/put :g2m/enter block-at cells j + g2m/words-at i  j: + j 1 ] ]
-g2m/fill-at 20 [ 1 4 348 547 554 ]
+g2m/put :g2m/enter 386 g2m/code :g2m/plain
+g2m/put :g2m/enter 433 + g2m/code :g2m/enter 445
+;; three cells that last: 30 the record of the function entered   31 where the data stack then was   32 where its room ends
+g2m/lasts: func [code i cells] [ j: 0  loop/while [ < j block-len cells ] [ g2m/put :code block-at cells j + g2m/words-at i  j: + j 1 ] ]
+g2m/lasts :g2m/enter 30 [ 1 4 323 507 514 ]
+g2m/lasts :g2m/enter 31 [ 313 ]
+g2m/lasts :g2m/enter 32 [ 286 ]
+g2m/lasts :g2m/raise 31 [ 1 ]
+g2m/lasts :g2m/deep 32 [ 1 ]
+g2m/lasts :g2m/astray 31 [ 4 ]
 g2m/astray-block: [ return g2m/held ]
-g2m/put-block :g2m/astray 7 g2m/astray-block
-g2m/put-block :g2m/astray 14 g2m/astray-block
+g2m/put-block :g2m/astray 13 g2m/astray-block
+g2m/put-block :g2m/astray 20 g2m/astray-block
 
 ;; ---- a unit ----
 g2m/natives: [ + 0 - 1 * 2 / 3 = 6 < 8 > 9 <= 10 >= 11 print 14 either 101 create-sin 105 raise 110 ]
@@ -62,10 +73,9 @@ g2m/check-guard: func [word slot] [
         ]
     ] [ either g2m/holds? slot + * n 16 9 [ none ] [ g2m/fail 'redefined word ] ]
 ]
-g2m/unit: func [calls depth guards plains locals functions] [
+g2m/unit: func [depth guards plains locals functions] [
     t: g2m/table + + + + 8 * 2 block-len guards block-len plains block-len locals * 2 block-len functions
     a: + 1 g2m/at t
-    g2m/put-number + a 2 calls
     g2m/put-number + a 3 depth
     g2m/put-number + a 4 block-len guards
     g2m/put-number + a 5 block-len plains
@@ -86,8 +96,8 @@ g2m/unit: func [calls depth guards plains locals functions] [
     loop/while [ < i block-len locals ] [ g2m/put-value p block-at locals i  p: + p 1  i: + i 1 ]
     t
 ]
-g2m/entry: func [unit kinds code block] [
-    t: g2m/table + 4 block-len kinds
+g2m/entry: func [unit cells kinds code block] [
+    t: g2m/table + + 4 block-len kinds cells
     a: + 1 g2m/at t
     g2m/put-number a + 1 g2m/at unit
     g2m/put-number + a 1 block-len kinds

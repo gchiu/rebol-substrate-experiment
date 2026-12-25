@@ -2,6 +2,7 @@
 """density.py BUILD WORK [ROUNDS] -- one line for each program: size, speed on frozen S1 and native, time to load, memory, depth.
 For comparing the compiler before and after a change; measure.py has the comparison with the evaluator."""
 import os, re, subprocess, sys
+from concurrent.futures import ThreadPoolExecutor
 import measure as m
 DEEP = '[\ndeep: func [n] [ either = n 0 [ 0 ] [ + 1 deep - n 1 ] ]\n]\n'
 
@@ -22,11 +23,14 @@ def main():
     size = lambda *files: (subprocess.run([work + '/dump', *files], env=dict(os.environ, S1_DUMP=work + '/i.txt'), check=True, stdout=subprocess.DEVNULL), int(open(work + '/i.txt').readline()))[1]
     none = w('none.glon', '[ 0 ]\n'); print('support.glon and link.glon: %d cells' % (size(H + '/support.glon', H + '/link.glon', none) - size(none)))
     print('| | cells | frozen S1, ms | native, ms | to load, ms | memory, MB |\n|---|---|---|---|---|---|')
-    for name, call, times in m.PROGRAMS:
-        files = made('%s/programs/%s.glon' % (H, name), name); run = w(name + '.run.glon', '[ %s ]\n' % ' '.join([call] * times)); native = '%s/%s.native' % (work, name)
+    def prepare(p):
+        name, call, times = p; files = made('%s/programs/%s.glon' % (H, name), name); native = '%s/%s.native' % (work, name)
         subprocess.run([work + '/dump', *files, none], env=dict(os.environ, S1_DUMP='%s/%s.txt' % (work, name)), check=True, stdout=subprocess.DEVNULL)
         subprocess.run([sys.executable, m.A + '/translate.py', native + '.h', '--evaluator', work + '/evaluator.txt', '%s=%s/%s.txt' % (name, work, name)], check=True, stdout=subprocess.DEVNULL)
-        m.cc(native, P, *m.RUNTIME, frozen, '-DS1_AOT_BLOCKS="%s.h"' % native, m.A + '/s1_aot.c'); took = []
+        m.cc(native, P, *m.RUNTIME, frozen, '-DS1_AOT_BLOCKS="%s.h"' % native, m.A + '/s1_aot.c'); return files, w(name + '.run.glon', '[ %s ]\n' % ' '.join([call] * times)), native
+    with ThreadPoolExecutor(4) as pool: ready = list(pool.map(prepare, m.PROGRAMS))
+    for (name, call, times), (files, run, native) in zip(m.PROGRAMS, ready):
+        took = []
         for glon in work + '/frozen', native:
             load = min(m.once([glon, *files, none])[0] for _ in range(rounds * 3)); took += [(min(m.once([glon, *files, run])[0] for _ in range(rounds)) - load) / times * 1e3, load * 1e3]
         print('| %s | %d | %.2f | %.3f | %.1f | %.2f |' % (name, cells[name], took[0], took[2], took[1], m.peak([work + '/frozen', *files, run]) / 1024), flush=True)
