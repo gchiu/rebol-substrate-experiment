@@ -1,0 +1,18 @@
+#!/bin/sh
+# cc-fast ... - the C compiler, with the fast backend wherever a build names S1:
+# s1.c, or a profile's s1_profile.c.  No makefile changes:
+#   make CC="$PWD/experiments/s1-fast/cc-fast" test
+# The compiler itself is $S1_FAST_CC, or cc.
+here=$(cd "$(dirname "$0")" && pwd)
+s1=
+n=$#
+while [ "$n" -gt 0 ]; do
+    a=$1; shift; n=$((n - 1))
+    case $a in
+        s1.c|*/s1.c|s1_profile.c|*/s1_profile.c)
+            s1=$(cd "$(dirname "$a")" && pwd)/$(basename "$a")
+            set -- "$@" "-DS1_FROZEN_SOURCE=\"$s1\"" "$here/s1_fast.c" ;;
+        *) set -- "$@" "$a" ;;
+    esac
+done
+exec ${S1_FAST_CC:-cc} "$@"
