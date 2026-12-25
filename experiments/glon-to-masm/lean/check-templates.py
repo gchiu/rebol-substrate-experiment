@@ -1,58 +1,51 @@
 #!/usr/bin/env python3
-"""check-templates.py < TEXT -- compares the code that Templates.lean proves right, as ShowTemplates.lean prints it, with the code that
-reference.py writes for the same operation, and with the words in support.glon.  A label is known by where it leads."""
+"""check-templates.py < TEXT -- compares the code that is proved right, as ShowTemplates.lean prints it, with the code that reference.py
+writes for the same source, and with the words of support.glon.  Labels are numbered in the order in which they are met."""
 import os, re, sys
 H = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, H)
-import reference
-LEADS = {0: 'type', 1: 'type', 2: 'over', 3: 'zero'}          # an error's code is 32 * this + the operation
+import reference as r
 
 
-def labels(code, names):
-    return ' '.join(names.get(t, t) for t in code.split())
+def numbered(code, keep=()):
+    """The same text for the same code, whatever the labels are called"""
+    names = {}; out = []; w = code.split(); told = {'deep', 'raise', 'astray', 'over', 'integers', 'integer', 'add', 'subtract', 'multiply', 'divide', 'equal'} | set(keep)
+    for i, t in enumerate(w):
+        l = t[:-1] if t[-1] == ':' else t if i and w[i - 1] in ('ZBRANCH', 'BRANCH', 'JSR') else ''
+        if l and l not in told: names.setdefault(l, '<%d>' % len(names)); t = names[l] + t[len(l):]
+        out.append(t)
+    return ' '.join(out)
 
 
-def compiled(source, name='f', start=r'LIT SCRATCH_A ! '):
-    """What is between the operands' way into the scratch cells and the end of the function"""
-    u = reference.Unit(source, False); assert not u.why, u.why
-    code = ' '.join(u.fns[name].out); names = {l: LEADS[c // 32] for c, l in u.errors.items()}
-    code = re.search(start + r'(.*) L\d+: LIT REG_RP @', code)[1]
-    m = re.fullmatch(r'(.*) BRANCH (L\d+) (L\d+): CALL \{\w+\} \2:', code)          # the slow path is support.glon's word
-    if m: code = m[1]; names[m[3]] = 'slow'
-    return labels(code, names)
+def compiled(source):
+    """The function f, or the first of a file: that as it is written, others before what does nothing is left out"""
+    short = source[0] != '['; u = r.Unit(open(H + '/' + source).read() if short else source, False); assert not u.why, u.why
+    f = u.fns['f'] if 'f' in u.fns else next(iter(u.fns.values())); code = f.out
+    if short: code = ' '.join(a + ':' if b is None else (a + ' ' + b).strip() for a, b in r.shorter(r.operations(code))).split()
+    code = ' '.join(code).replace('{v:%s:' % f.name, '{v:f:').replace('{site:f}', '77777'); return numbered(re.sub(r'(ZBRANCH|BRANCH|JSR) \{(\w+)\}', r'\1 \2', code))
 
 
 def support():
     """The words of support.glon, in pieces: from the start, and from each label"""
     text = re.sub(r';;[^\n]*', '', open(H + '/support.glon').read()); out = {}
-    for name in ['g2m/multiply', 'g2m/divide', 'g2m/equal']:
-        code = re.search(re.escape(name) + r': masm 0 \[(.*?)\]', text, re.S)[1].split(); pieces = {name: []}; at = name; ends = {}
-        for t in code:
+    for name in ['add', 'subtract', 'multiply', 'divide', 'integers', 'integer', 'equal', 'over']:
+        code = re.search(r'g2m/' + name + r': masm 0 \[(.*?)\]', text, re.S)[1].replace('LIT REG_IP !', 'GO').replace('BRANCH 0', 'BRANCH ' + ('ad-both' if name == 'subtract' else 'raise'))
+        pieces = {name: []}; at = name
+        for t in code.split():
             if t[-1] == ':': at = t[:-1]; pieces[at] = []
             else: pieces[at].append(t)
-        for l, p in pieces.items():                            # what raises an error is known by its code
-            m = re.fullmatch(r'LIT (\d+) LIT SCRATCH_D ! BRANCH 0', ' '.join(p))
-            if m: ends[l] = 'mu-over' if l == 'mu-over' and m[1] == '64' else LEADS[int(m[1]) // 32]
         names = list(pieces)
         for l, after in reversed(list(zip(names, names[1:]))):  # what does not end goes on in the next
-            if pieces[l][-1:] != ['EXIT'] and pieces[l][-2:-1] != ['BRANCH']: pieces[l] = pieces[l] + pieces[after]
-        for l, p in pieces.items():
-            if l not in ends: out[l] = labels(' '.join(p), ends)
+            if pieces[l][-1:] != ['GO'] and pieces[l][-2:-1] != ['BRANCH']: pieces[l] = pieces[l] + pieces[after]
+        for l, p in pieces.items(): out[l] = ' '.join(p)
     return out
 
 
 def main():
     words = support(); bad = n = 0; used = set()
     for line in sys.stdin:
-        name, proved = line.rstrip('\n').split(': ', 1); p = name.split(); n += 1
+        name, proved = line.rstrip('\n').split(' | ', 1); n += 1
         if name in words: found = words[name]; used.add(name)
-        elif name == '= n b': found = compiled('[f: func [a b] [= a b]]')
-        elif name in ('integer A', 'integer B'):
-            a = '0 none' if name[-1] == 'B' else 'none 0'
-            found = compiled('[f: func [a b] [+ a b] g: func [] [f %s]]' % a); proved += ' ' + compiled('[f: func [a b] [+ a b]]')
-        elif name == 'truth':
-            found = compiled('[f: func [a] [either a [1] [2]] g: func [] [f none]]', start='LIT REG_RP @ LIT 0 ADD @ ').split(' ZBRANCH')[0]
-        elif p[2] == 'b': found = compiled('[f: func [a b] [%s a b]]' % p[0])
-        else: found = compiled('[f: func [a] [%s a %s]]' % (p[0], p[2]))
+        else: found = compiled(name); proved = numbered(proved)
         if found != proved: bad += 1; print('%s differs\n  proved  %s\n  written %s' % (name, proved, found))
     for w in set(words) - used: bad += 1; print('%s in support.glon is not proved' % w)
     print('%d pieces of code compared, %d differ' % (n, bad)); sys.exit(bad > 0 or n < 100)

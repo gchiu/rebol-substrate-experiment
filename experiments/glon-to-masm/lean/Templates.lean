@@ -1,12 +1,14 @@
 /-
-Templates.lean - the code that glon-to-masm writes for each operation does what the evaluator's rule says, for every argument.
+Templates.lean - the code that glon-to-masm writes does what the evaluator's rule says: for each operation, for every argument; and
+for variables, calls, loops and returns, whatever the code inside them is, if that code does what it should.
 
-An operation is a few instructions over the data stack and the cells SCRATCH_A, _B, _D and _E.  `run` says what they do; the
-arithmetic is that of the pinned model of frozen S1 with results that wrap (`Aot.arith`, ../../s1-aot/lean).  prove.sh compares
-the text of each list below, printed by ShowTemplates.lean, with what the compiler and support.glon have.
+The machine here has a data stack, and named cells: SCRATCH_A to _F, the cells of a function's own (its variables, the counters of its
+loops, and where it goes back to), RV_SITE.  The arithmetic is that of the pinned model of frozen S1 with results that wrap (`Aot.arith`,
+../../s1-aot/lean).  prove.sh compares the text of the code below, printed by ShowTemplates.lean, with what the compiler and support.glon have.
 
-Not proved here: that S1 running the cells is `run` (that masm puts these instructions there, that SP, RP and the scratch cells
-are not each other), calls, variables, loops, `return`, linking, and that the evaluator follows the rules (`Rule` below).
+Not proved here: that S1 running the cells is this machine (that masm puts these instructions there, that the named cells are different
+cells and no part of the stack, that link.glon fills in the right addresses), that the compiler puts the pieces together as the theorems
+ask (which variables it keeps across a call, what it knows to be an integer), g2m/enter, and that the evaluator follows the rules.
 Those are tested, by fuzz.py.
 -/
 import Blocks
@@ -15,218 +17,309 @@ namespace Glon
 set_option linter.unusedSimpArgs false
 set_option linter.unusedVariables false
 
-/-! ## Instructions -/
+/-! ## The machine -/
 
-inductive R where | A | B | D | E deriving DecidableEq, Repr
+inductive R where | A | B | C | D | F | v (i : Nat) | ret | site deriving DecidableEq, Repr
 
 inductive I where
   | lit (n : Int)          -- LIT n
   | int (n : Int)          -- INT n: the integer n as a value, 16 n
   | none                   -- NONE
-  | get (r : R)            -- LIT SCRATCH_r @
-  | set (r : R)            -- LIT SCRATCH_r !
+  | get (r : R)            -- LIT cell @
+  | set (r : R)            -- LIT cell !
   | op (id : Int)          -- ADD SUB MUL DIV MOD EQ NE LT GT LE GE: HOST id
   | dup | drop
+  | lower (k : Nat)        -- LIT REG_SP @ LIT k ADD LIT REG_SP ! : k values less
+  | pick (k : Nat)         -- LIT REG_SP @ LIT k ADD @ : the value k below the top
   | zb (l : String)        -- ZBRANCH l
-  | go (l : String)        -- BRANCH l; also CALL l where the code after the call is the end
-  | exit                   -- EXIT
+  | go (l : String)        -- BRANCH l
+  | jsr (l : String)       -- LIT where-to-go-on BRANCH l
+  | back                   -- LIT REG_IP !
+  | room                   -- LIT REG_SP @ LIT SCRATCH_F @ GE ZBRANCH {deep}: here, there is room
   deriving DecidableEq, Repr
 
+abbrev M := R → Int
+def M.put (m : M) (r : R) (x : Int) : M := fun q => if q = r then x else m q
 structure S where
   st : List Int
-  a : Int
-  b : Int
-  d : Int
-  e : Int
-
-def S.get (s : S) : R → Int | .A => s.a | .B => s.b | .D => s.d | .E => s.e
-def S.set (s : S) (r : R) (v : Int) : S :=
-  match r with | .A => { s with a := v } | .B => { s with b := v } | .D => { s with d := v } | .E => { s with e := v }
+  m : M
 
 inductive Out where
-  | done (s : S)                 -- past the end, or EXIT
+  | done (s : S)                         -- past the end
   | goes (l : String) (s : S)
-  | bad                          -- too few values, or a division that has no meaning
+  | calls (l : String) (c : List I) (s : S)   -- a jsr, with the code after it
+  | backs (n : Int) (s : S)
+  | bad                                  -- too few values, or a division that has no meaning
 
 def run : List I → S → Out
   | [], s => .done s
-  | .lit n :: c, s => run c { s with st := n :: s.st }
-  | .int n :: c, s => run c { s with st := 16 * n :: s.st }
-  | .none :: c, s => run c { s with st := 1 :: s.st }
-  | .get r :: c, s => run c { s with st := s.get r :: s.st }
-  | .set r :: c, s => match s.st with | v :: st => run c ({ s with st := st }.set r v) | [] => .bad
+  | .lit n :: c, s => run c ⟨n :: s.st, s.m⟩
+  | .int n :: c, s => run c ⟨16 * n :: s.st, s.m⟩
+  | .none :: c, s => run c ⟨1 :: s.st, s.m⟩
+  | .get r :: c, s => run c ⟨s.m r :: s.st, s.m⟩
+  | .set r :: c, s => match s.st with | x :: st => run c ⟨st, s.m.put r x⟩ | [] => .bad
   | .op id :: c, s => match s.st with
-    | b :: a :: st => if (id = 3 ∨ id = 4) ∧ (b = 0 ∨ (b = -1 ∧ a = c64.minC)) then .bad else run c { s with st := arith c64 id a b :: st }
+    | b :: a :: st => if (id = 3 ∨ id = 4) ∧ (b = 0 ∨ (b = -1 ∧ a = c64.minC)) then .bad else run c ⟨arith c64 id a b :: st, s.m⟩
     | _ => .bad
-  | .dup :: c, s => match s.st with | v :: st => run c { s with st := v :: v :: st } | [] => .bad
-  | .drop :: c, s => match s.st with | _ :: st => run c { s with st := st } | [] => .bad
-  | .zb l :: c, s => match s.st with | v :: st => if v = 0 then .goes l { s with st := st } else run c { s with st := st } | [] => .bad
+  | .dup :: c, s => match s.st with | x :: st => run c ⟨x :: x :: st, s.m⟩ | [] => .bad
+  | .drop :: c, s => match s.st with | _ :: st => run c ⟨st, s.m⟩ | [] => .bad
+  | .lower k :: c, s => if k ≤ s.st.length then run c ⟨s.st.drop k, s.m⟩ else .bad
+  | .pick k :: c, s => match s.st[k]? with | some x => run c ⟨x :: s.st, s.m⟩ | Option.none => .bad
+  | .zb l :: c, s => match s.st with | x :: st => if x = 0 then .goes l ⟨st, s.m⟩ else run c ⟨st, s.m⟩ | [] => .bad
   | .go l :: _, s => .goes l s
-  | .exit :: _, s => .done s
+  | .jsr l :: c, s => .calls l c s
+  | .room :: c, s => run c s
+  | .back :: _, s => match s.st with | x :: st => .backs x ⟨st, s.m⟩ | [] => .bad
 
-/-- Goes on at the labels that `prog` has. -/
-def runs (prog : String → Option (List I)) : Nat → List I → S → Out
-  | 0, _, _ => .bad
-  | n + 1, c, s => match run c s with
-    | .goes l s' => match prog l with | some c' => runs prog n c' s' | none => .goes l s'
-    | o => o
+/-! ### Code in its place
 
-/-! ## The evaluator's rules -/
+`P` has one instruction at each place, and `L` says where each label is.  (In masm an instruction takes several cells; places stand for
+the addresses where instructions begin.) -/
+
+variable (P : Nat → Option I) (L : String → Nat)
+
+def At : Nat → List I → Prop
+  | _, [] => True
+  | pc, i :: c => P pc = some i ∧ At (pc + 1) c
+
+theorem At.append {pc : Nat} {c c' : List I} : At P pc (c ++ c') ↔ At P pc c ∧ At P (pc + c.length) c' := by
+  induction c generalizing pc with
+  | nil => simp [At]
+  | cons i c ih => simp only [List.cons_append, At, ih, List.length_cons, and_assoc]; rw [show pc + 1 + c.length = pc + (c.length + 1) by omega]
+
+inductive Goes : Nat → S → Nat → S → Prop
+  | refl (pc : Nat) (s : S) : Goes pc s pc s
+  | code {pc : Nat} {c : List I} {s : S} {pc' pc'' : Nat} {s' s'' : S} : At P pc c →
+      (match run c s with
+        | .done t => pc' = pc + c.length ∧ s' = t
+        | .goes l t => pc' = L l ∧ s' = t
+        | .calls l c' t => pc' = L l ∧ s' = ⟨((pc + c.length - c'.length : Nat) : Int) :: t.st, t.m⟩
+        | .backs n t => 0 ≤ n ∧ pc' = n.toNat ∧ s' = t
+        | .bad => False) →
+      Goes pc' s' pc'' s'' → Goes pc s pc'' s''
+
+variable {P L}
+theorem Goes.trans {a b c : Nat} {s t u : S} (h : Goes P L a s b t) (h' : Goes P L b t c u) : Goes P L a s c u := by
+  induction h with
+  | refl => exact h'
+  | code x y _ ih => exact .code x y (ih h')
+theorem Goes.done {pc : Nat} {c : List I} {s t : S} (h : At P pc c) (r : run c s = .done t) : Goes P L pc s (pc + c.length) t :=
+  .code h (by rw [r]; exact ⟨rfl, rfl⟩) (.refl _ _)
+theorem Goes.goes {pc : Nat} {c : List I} {s t : S} {l : String} (h : At P pc c) (r : run c s = .goes l t) : Goes P L pc s (L l) t :=
+  .code h (by rw [r]; exact ⟨rfl, rfl⟩) (.refl _ _)
+theorem Goes.backs {pc : Nat} {c : List I} {s t : S} {n : Nat} (h : At P pc c) (r : run c s = .backs n t) : Goes P L pc s n t :=
+  .code h (by rw [r]; exact ⟨Int.natCast_nonneg _, rfl, rfl⟩) (.refl _ _)
+theorem Goes.jsr {pc : Nat} {l : String} {s : S} (h : At P pc [.jsr l]) : Goes P L pc s (L l) ⟨((pc + 1 : Nat) : Int) :: s.st, s.m⟩ :=
+  .code h (by simp [run]) (.refl _ _)
+
+/-! ## The evaluator's rules for integers -/
 
 /-- What a Glon integer can be: 60 bits. -/
 abbrev Ok (x : Int) : Prop := -576460752303423488 ≤ x ∧ x ≤ 576460752303423487
 
+/-- What an operation comes to: a value, or an error by its number (64 overflow, 96 division by zero, op the first argument is no integer, 32 + op the second). -/
 inductive Rule where
   | value (v : Int)
-  | error (l : String)
+  | error (n : Int)
 
-/-- The code left `v` on the stack and all else there alone, or went to that error. -/
-def Does (o : Out) (st : List Int) : Rule → Prop
-  | .value v => ∃ s, o = .done s ∧ s.st = v :: st
-  | .error l => ∃ s, o = .goes l s
-
-def sum (r : Int) : Rule := if Ok r then .value (16 * r) else .error "over"
-def quotient (x y : Int) : Rule := if y = 0 then .error "zero" else sum (x.tdiv y)
+def sum (r : Int) : Rule := if Ok r then .value (16 * r) else .error 64
+def quotient (x y : Int) : Rule := if y = 0 then .error 96 else sum (x.tdiv y)
 def truth (p : Prop) [Decidable p] : Int := if p then 1 else 0
 /-- Equal: the same cell, or two words of any kind (tags 2 to 5) with the same symbol. -/
 abbrev Word (v : Int) : Prop := 2 ≤ v.tmod 16 ∧ v.tmod 16 ≤ 5
 abbrev Equal (a b : Int) : Prop := a = b ∨ (Word a ∧ Word b ∧ a.tdiv 16 = b.tdiv 16)
 
+/-- No cell has changed but SCRATCH_A to _D. -/
+def Same (m m' : M) : Prop := ∀ r, r ≠ .A → r ≠ .B → r ≠ .C → r ≠ .D → m' r = m r
+
+/-- A shared routine, given its arguments with where to go on above them: it goes there with the value in their place; or to g2m/raise with
+the error's number above all, and the first argument, which the SIN! is to have, in SCRATCH_A. -/
+def Gives (o : Out) (goOn : Int) (st : List Int) (m : M) (first : Int) : Rule → Prop
+  | .value v => ∃ m', o = .backs goOn ⟨v :: st, m'⟩ ∧ Same m m'
+  | .error n => ∃ st' m', o = .goes "raise" ⟨n :: st', m'⟩ ∧ m' .A = first
+
+/-- The same for code between other code. -/
+def Does (o : Out) (st : List Int) (m : M) (first : Int) : Rule → Prop
+  | .value v => o = .done ⟨v :: st, m⟩
+  | .error 64 => ∃ st', o = .goes "over" ⟨first :: st', m⟩
+  | .error _ => False
+
+/-- Goes on at the labels that `prog` has. -/
+def runs (prog : String → Option (List I)) : Nat → List I → S → Out
+  | 0, _, _ => .bad
+  | n + 1, c, s => match run c s with
+    | .goes l s' => match prog l with | some c' => runs prog n c' s' | Option.none => .goes l s'
+    | o => o
+
 /-! ## The code -/
 
 open I R
-def half (r : R) : List I := [get r, lit 16, op 3]
-def fits : List I := [dup, lit 576460752303423487, op 10, zb "over", dup, lit (-576460752303423488), op 11, zb "over", lit 16, op 2]
-def add : List I := half A ++ half B ++ [op 0] ++ fits
-def sub : List I := half A ++ half B ++ [op 1] ++ fits
-/-- + k and - (-k), for a number k written in the source, below 2^40 -/
+/- between other code -/
 def addK (k : Int) : List I :=
-  (if k ≥ 0 then [get A, int (576460752303423487 - k), op 10, zb "over"] else [get A, int (-576460752303423488 - k), op 11, zb "over"]) ++ [get A, int k, op 0]
-/-- the same for any other number written in the source; id 0 or 1 -/
-def addBig (id k : Int) : List I := half A ++ [lit k, op id] ++ fits
-def small (r : R) : List I := [get r, int 536870912, op 3, lit 0, op 6, zb "slow"]
-def product : List I := [get A, get B, lit 16, op 3, op 2]
-def mul : List I := small A ++ small B ++ product
-def mulK (k : Int) : List I := [int k, set B] ++ small A ++ product
-def mulBig (k : Int) : List I := [int k, set B] ++ mul
-def quot : List I := [get A, lit 16, op 3, get B, lit 16, op 3, op 3, lit 16, op 2]
-def div : List I := [get B, lit 16, op 3, lit 1, op 0, lit 2, op 3, zb "slow"] ++ quot
-def divK (k : Int) : List I := [get A, lit 16, op 3, lit k, op 3, lit 16, op 2]
-def compare (id : Int) : List I := [get A, get B, op id, lit 16, op 2]
-def compareK (id k : Int) : List I := [get A, int k, op id, lit 16, op 2]
-/-- = where one of the two is known to be an integer -/
-def equalInt : List I := compare 6
-def isInt (r : R) : List I := [get r, lit 16, op 4, lit 0, op 6, zb "type"]
-def isTrue : List I := [set A, get A, lit 0, op 7, get A, I.none, op 7, op 2]
+  if k ≥ 0 then [dup, int (576460752303423487 - k), op 10, zb "over", int k, op 0] else [dup, int (-576460752303423488 - k), op 11, zb "over", int k, op 0]
+def divK (k : Int) : List I := [int k, op 3, lit 16, op 2]
+def compare (id : Int) : List I := [op id, lit 16, op 2]
+def compareK (id k : Int) : List I := [int k, op id, lit 16, op 2]
+def isTrue : List I := [lit 2, op 3]
+def over : List I := [set A, lit 64, go "raise"]
 /- support.glon -/
-def abs16 (r : R) : List I := [lit 1, get r, lit 0, op 8, lit 2, op 2, op 1, get r, lit 16, op 3, op 2]
-def multiply : List I :=
-  [get B, zb "mu-zero", get A, lit 0, op 8, get B, lit 0, op 8, op 7, set D] ++ abs16 B ++ [set E] ++ abs16 A ++
-  [lit 576460752303423487, get D, op 0, get E, op 3, op 10, zb "mu-over"] ++ product ++ [exit]
-def defined : List I := [get B, zb "zero", get A, int (-576460752303423488), op 6, get B, lit (-16), op 6, op 2, lit 0, op 6, zb "over"]
-def divide : List I := defined ++ (quot ++ [exit])
-def equal : List I := [get A, get B, op 6, zb "eq-words", lit 1, exit]
+def both : List I := [set B, set A, get A, lit 16, op 3, get B, op 0, dup, lit 576460752303423487, op 10, zb "ad-over",
+  dup, lit (-576460752303423488), op 11, zb "ad-over", lit 16, op 2, get C, back]
+def add : List I := [set C, lit 16, op 3] ++ both
+def subtract : List I := [set C, lit (-16), op 3, go "ad-both"]
+def multiply : List I := [set C, set B, set A, get B, zb "mu-zero", get A, get B, lit 16, op 3, op 2,
+  dup, get B, op 3, get A, lit 16, op 3, op 6, zb "mu-over", get C, back]
+def divide : List I := [set C, dup, zb "di-zero", op 3, dup, lit 576460752303423487, op 10, zb "di-over", lit 16, op 2, get C, back]
+def integers : List I := [set C, set D, set B, set A, get A, lit 16, op 4, lit 0, op 6, zb "in-first", get B, lit 16, op 4, lit 0, op 6, zb "in-second",
+  get A, get B, get C, back]
+def integer : List I := [set C, set D, set A, get A, lit 16, op 4, lit 0, op 6, zb "in-not", get A, get C, back]
+def equal : List I := [set C, set B, set A, get A, get B, op 6, zb "eq-words", lit 1, get C, back]
 def eqWords : List I :=
   [get A, lit 16, op 4, dup, lit 2, op 11, zb "eq-no", lit 5, op 10, zb "eq-not",
    get B, lit 16, op 4, dup, lit 2, op 11, zb "eq-no", lit 5, op 10, zb "eq-not",
-   get A, lit 16, op 3, get B, lit 16, op 3, op 6, exit]
-def eqNo : List I := [drop, lit 0, exit]
-def eqNot : List I := [lit 0, exit]
-def slowMul : String → Option (List I) | "slow" => some multiply | "mu-zero" => some [lit 0, exit] | "mu-over" => some [go "over"] | _ => Option.none
-def slowDiv : String → Option (List I) | "slow" => some divide | _ => Option.none
-def equals : String → Option (List I) | "eq-words" => some eqWords | "eq-no" => some eqNo | "eq-not" => some eqNot | _ => Option.none
+   get A, lit 16, op 3, get B, lit 16, op 3, op 6, get C, back]
+def eqNot : List I := [lit 0, get C, back]
+/-- What follows each label in support.glon's words. -/
+def words : List (String × List I) := [("ad-both", both), ("ad-over", [lit 64, go "raise"]), ("mu-end", [get C, back]), ("mu-zero", [lit 0, go "mu-end"]),
+  ("mu-over", [lit 64, go "raise"]), ("di-zero", [drop, set A, lit 96, go "raise"]), ("di-over", [int (-576460752303423488), set A, lit 64, go "raise"]),
+  ("in-first", [get D, go "raise"]), ("in-second", [get D, lit 32, op 0, go "raise"]), ("in-not", [get D, go "raise"]),
+  ("eq-words", eqWords), ("eq-no", drop :: eqNot), ("eq-not", eqNot)]
+def prog (l : String) : Option (List I) := words.lookup l
 
 /-! ## Cells -/
 
 theorem wrap_eq {v : Int} (_ : -9223372036854775808 ≤ v ∧ v < 9223372036854775808) : wrap c64 v = v := by
   unfold wrap; rw [show ((2 : Nat) ^ c64.w) = 18446744073709551616 by decide]
   simp only [Int.bmod]; split <;> omega
+/-- What wrapping takes away. -/
+theorem wrap_lost (v : Int) : ∃ k : Int, wrap c64 v = v + 18446744073709551616 * k ∧ -9223372036854775808 ≤ wrap c64 v ∧ wrap c64 v < 9223372036854775808 := by
+  unfold wrap; rw [show ((2 : Nat) ^ c64.w) = 18446744073709551616 by decide]
+  simp only [Int.bmod]; split
+  · exact ⟨-(v / 18446744073709551616), by omega, by omega, by omega⟩
+  · exact ⟨-(v / 18446744073709551616) - 1, by omega, by omega, by omega⟩
 
-/-- C's division, for omega. -/
 theorem tdiv_eq (a b : Int) (h : 0 < b) : a.tdiv b = if 0 ≤ a then a / b else -((-a) / b) := by
   split
   · exact Int.tdiv_eq_ediv_of_nonneg (by assumption)
   · have := Int.neg_tdiv (-a) b
     rw [Int.neg_neg] at this; rw [this, Int.tdiv_eq_ediv_of_nonneg (by omega)]
-theorem tmod_eq (a b : Int) : a.tmod b = a - b * a.tdiv b := by have := Int.mul_tdiv_add_tmod a b; omega
-
 theorem minC_eq : c64.minC = -9223372036854775808 := by decide
 theorem half_eq (x : Int) : (16 * x).tdiv 16 = x := Int.mul_tdiv_cancel_left x (by decide)
-theorem small_iff (x : Int) : (16 * x).tdiv 8589934592 = 0 ↔ -536870912 < x ∧ x < 536870912 := by
-  rw [tdiv_eq _ _ (by decide)]; split <;> omega
+theorem neg_half_eq (x : Int) : (16 * x).tdiv (-16) = -x := by rw [Int.tdiv_neg, half_eq]
 theorem flag_eq (p : Bool) : flag p = if p then 1 else 0 := rfl
+theorem put_eq (m : M) (r q : R) (x : Int) : m.put r x q = if q = r then x else m q := rfl
+theorem w0 : wrap c64 0 = 0 := by decide
+theorem w1 : wrap c64 1 = 1 := by decide
+theorem w16 : wrap c64 16 = 16 := by decide
 
-/-! ## The theorems
+theorem same_put {m m' : M} (h : Same m m') {r : R} (x : Int) (hr : r = .A ∨ r = .B ∨ r = .C ∨ r = .D) : Same m (m'.put r x) := by
+  intro q a b c d; rw [put_eq, if_neg]
+  · exact h q a b c d
+  · rintro rfl; rcases hr with h | h | h | h <;> contradiction
+theorem same_refl (m : M) : Same m m := fun _ _ _ _ _ => rfl
+macro "same" : tactic => `(tactic| (repeat' (first | exact same_refl _ | refine same_put ?_ _ (by simp))))
 
-`s` is any state with the two arguments in SCRATCH_A and _B: the integers x and y as values, 16 x and 16 y. -/
+/-! ## Integers
 
-variable (s : S) (x y : Int) (hx : Ok x) (hy : Ok y) (ha : s.a = 16 * x) (hb : s.b = 16 * y)
+x and y are any integers, 16 x and 16 y their values; `g` is where to go on. -/
 
-macro "steps" : tactic => `(tactic| simp [run, S.get, S.set, arith, flag_eq, minC_eq, half_eq, *])
-macro "cases'" : tactic => `(tactic| (repeat' split) <;> first
-  | exact ⟨_, rfl, rfl⟩ | exact ⟨_, rfl⟩ | (exfalso; omega) | (refine ⟨_, rfl, ?_⟩; simp; done) | (refine ⟨_, rfl, ?_⟩; simp; omega))
+variable (m : M) (st : List Int) (x y g : Int) (hx : Ok x) (hy : Ok y)
 
-include hx hy ha hb in
-theorem add_correct : Does (run add s) s.st (sum (x + y)) := by
-  have h : wrap c64 (x + y) = x + y := wrap_eq (by omega)
-  by_cases o : Ok (x + y)
-  · have h' : wrap c64 ((x + y) * 16) = 16 * (x + y) := by rw [wrap_eq (by omega)]; omega
-    have h1 : ¬ 576460752303423487 < x + y := by omega
-    have h2 : ¬ x + y < -576460752303423488 := by omega
-    simp only [sum, if_pos o]; simp [add, half, fits]; steps; exact ⟨_, rfl, rfl⟩
-  · simp only [sum, if_neg o]; simp [add, half, fits]; steps
-    cases'
+/-- The sum of a first argument 16 x and an integer z that is no value yet. -/
+theorem both_correct (m : M) (z : Int) (hx : Ok x) (hz : -576460752303423488 ≤ z ∧ z ≤ 576460752303423488) (n : Nat) :
+    ∃ m', (Ok (x + z) → runs prog (n + 2) both ⟨z :: 16 * x :: st, m⟩ = .backs (m .C) ⟨16 * (x + z) :: st, m'⟩ ∧ Same m m') ∧
+      (¬ Ok (x + z) → ∃ st', runs prog (n + 2) both ⟨z :: 16 * x :: st, m⟩ = .goes "raise" ⟨64 :: st', m'⟩ ∧ m' .A = 16 * x) := by
+  have h : wrap c64 (x + z) = x + z := wrap_eq (by omega)
+  refine ⟨(m.put .B z).put .A (16 * x), fun o => ?_, fun o => ?_⟩
+  · have h' : wrap c64 ((x + z) * 16) = 16 * (x + z) := by rw [wrap_eq (by omega)]; omega
+    have h1 : ¬ 576460752303423487 < x + z := by omega
+    have h2 : ¬ x + z < -576460752303423488 := by omega
+    refine ⟨?_, by same⟩
+    simp [runs, both, run, put_eq, arith, flag_eq, half_eq, h, h', h1, h2, minC_eq]
+  · by_cases h1 : 576460752303423487 < x + z
+    · simp [runs, both, run, put_eq, arith, flag_eq, half_eq, h, h1, minC_eq, prog, words, List.lookup]
+    · have h2 : x + z < -576460752303423488 := by omega
+      simp [runs, both, run, put_eq, arith, flag_eq, half_eq, h, h1, h2, minC_eq, prog, words, List.lookup]
 
-include hx hy ha hb in
-theorem sub_correct : Does (run sub s) s.st (sum (x - y)) := by
-  have h : wrap c64 (x - y) = x - y := wrap_eq (by omega)
-  by_cases o : Ok (x - y)
-  · have h' : wrap c64 ((x - y) * 16) = 16 * (x - y) := by rw [wrap_eq (by omega)]; omega
-    have h1 : ¬ 576460752303423487 < x - y := by omega
-    have h2 : ¬ x - y < -576460752303423488 := by omega
-    simp only [sum, if_pos o]; simp [sub, half, fits]; steps; exact ⟨_, rfl, rfl⟩
-  · simp only [sum, if_neg o]; simp [sub, half, fits]; steps
-    cases'
+include hx hy in
+theorem add_correct : Gives (runs prog 2 add ⟨g :: 16 * y :: 16 * x :: st, m⟩) g st m (16 * x) (sum (x + y)) := by
+  have r : run add ⟨g :: 16 * y :: 16 * x :: st, m⟩ = run both ⟨y :: 16 * x :: st, m.put .C g⟩ := by simp [add, run, arith, half_eq]
+  have r' : runs prog 2 add ⟨g :: 16 * y :: 16 * x :: st, m⟩ = runs prog 2 both ⟨y :: 16 * x :: st, m.put .C g⟩ := by simp only [runs, r]
+  obtain ⟨m', h, h'⟩ := both_correct st x (m.put .C g) y hx (by omega) 0
+  rw [r']; unfold sum; split
+  · obtain ⟨h, k⟩ := h (by assumption); exact ⟨m', h, fun q a b c d => by rw [k q a b c d, put_eq, if_neg c]⟩
+  · obtain ⟨st', h, k⟩ := h' (by assumption); exact ⟨st', m', h, k⟩
 
-include hx ha in
-theorem addK_correct (k : Int) (hk : -1099511627776 < k ∧ k < 1099511627776) : Does (run (addK k) s) s.st (sum (x + k)) := by
+include hx hy in
+theorem subtract_correct : Gives (runs prog 3 subtract ⟨g :: 16 * y :: 16 * x :: st, m⟩) g st m (16 * x) (sum (x - y)) := by
+  have r : run subtract ⟨g :: 16 * y :: 16 * x :: st, m⟩ = .goes "ad-both" ⟨-y :: 16 * x :: st, m.put .C g⟩ := by simp [subtract, run, arith, neg_half_eq]
+  have r' : runs prog 3 subtract ⟨g :: 16 * y :: 16 * x :: st, m⟩ = runs prog 2 both ⟨-y :: 16 * x :: st, m.put .C g⟩ := by
+    rw [runs, r]; rfl
+  obtain ⟨m', h, h'⟩ := both_correct st x (m.put .C g) (-y) hx (by omega) 0
+  rw [r', Int.sub_eq_add_neg]; unfold sum; split
+  · obtain ⟨h, k⟩ := h (by assumption); exact ⟨m', h, fun q a b c d => by rw [k q a b c d, put_eq, if_neg c]⟩
+  · obtain ⟨st', h, k⟩ := h' (by assumption); exact ⟨st', m', h, k⟩
+
+include hx in
+/-- + k and - (-k) for a number k written in the source. -/
+theorem addK_correct (k : Int) (hk : Ok k) : Does (run (addK k) ⟨16 * x :: st, m⟩) st m (16 * x) (sum (x + k)) := by
   have h : Ok (x + k) → wrap c64 (16 * x + 16 * k) = 16 * (x + k) := fun o => by rw [wrap_eq (by omega)]; omega
   by_cases o : Ok (x + k) <;> by_cases p : k ≥ 0
   · have : ¬ 576460752303423487 - k < x := by omega
-    simp only [addK, sum, if_pos o, if_pos p]; simp [run, S.get, arith, flag_eq, ha, h o, this]; exact ⟨_, rfl, rfl⟩
+    simp only [addK, sum, if_pos o, if_pos p]; simp [run, arith, flag_eq, h o, this, Does]
   · have : ¬ x < -576460752303423488 - k := by omega
-    simp only [addK, sum, if_pos o, if_neg p]; simp [run, S.get, arith, flag_eq, ha, h o, this]; exact ⟨_, rfl, rfl⟩
+    simp only [addK, sum, if_pos o, if_neg p]; simp [run, arith, flag_eq, h o, this, Does]
   · have : 576460752303423487 - k < x := by omega
-    simp only [addK, sum, if_neg o, if_pos p]; simp [run, S.get, arith, flag_eq, ha, this]; exact ⟨_, rfl⟩
+    simp only [addK, sum, if_neg o, if_pos p]; simp [run, arith, flag_eq, this, Does]
   · have : x < -576460752303423488 - k := by omega
-    simp only [addK, sum, if_neg o, if_neg p]; simp [run, S.get, arith, flag_eq, ha, this]; exact ⟨_, rfl⟩
+    simp only [addK, sum, if_neg o, if_neg p]; simp [run, arith, flag_eq, this, Does]
 
-include hx ha in
-theorem addBig_correct (id k : Int) (hk : Ok k) (hid : id = 0 ∨ id = 1) :
-    Does (run (addBig id k) s) s.st (sum (if id = 0 then x + k else x - k)) := by
-  rcases hid with rfl | rfl
-  · have h : wrap c64 (x + k) = x + k := wrap_eq (by omega)
-    by_cases o : Ok (x + k)
-    · have h' : wrap c64 ((x + k) * 16) = 16 * (x + k) := by rw [wrap_eq (by omega)]; omega
-      have h1 : ¬ 576460752303423487 < x + k := by omega
-      have h2 : ¬ x + k < -576460752303423488 := by omega
-      simp only [sum, if_pos o, if_true]; simp [addBig, half, fits]; steps; exact ⟨_, rfl, rfl⟩
-    · simp only [sum, if_neg o, if_true]; simp [addBig, half, fits]; steps
-      cases'
-  · have h : wrap c64 (x - k) = x - k := wrap_eq (by omega)
-    by_cases o : Ok (x - k)
-    · have h' : wrap c64 ((x - k) * 16) = 16 * (x - k) := by rw [wrap_eq (by omega)]; omega
-      have h1 : ¬ 576460752303423487 < x - k := by omega
-      have h2 : ¬ x - k < -576460752303423488 := by omega
-      simp only [sum, if_pos o, show ¬ (1 : Int) = 0 by decide, if_false]; simp [addBig, half, fits]; steps; exact ⟨_, rfl, rfl⟩
-    · simp only [sum, if_neg o, show ¬ (1 : Int) = 0 by decide, if_false]; simp [addBig, half, fits]; steps
-      cases'
+theorem over_correct (v : Int) : run over ⟨v :: st, m⟩ = .goes "raise" ⟨64 :: st, m.put .A v⟩ := rfl
+
+/-! ### Multiplication -/
+
+/-- The product p of the cells 16 x and y wraps at 64 bits.  It is right if and only if 16 y goes into it x times: the rest of a division is
+smaller than 16 y, and what is lost is a multiple of 2^64. -/
+theorem fits_iff (hy : Ok y) (h0 : y ≠ 0) : (wrap c64 (16 * x * y)).tdiv (16 * y) = x ↔ Ok (x * y) := by
+  have e : 16 * x * y = 16 * (x * y) := Int.mul_assoc _ _ _
+  have e' : 16 * y * x = 16 * (x * y) := by rw [Int.mul_assoc, Int.mul_comm y x]
+  constructor
+  · intro h
+    obtain ⟨k, hk, lo, hi⟩ := wrap_lost (16 * x * y)
+    have d := Int.mul_tdiv_add_tmod (wrap c64 (16 * x * y)) (16 * y)
+    rw [h, e'] at d
+    have b1 := Int.tmod_lt_of_pos
+    have b : ((wrap c64 (16 * x * y)).tmod (16 * y)).natAbs < (16 * y).natAbs := by
+      rw [Int.natAbs_tmod]; exact Nat.mod_lt _ (by omega)
+    omega
+  · intro o
+    rw [e, wrap_eq (by omega), ← e']; exact Int.mul_tdiv_cancel_left x (by omega)
+
+include hy in
+theorem multiply_correct : Gives (runs prog 3 multiply ⟨g :: 16 * y :: 16 * x :: st, m⟩) g st m (16 * x) (sum (x * y)) := by
+  by_cases h0 : y = 0
+  · subst h0
+    have z : sum (x * 0) = .value 0 := by simp [sum]
+    rw [z]; refine ⟨((m.put .C g).put .B 0).put .A (16 * x), ?_, by same⟩
+    simp [runs, multiply, run, put_eq, prog, words, List.lookup]
+  · have n : ¬ 16 * y = 0 := by omega
+    have n' : ¬ 16 * y = -1 := by omega
+    have f := fits_iff x y hy h0
+    have w : Ok (x * y) → wrap c64 (16 * x * y) = 16 * (x * y) := fun o => by rw [Int.mul_assoc, wrap_eq (by omega)]
+    unfold sum; split
+    · rename_i o
+      refine ⟨((m.put .C g).put .B (16 * y)).put .A (16 * x), ?_, by same⟩
+      have f' := f.mpr o; rw [w o] at f'
+      simp [runs, multiply, run, put_eq, arith, flag_eq, half_eq, n, n', f', w o]
+    · rename_i o
+      have f' : ¬ _ := fun h => o (f.mp h)
+      refine ⟨wrap c64 (16 * x * y) :: st, ((m.put .C g).put .B (16 * y)).put .A (16 * x), ?_, by simp [put_eq]⟩
+      simp [runs, multiply, run, put_eq, arith, flag_eq, half_eq, n, n', f', prog, words, List.lookup]
 
 /-! ### Division -/
 
-theorem quotient_le (x y : Int) : (x.tdiv y).natAbs ≤ x.natAbs := by rw [Int.natAbs_tdiv]; exact Nat.div_le_self _ _
 theorem quotient_ok (h : ¬ (x = -576460752303423488 ∧ y = -1)) (hx : Ok x) : Ok (x.tdiv y) := by
-  have := quotient_le x y
+  have : (x.tdiv y).natAbs ≤ x.natAbs := by rw [Int.natAbs_tdiv]; exact Nat.div_le_self _ _
   by_cases h1 : y = -1
   · subst h1; have : x.tdiv (-1) = -x := by rw [Int.tdiv_neg, Int.tdiv_one]
     omega
@@ -234,8 +327,7 @@ theorem quotient_ok (h : ¬ (x = -576460752303423488 ∧ y = -1)) (hx : Ok x) : 
     · subst h2
       by_cases h3 : y = 0
       · subst h3; exact ⟨by decide, by decide⟩
-      · have h4 : y.natAbs ≠ 0 := by omega
-        have h5 := Int.natAbs_tdiv (-576460752303423488) y
+      · have h5 := Int.natAbs_tdiv (-576460752303423488) y
         rw [show Int.natAbs (-576460752303423488) = 576460752303423488 by decide] at h5
         rw [show Nat.div 576460752303423488 y.natAbs = 576460752303423488 / y.natAbs from rfl] at h5
         by_cases h6 : y.natAbs = 1
@@ -244,198 +336,37 @@ theorem quotient_ok (h : ¬ (x = -576460752303423488 ∧ y = -1)) (hx : Ok x) : 
         · have : 576460752303423488 / y.natAbs ≤ 576460752303423488 / 2 := Nat.div_le_div_left (by omega) (by decide)
           omega
     · omega
+theorem tagged_tdiv : (16 * x).tdiv (16 * y) = x.tdiv y := Int.mul_tdiv_mul_of_pos _ _ (by decide)
 
-include hx ha hb in
-theorem quot_correct (h0 : y ≠ 0) (h : ¬ (x = -576460752303423488 ∧ y = -1)) (c : List I) :
-    run (quot ++ c) s = run c { s with st := 16 * x.tdiv y :: s.st } := by
-  have o := quotient_ok x y h hx
-  have w : wrap c64 (x.tdiv y * 16) = 16 * x.tdiv y := by rw [wrap_eq (by omega)]; omega
-  have : ¬ (y = -1 ∧ x = -9223372036854775808) := by omega
-  simp [quot, run, S.get, arith, ha, hb, minC_eq, h0, w, this]
-
-theorem divide_zero (hb : s.b = 16 * 0) : Does (run divide s) s.st (.error "zero") := by
-  simp [divide, defined, run, S.get, hb]; exact ⟨_, rfl⟩
-
-theorem divide_over (ha : s.a = 16 * (-576460752303423488)) (hb : s.b = 16 * (-1)) :
-    Does (run divide s) s.st (sum ((-576460752303423488 : Int).tdiv (-1))) := by
-  have w1 : wrap c64 1 = 1 := wrap_eq (by omega)
-  simp [divide, defined, run, S.get, arith, flag_eq, ha, hb, sum, w1]; exact ⟨_, rfl⟩
-
-/-- The test of the two cases that have no quotient lets every other pair through. -/
-theorem defined_passes (st : List Int) (a b d e : Int) (n : b ≠ 0) (h : ¬ (a = -9223372036854775808 ∧ b = -16)) (c : List I) :
-    run (defined ++ c) ⟨st, a, b, d, e⟩ = run c ⟨st, a, b, d, e⟩ := by
-  have w0 : wrap c64 0 = 0 := wrap_eq (by omega)
-  have w1 : wrap c64 1 = 1 := wrap_eq (by omega)
-  by_cases p : a = -9223372036854775808
-  · have q : ¬ b = -16 := fun q => h ⟨p, q⟩
-    simp [defined, run, S.get, arith, flag_eq, n, p, q, w0, w1]
-  · simp [defined, run, S.get, arith, flag_eq, n, p, w0, w1]
-
-include hx ha hb in
-theorem divide_else (h0 : y ≠ 0) (h : ¬ (x = -576460752303423488 ∧ y = -1)) : run divide s = run (quot ++ [exit]) s := by
-  obtain ⟨st, a, b, d, e⟩ := s; simp only at ha hb
-  exact defined_passes st a b d e (by omega) (by omega) _
-
-include hx hy ha hb in
-theorem divide_correct : Does (run divide s) s.st (quotient x y) := by
+include hx in
+theorem divide_correct : Gives (runs prog 2 divide ⟨g :: 16 * y :: 16 * x :: st, m⟩) g st m (16 * x) (quotient x y) := by
   unfold quotient
   by_cases h0 : y = 0
-  · subst h0; exact divide_zero s hb
+  · subst h0; rw [if_pos rfl]
+    exact ⟨st, (m.put .C g).put .A (16 * x), by simp [runs, divide, run, prog, words, List.lookup], by simp [put_eq]⟩
   · rw [if_neg h0]
+    have n : ¬ 16 * y = 0 := by omega
+    have n' : ¬ 16 * y = -1 := by omega
     by_cases h : x = -576460752303423488 ∧ y = -1
-    · obtain ⟨rfl, rfl⟩ := h; exact divide_over s ha hb
+    · obtain ⟨rfl, rfl⟩ := h
+      refine ⟨576460752303423488 :: st, (m.put .C g).put .A (16 * (-576460752303423488)), ?_, by simp [put_eq]⟩
+      simp [runs, divide, run, prog, words, List.lookup, arith, flag_eq]
     · have o := quotient_ok x y h hx
-      rw [divide_else s x y hx ha hb h0 h, quot_correct s x y hx ha hb h0 h [exit]]
-      simp only [sum, if_pos o, run]; exact ⟨_, rfl, rfl⟩
+      have w : wrap c64 (x.tdiv y * 16) = 16 * x.tdiv y := by rw [wrap_eq (by omega)]; omega
+      have h1 : ¬ 576460752303423487 < x.tdiv y := by omega
+      simp only [sum, if_pos o]
+      refine ⟨m.put .C g, ?_, by same⟩
+      simp [runs, divide, run, arith, flag_eq, tagged_tdiv, n, n', h0, h1, w, put_eq]
 
-/-- The fast path, and support.glon's word where it does not hold: y is 0, -1 or -2. -/
-theorem fast_div (h : (y + 1).tdiv 2 ≠ 0) : y ≠ 0 ∧ y ≠ -1 := by
-  constructor <;> rintro rfl <;> exact absurd rfl h
-
-theorem through {prog : String → Option (List I)} {c c' : List I} {s s1 : S} {l : String} {n : Nat} {st : List Int} {r : Rule}
-    (h : run c s = .goes l s1) (p : prog l = some c') (d : Does (runs prog n c' s1) st r) : Does (runs prog (n + 1) c s) st r := by
-  simp only [runs, h, p]; exact d
-theorem ends {prog : String → Option (List I)} {c : List I} {s : S} {n : Nat} {st : List Int} {r : Rule}
-    (d : Does (run c s) st r) (p : ∀ l, r = .error l → prog l = Option.none) : Does (runs prog (n + 1) c s) st r := by
-  cases r with
-  | value v => obtain ⟨s', h, h'⟩ := d; exact ⟨s', by simp only [runs, h], h'⟩
-  | error l => obtain ⟨s', h⟩ := d; exact ⟨s', by simp only [runs, h, p l rfl]⟩
-
-include hx hy ha hb in
-theorem div_correct : Does (runs slowDiv 2 div s) s.st (quotient x y) := by
-  obtain ⟨st, a, b, d, e⟩ := s; simp only at ha hb; subst ha hb
-  have w : wrap c64 (y + 1) = y + 1 := wrap_eq (by omega)
-  by_cases h : (y + 1).tdiv 2 = 0
-  · have r : run div ⟨st, 16 * x, 16 * y, d, e⟩ = .goes "slow" ⟨st, 16 * x, 16 * y, d, e⟩ := by simp [div, run, S.get, arith, w, h]
-    refine through r rfl (ends (divide_correct _ x y hx hy rfl rfl) ?_)
-    intro l; unfold quotient sum; (repeat' split) <;> intro e <;> cases e <;> rfl
-  · obtain ⟨h0, h1⟩ := fast_div y h
-    have o := quotient_ok x y (by omega) hx
-    have q := quot_correct ⟨st, 16 * x, 16 * y, d, e⟩ x y hx rfl rfl h0 (by omega) []
-    have r : run div ⟨st, 16 * x, 16 * y, d, e⟩ = run (quot ++ []) ⟨st, 16 * x, 16 * y, d, e⟩ := by simp [div, run, S.get, arith, w, h]
-    simp only [runs, r, q, run, quotient, if_neg h0, sum, if_pos o]; exact ⟨_, rfl, rfl⟩
-
-include hx ha in
-theorem divK_correct (k : Int) (h0 : k ≠ 0) (h1 : k ≠ -1) : Does (run (divK k) s) s.st (quotient x k) := by
+include hx in
+/-- / k for a number k written in the source, but 0 and -1, which go to g2m/divide. -/
+theorem divK_correct (k : Int) (h0 : k ≠ 0) (h1 : k ≠ -1) : Does (run (divK k) ⟨16 * x :: st, m⟩) st m (16 * x) (quotient x k) := by
   have o := quotient_ok x k (by omega) hx
   have w : wrap c64 (x.tdiv k * 16) = 16 * x.tdiv k := by rw [wrap_eq (by omega)]; omega
+  have n : ¬ 16 * k = 0 := by omega
+  have n' : ¬ 16 * k = -1 := by omega
   simp only [quotient, if_neg h0, sum, if_pos o]
-  simp [divK, run, S.get, arith, ha, h0, h1, w]; exact ⟨_, rfl, rfl⟩
-
-/-! ### Multiplication -/
-
-theorem product_small (h : -536870912 < x ∧ x < 536870912) (h' : -536870912 < y ∧ y < 536870912) : Ok (x * y) := by
-  have a : x.natAbs * y.natAbs ≤ 536870912 * 536870912 := Nat.mul_le_mul (by omega) (by omega)
-  rw [← Int.natAbs_mul] at a; omega
-
-include ha hb in
-theorem product_correct (o : Ok (x * y)) (c : List I) : run (product ++ c) s = run c { s with st := 16 * (x * y) :: s.st } := by
-  have e : 16 * x * y = 16 * (x * y) := Int.mul_assoc _ _ _
-  have w : wrap c64 (16 * x * y) = 16 * (x * y) := by rw [e]; exact wrap_eq (by omega)
-  simp [product, run, S.get, arith, ha, hb, half_eq, w]
-
-/-- What the slow path asks: |x| ≤ (2^59 - 1 + d) / |y|, d = 1 if the signs differ. -/
-theorem fits_iff (h0 : y ≠ 0) (d : Nat) (hd : d = if (x < 0) ≠ (y < 0) then 1 else 0) :
-    (x.natAbs : Int) ≤ (576460752303423487 + (d : Int)).tdiv y.natAbs ↔ Ok (x * y) := by
-  have p : 0 < y.natAbs := by omega
-  have e : (576460752303423487 + (d : Int)).tdiv y.natAbs = ((576460752303423487 + d) / y.natAbs : Nat) := by
-    rw [Int.tdiv_eq_ediv_of_nonneg (by omega)]; rfl
-  rw [e, Int.ofNat_le, Nat.le_div_iff_mul_le p, ← Int.natAbs_mul]
-  by_cases hx : x < 0 <;> by_cases hy : y < 0 <;> simp [hx, hy] at hd <;> subst hd
-  · have := Int.mul_pos_of_neg_of_neg hx hy; omega
-  · have := Int.mul_nonpos_of_nonpos_of_nonneg (Int.le_of_lt hx) (Int.not_lt.mp hy); omega
-  · have := Int.mul_nonpos_of_nonneg_of_nonpos (Int.not_lt.mp hx) (Int.le_of_lt hy); omega
-  · have := Int.mul_nonneg (Int.not_lt.mp hx) (Int.not_lt.mp hy); omega
-
-theorem abs_run (r : R) (v : Int) (hv : Ok v) (h : s.get r = 16 * v) (c : List I) :
-    run (abs16 r ++ c) s = run c { s with st := v.natAbs :: s.st } := by
-  have w2 : wrap c64 2 = 2 := wrap_eq (by omega)
-  have w0 : wrap c64 0 = 0 := wrap_eq (by omega)
-  have w1 : wrap c64 1 = 1 := wrap_eq (by omega)
-  have wm : wrap c64 (-1) = -1 := wrap_eq (by omega)
-  have wn : wrap c64 (-v) = -v := wrap_eq (by omega)
-  have wv : wrap c64 v = v := wrap_eq (by omega)
-  have g : ∀ st, S.get { s with st := st } r = 16 * v := by intro st; cases r <;> exact h
-  by_cases n : v < 0
-  · have : (v.natAbs : Int) = -v := by omega
-    have n' : 16 * v < 0 := by omega
-    simp [abs16, run, g, arith, flag_eq, half_eq, n, n', w2, wm, wn, this]
-  · have : (v.natAbs : Int) = v := by omega
-    have n' : ¬ 16 * v < 0 := by omega
-    simp [abs16, run, g, arith, flag_eq, half_eq, n, n', w0, w1, wv, this]
-
-include hx hy ha hb in
-theorem multiply_correct : Does (runs slowMul 2 multiply s) s.st (sum (x * y)) := by
-  obtain ⟨st, a, b, d, e⟩ := s; simp only at ha hb; subst ha hb
-  by_cases h0 : y = 0
-  · subst h0
-    have r : run multiply ⟨st, 16 * x, 16 * 0, d, e⟩ = .goes "mu-zero" ⟨st, 16 * x, 16 * 0, d, e⟩ := by simp [multiply, run, S.get]
-    have z : sum (x * 0) = .value 0 := by simp [sum]
-    rw [z]; exact through r rfl ⟨⟨0 :: st, 16 * x, 16 * 0, d, e⟩, rfl, rfl⟩
-  · have n : ¬ 16 * y = 0 := by omega
-    let t : Nat := if (x < 0) ≠ (y < 0) then 1 else 0
-    have f := fits_iff x y h0 t rfl
-    have hd : (if (if decide (16 * x < 0) = true then (1 : Int) else 0) = (if decide (16 * y < 0) = true then 1 else 0) then (0 : Int) else 1) = t := by
-      have a : 16 * x < 0 ↔ x < 0 := by omega
-      have b : 16 * y < 0 ↔ y < 0 := by omega
-      simp only [a, b, t]; by_cases p : x < 0 <;> by_cases q : y < 0 <;> simp [p, q]
-    have hd1 : (t : Int) = 0 ∨ (t : Int) = 1 := by simp only [t]; split <;> simp
-    have wd : wrap c64 (576460752303423487 + t) = 576460752303423487 + t := wrap_eq (by omega)
-    have nz : ¬ (y.natAbs : Int) = 0 := by omega
-    have nm : ¬ (y.natAbs : Int) = -1 := by omega
-    let s1 : S := ⟨st, 16 * x, 16 * y, t, e⟩
-    let s2 : S := ⟨st, 16 * x, 16 * y, t, y.natAbs⟩
-    have r1 : run multiply ⟨st, 16 * x, 16 * y, d, e⟩ = run (abs16 B ++ ([I.set E] ++ abs16 A ++ [lit 576460752303423487, I.get D, op 0, I.get E, op 3, op 10, zb "mu-over"] ++ product ++ [exit])) s1 := by
-      simp [multiply, run, S.get, S.set, arith, flag_eq, n, s1]; rw [← hd]
-      by_cases p : 16 * x < 0 <;> by_cases q : 16 * y < 0 <;> simp [p, q]
-    have r2 : run multiply ⟨st, 16 * x, 16 * y, d, e⟩ = run (abs16 A ++ ([lit 576460752303423487, I.get D, op 0, I.get E, op 3, op 10, zb "mu-over"] ++ product ++ [exit])) s2 := by
-      rw [r1, abs_run s1 B y hy rfl]; simp [run, S.set, s1, s2]
-    by_cases o : Ok (x * y)
-    · have f' := f.mpr o
-      have r3 : run multiply ⟨st, 16 * x, 16 * y, d, e⟩ = run (product ++ [exit]) s2 := by
-        rw [r2, abs_run s2 A x hx rfl]; simp [h0, run, S.get, arith, flag_eq, wd, nz, nm, f', s2]
-      rw [product_correct s2 x y rfl rfl o] at r3
-      simp only [runs, r3, run, sum, if_pos o]; exact ⟨_, rfl, rfl⟩
-    · have f' : ¬ (x.natAbs : Int) ≤ _ := fun h => o (f.mp h)
-      have r3 : run multiply ⟨st, 16 * x, 16 * y, d, e⟩ = .goes "mu-over" s2 := by
-        rw [r2, abs_run s2 A x hx rfl]; simp [h0, run, S.get, arith, flag_eq, wd, nz, nm, f', s2]
-      refine through r3 rfl ?_
-      simp only [runs, run, sum, if_neg o]; exact ⟨_, rfl⟩
-
-theorem small_run (r : R) (v : Int) (h : s.get r = v) (c : List I) :
-    run (small r ++ c) s = if v.tdiv 8589934592 = 0 then run c s else .goes "slow" s := by
-  by_cases p : v.tdiv 8589934592 = 0 <;> simp [small, run, h, arith, flag_eq, p]
-
-include hx hy ha hb in
-theorem mul_correct : Does (runs slowMul 3 mul s) s.st (sum (x * y)) := by
-  have m := multiply_correct s x y hx hy ha hb
-  have e : run mul s = if (16 * x).tdiv 8589934592 = 0 then (if (16 * y).tdiv 8589934592 = 0 then run product s else .goes "slow" s) else .goes "slow" s := by
-    unfold mul; rw [List.append_assoc, small_run s A _ ha, small_run s B _ hb]
-  by_cases h : (16 * x).tdiv 8589934592 = 0
-  · by_cases h' : (16 * y).tdiv 8589934592 = 0
-    · have o := product_small x y ((small_iff x).mp h) ((small_iff y).mp h')
-      have q := product_correct s x y ha hb o []
-      rw [List.append_nil] at q
-      rw [if_pos h, if_pos h', q] at e
-      simp only [runs, e, run, sum, if_pos o]; exact ⟨_, rfl, rfl⟩
-    · rw [if_pos h, if_neg h'] at e; exact through e rfl m
-  · rw [if_neg h] at e; exact through e rfl m
-
-include hx ha in
-theorem mulK_correct (k : Int) (hk : -536870912 < k ∧ k < 536870912) : Does (runs slowMul 3 (mulK k) s) s.st (sum (x * k)) := by
-  by_cases h : (16 * x).tdiv 8589934592 = 0
-  · have o := product_small x k ((small_iff x).mp h) hk
-    have r : run (mulK k) s = run (product ++ []) { s with b := 16 * k } := by simp [mulK, small, run, S.get, S.set, arith, flag_eq, ha, h]
-    rw [product_correct { s with b := 16 * k } x k ha rfl o] at r
-    simp only [runs, r, run, sum, if_pos o]; exact ⟨_, rfl, rfl⟩
-  · have r : run (mulK k) s = .goes "slow" { s with b := 16 * k } := by simp [mulK, small, run, S.get, S.set, arith, flag_eq, ha, h]
-    exact through r rfl (multiply_correct { s with b := 16 * k } x k hx (by omega) ha rfl)
-
-include hx ha in
-theorem mulBig_correct (k : Int) (hk : Ok k) : Does (runs slowMul 3 (mulBig k) s) s.st (sum (x * k)) := by
-  have m := mul_correct { s with b := 16 * k } x k hx hk ha rfl
-  have r : run (mulBig k) s = run mul { s with b := 16 * k } := by simp [mulBig, run, S.set]
-  simp only [runs, r] at m ⊢; exact m
+  simp [divK, run, arith, tagged_tdiv, h0, n, n', w, Does]
 
 /-! ### Comparison, types, truth -/
 
@@ -443,78 +374,52 @@ theorem mulBig_correct (k : Int) (hk : Ok k) : Does (runs slowMul 3 (mulBig k) s
 def Holds (id x y : Int) : Prop := (id = 8 ∧ x < y) ∨ (id = 9 ∧ x > y) ∨ (id = 10 ∧ x ≤ y) ∨ (id = 11 ∧ x ≥ y)
 instance (id x y : Int) : Decidable (Holds id x y) := by unfold Holds; infer_instance
 
-include ha hb in
+/-- Values are compared as they are, with their tags. -/
 theorem compare_correct (id : Int) (h : id = 8 ∨ id = 9 ∨ id = 10 ∨ id = 11) :
-    Does (run (compare id) s) s.st (.value (16 * truth (Holds id x y))) := by
-  have w0 : wrap c64 0 = 0 := wrap_eq (by omega)
-  have w1 : wrap c64 16 = 16 := wrap_eq (by omega)
-  rcases h with rfl | rfl | rfl | rfl <;> simp [compare, run, S.get, arith, flag_eq, ha, hb, Holds, truth] <;> split <;>
-    simp_all [w0, w1] <;> first | exact ⟨_, rfl, rfl⟩ | (exfalso; omega)
-
-include ha in
+    run (compare id) ⟨16 * y :: 16 * x :: st, m⟩ = .done ⟨16 * truth (Holds id x y) :: st, m⟩ := by
+  rcases h with rfl | rfl | rfl | rfl <;> simp [compare, run, arith, flag_eq, Holds, truth] <;> split <;>
+    simp_all [w0, w1, w16] <;> (first | done | (exfalso; omega))
 theorem compareK_correct (id k : Int) (h : id = 8 ∨ id = 9 ∨ id = 10 ∨ id = 11) :
-    Does (run (compareK id k) s) s.st (.value (16 * truth (Holds id x k))) := by
-  have w0 : wrap c64 0 = 0 := wrap_eq (by omega)
-  have w1 : wrap c64 16 = 16 := wrap_eq (by omega)
-  rcases h with rfl | rfl | rfl | rfl <;> simp [compareK, run, S.get, arith, flag_eq, ha, Holds, truth] <;> split <;>
-    simp_all [w0, w1] <;> first | exact ⟨_, rfl, rfl⟩ | (exfalso; omega)
+    run (compareK id k) ⟨16 * x :: st, m⟩ = .done ⟨16 * truth (Holds id x k) :: st, m⟩ := compare_correct m st x k id h
 
 /-- One of the two cells is an integer: then only the same cell is equal. -/
-theorem equalInt_correct (a b : Int) (h1 : s.a = a) (h2 : s.b = b) (h : a.tmod 16 = 0 ∨ b.tmod 16 = 0) :
-    Does (run equalInt s) s.st (.value (16 * truth (Equal a b))) := by
-  have w0 : wrap c64 0 = 0 := wrap_eq (by omega)
-  have w1 : wrap c64 16 = 16 := wrap_eq (by omega)
+theorem equalInt_correct (a b : Int) (h : a.tmod 16 = 0 ∨ b.tmod 16 = 0) :
+    run (compare 6) ⟨b :: a :: st, m⟩ = .done ⟨16 * truth (Equal a b) :: st, m⟩ := by
   have q : Equal a b ↔ a = b := by unfold Equal Word; omega
   have t : truth (Equal a b) = if a = b then 1 else 0 := by unfold truth; simp only [q]
-  rw [t]
-  by_cases e : a = b <;> simp [equalInt, compare, run, S.get, arith, flag_eq, h1, h2, e, w0, w1] <;> exact ⟨_, rfl, rfl⟩
+  rw [t]; by_cases e : a = b <;> simp [compare, run, arith, flag_eq, e, w0, w16]
 
-/-- Before an argument is used as an integer: v is any cell. -/
-theorem isInt_correct (r : R) (v : Int) (h : s.get r = v) :
-    ((∃ x, v = 16 * x) → run (isInt r) s = .done s) ∧ ((¬ ∃ x, v = 16 * x) → run (isInt r) s = .goes "type" s) := by
-  have t : v.tmod 16 = 0 ↔ ∃ x, v = 16 * x := by rw [← Int.dvd_iff_tmod_eq_zero]; exact Iff.rfl
-  constructor <;> intro e <;> rw [← t] at e <;> simp [isInt, run, arith, flag_eq, h, e]
+/-- 0 and none are false; NONE is the cell 1, and no value has the cell -1: that is no result, which is made none before. -/
+theorem isTrue_correct (v : Int) (h : v ≠ -1) : ∃ t, run isTrue ⟨v :: st, m⟩ = .done ⟨t :: st, m⟩ ∧ (t = 0 ↔ v = 0 ∨ v = 1) := by
+  refine ⟨v.tdiv 2, by simp [isTrue, run, arith], ?_⟩
+  rw [tdiv_eq _ _ (by decide)]; split <;> omega
 
-/-- 0 and none are false; NONE is the cell 1. -/
-theorem isTrue_correct (v : Int) (st : List Int) (h : s.st = v :: st) : Does (run isTrue s) st (.value (truth (v ≠ 0 ∧ v ≠ 1))) := by
-  have w0 : wrap c64 0 = 0 := wrap_eq (by omega)
-  have w1 : wrap c64 1 = 1 := wrap_eq (by omega)
-  by_cases h0 : v = 0 <;> by_cases h1 : v = 1 <;>
-    simp [isTrue, run, S.get, S.set, arith, flag_eq, h, truth, h0, h1, w0, w1] <;> exact ⟨_, rfl, rfl⟩
+theorem tag_iff (v : Int) : v.tmod 16 = 0 ↔ ∃ x, v = 16 * x := by rw [← Int.dvd_iff_tmod_eq_zero]; exact Iff.rfl
+
+/-- Two arguments of the operation n that may be no integers. -/
+theorem integers_correct (a b n : Int) (hn : 0 ≤ n ∧ n < 32) :
+    ((∃ x, a = 16 * x) → (∃ y, b = 16 * y) → ∃ m', runs prog 2 integers ⟨g :: n :: b :: a :: st, m⟩ = .backs g ⟨b :: a :: st, m'⟩ ∧ Same m m') ∧
+    ((¬ ∃ x, a = 16 * x) → ∃ st' m', runs prog 2 integers ⟨g :: n :: b :: a :: st, m⟩ = .goes "raise" ⟨n :: st', m'⟩ ∧ m' .A = a) ∧
+    ((∃ x, a = 16 * x) → (¬ ∃ y, b = 16 * y) → ∃ st' m', runs prog 2 integers ⟨g :: n :: b :: a :: st, m⟩ = .goes "raise" ⟨(32 + n) :: st', m'⟩ ∧ m' .B = b) := by
+  have w : wrap c64 (n + 32) = 32 + n := by rw [wrap_eq (by omega)]; omega
+  simp only [← tag_iff]
+  refine ⟨fun h h' => ⟨(((m.put .C g).put .D n).put .B b).put .A a, ?_, by same⟩, fun h => ⟨st, (((m.put .C g).put .D n).put .B b).put .A a, ?_, by simp [put_eq]⟩,
+    fun h h' => ⟨st, (((m.put .C g).put .D n).put .B b).put .A a, ?_, by simp [put_eq]⟩⟩ <;>
+  simp [runs, integers, run, arith, flag_eq, put_eq, prog, words, List.lookup, *]
+theorem integer_correct (a n : Int) :
+    ((∃ x, a = 16 * x) → ∃ m', runs prog 2 integer ⟨g :: n :: a :: st, m⟩ = .backs g ⟨a :: st, m'⟩ ∧ Same m m') ∧
+    ((¬ ∃ x, a = 16 * x) → ∃ st' m', runs prog 2 integer ⟨g :: n :: a :: st, m⟩ = .goes "raise" ⟨n :: st', m'⟩ ∧ m' .A = a) := by
+  simp only [← tag_iff]
+  refine ⟨fun h => ⟨((m.put .C g).put .D n).put .A a, ?_, by same⟩, fun h => ⟨st, ((m.put .C g).put .D n).put .A a, ?_, by simp [put_eq]⟩⟩ <;>
+  simp [runs, integer, run, arith, flag_eq, put_eq, prog, words, List.lookup, *]
 
 /-- Any two cells. -/
-theorem equal_correct (a b : Int) (h1 : s.a = a) (h2 : s.b = b) : Does (runs equals 3 equal s) s.st (.value (truth (Equal a b))) := by
+theorem equal_correct (a b : Int) : Gives (runs prog 3 equal ⟨g :: b :: a :: st, m⟩) g st m a (.value (truth (Equal a b))) := by
+  refine ⟨((m.put .C g).put .B b).put .A a, ?_, by same⟩
   by_cases e : a = b
-  · simp [equal, runs, run, S.get, arith, flag_eq, h1, h2, truth, Equal, e]; exact ⟨_, rfl, rfl⟩
+  · simp [equal, runs, run, arith, flag_eq, put_eq, truth, Equal, e]
   · by_cases a1 : 2 ≤ a.tmod 16 <;> by_cases a2 : a.tmod 16 ≤ 5 <;> by_cases b1 : 2 ≤ b.tmod 16 <;> by_cases b2 : b.tmod 16 ≤ 5 <;>
       by_cases c : a.tdiv 16 = b.tdiv 16 <;>
-      simp [equal, eqWords, eqNo, eqNot, equals, runs, run, S.get, arith, flag_eq, h1, h2, truth, Equal, Word, e, a1, a2, b1, b2, c] <;>
-      first | exact ⟨_, rfl, rfl⟩ | (simp_all; done) | (exfalso; omega)
-
-/-! ## The text, for prove.sh -/
-
-def opNames : List String := ["ADD", "SUB", "MUL", "DIV", "MOD", "NEG", "EQ", "NE", "LT", "GT", "LE", "GE"]
-def R.show : R → String | .A => "SCRATCH_A" | .B => "SCRATCH_B" | .D => "SCRATCH_D" | .E => "SCRATCH_E"
-def I.show : I → String
-  | .lit n => s!"LIT {n}" | .int n => s!"INT {n}" | .none => "NONE" | .get r => s!"LIT {r.show} @" | .set r => s!"LIT {r.show} !"
-  | .op id => opNames.getD id.toNat "?" | .dup => "DUP" | .drop => "DROP" | .zb l => s!"ZBRANCH {l}" | .go l => s!"BRANCH {l}" | .exit => "EXIT"
-def text (l : List I) : String := " ".intercalate (l.map I.show)
-
+      simp [equal, eqWords, eqNot, prog, words, List.lookup, runs, run, put_eq, arith, flag_eq, truth, Equal, Word, e, a1, a2, b1, b2, c] <;>
+      (first | done | (simp_all; done) | (exfalso; omega))
 end Glon
-
-#print axioms Glon.add_correct
-#print axioms Glon.sub_correct
-#print axioms Glon.addK_correct
-#print axioms Glon.addBig_correct
-#print axioms Glon.mul_correct
-#print axioms Glon.mulK_correct
-#print axioms Glon.mulBig_correct
-#print axioms Glon.div_correct
-#print axioms Glon.divK_correct
-#print axioms Glon.divide_correct
-#print axioms Glon.compare_correct
-#print axioms Glon.compareK_correct
-#print axioms Glon.equal_correct
-#print axioms Glon.equalInt_correct
-#print axioms Glon.isInt_correct
-#print axioms Glon.isTrue_correct
