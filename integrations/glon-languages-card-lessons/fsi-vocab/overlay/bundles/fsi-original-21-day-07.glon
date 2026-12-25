@@ -1,0 +1,30 @@
+lesson-title: "Hotter than yesterday"
+lesson-objective: "Compare weather, places, people and prices."
+cards: reduce [
+  explain "Say it in Cantonese (FSI section V). You speak to the person sitting next to you."
+  narrate [ "en:Say it in Cantonese. You speak to the person sitting next to you, and they reply." ]
+  recall "Say it's hot today!" "今日好熱噃！" "My, it's hot today!" "w:今日好熱噃！"
+  narrate [ "en:Say it's hot today!" "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "They say yes, it's hotter than yesterday." "係呀，熱過琴日。" "Yes, it's hotter than yesterday." "w:係呀，熱過琴日。"
+  narrate [ "en:They say yes, it's hotter than yesterday." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say you think Washington is a bit hotter." "我覺得華盛頓熱啲。" "I think Washington is a bit hotter." "w:我覺得華盛頓熱啲。"
+  narrate [ "en:Say you think Washington is a bit hotter." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "They say they like hot weather, not cold." "我鍾意熱天，唔鍾意冷天。" "I like hot weather, I don't like cold weather." "w:我鍾意熱天，唔鍾意冷天。"
+  narrate [ "en:They say they like hot weather, not cold." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask how old their father is." "你爸爸幾大呀？" "How old is your father?" "w:你爸爸幾大呀？"
+  narrate [ "en:Ask how old their father is." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "They say he's 55, three years older than their mother." "佢五十五歲，大過我媽媽三歲。" "He's 55 years old. He's three years older than my mother." "w:佢五十五歲，大過我媽媽三歲。"
+  narrate [ "en:They say he's 55, three years older than their mother." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask how much the biggest one costs." "至大嗰個幾多錢呀？" "How much does the biggest one cost?" "w:至大嗰個幾多錢呀？"
+  narrate [ "en:Ask how much the biggest one costs." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "They say the biggest is twenty dollars." "至大嗰個二十蚊。" "The biggest is $20.00." "w:至大嗰個二十蚊。"
+  narrate [ "en:They say the biggest is twenty dollars." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask which they think is easier: Mandarin or Cantonese." "你話國語易，定係廣東話易呀？" "Which do you think is easier: Mandarin or Cantonese?" "w:你話國語易，定係廣東話易呀？"
+  narrate [ "en:Ask which they think is easier: Mandarin or Cantonese." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "They say Mandarin is easier than Cantonese." "我話國語易過廣東話。" "I think Mandarin is easier than Cantonese." "w:我話國語易過廣東話。"
+  narrate [ "en:They say Mandarin is easier than Cantonese." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say these trousers aren't as wide as those." "呢條褲冇嗰條咁闊。" "These trousers aren't as wide as those." "w:呢條褲冇嗰條咁闊。"
+  narrate [ "en:Say these trousers aren't as wide as those." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "天氣" "w:cm-84"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

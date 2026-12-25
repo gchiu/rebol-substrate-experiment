@@ -1,0 +1,57 @@
+lesson-title: "What did you buy?"
+lesson-objective: "Say what you did yesterday and what you got, and say 'only' and 'nothing else'."
+cards: reduce [
+  explain "FSI Lesson 16, continued. Three colleagues talk about what they did on Sunday."
+  narrate [ "en:Lesson sixteen, continued. Three colleagues talk about what they did on Sunday." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  build [ "你" "琴日" "去" "邊度" "呀" ] "你琴日去邊度呀？" "Where did you go yesterday?" "你琴日去邊度呀？"
+  narrate [ "en:Build the sentence: Where did you go yesterday?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "我" "琴日" "過海" ] "我琴日過海。" "I went over to Kowloon yesterday." "我琴日過海。"
+  narrate [ "en:Build the sentence: I went over to Kowloon yesterday." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "過海" "做" "咩嘢" "呀" ] "過海做咩嘢呀？" "What did you do over there?" "w:過海做咩嘢呀？"
+  narrate [ "en:Build the sentence: What did you do over there?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "行公司" "go window-shopping" "w:行公司" "w:行公司"
+  narrate [ "en:New word." "en:It means go window shopping. Say it aloud." ]
+  recall "go window-shopping" "行公司" "go window-shopping" "w:行公司"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "我" "同" "我" "太太" "去" "行公司" ] "我同我太太去行公司。" "I went window-shopping with my wife." "w:我同我太太去行公司。"
+  narrate [ "en:Build the sentence: I went window-shopping with my wife." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "有" "冇" "買" "嘢" "呀" ] "有冇買嘢呀？" "Did you buy anything?" "w:有冇買嘢呀？"
+  narrate [ "en:Build the sentence: Did you buy anything?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "火機" "cigarette lighter" "w:火機" "w:火機"
+  narrate [ "en:New word." "en:It means a cigarette lighter. Say it aloud." ]
+  recall "cigarette lighter" "火機" "cigarette lighter" "w:火機"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "有" "買" "咗" "個" "火機" ] "有，買咗個火機。" "Yeah, I got a cigarette lighter." "w:有，買咗個火機。"
+  narrate [ "en:Build the sentence: Yeah, I got a cigarette lighter." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "第二" "other; another (before a measure word)" "w:第二" "w:第二"
+  narrate [ "en:New word." "en:Before a measure word it means other. Say it aloud." ]
+  recall "other; another (before a measure word)" "第二" "other; another (before a measure word)" "w:第二"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "冇" "買" "第二" "啲" "嘢" "啊" ] "冇買第二啲嘢啊？" "You didn't buy anything else, huh?" "w:冇買第二啲嘢啊？"
+  narrate [ "en:Build the sentence: You didn't buy anything else, huh?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "淨係" "only; just" "w:淨係" "word-zing6-hai6"
+  narrate [ "en:New word." "yue:淨係" "en:It means only, or just. Say it aloud." ]
+  recall "only; just" "淨係" "only; just" "word-zing6-hai6"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "冇" "淨係" "買" "咗" "個" "火機" "啫" ] "冇，淨係買咗個火機啫。" "No, just the lighter." "w:冇，淨係買咗個火機啫。"
+  narrate [ "en:Build the sentence: No, just the lighter." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "The plain verb describes the general activity: 我同我太太去行公司. Verb + 咗 tells what was accomplished in it: 買咗個火機 'bought a lighter'. 有冇 + verb? asks 'did you?'; 冇 + verb 'didn't'."
+  narrate [ "en:The plain verb describes the general activity: I went window shopping." "en:The verb with the suffix for done says what you got done: I bought a lighter." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "You are Mrs Chan. Ask Mr Lee what he did over in Kowloon." "過海做咩嘢呀？" "What did you do over there?" "w:過海做咩嘢呀？"
+  narrate [ "en:You are Mrs Chan. Ask Mr Lee what he did over in Kowloon." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "You are Mr Lee. Say you went window-shopping with your wife." "我同我太太去行公司。" "I went window-shopping with my wife." "w:我同我太太去行公司。"
+  narrate [ "en:You are Mr Lee. Say you went window-shopping with your wife." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As Mrs Chan, ask if he bought anything." "有冇買嘢呀？" "Did you buy anything?" "w:有冇買嘢呀？"
+  narrate [ "en:As Mrs Chan, ask if he bought anything." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As Mr Lee, say yes, a cigarette lighter." "有，買咗個火機。" "Yeah, I got a cigarette lighter." "w:有，買咗個火機。"
+  narrate [ "en:As Mr Lee, say yes, a cigarette lighter." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As Mrs Chan, say he didn't buy anything else, then." "冇買第二啲嘢啊？" "You didn't buy anything else, huh?" "w:冇買第二啲嘢啊？"
+  narrate [ "en:As Mrs Chan, say he didn't buy anything else, then." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As Mr Lee, say no, just the lighter." "冇，淨係買咗個火機啫。" "No, just the lighter." "w:冇，淨係買咗個火機啫。"
+  narrate [ "en:As Mr Lee, say no, just the lighter." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "火機" "w:火機"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

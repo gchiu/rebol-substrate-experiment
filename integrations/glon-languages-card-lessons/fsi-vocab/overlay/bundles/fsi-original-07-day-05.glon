@@ -1,0 +1,45 @@
+lesson-title: "Is five pounds enough?"
+lesson-objective: "Answer 'do you want some?', say whether an amount is enough, and ask for a number of things."
+cards: reduce [
+  explain "Do you want some, and is it enough?"
+  narrate [ "en:Do you want some, and is it enough?" ]
+  recall "enough" "夠" "enough" "word-cm-183"
+  narrate [ "en:From an earlier lesson. Say the Cantonese for this meaning, then reveal the answer." ]
+  build [ "你" "愛" "唔" "愛" "煙仔" "呀" ] "你愛唔愛煙仔呀？" "Do you want cigarettes?" "w:你愛唔愛煙仔呀？"
+  narrate [ "en:Build the sentence: Do you want cigarettes?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "愛" "畀" "兩" "包" "我" "啦" ] "愛，畀兩包我啦。" "Yes, give me two packs please." "w:愛，畀兩包我啦。"
+  narrate [ "en:Build the sentence: Yes, give me two packs please." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "你" "愛" "唔" "愛" "啤酒" "呀" ] "你愛唔愛啤酒呀？" "Do you want beer?" "w:你愛唔愛啤酒呀？"
+  narrate [ "en:Build the sentence: Do you want beer?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "愛" "畀" "兩" "枝" "我" "啦" ] "愛，畀兩枝我啦。" "Yes, give me two bottles please." "w:愛，畀兩枝我啦。"
+  narrate [ "en:Build the sentence: Yes, give me two bottles please." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "五" "磅" "夠" "唔" "夠" "呀" ] "五磅夠唔夠呀？" "Is five pounds enough?" "w:五磅夠唔夠呀？"
+  narrate [ "en:Build the sentence: Is five pounds enough?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "夠" "嘞" ] "夠嘞。" "That's enough." "w:夠嘞。"
+  narrate [ "en:Build the sentence: That's enough." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "唔" "夠" "我" "愛" "六" "磅" ] "唔夠，我愛六磅。" "No, I want six pounds." "w:唔夠，我愛六磅。"
+  narrate [ "en:Build the sentence: No, I want six pounds." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "呢" "啲" "係" "糖" "畀" "三" "磅" "我" "啦" ] "呢啲係糖。畀三磅我啦。" "This is sugar. Give me three pounds." "w:呢啲係糖。畀三磅我啦。"
+  narrate [ "en:Build the sentence: This is sugar. Give me three pounds." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "畀" "三" "磅" "呢" "啲" "我" "啦" ] "畀三磅呢啲我啦。" "Give me three pounds of this." "w:畀三磅呢啲我啦。"
+  narrate [ "en:Build the sentence: Give me three pounds of this." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "唔該" "你" "畀" "本" "我" "啦" ] "唔該你畀本我啦。" "Please give me one (book)." "w:唔該你畀本我啦。"
+  narrate [ "en:Build the sentence: Please give me one (book)." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "畀三磅呢啲我啦 'give me three pounds of this': the amount comes before 呢啲. 唔該你畀本我啦 'please give me one': the measure alone means one."
+  narrate [ "en:Give me three pounds of this: the amount comes before the word for this." "en:Please give me one: the measure word alone means one." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "Ask if three catties are enough." "三斤夠唔夠呀？" "Are three catties enough?" "w:三斤夠唔夠呀？"
+  narrate [ "en:Ask if three catties are enough." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say no, you want seven catties." "唔夠，我愛七斤。" "No, I want seven catties." "w:唔夠，我愛七斤。"
+  narrate [ "en:Say no, you want seven catties." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask if one chicken is enough." "一隻雞夠唔夠呀？" "Is one chicken enough?" "w:一隻雞夠唔夠呀？"
+  narrate [ "en:Ask if one chicken is enough." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say no, you want two." "唔夠，我愛兩隻。" "No, I want two." "w:唔夠，我愛兩隻。"
+  narrate [ "en:Say no, you want two." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say these are pencils, and ask for four." "呢啲係鉛筆。畀四枝我啦。" "These are pencils. Give me four." "w:呢啲係鉛筆。畀四枝我啦。"
+  narrate [ "en:Say these are pencils, and ask for four." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say these are apples, and ask for six of them." "畀六個呢啲我啦。" "Give me six of these." "w:畀六個呢啲我啦。"
+  narrate [ "en:Say these are apples, and ask for six of them." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "愛" "w:愛"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

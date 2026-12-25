@@ -1,0 +1,73 @@
+lesson-title: "By bus, by train"
+lesson-objective: "Say how you travel, and which is faster."
+cards: reduce [
+  explain "Getting around."
+  narrate [ "en:Getting around." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  introduce "巴士" "bus" "w:巴士" "word-baa1-si2"
+  narrate [ "en:New word." "yue:巴士" "en:It means a bus. Say it aloud." ]
+  recall "bus" "巴士" "bus" "word-baa1-si2"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "李" "太太" "坐" "巴士" ] "李太太坐巴士。" "Mrs Lee went by bus." "w:李太太坐巴士。"
+  narrate [ "en:Build the sentence: Mrs Lee went by bus." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "嗰" "班" "巴士" "去" "邊度" "呀" ] "嗰班巴士去邊度呀？" "Where is that bus going?" "w:嗰班巴士去邊度呀？"
+  narrate [ "en:Build the sentence: Where is that bus going?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "火車" "train" "w:火車" "word-fo2-ce1"
+  narrate [ "en:New word." "yue:火車" "en:It means a train. Say it aloud." ]
+  recall "train" "火車" "train" "word-fo2-ce1"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "我哋" "坐" "火車" "去" ] "我哋坐火車去。" "We're going by train." "w:我哋坐火車去。"
+  narrate [ "en:Build the sentence: We're going by train." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "纜車" "the Peak Tram; cable car" "w:纜車" "w:纜車"
+  narrate [ "en:New word." "en:It means the Peak Tram. Say it aloud." ]
+  recall "the Peak Tram; cable car" "纜車" "the Peak Tram; cable car" "w:纜車"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "山頂" "the Peak" "w:山頂" "w:山頂"
+  narrate [ "en:New word." "en:It means the Peak. Say it aloud." ]
+  recall "the Peak" "山頂" "the Peak" "w:山頂"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "你" "想" "坐" "巴士" "去" "山頂" "定係" "坐" "纜車" "呀" ] "你想坐巴士去山頂，定係坐纜車呀？" "Would you prefer to take the bus to the Peak, or the Peak Tram?" "w:你想坐巴士去山頂，定係坐纜車呀？"
+  narrate [ "en:Build the sentence: Would you prefer to take the bus to the Peak, or the Peak Tram?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "行路" "walk; go on foot" "w:行路" "w:行路"
+  narrate [ "en:New word." "en:It means walk. Say it aloud." ]
+  recall "walk; go on foot" "行路" "walk; go on foot" "w:行路"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "行路" "去" "天星碼頭" "要" "幾耐" "呀" ] "行路去天星碼頭要幾耐呀？" "How long does it take to walk to the Star Ferry?" "w:行路去天星碼頭要幾耐呀？"
+  narrate [ "en:Build the sentence: How long does it take to walk to the Star Ferry?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "分鐘" "minute" "w:分鐘" "w:分鐘"
+  narrate [ "en:New word." "en:It means a minute. Say it aloud." ]
+  recall "minute" "分鐘" "minute" "w:分鐘"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "行路" "要" "二" "十" "分鐘" "左右" ] "行路要二十分鐘左右。" "It takes about twenty minutes to walk." "w:行路要二十分鐘左右。"
+  narrate [ "en:Build the sentence: It takes about twenty minutes to walk." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  recall "fast; soon" "快" "fast; soon" "word-faai3"
+  narrate [ "en:From an earlier lesson. Say the Cantonese for this meaning, then reveal the answer." ]
+  introduce "慢" "slow" "w:慢" "word-maan6"
+  narrate [ "en:New word." "yue:慢" "en:It means slow. Say it aloud." ]
+  recall "slow" "慢" "slow" "word-maan6"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "坐" "火車" "快" "啲" "一" "個" "半" "鐘頭" "啫" ] "坐火車快啲，一個半鐘頭啫。" "It's faster by train: just an hour and a half." "w:坐火車快啲，一個半鐘頭啫。"
+  narrate [ "en:Build the sentence: It's faster by train: just an hour and a half." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "日日" "every day" "w:日日" "w:日日"
+  narrate [ "en:New word." "en:It means every day. Say it aloud." ]
+  recall "every day" "日日" "every day" "w:日日"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "佢" "日日" "都" "學" "廣東話" ] "佢日日都學廣東話。" "He studies Cantonese every day." "w:佢日日都學廣東話。"
+  narrate [ "en:Build the sentence: He studies Cantonese every day." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "佢" "每" "年" "都" "去" "美國" "一" "次" ] "佢每年都去美國一次。" "Every year he goes to America once." "w:佢每年都去美國一次。"
+  narrate [ "en:Build the sentence: Every year he goes to America once." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "坐 or 搭 + vehicle: 坐巴士 'go by bus', 搭船 'go by ship'. A doubled measure means 'every, without exception', with 都 before the verb: 日日都學. 每 does the same before a number: 每年都去一次."
+  narrate [ "en:Sit or take, plus a vehicle, means go by that vehicle." "en:A doubled measure word means every, with also before the verb: every day he studies." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "Ask how many hours a day they study Cantonese." "你每日學幾多個鐘頭廣東話呀？" "How many hours a day do you study Cantonese?" "w:你每日學幾多個鐘頭廣東話呀？"
+  narrate [ "en:Ask how many hours a day they study Cantonese." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "They say every day five or six hours." "日日都學五六個鐘頭。" "Every day I study five or six hours." "w:日日都學五六個鐘頭。"
+  narrate [ "en:They say every day five or six hours." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say it takes more than two hours by car." "坐車要兩個幾鐘頭。" "It takes more than two hours by car." "w:坐車要兩個幾鐘頭。"
+  narrate [ "en:Say it takes more than two hours by car." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say it's so slow by ship." "搭船好慢。" "It's so slow to go by ship." "w:搭船好慢。"
+  narrate [ "en:Say it's so slow by ship." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "火車" "w:火車"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

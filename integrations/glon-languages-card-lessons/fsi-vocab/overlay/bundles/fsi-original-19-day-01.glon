@@ -1,0 +1,71 @@
+lesson-title: "Have you had breakfast?"
+lesson-objective: "Greet someone in the morning, ask whether they have done something yet, and say you found a house."
+cards: reduce [
+  explain "FSI Lesson 19. On his way to work in the morning, a newcomer meets Mr Lee, a Hong Kong friend."
+  narrate [ "en:Lesson nineteen. On his way to work in the morning, a newcomer meets Mr Lee, a Hong Kong friend." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  introduce "早晨" "good morning" "w:cm-80" "word-cm-80"
+  narrate [ "en:New word." "yue:早晨" "en:It means good morning. Say it aloud." ]
+  recall "good morning" "早晨" "good morning" "word-cm-80"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "李" "先生" "早晨" ] "李先生，早晨。" "Good morning, Mr Lee." "w:李先生，早晨。"
+  narrate [ "en:Build the sentence: Good morning, Mr Lee." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "早餐" "breakfast" "w:早餐" "word-zou2-caan1"
+  narrate [ "en:New word." "yue:早餐" "en:It means breakfast. Say it aloud." ]
+  recall "breakfast" "早餐" "breakfast" "word-zou2-caan1"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "食" "咗" "早餐" "未" "呀" ] "食咗早餐未呀？" "Have you had breakfast yet?" "w:食咗早餐未呀？"
+  narrate [ "en:Build the sentence: Have you had breakfast yet?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "未" "呀" ] "未呀。" "Not yet." "w:未呀。"
+  narrate [ "en:Build the sentence: Not yet." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "整" "make; fix; repair" "w:整" "word-zing2"
+  narrate [ "en:New word." "yue:整" "en:It means make, or fix. Say it aloud." ]
+  recall "make; fix; repair" "整" "make; fix; repair" "word-zing2"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "唔" "夠" "時間" "喺" "屋企" "整" ] "唔夠時間喺屋企整。" "There wasn't enough time to fix it at home." "w:唔夠時間喺屋企整。"
+  narrate [ "en:Build the sentence: There wasn't enough time to fix it at home." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  recall "right; correct; first syllable of 'fits well'" "啱" "right; correct; first syllable of 'fits well'" "word-ngaam1"
+  narrate [ "en:From an earlier lesson. Say the Cantonese for this meaning, then reveal the answer." ]
+  introduce "一齊" "together" "w:一齊" "word-jat1-cai4"
+  narrate [ "en:New word." "yue:一齊" "en:It means together. Say it aloud." ]
+  recall "together" "一齊" "together" "word-jat1-cai4"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "啱" "嘞" "一齊" "啦" ] "啱嘞，一齊啦！" "Great! We can eat together!" "w:啱嘞，一齊啦！"
+  narrate [ "en:Build the sentence: Great! We can eat together!" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "好" "呀" ] "好呀。" "Fine." "nar-yue-db25319f50"
+  narrate [ "en:Build the sentence: Fine." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "耐" "long (time)" "w:耐" "w:耐"
+  narrate [ "en:New word." "en:It means long, of time. Say it aloud." ]
+  recall "long (time)" "耐" "long (time)" "w:耐"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "聽講" "你" "搵" "屋" "搵" "咗" "好" "耐" ] "聽講你搵屋，搵咗好耐。" "I hear you've been looking for a house for quite a while." "w:聽講你搵屋，搵咗好耐。"
+  narrate [ "en:Build the sentence: I hear you've been looking for a house for quite a while." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "搵到" "find (search and succeed)" "w:搵到" "w:搵到"
+  narrate [ "en:New word." "en:It means found: searched and succeeded. Say it aloud." ]
+  recall "find (search and succeed)" "搵到" "find (search and succeed)" "w:搵到"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "搵到" "未" "呀" ] "搵到未呀？" "Have you found one?" "w:搵到未呀？"
+  narrate [ "en:Build the sentence: Have you found one?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "先至" "only then; not until; finally" "w:先至" "w:先至"
+  narrate [ "en:New word." "en:It means only then, or finally. Say it aloud." ]
+  recall "only then; not until; finally" "先至" "only then; not until; finally" "w:先至"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "搵到" "嘞" "上個" "禮拜" "先至" "搵到" "啫" ] "搵到嘞。上個禮拜先至搵到啫。" "Yeah, we did. Last week we finally found one." "w:搵到嘞。上個禮拜先至搵到啫。"
+  narrate [ "en:Build the sentence: Yeah, we did. Last week we finally found one." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "食咗早餐未呀? asks 'have you … yet?': you expect it to happen. 未 alone answers 'not yet'. 搵到 'found' is search + attain: the effort succeeded. 先至 'only then' shows it took longer than expected."
+  narrate [ "en:Eaten breakfast, not yet? asks: have you done it yet? The answer not yet, means you still plan to." "en:Search and attain means found. Only then shows it took longer than expected." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "You are the newcomer. Greet Mr Lee and ask if he's had breakfast." "李先生，早晨。食咗早餐未呀？" "Good morning, Mr Lee. Have you had breakfast yet?" "w:李先生，早晨。食咗早餐未呀？"
+  narrate [ "en:You are the newcomer. Greet Mr Lee and ask if he's had breakfast." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As Mr Lee, say not yet: there wasn't time to fix it at home." "未呀。唔夠時間喺屋企整。" "Not yet. There wasn't enough time to fix it at home." "w:未呀。唔夠時間喺屋企整。"
+  narrate [ "en:As Mr Lee, say not yet: there wasn't time to fix it at home." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the newcomer, say great: let's eat together." "啱嘞，一齊啦！" "Great! We can eat together!" "w:啱嘞，一齊啦！"
+  narrate [ "en:As the newcomer, say great: let's eat together." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As Mr Lee, ask if he has found a house yet." "搵到屋未呀？" "Have you found a house yet?" "w:搵到屋未呀？"
+  narrate [ "en:As Mr Lee, ask if he has found a house yet." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the newcomer, say yes: last week you finally found one." "搵到嘞。上個禮拜先至搵到啫。" "Yeah, we did. Last week we finally found one." "w:搵到嘞。上個禮拜先至搵到啫。"
+  narrate [ "en:As the newcomer, say yes: last week you finally found one." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "早餐" "w:早餐"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

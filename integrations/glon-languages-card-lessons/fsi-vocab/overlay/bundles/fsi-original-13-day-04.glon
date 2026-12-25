@@ -1,0 +1,59 @@
+lesson-title: "May I turn here?"
+lesson-objective: "Ask whether something is allowed, say what isn't, and ask someone to do you a favour."
+cards: reduce [
+  explain "Is it allowed? Can you do me a favour?"
+  narrate [ "en:Is it allowed? Can you do me a favour?" ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  introduce "可" "may (first syllable of may, repeated in questions: may or may not?)" "w:可" "word-ho2"
+  narrate [ "en:New word." "yue:可" "en:In a question, may is said: may, not, may. Say it aloud." ]
+  recall "may (first syllable of may, repeated in questions: may or may not?)" "可" "may (first syllable of may, repeated in questions: may or may not?)" "word-ho2"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "可" "唔" "可以" "喺" "呢度" "停車" "呀" ] "可唔可以喺呢度停車呀？" "May I stop here?" "w:可唔可以喺呢度停車呀？"
+  narrate [ "en:Build the sentence: May I stop here?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "呢度" "唔" "可以" "轉右" ] "呢度唔可以轉右。" "It's not allowed to turn right here." "w:呢度唔可以轉右。"
+  narrate [ "en:Build the sentence: It's not allowed to turn right here." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "番轉頭" "turn around and go back" "w:番轉頭" "w:番轉頭"
+  narrate [ "en:New word." "en:It means turn around and go back. Say it aloud." ]
+  recall "turn around and go back" "番轉頭" "turn around and go back" "w:番轉頭"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "可以" "喺" "呢度" "番轉頭" ] "可以喺呢度番轉頭。" "You may turn around and go back here." "w:可以喺呢度番轉頭。"
+  narrate [ "en:Build the sentence: You may turn around and go back here." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "掉頭" "turn (a car) around" "w:掉頭" "w:掉頭"
+  narrate [ "en:New word." "en:It means turn a car around. Say it aloud." ]
+  recall "turn (a car) around" "掉頭" "turn (a car) around" "w:掉頭"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "呢度" "唔" "可以" "掉頭" ] "呢度唔可以掉頭。" "You can't turn around here." "w:呢度唔可以掉頭。"
+  narrate [ "en:Build the sentence: You can't turn around here." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "褪後" "back up; reverse (a car)" "w:褪後" "w:褪後"
+  narrate [ "en:New word." "en:It means back up, or reverse. Say it aloud." ]
+  recall "back up; reverse (a car)" "褪後" "back up; reverse (a car)" "w:褪後"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "褪後" "啦" "嗰度" "後便" "有" "個" "位" "泊車" ] "褪後啦，嗰度後便有個位泊車。" "Back up: behind us there's a place to park." "w:褪後啦，嗰度後便有個位泊車。"
+  narrate [ "en:Build the sentence: Back up: behind us there's a place to park." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "好" "唔" "好" "喺" "呢度" "轉右" "呀" ] "好唔好喺呢度轉右呀？" "Is it OK to turn right here?" "w:好唔好喺呢度轉右呀？"
+  narrate [ "en:Build the sentence: Is it OK to turn right here?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "借" "lend; borrow" "w:借" "w:借"
+  narrate [ "en:New word." "en:It means lend, or borrow. Say it aloud." ]
+  recall "lend; borrow" "借" "lend; borrow" "w:借"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "我" "可以" "借" "一" "百" "蚊" "畀" "你" ] "我可以借一百蚊畀你。" "I can lend you a hundred dollars." "w:我可以借一百蚊畀你。"
+  narrate [ "en:Build the sentence: I can lend you a hundred dollars." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "對唔住" "我" "唔" "可以" "嚟" "接" "你" "我" "有" "啲" "事" ] "對唔住，我唔可以嚟接你，我有啲事。" "I'm sorry, I can't come to get you; I have something to attend to." "w:對唔住，我唔可以嚟接你，我有啲事。"
+  narrate [ "en:Build the sentence: I'm sorry, I can't come to get you; I have something to attend to." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "過" "兩" "個" "車站" "就" "係" "嘞" ] "過兩個車站，就係嘞。" "Pass two bus stops, and there you are." "w:過兩個車站，就係嘞。"
+  narrate [ "en:Build the sentence: Pass two bus stops, and there you are." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "可以 has two meanings: 'be allowed to' (呢度唔可以泊車) and 'be willing and able to' (我可以借錢畀你). 番轉頭 is for when you have gone too far and want to go back the other way."
+  narrate [ "en:May has two meanings: be allowed to, and be willing and able to." "en:Turn around and go back: for when you have gone too far." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "Ask if you may park here." "可唔可以喺呢度泊車呀？" "May I park here?" "w:可唔可以喺呢度泊車呀？"
+  narrate [ "en:Ask if you may park here." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say it's not allowed to turn left here." "呢度唔可以轉左。" "You can't turn left here." "w:呢度唔可以轉左。"
+  narrate [ "en:Say it's not allowed to turn left here." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say: pass one street, and there you are." "過一條街，就係嘞。" "Pass one street, and there you are." "w:過一條街，就係嘞。"
+  narrate [ "en:Say: pass one street, and there you are." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask if he can lend you a hundred dollars." "你可唔可以借一百蚊畀我呀？" "Can you lend me a hundred dollars?" "w:你可唔可以借一百蚊畀我呀？"
+  narrate [ "en:Ask if he can lend you a hundred dollars." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "可以" "w:cm-68"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

@@ -1,0 +1,65 @@
+lesson-title: "Afraid of flying"
+lesson-objective: "Give a reason and its consequence, and say what happens if you wait."
+cards: reduce [
+  explain "Why did the family go by ship?"
+  narrate [ "en:Why did the family go by ship?" ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  introduce "船" "ship; boat" "w:船" "w:船"
+  narrate [ "en:New word." "en:It means a ship. Say it aloud." ]
+  recall "ship; boat" "船" "ship; boat" "w:船"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  recall "connect; (of a phone line) put through" "搭" "connect; (of a phone line) put through" "word-daap3"
+  narrate [ "en:From an earlier lesson. Say the Cantonese for this meaning, then reveal the answer." ]
+  introduce "搭船" "take a ship" "w:搭船" "word-daap3-syun4"
+  narrate [ "en:New word." "yue:搭船" "en:It means take a ship. Say it aloud." ]
+  recall "take a ship" "搭船" "take a ship" "word-daap3-syun4"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "趕唔切" "not have time; not make it in time" "w:趕唔切" "w:趕唔切"
+  narrate [ "en:New word." "en:It means not have time, not make it. Say it aloud." ]
+  recall "not have time; not make it in time" "趕唔切" "not have time; not make it in time" "w:趕唔切"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "如果" "等" "佢" "得閒" "嗰陣" "就" "趕唔切" "搭船" "嘅" "嘞" ] "如果等佢得閒嗰陣，就趕唔切搭船嘅嘞。" "If they waited until he was free, then there wouldn't be time to take a ship." "w:如果等佢得閒嗰陣，就趕唔切搭船嘅嘞。"
+  narrate [ "en:Build the sentence: If they waited until he was free, then there wouldn't be time to take a ship." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "飛機" "airplane" "w:飛機" "w:飛機"
+  narrate [ "en:New word." "en:It means an airplane. Say it aloud." ]
+  recall "airplane" "飛機" "airplane" "w:飛機"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "搭飛機" "take a plane; fly" "w:搭飛機" "word-daap3-fei1-gei1"
+  narrate [ "en:New word." "yue:搭飛機" "en:It means take a plane. Say it aloud." ]
+  recall "take a plane; fly" "搭飛機" "take a plane; fly" "word-daap3-fei1-gei1"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "怕" "be afraid of" "w:怕" "word-teacher-a1c13d4f4b82"
+  narrate [ "en:New word." "yue:怕" "en:It means be afraid of. Say it aloud." ]
+  recall "be afraid of" "怕" "be afraid of" "word-teacher-a1c13d4f4b82"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "因為" "because" "w:因為" "word-jan1-wai6"
+  narrate [ "en:New word." "yue:因為" "en:It means because. Say it aloud." ]
+  recall "because" "因為" "because" "word-jan1-wai6"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "所以" "so; therefore" "w:所以" "w:所以"
+  narrate [ "en:New word." "en:It means so, or therefore. Say it aloud." ]
+  recall "so; therefore" "所以" "so; therefore" "w:所以"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "而且" "furthermore; moreover" "w:而且" "w:而且"
+  narrate [ "en:New word." "en:It means furthermore. Say it aloud." ]
+  recall "furthermore; moreover" "而且" "furthermore; moreover" "w:而且"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "而且" "因為" "張" "太太" "好" "怕" "搭飛機" "嘅" "所以" "佢" "同" "啲" "細路哥" "搭船" "去" "先" ] "而且因為張太太好怕搭飛機嘅，所以佢同啲細路哥搭船去先。" "Furthermore, since Mrs Cheung is afraid of flying, she went first with the children by ship." "w:而且因為張太太好怕搭飛機嘅，所以佢同啲細路哥搭船去先。"
+  narrate [ "en:Build the sentence: Furthermore, since Mrs Cheung is afraid of flying, she went first with the children by ship." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "張" "先生" "下個" "禮拜" "三" "先至" "搭飛機" "去" ] "張先生下個禮拜三先至搭飛機去。" "Mr Cheung will go by plane next Wednesday." "w:張先生下個禮拜三先至搭飛機去。"
+  narrate [ "en:Build the sentence: Mr Cheung will go by plane next Wednesday." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "因為 'because' and 所以 'so' link two clauses, the reason first. You can use one or both. 先 at the end of a clause means 'first, ahead of others'."
+  narrate [ "en:Because, and so, link two clauses, the reason first. You can use one or both." "en:First, at the end of a clause, means ahead of the others." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "As Miss Lee, say if they waited until he was free, there wouldn't be time to take a ship." "如果等佢得閒嗰陣，就趕唔切搭船嘅嘞。" "If they waited until he was free, there wouldn't be time to take a ship." "w:如果等佢得閒嗰陣，就趕唔切搭船嘅嘞。"
+  narrate [ "en:As Miss Lee, say if they waited until he was free, there wouldn't be time to take a ship." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say Mrs Cheung is afraid of flying, so she went first with the children by ship." "因為張太太好怕搭飛機，所以佢同啲細路哥搭船去先。" "Because Mrs Cheung is afraid of flying, she went first with the children by ship." "w:因為張太太好怕搭飛機，所以佢同啲細路哥搭船去先。"
+  narrate [ "en:Say Mrs Cheung is afraid of flying, so she went first with the children by ship." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say Mr Cheung will fly next Wednesday." "張先生下個禮拜三先至搭飛機去。" "Mr Cheung will go by plane next Wednesday." "w:張先生下個禮拜三先至搭飛機去。"
+  narrate [ "en:Say Mr Cheung will fly next Wednesday." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say you work in Kowloon, so you wouldn't like to live in Hong Kong." "我喺九龍做事，所以我唔想喺香港住。" "I work in Kowloon, so I wouldn't like to live in Hong Kong." "w:我喺九龍做事，所以我唔想喺香港住。"
+  narrate [ "en:Say you work in Kowloon, so you wouldn't like to live in Hong Kong." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "飛機" "w:飛機"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

@@ -1,0 +1,75 @@
+lesson-title: "Where is the Mandarin Hotel?"
+lesson-objective: "Ask politely where a place is, point it out, and say you can't see it."
+cards: reduce [
+  explain "FSI Lesson 10. A tourist in Hong Kong asks a local the way."
+  narrate [ "en:Lesson ten. A tourist in Hong Kong asks a local the way." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  introduce "遊客" "tourist" "w:遊客" "w:遊客"
+  narrate [ "en:New word." "en:It means a tourist. Say it aloud." ]
+  recall "tourist" "遊客" "tourist" "w:遊客"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "邊度" "where?" "w:邊度" "word-bin1-dou6"
+  narrate [ "en:New word." "yue:邊度" "en:It means where. Say it aloud." ]
+  recall "where?" "邊度" "where?" "word-bin1-dou6"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "喺" "be at, be in (a place)" "w:喺" "word-hai2"
+  narrate [ "en:New word." "yue:喺" "en:It means to be at, or in, a place. Say it aloud." ]
+  recall "be at, be in (a place)" "喺" "be at, be in (a place)" "word-hai2"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "酒店" "hotel" "w:酒店" "word-zau2-dim3"
+  narrate [ "en:New word." "yue:酒店" "en:It means a hotel. Say it aloud." ]
+  recall "hotel" "酒店" "hotel" "word-zau2-dim3"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "文華酒店" "the Mandarin Hotel (Hong Kong)" "w:文華酒店" "w:文華酒店"
+  narrate [ "en:New word." "en:It is the name of a hotel in Hong Kong: the Mandarin Hotel. Say it aloud." ]
+  recall "the Mandarin Hotel (Hong Kong)" "文華酒店" "the Mandarin Hotel (Hong Kong)" "w:文華酒店"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "文華酒店" "喺" "邊度" "呀" ] "文華酒店喺邊度呀？" "Where is the Mandarin Hotel?" "w:文華酒店喺邊度呀？"
+  narrate [ "en:Build the sentence: Where is the Mandarin Hotel?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "請問" "may I ask…? excuse me, could you tell me…?" "w:請問" "w:請問"
+  narrate [ "en:New word." "en:It means: may I ask? Excuse me, could you tell me? Say it aloud." ]
+  recall "may I ask…? excuse me, could you tell me…?" "請問" "may I ask…? excuse me, could you tell me…?" "w:請問"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "請問" "文華酒店" "喺" "邊度" "呀" ] "請問，文華酒店喺邊度呀？" "Could you please tell me where the Mandarin Hotel is?" "w:請問，文華酒店喺邊度呀？"
+  narrate [ "en:Build the sentence: Could you please tell me where the Mandarin Hotel is?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "本地人" "a local; a native of the place" "w:本地人" "w:本地人"
+  narrate [ "en:New word." "en:It means a local person. Say it aloud." ]
+  recall "a local; a native of the place" "本地人" "a local; a native of the place" "w:本地人"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "嗰便" "over there; that side" "w:嗰便" "w:嗰便"
+  narrate [ "en:New word." "en:It means over there, on that side. Say it aloud." ]
+  recall "over there; that side" "嗰便" "over there; that side" "w:嗰便"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "呢" "there! (pointing something out)" "w:呢:ne1" "w:呢:ne1"
+  narrate [ "en:New meaning." "en:Said while pointing, it means: there! Say it aloud." ]
+  recall "there! (pointing something out)" "呢" "there! (pointing something out)" "w:呢:ne1"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "呢" "喺" "嗰便" ] "呢，喺嗰便。" "There! Over there." "w:呢，喺嗰便。"
+  narrate [ "en:Build the sentence: There! Over there." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "睇" "look; watch; read" "w:睇" "word-tai2"
+  narrate [ "en:New word." "yue:睇" "en:It means look, or watch, or read. Say it aloud." ]
+  recall "look; watch; read" "睇" "look; watch; read" "word-tai2"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "到" "verb suffix: manage to (after look: see)" "w:到:dou2" "w:到:dou2"
+  narrate [ "en:New word." "en:After look, it means you manage to: see. Say it aloud." ]
+  recall "verb suffix: manage to (after look: see)" "到" "verb suffix: manage to (after look: see)" "w:到:dou2"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "對唔住" "我" "睇" "唔" "到" ] "對唔住，我睇唔到。" "Excuse me, I don't see it." "w:對唔住，我睇唔到。"
+  narrate [ "en:Build the sentence: Excuse me, I don't see it." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "嗰便" "邊度" "呀" ] "嗰便邊度呀？" "Over there where?" "w:嗰便邊度呀？"
+  narrate [ "en:Build the sentence: Over there where?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "喺 'be at' needs a place after it: 喺邊度? 'where is it?' 睇 'look' + 到 'manage' = 睇到 'see'; 睇唔到 'look but can't see'."
+  narrate [ "en:Be at needs a place after it: be at where? Where is it?" "en:Look, plus the suffix for managing to, means see. With not in the middle: can't see." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "You are the tourist. Ask a local where the Mandarin Hotel is." "請問，文華酒店喺邊度呀？" "Could you please tell me where the Mandarin Hotel is?" "w:請問，文華酒店喺邊度呀？"
+  narrate [ "en:You are the tourist. Ask a local where the Mandarin Hotel is." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "You are the local. Point: there, over there." "呢，喺嗰便。" "There! Over there." "w:呢，喺嗰便。"
+  narrate [ "en:You are the local. Point: there, over there." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the tourist, say you don't see it, and ask: over there where?" "對唔住，我睇唔到。嗰便邊度呀？" "Excuse me, I don't see it. Over there where?" "w:對唔住，我睇唔到。嗰便邊度呀？"
+  narrate [ "en:As the tourist, say you don't see it, and ask: over there where?" "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "喺" "w:喺"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+  character "酒店" "w:酒店"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

@@ -1,0 +1,45 @@
+lesson-title: "An inch taller"
+lesson-objective: "Say by how much one thing exceeds another, say 'even more', and say 'the most'."
+cards: reduce [
+  explain "By how much."
+  narrate [ "en:By how much." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  introduce "吋" "inch" "w:吋" "w:吋"
+  narrate [ "en:New word." "en:It means an inch. Say it aloud." ]
+  recall "inch" "吋" "inch" "w:吋"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "佢" "高" "過" "我" "一" "吋" ] "佢高過我一吋。" "He is taller than I by one inch." "w:佢高過我一吋。"
+  narrate [ "en:Build the sentence: He is taller than I by one inch." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "佢" "高" "過" "我" "少少" ] "佢高過我少少。" "He is a little bit taller than I." "w:佢高過我少少。"
+  narrate [ "en:Build the sentence: He is a little bit taller than I." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "佢" "比" "我" "高" "一" "吋" ] "佢比我高一吋。" "He is taller than I by one inch." "w:佢比我高一吋。"
+  narrate [ "en:Build the sentence: He is taller than I by one inch." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "呢" "件" "靚" "好" "多" ] "呢件靚好多。" "This one is much prettier." "w:呢件靚好多。"
+  narrate [ "en:Build the sentence: This one is much prettier." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "呢" "件" "靚" "啲" ] "呢件靚啲。" "This one is a little prettier." "w:呢件靚啲。"
+  narrate [ "en:Build the sentence: This one is a little prettier." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "呢" "件" "重" "靚" "啲" "添" ] "呢件重靚啲添！" "This one is even prettier!" "w:呢件重靚啲添！"
+  narrate [ "en:Build the sentence: This one is even prettier!" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "佢" "高" "四" "吋" ] "佢高四吋。" "He is taller by four inches." "w:佢高四吋。"
+  narrate [ "en:Build the sentence: He is taller by four inches." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "呢" "個" "至" "大" ] "呢個至大。" "This one is the biggest." "w:呢個至大。"
+  narrate [ "en:Build the sentence: This one is the biggest." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "至" "大" "嗰" "個" "幾" "多" "錢" "呀" ] "至大嗰個幾多錢呀？" "How much does the biggest one cost?" "w:至大嗰個幾多錢呀？"
+  narrate [ "en:Build the sentence: How much does the biggest one cost?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "我" "要" "至" "平" "嗰" "件" ] "我要至平嗰件。" "I want the cheapest one." "w:我要至平嗰件。"
+  narrate [ "en:Build the sentence: I want the cheapest one." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "The amount of the difference comes last: 高過我一吋 'an inch taller than me'. With only one thing stated, the adjective alone compares: 呢件靚啲 'this one is prettier'. 重…啲添 'even more'."
+  narrate [ "en:The amount of the difference comes last: taller than me, one inch." "en:With one thing stated, the adjective and a little compares it: this one is prettier." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "Say these trousers are an inch longer than those." "呢條褲長過嗰條一吋。" "These trousers are an inch longer than these." "w:呢條褲長過嗰條一吋。"
+  narrate [ "en:Say these trousers are an inch longer than those." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say give me the shorter ones." "畀條短啲嘅我啦。" "Give me the shorter ones." "w:畀條短啲嘅我啦。"
+  narrate [ "en:Say give me the shorter ones." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say this shirt is a dollar cheaper." "呢件恤衫平一蚊。" "This shirt is one dollar cheaper." "w:呢件恤衫平一蚊。"
+  narrate [ "en:Say this shirt is a dollar cheaper." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say OK, give me the cheaper one." "好，畀件平啲嘅我啦。" "OK, give me the cheaper one." "w:好，畀件平啲嘅我啦。"
+  narrate [ "en:Say OK, give me the cheaper one." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "比" "w:比"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

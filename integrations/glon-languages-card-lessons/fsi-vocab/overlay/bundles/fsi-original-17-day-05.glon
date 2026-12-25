@@ -1,0 +1,43 @@
+lesson-title: "What date is it?"
+lesson-objective: "Say months and dates, and ask what date, month or year something happened."
+cards: reduce [
+  explain "Months and dates."
+  narrate [ "en:Months and dates." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  build [ "一" "月" ] "一月" "January" "w:一月"
+  narrate [ "en:Build the sentence: January." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "七" "月" ] "七月" "July" "w:七月"
+  narrate [ "en:Build the sentence: July." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "十" "二" "月" ] "十二月" "December" "w:十二月"
+  narrate [ "en:Build the sentence: December." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "禮拜" "二" "幾" "號" "呀" ] "禮拜二幾號呀？" "What day of the month is Tuesday?" "w:禮拜二幾號呀？"
+  narrate [ "en:Build the sentence: What day of the month is Tuesday?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "禮拜" "二" "四" "號" ] "禮拜二四號。" "Tuesday is the 4th." "w:禮拜二四號。"
+  narrate [ "en:Build the sentence: Tuesday is the 4th." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "我" "七" "月" "二" "號" "嚟" "嘅" ] "我七月二號嚟嘅。" "I came on July 2nd." "w:我七月二號嚟嘅。"
+  narrate [ "en:Build the sentence: I came on July 2nd." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  recall "which (before a measure word)" "邊" "which (before a measure word)" "word-bin1"
+  narrate [ "en:From an earlier lesson. Say the Cantonese for this meaning, then reveal the answer." ]
+  build [ "佢" "邊" "年" "出世" "㗎" ] "佢邊年出世㗎？" "What year was he born?" "w:佢邊年出世㗎？"
+  narrate [ "en:Build the sentence: What year was he born?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "佢" "一" "九" "四" "五" "年" "出世" ] "佢一九四五年出世。" "He was born in 1945." "w:佢一九四五年出世。"
+  narrate [ "en:Build the sentence: He was born in 1945." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "佢" "幾" "月" "返" "美國" "呀" ] "佢幾月返美國呀？" "What month is he returning to America?" "w:佢幾月返美國呀？"
+  narrate [ "en:Build the sentence: What month is he returning to America?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "佢" "邊" "日" "得閒" "呀" ] "佢邊日得閒呀？" "What day is he free?" "w:佢邊日得閒呀？"
+  narrate [ "en:Build the sentence: What day is he free?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "幾月? 'which month?', 幾號? 'which day of the month?', 禮拜幾? 'which day of the week?', 邊年? 'which year?' In a full year-month-day question, 邊 is used throughout: 邊年邊月邊日?"
+  narrate [ "en:Which month? Which day of the month? Which day of the week? Which year?" "en:In a full date question, which is used throughout: which year, which month, which day?" ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "Ask what day of the month Friday is." "禮拜五幾號呀？" "What day of the month is Friday?" "w:禮拜五幾號呀？"
+  narrate [ "en:Ask what day of the month Friday is." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say Friday is the 13th." "禮拜五十三號。" "Friday is the 13th." "w:禮拜五十三號。"
+  narrate [ "en:Say Friday is the 13th." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say you came on April 1st, 1963." "我一九六三年四月一號嚟嘅。" "I came on April 1st, 1963." "w:我一九六三年四月一號嚟嘅。"
+  narrate [ "en:Say you came on April 1st, 1963." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask what your birth date is." "你邊年邊月邊日出世㗎？" "What's your birth date?" "w:你邊年邊月邊日出世㗎？"
+  narrate [ "en:Ask what your birth date is." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "號" "w:號"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

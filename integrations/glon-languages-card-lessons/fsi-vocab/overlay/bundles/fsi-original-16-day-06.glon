@@ -1,0 +1,55 @@
+lesson-title: "Yes, I did!"
+lesson-objective: "Say what you did rather than what someone thought, contradict a wrong impression, and say how many."
+cards: reduce [
+  explain "Setting the record straight."
+  narrate [ "en:Setting the record straight." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  build [ "我" "琴日" "打牌" "嚟" "冇" "睇戲" ] "我琴日打牌嚟，冇睇戲。" "I played mahjong yesterday; I didn't see a movie." "w:我琴日打牌嚟，冇睇戲。"
+  narrate [ "en:Build the sentence: I played mahjong yesterday; I didn't see a movie." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "你" "琴日" "冇" "買" "恤衫" "啊" ] "你琴日冇買恤衫啊？" "You didn't buy a shirt yesterday, did you?" "w:你琴日冇買恤衫啊？"
+  narrate [ "en:Build the sentence: You didn't buy a shirt yesterday, did you?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "喇" "particle: there! (a fact, now settled)" "w:喇" "word-laa3"
+  narrate [ "en:New word." "yue:喇" "en:At the end it settles a fact: there! Say it aloud." ]
+  recall "particle: there! (a fact, now settled)" "喇" "particle: there! (a fact, now settled)" "word-laa3"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "有" "買" "咗" "喇" ] "有！買咗喇。" "Yes, I did buy one." "w:有！買咗喇。"
+  narrate [ "en:Build the sentence: Yes, I did buy one." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "買" "咗" "幾多" "件" "呀" ] "買咗幾多件呀？" "How many did you buy?" "w:買咗幾多件呀？"
+  narrate [ "en:Build the sentence: How many did you buy?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "買" "咗" "三" "件" ] "買咗三件。" "I bought three." "w:買咗三件。"
+  narrate [ "en:Build the sentence: I bought three." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "打波" "play ball" "w:打波" "w:打波"
+  narrate [ "en:New word." "en:It means play ball. Say it aloud." ]
+  recall "play ball" "打波" "play ball" "w:打波"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "佢" "琴日" "冇" "打波" "啊" ] "佢琴日冇打波啊？" "He didn't play ball yesterday, did he?" "w:佢琴日冇打波啊？"
+  narrate [ "en:Build the sentence: He didn't play ball yesterday, did he?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "有" "打" "嚟" ] "有，打嚟。" "Yes, he did play." "w:有，打嚟。"
+  narrate [ "en:Build the sentence: Yes, he did play." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "請客" "have a dinner party; treat guests" "w:請客" "w:請客"
+  narrate [ "en:New word." "en:It means have a dinner party. Say it aloud." ]
+  recall "have a dinner party; treat guests" "請客" "have a dinner party; treat guests" "w:請客"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "黃" "先生" "琴日" "冇" "請客" "啊" ] "黃先生琴日冇請客啊？" "Mr Wong didn't have a dinner party yesterday, did he?" "w:黃先生琴日冇請客啊？"
+  narrate [ "en:Build the sentence: Mr Wong didn't have a dinner party yesterday, did he?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "有" "請" "咗" "喇" ] "有！請咗喇。" "Yes, he did!" "w:有！請咗喇。"
+  narrate [ "en:Build the sentence: Yes, he did!" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "…嚟 in an answer stresses that this, and not what you thought, is what happened. To contradict 'you didn't…, did you?', say 有! and the verb with 咗: 有! 買咗喇 'yes I did!'"
+  narrate [ "en:This particle in an answer stresses: that is what I did, not what you thought." "en:To contradict: have! And the verb with the suffix for done: yes, I did!" ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "Say you went to the teahouse yesterday; you didn't see a movie." "我琴日去茶樓飲茶嚟，冇睇戲。" "I went to the teahouse yesterday; I didn't see a movie." "w:我琴日去茶樓飲茶嚟，冇睇戲。"
+  narrate [ "en:Say you went to the teahouse yesterday; you didn't see a movie." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "He says you didn't see the doctor, did you? Say yes, you did!" "有！睇咗喇。" "Yes, I did!" "w:有！睇咗喇。"
+  narrate [ "en:He says you didn't see the doctor, did you? Say yes, you did!" "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask how many apples he ate." "食咗幾多個呀？" "How many did you eat?" "w:食咗幾多個呀？"
+  narrate [ "en:Ask how many apples he ate." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say four." "食咗四個。" "I ate four." "w:食咗四個。"
+  narrate [ "en:Say four." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask if he went swimming yesterday." "你琴日有冇去游水呀？" "Did you go swimming yesterday?" "w:你琴日有冇去游水呀？"
+  narrate [ "en:Ask if he went swimming yesterday." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say yes, you did." "有，有去。" "Yes, I did." "w:有，有去。"
+  narrate [ "en:Say yes, you did." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "請" "w:請"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

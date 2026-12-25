@@ -1,0 +1,61 @@
+lesson-title: "Twenty to ninety-nine"
+lesson-objective: "Count from twenty to ninety-nine and price trousers and ties."
+cards: reduce [
+  explain "Numbers 20 to 99 multiply and add: 二十 'two tens' = 20, 三十五 'three tens five' = 35. In 21-29 people often say 廿 for 二十: 廿四 = 24."
+  narrate [ "en:Numbers from twenty to ninety nine. The tens multiply: two tens is twenty, three tens is thirty." "en:Then add the unit: three tens five is thirty five. From twenty one to twenty nine, people often use the short form of twenty." ]
+  recall "ten; 10" "十" "ten; 10" "word-cm-35"
+  narrate [ "en:From an earlier lesson. Say the Cantonese for this meaning, then reveal the answer." ]
+  build [ "二" "十" ] "二十" "20 (two tens)" "word-cm-38"
+  narrate [ "en:Build the number twenty: two tens." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "三" "十" "五" ] "三十五" "35" "word-saam1-sap6-ng5"
+  narrate [ "en:Build the number thirty five." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "四" "十" "八" ] "四十八" "48" "w:四十八"
+  narrate [ "en:Build the number forty eight." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "九" "十" "九" ] "九十九" "99" "word-gau2-sap6-gau2"
+  narrate [ "en:Build the number ninety nine." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "廿" "七" ] "廿七" "27 (short form)" "w:廿七"
+  narrate [ "en:Build twenty seven, with the short form of twenty." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "You will also hear shorter spoken forms of the tens, written the same way: 三十 said saa1 aa6, 四十 said sei3 aa6. FSI drills them (Drill 6); here they are for listening only."
+  narrate [ "en:In fast speech the tens are often shortened. They are written the same way, so learn the full forms first and listen out for the short ones." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  introduce "褲" "trousers" "w:褲" "w:褲"
+  narrate [ "en:New word." "en:It means trousers. Say it aloud." ]
+  recall "trousers" "褲" "trousers" "w:褲"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "條" "measure word for long, narrow things (trousers, ties, skirts)" "w:條" "w:條"
+  narrate [ "en:New word." "en:It is the measure word for long, narrow things, such as trousers, ties and skirts. Say it aloud." ]
+  recall "measure word for long, narrow things (trousers, ties, skirts)" "條" "measure word for long, narrow things (trousers, ties, skirts)" "w:條"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "呔" "tie (necktie)" "w:呔" "w:呔"
+  narrate [ "en:New word." "en:It means a tie, as in a necktie. Say it aloud." ]
+  recall "tie (necktie)" "呔" "tie (necktie)" "w:呔"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "雨褸" "raincoat" "w:雨褸" "w:雨褸"
+  narrate [ "en:New word." "en:It means a raincoat. Say it aloud." ]
+  recall "raincoat" "雨褸" "raincoat" "w:雨褸"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "買" "條" "褲" ] "買條褲。" "Buy a pair of trousers." "w:買條褲。"
+  narrate [ "en:Build the sentence: Buy a pair of trousers." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "買" "兩" "條" "褲" ] "買兩條褲。" "Buy two pairs of trousers." "w:買兩條褲。"
+  narrate [ "en:Build the sentence: Buy two pairs of trousers." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "呢" "條" "褲" "三" "十" "五" "蚊" ] "呢條褲三十五蚊。" "These trousers are $35." "w:呢條褲三十五蚊。"
+  narrate [ "en:Build the sentence: These trousers are $35." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "嗰" "條" "呔" "四" "十" "八" "蚊" ] "嗰條呔四十八蚊。" "That tie is $48." "w:嗰條呔四十八蚊。"
+  narrate [ "en:Build the sentence: That tie is $48." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "呢" "件" "雨褸" "九" "十" "九" "蚊" ] "呢件雨褸九十九蚊。" "This raincoat is $99." "w:呢件雨褸九十九蚊。"
+  narrate [ "en:Build the sentence: This raincoat is $99." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "Say that this pair of trousers is twenty seven dollars." "呢條褲廿七蚊。" "These trousers are $27." "w:呢條褲廿七蚊。"
+  narrate [ "en:Say that this pair of trousers is twenty seven dollars." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say that this tie is sixty five dollars." "呢條呔六十五蚊。" "This tie is $65." "w:呢條呔六十五蚊。"
+  narrate [ "en:Say that this tie is sixty five dollars." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say that that raincoat is fifty one dollars." "嗰件雨褸五十一蚊。" "That raincoat is $51." "w:嗰件雨褸五十一蚊。"
+  narrate [ "en:Say that that raincoat is fifty one dollars." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask how much this tie is." "呢條呔幾多錢呀？" "How much is this tie?" "w:呢條呔幾多錢呀？"
+  narrate [ "en:Ask how much this tie is." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "褲" "w:褲"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+  character "條" "w:條"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

@@ -1,0 +1,69 @@
+lesson-title: "Who are you calling?"
+lesson-objective: "Answer the telephone, ask who the caller wants, and ask someone to speak up."
+cards: reduce [
+  explain "FSI Lesson 9. Mr Cheung telephones Mrs Lee. The servant answers."
+  narrate [ "en:Lesson nine. Mr Cheung telephones Mrs Lee, and the servant answers." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  introduce "工人" "servant; domestic helper" "w:工人" "word-gung1-jan4"
+  narrate [ "en:New word." "yue:工人" "en:It means a servant, or a domestic helper. Say it aloud." ]
+  recall "servant; domestic helper" "工人" "servant; domestic helper" "word-gung1-jan4"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "喂" "hello (on the telephone)" "w:喂" "w:喂"
+  narrate [ "en:New word." "en:It means hello, on the telephone. Say it aloud." ]
+  recall "hello (on the telephone)" "喂" "hello (on the telephone)" "w:喂"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "搵" "look for; (on the phone) want to speak to" "w:搵" "word-wan2"
+  narrate [ "en:New word." "yue:搵" "en:It means look for. On the phone: want to speak to. Say it aloud." ]
+  recall "look for; (on the phone) want to speak to" "搵" "look for; (on the phone) want to speak to" "word-wan2"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "邊位" "who (polite)" "w:邊位" "w:邊位"
+  narrate [ "en:New word." "en:It means who, politely. Say it aloud." ]
+  recall "who (polite)" "邊位" "who (polite)" "w:邊位"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "喂" "搵" "邊位" "呀" ] "喂。搵邊位呀？" "Hello. Who are you calling?" "w:喂。搵邊位呀？"
+  narrate [ "en:Build the sentence: Hello. Who are you calling?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  recall "ask, tell (someone to do something); call" "叫" "ask, tell (someone to do something); call" "word-cm-111"
+  narrate [ "en:From an earlier lesson. Say the Cantonese for this meaning, then reveal the answer." ]
+  recall "listen; hear" "聽" "listen; hear" "word-teng1"
+  narrate [ "en:From an earlier lesson. Say the Cantonese for this meaning, then reveal the answer." ]
+  introduce "聽電話" "answer the phone; come to the phone" "w:聽電話" "word-teng1-din6-waa2"
+  narrate [ "en:New word." "yue:聽電話" "en:It means to come to the phone. Literally: listen to the telephone. Say it aloud." ]
+  recall "answer the phone; come to the phone" "聽電話" "answer the phone; come to the phone" "word-teng1-din6-waa2"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "唔該" "你" "叫" "李太" "聽電話" "啦" ] "唔該你叫李太聽電話啦。" "Please ask Mrs Lee to come to the phone." "w:唔該你叫李太聽電話啦。"
+  narrate [ "en:Build the sentence: Please ask Mrs Lee to come to the phone." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "話" "particle: did you say…? (asking someone to repeat)" "w:話:waa2" "w:話:waa2"
+  narrate [ "en:New word." "en:At the end of a question it means: did you say? Say it aloud." ]
+  recall "particle: did you say…? (asking someone to repeat)" "話" "particle: did you say…? (asking someone to repeat)" "w:話:waa2"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "搵" "邊位" "話" ] "搵邊位話？" "Who did you say you were looking for?" "w:搵邊位話？"
+  narrate [ "en:Build the sentence: Who did you say you were looking for?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "清楚" "clear; clearly" "w:清楚" "word-cing1-co2"
+  narrate [ "en:New word." "yue:清楚" "en:It means clear, or clearly. Say it aloud." ]
+  recall "clear; clearly" "清楚" "clear; clearly" "word-cing1-co2"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "我" "聽" "唔" "清楚" ] "我聽唔清楚。" "I didn't hear clearly." "w:我聽唔清楚。"
+  narrate [ "en:Build the sentence: I didn't hear clearly." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "大聲" "loud; loudly" "w:大聲" "w:大聲"
+  narrate [ "en:New word." "en:It means loud, or loudly. Say it aloud." ]
+  recall "loud; loudly" "大聲" "loud; loudly" "w:大聲"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "唔該" "大聲" "啲" "啦" ] "唔該大聲啲啦。" "Please speak louder." "w:唔該大聲啲啦。"
+  narrate [ "en:Build the sentence: Please speak louder." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "話? (waa2, rising) at the end asks the speaker to repeat: 搵邊位話? 'who did you say?' 聽唔清楚 'can't hear clearly'. 大聲啲 'a bit louder'."
+  narrate [ "en:This particle at the end asks someone to repeat: who did you say?" "en:Louder, with the measure word for a little: a bit louder, please." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "You are the servant. Answer the phone and ask who the caller wants." "喂。搵邊位呀？" "Hello. Who are you calling?" "w:喂。搵邊位呀？"
+  narrate [ "en:You are the servant. Answer the phone and ask who the caller wants." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "You are Mr Cheung. Ask for Mrs Lee to come to the phone." "唔該你叫李太聽電話啦。" "Please ask Mrs Lee to come to the phone." "w:唔該你叫李太聽電話啦。"
+  narrate [ "en:You are Mr Cheung. Ask for Mrs Lee to come to the phone." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the servant, ask who he said, and say you didn't hear clearly." "搵邊位話？我聽唔清楚。" "Who did you say? I didn't hear clearly." "w:搵邊位話？我聽唔清楚。"
+  narrate [ "en:As the servant, ask who he said, and say you didn't hear clearly." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask him to speak louder." "唔該大聲啲啦。" "Please speak louder." "w:唔該大聲啲啦。"
+  narrate [ "en:Ask him to speak louder." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "喂" "w:喂"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+  character "搵" "w:搵"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

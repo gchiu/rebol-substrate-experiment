@@ -1,0 +1,53 @@
+lesson-title: "Another towel"
+lesson-objective: "Ask for things in a hotel room and say something has just been done."
+cards: reduce [
+  explain "Asking for things."
+  narrate [ "en:Asking for things." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  introduce "毛巾" "towel" "w:毛巾" "w:毛巾"
+  narrate [ "en:New word." "en:It means a towel. Say it aloud." ]
+  recall "towel" "毛巾" "towel" "w:毛巾"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "番梘" "soap" "w:番梘" "w:番梘"
+  narrate [ "en:New word." "en:It means soap. Say it aloud." ]
+  recall "soap" "番梘" "soap" "w:番梘"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "舊" "measure word for a lump (of soap)" "w:舊" "w:舊"
+  narrate [ "en:New meaning." "en:It is also the measure word for a lump, like a bar of soap. Say it aloud." ]
+  recall "measure word for a lump (of soap)" "舊" "measure word for a lump (of soap)" "w:舊"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "唔該" "你" "拎" "多" "條" "毛巾" "同" "一" "舊" "番梘" "嚟" "啦" ] "唔該你拎多條毛巾同一舊番梘嚟啦。" "Would you please bring another towel and a bar of soap." "w:唔該你拎多條毛巾同一舊番梘嚟啦。"
+  narrate [ "en:Build the sentence: Would you please bring another towel and a bar of soap." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "掛" "hang" "w:掛" "word-gwaa3"
+  narrate [ "en:New word." "yue:掛" "en:It means hang. Say it aloud." ]
+  recall "hang" "掛" "hang" "word-gwaa3"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "你" "掛" "好" "啲" "衫" "未" "呀" ] "你掛好啲衫未呀？" "Have you hung up the clothes?" "w:你掛好啲衫未呀？"
+  narrate [ "en:Build the sentence: Have you hung up the clothes?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  recall "a moment; a while" "一陣" "a moment; a while" "w:一陣"
+  narrate [ "en:From an earlier lesson. Say the Cantonese for this meaning, then reveal the answer." ]
+  build [ "未" "一陣" "先" ] "未，一陣先。" "Not yet: in just a minute!" "w:未，一陣先。"
+  narrate [ "en:Build the sentence: Not yet: in just a minute!" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "廁所" "有" "冇" "紙" "呀" ] "廁所有冇紙呀？" "Is there any toilet paper in the toilet?" "w:廁所有冇紙呀？"
+  narrate [ "en:Build the sentence: Is there any toilet paper in the toilet?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "有" "我" "啱啱" "拎" "咗" "啲" "入去" ] "有，我啱啱拎咗啲入去。" "There is: I just brought some in." "w:有，我啱啱拎咗啲入去。"
+  narrate [ "en:Build the sentence: There is: I just brought some in." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "先生" "重" "有" "冇" "吩咐" "呀" ] "先生重有冇吩咐呀？" "Does the gentleman have any further instructions?" "w:先生重有冇吩咐呀？"
+  narrate [ "en:Build the sentence: Does the gentleman have any further instructions?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "多 before a measure means 'another, one more': 多條毛巾 'another towel'. 掛好 'hang up properly' uses 好 as the result. 一陣先 'in a moment'."
+  narrate [ "en:More, before a measure word, means another, one more." "en:Hang, well, means hung up properly. In a moment, first." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "Ask for another towel and a bar of soap." "唔該你拎多條毛巾同一舊番梘嚟啦。" "Would you please bring another towel and a bar of soap." "w:唔該你拎多條毛巾同一舊番梘嚟啦。"
+  narrate [ "en:Ask for another towel and a bar of soap." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask if they've hung up the clothes." "你掛好啲衫未呀？" "Have you hung up the clothes?" "w:你掛好啲衫未呀？"
+  narrate [ "en:Ask if they've hung up the clothes." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "They say not yet: in just a minute." "未，一陣先。" "Not yet: in just a minute!" "w:未，一陣先。"
+  narrate [ "en:They say not yet: in just a minute." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask if they can get it fixed by tomorrow." "聽日整唔整得好呀？" "Can you get it fixed by tomorrow?" "w:聽日整唔整得好呀？"
+  narrate [ "en:Ask if they can get it fixed by tomorrow." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "They say not by tomorrow: it'll be the day after." "聽日整唔好，要後日先至得。" "Can't get it fixed by tomorrow: it'll be the day after tomorrow." "w:聽日整唔好，要後日先至得。"
+  narrate [ "en:They say not by tomorrow: it'll be the day after." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "毛巾" "w:毛巾"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

@@ -1,0 +1,57 @@
+lesson-title: "A bit bigger, please"
+lesson-objective: "Ask for a bigger one, apologise that something is sold out, and suggest another colour."
+cards: reduce [
+  explain "The customer wants bigger socks."
+  narrate [ "en:The customer wants bigger socks." ]
+  recall "a little; comparative marker" "啲" "a little; comparative marker" "word-di1"
+  narrate [ "en:From an earlier lesson. Say the Cantonese for this meaning, then reveal the answer." ]
+  build [ "大" "啲" ] "大啲" "a little bigger" "w:大啲"
+  narrate [ "en:Build the sentence: a little bigger." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "嘅" "the … one(s): after an adjective or price, standing for the noun" "w:嘅" "word-ge3"
+  narrate [ "en:New word." "yue:嘅" "en:After an adjective it makes a noun: the big one, or the bigger ones. Say it aloud." ]
+  recall "the … one(s): after an adjective or price, standing for the noun" "嘅" "the … one(s): after an adjective or price, standing for the noun" "word-ge3"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "大" "啲" "嘅" ] "大啲嘅" "a bigger one; bigger ones" "w:大啲嘅"
+  narrate [ "en:Build the sentence: a bigger one; bigger ones." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "有" "冇" "大" "啲" "嘅" "呢" ] "有冇大啲嘅呢？" "Do you have any bigger ones, then?" "w:有冇大啲嘅呢？"
+  narrate [ "en:Build the sentence: Do you have any bigger ones, then?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "啲 after an adjective means 'a little', or '-er': 大啲 'a bit bigger'. 嘅 turns it into a noun: 大啲嘅 'bigger one(s)'. 呢 at the end: 'then?', continuing the topic."
+  narrate [ "en:After an adjective, this measure word means a little, or bigger. The next particle makes it a noun: bigger ones." "en:The particle at the end means: then?" ]
+  introduce "晒" "completely; all (after a verb)" "w:cm-145" "word-cm-145"
+  narrate [ "en:New word." "yue:晒" "en:After a verb it means completely: all of it. Say it aloud." ]
+  recall "completely; all (after a verb)" "晒" "completely; all (after a verb)" "word-cm-145"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "賣" "晒" "嘞" ] "賣晒嘞。" "All sold out." "w:賣晒嘞。"
+  narrate [ "en:Build the sentence: All sold out." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  recall "sorry; excuse me" "對唔住" "sorry; excuse me" "word-deoi3-m4-zyu6"
+  narrate [ "en:From an earlier lesson. Say the Cantonese for this meaning, then reveal the answer." ]
+  build [ "對唔住" "大" "啲" "嘅" "都" "賣" "晒" "嘞" ] "對唔住，大啲嘅都賣晒嘞。" "I'm sorry, the larger ones are all sold out." "w:對唔住，大啲嘅都賣晒嘞。"
+  narrate [ "en:Build the sentence: I'm sorry, the larger ones are all sold out." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "黑色" "black (colour)" "w:黑色" "w:黑色"
+  narrate [ "en:New word." "en:It means black, the colour. Say it aloud." ]
+  recall "black (colour)" "黑色" "black (colour)" "w:黑色"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "好唔好" "is that all right? OK?" "w:好唔好" "word-hou2-m4-hou2"
+  narrate [ "en:New word." "yue:好唔好" "en:It means: is that all right? OK? Say it aloud." ]
+  recall "is that all right? OK?" "好唔好" "is that all right? OK?" "word-hou2-m4-hou2"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "黑色" "好唔好" "呀" ] "黑色，好唔好呀？" "Would black be all right?" "w:黑色，好唔好呀？"
+  narrate [ "en:Build the sentence: Would black be all right?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "黑色" "都" "好" "靚" "㗎" ] "黑色都好靚㗎。" "The black are very pretty too." "w:黑色都好靚㗎。"
+  narrate [ "en:Build the sentence: The black are very pretty too." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "好" "呃" ] "好呃。" "All right." "w:好呃。"
+  narrate [ "en:Build the sentence: All right." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "As the customer, ask if they have any bigger ones." "有冇大啲嘅呢？" "Do you have any bigger ones, then?" "w:有冇大啲嘅呢？"
+  narrate [ "en:As the customer, ask if they have any bigger ones." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the clerk, apologise: the bigger ones are all sold out." "對唔住，大啲嘅都賣晒嘞。" "I'm sorry, the larger ones are all sold out." "w:對唔住，大啲嘅都賣晒嘞。"
+  narrate [ "en:As the clerk, apologise: the bigger ones are all sold out." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask if black would be all right." "黑色，好唔好呀？" "Would black be all right?" "w:黑色，好唔好呀？"
+  narrate [ "en:Ask if black would be all right." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say the black ones are very pretty too." "黑色都好靚㗎。" "The black are very pretty too." "w:黑色都好靚㗎。"
+  narrate [ "en:Say the black ones are very pretty too." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the customer, agree." "好呃。" "All right." "w:好呃。"
+  narrate [ "en:As the customer, agree." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "黑色" "w:黑色"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

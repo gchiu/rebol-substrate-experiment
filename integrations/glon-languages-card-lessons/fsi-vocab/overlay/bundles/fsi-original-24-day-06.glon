@@ -1,0 +1,51 @@
+lesson-title: "Will it rain today?"
+lesson-objective: "Say what is likely, give friendly advice, and say something has happened to you."
+cards: reduce [
+  explain "Predictions."
+  narrate [ "en:Predictions." ]
+  build [ "今日" "會" "落雨" "嘅" ] "今日會落雨嘅。" "It's going to rain today." "w:今日會落雨嘅。"
+  narrate [ "en:Build the sentence: It's going to rain today." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "今日" "唔" "會" "落雨" "嘅" ] "今日唔會落雨嘅。" "It's not going to rain today." "w:今日唔會落雨嘅。"
+  narrate [ "en:Build the sentence: It's not going to rain today." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "今日" "會" "唔" "會" "落雨" "呀" ] "今日會唔會落雨呀？" "Is it going to rain today?" "w:今日會唔會落雨呀？"
+  narrate [ "en:Build the sentence: Is it going to rain today?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "估" "guess; suppose" "w:估" "w:估"
+  narrate [ "en:New word." "en:It means guess, or suppose. Say it aloud." ]
+  recall "guess; suppose" "估" "guess; suppose" "w:估"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "你" "估" "今日" "會" "唔" "會" "凍" "呀" ] "你估今日會唔會凍呀？" "Do you suppose it's going to be cold today?" "w:你估今日會唔會凍呀？"
+  narrate [ "en:Build the sentence: Do you suppose it's going to be cold today?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "今日" "會" "凍" "過" "琴日" ] "今日會凍過琴日。" "It's likely to be colder today than yesterday." "w:今日會凍過琴日。"
+  narrate [ "en:Build the sentence: It's likely to be colder today than yesterday." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "哎吔" "aiya! (dismay)" "w:哎吔" "w:哎吔"
+  narrate [ "en:New word." "en:It means: aiya! A cry of dismay. Say it aloud." ]
+  recall "aiya! (dismay)" "哎吔" "aiya! (dismay)" "w:哎吔"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "哎吔" "天氣" "凍" "咗" ] "哎吔！天氣凍咗。" "Aiya! The weather has gotten cold!" "w:哎吔！天氣凍咗。"
+  narrate [ "en:Build the sentence: Aiya! The weather has gotten cold!" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "好彩" "我" "帶" "咗" "件" "冷衫" "嚟" ] "好彩我帶咗件冷衫嚟。" "Fortunately I brought a sweater." "w:好彩我帶咗件冷衫嚟。"
+  narrate [ "en:Build the sentence: Fortunately I brought a sweater." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  recall "watch" "錶" "watch" "w:錶"
+  narrate [ "en:From an earlier lesson. Say the Cantonese for this meaning, then reveal the answer." ]
+  build [ "我" "嘅" "錶" "唔見" "咗" ] "我嘅錶唔見咗。" "My watch has vanished!" "w:我嘅錶唔見咗。"
+  narrate [ "en:Build the sentence: My watch has vanished!" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "戴" "wear (a watch, glasses, a hat)" "w:戴" "w:戴"
+  narrate [ "en:New word." "en:It means wear, of a watch or glasses. Say it aloud." ]
+  recall "wear (a watch, glasses, a hat)" "戴" "wear (a watch, glasses, a hat)" "w:戴"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "對唔住" "我" "今日" "冇" "戴" "錶" ] "對唔住，我今日冇戴錶。" "I'm sorry, I didn't wear a watch today." "w:對唔住，我今日冇戴錶。"
+  narrate [ "en:Build the sentence: I'm sorry, I didn't wear a watch today." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "會 'likely to' takes 唔 for the negative and 會唔會? for the question. 好彩 'luckily' starts a sentence."
+  narrate [ "en:Likely to takes not for the negative, and likely not likely, for the question." "en:Luckily starts a sentence." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "Ask if they think it'll rain today." "你估今日會唔會落雨呀？" "Do you think it'll rain today?" "w:你估今日會唔會落雨呀？"
+  narrate [ "en:Ask if they think it'll rain today." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "They say it's not likely." "唔會嘅。" "It's not likely to rain." "w:唔會嘅。"
+  narrate [ "en:They say it's not likely." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask if they could tell you what time it is now." "唔該你話我知而家幾點鐘呀？" "Could you please tell me what time it is now?" "w:唔該你話我知而家幾點鐘呀？"
+  narrate [ "en:Ask if they could tell you what time it is now." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "They say sorry, they didn't wear a watch today." "對唔住，我今日冇戴錶。" "I'm sorry, I didn't wear a watch today." "w:對唔住，我今日冇戴錶。"
+  narrate [ "en:They say sorry, they didn't wear a watch today." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "會" "w:會"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

@@ -1,0 +1,51 @@
+lesson-title: "Stop at Wing On"
+lesson-objective: "Say where to stop, ask what something is called, and ask how to say a word in English."
+cards: reduce [
+  explain "Where to stop, and what things are called."
+  narrate [ "en:Where to stop, and what things are called." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  introduce "永安公司" "Wing On (a Hong Kong department store)" "w:永安公司" "w:永安公司"
+  narrate [ "en:New word." "en:It is Wing On, a department store in Hong Kong. Say it aloud." ]
+  recall "Wing On (a Hong Kong department store)" "永安公司" "Wing On (a Hong Kong department store)" "w:永安公司"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "唔該" "你" "喺" "永安公司" "停車" "啦" ] "唔該你喺永安公司停車啦。" "Please stop the car at Wing On." "w:唔該你喺永安公司停車啦。"
+  narrate [ "en:Build the sentence: Please stop the car at Wing On." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "唔該" "你" "喺" "永安公司" "過啲" "停車" "啦" ] "唔該你喺永安公司過啲停車啦。" "Please stop a little beyond Wing On." "w:唔該你喺永安公司過啲停車啦。"
+  narrate [ "en:Build the sentence: Please stop a little beyond Wing On." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "停" "喺" "邊度" "呀" ] "停喺邊度呀？" "Where should I stop?" "w:停喺邊度呀？"
+  narrate [ "en:Build the sentence: Where should I stop?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "停" "喺" "天星碼頭" "啦" ] "停喺天星碼頭啦。" "Stop at the Star Ferry." "w:停喺天星碼頭啦。"
+  narrate [ "en:Build the sentence: Stop at the Star Ferry." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "嗰" "間" "公司" "叫做" "咩名" "呀" ] "嗰間公司叫做咩名呀？" "What's the name of that department store?" "w:嗰間公司叫做咩名呀？"
+  narrate [ "en:Build the sentence: What's the name of that department store?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "叫做" "永安公司" ] "叫做永安公司。" "It's called the Wing On Company." "w:叫做永安公司。"
+  narrate [ "en:Build the sentence: It's called the Wing On Company." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "對唔住" "我" "唔知" "叫做" "咩名" ] "對唔住，我唔知叫做咩名。" "Excuse me, I don't know what it's called." "w:對唔住，我唔知叫做咩名。"
+  narrate [ "en:Build the sentence: Excuse me, I don't know what it's called." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  recall "English (language)" "英文" "English (language)" "word-jing1-man2"
+  narrate [ "en:From an earlier lesson. Say the Cantonese for this meaning, then reveal the answer." ]
+  build [ "鞋" "英文" "叫做" "咩嘢" "呀" ] "鞋，英文叫做咩嘢呀？" "How do you say 'shoes' in English?" "w:鞋，英文叫做咩嘢呀？"
+  narrate [ "en:Build the sentence: How do you say 'shoes' in English?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "右手便" "right-hand side; on the right" "w:右手便" "w:右手便"
+  narrate [ "en:New word." "en:It means the right hand side. Say it aloud." ]
+  recall "right-hand side; on the right" "右手便" "right-hand side; on the right" "w:右手便"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "唔該" "你" "轉" "入" "右手便" "啦" ] "唔該你轉入右手便啦。" "Please turn in on the right hand side." "w:唔該你轉入右手便啦。"
+  narrate [ "en:Build the sentence: Please turn in on the right hand side." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "永安公司" "過啲" "轉左" "唔" "係" "轉右" ] "永安公司過啲轉左，唔係轉右。" "Turn left a little beyond Wing On, not right." "w:永安公司過啲轉左，唔係轉右。"
+  narrate [ "en:Build the sentence: Turn left a little beyond Wing On, not right." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "佢" "喺" "隔籬" "嗰" "間" ] "佢喺隔籬嗰間。" "He's in the one next door." "w:佢喺隔籬嗰間。"
+  narrate [ "en:Build the sentence: He's in the one next door." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "Ask what the teahouse next door is called." "隔籬間茶樓叫做咩名呀？" "What's the name of the teahouse next door?" "w:隔籬間茶樓叫做咩名呀？"
+  narrate [ "en:Ask what the teahouse next door is called." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask how you say 'apple' in English." "蘋果，英文叫做咩嘢呀？" "How do you say 'apple' in English?" "w:蘋果，英文叫做咩嘢呀？"
+  narrate [ "en:Ask how you say 'apple' in English." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Tell the driver to stop at the Mandarin Hotel." "停喺文華酒店啦。" "Stop at the Mandarin Hotel." "w:停喺文華酒店啦。"
+  narrate [ "en:Tell the driver to stop at the Mandarin Hotel." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask if there's a place to park in front." "前便有冇位泊車呀？" "Is there a place to park in front?" "w:前便有冇位泊車呀？"
+  narrate [ "en:Ask if there's a place to park in front." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "英文" "w:英文"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

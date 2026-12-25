@@ -1,0 +1,43 @@
+lesson-title: "Where are you going?"
+lesson-objective: "Greet a friend by asking where she's going, and say where you're going and why."
+cards: reduce [
+  explain "FSI Lesson 12. Two friends meet at the bus stop."
+  narrate [ "en:Lesson twelve. Two friends meet at the bus stop." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  recall "go" "去" "go" "word-heoi3"
+  narrate [ "en:From an earlier lesson. Say the Cantonese for this meaning, then reveal the answer." ]
+  build [ "呀" "黃" "太太" "去" "邊度" "呀" ] "呀，黃太太，去邊度呀？" "Ah, Mrs Wong, where are you going?" "w:呀，黃太太，去邊度呀？"
+  narrate [ "en:Build the sentence: Ah, Mrs Wong, where are you going?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "我" "去" "銀行" "攞" "錢" "你" "呢" ] "我去銀行攞錢。你呢？" "I'm going to the bank to get some money. And you?" "w:我去銀行攞錢。你呢？"
+  narrate [ "en:Build the sentence: I'm going to the bank to get some money. And you?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "學校" "school" "w:學校" "word-hok6-haau6"
+  narrate [ "en:New word." "yue:學校" "en:It means a school. Say it aloud." ]
+  recall "school" "學校" "school" "word-hok6-haau6"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "我" "去" "學校" ] "我去學校。" "I'm going to school." "w:我去學校。"
+  narrate [ "en:Build the sentence: I'm going to school." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "去" "嗰度" "有" "咩嘢" "事" "呀" ] "去嗰度有咩嘢事呀？" "What is it you're going there for?" "w:去嗰度有咩嘢事呀？"
+  narrate [ "en:Build the sentence: What is it you're going there for?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "A Cantonese sentence can string verbs together: 去銀行攞錢 'go to the bank, get money'. 去邊度呀? 'where are you going?' is an everyday greeting, not nosiness: you can just answer 出街 'going out'."
+  narrate [ "en:Cantonese strings verbs together: go to the bank, get money." "en:Where are you going is an everyday greeting. You can simply answer: going out." ]
+  build [ "返工" "呀" ] "返工呀？" "Going to work?" "w:返工呀？"
+  narrate [ "en:Build the sentence: Going to work?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "食" "咗" "飯" "未" "呀" ] "食咗飯未呀？" "Have you eaten yet?" "w:食咗飯未呀？"
+  narrate [ "en:Build the sentence: Have you eaten yet?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "未" "呀" "你" "呢" ] "未呀，你呢？" "Not yet, and you?" "w:未呀，你呢？"
+  narrate [ "en:Build the sentence: Not yet, and you?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "You are Mrs Chan. Greet Mrs Wong: where is she going?" "呀，黃太太，去邊度呀？" "Ah, Mrs Wong, where are you going?" "w:呀，黃太太，去邊度呀？"
+  narrate [ "en:You are Mrs Chan. Greet Mrs Wong: where is she going?" "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "You are Mrs Wong. Say you're going to the bank to get money, and ask her." "我去銀行攞錢。你呢？" "I'm going to the bank to get some money. And you?" "w:我去銀行攞錢。你呢？"
+  narrate [ "en:You are Mrs Wong. Say you're going to the bank to get money, and ask her." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As Mrs Chan, say you're going to the school." "我去學校。" "I'm going to school." "w:我去學校。"
+  narrate [ "en:As Mrs Chan, say you're going to the school." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As Mrs Wong, ask what she's going there for." "去嗰度有咩嘢事呀？" "What is it you're going there for?" "w:去嗰度有咩嘢事呀？"
+  narrate [ "en:As Mrs Wong, ask what she's going there for." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "去" "w:去"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+  character "學校" "w:學校"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

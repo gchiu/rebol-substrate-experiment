@@ -1,0 +1,59 @@
+lesson-title: "Rooms of the house"
+lesson-objective: "Name the rooms of a house, and say where things are or should go."
+cards: reduce [
+  explain "Around the house."
+  narrate [ "en:Around the house." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  introduce "房" "room" "w:房" "word-fong2"
+  narrate [ "en:New word." "yue:房" "en:It means a room. Say it aloud." ]
+  recall "room" "房" "room" "word-fong2"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "廚房" "kitchen" "w:廚房" "word-ceoi4-fong2"
+  narrate [ "en:New word." "yue:廚房" "en:It means the kitchen. Say it aloud." ]
+  recall "kitchen" "廚房" "kitchen" "word-ceoi4-fong2"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "書房" "study (room)" "w:書房" "w:書房"
+  narrate [ "en:New word." "en:It means a study. Say it aloud." ]
+  recall "study (room)" "書房" "study (room)" "w:書房"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "床" "bed" "w:床" "w:床"
+  narrate [ "en:New word." "en:It means a bed. Say it aloud." ]
+  recall "bed" "床" "bed" "w:床"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "啲" "衫" "擺" "喺" "邊度" "呀" ] "啲衫擺喺邊度呀？" "Where shall I put the clothes?" "w:啲衫擺喺邊度呀？"
+  narrate [ "en:Build the sentence: Where shall I put the clothes?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "擺" "喺" "張" "床" "度" "啦" ] "擺喺張床度啦。" "Put them on the bed." "w:擺喺張床度啦。"
+  narrate [ "en:Build the sentence: Put them on the bed." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "細佬" "喺" "邊度" "呀" ] "細佬喺邊度呀？" "Where's Younger Brother?" "w:細佬喺邊度呀？"
+  narrate [ "en:Build the sentence: Where's Younger Brother?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "佢" "喺" "客廳" "睇" "報紙" ] "佢喺客廳睇報紙。" "He's in the living room reading the paper." "w:佢喺客廳睇報紙。"
+  narrate [ "en:Build the sentence: He's in the living room reading the paper." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "你" "擺" "咗" "個" "托盤" "喺" "邊度" "呀" ] "你擺咗個托盤喺邊度呀？" "Where did you put the tray?" "w:你擺咗個托盤喺邊度呀？"
+  narrate [ "en:Build the sentence: Where did you put the tray?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "我" "擺" "咗" "喺" "廚房" ] "我擺咗喺廚房。" "I put it in the kitchen." "w:我擺咗喺廚房。"
+  narrate [ "en:Build the sentence: I put it in the kitchen." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "閂門" "close the door" "w:閂門" "word-saan1-mun4"
+  narrate [ "en:New word." "yue:閂門" "en:It means close the door. Say it aloud." ]
+  recall "close the door" "閂門" "close the door" "word-saan1-mun4"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "唔該" "你" "閂門" "啦" ] "唔該你閂門啦。" "Please close the door." "w:唔該你閂門啦。"
+  narrate [ "en:Build the sentence: Please close the door." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "A place word + 度 makes 'on the bed', 'on the table': 張床度, 張枱度."
+  narrate [ "en:A place, and this word for place, makes: on the bed, on the table." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "Ask where you should put the clothes." "啲衫擺喺邊度呀？" "Where shall I put the clothes?" "w:啲衫擺喺邊度呀？"
+  narrate [ "en:Ask where you should put the clothes." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "They say put them on the bed." "擺喺張床度啦。" "Put them on the bed." "w:擺喺張床度啦。"
+  narrate [ "en:They say put them on the bed." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  introduce "份" "measure word for a newspaper or document" "w:份" "w:份"
+  narrate [ "en:New word." "en:It is the measure word for a newspaper. Say it aloud." ]
+  recall "measure word for a newspaper or document" "份" "measure word for a newspaper or document" "w:份"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  recall "Say you left the newspaper on the veranda." "我擺咗份報紙喺騎樓。" "I left the newspaper on the veranda." "w:我擺咗份報紙喺騎樓。"
+  narrate [ "en:Say you left the newspaper on the veranda." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "They say they'll go get it for you." "我去同你拎啦。" "I'll go get it for you." "w:我去同你拎啦。"
+  narrate [ "en:They say they'll go get it for you." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "房" "w:房"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

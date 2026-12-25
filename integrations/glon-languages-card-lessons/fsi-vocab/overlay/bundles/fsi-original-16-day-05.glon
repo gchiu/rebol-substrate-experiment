@@ -1,0 +1,51 @@
+lesson-title: "Did he, or will he?"
+lesson-objective: "Make past and non-past negatives and questions correctly."
+cards: reduce [
+  explain "Past and non-past. Most verbs keep the same form, but the negative and the question change."
+  narrate [ "en:Past and not past. Most verbs keep the same form, but the negative and the question change." ]
+  build [ "佢" "琴日" "食" "西餐" ] "佢琴日食西餐。" "He ate Western food yesterday." "w:佢琴日食西餐。"
+  narrate [ "en:Build the sentence: He ate Western food yesterday." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "佢" "聽日" "食" "西餐" ] "佢聽日食西餐。" "He is going to eat Western food tomorrow." "w:佢聽日食西餐。"
+  narrate [ "en:Build the sentence: He is going to eat Western food tomorrow." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "佢" "琴日" "冇" "食" "西餐" ] "佢琴日冇食西餐。" "He didn't eat Western food yesterday." "w:佢琴日冇食西餐。"
+  narrate [ "en:Build the sentence: He didn't eat Western food yesterday." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "佢" "聽日" "唔" "食" "西餐" ] "佢聽日唔食西餐。" "He's not going to eat Western food tomorrow." "w:佢聽日唔食西餐。"
+  narrate [ "en:Build the sentence: He's not going to eat Western food tomorrow." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "佢" "琴日" "有" "冇" "食" "西餐" "呀" ] "佢琴日有冇食西餐呀？" "Did he eat Western food yesterday?" "w:佢琴日有冇食西餐呀？"
+  narrate [ "en:Build the sentence: Did he eat Western food yesterday?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "佢" "聽日" "食" "唔" "食" "西餐" "呀" ] "佢聽日食唔食西餐呀？" "Is he going to eat Western food tomorrow?" "w:佢聽日食唔食西餐呀？"
+  narrate [ "en:Build the sentence: Is he going to eat Western food tomorrow?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "Past: 冇 + verb 'didn't', 有冇 + verb? 'did…?'. Non-past: 唔 + verb 'doesn't, won't', verb 唔 verb? 'does…? will…?'"
+  narrate [ "en:In the past: not have, plus a verb, means didn't. Have or not have, plus a verb, asks: did you?" "en:Not in the past: not, plus a verb. And the verb, not, verb, asks: will you?" ]
+  introduce "有事" "have something to do; be busy" "w:有事" "w:有事"
+  narrate [ "en:New word." "en:It means have something to do. Say it aloud." ]
+  recall "have something to do; be busy" "有事" "have something to do; be busy" "w:有事"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "我" "琴日" "有事" ] "我琴日有事。" "I had some business to do yesterday." "w:我琴日有事。"
+  narrate [ "en:Build the sentence: I had some business to do yesterday." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "你" "聽日" "有" "冇" "事" "呀" ] "你聽日有冇事呀？" "Do you have any business to do tomorrow?" "w:你聽日有冇事呀？"
+  narrate [ "en:Build the sentence: Do you have any business to do tomorrow?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "佢" "琴日" "冇" "打麻雀" ] "佢琴日冇打麻雀。" "He didn't play mahjong yesterday." "w:佢琴日冇打麻雀。"
+  narrate [ "en:Build the sentence: He didn't play mahjong yesterday." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "麻雀" "mahjong" "w:麻雀" "w:麻雀"
+  narrate [ "en:New word." "en:It means mahjong. Say it aloud." ]
+  recall "mahjong" "麻雀" "mahjong" "w:麻雀"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "佢" "聽日" "打" "唔" "打" "麻雀" "呀" ] "佢聽日打唔打麻雀呀？" "Is he going to play mahjong tomorrow?" "w:佢聽日打唔打麻雀呀？"
+  narrate [ "en:Build the sentence: Is he going to play mahjong tomorrow?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "你" "琴日" "有" "冇" "去" "睇戲" "呀" ] "你琴日有冇去睇戲呀？" "Did you go to the movies yesterday?" "w:你琴日有冇去睇戲呀？"
+  narrate [ "en:Build the sentence: Did you go to the movies yesterday?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "Say he didn't come back yesterday." "佢琴日冇返嚟。" "He didn't come back yesterday." "w:佢琴日冇返嚟。"
+  narrate [ "en:Say he didn't come back yesterday." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say he won't come back tomorrow." "佢聽日唔返嚟。" "He won't come back tomorrow." "w:佢聽日唔返嚟。"
+  narrate [ "en:Say he won't come back tomorrow." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask if he phoned you yesterday." "佢琴日有冇打電話畀你呀？" "Did he phone you yesterday?" "w:佢琴日有冇打電話畀你呀？"
+  narrate [ "en:Ask if he phoned you yesterday." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask if he's going swimming tomorrow." "佢聽日去唔去游水呀？" "Is he going swimming tomorrow?" "w:佢聽日去唔去游水呀？"
+  narrate [ "en:Ask if he's going swimming tomorrow." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say he didn't go over to Kowloon yesterday." "佢琴日冇過海。" "He didn't go over to Kowloon yesterday." "w:佢琴日冇過海。"
+  narrate [ "en:Say he didn't go over to Kowloon yesterday." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "事" "w:事"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

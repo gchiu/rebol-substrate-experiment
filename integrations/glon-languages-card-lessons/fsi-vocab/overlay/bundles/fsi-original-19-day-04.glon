@@ -1,0 +1,49 @@
+lesson-title: "Not yet"
+lesson-objective: "Ask whether something has happened yet, and answer 'not yet: maybe tomorrow'."
+cards: reduce [
+  explain "Yet, and not yet."
+  narrate [ "en:Yet, and not yet." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  recall "new" "新" "new" "w:新"
+  narrate [ "en:From an earlier lesson. Say the Cantonese for this meaning, then reveal the answer." ]
+  build [ "你" "有" "冇" "買" "新" "車" "呀" ] "你有冇買新車呀？" "Have you bought a new car? (I don't know you plan to.)" "w:你有冇買新車呀？"
+  narrate [ "en:Build the sentence: Have you bought a new car? (I don't know you plan to.)." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "你" "買" "咗" "架" "新" "車" "未" "呀" ] "你買咗架新車未呀？" "Have you bought the new car yet? (I know you plan to.)" "w:你買咗架新車未呀？"
+  narrate [ "en:Build the sentence: Have you bought the new car yet? (I know you plan to.)." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "佢" "搬" "咗" "屋" "未" "呀" ] "佢搬咗屋未呀？" "Has he moved house yet?" "w:佢搬咗屋未呀？"
+  narrate [ "en:Build the sentence: Has he moved house yet?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "未" "或者" "聽日" "啦" ] "未。或者聽日啦。" "Not yet. Maybe tomorrow." "w:未。或者聽日啦。"
+  narrate [ "en:Build the sentence: Not yet. Maybe tomorrow." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "佢" "嚟" "咗" "未" "呀" ] "佢嚟咗未呀？" "Has he come yet?" "w:佢嚟咗未呀？"
+  narrate [ "en:Build the sentence: Has he come yet?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "起身" "get up (from bed)" "w:起身" "word-hei2-san1"
+  narrate [ "en:New word." "yue:起身" "en:It means get up from bed. Say it aloud." ]
+  recall "get up (from bed)" "起身" "get up (from bed)" "word-hei2-san1"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "佢" "起身" "咗" "未" "呀" ] "佢起身咗未呀？" "Has he got up yet?" "w:佢起身咗未呀？"
+  narrate [ "en:Build the sentence: Has he got up yet?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "未" "或者" "九" "點" "半" "啦" ] "未。或者九點半啦。" "Not yet. Maybe half past nine." "w:未。或者九點半啦。"
+  narrate [ "en:Build the sentence: Not yet. Maybe half past nine." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "佢" "聽日" "未" "返嚟" ] "佢聽日未返嚟。" "He won't have come back by tomorrow." "w:佢聽日未返嚟。"
+  narrate [ "en:Build the sentence: He won't have come back by tomorrow." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "佢" "聽日" "返" "咗" "嚟" "未" "呀" ] "佢聽日返咗嚟未呀？" "Will he have come back by tomorrow?" "w:佢聽日返咗嚟未呀？"
+  narrate [ "en:Build the sentence: Will he have come back by tomorrow?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "有冇 + verb? asks without assuming anything. Verb + 咗 + 未? shows you know it is planned. With a future time word, 未 means 'won't have … by then'."
+  narrate [ "en:Have or not have, plus a verb, asks without assuming anything." "en:The verb, the suffix for done, and not yet, shows you know it is planned." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  introduce "晚飯" "dinner; supper" "w:晚飯" "word-maan5-faan6"
+  narrate [ "en:New word." "yue:晚飯" "en:It means dinner. Say it aloud." ]
+  recall "dinner; supper" "晚飯" "dinner; supper" "word-maan5-faan6"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  recall "Ask if he has eaten dinner yet." "佢食咗晚飯未呀？" "Has he had dinner yet?" "w:佢食咗晚飯未呀？"
+  narrate [ "en:Ask if he has eaten dinner yet." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say not yet: maybe at seven." "未。或者七點鐘啦。" "Not yet. Maybe at seven o'clock." "w:未。或者七點鐘啦。"
+  narrate [ "en:Say not yet: maybe at seven." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask if your wife has found a servant yet." "你太太搵到工人未呀？" "Has your wife found a servant yet?" "w:你太太搵到工人未呀？"
+  narrate [ "en:Ask if your wife has found a servant yet." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say not yet: maybe next week." "未。或者下個禮拜啦。" "Not yet. Maybe next week." "w:未。或者下個禮拜啦。"
+  narrate [ "en:Say not yet: maybe next week." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "新" "w:新"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

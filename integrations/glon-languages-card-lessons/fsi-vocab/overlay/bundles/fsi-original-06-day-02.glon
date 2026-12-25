@@ -1,0 +1,73 @@
+lesson-title: "Only twenty dollars each"
+lesson-objective: "Compare 'this one' with 'those two', ask whether they cost the same, and say how many you want."
+cards: reduce [
+  explain "The customer points at two other shirts. Are they $24 too? No, only $20 each."
+  narrate [ "en:The customer points at two other shirts and asks if they cost the same." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  introduce "嗰" "that (before a measure word)" "w:嗰" "word-go2"
+  narrate [ "en:New word." "yue:嗰" "en:It means that. Like this, it goes before a measure word. Say it aloud." ]
+  recall "that (before a measure word)" "嗰" "that (before a measure word)" "word-go2"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "兩" "two (of something, before a measure word)" "w:兩" "word-loeng5"
+  narrate [ "en:New word." "yue:兩" "en:It means two, when you count things: two shirts. Say it aloud." ]
+  recall "two (of something, before a measure word)" "兩" "two (of something, before a measure word)" "word-loeng5"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  recall "also; too" "都" "also; too" "word-cm-124"
+  narrate [ "en:From an earlier lesson. Say the Cantonese for this meaning, then reveal the answer." ]
+  build [ "嗰" "兩" "件" "都" "係" "廿" "四" "蚊" ] "嗰兩件都係廿四蚊。" "Those two are $24 too." "w:嗰兩件都係廿四蚊。"
+  narrate [ "en:Build the sentence: Those two are $24 too." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "嗰" "兩" "件" "係" "唔係" "都" "係" "廿" "四" "蚊" "件" "呀" ] "嗰兩件係唔係都係廿四蚊件呀？" "Are those two also $24 each?" "w:嗰兩件係唔係都係廿四蚊件呀？"
+  narrate [ "en:Build the customer's question: are those two also twenty four dollars each?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "係唔係 'is it or isn't it' makes a choice question. 廿四蚊件 '$24 a piece': the measure after a price means each. 兩 is 'two' before a measure; 二 is the number two in counting and in 二十."
+  narrate [ "en:Is, not is, makes a question that asks yes or no." "en:A measure word after a price means each: twenty four dollars apiece." ]
+  introduce "啫" "particle: only, just (playing it down)" "w:啫" "w:啫"
+  narrate [ "en:New word." "en:It is a particle meaning only, or just. It plays the amount down. Say it aloud." ]
+  recall "particle: only, just (playing it down)" "啫" "particle: only, just (playing it down)" "w:啫"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "唔係" "廿" "蚊" "件" "啫" ] "唔係，廿蚊件啫。" "No, only $20 each." "w:唔係，廿蚊件啫。"
+  narrate [ "en:Build the sentence: No, only $20 each." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "畀" "give" "w:畀" "word-bei2"
+  narrate [ "en:New word." "yue:畀" "en:It means give. Say it aloud." ]
+  recall "give" "畀" "give" "word-bei2"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "好" "畀" "呢" "件" "我" "啦" ] "好，畀呢件我啦。" "OK, give me this one." "w:好，畀呢件我啦。"
+  narrate [ "en:Build the sentence: OK, give me this one." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "Word order with 畀 'give': verb, then the thing, then the person. 畀呢件我 'give this one (to) me'."
+  narrate [ "en:With the verb give, the thing comes first and the person second: give this one, me." ]
+  build [ "要" "幾多" "件" "呀" ] "要幾多件呀？" "How many do you want?" "w:要幾多件呀？"
+  narrate [ "en:Build the sentence: How many do you want?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "夠" "enough" "w:cm-183" "word-cm-183"
+  narrate [ "en:New word." "yue:夠" "en:It means enough. Say it aloud." ]
+  recall "enough" "夠" "enough" "word-cm-183"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "一" "件" "夠" "嘞" ] "一件夠嘞。" "One is enough." "w:一件夠嘞。"
+  narrate [ "en:Build the sentence: One is enough." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "咁" "well then; in that case" "w:咁:gam2" "w:咁:gam2"
+  narrate [ "en:New word." "en:At the start of a sentence it means: well then. Say it aloud." ]
+  recall "well then; in that case" "咁" "well then; in that case" "w:咁:gam2"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "咁" "你" "買" "唔" "買" "嗰" "兩" "件" "呀" ] "咁，你買唔買嗰兩件呀？" "Well then, are you going to buy those two?" "w:咁，你買唔買嗰兩件呀？"
+  narrate [ "en:Build the sentence: Well then, are you going to buy those two?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "唔" "買" "嘞" ] "唔買嘞。" "No, not now, thanks." "w:唔買嘞。"
+  narrate [ "en:Build the sentence: No, not now, thanks." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "You are the customer. Ask if those two are also twenty four dollars each." "嗰兩件係唔係都係廿四蚊件呀？" "Are those two also $24 each?" "w:嗰兩件係唔係都係廿四蚊件呀？"
+  narrate [ "en:You are the customer. Ask if those two are also twenty four dollars each." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the clerk, say no, only twenty dollars each." "唔係，廿蚊件啫。" "No, only $20 each." "w:唔係，廿蚊件啫。"
+  narrate [ "en:As the clerk, say no, only twenty dollars each." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the customer, say: OK, give me this one." "好，畀呢件我啦。" "OK, give me this one." "w:好，畀呢件我啦。"
+  narrate [ "en:As the customer, say: OK, give me this one." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the clerk, ask how many she wants." "要幾多件呀？" "How many do you want?" "w:要幾多件呀？"
+  narrate [ "en:As the clerk, ask how many she wants." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the customer, say one is enough." "一件夠嘞。" "One is enough." "w:一件夠嘞。"
+  narrate [ "en:As the customer, say one is enough." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the clerk, ask: well then, are you buying those two?" "咁，你買唔買嗰兩件呀？" "Well then, are you going to buy those two?" "w:咁，你買唔買嗰兩件呀？"
+  narrate [ "en:As the clerk, ask: well then, are you buying those two?" "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the customer, decline: not now, thanks." "唔買嘞。" "No, not now, thanks." "w:唔買嘞。"
+  narrate [ "en:As the customer, decline: not now, thanks." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "兩" "w:兩"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+  character "夠" "w:cm-183"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

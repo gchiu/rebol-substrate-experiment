@@ -1,0 +1,67 @@
+lesson-title: "Close the windows"
+lesson-objective: "Say where to put something, and ask someone to hurry and do something."
+cards: reduce [
+  explain "It starts to rain."
+  narrate [ "en:It starts to rain." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  introduce "客廳" "living room" "w:客廳" "w:客廳"
+  narrate [ "en:New word." "en:It means the living room. Say it aloud." ]
+  recall "living room" "客廳" "living room" "w:客廳"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "噉" "就" "喺" "客廳" "呢度" "啦" ] "噉，就喺客廳呢度啦。" "Well, here in the living room then." "w:噉，就喺客廳呢度啦。"
+  narrate [ "en:Build the sentence: Well, here in the living room then." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "擺" "put; place" "w:擺" "w:擺"
+  narrate [ "en:New word." "en:It means put. Say it aloud." ]
+  recall "put; place" "擺" "put; place" "w:擺"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "擺" "喺" "呢" "張" "枱" "好" "唔" "好" "呀" ] "擺喺呢張枱，好唔好呀？" "I'll put it on this table: is that all right?" "w:擺喺呢張枱，好唔好呀？"
+  narrate [ "en:Build the sentence: I'll put it on this table: is that all right?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "好" "啦" ] "好啦。" "Fine." "w:好啦。"
+  narrate [ "en:Build the sentence: Fine." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "呀" "真係" "落雨" "添" "噃" ] "呀，真係落雨添噃！" "Oh-oh, it is raining!" "w:呀，真係落雨添噃！"
+  narrate [ "en:Build the sentence: Oh-oh, it is raining!" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "窗" "window" "w:窗" "w:窗"
+  narrate [ "en:New word." "en:It means a window. Say it aloud." ]
+  recall "window" "窗" "window" "w:窗"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "閂" "close; shut" "w:閂" "w:閂"
+  narrate [ "en:New word." "en:It means close. Say it aloud." ]
+  recall "close; shut" "閂" "close; shut" "w:閂"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "唔該" "你" "去" "閂" "咗" "啲" "窗" "先" "啦" ] "唔該你去閂咗啲窗先啦。" "Please go close the windows for me first." "w:唔該你去閂咗啲窗先啦。"
+  narrate [ "en:Build the sentence: Please go close the windows for me first." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  recall "faster; a bit quicker" "快啲" "faster; a bit quicker" "word-faai3-di1"
+  narrate [ "en:From an earlier lesson. Say the Cantonese for this meaning, then reveal the answer." ]
+  build [ "唔該" "你" "快啲" "同" "我" "去" "閂" "咗" "啲" "窗" "先" "啦" ] "唔該你快啲同我去閂咗啲窗先啦。" "Please hurry and close the windows for me." "w:唔該你快啲同我去閂咗啲窗先啦。"
+  narrate [ "en:Build the sentence: Please hurry and close the windows for me." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "擺" "喺" "騎樓" "啦" ] "擺喺騎樓啦。" "Put it on the veranda." "w:擺喺騎樓啦。"
+  narrate [ "en:Build the sentence: Put it on the veranda." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "低" "down (after a verb)" "w:低" "w:低"
+  narrate [ "en:New word." "en:After a verb, it means down. Say it aloud." ]
+  recall "down (after a verb)" "低" "down (after a verb)" "w:低"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "擺" "低" "啦" ] "擺低啦。" "Put it down." "w:擺低啦。"
+  narrate [ "en:Build the sentence: Put it down." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "擺 'put' needs a place or a suffix after it: 擺喺枱度 'put it on the table', 擺低 'put it down'. 快啲 before a verb means 'hurry and…'; after it, 'faster': 食快啲 'eat faster'."
+  narrate [ "en:Put needs a place, or a suffix, after it: put it on the table; put it down." "en:Quickly, before a verb, means hurry and. After a verb, it means faster." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "As Mrs Brown, say here in the living room, then." "噉，就喺客廳呢度啦。" "Well, here in the living room then." "w:噉，就喺客廳呢度啦。"
+  narrate [ "en:As Mrs Brown, say here in the living room, then." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As A Sei, say you'll put it on this table: all right?" "擺喺呢張枱，好唔好呀？" "I'll put it on this table: is that all right?" "w:擺喺呢張枱，好唔好呀？"
+  narrate [ "en:As A Sei, say you'll put it on this table: all right?" "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As Mrs Brown, say oh, it is raining! Please hurry and close the windows." "呀，真係落雨添噃！唔該你快啲同我去閂咗啲窗先啦。" "Oh-oh, it is raining! Please hurry and close the windows for me." "w:呀，真係落雨添噃！唔該你快啲同我去閂咗啲窗先啦。"
+  narrate [ "en:As Mrs Brown, say oh, it is raining! Please hurry and close the windows." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  introduce "茶壺" "teapot" "w:茶壺" "word-caa4-wu2"
+  narrate [ "en:New word." "yue:茶壺" "en:It means a teapot. Say it aloud." ]
+  recall "teapot" "茶壺" "teapot" "word-caa4-wu2"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "托盤" "tray" "w:托盤" "w:托盤"
+  narrate [ "en:New word." "en:It means a tray. Say it aloud." ]
+  recall "tray" "托盤" "tray" "w:托盤"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  recall "Ask her to put the teapot on the tray." "唔該你擺個茶壺喺托盤度啦。" "Please put the teapot on the tray." "w:唔該你擺個茶壺喺托盤度啦。"
+  narrate [ "en:Ask her to put the teapot on the tray." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "窗" "w:窗"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

@@ -1,0 +1,75 @@
+lesson-title: "Two more beers, please"
+lesson-objective: "Ask what else to order, ask for more, praise the food, and ask for the bill."
+cards: reduce [
+  explain "They order more, and pay."
+  narrate [ "en:They order more, and pay." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  introduce "重" "also; still; in addition" "w:重:zung6" "w:重:zung6"
+  narrate [ "en:New word." "en:Before a verb, it means also, or still. Say it aloud." ]
+  recall "also; still; in addition" "重" "also; still; in addition" "w:重:zung6"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  recall "want; want to have" "愛" "want; want to have" "w:愛"
+  narrate [ "en:From an earlier lesson. Say the Cantonese for this meaning, then reveal the answer." ]
+  build [ "我哋" "重" "想" "愛" "啲" "咩嘢" "呢" ] "我哋重想愛啲咩嘢呢？" "What else do we want to have?" "w:我哋重想愛啲咩嘢呢？"
+  narrate [ "en:Build the sentence: What else do we want to have?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "湯" "soup" "w:湯" "word-tong1"
+  narrate [ "en:New word." "yue:湯" "en:It means soup. Say it aloud." ]
+  recall "soup" "湯" "soup" "word-tong1"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "重" "想" "愛" "個" "湯" "添" ] "重想愛個湯添。" "In addition, let's have a soup too." "w:重想愛個湯添。"
+  narrate [ "en:Build the sentence: In addition, let's have a soup too." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "多" "more; another (before a number and measure)" "w:多" "word-do1"
+  narrate [ "en:New word." "yue:多" "en:Before a number and measure word, it means more. Say it aloud." ]
+  recall "more; another (before a number and measure)" "多" "more; another (before a number and measure)" "word-do1"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "伙記" "畀" "多" "兩" "枝" "啤酒" "我哋" "添" "啦" ] "伙記！畀多兩枝啤酒我哋添啦。" "Waiter! Please give us two more bottles of beer." "w:伙記！畀多兩枝啤酒我哋添啦。"
+  narrate [ "en:Build the sentence: Waiter! Please give us two more bottles of beer." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  recall "really; truly" "真係" "really; truly" "w:真係"
+  narrate [ "en:From an earlier lesson. Say the Cantonese for this meaning, then reveal the answer." ]
+  introduce "唔錯" "good; not bad" "w:唔錯" "w:唔錯"
+  narrate [ "en:New word." "en:It means good, not bad. Say it aloud." ]
+  recall "good; not bad" "唔錯" "good; not bad" "w:唔錯"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "啲" "乳豬" "真係" "唔錯" ] "啲乳豬真係唔錯。" "The suckling pig is really good." "w:啲乳豬真係唔錯。"
+  narrate [ "en:Build the sentence: The suckling pig is really good." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "多啲" "more (after a verb)" "w:多啲" "w:多啲"
+  narrate [ "en:New word." "en:After a verb, it means more. Say it aloud." ]
+  recall "more (after a verb)" "多啲" "more (after a verb)" "w:多啲"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "食" "多啲" "啦" ] "食多啲啦！" "Have some more!" "w:食多啲啦！"
+  narrate [ "en:Build the sentence: Have some more!" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "多謝晒" "thank you very much" "w:多謝晒" "w:多謝晒"
+  narrate [ "en:New word." "en:It means thank you very much. Say it aloud." ]
+  recall "thank you very much" "多謝晒" "thank you very much" "w:多謝晒"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "夠" "嘞" "多謝晒" ] "夠嘞。多謝晒。" "I've had plenty. Thanks a lot." "w:夠嘞。多謝晒。"
+  narrate [ "en:Build the sentence: I've had plenty. Thanks a lot." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "埋單" "the bill, please!" "w:埋單" "word-maai4-daan1"
+  narrate [ "en:New word." "yue:埋單" "en:It means: the bill, please! Say it aloud." ]
+  recall "the bill, please!" "埋單" "the bill, please!" "word-maai4-daan1"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "伙記" "埋單" ] "伙記！埋單！" "Waiter! The check, please!" "w:伙記！埋單！"
+  narrate [ "en:Build the sentence: Waiter! The check, please!" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "多 'more' goes before a number and measure word: 多兩枝 'two more bottles', 多枝 'another bottle'. After a verb, 多啲 means 'more': 食多啲 'eat more'. 重 'also, still' goes before the verb, often with 添 at the end."
+  narrate [ "en:More, before a number and measure word: two more bottles. Another bottle." "en:After a verb, more: eat some more. Also goes before the verb, often with in addition at the end." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "As the local, ask what else you want to have." "我哋重想愛啲咩嘢呢？" "What else do we want to have?" "w:我哋重想愛啲咩嘢呢？"
+  narrate [ "en:As the local, ask what else you want to have." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say: let's have a soup too." "重想愛個湯添。" "Let's have a soup too." "w:重想愛個湯添。"
+  narrate [ "en:Say: let's have a soup too." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Call the waiter and ask for two more bottles of beer." "伙記！畀多兩枝啤酒我哋添啦。" "Waiter! Please give us two more bottles of beer." "w:伙記！畀多兩枝啤酒我哋添啦。"
+  narrate [ "en:Call the waiter and ask for two more bottles of beer." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the foreigner, say the suckling pig is really good." "啲乳豬真係唔錯。" "The suckling pig is really good." "w:啲乳豬真係唔錯。"
+  narrate [ "en:As the foreigner, say the suckling pig is really good." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the local, say: have some more!" "食多啲啦！" "Have some more!" "w:食多啲啦！"
+  narrate [ "en:As the local, say: have some more!" "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the foreigner, say you've had plenty, thanks a lot." "夠嘞。多謝晒。" "I've had plenty. Thanks a lot." "w:夠嘞。多謝晒。"
+  narrate [ "en:As the foreigner, say you've had plenty, thanks a lot." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Call for the bill." "伙記！埋單！" "Waiter! The check, please!" "w:伙記！埋單！"
+  narrate [ "en:Call for the bill." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "湯" "w:湯"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+  character "多" "w:多"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

@@ -1,0 +1,55 @@
+lesson-title: "Why didn't they go together?"
+lesson-objective: "Pass on news, ask why, and say someone couldn't get away."
+cards: reduce [
+  explain "FSI Lesson 20. Mr Ma asks Miss Lee about her boss, Mr Cheung, and his family."
+  narrate [ "en:Lesson twenty. Mr Ma asks Miss Lee about her boss, Mr Cheung, and his family." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  introduce "家人" "family; family members" "w:家人" "w:家人"
+  narrate [ "en:New word." "en:It means family members. Say it aloud." ]
+  recall "family; family members" "家人" "family; family members" "w:家人"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "有人" "someone; somebody" "w:有人" "w:有人"
+  narrate [ "en:New word." "en:It means somebody. Say it aloud." ]
+  recall "someone; somebody" "有人" "someone; somebody" "w:有人"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "有人" "講" "我" "聽" "張" "先生" "嘅" "家人" "琴日" "返去" "美國" ] "有人講我聽張先生嘅家人琴日返去美國。" "Somebody told me Mr Cheung's family went back to America yesterday." "w:有人講我聽張先生嘅家人琴日返去美國。"
+  narrate [ "en:Build the sentence: Somebody told me Mr Cheung's family went back to America yesterday." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "係" "呀" ] "係呀。" "That's right." "fsi29c-s-e52cf88038"
+  narrate [ "en:Build the sentence: That's right." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "點解" "why?" "w:點解" "word-dim2-gaai2"
+  narrate [ "en:New word." "yue:點解" "en:It means why? Say it aloud." ]
+  recall "why?" "點解" "why?" "word-dim2-gaai2"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "佢哋" "點解" "唔" "同" "張" "先生" "一齊" "去" "呢" ] "佢哋點解唔同張先生一齊去呢？" "Why didn't they go with Mr Cheung?" "w:佢哋點解唔同張先生一齊去呢？"
+  narrate [ "en:Build the sentence: Why didn't they go with Mr Cheung?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "得" "verb suffix: able to" "w:得" "word-dak1"
+  narrate [ "en:New meaning." "yue:得" "en:After a verb, it means able to. Say it aloud." ]
+  recall "verb suffix: able to" "得" "verb suffix: able to" "word-dak1"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "唔去得" "be unable to go" "w:唔去得" "w:唔去得"
+  narrate [ "en:New word." "en:It means unable to go. Say it aloud." ]
+  recall "be unable to go" "唔去得" "be unable to go" "w:唔去得"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "張" "先生" "呢" "幾" "日" "都" "唔去得" "呀" ] "張先生呢幾日都唔去得呀。" "Mr Cheung couldn't get away these few days." "w:張先生呢幾日都唔去得呀。"
+  narrate [ "en:Build the sentence: Mr Cheung couldn't get away these few days." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "點解" "唔去得" "呀" ] "點解唔去得呀？" "Why couldn't he go?" "w:點解唔去得呀？"
+  narrate [ "en:Build the sentence: Why couldn't he go?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "佢" "呢排" "都" "好" "唔得閒" ] "佢呢排都好唔得閒。" "He's been awfully busy recently." "w:佢呢排都好唔得閒。"
+  narrate [ "en:Build the sentence: He's been awfully busy recently." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "Verb + 得 means 'able to': 去得 'can go', 唔去得 'can't go'. 有人講我聽… 'somebody told me…'. 唔 + verb here means 'wouldn't': 點解唔同張先生一齊去? 'why wouldn't they go with him?'"
+  narrate [ "en:A verb with this suffix means able to: can go, can't go." "en:Somebody told me, is the way to pass on news." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "You are Mr Ma. Say somebody told you Mr Cheung's family went back to America yesterday." "有人講我聽張先生嘅家人琴日返去美國。" "Somebody told me Mr Cheung's family went back to America yesterday." "w:有人講我聽張先生嘅家人琴日返去美國。"
+  narrate [ "en:You are Mr Ma. Say somebody told you Mr Cheung's family went back to America yesterday." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask why they didn't go with Mr Cheung." "佢哋點解唔同張先生一齊去呢？" "Why didn't they go with Mr Cheung?" "w:佢哋點解唔同張先生一齊去呢？"
+  narrate [ "en:Ask why they didn't go with Mr Cheung." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "You are Miss Lee. Say Mr Cheung couldn't get away these few days." "張先生呢幾日都唔去得呀。" "Mr Cheung couldn't get away these few days." "w:張先生呢幾日都唔去得呀。"
+  narrate [ "en:You are Miss Lee. Say Mr Cheung couldn't get away these few days." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As Mr Ma, ask why he couldn't go." "點解唔去得呀？" "Why couldn't he go?" "w:點解唔去得呀？"
+  narrate [ "en:As Mr Ma, ask why he couldn't go." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As Miss Lee, say he's been awfully busy recently." "佢呢排都好唔得閒。" "He's been awfully busy recently." "w:佢呢排都好唔得閒。"
+  narrate [ "en:As Miss Lee, say he's been awfully busy recently." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "點解" "w:點解"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

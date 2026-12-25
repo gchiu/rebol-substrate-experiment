@@ -1,0 +1,53 @@
+lesson-title: "By the yard, by the book"
+lesson-objective: "Price things per yard and per book, and say amounts like $12.40."
+cards: reduce [
+  explain "Cloth by the yard, books by the copy, and prices with dimes."
+  narrate [ "en:Cloth by the yard, books by the copy, and prices with dollars and dimes." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  introduce "布" "cloth; fabric" "w:布" "word-bou3"
+  narrate [ "en:New word." "yue:布" "en:It means cloth, or fabric. Say it aloud." ]
+  recall "cloth; fabric" "布" "cloth; fabric" "word-bou3"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "碼" "yard (length)" "w:碼" "w:碼"
+  narrate [ "en:New word." "en:It means a yard, in length. Say it aloud." ]
+  recall "yard (length)" "碼" "yard (length)" "w:碼"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "啲" "布" "幾多" "錢" "碼" "呀" ] "啲布幾多錢碼呀？" "How much is the cloth per yard?" "w:啲布幾多錢碼呀？"
+  narrate [ "en:Build the sentence: How much is the cloth per yard?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "呢" "啲" "布" "廿" "九" "蚊" "兩" "碼" ] "呢啲布廿九蚊兩碼。" "This cloth is $29 for two yards." "w:呢啲布廿九蚊兩碼。"
+  narrate [ "en:Build the sentence: This cloth is $29 for two yards." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "書" "book" "w:cm-95" "word-cm-95"
+  narrate [ "en:New word." "yue:書" "en:It means a book. Say it aloud." ]
+  recall "book" "書" "book" "word-cm-95"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "本" "measure word for books" "w:本" "word-bun2"
+  narrate [ "en:New word." "yue:本" "en:It is the measure word for books. Say it aloud." ]
+  recall "measure word for books" "本" "measure word for books" "word-bun2"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "呢" "本" "書" "點" "賣" "呀" ] "呢本書點賣呀？" "How much is this book?" "w:呢本書點賣呀？"
+  narrate [ "en:Build the sentence: How much is this book?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "呢" "兩" "本" "書" "賣" "二" "十" "蚊" "本" ] "呢兩本書賣二十蚊本。" "These two books are $20 each." "w:呢兩本書賣二十蚊本。"
+  narrate [ "en:Build the sentence: These two books are $20 each." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "After a price, a standard measure means 'per' (九蚊碼 '$9 a yard'), an individual measure means 'each' (二十蚊本 '$20 each'), and a number + measure means 'for that many' (廿九蚊兩碼 '$29 for two yards')."
+  narrate [ "en:After a price, a unit like yard means per yard. The measure for books means each." "en:And a number with a measure means for that many: twenty nine dollars for two yards." ]
+  explain "Dollars with dimes: 十二個四 = $12.40, 十三個六 = $13.60, 十三個半 = $13.50."
+  narrate [ "en:Dollars with dimes: twelve, the dollar measure, four, is twelve dollars forty." ]
+  build [ "呢" "件" "恤衫" "賣" "十" "二" "個" "四" ] "呢件恤衫賣十二個四。" "This shirt sells for $12.40." "w:呢件恤衫賣十二個四。"
+  narrate [ "en:Build the sentence: This shirt sells for $12.40." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "呢" "件" "恤衫" "賣" "十" "三" "個" "半" ] "呢件恤衫賣十三個半。" "This shirt sells for $13.50." "w:呢件恤衫賣十三個半。"
+  narrate [ "en:Build the sentence: This shirt sells for $13.50." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "Say this shirt sells for twelve dollars twenty." "呢件恤衫賣十二個二。" "This shirt sells for $12.20." "w:呢件恤衫賣十二個二。"
+  narrate [ "en:Say this shirt sells for twelve dollars twenty." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say this shirt sells for fifteen dollars ninety." "呢件恤衫賣十五個九。" "This shirt sells for $15.90." "w:呢件恤衫賣十五個九。"
+  narrate [ "en:Say this shirt sells for fifteen dollars ninety." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask how much this cloth is for two yards." "呢啲布幾多錢兩碼呀？" "How much is this cloth for two yards?" "w:呢啲布幾多錢兩碼呀？"
+  narrate [ "en:Ask how much this cloth is for two yards." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say these two books are twenty dollars." "呢兩本書賣二十蚊。" "These two books are $20." "w:呢兩本書賣二十蚊。"
+  narrate [ "en:Say these two books are twenty dollars." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "書" "w:cm-95"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+  character "本" "w:本"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

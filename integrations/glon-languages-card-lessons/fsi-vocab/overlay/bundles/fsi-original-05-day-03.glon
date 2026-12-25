@@ -1,0 +1,75 @@
+lesson-title: "I must be going"
+lesson-objective: "Notice the time, say you must go, and answer a host who asks you to stay."
+cards: reduce [
+  explain "They talk for a while; then the guest notices the time and prepares to leave."
+  narrate [ "en:They talk for a while. Then the guest notices the time and gets ready to leave." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  introduce "哎呀" "oh dear! (dismay)" "w:哎呀" "word-aai1-jaa3"
+  narrate [ "en:New word." "yue:哎呀" "en:It is an exclamation of dismay: oh dear! Say it aloud." ]
+  recall "oh dear! (dismay)" "哎呀" "oh dear! (dismay)" "word-aai1-jaa3"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "點" "o'clock" "w:點:clock" "word-dim2-clock"
+  narrate [ "en:New word." "yue:點" "en:After a number it means o'clock. Say it aloud." ]
+  recall "o'clock" "點" "o'clock" "word-dim2-clock"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "哎呀" "五" "點" "嘞" ] "哎呀！五點嘞。" "Oh dear! It's five o'clock." "w:哎呀！五點嘞。"
+  narrate [ "en:Build the sentence: Oh dear! It's five o'clock." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "要" "must; need to" "w:要" "word-jiu3"
+  narrate [ "en:New word." "yue:要" "en:It means must, or need to. Say it aloud." ]
+  recall "must; need to" "要" "must; need to" "word-jiu3"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "走" "leave; go" "w:走" "word-zau2"
+  narrate [ "en:New word." "yue:走" "en:It means leave, or go. Say it aloud." ]
+  recall "leave; go" "走" "leave; go" "word-zau2"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "我" "要" "走" "嘞" ] "我要走嘞。" "I must be going." "w:我要走嘞。"
+  narrate [ "en:Build the sentence: I must be going." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "咁" "so (this much)" "w:咁" "word-gam3"
+  narrate [ "en:New word." "yue:咁" "en:It means so, as in so much or so soon. Say it aloud." ]
+  recall "so (this much)" "咁" "so (this much)" "word-gam3"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "快" "fast; soon" "w:快" "word-faai3"
+  narrate [ "en:New word." "yue:快" "en:It means fast, or soon. Say it aloud." ]
+  recall "fast; soon" "快" "fast; soon" "word-faai3"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "唔好" "咁" "快" "走" "啦" ] "唔好咁快走啦！" "Don't go so soon!" "w:唔好咁快走啦！"
+  narrate [ "en:Build the sentence: Don't go so soon!" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "唔係" "呀" "真係" "要" "走" "嘞" ] "唔係呀——真係要走嘞。" "No — I really must go." "w:唔係呀——真係要走嘞。"
+  narrate [ "en:Build the sentence: No — I really must go." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "要 + verb = must: 我要走嘞 'I must be going (now)'. 嘞 shows the change: it is time to go."
+  narrate [ "en:The word must goes before the verb. The final particle shows the change: now it is time to go." ]
+  explain "Telling the time: after the hour, 踏 + the number the minute hand points to (5 minutes each): 十點踏七 = 10:35. 一個骨 = a quarter hour: 八點一個骨 = 8:15, 三點三個骨 = 3:45."
+  narrate [ "en:Telling the time. After the hour, say the number the minute hand points to. Each number is five minutes." "en:A quarter of an hour has its own word." ]
+  introduce "而家" "now" "w:而家" "word-ji4-gaa1"
+  narrate [ "en:New word." "yue:而家" "en:It means now. Say it aloud." ]
+  recall "now" "而家" "now" "word-ji4-gaa1"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "踏" "(minute hand) on number ...: 5 minutes per number" "w:踏" "w:踏"
+  narrate [ "en:New word." "en:Before the number on the clock face it gives the minutes: five for each number. Say it aloud." ]
+  recall "(minute hand) on number ...: 5 minutes per number" "踏" "(minute hand) on number ...: 5 minutes per number" "w:踏"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "骨" "quarter of an hour" "w:骨" "w:骨"
+  narrate [ "en:New word." "en:It means a quarter of an hour. One quarter, three quarters. Say it aloud." ]
+  recall "quarter of an hour" "骨" "quarter of an hour" "w:骨"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "而家" "十" "點" "踏" "七" ] "而家十點踏七。" "It's 10:35 now." "w:而家十點踏七。"
+  narrate [ "en:Build the sentence: it is ten thirty five now." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "而家" "八" "點" "一" "個" "骨" ] "而家八點一個骨。" "It's 8:15 now." "w:而家八點一個骨。"
+  narrate [ "en:Build the sentence: it is a quarter past eight now." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "Oh dear! It's 1:35. Say it, and that you must go." "哎呀！而家一點踏七。我要走嘞。" "Oh dear! It's 1:35 now. I must be going." "w:哎呀！而家一點踏七。我要走嘞。"
+  narrate [ "en:Say: oh dear, it is one thirty five now, and you must go." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "You are the host. Ask her not to go so soon." "唔好咁快走啦！" "Don't go so soon!" "w:唔好咁快走啦！"
+  narrate [ "en:You are the host. Ask her not to go so soon." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say no, you really must go." "唔係呀——真係要走嘞。" "No — I really must go." "w:唔係呀——真係要走嘞。"
+  narrate [ "en:Say no, you really must go." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Oh dear! It's 3:45. Say it, and that you must go." "哎呀！而家三點三個骨。我要走嘞。" "Oh dear! It's 3:45 now. I must be going." "w:哎呀！而家三點三個骨。我要走嘞。"
+  narrate [ "en:Say: oh dear, it is three forty five, and you must go." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Oh dear! It's 6:50. Say it, and that you must go." "哎呀！而家六點踏十。我要走嘞。" "Oh dear! It's 6:50 now. I must be going." "w:哎呀！而家六點踏十。我要走嘞。"
+  narrate [ "en:Say: oh dear, it is six fifty, and you must go." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "It's 12:20. Say the time." "而家十二點踏四。" "It's 12:20 now." "w:而家十二點踏四。"
+  narrate [ "en:Say that it is twenty past twelve now." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "走" "w:走"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

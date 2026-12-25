@@ -1,0 +1,61 @@
+lesson-title: "She's not at home"
+lesson-objective: "Say where someone is not and where they are, and place streets and districts."
+cards: reduce [
+  explain "Where people are, and where they are not."
+  narrate [ "en:Where people are, and where they are not." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  recall "home" "屋企" "home" "word-uk1-kei2"
+  narrate [ "en:From an earlier lesson. Say the Cantonese for this meaning, then reveal the answer." ]
+  build [ "陳" "太太" "唔" "喺" "屋企" "喺" "餐室" ] "陳太太唔喺屋企，喺餐室。" "Mrs Chan is not at home; she's at the restaurant." "w:陳太太唔喺屋企，喺餐室。"
+  narrate [ "en:Build the sentence: Mrs Chan is not at home; she's at the restaurant." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "黃" "先生" "喺" "唔" "喺" "屋企" "呀" ] "黃先生喺唔喺屋企呀？" "Is Mr Wong at home?" "w:黃先生喺唔喺屋企呀？"
+  narrate [ "en:Build the sentence: Is Mr Wong at home?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "大道中" "Queen's Road Central" "w:大道中" "w:大道中"
+  narrate [ "en:New word." "en:It is Queen's Road Central, a street in Hong Kong. Say it aloud." ]
+  recall "Queen's Road Central" "大道中" "Queen's Road Central" "w:大道中"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "文華酒店" "唔" "喺" "大道中" "喺" "天星碼頭" "對面" ] "文華酒店唔喺大道中，喺天星碼頭對面。" "The Mandarin Hotel is not on Queen's Road Central; it's opposite the Star Ferry." "w:文華酒店唔喺大道中，喺天星碼頭對面。"
+  narrate [ "en:Build the sentence: The Mandarin Hotel is not on Queen's Road Central; it's opposite the Star Ferry." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "車" "vehicle; car, bus or tram" "w:車" "word-ce1"
+  narrate [ "en:New word." "yue:車" "en:It means a vehicle: a car, bus or tram. Say it aloud." ]
+  recall "vehicle; car, bus or tram" "車" "vehicle; car, bus or tram" "word-ce1"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "車站" "bus or tram stop" "w:車站" "w:車站"
+  narrate [ "en:New word." "en:It means a bus or tram stop. Say it aloud." ]
+  recall "bus or tram stop" "車站" "bus or tram stop" "w:車站"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "呢便" "this side; over here" "w:呢便" "w:呢便"
+  narrate [ "en:New word." "en:It means this side. Say it aloud." ]
+  recall "this side; over here" "呢便" "this side; over here" "w:呢便"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "個" "車站" "唔" "喺" "對面" "喺" "呢便" ] "個車站唔喺對面，喺呢便。" "The bus stop is not across the street; it's on this side." "w:個車站唔喺對面，喺呢便。"
+  narrate [ "en:Build the sentence: The bus stop is not across the street; it's on this side." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "中環" "Central (district of Hong Kong)" "w:中環" "w:中環"
+  narrate [ "en:New word." "en:It is Central, a district of Hong Kong. Say it aloud." ]
+  recall "Central (district of Hong Kong)" "中環" "Central (district of Hong Kong)" "w:中環"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "九龍" "Kowloon" "w:九龍" "w:九龍"
+  narrate [ "en:New word." "en:It is Kowloon, across the harbour from Hong Kong Island. Say it aloud." ]
+  recall "Kowloon" "九龍" "Kowloon" "w:九龍"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "屋" "house" "w:屋" "w:屋"
+  narrate [ "en:New word." "en:It means a house. Say it aloud." ]
+  recall "house" "屋" "house" "w:屋"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "佢" "間" "屋" "唔" "喺" "香港" "呢便" "喺" "九龍" "嗰便" ] "佢間屋唔喺香港呢便，喺九龍嗰便。" "His house is not on the Hong Kong side; it's on the Kowloon side." "w:佢間屋唔喺香港呢便，喺九龍嗰便。"
+  narrate [ "en:Build the sentence: His house is not on the Hong Kong side; it's on the Kowloon side." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "屋 is a house as a building; 屋企 is home. People in Hong Kong say 香港呢便 'on the Hong Kong side' and 九龍嗰便 'on the Kowloon side' of the harbour."
+  narrate [ "en:One word means a house as a building. The other means home." "en:In Hong Kong, people say the Hong Kong side and the Kowloon side of the harbour." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "Say he is not at the library; he is at the department store." "佢唔喺圖書館，喺公司。" "He's not at the library; he's at the department store." "w:佢唔喺圖書館，喺公司。"
+  narrate [ "en:Say he is not at the library; he is at the department store." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask if Mr Lee is at the office." "李先生喺唔喺寫字樓呀？" "Is Mr Lee at the office?" "w:李先生喺唔喺寫字樓呀？"
+  narrate [ "en:Ask if Mr Lee is at the office." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say the bank is in Central." "間銀行喺中環。" "The bank is in Central." "w:間銀行喺中環。"
+  narrate [ "en:Say the bank is in Central." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "屋" "w:屋"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+  character "車" "w:車"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

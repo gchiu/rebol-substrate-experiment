@@ -1,0 +1,49 @@
+lesson-title: "Past the market"
+lesson-objective: "Follow and give directions with 'go as far as', 'once past', and 'ask again there'."
+cards: reduce [
+  explain "The passer-by goes on."
+  narrate [ "en:The passer by goes on." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  introduce "街市" "food market" "w:街市" "nar-yue-48c28979e0"
+  narrate [ "en:New word." "yue:街市" "en:It means a food market. Say it aloud." ]
+  recall "food market" "街市" "food market" "nar-yue-48c28979e0"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "中環街市" "Central Market" "w:中環街市" "w:中環街市"
+  narrate [ "en:New word." "en:It is Central Market, in Hong Kong. Say it aloud." ]
+  recall "Central Market" "中環街市" "Central Market" "w:中環街市"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "咁" "一直" "行" "到" "中環街市" "轉右" ] "咁，一直行到中環街市，轉右。" "Then go straight till you get to Central Market, and turn right." "w:咁，一直行到中環街市，轉右。"
+  narrate [ "en:Build the sentence: Then go straight till you get to Central Market, and turn right." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "德輔道中" "Des Voeux Road Central" "w:德輔道中" "w:德輔道中"
+  narrate [ "en:New word." "en:It is Des Voeux Road Central, a street in Hong Kong. Say it aloud." ]
+  recall "Des Voeux Road Central" "德輔道中" "Des Voeux Road Central" "w:德輔道中"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "過" "咗" "街市" "就" "係" "德輔道中" "嘞" ] "過咗街市，就係德輔道中嘞。" "When you get past the market, you are on Des Voeux Road Central." "w:過咗街市，就係德輔道中嘞。"
+  narrate [ "en:Build the sentence: When you get past the market, you are on Des Voeux Road Central." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "問" "ask" "w:問:man6" "w:問:man6"
+  narrate [ "en:New word." "en:It means ask. Say it aloud." ]
+  recall "ask" "問" "ask" "w:問:man6"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  recall "person; someone" "人" "person; someone" "word-jan4"
+  narrate [ "en:From an earlier lesson. Say the Cantonese for this meaning, then reveal the answer." ]
+  introduce "再" "again" "w:再" "word-zoi3"
+  narrate [ "en:New word." "yue:再" "en:It means again. Say it aloud." ]
+  recall "again" "再" "again" "word-zoi3"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "去" "到" "嗰度" "再" "問" "人" "啦" ] "去到嗰度，再問人啦。" "When you get there, ask again." "w:去到嗰度，再問人啦。"
+  narrate [ "en:Build the sentence: When you get there, ask again." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "Two-part verbs: the first part is the action, the second is the result. 行到 'walk, arrive: walk as far as', 去到 'get to', 過咗 'get past'. 問人 'ask someone'."
+  narrate [ "en:Two part verbs: the action, then the result. Walk, arrive: walk as far as." "en:Go, arrive: get there. Pass, done: once you are past." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "As the passer-by, say: go straight till you get to Central Market, and turn right." "一直行到中環街市，轉右。" "Go straight till you get to Central Market, and turn right." "w:一直行到中環街市，轉右。"
+  narrate [ "en:As the passer-by, say: go straight till you get to Central Market, and turn right." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say: when you get past the market, you are on Des Voeux Road Central." "過咗街市，就係德輔道中嘞。" "When you get past the market, you are on Des Voeux Road Central." "w:過咗街市，就係德輔道中嘞。"
+  narrate [ "en:Say: when you get past the market, you are on Des Voeux Road Central." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say: when you get there, ask again." "去到嗰度，再問人啦。" "When you get there, ask again." "w:去到嗰度，再問人啦。"
+  narrate [ "en:Say: when you get there, ask again." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "問" "w:問:man6"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+  character "街市" "w:街市"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

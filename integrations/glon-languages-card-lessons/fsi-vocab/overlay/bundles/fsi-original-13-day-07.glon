@@ -1,0 +1,32 @@
+lesson-title: "Giving directions"
+lesson-objective: "Ask what places are called and direct a driver from start to finish."
+cards: reduce [
+  explain "Say it in Cantonese (FSI section V). You speak to a classmate."
+  narrate [ "en:Say it in Cantonese. You speak to a classmate, and they respond." ]
+  recall "Ask which building is the Wing On Company." "請問，邊間係永安公司呀？" "Could you please tell me which building is the Wing On Company?" "w:請問，邊間係永安公司呀？"
+  narrate [ "en:Ask which building is the Wing On Company." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "They say it's the one on the right hand side." "右手便嗰間。" "It's that one on the right hand side." "w:右手便嗰間。"
+  narrate [ "en:They say it's the one on the right hand side." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask the name of this street." "呢條街叫做咩名呀？" "What's the name of this street?" "w:呢條街叫做咩名呀？"
+  narrate [ "en:Ask the name of this street." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "They say it is Queen's Road Central." "呢條係大道中。" "This is Queen's Road Central." "w:呢條係大道中。"
+  narrate [ "en:They say it is Queen's Road Central." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask if this is Nathan Road." "呢條係唔係彌敦道呀？" "Is this Nathan Road?" "w:呢條係唔係彌敦道呀？"
+  narrate [ "en:Ask if this is Nathan Road." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "They say no: Nathan Road is on the Kowloon side." "唔係，彌敦道喺九龍嗰便。" "No: Nathan Road is on the Kowloon side." "w:唔係，彌敦道喺九龍嗰便。"
+  narrate [ "en:They say no: Nathan Road is on the Kowloon side." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say: here it is! Please stop here." "到嘞！唔該你喺呢度停車啦。" "Here it is! Please stop here." "w:到嘞！唔該你喺呢度停車啦。"
+  narrate [ "en:Say: here it is! Please stop here." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "The driver says you can't stop here: a little farther on it's OK." "呢度唔可以停車，過啲就可以。" "It's not permitted to stop here; a little farther on it's OK." "w:呢度唔可以停車，過啲就可以。"
+  narrate [ "en:The driver says you can't stop here: a little farther on it's OK." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask if it's OK to park here." "呢度可唔可以泊車呀？" "Is it OK to park here?" "w:呢度可唔可以泊車呀？"
+  narrate [ "en:Ask if it's OK to park here." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "They say no: turn in there to the right; there's a place inside." "唔可以。轉入右手便啦，入便有位。" "No. Go in there to the right: there's a place inside." "w:唔可以。轉入右手便啦，入便有位。"
+  narrate [ "en:They say no: turn in there to the right; there's a place inside." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask if they can drive." "你識唔識揸車㗎？" "Can you drive a car?" "w:你識唔識揸車㗎？"
+  narrate [ "en:Ask if they can drive." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Tell the driver to turn right just beyond the library." "圖書館過啲轉右。" "Turn right just beyond the library." "w:圖書館過啲轉右。"
+  narrate [ "en:Tell the driver to turn right just beyond the library." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "的士" "w:的士"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

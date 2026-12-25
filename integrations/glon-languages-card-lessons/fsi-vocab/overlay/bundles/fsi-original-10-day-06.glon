@@ -1,0 +1,37 @@
+lesson-title: "There's one across the street"
+lesson-objective: "Say 'there is…' about a place, ask what can be seen, and say who is there doing what."
+cards: reduce [
+  explain "There is, there are, and who is doing what where."
+  narrate [ "en:There is, there are, and who is doing what where." ]
+  build [ "佢" "喺" "門口" "等" "朋友" ] "佢喺門口等朋友。" "He's waiting at the door for a friend." "w:佢喺門口等朋友。"
+  narrate [ "en:Build the sentence: He's waiting at the door for a friend." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "佢" "喺" "銀行" "攞" "錢" ] "佢喺銀行攞錢。" "He's at the bank, withdrawing money." "w:佢喺銀行攞錢。"
+  narrate [ "en:Build the sentence: He's at the bank, withdrawing money." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "喺 + place before another verb tells where it happens: 佢喺門口等朋友 'he is waiting at the door for a friend'."
+  narrate [ "en:Be at, a place, then another verb, says where it happens: at the door, waiting for a friend." ]
+  build [ "呢度" "左近" "有" "冇" "餐室" "呀" ] "呢度左近有冇餐室呀？" "Is there a Western restaurant around here?" "w:呢度左近有冇餐室呀？"
+  narrate [ "en:Build the sentence: Is there a Western restaurant around here?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "有" "對面" "有" "間" ] "有。對面有間。" "Yes. There's one across the street." "w:有。對面有間。"
+  narrate [ "en:Build the sentence: Yes. There's one across the street." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "你" "睇" "唔" "睇" "到" "對面" "有" "咩嘢" "呀" ] "你睇唔睇到對面有咩嘢呀？" "Can you see what there is opposite us?" "w:你睇唔睇到對面有咩嘢呀？"
+  narrate [ "en:Build the sentence: Can you see what there is opposite us?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "對面" "有" "間" "酒店" ] "對面有間酒店。" "There's a hotel across the street." "w:對面有間酒店。"
+  narrate [ "en:Build the sentence: There's a hotel across the street." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "門口" "嗰度" "有" "個" "人" "搵" "你" ] "門口嗰度有個人搵你。" "There's a man at the door looking for you." "w:門口嗰度有個人搵你。"
+  narrate [ "en:Build the sentence: There's a man at the door looking for you." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "寫字樓" "嗰度" "有" "個" "美國" "人" "睇" "書" ] "寫字樓嗰度有個美國人睇書。" "In the office over there an American is reading." "w:寫字樓嗰度有個美國人睇書。"
+  narrate [ "en:Build the sentence: In the office over there an American is reading." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "嗰個人喺門口 'that man is at the door' is about a known person. 門口有個人… 'there's someone at the door…' introduces someone new."
+  narrate [ "en:That man is at the door: a person you know. At the door there is a man: someone new." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "Ask if there is a bank around here." "呢度左近有冇銀行呀？" "Is there a bank around here?" "w:呢度左近有冇銀行呀？"
+  narrate [ "en:Ask if there is a bank around here." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say yes, there's one next door." "有。隔籬有間。" "Yes. There's one next door." "w:有。隔籬有間。"
+  narrate [ "en:Say yes, there's one next door." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say there's someone over there making a phone call." "嗰便有個人打電話。" "Over there, someone is making a phone call." "w:嗰便有個人打電話。"
+  narrate [ "en:Say there's someone over there making a phone call." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask if he can see what is next door." "你睇唔睇到隔籬有咩嘢呀？" "Can you see what there is next door?" "w:你睇唔睇到隔籬有咩嘢呀？"
+  narrate [ "en:Ask if he can see what is next door." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "對面" "w:對面"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

@@ -1,0 +1,56 @@
+lesson-title: "Sold out"
+lesson-objective: "Handle 'sold out', offer an alternative, and run the whole conversation in a clothes shop."
+cards: reduce [
+  explain "In the shop: sold out, other kinds, and bigger or cheaper ones."
+  narrate [ "en:In the shop: sold out, other kinds, and bigger or cheaper ones." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  introduce "英國" "Britain; British" "w:英國" "w:英國"
+  narrate [ "en:New word." "en:It means Britain, or British. Say it aloud." ]
+  recall "Britain; British" "英國" "Britain; British" "w:英國"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "美國" "America; American" "w:cm-103" "word-cm-103"
+  narrate [ "en:New word." "yue:美國" "en:It means America, or American. Say it aloud." ]
+  recall "America; American" "美國" "America; American" "word-cm-103"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "有" "冇" "英國" "鞋" "賣" "呀" ] "有冇英國鞋賣呀？" "Do you have English shoes for sale?" "w:有冇英國鞋賣呀？"
+  narrate [ "en:Build the sentence: Do you have English shoes for sale?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "對唔住" "賣" "晒" "嘞" "美國" "嘅" "好唔好" "呀" ] "對唔住，賣晒嘞。美國嘅好唔好呀？" "I'm sorry, they're all sold out. Would American ones be all right?" "w:對唔住，賣晒嘞。美國嘅好唔好呀？"
+  narrate [ "en:Build the sentence: I'm sorry, they're all sold out. Would American ones be all right?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "你" "有" "冇" "十" "蚊" "呀" ] "你有冇十蚊呀？" "Do you have ten dollars?" "w:你有冇十蚊呀？"
+  narrate [ "en:Build the sentence: Do you have ten dollars?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "有" "你" "要" "啊" ] "有。你要啊！" "Yes I do. You want it, huh." "w:有。你要啊！"
+  narrate [ "en:Build the sentence: Yes I do. You want it, huh." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "冇" "呀" "對唔住" "嘞" ] "冇呀。對唔住嘞。" "No, I don't. I'm sorry." "w:冇呀。對唔住嘞。"
+  narrate [ "en:Build the sentence: No, I don't. I'm sorry." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "冇呀 is a simple 'no, there isn't any'; 冇嘞 means 'not any more': there used to be some."
+  narrate [ "en:Not have, with the plain particle, is a simple no. With the lively particle it means: not any more." ]
+  build [ "呢" "件" "雨褸" "細" "啲" "有" "冇" "大" "啲" "嘅" "呢" ] "呢件雨褸細啲，有冇大啲嘅呢？" "This raincoat is a bit small; do you have any larger ones?" "w:呢件雨褸細啲，有冇大啲嘅呢？"
+  narrate [ "en:Build the sentence: This raincoat is a bit small; do you have any larger ones?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "畀" "件" "大" "啲" "嘅" "我" "啦" ] "畀件大啲嘅我啦。" "Give me a larger one." "w:畀件大啲嘅我啦。"
+  narrate [ "en:Build the sentence: Give me a larger one." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "白色" "white (colour)" "w:白色" "w:白色"
+  narrate [ "en:New word." "en:It means white, the colour. Say it aloud." ]
+  recall "white (colour)" "白色" "white (colour)" "w:白色"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "我" "愛" "白色" "嗰" "件" ] "我愛白色嗰件。" "I want the white one." "w:我愛白色嗰件。"
+  narrate [ "en:Build the sentence: I want the white one." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "Say it in Cantonese (FSI section V). In a shop, the customer speaks first and the clerk responds."
+  narrate [ "en:Say it in Cantonese. In a shop, the customer speaks first, and the clerk responds." ]
+  recall "As the customer, say these shoes are pretty, and ask if they have size eight." "呢對鞋好靚，有冇八號賣呀？" "These shoes are pretty. Do you have size eight?" "w:呢對鞋好靚，有冇八號賣呀？"
+  narrate [ "en:As the customer, say these shoes are pretty, and ask if they have size eight." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the clerk, say sorry, size eight is all sold out." "對唔住，八號賣晒嘞。" "I'm sorry, size eight is all sold out." "w:對唔住，八號賣晒嘞。"
+  narrate [ "en:As the clerk, say sorry, size eight is all sold out." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the customer, say you don't like the black ones: do they have white ones?" "我唔鍾意黑色嘅，有冇白色嘅呀？" "I don't like the black ones. Do you have white ones?" "w:我唔鍾意黑色嘅，有冇白色嘅呀？"
+  narrate [ "en:As the customer, say you don't like the black ones: do they have white ones?" "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the clerk, say yes, and ask what size she wants." "有。你要幾號呀？" "Yes. What size do you want?" "w:有。你要幾號呀？"
+  narrate [ "en:As the clerk, say yes, and ask what size she wants." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the customer, say these shoes are a bit expensive: any cheaper ones?" "呢對鞋貴啲，有冇平啲嘅呀？" "These shoes are a bit expensive. Do you have cheaper ones?" "w:呢對鞋貴啲，有冇平啲嘅呀？"
+  narrate [ "en:As the customer, say these shoes are a bit expensive: any cheaper ones?" "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the clerk, say yes, those are cheaper: does she like them?" "有，嗰啲平啲，你鍾唔鍾意呀？" "Yes, those are cheaper. Do you like them?" "w:有，嗰啲平啲，你鍾唔鍾意呀？"
+  narrate [ "en:As the clerk, say yes, those are cheaper: does she like them?" "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the clerk, say this one is fifteen dollars and that one fifteen fifty: which one does she want?" "呢條十五蚊，嗰條十五個半，你愛邊條呀？" "This one is $15 and that one is $15.50. Which one do you want?" "w:呢條十五蚊，嗰條十五個半，你愛邊條呀？"
+  narrate [ "en:As the clerk, say this one is fifteen dollars and that one fifteen fifty: which one does she want?" "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "英國" "w:英國"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

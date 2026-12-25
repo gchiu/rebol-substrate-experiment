@@ -1,0 +1,49 @@
+lesson-title: "How long does it take?"
+lesson-objective: "Ask and say how long a journey takes, with fractions and rough numbers."
+cards: reduce [
+  explain "How long by plane, and how long by ship?"
+  narrate [ "en:How long by plane, and how long by ship?" ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  introduce "原來" "so (it turns out); the reason is" "w:原來" "word-jyun4-loi4"
+  narrate [ "en:New word." "yue:原來" "en:It means: so it turns out, the reason is. Say it aloud." ]
+  recall "so (it turns out); the reason is" "原來" "so (it turns out); the reason is" "word-jyun4-loi4"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "哦" "oh! (I see)" "w:哦" "w:哦"
+  narrate [ "en:New word." "en:It means: oh, I see. Say it aloud." ]
+  recall "oh! (I see)" "哦" "oh! (I see)" "w:哦"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "哦" "原來" "係" "噉" "嘅" ] "哦，原來係噉嘅。" "Oh, so that's the reason." "w:哦，原來係噉嘅。"
+  narrate [ "en:Build the sentence: Oh, so that's the reason." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "搭飛機" "要" "幾耐" "呀" ] "搭飛機要幾耐呀？" "How long does it take by plane?" "w:搭飛機要幾耐呀？"
+  narrate [ "en:Build the sentence: How long does it take by plane?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "一" "日" "多" "啲" "啫" ] "一日多啲啫。" "Only a little over one day." "w:一日多啲啫。"
+  narrate [ "en:Build the sentence: Only a little over one day." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "搭船" "就" "要" "十" "幾" "日" "嘅" "喇" ] "搭船就要十幾日嘅喇。" "If you take a ship, then it takes more than ten days." "w:搭船就要十幾日嘅喇。"
+  narrate [ "en:Build the sentence: If you take a ship, then it takes more than ten days." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "三" "個" "鐘頭" ] "三個鐘頭" "three hours" "w:三個鐘頭"
+  narrate [ "en:Build the sentence: three hours." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "三" "個" "幾" "鐘頭" ] "三個幾鐘頭" "three hours and some" "w:三個幾鐘頭"
+  narrate [ "en:Build the sentence: three hours and some." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "三" "個" "半" "鐘頭" ] "三個半鐘頭" "three and a half hours" "w:三個半鐘頭"
+  narrate [ "en:Build the sentence: three and a half hours." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "半" "個" "鐘頭" ] "半個鐘頭" "half an hour" "w:半個鐘頭"
+  narrate [ "en:Build the sentence: half an hour." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "三" "四" "日" ] "三四日" "three or four days" "w:三四日"
+  narrate [ "en:Build the sentence: three or four days." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "二" "十" "幾" "個" "人" ] "二十幾個人" "twenty-some people" "w:二十幾個人"
+  narrate [ "en:Build the sentence: twenty-some people." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "要 + time means 'it takes'. 幾 after ten, twenty, a hundred means 'and some': 十幾日 'more than ten days'. 半 'half' and 幾 'some' go after the measure word: 三個半鐘頭. Neighbouring numbers give a rough count: 三四日."
+  narrate [ "en:Takes, plus a time, means it takes that long." "en:Some, after ten, means more than ten. Half goes after the measure word: three and a half hours." "en:Two neighbouring numbers give a rough count: three or four days." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "As Mr Ma, say oh, so that's the reason. Ask how long it takes by plane." "哦，原來係噉嘅。搭飛機要幾耐呀？" "Oh, so that's the reason. How long does it take by plane?" "w:哦，原來係噉嘅。搭飛機要幾耐呀？"
+  narrate [ "en:As Mr Ma, say oh, so that's the reason. Ask how long it takes by plane." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As Miss Lee, say only a little over a day: by ship more than ten days." "一日多啲啫。搭船就要十幾日嘅喇。" "Only a little over one day. By ship it takes more than ten days." "w:一日多啲啫。搭船就要十幾日嘅喇。"
+  narrate [ "en:As Miss Lee, say only a little over a day: by ship more than ten days." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say it takes about two and a half hours." "要兩個半鐘頭左右。" "It takes about two and a half hours." "w:要兩個半鐘頭左右。"
+  narrate [ "en:Say it takes about two and a half hours." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say there were thirty-some people." "有三十幾個人。" "There were thirty-some people." "w:有三十幾個人。"
+  narrate [ "en:Say there were thirty-some people." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "船" "w:船"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

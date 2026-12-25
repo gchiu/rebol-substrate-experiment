@@ -1,0 +1,71 @@
+lesson-title: "A bowl of rice"
+lesson-objective: "Ask a waiter for bowls, cups, spoons and chopsticks, and for one more of something."
+cards: reduce [
+  explain "At the table: bowls, cups and chopsticks."
+  narrate [ "en:At the table: bowls, cups and chopsticks." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  introduce "碗" "bowl; a bowl of" "w:碗" "word-wun2"
+  narrate [ "en:New word." "yue:碗" "en:It means a bowl, or a bowl of. Say it aloud." ]
+  recall "bowl; a bowl of" "碗" "bowl; a bowl of" "word-wun2"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "飲" "碗" "湯" "啦" ] "飲碗湯啦。" "Please have a bowl of soup." "w:飲碗湯啦。"
+  narrate [ "en:Build the sentence: Please have a bowl of soup." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "飲" "多" "碗" "湯" "啦" ] "飲多碗湯啦。" "Have another bowl of soup." "w:飲多碗湯啦。"
+  narrate [ "en:Build the sentence: Have another bowl of soup." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "杯" "cup; a cup or glass of" "w:cm-62" "word-cm-62"
+  narrate [ "en:New word." "yue:杯" "en:It means a cup, or a cup of. Say it aloud." ]
+  recall "cup; a cup or glass of" "杯" "cup; a cup or glass of" "word-cm-62"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "唔該" "你" "畀" "杯" "茶" "我" "啦" ] "唔該你畀杯茶我啦。" "Please give me a cup of tea." "w:唔該你畀杯茶我啦。"
+  narrate [ "en:Build the sentence: Please give me a cup of tea." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "白飯" "plain rice" "w:白飯" "w:白飯"
+  narrate [ "en:New word." "en:It means plain rice. Say it aloud." ]
+  recall "plain rice" "白飯" "plain rice" "w:白飯"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "唔該" "你" "畀" "多" "碗" "白飯" "我" "啦" ] "唔該你畀多碗白飯我啦。" "Please give me another bowl of rice." "w:唔該你畀多碗白飯我啦。"
+  narrate [ "en:Build the sentence: Please give me another bowl of rice." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "炒飯" "fried rice" "w:炒飯" "word-caau2-faan6"
+  narrate [ "en:New word." "yue:炒飯" "en:It means fried rice. Say it aloud." ]
+  recall "fried rice" "炒飯" "fried rice" "word-caau2-faan6"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "炒麵" "fried noodles" "w:炒麵" "w:炒麵"
+  narrate [ "en:New word." "en:It means fried noodles. Say it aloud." ]
+  recall "fried noodles" "炒麵" "fried noodles" "w:炒麵"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "湯麵" "noodle soup" "w:湯麵" "w:湯麵"
+  narrate [ "en:New word." "en:It means noodle soup. Say it aloud." ]
+  recall "noodle soup" "湯麵" "noodle soup" "w:湯麵"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "你" "鍾意" "食" "炒麵" "定係" "湯麵" "呢" ] "你鍾意食炒麵定係湯麵呢？" "Would you like fried noodles or noodle soup?" "w:你鍾意食炒麵定係湯麵呢？"
+  narrate [ "en:Build the sentence: Would you like fried noodles or noodle soup?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "匙羹" "spoon" "w:匙羹" "w:匙羹"
+  narrate [ "en:New word." "en:It means a spoon. Say it aloud." ]
+  recall "spoon" "匙羹" "spoon" "w:匙羹"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "筷子" "chopsticks" "w:筷子" "w:筷子"
+  narrate [ "en:New word." "en:It means chopsticks. Say it aloud." ]
+  recall "chopsticks" "筷子" "chopsticks" "w:筷子"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "畀" "隻" "匙羹" "我" "啦" ] "畀隻匙羹我啦。" "Please give me a spoon." "w:畀隻匙羹我啦。"
+  narrate [ "en:Build the sentence: Please give me a spoon." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "唔該" "你" "畀" "多" "對" "筷子" "我" "啦" ] "唔該你畀多對筷子我啦。" "Please give me another pair of chopsticks." "w:唔該你畀多對筷子我啦。"
+  narrate [ "en:Build the sentence: Please give me another pair of chopsticks." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "唔該" "你" "拎" "多" "兩" "隻" "杯" "嚟" "添" ] "唔該你拎多兩隻杯嚟添。" "Bring two more cups, too." "w:唔該你拎多兩隻杯嚟添。"
+  narrate [ "en:Build the sentence: Bring two more cups, too." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "碗 and 杯 are measure words: 一碗湯 'a bowl of soup', 一杯茶 'a cup of tea'. Spoons take 隻; chopsticks come in pairs, 對."
+  narrate [ "en:Bowl and cup are measure words: a bowl of soup, a cup of tea." "en:Spoons take the measure word for single things. Chopsticks come in pairs." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "Ask the waiter for a bowl of noodle soup." "唔該你畀碗湯麵我啦。" "Please give me a bowl of noodle soup." "w:唔該你畀碗湯麵我啦。"
+  narrate [ "en:Ask the waiter for a bowl of noodle soup." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask for another cup of coffee." "唔該你畀多杯咖啡我啦。" "Please give me another cup of coffee." "w:唔該你畀多杯咖啡我啦。"
+  narrate [ "en:Ask for another cup of coffee." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask for a plate of fried rice." "畀個炒飯我啦。" "Give me an order of fried rice." "w:畀個炒飯我啦。"
+  narrate [ "en:Ask for a plate of fried rice." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask him to bring another spoon." "唔該你拎多隻匙羹嚟。" "Please bring another spoon." "w:唔該你拎多隻匙羹嚟。"
+  narrate [ "en:Ask him to bring another spoon." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "碗" "w:碗"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+  character "杯" "w:cm-62"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

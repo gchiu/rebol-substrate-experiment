@@ -1,0 +1,53 @@
+lesson-title: "The tea's gone cold"
+lesson-objective: "Say something has become cold, and ask for a replacement or one more."
+cards: reduce [
+  explain "A Sei feels the teapot."
+  narrate [ "en:A Sei feels the teapot." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  build [ "啲" "茶" "凍" "咗" "嘞" ] "啲茶凍咗嘞。" "The tea's gotten cold." "w:啲茶凍咗嘞。"
+  narrate [ "en:Build the sentence: The tea's gotten cold." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "沖過" "make another (as a replacement)" "w:沖過" "w:沖過"
+  narrate [ "en:New word." "en:It means make another, as a replacement. Say it aloud." ]
+  recall "make another (as a replacement)" "沖過" "make another (as a replacement)" "w:沖過"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "等" "我" "同" "你" "沖過" "壺" "熱" "嘅" "啦" ] "等我同你沖過壺熱嘅啦。" "Let me make you another hot one." "w:等我同你沖過壺熱嘅啦。"
+  narrate [ "en:Build the sentence: Let me make you another hot one." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "唔該" ] "唔該。" "Thanks." "word-m4-goi1"
+  narrate [ "en:Build the sentence: Thanks." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "啲" "湯" "唔" "好" "飲" "凍" "嘅" ] "啲湯唔好飲，凍嘅。" "The soup doesn't taste good: it's cold." "w:啲湯唔好飲，凍嘅。"
+  narrate [ "en:Build the sentence: The soup doesn't taste good: it's cold." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "啲" "湯" "凍" "咗" "唔" "好" "飲" "嘅" ] "啲湯凍咗，唔好飲嘅。" "The soup has gotten cold: it doesn't taste good." "w:啲湯凍咗，唔好飲嘅。"
+  narrate [ "en:Build the sentence: The soup has gotten cold: it doesn't taste good." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "啲" "茶" "飲" "晒" "嘞" "沖" "多" "壺" "嚟" "啦" ] "啲茶飲晒嘞，沖多壺嚟啦。" "The tea's all drunk up. Please make an additional potful." "w:啲茶飲晒嘞，沖多壺嚟啦。"
+  narrate [ "en:Build the sentence: The tea's all drunk up. Please make an additional potful." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "塊" "piece; measure word for a cloth" "w:塊" "w:塊"
+  narrate [ "en:New word." "en:It is the measure word for a piece, like a cloth. Say it aloud." ]
+  recall "piece; measure word for a cloth" "塊" "piece; measure word for a cloth" "w:塊"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  recall "cloth; fabric" "布" "cloth; fabric" "word-bou3"
+  narrate [ "en:From an earlier lesson. Say the Cantonese for this meaning, then reveal the answer." ]
+  introduce "抹" "wipe" "w:抹" "w:抹"
+  narrate [ "en:New word." "en:It means wipe. Say it aloud." ]
+  recall "wipe" "抹" "wipe" "w:抹"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "拎" "塊" "布" "嚟" "抹" ] "拎塊布嚟抹。" "Bring a cloth to wipe it up." "w:拎塊布嚟抹。"
+  narrate [ "en:Build the sentence: Bring a cloth to wipe it up." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "佢" "買" "好" "多" "嘢" "嚟" "請客" ] "佢買好多嘢嚟請客。" "She bought a lot of things to have a dinner party." "w:佢買好多嘢嚟請客。"
+  narrate [ "en:Build the sentence: She bought a lot of things to have a dinner party." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "An adjective + 咗 describes a change: 凍咗 'has gone cold'. Verb + 過 + measure means 'another, to replace it'; verb + 多 + measure, 'one more, in addition'. 嚟 between two verb phrases means 'in order to': 拎布嚟抹."
+  narrate [ "en:An adjective, and the suffix for done, describes a change: it has gone cold." "en:A verb, pass, and a measure word, means another, to replace it. A verb, more, and a measure word, means one more." "en:Come, between two verb phrases, means in order to." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "As A Sei, say the tea's gone cold: let me make you another hot one." "啲茶凍咗嘞。等我同你沖過壺熱嘅啦。" "The tea's gotten cold. Let me make you another hot one." "w:啲茶凍咗嘞。等我同你沖過壺熱嘅啦。"
+  narrate [ "en:As A Sei, say the tea's gone cold: let me make you another hot one." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As Mrs Brown, say thanks." "唔該。" "Thanks." "word-m4-goi1"
+  narrate [ "en:As Mrs Brown, say thanks." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say the tea's all drunk up: please make another potful." "啲茶飲晒嘞，沖多壺嚟啦。" "The tea's all drunk up. Please make an additional potful." "w:啲茶飲晒嘞，沖多壺嚟啦。"
+  narrate [ "en:Say the tea's all drunk up: please make another potful." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask why he isn't drinking his tea." "你點解唔飲茶呀？" "How come you're not drinking your tea?" "w:你點解唔飲茶呀？"
+  narrate [ "en:Ask why he isn't drinking his tea." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "They say because it's already cold." "因為已經凍咗。" "Because it's already cold." "w:因為已經凍咗。"
+  narrate [ "en:They say because it's already cold." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "凍" "w:凍"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

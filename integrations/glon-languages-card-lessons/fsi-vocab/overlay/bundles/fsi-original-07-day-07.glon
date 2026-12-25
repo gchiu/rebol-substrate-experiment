@@ -1,0 +1,50 @@
+lesson-title: "Shopping for the week"
+lesson-objective: "Run whole grocery conversations: what you want, the price per unit, and how many."
+cards: reduce [
+  explain "Putting it together: whole conversations at the grocery."
+  narrate [ "en:Putting it all together: whole conversations at the grocery." ]
+  recall "milk" "牛奶" "milk" "w:牛奶"
+  narrate [ "en:From an earlier lesson. Say the Cantonese for this meaning, then reveal the answer." ]
+  build [ "啲" "牛奶" "個" "八" "銀錢" "枝" ] "啲牛奶個八銀錢枝。" "The milk is $1.80 a bottle." "w:啲牛奶個八銀錢枝。"
+  narrate [ "en:Build the sentence: The milk is $1.80 a bottle." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "啲" "蕉" "五" "毫子" "斤" ] "啲蕉五毫子斤。" "The bananas are 50 cents a catty." "w:啲蕉五毫子斤。"
+  narrate [ "en:Build the sentence: The bananas are 50 cents a catty." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "啲" "蕉" "係" "唔係" "賣" "五" "毫子" "斤" "呀" ] "啲蕉係唔係賣五毫子斤呀？" "Do the bananas sell for 50 cents a catty?" "w:啲蕉係唔係賣五毫子斤呀？"
+  narrate [ "en:Build the sentence: Do the bananas sell for 50 cents a catty?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "啲" "煙仔" "點" "賣" "呀" ] "啲煙仔點賣呀？" "What do these cigarettes sell for?" "w:啲煙仔點賣呀？"
+  narrate [ "en:Build the sentence: What do these cigarettes sell for?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "個" "二" "銀錢" "包" "你" "買" "幾多" "包" "呀" ] "個二銀錢包。你買幾多包呀？" "$1.20 a pack. How many packs do you want?" "w:個二銀錢包。你買幾多包呀？"
+  narrate [ "en:Build the sentence: $1.20 a pack. How many packs do you want?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "一" "包" "夠" "嘞" ] "一包夠嘞。" "One pack is enough." "w:一包夠嘞。"
+  narrate [ "en:Build the sentence: One pack is enough." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "同" "and (joining two nouns)" "w:同" "word-tung4"
+  narrate [ "en:New word." "yue:同" "en:It means and, between two nouns: pork and milk. Say it aloud." ]
+  recall "and (joining two nouns)" "同" "and (joining two nouns)" "word-tung4"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "豬肉" "同" "牛奶" ] "豬肉同牛奶" "pork and milk" "w:豬肉同牛奶"
+  narrate [ "en:Build the sentence: pork and milk." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "Say it in Cantonese (FSI section V). First the clerk asks and the customer answers; then the customer asks and the clerk answers."
+  narrate [ "en:Say it in Cantonese. First the clerk asks and the customer answers. Then the other way round." ]
+  recall "As the clerk, ask what she wants to buy." "你想買咩嘢呀？" "What do you want to buy?" "w:你想買咩嘢呀？"
+  narrate [ "en:As the clerk, ask what she wants to buy." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the customer, say you want some beef, and also some pork and milk." "我想買啲牛肉，都想買啲豬肉同牛奶。" "I want some beef, and also some pork and milk." "w:我想買啲牛肉，都想買啲豬肉同牛奶。"
+  narrate [ "en:As the customer, say you want some beef, and also some pork and milk." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the clerk, ask if five pounds of sugar is enough." "五磅糖夠唔夠呀？" "Is five pounds of sugar enough?" "w:五磅糖夠唔夠呀？"
+  narrate [ "en:As the clerk, ask if five pounds of sugar is enough." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the customer, say no, give me ten pounds." "唔夠，畀十磅我啦。" "Not enough. Give me ten pounds." "w:唔夠，畀十磅我啦。"
+  narrate [ "en:As the customer, say no, give me ten pounds." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the customer, ask how much the beef sells for." "啲牛肉點賣呀？" "How much does the beef sell for?" "w:啲牛肉點賣呀？"
+  narrate [ "en:As the customer, ask how much the beef sells for." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the clerk, say five dollars eighty a catty." "五個八銀錢斤。" "$5.80 a catty." "w:五個八銀錢斤。"
+  narrate [ "en:As the clerk, say five dollars eighty a catty." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the customer, ask if this fish is three dollars a catty." "呢啲魚係唔係三蚊斤呀？" "Is this fish $3 a catty?" "w:呢啲魚係唔係三蚊斤呀？"
+  narrate [ "en:As the customer, ask if this fish is three dollars a catty." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the clerk, say no, this is two eighty; those are three dollars." "唔係，呢啲兩個八，嗰啲三蚊斤。" "No, this is $2.80; those are $3 a catty." "w:唔係，呢啲兩個八，嗰啲三蚊斤。"
+  narrate [ "en:As the clerk, say no, this is two eighty; those are three dollars." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the customer, ask how much the sugar is per pound." "啲糖幾多錢磅呀？" "How much is the sugar per pound?" "w:啲糖幾多錢磅呀？"
+  narrate [ "en:As the customer, ask how much the sugar is per pound." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the clerk, say seventy five cents a pound." "七毫半磅。" "75 cents a pound." "w:七毫半磅。"
+  narrate [ "en:As the clerk, say seventy five cents a pound." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "買" "w:買"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

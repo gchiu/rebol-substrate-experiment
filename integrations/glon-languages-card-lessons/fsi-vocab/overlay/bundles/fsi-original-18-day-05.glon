@@ -1,0 +1,55 @@
+lesson-title: "For two years"
+lesson-objective: "Say how long something lasted, and ask how long."
+cards: reduce [
+  explain "How long."
+  narrate [ "en:How long." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  build [ "佢" "打算" "讀" "兩" "年" "英文" ] "佢打算讀兩年英文。" "He plans to take two years of English." "w:佢打算讀兩年英文。"
+  narrate [ "en:Build the sentence: He plans to take two years of English." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "佢" "讀" "咗" "兩" "年" "英文" ] "佢讀咗兩年英文。" "He took two years of English." "w:佢讀咗兩年英文。"
+  narrate [ "en:Build the sentence: He took two years of English." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "我" "學" "過" "三" "年" "英文" ] "我學過三年英文。" "I studied English for three years (and am not studying it now)." "w:我學過三年英文。"
+  narrate [ "en:Build the sentence: I studied English for three years (and am not studying it now)." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "佢" "喺" "呢度" "住" "咗" "三" "年" "喇" ] "佢喺呢度住咗三年喇。" "He has lived here three years." "w:佢喺呢度住咗三年喇。"
+  narrate [ "en:Build the sentence: He has lived here three years." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "佢" "去" "咗" "三" "個" "禮拜" "喇" ] "佢去咗三個禮拜喇。" "He has been gone for three weeks." "w:佢去咗三個禮拜喇。"
+  narrate [ "en:Build the sentence: He has been gone for three weeks." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "鐘頭" "hour" "w:鐘頭" "w:鐘頭"
+  narrate [ "en:New word." "en:It means an hour. Say it aloud." ]
+  recall "hour" "鐘頭" "hour" "w:鐘頭"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "波" "ball" "w:波" "w:波"
+  narrate [ "en:New word." "en:It means a ball. Play ball splits around the time spent. Say it aloud." ]
+  recall "ball" "波" "ball" "w:波"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "我" "打" "咗" "一" "個" "鐘頭" "波" ] "我打咗一個鐘頭波。" "I played ball for an hour." "w:我打咗一個鐘頭波。"
+  narrate [ "en:Build the sentence: I played ball for an hour." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "字" "a five-minute period (on the clock)" "w:字" "word-zi6"
+  narrate [ "en:New word." "yue:字" "en:On the clock, each one is five minutes. Say it aloud." ]
+  recall "a five-minute period (on the clock)" "字" "a five-minute period (on the clock)" "word-zi6"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "我" "等" "咗" "佢" "兩" "個" "字" ] "我等咗佢兩個字。" "I waited for her for ten minutes." "w:我等咗佢兩個字。"
+  narrate [ "en:Build the sentence: I waited for her for ten minutes." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "你" "等" "咗" "佢" "幾" "個" "字" "呀" ] "你等咗佢幾個字呀？" "How many five-minute periods have you waited for him?" "w:你等咗佢幾個字呀？"
+  narrate [ "en:Build the sentence: How many five-minute periods have you waited for him?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "冇幾耐" "not very long" "w:冇幾耐" "w:冇幾耐"
+  narrate [ "en:New word." "en:It means not very long. Say it aloud." ]
+  recall "not very long" "冇幾耐" "not very long" "w:冇幾耐"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "佢" "嚟" "咗" "冇幾耐" "啫" ] "佢嚟咗冇幾耐啫。" "He's been here for just a short time." "w:佢嚟咗冇幾耐啫。"
+  narrate [ "en:Build the sentence: He's been here for just a short time." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "Time spent comes after the verb: 讀咗兩年英文. With most verb-object phrases the time comes before the object: 打咗一個鐘頭波 'played an hour of ball'. With a person as object, it comes after: 等咗佢兩個字. 過 instead of 咗 means the activity is over."
+  narrate [ "en:Time spent comes after the verb." "en:With most objects, the time comes before the object: played an hour of ball. With a person, it comes after." "en:The experience suffix, instead of the suffix for done, means the activity is over." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "Ask how long he has been here." "佢嚟咗幾耐呀？" "How long has he been here?" "w:佢嚟咗幾耐呀？"
+  narrate [ "en:Ask how long he has been here." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say he has been here several years." "佢嚟咗幾年喇。" "He has been here several years." "w:佢嚟咗幾年喇。"
+  narrate [ "en:Say he has been here several years." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say you waited for him for half an hour." "我等咗佢半個鐘頭。" "I waited for him for half an hour." "w:我等咗佢半個鐘頭。"
+  narrate [ "en:Say you waited for him for half an hour." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say she has been gone for not very long." "佢去咗冇幾耐啫。" "She has been gone for just a little while." "w:佢去咗冇幾耐啫。"
+  narrate [ "en:Say she has been gone for not very long." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "鐘頭" "w:鐘頭"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

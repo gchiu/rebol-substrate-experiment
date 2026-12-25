@@ -1,0 +1,55 @@
+lesson-title: "Be sure to come and see me"
+lesson-objective: "Offer your address, invite someone to visit, and say where you were born."
+cards: reduce [
+  explain "The American invites his new friend."
+  narrate [ "en:The American invites his new friend." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  introduce "下次" "next time" "w:下次" "w:下次"
+  narrate [ "en:New word." "en:It means next time. Say it aloud." ]
+  recall "next time" "下次" "next time" "w:下次"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "你" "下次" "係" "唔" "係" "都係" "去" "華盛頓" "呀" ] "你下次係唔係都係去華盛頓呀？" "Will you go to Washington next time, too?" "w:你下次係唔係都係去華盛頓呀？"
+  narrate [ "en:Build the sentence: Will you go to Washington next time, too?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "係" "呀" ] "係呀。" "That's right." "fsi29c-s-e52cf88038"
+  narrate [ "en:Build the sentence: That's right." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "地址" "address" "w:地址" "w:地址"
+  narrate [ "en:New word." "en:It means an address. Say it aloud." ]
+  recall "address" "地址" "address" "w:地址"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  recall "write" "寫" "write" "word-se2"
+  narrate [ "en:From an earlier lesson. Say the Cantonese for this meaning, then reveal the answer." ]
+  build [ "等" "我" "寫" "我" "個" "地址" "畀" "你" "啦" ] "等我寫我個地址畀你啦。" "Let me write my address for you." "w:等我寫我個地址畀你啦。"
+  narrate [ "en:Build the sentence: Let me write my address for you." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "至緊要" "be sure to; by all means" "w:至緊要" "w:至緊要"
+  narrate [ "en:New word." "en:Before a verb it means: be sure to. Say it aloud." ]
+  recall "be sure to; by all means" "至緊要" "be sure to; by all means" "w:至緊要"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  recall "sit" "坐" "sit" "word-co5"
+  narrate [ "en:From an earlier lesson. Say the Cantonese for this meaning, then reveal the answer." ]
+  build [ "到" "咗" "華盛頓" "至緊要" "嚟" "我哋" "度" "坐" "吓" "啊" ] "到咗華盛頓，至緊要嚟我哋度坐吓啊。" "When you get to Washington, be sure to come and see me." "w:到咗華盛頓，至緊要嚟我哋度坐吓啊。"
+  narrate [ "en:Build the sentence: When you get to Washington, be sure to come and see me." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "呀" "我" "都" "唔知" "你" "屋企" "喺" "華盛頓" "添" ] "呀，我都唔知你屋企喺華盛頓添。" "Oh, I didn't know your home was in Washington." "w:呀，我都唔知你屋企喺華盛頓添。"
+  narrate [ "en:Build the sentence: Oh, I didn't know your home was in Washington." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "出世" "be born" "w:出世" "w:出世"
+  narrate [ "en:New word." "en:It means be born. Say it aloud." ]
+  recall "be born" "出世" "be born" "w:出世"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "係" "呀" "我" "喺" "嗰度" "出世" "嘅" ] "係呀。我喺嗰度出世嘅。" "Yes, I was born there." "w:係呀。我喺嗰度出世嘅。"
+  narrate [ "en:Build the sentence: Yes, I was born there." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "Traditionally a Chinese person says they come from their ancestral village, which may not be where they were born. 嚟我哋度坐吓 'come and sit at our place' is the ordinary invitation to visit."
+  narrate [ "en:Traditionally, a Chinese person says they come from their ancestral village, which may not be where they were born." "en:Come and sit at our place is the ordinary invitation to visit." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "As the American, ask if he will go to Washington next time too." "你下次係唔係都係去華盛頓呀？" "Will you go to Washington next time, too?" "w:你下次係唔係都係去華盛頓呀？"
+  narrate [ "en:As the American, ask if he will go to Washington next time too." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say: let me write my address for you. Be sure to come and see me." "等我寫我個地址畀你啦。到咗華盛頓，至緊要嚟我哋度坐吓啊。" "Let me write my address for you. When you get to Washington, be sure to come and see me." "w:等我寫我個地址畀你啦。到咗華盛頓，至緊要嚟我哋度坐吓啊。"
+  narrate [ "en:Say: let me write my address for you. Be sure to come and see me." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the Chinese guest, say you didn't know his home was in Washington." "呀，我都唔知你屋企喺華盛頓添。" "Oh, I didn't know your home was in Washington." "w:呀，我都唔知你屋企喺華盛頓添。"
+  narrate [ "en:As the Chinese guest, say you didn't know his home was in Washington." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the American, say yes, you were born there." "係呀。我喺嗰度出世嘅。" "Yes, I was born there." "w:係呀。我喺嗰度出世嘅。"
+  narrate [ "en:As the American, say yes, you were born there." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "地址" "w:地址"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+  character "寫" "w:寫"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

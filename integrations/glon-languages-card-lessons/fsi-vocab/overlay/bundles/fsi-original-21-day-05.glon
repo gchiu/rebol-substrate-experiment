@@ -1,0 +1,53 @@
+lesson-title: "How old? How tall?"
+lesson-objective: "Ask and give age, height and weight."
+cards: reduce [
+  explain "Age, height and weight."
+  narrate [ "en:Age, height and weight." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  introduce "幾大" "how old?" "w:幾大" "w:幾大"
+  narrate [ "en:New word." "en:It means how old? Say it aloud." ]
+  recall "how old?" "幾大" "how old?" "w:幾大"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "歲" "years of age" "w:歲" "w:歲"
+  narrate [ "en:New word." "en:It means years of age. Say it aloud." ]
+  recall "years of age" "歲" "years of age" "w:歲"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "你" "爸爸" "幾大" "呀" ] "你爸爸幾大呀？" "How old is your father?" "w:你爸爸幾大呀？"
+  narrate [ "en:Build the sentence: How old is your father?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "佢" "五" "十" "五" "歲" "佢" "大" "過" "我" "媽媽" "三" "歲" ] "佢五十五歲。佢大過我媽媽三歲。" "He's 55 years old. He's three years older than my mother." "w:佢五十五歲。佢大過我媽媽三歲。"
+  narrate [ "en:Build the sentence: He's 55 years old. He's three years older than my mother." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "我" "細" "過" "佢" "兩" "歲" ] "我細過佢兩歲。" "I'm two years younger than he." "w:我細過佢兩歲。"
+  narrate [ "en:Build the sentence: I'm two years younger than he." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "你" "爸爸" "幾" "高" "呀" ] "你爸爸幾高呀？" "How tall is your father?" "w:你爸爸幾高呀？"
+  narrate [ "en:Build the sentence: How tall is your father?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "呎" "foot (measurement)" "w:呎" "w:呎"
+  narrate [ "en:New word." "en:It means a foot, in measurement. Say it aloud." ]
+  recall "foot (measurement)" "呎" "foot (measurement)" "w:呎"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "我" "哥哥" "六" "呎" "高" "但係" "我" "淨係" "五" "呎" "十" "吋" ] "我哥哥六呎高，但係我淨係五呎十吋。" "My elder brother is six feet tall, but I'm just five foot ten." "w:我哥哥六呎高，但係我淨係五呎十吋。"
+  narrate [ "en:Build the sentence: My elder brother is six feet tall, but I'm just five foot ten." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "重" "heavy" "w:重" "word-cung5"
+  narrate [ "en:New word." "yue:重" "en:It means heavy. Say it aloud." ]
+  recall "heavy" "重" "heavy" "word-cung5"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "呢" "張" "枱" "有" "幾" "重" "呀" ] "呢張枱有幾重呀？" "How heavy is this table?" "w:呢張枱有幾重呀？"
+  narrate [ "en:Build the sentence: How heavy is this table?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "呢" "張" "枱" "四" "呎" "長" ] "呢張枱四呎長。" "This table is four feet in length." "w:呢張枱四呎長。"
+  narrate [ "en:Build the sentence: This table is four feet in length." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "A Chinese child counts as one year old at birth, and gains a year at every Chinese New Year, so 歲 is only roughly 'years old'. 幾 + adjective? asks how much: 幾高? 'how tall?' 大 and 細 compare ages: 大過 'older than'."
+  narrate [ "en:A Chinese child counts as one year old at birth, and gains a year at every Chinese New Year." "en:How, plus an adjective, asks how much: how tall? Big and small compare ages: older, younger." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "Ask how old they are." "你幾大呀？" "How old are you?" "w:你幾大呀？"
+  narrate [ "en:Ask how old they are." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say you are twenty-five." "我二十五歲。" "I'm twenty-five." "w:我二十五歲。"
+  narrate [ "en:Say you are twenty-five." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask how tall their brother is." "你細佬幾高呀？" "How tall is your younger brother?" "w:你細佬幾高呀？"
+  narrate [ "en:Ask how tall their brother is." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask if the new table they bought is very heavy." "你買嗰張新枱係唔係好重呀？" "Is that new table you bought very heavy?" "w:你買嗰張新枱係唔係好重呀？"
+  narrate [ "en:Ask if the new table they bought is very heavy." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "They say not as heavy as the old one." "冇舊嗰張咁重。" "Not as heavy as our old one." "w:冇舊嗰張咁重。"
+  narrate [ "en:They say not as heavy as the old one." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "歲" "w:歲"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

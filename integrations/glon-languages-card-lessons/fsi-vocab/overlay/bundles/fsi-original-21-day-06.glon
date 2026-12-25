@@ -1,0 +1,65 @@
+lesson-title: "Always, sometimes, rarely"
+lesson-objective: "Say how often you do something, and say what is easy or hard."
+cards: reduce [
+  explain "How often."
+  narrate [ "en:How often." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  build [ "我" "時時" "都" "出街" "食飯" "嘅" ] "我時時都出街食飯嘅。" "I always eat out." "w:我時時都出街食飯嘅。"
+  narrate [ "en:Build the sentence: I always eat out." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "好多時" "very often" "w:好多時" "w:好多時"
+  narrate [ "en:New word." "en:It means very often. Say it aloud." ]
+  recall "very often" "好多時" "very often" "w:好多時"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "我" "好多時" "都" "出街" "食飯" "嘅" ] "我好多時都出街食飯嘅。" "I eat out very often." "w:我好多時都出街食飯嘅。"
+  narrate [ "en:Build the sentence: I eat out very often." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "有時" "sometimes" "w:有時" "word-jau5-si4"
+  narrate [ "en:New word." "yue:有時" "en:It means sometimes. Say it aloud." ]
+  recall "sometimes" "有時" "sometimes" "word-jau5-si4"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "我" "有時" "出街" "食飯" ] "我有時出街食飯。" "Sometimes I eat out." "w:我有時出街食飯。"
+  narrate [ "en:Build the sentence: Sometimes I eat out." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  recall "very little; very few" "好少" "very little; very few" "w:好少"
+  narrate [ "en:From an earlier lesson. Say the Cantonese for this meaning, then reveal the answer." ]
+  build [ "我" "好少" "出街" "食飯" ] "我好少出街食飯。" "I seldom eat out." "w:我好少出街食飯。"
+  narrate [ "en:Build the sentence: I seldom eat out." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "我" "日日" "都" "睇電視" "嘅" ] "我日日都睇電視嘅。" "I watch television every day." "w:我日日都睇電視嘅。"
+  narrate [ "en:Build the sentence: I watch television every day." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "易" "easy" "w:易" "w:易"
+  narrate [ "en:New word." "en:It means easy. Say it aloud." ]
+  recall "easy" "易" "easy" "w:易"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "難" "difficult" "w:難" "word-naan4"
+  narrate [ "en:New word." "yue:難" "en:It means difficult. Say it aloud." ]
+  recall "difficult" "難" "difficult" "word-naan4"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "國語" "Mandarin (the national language)" "w:國語" "word-gwok3-jyu5"
+  narrate [ "en:New word." "yue:國語" "en:It means Mandarin. Say it aloud." ]
+  recall "Mandarin (the national language)" "國語" "Mandarin (the national language)" "word-gwok3-jyu5"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "你" "話" "國語" "易" "定係" "廣東話" "易" "呀" ] "你話國語易，定係廣東話易呀？" "Which do you think is easier: Mandarin or Cantonese?" "w:你話國語易，定係廣東話易呀？"
+  narrate [ "en:Build the sentence: Which do you think is easier: Mandarin or Cantonese?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "我" "話" "國語" "易" "過" "廣東話" ] "我話國語易過廣東話。" "I think Mandarin is easier than Cantonese." "w:我話國語易過廣東話。"
+  narrate [ "en:Build the sentence: I think Mandarin is easier than Cantonese." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "廣東話" "比較" "難" "學" "但係" "好" "有趣" ] "廣東話比較難學，但係好有趣。" "It's comparatively hard to learn, but it's very interesting." "w:廣東話比較難學，但係好有趣。"
+  narrate [ "en:Build the sentence: It's comparatively hard to learn, but it's very interesting." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "叻" "smart; clever" "w:叻" "w:叻"
+  narrate [ "en:New word." "en:It means smart, or clever. Say it aloud." ]
+  recall "smart; clever" "叻" "smart; clever" "w:叻"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "佢" "個" "仔" "冇" "李" "太太" "個" "仔" "咁" "叻" ] "佢個仔冇李太太個仔咁叻。" "Her son isn't as smart as Mrs Lee's." "w:佢個仔冇李太太個仔咁叻。"
+  narrate [ "en:Build the sentence: Her son isn't as smart as Mrs Lee's." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "Frequency words go before the verb; 時時, 好多時 and 日日 take 都, and the sentence often ends with 嘅."
+  narrate [ "en:How-often words go before the verb." "en:Always, very often and every day take also before the verb." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "Say you often go out to have tea on Sundays." "我哋禮拜日好多時都出去飲茶。" "We often go out to have tea on Sundays." "w:我哋禮拜日好多時都出去飲茶。"
+  narrate [ "en:Say you often go out to have tea on Sundays." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "They say their husband works on Sundays, so they rarely go out on Sunday." "我先生禮拜日要返工，所以我哋禮拜日好少出去。" "My husband has to work on Sundays, so we rarely go out on Sunday." "w:我先生禮拜日要返工，所以我哋禮拜日好少出去。"
+  narrate [ "en:They say their husband works on Sundays, so they rarely go out on Sunday." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask if Cantonese is hard to learn." "廣東話難唔難學呀？" "Is Cantonese hard to learn?" "w:廣東話難唔難學呀？"
+  narrate [ "en:Ask if Cantonese is hard to learn." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask if her daughter is smart." "佢個女叻唔叻呀？" "Is her daughter smart?" "w:佢個女叻唔叻呀？"
+  narrate [ "en:Ask if her daughter is smart." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "易" "w:易"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

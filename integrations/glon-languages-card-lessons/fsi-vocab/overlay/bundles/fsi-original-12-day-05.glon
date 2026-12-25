@@ -1,0 +1,71 @@
+lesson-title: "Going to do what?"
+lesson-objective: "Ask what someone is going somewhere to do, and say where you work and live."
+cards: reduce [
+  explain "Going somewhere to do something."
+  narrate [ "en:Going somewhere to do something." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  introduce "做" "do; work; make" "w:做" "word-zou6"
+  narrate [ "en:New word." "yue:做" "en:It means do, work, or make. Say it aloud." ]
+  recall "do; work; make" "做" "do; work; make" "word-zou6"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "佢" "去" "九龍" "做" "咩嘢" "呀" ] "佢去九龍做咩嘢呀？" "What is he going to Kowloon to do?" "w:佢去九龍做咩嘢呀？"
+  narrate [ "en:Build the sentence: What is he going to Kowloon to do?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "佢" "去" "九龍" "探" "朋友" ] "佢去九龍探朋友。" "He's going to Kowloon to see a friend." "w:佢去九龍探朋友。"
+  narrate [ "en:Build the sentence: He's going to Kowloon to see a friend." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "醫生" "doctor" "w:醫生" "word-ji1-sang1"
+  narrate [ "en:New word." "yue:醫生" "en:It means a doctor. Say it aloud." ]
+  recall "doctor" "醫生" "doctor" "word-ji1-sang1"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "睇醫生" "see a doctor" "w:睇醫生" "nar-yue-291a98de96"
+  narrate [ "en:New word." "yue:睇醫生" "en:It means see a doctor. Say it aloud." ]
+  recall "see a doctor" "睇醫生" "see a doctor" "nar-yue-291a98de96"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "佢" "接" "佢" "個" "女" "去" "睇醫生" ] "佢接佢個女去睇醫生。" "She's meeting her daughter to take her to the doctor." "w:佢接佢個女去睇醫生。"
+  narrate [ "en:Build the sentence: She's meeting her daughter to take her to the doctor." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "嘢" "things; stuff" "w:嘢" "word-je5"
+  narrate [ "en:New word." "yue:嘢" "en:It means things, or stuff. Say it aloud." ]
+  recall "things; stuff" "嘢" "things; stuff" "word-je5"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "買嘢" "go shopping; buy things" "w:買嘢" "w:買嘢"
+  narrate [ "en:New word." "en:It means go shopping. Say it aloud." ]
+  recall "go shopping; buy things" "買嘢" "go shopping; buy things" "w:買嘢"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "你" "同" "邊個" "去" "買嘢" "呀" ] "你同邊個去買嘢呀？" "Who are you going shopping with?" "w:你同邊個去買嘢呀？"
+  narrate [ "en:Build the sentence: Who are you going shopping with?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "做事" "work; have a job" "w:做事" "w:做事"
+  narrate [ "en:New word." "en:It means work, or have a job. Say it aloud." ]
+  recall "work; have a job" "做事" "work; have a job" "w:做事"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "你" "喺" "邊度" "做事" "呀" ] "你喺邊度做事呀？" "Where do you work?" "w:你喺邊度做事呀？"
+  narrate [ "en:Build the sentence: Where do you work?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "我" "喺" "中環" "做事" ] "我喺中環做事。" "I work in Central." "w:我喺中環做事。"
+  narrate [ "en:Build the sentence: I work in Central." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "彌敦道" "Nathan Road (Kowloon)" "w:彌敦道" "w:彌敦道"
+  narrate [ "en:New word." "en:It is Nathan Road, in Kowloon. Say it aloud." ]
+  recall "Nathan Road (Kowloon)" "彌敦道" "Nathan Road (Kowloon)" "w:彌敦道"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "樓" "floor, storey (of a building)" "w:樓:lau2" "w:樓:lau2"
+  narrate [ "en:New word." "en:It means a floor of a building. Say it aloud." ]
+  recall "floor, storey (of a building)" "樓" "floor, storey (of a building)" "w:樓:lau2"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "我" "住" "喺" "彌敦道" "五" "百" "六" "十" "二" "號" "三" "樓" ] "我住喺彌敦道五百六十二號三樓。" "I live at 562 Nathan Road, on the third floor." "w:我住喺彌敦道五百六十二號三樓。"
+  narrate [ "en:Build the sentence: I live at 562 Nathan Road, on the third floor." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "Floors are counted from the ground: the ground floor is 一樓, so 三樓 is what British English calls the second floor. 喺 + place + 做事 'work at'."
+  narrate [ "en:Floors are counted from the ground floor, as in America. In Hong Kong English, floors are counted the British way." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "Ask where Miss Wong is going." "黃小姐去邊度呀？" "Where is Miss Wong going?" "w:黃小姐去邊度呀？"
+  narrate [ "en:Ask where Miss Wong is going." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say she's going to Hong Kong." "佢去香港。" "She's going to Hong Kong." "w:佢去香港。"
+  narrate [ "en:Say she's going to Hong Kong." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask what she's going to Hong Kong to do." "去香港做咩嘢呀？" "What's she going to Hong Kong to do?" "w:去香港做咩嘢呀？"
+  narrate [ "en:Ask what she's going to Hong Kong to do." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say she's going to see a friend." "去探朋友。" "She's going to see a friend." "w:去探朋友。"
+  narrate [ "en:Say she's going to see a friend." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say your father works at the Bank of America." "我爸爸喺美國銀行做事。" "My father works at the Bank of America." "w:我爸爸喺美國銀行做事。"
+  narrate [ "en:Say your father works at the Bank of America." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "做" "w:做"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+  character "醫生" "w:醫生"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

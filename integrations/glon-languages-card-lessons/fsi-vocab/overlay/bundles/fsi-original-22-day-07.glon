@@ -1,0 +1,28 @@
+lesson-title: "You learn fast"
+lesson-objective: "Talk about how well people speak, write and work, and answer compliments."
+cards: reduce [
+  explain "Say it in Cantonese (FSI section V). You speak to the person sitting next to you."
+  narrate [ "en:Say it in Cantonese. You speak to the person sitting next to you, and they reply." ]
+  recall "Say your younger brother speaks Cantonese better than you." "我細佬講廣東話講得好過我。" "My younger brother speaks Cantonese better than I." "w:我細佬講廣東話講得好過我。"
+  narrate [ "en:Say your younger brother speaks Cantonese better than you." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "They say you're too modest: you speak very well." "你太謙虛嘞，你講得好好。" "You're too modest: you speak very well." "w:你太謙虛嘞，你講得好好。"
+  narrate [ "en:They say you're too modest: you speak very well." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say these characters are not written very clearly." "呢啲字寫得唔係幾清楚。" "These characters are not written very clearly." "w:呢啲字寫得唔係幾清楚。"
+  narrate [ "en:Say these characters are not written very clearly." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "They ask who wrote them." "係邊個寫㗎？" "Who was it that wrote them?" "w:係邊個寫㗎？"
+  narrate [ "en:They ask who wrote them." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say you hear they cook Chinese food very well." "我聽講你煮中菜煮得好好食。" "I hear you cook Chinese food very well." "w:我聽講你煮中菜煮得好好食。"
+  narrate [ "en:Say you hear they cook Chinese food very well." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "They say you praise me too much: I'm no good!" "你過獎啫，我唔得嘅。" "You praise me too much. I'm no good!" "w:你過獎啫，我唔得嘅。"
+  narrate [ "en:They say you praise me too much: I'm no good!" "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say he drives too fast." "佢揸車揸得太快。" "He drives a car too fast." "w:佢揸車揸得太快。"
+  narrate [ "en:Say he drives too fast." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say your elder brother is very hard-working in his studies." "我哥哥好勤力讀書。" "My elder brother is very industrious in his studies." "w:我哥哥好勤力讀書。"
+  narrate [ "en:Say your elder brother is very hard-working in his studies." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask when they began studying Cantonese." "你幾時開始學廣東話㗎？" "When did you begin studying Cantonese?" "w:你幾時開始學廣東話㗎？"
+  narrate [ "en:Ask when they began studying Cantonese." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "They say it was just three months ago that they began." "三個月之前先至開始學嘅。" "It was just three months ago that I began." "w:三個月之前先至開始學嘅。"
+  narrate [ "en:They say it was just three months ago that they began." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "勤力" "w:勤力"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

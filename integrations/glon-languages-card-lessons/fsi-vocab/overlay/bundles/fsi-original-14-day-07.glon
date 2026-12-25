@@ -1,0 +1,44 @@
+lesson-title: "At the table"
+lesson-objective: "Tell someone not to overdo it, say you don't even have one, and run a whole meal."
+cards: reduce [
+  explain "Not so much, not even one, and a whole meal."
+  narrate [ "en:Not so much, not even one, and a whole meal." ]
+  build [ "唔好" "食" "咁" "多" "呀" ] "唔好食咁多呀。" "Don't eat so much." "w:唔好食咁多呀。"
+  narrate [ "en:Build the sentence: Don't eat so much." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "唔好" "揸" "咁" "快" "呀" ] "唔好揸咁快呀。" "Don't drive so fast." "w:唔好揸咁快呀。"
+  narrate [ "en:Build the sentence: Don't drive so fast." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "佢" "有" "兩" "架" "車" "但係" "我" "一" "架" "都" "冇" ] "佢有兩架車，但係我一架都冇。" "He has two cars, but I don't even have one." "w:佢有兩架車，但係我一架都冇。"
+  narrate [ "en:Build the sentence: He has two cars, but I don't even have one." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "唔好 + verb + 咁 + adjective: 'don't … so …': 唔好飲咁多 'don't drink so much'. 一 + measure + 都冇 'not even one'."
+  narrate [ "en:Don't, a verb, so, and an adjective: don't eat so much." "en:One, a measure word, even, not have: not even one." ]
+  explain "Say it in Cantonese (FSI section V). You speak to the classmate sitting next to you."
+  narrate [ "en:Say it in Cantonese. You speak to the classmate sitting next to you, and they answer." ]
+  recall "Ask if they have eaten fried noodles before." "你食過炒麵未呀？" "Have you eaten fried noodles before?" "w:你食過炒麵未呀？"
+  narrate [ "en:Ask if they have eaten fried noodles before." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "They say yes, many times." "食過好多次。" "Yes, many times." "w:食過好多次。"
+  narrate [ "en:They say yes, many times." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask which they like better, fried noodles or fried rice." "你鍾意食炒麵定係炒飯呢？" "Which do you like better, fried noodles or fried rice?" "w:你鍾意食炒麵定係炒飯呢？"
+  narrate [ "en:Ask which they like better, fried noodles or fried rice." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "They say fried rice." "炒飯。" "Fried rice." "word-caau2-faan6"
+  narrate [ "en:They say fried rice." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say you don't know how to order: would they suggest something?" "我唔識點菜，你介紹吓啦。" "I don't know how to order. Would you suggest something?" "w:我唔識點菜，你介紹吓啦。"
+  narrate [ "en:Say you don't know how to order: would they suggest something?" "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "They say: let's have fried noodles and a soup, OK?" "食炒麵同飲個湯，好嗎？" "Let's have fried noodles and a soup, OK?" "w:食炒麵同飲個湯，好嗎？"
+  narrate [ "en:They say: let's have fried noodles and a soup, OK?" "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask the waiter to bring two bottles of beer." "伙記，唔該你拎兩枝啤酒嚟啦。" "Waiter, would you please bring two bottles of beer?" "w:伙記，唔該你拎兩枝啤酒嚟啦。"
+  narrate [ "en:Ask the waiter to bring two bottles of beer." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask if they can use chopsticks." "你識唔識用筷子呀？" "Can you use chopsticks?" "w:你識唔識用筷子呀？"
+  narrate [ "en:Ask if they can use chopsticks." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say the noodle soup is not bad!" "啲湯麵唔錯！" "The soup noodles are not bad!" "w:啲湯麵唔錯！"
+  narrate [ "en:Say the noodle soup is not bad!" "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask if they have ever eaten roast suckling pig." "你食過乳豬未呀？" "Have you ever eaten roast suckling pig?" "w:你食過乳豬未呀？"
+  narrate [ "en:Ask if they have ever eaten roast suckling pig." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say Mr Chan has ten sons." "陳先生有十個仔。" "Mr Chan has ten sons." "w:陳先生有十個仔。"
+  narrate [ "en:Say Mr Chan has ten sons." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "They say: is that so! I don't even have one." "係咩！我一個都冇。" "Is that so! I don't even have one." "w:係咩！我一個都冇。"
+  narrate [ "en:They say: is that so! I don't even have one." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say: don't drink so much!" "唔好飲咁多呀！" "Don't drink so much!" "w:唔好飲咁多呀！"
+  narrate [ "en:Say: don't drink so much!" "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "筷子" "w:筷子"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

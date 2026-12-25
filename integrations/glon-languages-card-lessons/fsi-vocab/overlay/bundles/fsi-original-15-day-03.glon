@@ -1,0 +1,39 @@
+lesson-title: "The sweater department"
+lesson-objective: "Ask where a department is in a store, and politely tell someone to go up."
+cards: reduce [
+  explain "At Wing On, Mr Wong asks a clerk."
+  narrate [ "en:At Wing On, Mr Wong asks a clerk." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  introduce "部" "department (in a store)" "w:部" "w:部"
+  narrate [ "en:New word." "en:It means a department, in a store. Say it aloud." ]
+  recall "department (in a store)" "部" "department (in a store)" "w:部"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "賣" "冷衫" "嗰" "個" "部" "喺" "邊度" "呀" ] "賣冷衫嗰個部喺邊度呀？" "Where is the sweater department?" "w:賣冷衫嗰個部喺邊度呀？"
+  narrate [ "en:Build the sentence: Where is the sweater department?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "上" "go up" "w:上" "w:上"
+  narrate [ "en:New word." "en:It means go up. Say it aloud." ]
+  recall "go up" "上" "go up" "w:上"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "上" "三" "樓" ] "上三樓" "go up to the third floor" "w:上三樓"
+  narrate [ "en:Build the sentence: go up to the third floor." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "請" "please (+ verb); invite" "w:請" "word-ceng2"
+  narrate [ "en:New word." "yue:請" "en:Before a verb it means please. On its own: invite. Say it aloud." ]
+  recall "please (+ verb); invite" "請" "please (+ verb); invite" "word-ceng2"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "請" "上" "三" "樓" "啦" ] "請上三樓啦。" "Please go up to the third floor." "w:請上三樓啦。"
+  narrate [ "en:Build the sentence: Please go up to the third floor." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "賣冷衫嗰個部 'the department that sells sweaters': the description comes first. 請 + verb is a polite 'please': 請上三樓啦. Floors: 三樓 is the third floor, counting the ground floor as the first."
+  narrate [ "en:Sell sweaters, that department: the description comes first." "en:Please, before a verb, is polite: please go up to the third floor." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "As Mr Wong, ask the clerk where the sweater department is." "賣冷衫嗰個部喺邊度呀？" "Where is the sweater department?" "w:賣冷衫嗰個部喺邊度呀？"
+  narrate [ "en:As Mr Wong, ask the clerk where the sweater department is." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "You are the clerk. Say: please go up to the third floor." "請上三樓啦。" "Please go up to the third floor." "w:請上三樓啦。"
+  narrate [ "en:You are the clerk. Say: please go up to the third floor." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask where the shoe department is." "賣鞋嗰個部喺邊度呀？" "Where is the shoe department?" "w:賣鞋嗰個部喺邊度呀？"
+  narrate [ "en:Ask where the shoe department is." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "請" "w:請"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+  character "上" "w:上"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

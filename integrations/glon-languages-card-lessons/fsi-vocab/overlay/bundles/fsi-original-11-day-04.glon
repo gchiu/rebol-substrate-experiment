@@ -1,0 +1,53 @@
+lesson-title: "A hundred-dollar bill"
+lesson-objective: "Say you only have a large note, and ask a bank teller to break it."
+cards: reduce [
+  explain "They stop at a bank to change the hundred-dollar bill."
+  narrate [ "en:They stop at a bank to change the hundred dollar bill." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  introduce "百" "hundred" "w:cm-181" "word-cm-181"
+  narrate [ "en:New word." "yue:百" "en:It means a hundred. Say it aloud." ]
+  recall "hundred" "百" "hundred" "word-cm-181"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "紙" "paper; a banknote" "w:cm-25" "word-cm-25"
+  narrate [ "en:New word." "yue:紙" "en:It means paper. Here: a banknote. Say it aloud." ]
+  recall "paper; a banknote" "紙" "paper; a banknote" "word-cm-25"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  recall "measure word for banknotes and flat things" "張" "measure word for banknotes and flat things" "word-cm-24"
+  narrate [ "en:From an earlier lesson. Say the Cantonese for this meaning, then reveal the answer." ]
+  introduce "咋" "particle: only; just" "w:咋" "word-zaa3"
+  narrate [ "en:New word." "yue:咋" "en:At the end it means: only, just. Say it aloud." ]
+  recall "particle: only; just" "咋" "particle: only; just" "word-zaa3"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "我" "得" "張" "一" "百" "蚊" "紙" "咋" ] "我得張一百蚊紙咋。" "I only have a hundred-dollar bill." "w:我得張一百蚊紙咋。"
+  narrate [ "en:Build the sentence: I only have a hundred-dollar bill." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "唱散" "break (a banknote into smaller ones)" "w:唱散" "w:唱散"
+  narrate [ "en:New word." "en:It means break a banknote into smaller ones. Say it aloud." ]
+  recall "break (a banknote into smaller ones)" "唱散" "break (a banknote into smaller ones)" "w:唱散"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "等" "我" "唱散" "咗" "畀" "你" "啦" ] "等我唱散咗畀你啦。" "I'll get it changed and give you the money." "w:等我唱散咗畀你啦。"
+  narrate [ "en:Build the sentence: I'll get it changed and give you the money." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  recall "for (on someone's behalf)" "同" "for (on someone's behalf)" "word-tung4"
+  narrate [ "en:From an earlier lesson. Say the Cantonese for this meaning, then reveal the answer." ]
+  build [ "唔該" "你" "同" "我" "唱散" "張" "一" "百" "蚊" "紙" "啦" ] "唔該你同我唱散張一百蚊紙啦。" "Would you please break a hundred-dollar bill for me?" "w:唔該你同我唱散張一百蚊紙啦。"
+  narrate [ "en:Build the sentence: Would you please break a hundred-dollar bill for me?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "得" "十" "張" "十" "蚊" "紙" "好" "唔" "好" "呀" ] "得。十張十蚊紙好唔好呀？" "Sure. Are ten tens OK?" "w:得。十張十蚊紙好唔好呀？"
+  narrate [ "en:Build the sentence: Sure. Are ten tens OK?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "好" "呀" ] "好呀。" "Fine." "nar-yue-db25319f50"
+  narrate [ "en:Build the sentence: Fine." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "得 + amount + 咋 'have only', implying it is not enough: 我得張一百蚊紙咋. Compare 我有兩件恤衫 'I have two shirts' with 我得兩件恤衫咋 'I have only two shirts'. 同我 'for me, on my behalf'."
+  narrate [ "en:Only have, an amount, and the particle for just: I only have a hundred dollar bill." "en:For me, on my behalf: break it for me." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "As the brother, say you only have a hundred-dollar bill." "我得張一百蚊紙咋。" "I only have a hundred-dollar bill." "w:我得張一百蚊紙咋。"
+  narrate [ "en:As the brother, say you only have a hundred-dollar bill." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "At the bank, ask the teller to break it for you." "唔該你同我唱散張一百蚊紙啦。" "Would you please break a hundred-dollar bill for me?" "w:唔該你同我唱散張一百蚊紙啦。"
+  narrate [ "en:At the bank, ask the teller to break it for you." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "You are the teller. Say sure, and ask if ten tens are OK." "得。十張十蚊紙好唔好呀？" "Sure. Are ten tens OK?" "w:得。十張十蚊紙好唔好呀？"
+  narrate [ "en:You are the teller. Say sure, and ask if ten tens are OK." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say you have only two shirts." "我得兩件恤衫咋。" "I have only two shirts." "w:我得兩件恤衫咋。"
+  narrate [ "en:Say you have only two shirts." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "紙" "w:cm-25"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+  character "百" "w:cm-181"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

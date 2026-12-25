@@ -1,0 +1,48 @@
+lesson-title: "You don't have a phone, do you?"
+lesson-objective: "Answer negative questions the Cantonese way, say what is in front and behind, and talk about where people are going."
+cards: reduce [
+  explain "Answering a negative question."
+  narrate [ "en:Answering a negative question." ]
+  build [ "你" "屋企" "冇" "電話" "啊" ] "你屋企冇電話啊？" "Your house doesn't have a phone, does it?" "w:你屋企冇電話啊？"
+  narrate [ "en:Build the sentence: Your house doesn't have a phone, does it?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "係" "呀" "冇" "電話" ] "係呀。冇電話。" "That's right. There's no phone." "w:係呀。冇電話。"
+  narrate [ "en:Build the sentence: That's right. There's no phone." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "唔" "係" "有" "電話" ] "唔係。有電話。" "Not so! We do have one." "w:唔係。有電話。"
+  narrate [ "en:Build the sentence: Not so! We do have one." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "To a negative question, 係呀 'that's right' agrees with it: 係呀, 冇電話 means 'no, we don't'. 唔係 disagrees: 唔係, 有電話 'yes, we do'."
+  narrate [ "en:To a negative question, that's right agrees with it: right, no phone. In English you would say no." "en:Not so disagrees with it: in English, yes we do." ]
+  introduce "前便" "in front; the front" "w:前便" "w:前便"
+  narrate [ "en:New word." "en:It means in front. Say it aloud." ]
+  recall "in front; the front" "前便" "in front; the front" "w:前便"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "我" "寫字樓" "後便" "有" "個" "車站" ] "我寫字樓後便有個車站。" "Behind my office there's a bus stop." "w:我寫字樓後便有個車站。"
+  narrate [ "en:Build the sentence: Behind my office there's a bus stop." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "陳" "小姐" "屋企" "前便" "有" "間" "銀行" ] "陳小姐屋企前便有間銀行。" "In front of Miss Chan's house there's a bank." "w:陳小姐屋企前便有間銀行。"
+  narrate [ "en:Build the sentence: In front of Miss Chan's house there's a bank." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "Say it in Cantonese (FSI section V). You speak to the person sitting next to you."
+  narrate [ "en:Say it in Cantonese. You speak to the person sitting next to you, and they respond." ]
+  recall "Greet Mr Lee: where is he going?" "呀，李先生，去邊度呀？" "Ah, Mr Lee, where are you going?" "w:呀，李先生，去邊度呀？"
+  narrate [ "en:Greet Mr Lee: where is he going?" "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "He says he's going to work: how about you?" "返工。你呢？" "I'm going to work. How about you?" "w:返工。你呢？"
+  narrate [ "en:He says he's going to work: how about you?" "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say you're going to Kowloon to buy something." "我去九龍買嘢。" "I'm going to Kowloon to buy something." "w:我去九龍買嘢。"
+  narrate [ "en:Say you're going to Kowloon to buy something." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask where he lives." "你喺邊度住呀？" "Where do you live?" "w:你喺邊度住呀？"
+  narrate [ "en:Ask where he lives." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "He says he lives in Central." "我喺中環住。" "I live in Central." "w:我喺中環住。"
+  narrate [ "en:He says he lives in Central." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say you're taking your daughter to see the doctor." "我帶我個女去睇醫生。" "I'm taking my daughter to see the doctor." "w:我帶我個女去睇醫生。"
+  narrate [ "en:Say you're taking your daughter to see the doctor." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say: you don't have a phone at home, do you?" "你屋企冇電話啊？" "You don't have a phone at home, do you?" "w:你屋企冇電話啊？"
+  narrate [ "en:Say: you don't have a phone at home, do you?" "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "He says that's right, they don't." "係呀，冇電話。" "That's right, we don't have one." "w:係呀，冇電話。"
+  narrate [ "en:He says that's right, they don't." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask where the Number 8 bus stop is." "八號車嘅車站喺邊度呀？" "Where is the Number 8 bus stop?" "w:八號車嘅車站喺邊度呀？"
+  narrate [ "en:Ask where the Number 8 bus stop is." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "He says it's in front of the bank." "喺銀行前便。" "It's in front of the bank." "w:喺銀行前便。"
+  narrate [ "en:He says it's in front of the bank." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask if her boyfriend is going with her." "你男朋友同唔同你去呀？" "Is your boyfriend going with you?" "w:你男朋友同唔同你去呀？"
+  narrate [ "en:Ask if her boyfriend is going with her." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "前便" "w:前便"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

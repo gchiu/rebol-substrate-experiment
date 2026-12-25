@@ -1,0 +1,67 @@
+lesson-title: "Long, expensive, new"
+lesson-objective: "Use adjectives before nouns and as predicates, with 好, 幾 and 唔係幾."
+cards: reduce [
+  explain "More adjectives, before nouns and after them."
+  narrate [ "en:More adjectives, before nouns and after them." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  introduce "長" "long" "w:長" "word-coeng4"
+  narrate [ "en:New word." "yue:長" "en:It means long. Say it aloud." ]
+  recall "long" "長" "long" "word-coeng4"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "有" "條" "黑色" "嘅" "長" "褲" ] "有條黑色嘅長褲。" "Have a pair of black slacks." "w:有條黑色嘅長褲。"
+  narrate [ "en:Build the sentence: Have a pair of black slacks." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "貴" "expensive" "w:貴" "word-gwai3"
+  narrate [ "en:New word." "yue:貴" "en:It means expensive. Say it aloud." ]
+  recall "expensive" "貴" "expensive" "word-gwai3"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "唔係" "幾" "貴" ] "唔係幾貴。" "Not very expensive." "w:唔係幾貴。"
+  narrate [ "en:Build the sentence: Not very expensive." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "日本" "Japan; Japanese" "w:日本" "word-jat6-bun2"
+  narrate [ "en:New word." "yue:日本" "en:It means Japan, or Japanese. Say it aloud." ]
+  recall "Japan; Japanese" "日本" "Japan; Japanese" "word-jat6-bun2"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "啲" "日本" "布" "唔係" "幾" "貴" ] "啲日本布唔係幾貴。" "The Japanese cloth is not very expensive." "w:啲日本布唔係幾貴。"
+  narrate [ "en:Build the sentence: The Japanese cloth is not very expensive." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "我" "有" "枝" "好" "貴" "嘅" "長" "鉛筆" ] "我有枝好貴嘅長鉛筆。" "I have a very expensive long pencil." "w:我有枝好貴嘅長鉛筆。"
+  narrate [ "en:Build the sentence: I have a very expensive long pencil." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "新" "new" "w:新" "w:新"
+  narrate [ "en:New word." "en:It means new. Say it aloud." ]
+  recall "new" "新" "new" "w:新"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "舊" "old (not new)" "w:舊" "w:舊"
+  narrate [ "en:New word." "en:It means old: not new. Say it aloud." ]
+  recall "old (not new)" "舊" "old (not new)" "w:舊"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "冷衫" "sweater; jumper" "w:冷衫:laang1-saam1" "w:冷衫:laang1-saam1"
+  narrate [ "en:New word." "en:It means a sweater, or jumper. Say it aloud." ]
+  recall "sweater; jumper" "冷衫" "sweater; jumper" "w:冷衫:laang1-saam1"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "我" "件" "新" "冷衫" "好" "貴" ] "我件新冷衫好貴。" "My new sweater is very expensive." "w:我件新冷衫好貴。"
+  narrate [ "en:Build the sentence: My new sweater is very expensive." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "枝" "舊" "原子筆" ] "枝舊原子筆" "the old ballpoint pen" "w:枝舊原子筆"
+  narrate [ "en:Build the sentence: the old ballpoint pen." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "細" "small" "w:細" "word-sai3"
+  narrate [ "en:New word." "yue:細" "en:It means small. Say it aloud." ]
+  recall "small" "細" "small" "word-sai3"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "呢" "啲" "幾" "細" ] "呢啲幾細。" "These are quite small." "w:呢啲幾細。"
+  narrate [ "en:Build the sentence: These are quite small." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "A one-syllable adjective goes straight before its noun: 長褲 'long trousers', 新冷衫 'new sweater'. With 好 or 幾 in front, add 嘅: 好貴嘅鉛筆 'a very expensive pencil'. 我件新冷衫 'my new sweater': a measure after 我 makes it 'my'."
+  narrate [ "en:A one syllable adjective goes straight before its noun: long trousers, a new sweater." "en:With very or quite in front, add the particle before the noun: a very expensive pencil." ]
+  explain "好, 幾 and 唔係幾 grade an adjective: 好平 'very cheap', 幾平 'quite cheap', 唔係幾平 'not very cheap', 唔平 'not cheap'."
+  narrate [ "en:Very, quite, not very, and not, before an adjective." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "Say those slacks are very cheap." "嗰條褲好平。" "Those slacks are very cheap." "w:嗰條褲好平。"
+  narrate [ "en:Say those slacks are very cheap." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say those slacks aren't very expensive." "嗰條褲唔係幾貴。" "Those slacks aren't very expensive." "w:嗰條褲唔係幾貴。"
+  narrate [ "en:Say those slacks aren't very expensive." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say that fish is quite cheap." "嗰條魚幾平。" "That fish is quite cheap." "w:嗰條魚幾平。"
+  narrate [ "en:Say that fish is quite cheap." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say this sweater is quite small." "呢件冷衫幾細。" "This sweater is quite small." "w:呢件冷衫幾細。"
+  narrate [ "en:Say this sweater is quite small." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "新" "w:新"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+  character "貴" "w:貴"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

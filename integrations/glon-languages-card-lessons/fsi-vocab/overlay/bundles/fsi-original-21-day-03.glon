@@ -1,0 +1,51 @@
+lesson-title: "Taller than me"
+lesson-objective: "Compare two things: the same, more, and not as much."
+cards: reduce [
+  explain "Comparing two things."
+  narrate [ "en:Comparing two things." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  introduce "高" "tall; high" "w:高" "w:高"
+  narrate [ "en:New word." "en:It means tall. Say it aloud." ]
+  recall "tall; high" "高" "tall; high" "w:高"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "佢" "高" "過" "我" ] "佢高過我。" "He is taller than I." "w:佢高過我。"
+  narrate [ "en:Build the sentence: He is taller than I." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "佢" "比" "我" "高" ] "佢比我高。" "He is taller than I." "w:佢比我高。"
+  narrate [ "en:Build the sentence: He is taller than I." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "佢" "冇" "我" "咁" "高" ] "佢冇我咁高。" "He's not as tall as I." "w:佢冇我咁高。"
+  narrate [ "en:Build the sentence: He's not as tall as I." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "搭船" "冇" "搭飛機" "咁" "快" ] "搭船冇搭飛機咁快。" "Taking a ship isn't as fast as taking a plane." "w:搭船冇搭飛機咁快。"
+  narrate [ "en:Build the sentence: Taking a ship isn't as fast as taking a plane." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "有趣" "interesting" "w:有趣" "word-jau5-ceoi3"
+  narrate [ "en:New word." "yue:有趣" "en:It means interesting. Say it aloud." ]
+  recall "interesting" "有趣" "interesting" "word-jau5-ceoi3"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "打波" "有趣" "過" "打牌" ] "打波有趣過打牌。" "Playing ball is more interesting than playing mahjong." "w:打波有趣過打牌。"
+  narrate [ "en:Build the sentence: Playing ball is more interesting than playing mahjong." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "今日" "同" "琴日" "一樣" ] "今日同琴日一樣。" "Today is the same as yesterday." "w:今日同琴日一樣。"
+  narrate [ "en:Build the sentence: Today is the same as yesterday." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "熱" "hot" "w:熱" "word-jit6"
+  narrate [ "en:New word." "yue:熱" "en:It means hot. Say it aloud." ]
+  recall "hot" "熱" "hot" "word-jit6"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "今日" "同" "琴日" "一樣" "咁" "熱" ] "今日同琴日一樣咁熱。" "Today and yesterday are equally hot." "w:今日同琴日一樣咁熱。"
+  narrate [ "en:Build the sentence: Today and yesterday are equally hot." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "呢" "兩" "件" "一樣" "咁" "貴" ] "呢兩件一樣咁貴。" "These two are equally expensive." "w:呢兩件一樣咁貴。"
+  narrate [ "en:Build the sentence: These two are equally expensive." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "游水" "同" "打波" "差唔多" "咁" "有趣" ] "游水同打波差唔多咁有趣。" "Swimming and playing ball are about equally interesting." "w:游水同打波差唔多咁有趣。"
+  narrate [ "en:Build the sentence: Swimming and playing ball are about equally interesting." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "Three ways to compare: 高過我 'taller than me'; 比我高 'taller compared with me'; 冇我咁高 'not as tall as me'. 一樣咁 + adjective 'equally'."
+  narrate [ "en:Three ways to compare: taller than me; compared with me, taller; not as tall as me." "en:The same, so, plus an adjective, means equally." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "Say Hong Kong is hotter than the US." "香港熱過美國。" "Hong Kong is hotter than the U.S." "w:香港熱過美國。"
+  narrate [ "en:Say Hong Kong is hotter than the US." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say in August Hong Kong and Washington are equally hot." "八月香港同華盛頓一樣咁熱。" "In August Hong Kong and Washington are equally hot." "w:八月香港同華盛頓一樣咁熱。"
+  narrate [ "en:Say in August Hong Kong and Washington are equally hot." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say Hong Kong is damper than Taiwan." "香港比台灣濕。" "Hong Kong is damper than Taiwan." "w:香港比台灣濕。"
+  narrate [ "en:Say Hong Kong is damper than Taiwan." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say this one isn't as pretty as that one." "呢件冇嗰件咁靚。" "This one isn't as pretty as that one." "w:呢件冇嗰件咁靚。"
+  narrate [ "en:Say this one isn't as pretty as that one." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "高" "w:高"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

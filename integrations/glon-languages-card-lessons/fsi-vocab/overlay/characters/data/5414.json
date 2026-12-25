@@ -1,0 +1,26 @@
+{
+ "char": "吔",
+ "codepoint": "U+5414",
+ "strokeData": false,
+ "strokeConvention": null,
+ "strokes": [],
+ "medians": [],
+ "strokeCount": 6,
+ "radical": "口",
+ "decomposition": null,
+ "etymology": null,
+ "jyutping": "jaa3",
+ "mandarin": "yě",
+ "forms": {
+  "traditional": "吔",
+  "simplified": "吔",
+  "colloquial": "吔"
+ },
+ "mnemonic": null,
+ "sources": [
+  "Unihan metadata only",
+  "Unicode Unihan metadata"
+ ],
+ "license": "Arphic Public License (stroke graphics); Unicode License (Unihan metadata)",
+ "strokeDataReason": "No verified stroke geometry in Make Me a Hanzi / hanzi-writer-data 2.0.1."
+}

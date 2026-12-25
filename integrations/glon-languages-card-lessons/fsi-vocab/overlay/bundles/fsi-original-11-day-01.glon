@@ -1,0 +1,65 @@
+lesson-title: "I forgot my money!"
+lesson-objective: "Say you forgot something, reassure someone, and tell the driver how much change to give."
+cards: reduce [
+  explain "FSI Lesson 11. A brother and sister share a taxi to work."
+  narrate [ "en:Lesson eleven. A brother and sister share a taxi to work." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  introduce "細妹" "younger sister" "w:細妹" "word-sai3-mui6"
+  narrate [ "en:New word." "yue:細妹" "en:It means younger sister. Say it aloud." ]
+  recall "younger sister" "細妹" "younger sister" "word-sai3-mui6"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "唔記得" "forget; forgot" "w:唔記得" "w:唔記得"
+  narrate [ "en:New word." "en:It means forget, or forgot. Say it aloud." ]
+  recall "forget; forgot" "唔記得" "forget; forgot" "w:唔記得"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "帶" "take or bring along; carry" "w:帶" "word-daai3"
+  narrate [ "en:New word." "yue:帶" "en:It means take, or bring along. Say it aloud." ]
+  recall "take or bring along; carry" "帶" "take or bring along; carry" "word-daai3"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "添" "particle: oh no! (taken by surprise)" "w:添" "word-tim1"
+  narrate [ "en:New word." "yue:添" "en:At the end of a sentence it means: oh no! I am surprised. Say it aloud." ]
+  recall "particle: oh no! (taken by surprise)" "添" "particle: oh no! (taken by surprise)" "word-tim1"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "我" "唔記得" "帶" "錢" "添" ] "我唔記得帶錢添！" "Oh no! I forgot to bring my money!" "w:我唔記得帶錢添！"
+  narrate [ "en:Build the sentence: Oh no! I forgot to bring my money!" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "哥哥" "elder brother" "w:哥哥" "word-go1-go1"
+  narrate [ "en:New word." "yue:哥哥" "en:It means elder brother. Say it aloud." ]
+  recall "elder brother" "哥哥" "elder brother" "word-go1-go1"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "唔緊要" "never mind; it doesn't matter" "w:唔緊要" "word-m4-gan2-jiu3"
+  narrate [ "en:New word." "yue:唔緊要" "en:It means never mind, it doesn't matter. Say it aloud." ]
+  recall "never mind; it doesn't matter" "唔緊要" "never mind; it doesn't matter" "word-m4-gan2-jiu3"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "唔緊要" "我" "有" ] "唔緊要，我有。" "Never mind, I have some." "w:唔緊要，我有。"
+  narrate [ "en:Build the sentence: Never mind, I have some." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "找" "give change" "w:cm-43" "word-cm-43"
+  narrate [ "en:New word." "yue:找" "en:It means give change. Say it aloud." ]
+  recall "give change" "找" "give change" "word-cm-43"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "找返" "give back change" "w:找返" "w:找返"
+  narrate [ "en:New word." "en:It means give back change. Say it aloud." ]
+  recall "give back change" "找返" "give back change" "w:找返"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "得" "OK; all right; can do" "w:得" "word-dak1"
+  narrate [ "en:New word." "yue:得" "en:It means OK, all right, or can do. Say it aloud." ]
+  recall "OK; all right; can do" "得" "OK; all right; can do" "word-dak1"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  recall "particle: now; that's it (a change)" "嘞" "particle: now; that's it (a change)" "w:嘞"
+  narrate [ "en:From an earlier lesson. Say the Cantonese for this meaning, then reveal the answer." ]
+  build [ "找返" "三" "毫子" "得" "嘞" ] "找返三毫子得嘞。" "Give me thirty cents change; that'll be fine." "w:找返三毫子得嘞。"
+  narrate [ "en:Build the sentence: Give me thirty cents change; that'll be fine." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "添! (tim1, stressed) means the speaker has just realised something unexpected: 唔記得帶錢添! 'oh no, I forgot my money!' 得嘞 'that will do; it's all right now'."
+  narrate [ "en:This particle, stressed, means you have just realised something: oh no, I forgot my money!" "en:OK plus the particle for a change: that will do." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "You are the sister. Say: oh no, I forgot to bring my money!" "我唔記得帶錢添！" "Oh no! I forgot to bring my money!" "w:我唔記得帶錢添！"
+  narrate [ "en:You are the sister. Say: oh no, I forgot to bring my money!" "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "You are the brother. Say never mind, you have some." "唔緊要，我有。" "Never mind, I have some." "w:唔緊要，我有。"
+  narrate [ "en:You are the brother. Say never mind, you have some." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "He hands the driver three dollars. Ask for thirty cents back." "找返三毫子得嘞。" "Give me thirty cents change; that'll be fine." "w:找返三毫子得嘞。"
+  narrate [ "en:He hands the driver three dollars. Ask for thirty cents back." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "帶" "w:帶"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+  character "找" "w:cm-43"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

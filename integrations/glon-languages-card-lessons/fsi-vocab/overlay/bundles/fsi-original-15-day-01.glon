@@ -1,0 +1,49 @@
+lesson-title: "How do I get to Wing On?"
+lesson-objective: "Ask a passer-by how to get somewhere, and understand 'first go down…, then turn left'."
+cards: reduce [
+  explain "FSI Lesson 15. Mr Wong asks a passer-by the way."
+  narrate [ "en:Lesson fifteen. Mr Wong asks a passer by the way." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  build [ "點" "去" "永安公司" "呀" ] "點去永安公司呀？" "How do you get to the Wing On Company?" "w:點去永安公司呀？"
+  narrate [ "en:Build the sentence: How do you get to the Wing On Company?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "由" "from (a place)" "w:cm-175" "word-cm-175"
+  narrate [ "en:New word." "yue:由" "en:It means from, a place. Say it aloud." ]
+  recall "from (a place)" "由" "from (a place)" "word-cm-175"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "請問" "由" "呢度" "點" "去" "永安公司" "呀" ] "請問，由呢度點去永安公司呀？" "Could you please tell me how to get to Wing On from here?" "w:請問，由呢度點去永安公司呀？"
+  narrate [ "en:Build the sentence: Could you please tell me how to get to Wing On from here?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "路人" "pedestrian; passer-by" "w:路人" "w:路人"
+  narrate [ "en:New word." "en:It means a pedestrian, or passer by. Say it aloud." ]
+  recall "pedestrian; passer-by" "路人" "pedestrian; passer-by" "w:路人"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "落" "go down" "w:落" "w:落"
+  narrate [ "en:New word." "en:It means go down. Say it aloud." ]
+  recall "go down" "落" "go down" "w:落"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "落去" "go down (there)" "w:落去" "w:落去"
+  narrate [ "en:New word." "en:It means go down there. Say it aloud." ]
+  recall "go down (there)" "落去" "go down (there)" "w:落去"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "行" "落去" "大道中" "先" ] "行落去大道中先。" "First go down to Queen's Road Central." "w:行落去大道中先。"
+  narrate [ "en:Build the sentence: First go down to Queen's Road Central." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "然後" "then; after that" "w:然後" "w:然後"
+  narrate [ "en:New word." "en:It means then, after that. Say it aloud." ]
+  recall "then; after that" "然後" "then; after that" "w:然後"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "行" "落去" "大道中" "先" "然後" "轉左" ] "行落去大道中先，然後轉左。" "First go down to Queen's Road Central, then turn left." "w:行落去大道中先，然後轉左。"
+  narrate [ "en:Build the sentence: First go down to Queen's Road Central, then turn left." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "…先, 然後… 'first …, then …': 先 goes at the end of the first part, 然後 starts the second. 由 'from': 由呢度點去…? 'how do you get to … from here?'"
+  narrate [ "en:First goes at the end of the first part. Then starts the second." "en:From here, how, go: how do you get there from here?" ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "You are Mr Wong. Ask the passer-by how to get to Wing On from here." "請問，由呢度點去永安公司呀？" "Could you please tell me how to get to Wing On from here?" "w:請問，由呢度點去永安公司呀？"
+  narrate [ "en:You are Mr Wong. Ask the passer-by how to get to Wing On from here." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "You are the passer-by. Say: first go down to Queen's Road Central, then turn left." "行落去大道中先，然後轉左。" "First go down to Queen's Road Central, then turn left." "w:行落去大道中先，然後轉左。"
+  narrate [ "en:You are the passer-by. Say: first go down to Queen's Road Central, then turn left." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As Mr Wong, repeat: turn left." "轉左。" "Turn left." "word-zyun2-zo2"
+  narrate [ "en:As Mr Wong, repeat: turn left." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "由" "w:cm-175"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+  character "落" "w:落"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

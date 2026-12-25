@@ -1,0 +1,67 @@
+lesson-title: "Going back next week"
+lesson-objective: "Greet someone you haven't seen for a while, pass on what you've heard, and give a date."
+cards: reduce [
+  explain "FSI Lesson 17. Two acquaintances, one Chinese and one American, meet at a party."
+  narrate [ "en:Lesson seventeen. Two acquaintances, one Chinese and one American, meet at a party." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  introduce "好耐冇見" "long time no see" "w:好耐冇見" "w:好耐冇見"
+  narrate [ "en:New word." "en:It means: long time no see. Say it aloud." ]
+  recall "long time no see" "好耐冇見" "long time no see" "w:好耐冇見"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "黃" "先生" "好耐冇見" "噃" ] "黃先生！好耐冇見噃。" "Mr Wong! I haven't seen you in a long time." "w:黃先生！好耐冇見噃。"
+  narrate [ "en:Build the sentence: Mr Wong! I haven't seen you in a long time." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "返去" "go back; return (there)" "w:返去" "w:返去"
+  narrate [ "en:New word." "en:It means go back there. Say it aloud." ]
+  recall "go back; return (there)" "返去" "go back; return (there)" "w:返去"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "禮拜" "week; (alone) Sunday" "w:禮拜" "word-lai5-baai3"
+  narrate [ "en:New word." "yue:禮拜" "en:It means a week. Say it aloud." ]
+  recall "week; (alone) Sunday" "禮拜" "week; (alone) Sunday" "word-lai5-baai3"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "下個" "next (week, month)" "w:下個" "w:下個"
+  narrate [ "en:New word." "en:Before week or month, it means next. Say it aloud." ]
+  recall "next (week, month)" "下個" "next (week, month)" "w:下個"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "聽講" "I hear (that…); I'm told" "w:聽講" "w:聽講"
+  narrate [ "en:New word." "en:It means: I hear that. Say it aloud." ]
+  recall "I hear (that…); I'm told" "聽講" "I hear (that…); I'm told" "w:聽講"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "聽講" "你" "下個" "禮拜" "返去" "美國" "係" "唔" "係" "呀" ] "聽講你下個禮拜返去美國，係唔係呀？" "I hear you're going back to the States next week: is that right?" "w:聽講你下個禮拜返去美國，係唔係呀？"
+  narrate [ "en:Build the sentence: I hear you're going back to the States next week: is that right?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "冇錯" ] "冇錯。" "That's right." "w:冇錯。"
+  narrate [ "en:Build the sentence: That's right." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  recall "day of the month" "號" "day of the month" "word-hou6"
+  narrate [ "en:From an earlier lesson. Say the Cantonese for this meaning, then reveal the answer." ]
+  introduce "打算" "plan to; intend to" "w:打算" "word-daa2-syun3"
+  narrate [ "en:New word." "yue:打算" "en:It means plan to. Say it aloud." ]
+  recall "plan to; intend to" "打算" "plan to; intend to" "word-daa2-syun3"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "即係" "that is; in other words" "w:即係" "word-zik1-hai6"
+  narrate [ "en:New word." "yue:即係" "en:It means: that is, in other words. Say it aloud." ]
+  recall "that is; in other words" "即係" "that is; in other words" "word-zik1-hai6"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "我" "打算" "二" "十" "六" "號" "返去" "即係" "禮拜" "四" ] "我打算二十六號返去，即係禮拜四。" "I plan to go back on the 26th: Thursday, that is." "w:我打算二十六號返去，即係禮拜四。"
+  narrate [ "en:Build the sentence: I plan to go back on the 26th: Thursday, that is." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "我" "都" "打算" "去" "美國" ] "我都打算去美國。" "I plan to go to America, too." "w:我都打算去美國。"
+  narrate [ "en:Build the sentence: I plan to go to America, too." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "係" "咩" "你" "幾時" "去" "呢" ] "係咩？你幾時去呢？" "Is that so? When are you going?" "w:係咩？你幾時去呢？"
+  narrate [ "en:Build the sentence: Is that so? When are you going?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "聽講 'I hear' starts a sentence passing on news. Days of the month are number + 號: 二十六號 'the 26th'. Days of the week are 禮拜 + number: 禮拜四 'Thursday'."
+  narrate [ "en:I hear starts a sentence that passes on news." "en:Days of the month are a number and the word for number. Days of the week are week and a number: week four is Thursday." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "You are the Chinese guest. Greet Mr Wong: long time no see." "黃先生！好耐冇見噃。" "Mr Wong! I haven't seen you in a long time." "w:黃先生！好耐冇見噃。"
+  narrate [ "en:You are the Chinese guest. Greet Mr Wong: long time no see." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say you hear he's going back to the States next week: is that right?" "聽講你下個禮拜返去美國，係唔係呀？" "I hear you're going back to the States next week: is that right?" "w:聽講你下個禮拜返去美國，係唔係呀？"
+  narrate [ "en:Say you hear he's going back to the States next week: is that right?" "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "You are the American. Say that's right: you plan to go back on the 26th, Thursday." "冇錯。我打算二十六號返去，即係禮拜四。" "That's right. I plan to go back on the 26th: Thursday, that is." "w:冇錯。我打算二十六號返去，即係禮拜四。"
+  narrate [ "en:You are the American. Say that's right: you plan to go back on the 26th, Thursday." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the Chinese guest, say you plan to go to America too." "我都打算去美國。" "I plan to go to America, too." "w:我都打算去美國。"
+  narrate [ "en:As the Chinese guest, say you plan to go to America too." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the American, ask: is that so? When are you going?" "係咩？你幾時去呢？" "Is that so? When are you going?" "w:係咩？你幾時去呢？"
+  narrate [ "en:As the American, ask: is that so? When are you going?" "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "禮拜" "w:禮拜"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+  character "打算" "w:打算"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

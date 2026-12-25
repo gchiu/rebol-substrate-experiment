@@ -1,0 +1,47 @@
+lesson-title: "Back in an hour"
+lesson-objective: "Say when someone will be back, and ask why someone did or didn't do something."
+cards: reduce [
+  explain "Back in a while."
+  narrate [ "en:Back in a while." ]
+  build [ "佢" "一" "個" "鐘頭" "之後" "返嚟" ] "佢一個鐘頭之後返嚟。" "He'll be back in an hour." "w:佢一個鐘頭之後返嚟。"
+  narrate [ "en:Build the sentence: He'll be back in an hour." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "遲" "late; later" "w:遲" "word-ci4"
+  narrate [ "en:New word." "yue:遲" "en:It means late. Later is late a little. Say it aloud." ]
+  recall "late; later" "遲" "late; later" "word-ci4"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "唔該" "你" "遲" "啲" "再" "打電話" "嚟" ] "唔該你遲啲再打電話嚟。" "Please call back later." "w:唔該你遲啲再打電話嚟。"
+  narrate [ "en:Build the sentence: Please call back later." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "佢" "去" "咗" "美國" "或者" "三" "個" "月" "之後" "返嚟" ] "佢去咗美國，或者三個月之後返嚟。" "He's gone to America, and will probably be back in three months." "w:佢去咗美國，或者三個月之後返嚟。"
+  narrate [ "en:Build the sentence: He's gone to America, and will probably be back in three months." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "佢" "琴日" "點解" "冇" "同" "太太" "去" "游水" "呀" ] "佢琴日點解冇同太太去游水呀？" "Why didn't he go swimming with his wife yesterday?" "w:佢琴日點解冇同太太去游水呀？"
+  narrate [ "en:Build the sentence: Why didn't he go swimming with his wife yesterday?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "佢" "琴日" "點解" "唔" "同" "太太" "去" "游水" "呀" ] "佢琴日點解唔同太太去游水呀？" "Why wouldn't he go swimming with his wife yesterday?" "w:佢琴日點解唔同太太去游水呀？"
+  narrate [ "en:Build the sentence: Why wouldn't he go swimming with his wife yesterday?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "佢" "以前" "每" "年" "都" "去" "兩" "次" "不過" "今年" "一" "次" "都" "未" "去" "過" ] "佢以前每年都去兩次，不過今年一次都未去過。" "Formerly he went twice every year, but this year he hasn't gone even once." "w:佢以前每年都去兩次，不過今年一次都未去過。"
+  narrate [ "en:Build the sentence: Formerly he went twice every year, but this year he hasn't gone even once." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "機場" "airport" "w:機場" "word-gei1-coeng4"
+  narrate [ "en:New word." "yue:機場" "en:It means the airport. Say it aloud." ]
+  recall "airport" "機場" "airport" "word-gei1-coeng4"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "我" "去" "機場" "送" "佢" ] "我去機場送佢。" "I'm going to the airport to see him off." "w:我去機場送佢。"
+  narrate [ "en:Build the sentence: I'm going to the airport to see him off." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "新界" "the New Territories" "w:新界" "w:新界"
+  narrate [ "en:New word." "en:It means the New Territories. Say it aloud." ]
+  recall "the New Territories" "新界" "the New Territories" "w:新界"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "佢" "每" "兩" "個" "禮拜" "去" "新界" "一" "次" ] "佢每兩個禮拜去新界一次。" "He goes to the New Territories once every two weeks." "w:佢每兩個禮拜去新界一次。"
+  narrate [ "en:Build the sentence: He goes to the New Territories once every two weeks." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "Time + 之後 + verb says when, from now: 一個鐘頭之後返嚟 'back in an hour'. With 點解, 冇 asks why someone didn't; 唔 asks why they wouldn't. 一次都未 'not even once'."
+  narrate [ "en:A time, then after, then the verb, says when, counting from now: back in an hour." "en:Why, with not have, asks why someone didn't. Why, with not, asks why they wouldn't." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "Ask when Mr Lee will be back." "李先生幾時返嚟呀？" "When will Mr Lee be back?" "w:李先生幾時返嚟呀？"
+  narrate [ "en:Ask when Mr Lee will be back." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say he'll be back in an hour: please call later." "佢一個鐘頭之後返嚟。唔該你遲啲再打電話嚟。" "He'll be back in an hour. Please call back later." "w:佢一個鐘頭之後返嚟。唔該你遲啲再打電話嚟。"
+  narrate [ "en:Say he'll be back in an hour: please call later." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask why she didn't phone you." "佢點解冇打電話畀我呀？" "Why didn't she phone me?" "w:佢點解冇打電話畀我呀？"
+  narrate [ "en:Ask why she didn't phone you." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say she goes to the New Territories once every week." "佢每個禮拜去新界一次。" "She goes to the New Territories once every week." "w:佢每個禮拜去新界一次。"
+  narrate [ "en:Say she goes to the New Territories once every week." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "機場" "w:機場"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

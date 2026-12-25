@@ -1,0 +1,26 @@
+lesson-title: "Anything else, sir?"
+lesson-objective: "Handle a hotel stay: laundry, repairs, things for the room and a wake-up call."
+cards: reduce [
+  explain "Say it in Cantonese (FSI section V). You speak to the person sitting next to you."
+  narrate [ "en:Say it in Cantonese. You speak to the person sitting next to you, and they reply." ]
+  recall "Answer the hotel guest's call." "先生有咩嘢吩咐呀？" "Yes sir: you called?" "w:先生有咩嘢吩咐呀？"
+  narrate [ "en:Answer the hotel guest's call." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say you have some clothes to be washed: can they be done by tomorrow?" "我有啲衫要洗，聽日洗唔洗得切呀？" "I have some clothes to be washed. Can you get them done by tomorrow?" "w:我有啲衫要洗，聽日洗唔洗得切呀？"
+  narrate [ "en:Say you have some clothes to be washed: can they be done by tomorrow?" "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say there's a spot: you wonder if it can be got clean." "呢度有個印，唔知洗唔洗得乾淨呢？" "There's a spot here. I wonder whether you can get it clean?" "w:呢度有個印，唔知洗唔洗得乾淨呢？"
+  narrate [ "en:Say there's a spot: you wonder if it can be got clean." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask them to press these trousers for you." "唔該你同我熨咗呢條褲啦。" "Please get these trousers pressed for me." "w:唔該你同我熨咗呢條褲啦。"
+  narrate [ "en:Ask them to press these trousers for you." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask for another towel and a bar of soap." "唔該你拎多條毛巾同一舊番梘嚟啦。" "Would you please bring another towel and a bar of soap." "w:唔該你拎多條毛巾同一舊番梘嚟啦。"
+  narrate [ "en:Ask for another towel and a bar of soap." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask them to wake you at seven tomorrow morning." "唔該你聽朝七點鐘叫醒我啦。" "Please wake me up tomorrow morning at seven." "w:唔該你聽朝七點鐘叫醒我啦。"
+  narrate [ "en:Ask them to wake you at seven tomorrow morning." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say you're leaving the day after tomorrow in the morning." "我後日朝早走。" "I'm leaving the day after tomorrow in the morning." "w:我後日朝早走。"
+  narrate [ "en:Say you're leaving the day after tomorrow in the morning." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask if he arrived the day before yesterday." "佢係唔係前日到㗎？" "Did he arrive the day before yesterday?" "w:佢係唔係前日到㗎？"
+  narrate [ "en:Ask if he arrived the day before yesterday." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say no, he arrived yesterday morning." "唔係，佢琴日朝早到嘅。" "No, he arrived yesterday morning." "w:唔係，佢琴日朝早到嘅。"
+  narrate [ "en:Say no, he arrived yesterday morning." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "叫醒" "w:叫醒"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

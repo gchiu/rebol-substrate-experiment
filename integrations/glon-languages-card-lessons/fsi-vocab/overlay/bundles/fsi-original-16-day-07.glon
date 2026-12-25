@@ -1,0 +1,40 @@
+lesson-title: "Yesterday and today"
+lesson-objective: "Talk about what you and others did yesterday, and plan today."
+cards: reduce [
+  explain "Say it in Cantonese (FSI section V). You speak to the classmate sitting next to you."
+  narrate [ "en:Say it in Cantonese. You speak to the classmate sitting next to you, and they respond." ]
+  introduce "細路哥" "child; children" "w:細路哥" "word-sai3-lou6-go1"
+  narrate [ "en:New word." "yue:細路哥" "en:It means a child, or children. Say it aloud." ]
+  recall "child; children" "細路哥" "child; children" "word-sai3-lou6-go1"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  recall "Ask what they did yesterday." "你琴日做咩嘢呀？" "What did you do yesterday?" "你琴日做咩嘢呀？"
+  narrate [ "en:Ask what they did yesterday." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "They say they went to the movies with their wife." "我同我太太去睇戲。" "I went to the movies with my wife." "w:我同我太太去睇戲。"
+  narrate [ "en:They say they went to the movies with their wife." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask what movie they saw." "睇咗齣咩嘢戲呀？" "What movie did you see?" "w:睇咗齣咩嘢戲呀？"
+  narrate [ "en:Ask what movie they saw." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "They say they forget the name." "我唔記得叫做咩名。" "I forget the name." "w:我唔記得叫做咩名。"
+  narrate [ "en:They say they forget the name." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say you didn't go out yesterday; you stayed home watching television." "我琴日冇出街，喺屋企睇電視。" "I didn't go out yesterday; I stayed at home watching television." "w:我琴日冇出街，喺屋企睇電視。"
+  narrate [ "en:Say you didn't go out yesterday; you stayed home watching television." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say you'd like to learn mahjong: could they teach you?" "我想學打麻雀，你可唔可以教我呀？" "I'd like to learn to play mahjong. Could you teach me?" "w:我想學打麻雀，你可唔可以教我呀？"
+  narrate [ "en:Say you'd like to learn mahjong: could they teach you?" "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "They say sure: when are you free these days?" "得。你呢排幾時得閒呀？" "Sure. When are you free these days?" "w:得。你呢排幾時得閒呀？"
+  narrate [ "en:They say sure: when are you free these days?" "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask if they went to Kowloon yesterday to see their girlfriend." "你琴日有冇過海探你女朋友呀？" "Did you go to Kowloon yesterday to see your girlfriend?" "w:你琴日有冇過海探你女朋友呀？"
+  narrate [ "en:Ask if they went to Kowloon yesterday to see their girlfriend." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "They say no, they were very busy yesterday and didn't go." "冇，我琴日好唔得閒，冇去。" "No, I was very busy yesterday and didn't go." "w:冇，我琴日好唔得閒，冇去。"
+  narrate [ "en:They say no, they were very busy yesterday and didn't go." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say you bought a nice-looking lighter at a department store." "我喺公司買咗個好靚嘅火機。" "I bought a nice-looking lighter at a department store." "w:我喺公司買咗個好靚嘅火機。"
+  narrate [ "en:Say you bought a nice-looking lighter at a department store." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say your son played ball yesterday: did theirs go?" "我個仔琴日打波，你個仔有冇去呀？" "My son played ball yesterday. Did your son go?" "w:我個仔琴日打波，你個仔有冇去呀？"
+  narrate [ "en:Say your son played ball yesterday: did theirs go?" "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "They say no, he stayed home and read." "冇，佢喺屋企睇書。" "No, he stayed home and read." "w:冇，佢喺屋企睇書。"
+  narrate [ "en:They say no, he stayed home and read." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say Miss Chan went to the movies with Mr Lee yesterday." "陳小姐琴日同李先生去睇戲。" "Miss Chan went to the movies with Mr Lee yesterday." "w:陳小姐琴日同李先生去睇戲。"
+  narrate [ "en:Say Miss Chan went to the movies with Mr Lee yesterday." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Contradict: she didn't go with Mr Lee, she went with you!" "唔係！佢冇同李先生去，佢同我去嚟。" "Not so! She didn't go with Mr Lee, she went with me!" "w:唔係！佢冇同李先生去，佢同我去嚟。"
+  narrate [ "en:Contradict: she didn't go with Mr Lee, she went with you!" "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "細路哥" "w:細路哥"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

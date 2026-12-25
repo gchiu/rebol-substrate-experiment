@@ -1,0 +1,73 @@
+lesson-title: "Faster, please"
+lesson-objective: "Talk about driving, ask someone to go faster or slower, and give friendly advice."
+cards: reduce [
+  explain "Driving, and asking for more or less."
+  narrate [ "en:Driving, and asking for more or less." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  introduce "揸車" "drive a car" "w:揸車" "word-zaa1-ce1"
+  narrate [ "en:New word." "yue:揸車" "en:It means drive a car. Say it aloud." ]
+  recall "drive a car" "揸車" "drive a car" "word-zaa1-ce1"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "你" "識" "唔" "識" "揸車" "㗎" ] "你識唔識揸車㗎？" "Do you know how to drive?" "w:你識唔識揸車㗎？"
+  narrate [ "en:Build the sentence: Do you know how to drive?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "我" "唔" "識" "揸車" ] "我唔識揸車。" "I don't know how to drive." "w:我唔識揸車。"
+  narrate [ "en:Build the sentence: I don't know how to drive." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "教" "teach" "w:教" "w:教"
+  narrate [ "en:New word." "en:It means teach. Say it aloud." ]
+  recall "teach" "教" "teach" "w:教"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "邊個" "教" "你" "揸車" "㗎" ] "邊個教你揸車㗎？" "Who taught you to drive?" "w:邊個教你揸車㗎？"
+  narrate [ "en:Build the sentence: Who taught you to drive?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "你" "喺" "邊度" "學" "揸車" "㗎" ] "你喺邊度學揸車㗎？" "Where did you learn to drive?" "w:你喺邊度學揸車㗎？"
+  narrate [ "en:Build the sentence: Where did you learn to drive?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "揸" "drive (a vehicle); hold" "w:揸" "w:揸"
+  narrate [ "en:New word." "en:It means drive, or hold. Say it aloud." ]
+  recall "drive (a vehicle); hold" "揸" "drive (a vehicle); hold" "w:揸"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "快啲" "faster; a bit quicker" "w:快啲" "word-faai3-di1"
+  narrate [ "en:New word." "yue:快啲" "en:It means faster. Say it aloud." ]
+  recall "faster; a bit quicker" "快啲" "faster; a bit quicker" "word-faai3-di1"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "慢啲" "slower; a bit slower" "w:慢啲" "word-maan6-di1"
+  narrate [ "en:New word." "yue:慢啲" "en:It means slower. Say it aloud." ]
+  recall "slower; a bit slower" "慢啲" "slower; a bit slower" "word-maan6-di1"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "唔該" "你" "揸" "快啲" "啦" ] "唔該你揸快啲啦！" "Please drive faster!" "w:唔該你揸快啲啦！"
+  narrate [ "en:Build the sentence: Please drive faster!" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "唔該" "你" "講" "慢啲" "啦" ] "唔該你講慢啲啦！" "Please speak more slowly!" "w:唔該你講慢啲啦！"
+  narrate [ "en:Build the sentence: Please speak more slowly!" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "唔該" "你" "賣" "平" "啲" "啦" ] "唔該你賣平啲啦！" "Sell it cheaper!" "w:唔該你賣平啲啦！"
+  narrate [ "en:Build the sentence: Sell it cheaper!" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "唔好" "食" "煙" "啦" ] "唔好食煙啦。" "Better not smoke." "w:唔好食煙啦。"
+  narrate [ "en:Build the sentence: Better not smoke." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "Verb + adjective + 啲 asks for 'more': 揸快啲 'drive faster', 講慢啲 'speak slower', 賣平啲 'sell cheaper'. 唔好…啦, with 啦 said at mid pitch, is friendly advice rather than an order."
+  narrate [ "en:A verb, an adjective, and a bit, asks for more: drive faster, speak slower, sell cheaper." "en:Don't, with a mid pitch ending, is friendly advice rather than an order." ]
+  introduce "的士" "taxi" "w:的士" "word-dik1-si2"
+  narrate [ "en:New word." "yue:的士" "en:It means a taxi. Say it aloud." ]
+  recall "taxi" "的士" "taxi" "word-dik1-si2"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "國" "country" "w:國" "word-gwok3"
+  narrate [ "en:New word." "yue:國" "en:It means a country. Say it aloud." ]
+  recall "country" "國" "country" "word-gwok3"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "你" "鍾意" "揸" "邊" "國" "嘅" "車" "呀" ] "你鍾意揸邊國嘅車呀？" "Which country's cars do you like to drive?" "w:你鍾意揸邊國嘅車呀？"
+  narrate [ "en:Build the sentence: Which country's cars do you like to drive?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "中國" "China" "w:中國" "w:中國"
+  narrate [ "en:New word." "en:It means China. Say it aloud." ]
+  recall "China" "中國" "China" "w:中國"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "Ask if he knows how to drive." "你識唔識揸車㗎？" "Do you know how to drive?" "w:你識唔識揸車㗎？"
+  narrate [ "en:Ask if he knows how to drive." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask the tailor to make it a bit longer." "唔該你做長啲啦！" "Make it a bit longer, please!" "w:唔該你做長啲啦！"
+  narrate [ "en:Ask the tailor to make it a bit longer." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask the taxi driver to go slower." "唔該你揸慢啲啦！" "Please drive slower!" "w:唔該你揸慢啲啦！"
+  narrate [ "en:Ask the taxi driver to go slower." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Advise him not to turn around here." "唔好喺呢度番轉頭啦。" "Better not turn around here." "w:唔好喺呢度番轉頭啦。"
+  narrate [ "en:Advise him not to turn around here." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "快啲" "w:快啲"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+  character "教" "w:教"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

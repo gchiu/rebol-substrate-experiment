@@ -1,0 +1,55 @@
+lesson-title: "Cheap and pretty"
+lesson-objective: "Describe things with adjectives, say 'both … and …', and ask whether someone likes them."
+cards: reduce [
+  explain "The clerk brings out some socks."
+  narrate [ "en:The clerk brings out some socks for the customer." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  introduce "平" "cheap" "w:平" "word-peng4"
+  narrate [ "en:New word." "yue:平" "en:It means cheap. Say it aloud." ]
+  recall "cheap" "平" "cheap" "word-peng4"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "靚" "pretty; good-looking; nice" "w:靚" "word-leng3"
+  narrate [ "en:New word." "yue:靚" "en:It means pretty, or nice. Say it aloud." ]
+  recall "pretty; good-looking; nice" "靚" "pretty; good-looking; nice" "word-leng3"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "又" "also; (twice) both … and …" "w:又" "word-jau6"
+  narrate [ "en:New word." "yue:又" "en:It means also. Twice, it means both, and. Say it aloud." ]
+  recall "also; (twice) both … and …" "又" "also; (twice) both … and …" "word-jau6"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "呢" "啲" "又" "平" "又" "靚" ] "呢啲又平又靚。" "These are both cheap and pretty." "w:呢啲又平又靚。"
+  narrate [ "en:Build the sentence: These are both cheap and pretty." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "Adjectives work like verbs: no 'is' is needed. 呢啲好靚 'these (are) very pretty'. With two adjectives use 又…又…: 又平又靚 'both cheap and pretty'."
+  narrate [ "en:Adjectives work like verbs, so no word for is is needed. With two adjectives, use also, twice: both cheap and pretty." ]
+  introduce "鍾意" "like; like to" "w:鍾意" "word-zung1-ji3"
+  narrate [ "en:New word." "yue:鍾意" "en:It means like, or like to. Say it aloud." ]
+  recall "like; like to" "鍾意" "like; like to" "word-zung1-ji3"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "鍾" "like (first syllable, in the question: like or not?)" "w:鍾" "word-zung1"
+  narrate [ "en:New word." "yue:鍾" "en:It is the first half of like. You use it alone in the question: like or not? Say it aloud." ]
+  recall "like (first syllable, in the question: like or not?)" "鍾" "like (first syllable, in the question: like or not?)" "word-zung1"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "你" "鍾" "唔" "鍾意" "呀" ] "你鍾唔鍾意呀？" "Do you like them?" "w:你鍾唔鍾意呀？"
+  narrate [ "en:Build the sentence: Do you like them?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "A two-syllable verb or adjective makes its choice question with only the first syllable before 唔: 鍾唔鍾意? 'like or not?' You will also hear 鍾意唔鍾意?"
+  narrate [ "en:With a two syllable word, the choice question puts only the first syllable before not: like, not like?" ]
+  introduce "大" "big; large" "w:大" "word-daai6"
+  narrate [ "en:New word." "yue:大" "en:It means big. Say it aloud." ]
+  recall "big; large" "大" "big; large" "word-daai6"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "幾" "好" "但係" "唔" "夠" "大" ] "幾好，但係唔夠大。" "They're quite nice, but they're not big enough." "w:幾好，但係唔夠大。"
+  narrate [ "en:Build the sentence: They're quite nice, but they're not big enough." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "幾 before an adjective means 'quite': 幾好 'quite nice'. 唔夠大 'not big enough'."
+  narrate [ "en:Before an adjective, this word means quite: quite nice. Not enough big means not big enough." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "You are the clerk. Say these are both cheap and pretty, and ask if she likes them." "呢啲又平又靚。你鍾唔鍾意呀？" "These are both cheap and pretty. Do you like them?" "w:呢啲又平又靚。你鍾唔鍾意呀？"
+  narrate [ "en:You are the clerk. Say these are both cheap and pretty, and ask if she likes them." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the customer, say they are quite nice, but not big enough." "幾好，但係唔夠大。" "They're quite nice, but they're not big enough." "w:幾好，但係唔夠大。"
+  narrate [ "en:As the customer, say they are quite nice, but not big enough." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say this pair of shoes is both cheap and pretty." "呢對鞋又平又靚。" "These shoes are both cheap and pretty." "w:呢對鞋又平又靚。"
+  narrate [ "en:Say this pair of shoes is both cheap and pretty." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "平" "w:平"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+  character "大" "w:大"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

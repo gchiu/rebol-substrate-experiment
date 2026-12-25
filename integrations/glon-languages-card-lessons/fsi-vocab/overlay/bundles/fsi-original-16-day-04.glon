@@ -1,0 +1,49 @@
+lesson-title: "If I'm free today"
+lesson-objective: "Say you had no time, and say what you'll do if you're free or busy."
+cards: reduce [
+  explain "Miss Ho hasn't seen the film yet."
+  narrate [ "en:Miss Ho hasn't seen the film yet." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  introduce "時間" "time" "w:時間" "w:時間"
+  narrate [ "en:New word." "en:It means time. Say it aloud." ]
+  recall "time" "時間" "time" "w:時間"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "琴日" "冇" "時間" "冇" "去" "到" ] "琴日冇時間，冇去到。" "I didn't have time yesterday, and didn't go." "w:琴日冇時間，冇去到。"
+  narrate [ "en:Build the sentence: I didn't have time yesterday, and didn't go." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "得閒" "free; at leisure" "w:得閒" "word-dak1-haan4"
+  narrate [ "en:New word." "yue:得閒" "en:It means free, at leisure. Say it aloud." ]
+  recall "free; at leisure" "得閒" "free; at leisure" "word-dak1-haan4"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "今日" "得閒" "就" "今日" "去" ] "今日得閒，就今日去。" "If I'm free today, then I'll go today." "w:今日得閒，就今日去。"
+  narrate [ "en:Build the sentence: If I'm free today, then I'll go today." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "唔得閒" "busy; not free" "w:唔得閒" "w:唔得閒"
+  narrate [ "en:New word." "en:It means busy, not free. Say it aloud." ]
+  recall "busy; not free" "唔得閒" "busy; not free" "w:唔得閒"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "唔得閒" "就" "聽日" "去" "啦" ] "唔得閒，就聽日去啦。" "If I'm busy, then I'll go tomorrow." "w:唔得閒，就聽日去啦。"
+  narrate [ "en:Build the sentence: If I'm busy, then I'll go tomorrow." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "呢排" "lately; these days" "w:呢排" "w:呢排"
+  narrate [ "en:New word." "en:It means lately, or these days. Say it aloud." ]
+  recall "lately; these days" "呢排" "lately; these days" "w:呢排"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "我" "呢排" "唔得閒" ] "我呢排唔得閒。" "I've been busy lately." "w:我呢排唔得閒。"
+  narrate [ "en:Build the sentence: I've been busy lately." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "我" "琴日" "得閒" ] "我琴日得閒。" "I was free yesterday." "w:我琴日得閒。"
+  narrate [ "en:Build the sentence: I was free yesterday." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "你" "琴日" "唔得閒" "呀" ] "你琴日唔得閒呀？" "Were you busy yesterday?" "w:你琴日唔得閒呀？"
+  narrate [ "en:Build the sentence: Were you busy yesterday?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "Adjectives and verbs like 有, 喺, 係 and 鍾意 look the same for past and present: 我琴日得閒 'I was free yesterday', 我今日得閒 'I'm free today'. The time word tells you when."
+  narrate [ "en:Adjectives, and verbs like have, be at and like, look the same for past and present." "en:The time word tells you when: free yesterday, free today." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "As Miss Ho, say you had no time yesterday and didn't go." "琴日冇時間，冇去到。" "I didn't have time yesterday, and didn't go." "w:琴日冇時間，冇去到。"
+  narrate [ "en:As Miss Ho, say you had no time yesterday and didn't go." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say if you're free today you'll go today; if you're busy, tomorrow." "今日得閒，就今日去。唔得閒，就聽日去啦。" "If I'm free today, I'll go today. If I'm busy, I'll go tomorrow." "w:今日得閒，就今日去。唔得閒，就聽日去啦。"
+  narrate [ "en:Say if you're free today you'll go today; if you're busy, tomorrow." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say you've been free lately." "我呢排得閒。" "I've been free lately." "w:我呢排得閒。"
+  narrate [ "en:Say you've been free lately." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say the driver is busy now." "司機而家唔得閒。" "The driver is busy now." "w:司機而家唔得閒。"
+  narrate [ "en:Say the driver is busy now." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "時間" "w:時間"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

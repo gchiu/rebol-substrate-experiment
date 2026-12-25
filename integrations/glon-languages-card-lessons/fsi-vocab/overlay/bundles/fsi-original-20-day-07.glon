@@ -1,0 +1,32 @@
+lesson-title: "Ship or plane?"
+lesson-objective: "Talk about journeys, how long they take, and why you travel the way you do."
+cards: reduce [
+  explain "Say it in Cantonese (FSI section V). You speak to the person sitting next to you."
+  narrate [ "en:Say it in Cantonese. You speak to the person sitting next to you, and they reply." ]
+  recall "Ask how many planes to the US there are a day." "一日有幾多班飛機去美國呀？" "How many planes to the US are there a day?" "w:一日有幾多班飛機去美國呀？"
+  narrate [ "en:Ask how many planes to the US there are a day." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "They say four or five a day." "一日有四五班。" "There are four or five a day." "w:一日有四五班。"
+  narrate [ "en:They say four or five a day." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say it takes about fifteen minutes to cross the harbour by ferry." "搭船過海要十五分鐘左右。" "It takes about fifteen minutes to cross the harbour by ferry." "w:搭船過海要十五分鐘左右。"
+  narrate [ "en:Say it takes about fifteen minutes to cross the harbour by ferry." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "They say not so: only ten minutes." "唔係，淨係要十分鐘啫。" "Not so! It takes only ten minutes." "w:唔係，淨係要十分鐘啫。"
+  narrate [ "en:They say not so: only ten minutes." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask how long they have studied English." "你學咗英文幾耐呀？" "How long have you studied English?" "w:你學咗英文幾耐呀？"
+  narrate [ "en:Ask how long they have studied English." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "They say more than two years." "兩年幾。" "More than two years." "w:兩年幾。"
+  narrate [ "en:They say more than two years." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask how long it takes by ship from Hong Kong to Japan." "由香港搭船去日本要幾耐呀？" "How long does it take by ship from Hong Kong to Japan?" "w:由香港搭船去日本要幾耐呀？"
+  narrate [ "en:Ask how long it takes by ship from Hong Kong to Japan." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "They say a little over five days." "五日多啲。" "A little over five days." "w:五日多啲。"
+  narrate [ "en:They say a little over five days." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask why they didn't go to Taiwan with their family." "你點解冇同你家人去台灣呀？" "How come you didn't go with your family to Taiwan?" "w:你點解冇同你家人去台灣呀？"
+  narrate [ "en:Ask why they didn't go to Taiwan with their family." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "They say they've been very busy recently, so they couldn't go." "我呢排好唔得閒，所以唔去得。" "I've been very busy recently, and so I couldn't go." "w:我呢排好唔得閒，所以唔去得。"
+  narrate [ "en:They say they've been very busy recently, so they couldn't go." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask why they are going by ship: it's so slow." "搭船好慢，你點解搭船去呀？" "It's so slow to go by ship. Why are you going by ship?" "w:搭船好慢，你點解搭船去呀？"
+  narrate [ "en:Ask why they are going by ship: it's so slow." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "They say because they're afraid of flying." "因為我怕搭飛機。" "Because I'm afraid of taking planes." "w:因為我怕搭飛機。"
+  narrate [ "en:They say because they're afraid of flying." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "快" "w:快"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

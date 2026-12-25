@@ -1,0 +1,55 @@
+lesson-title: "He writes clearly"
+lesson-objective: "Say how someone does something, and ask whether they do it well."
+cards: reduce [
+  explain "How things are done."
+  narrate [ "en:How things are done." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  build [ "佢" "行" "得" "好" "快" ] "佢行得好快。" "He walks very fast." "w:佢行得好快。"
+  narrate [ "en:Build the sentence: He walks very fast." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  recall "clear; clearly" "清楚" "clear; clearly" "word-cing1-co2"
+  narrate [ "en:From an earlier lesson. Say the Cantonese for this meaning, then reveal the answer." ]
+  build [ "佢" "寫字" "寫" "得" "好" "清楚" ] "佢寫字寫得好清楚。" "He writes very clearly." "w:佢寫字寫得好清楚。"
+  narrate [ "en:Build the sentence: He writes very clearly." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "我" "寫字" "寫" "得" "唔" "係" "幾" "清楚" ] "我寫字寫得唔係幾清楚。" "I don't write clearly." "w:我寫字寫得唔係幾清楚。"
+  narrate [ "en:Build the sentence: I don't write clearly." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "你" "寫字" "寫" "得" "清楚" "唔" "清楚" "呀" ] "你寫字寫得清楚唔清楚呀？" "Do you write clearly?" "w:你寫字寫得清楚唔清楚呀？"
+  narrate [ "en:Build the sentence: Do you write clearly?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "呢" "啲" "字" "寫" "得" "好" "清楚" ] "呢啲字寫得好清楚。" "These words are written very clearly." "w:呢啲字寫得好清楚。"
+  narrate [ "en:Build the sentence: These words are written very clearly." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "佢" "揸車" "揸" "得" "好" "快" ] "佢揸車揸得好快。" "He drives fast." "w:佢揸車揸得好快。"
+  narrate [ "en:Build the sentence: He drives fast." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "佢" "揸車" "好" "快" ] "佢揸車好快。" "He drives fast." "w:佢揸車好快。"
+  narrate [ "en:Build the sentence: He drives fast." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "勤力" "hard-working; industrious" "w:勤力" "word-teacher-a0e93a95e2ac"
+  narrate [ "en:New word." "yue:勤力" "en:It means hard-working. Say it aloud." ]
+  recall "hard-working; industrious" "勤力" "hard-working; industrious" "word-teacher-a0e93a95e2ac"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "佢" "好" "勤力" "讀" "書" ] "佢好勤力讀書。" "He studies very hard." "nar-yue-2015f49c0b"
+  narrate [ "en:Build the sentence: He studies very hard." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "懶" "lazy" "w:懶" "w:懶"
+  narrate [ "en:New word." "en:It means lazy. Say it aloud." ]
+  recall "lazy" "懶" "lazy" "w:懶"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "我" "細佬" "好" "懶" "讀" "書" ] "我細佬好懶讀書。" "My younger brother is lazy in his studying." "w:我細佬好懶讀書。"
+  narrate [ "en:Build the sentence: My younger brother is lazy in his studying." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "小心" "careful" "w:小心" "w:小心"
+  narrate [ "en:New word." "en:It means careful. Say it aloud." ]
+  recall "careful" "小心" "careful" "w:小心"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "我" "哥哥" "揸車" "好" "小心" ] "我哥哥揸車好小心。" "My elder brother drives carefully." "w:我哥哥揸車好小心。"
+  narrate [ "en:Build the sentence: My elder brother drives carefully." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "The negative and question go on the adjective: 寫得唔係幾清楚 'doesn't write very clearly', 寫得清唔清楚? 'do you write clearly?' A few adjectives go before the verb instead: 好勤力讀書 'studies hard'."
+  narrate [ "en:The negative and the question go on the adjective: write not very clearly; write clearly or not?" "en:A few adjectives go before the verb instead: very hard-working, study." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "Say your elder sister writes very clearly." "我家姐寫字寫得好清楚。" "My elder sister writes very clearly." "w:我家姐寫字寫得好清楚。"
+  narrate [ "en:Say your elder sister writes very clearly." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say she doesn't write clearly." "佢寫字寫得唔係幾清楚。" "She doesn't write clearly." "w:佢寫字寫得唔係幾清楚。"
+  narrate [ "en:Say she doesn't write clearly." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say your younger sister works hard at learning to write." "我細妹好勤力學寫字。" "My younger sister works hard at learning to write." "w:我細妹好勤力學寫字。"
+  narrate [ "en:Say your younger sister works hard at learning to write." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say your father drives a car carefully." "我爸爸揸車好小心。" "My father drives a car carefully." "w:我爸爸揸車好小心。"
+  narrate [ "en:Say your father drives a car carefully." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "清楚" "w:清楚"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

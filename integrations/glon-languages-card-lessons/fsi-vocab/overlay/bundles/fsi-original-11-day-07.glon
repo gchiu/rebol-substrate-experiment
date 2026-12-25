@@ -1,0 +1,58 @@
+lesson-title: "Changing money"
+lesson-objective: "Ask for notes and coins, change money up and down, use numbers in the thousands, and talk about money."
+cards: reduce [
+  explain "Changing money, and big numbers."
+  narrate [ "en:Changing money, and big numbers." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  introduce "換" "change into larger notes; exchange (currency)" "w:換" "w:換"
+  narrate [ "en:New word." "en:It means change into a larger note, or exchange currency. Say it aloud." ]
+  recall "change into larger notes; exchange (currency)" "換" "change into larger notes; exchange (currency)" "w:換"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "唱" "change (money) into smaller notes or coins" "w:唱" "w:唱"
+  narrate [ "en:New word." "en:It means change into smaller notes or coins. Say it aloud." ]
+  recall "change (money) into smaller notes or coins" "唱" "change (money) into smaller notes or coins" "w:唱"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "唔該" "你" "換" "張" "一" "百" "蚊" "紙" "畀" "我" "啦" ] "唔該你換張一百蚊紙畀我啦。" "Please change these into a hundred-dollar bill for me." "w:唔該你換張一百蚊紙畀我啦。"
+  narrate [ "en:Build the sentence: Please change these into a hundred-dollar bill for me." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "唔該" "你" "唱" "十" "個" "一" "蚊" "畀" "我" "啦" ] "唔該你唱十個一蚊畀我啦。" "Please change this into ten one-dollar coins for me." "w:唔該你唱十個一蚊畀我啦。"
+  narrate [ "en:Build the sentence: Please change this into ten one-dollar coins for me." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "換 'change up' when you have small notes and want a large one; it also means exchange currency. 唱 'change down' is followed by what you want; 唱散 'break' is followed by the note you have."
+  narrate [ "en:Change up, when you have small notes and want a large one." "en:Change down, followed by what you want. Break, followed by the note you have." ]
+  introduce "千" "thousand" "w:cm-182" "word-cm-182"
+  narrate [ "en:New word." "yue:千" "en:It means a thousand. Say it aloud." ]
+  recall "thousand" "千" "thousand" "word-cm-182"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "一" "千" ] "一千" "1000" "w:一千"
+  narrate [ "en:Build the sentence: 1000." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "二" "千" ] "二千" "2000" "w:二千"
+  narrate [ "en:Build the sentence: 2000." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "一" "百" "零" "一" ] "一百零一" "101" "w:一百零一"
+  narrate [ "en:Build the sentence: 101." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "四" "千" "零" "四" ] "四千零四" "4004" "w:四千零四"
+  narrate [ "en:Build the sentence: 4004." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "A zero inside a number is said with 零: 一百零一 '101', 四千零四 '4004'. A final zero needs no 零: 二千一 is 2100."
+  narrate [ "en:A zero inside a number is said: one hundred, zero, one. A final zero is not said." ]
+  explain "Say it in Cantonese (FSI section V). You speak to the person sitting next to you."
+  narrate [ "en:Say it in Cantonese. You speak to the person sitting next to you, and they respond." ]
+  recall "Say you forgot to bring money!" "我唔記得帶錢添！" "I forgot to bring money!" "w:我唔記得帶錢添！"
+  narrate [ "en:Say you forgot to bring money!" "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "They say they'll lend you some: how much do you need?" "我借住畀你啦。要幾多呀？" "I'll lend you some. How much do you need?" "w:我借住畀你啦。要幾多呀？"
+  narrate [ "en:They say they'll lend you some: how much do you need?" "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask if they have enough money to buy beer." "你夠唔夠錢買啤酒呀？" "Do you have enough money to buy beer?" "w:你夠唔夠錢買啤酒呀？"
+  narrate [ "en:Ask if they have enough money to buy beer." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say: what the…? I can't find my glasses!" "咦，我副眼鏡唔見咗嘅？" "What the…? I can't find my glasses!" "w:咦，我副眼鏡唔見咗嘅？"
+  narrate [ "en:Say: what the…? I can't find my glasses!" "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "They say they're here, with them." "喺我呢度。" "They're here by me." "w:喺我呢度。"
+  narrate [ "en:They say they're here, with them." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask them to break this ten-dollar bill for you." "唔該你同我唱散呢張十蚊紙啦。" "Please break this ten-dollar bill for me." "w:唔該你同我唱散呢張十蚊紙啦。"
+  narrate [ "en:Ask them to break this ten-dollar bill for you." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask if Hong Kong has that kind of car for sale." "香港有冇得賣嗰種車呀？" "Does Hong Kong have that kind of car for sale?" "w:香港有冇得賣嗰種車呀？"
+  narrate [ "en:Ask if Hong Kong has that kind of car for sale." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say you have very few sweaters, but your younger sister has a lot." "我得好少冷衫咋，但係我細妹有好多。" "I have very few sweaters, but my younger sister has a lot." "w:我得好少冷衫咋，但係我細妹有好多。"
+  narrate [ "en:Say you have very few sweaters, but your younger sister has a lot." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Tell the driver to keep the change." "唔使找嘞！" "Keep the change!" "w:唔使找嘞！"
+  narrate [ "en:Tell the driver to keep the change." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "千" "w:cm-182"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

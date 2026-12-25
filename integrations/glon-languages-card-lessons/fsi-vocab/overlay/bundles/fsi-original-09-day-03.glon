@@ -1,0 +1,53 @@
+lesson-title: "Can I take a message?"
+lesson-objective: "Say when someone will probably be back, ask what the call is about, and leave a message."
+cards: reduce [
+  explain "The servant takes a message."
+  narrate [ "en:The servant takes a message." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  introduce "零" "and a bit (after a time or amount)" "w:零:leng4" "w:零:leng4"
+  narrate [ "en:New word." "en:After a time it means: and a bit. A little after twelve. Say it aloud." ]
+  recall "and a bit (after a time or amount)" "零" "and a bit (after a time or amount)" "w:零:leng4"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "或者" "perhaps; probably" "w:或者" "w:或者"
+  narrate [ "en:New word." "en:It means perhaps, or probably. Say it aloud." ]
+  recall "perhaps; probably" "或者" "perhaps; probably" "w:或者"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "或者" "十" "二" "點" "零" "啦" ] "或者十二點零啦。" "Probably a little after twelve." "w:或者十二點零啦。"
+  narrate [ "en:Build the sentence: Probably a little after twelve." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "食晏" "have lunch" "w:食晏" "word-sik6-aan3"
+  narrate [ "en:New word." "yue:食晏" "en:It means have lunch. Say it aloud." ]
+  recall "have lunch" "食晏" "have lunch" "word-sik6-aan3"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "要" "going to; intend to (definitely)" "w:要" "word-jiu3"
+  narrate [ "en:New meaning." "yue:要" "en:Before a verb it means going to: she has decided to. Say it aloud." ]
+  recall "going to; intend to (definitely)" "要" "going to; intend to (definitely)" "word-jiu3"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "佢" "要" "返嚟" "食晏" "嘅" ] "佢要返嚟食晏嘅。" "She's going to come home for lunch." "w:佢要返嚟食晏嘅。"
+  narrate [ "en:Build the sentence: She's going to come home for lunch." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "事" "matter; business" "w:事" "word-si6"
+  narrate [ "en:New word." "yue:事" "en:It means a matter, or business. Say it aloud." ]
+  recall "matter; business" "事" "matter; business" "word-si6"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "有" "咩嘢" "事" "呀" ] "有咩嘢事呀？" "What is it about? (May I take a message?)" "w:有咩嘢事呀？"
+  narrate [ "en:Build the sentence: What is it about? (May I take a message?)." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "打電話" "make a phone call" "w:打電話" "word-daa2-din6-waa2"
+  narrate [ "en:New word." "yue:打電話" "en:It means make a phone call. Say it aloud." ]
+  recall "make a phone call" "打電話" "make a phone call" "word-daa2-din6-waa2"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "打電話" "畀" "我" ] "打電話畀我" "phone me" "w:打電話畀我"
+  narrate [ "en:Build the sentence: phone me." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "咁" "佢" "返嚟" "唔該" "你" "叫" "佢" "打電話" "畀" "張" "先生" "啦" ] "咁，佢返嚟，唔該你叫佢打電話畀張先生啦。" "Well, when she comes back, please ask her to call Mr Cheung." "w:咁，佢返嚟，唔該你叫佢打電話畀張先生啦。"
+  narrate [ "en:Build the sentence: Well, when she comes back, please ask her to call Mr Cheung." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "要 + verb: the person has decided to do it (佢要返嚟食晏 'she's coming home for lunch'). 想 + verb: would like to, but it may not happen. 打電話畀我 'phone me': 畀 marks who you phone."
+  narrate [ "en:Going to, before a verb, means it has been decided: she is coming home for lunch." "en:Would like to, instead, means it may not happen. Phone, give me, means phone me." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "As the servant, say probably a little after twelve: she is coming home for lunch." "或者十二點零啦。佢要返嚟食晏嘅。" "Probably a little after twelve. She's coming home for lunch." "w:或者十二點零啦。佢要返嚟食晏嘅。"
+  narrate [ "en:As the servant, say probably a little after twelve: she is coming home for lunch." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask what it is about." "有咩嘢事呀？" "What is it about?" "w:有咩嘢事呀？"
+  narrate [ "en:Ask what it is about." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As Mr Cheung, say: well, when she comes back, please ask her to call Mr Cheung." "咁，佢返嚟，唔該你叫佢打電話畀張先生啦。" "Well, when she comes back, please ask her to call Mr Cheung." "w:咁，佢返嚟，唔該你叫佢打電話畀張先生啦。"
+  narrate [ "en:As Mr Cheung, say: well, when she comes back, please ask her to call Mr Cheung." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "事" "w:事"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

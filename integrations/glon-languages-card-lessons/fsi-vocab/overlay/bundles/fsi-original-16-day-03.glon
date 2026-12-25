@@ -1,0 +1,53 @@
+lesson-title: "Where did you two go?"
+lesson-objective: "Ask where someone has been, say you only stayed home, and ask if someone has seen a film."
+cards: reduce [
+  explain "Mrs Chan asks the other two."
+  narrate [ "en:Mrs Chan asks the other two." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  introduce "嚟" "particle: have been (and come back); that's what I did" "w:嚟" "word-lai4"
+  narrate [ "en:New meaning." "yue:嚟" "en:After a verb phrase it means: have been there, and come back. Say it aloud." ]
+  recall "particle: have been (and come back); that's what I did" "嚟" "particle: have been (and come back); that's what I did" "word-lai4"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "你哋" "呢" "琴日" "去" "邊度" "嚟" "呀" ] "你哋呢？琴日去邊度嚟呀？" "How about you two? Where did you go yesterday?" "w:你哋呢？琴日去邊度嚟呀？"
+  narrate [ "en:Build the sentence: How about you two? Where did you go yesterday?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "冇" "去" "街" "淨係" "喺" "屋企" "打牌" "嚟" ] "冇去街，淨係喺屋企打牌嚟。" "I didn't go out: I just stayed at home and played mahjong." "w:冇去街，淨係喺屋企打牌嚟。"
+  narrate [ "en:Build the sentence: I didn't go out: I just stayed at home and played mahjong." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "戲院" "cinema; movie theatre" "w:戲院" "w:戲院"
+  narrate [ "en:New word." "en:It means a cinema. Say it aloud." ]
+  recall "cinema; movie theatre" "戲院" "cinema; movie theatre" "w:戲院"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "豪華戲院" "the Hoover Theatre (Hong Kong)" "w:豪華戲院" "w:豪華戲院"
+  narrate [ "en:New word." "en:It is the name of a cinema in Hong Kong: the Hoover Theatre. Say it aloud." ]
+  recall "the Hoover Theatre (Hong Kong)" "豪華戲院" "the Hoover Theatre (Hong Kong)" "w:豪華戲院"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "我" "同" "我" "先生" "去" "豪華戲院" "睇戲" "嚟" ] "我同我先生去豪華戲院睇戲嚟。" "My husband and I went to the Hoover Theatre to see a movie." "w:我同我先生去豪華戲院睇戲嚟。"
+  narrate [ "en:Build the sentence: My husband and I went to the Hoover Theatre to see a movie." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "戲" "film; movie; play" "w:戲" "word-hei3"
+  narrate [ "en:New word." "yue:戲" "en:It means a film, or a play. Say it aloud." ]
+  recall "film; movie; play" "戲" "film; movie; play" "word-hei3"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "齣" "measure word for films" "w:齣" "w:齣"
+  narrate [ "en:New word." "en:It is the measure word for films. Say it aloud." ]
+  recall "measure word for films" "齣" "measure word for films" "w:齣"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "你" "睇" "過" "嗰" "齣" "戲" "未" "呀" ] "你睇過嗰齣戲未呀？" "Have you seen that film?" "w:你睇過嗰齣戲未呀？"
+  narrate [ "en:Build the sentence: Have you seen that film?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "重" "未" ] "重未。" "Not yet." "w:重未。"
+  narrate [ "en:Build the sentence: Not yet." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "嚟 at the end of a past sentence about going somewhere means you have been and come back: 去邊度嚟呀? 'where have you been?' 重未 'still not yet'."
+  narrate [ "en:This particle, at the end of a past sentence, means: been there, and come back. Where have you been?" "en:Still not yet." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "As Mrs Chan, ask the other two where they went yesterday." "你哋呢？琴日去邊度嚟呀？" "How about you two? Where did you go yesterday?" "w:你哋呢？琴日去邊度嚟呀？"
+  narrate [ "en:As Mrs Chan, ask the other two where they went yesterday." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "You are Miss Ho. Say you didn't go out: you stayed home and played mahjong." "冇去街，淨係喺屋企打牌嚟。" "I didn't go out: I just stayed at home and played mahjong." "w:冇去街，淨係喺屋企打牌嚟。"
+  narrate [ "en:You are Miss Ho. Say you didn't go out: you stayed home and played mahjong." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As Mrs Chan, say you and your husband went to the Hoover Theatre to see a movie." "我同我先生去豪華戲院睇戲嚟。" "My husband and I went to the Hoover Theatre to see a movie." "w:我同我先生去豪華戲院睇戲嚟。"
+  narrate [ "en:As Mrs Chan, say you and your husband went to the Hoover Theatre to see a movie." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask Miss Ho if she has seen that film." "你睇過嗰齣戲未呀？" "Have you seen that film?" "w:你睇過嗰齣戲未呀？"
+  narrate [ "en:Ask Miss Ho if she has seen that film." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As Miss Ho, say not yet." "重未。" "Not yet." "w:重未。"
+  narrate [ "en:As Miss Ho, say not yet." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "戲院" "w:戲院"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

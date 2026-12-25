@@ -1,0 +1,87 @@
+lesson-title: "Sit anywhere you like"
+lesson-objective: "Welcome a guest, offer a seat and a cigarette, and decline or accept politely."
+cards: reduce [
+  explain "FSI Lesson 5. Mrs Wong drops in to see her friend Mrs Cheung. Today: the hostess offers a seat and a cigarette."
+  narrate [ "en:Lesson five. Mrs Wong drops in to see her friend, Mrs Cheung. In this session the hostess offers her a seat and a cigarette." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  introduce "主人" "host; hostess" "w:主人" "w:主人"
+  narrate [ "en:New word." "en:It means host, or hostess. Say it aloud." ]
+  recall "host; hostess" "主人" "host; hostess" "w:主人"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "人客" "guest" "w:人客" "w:人客"
+  narrate [ "en:New word." "en:It means guest. Say it aloud." ]
+  recall "guest" "人客" "guest" "w:人客"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "坐" "sit" "w:坐" "word-co5"
+  narrate [ "en:New word." "yue:坐" "en:It means sit. Say it aloud." ]
+  recall "sit" "坐" "sit" "word-co5"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "隨便" "as you like; at your convenience" "w:隨便" "w:隨便"
+  narrate [ "en:New word." "en:It means as you like, or at your convenience. Say it aloud." ]
+  recall "as you like; at your convenience" "隨便" "as you like; at your convenience" "w:隨便"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "啦" "particle: makes a polite suggestion" "w:啦" "word-laa1"
+  narrate [ "en:New word." "yue:啦" "en:It is a particle that turns a request into a polite suggestion. Say it aloud." ]
+  recall "particle: makes a polite suggestion" "啦" "particle: makes a polite suggestion" "word-laa1"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  recall "thank you (for a service or favour)" "唔該" "thank you (for a service or favour)" "word-m4-goi1"
+  narrate [ "en:From an earlier lesson. Say the Cantonese for this meaning, then reveal the answer." ]
+  explain "Put the words together. 隨便坐啦 (ceoi4 bin2 co5 laa1) is how a host says 'Sit anywhere you like.'"
+  narrate [ "en:Now put the words together into what the hostess says." ]
+  build [ "隨便" "坐" "啦" ] "隨便坐啦。" "Sit anywhere you like." "w:隨便坐啦。"
+  narrate [ "en:Build the sentence: Sit anywhere you like." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "好" "唔該" ] "好，唔該。" "All right, thank you." "nar-yue-0573d2165d"
+  narrate [ "en:Build the guest's reply: All right, thank you." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "煙" "cigarette; tobacco" "w:煙" "w:煙"
+  narrate [ "en:New word." "en:It means a cigarette, or tobacco. Say it aloud." ]
+  recall "cigarette; tobacco" "煙" "cigarette; tobacco" "w:煙"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "食煙" "smoke (a cigarette)" "w:食煙" "w:食煙"
+  narrate [ "en:New word." "en:It means to smoke. Literally: eat tobacco. Say it aloud." ]
+  recall "smoke (a cigarette)" "食煙" "smoke (a cigarette)" "w:食煙"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "客氣" "polite; standing on ceremony" "w:客氣" "w:客氣"
+  narrate [ "en:New word." "en:It means polite, or standing on ceremony. Say it aloud." ]
+  recall "polite; standing on ceremony" "客氣" "polite; standing on ceremony" "w:客氣"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "唔使" "no need to" "w:cm-147" "word-cm-147"
+  narrate [ "en:New word." "yue:唔使" "en:It means there is no need to. Say it aloud." ]
+  recall "no need to" "唔使" "no need to" "word-cm-147"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "唔好" "don't (telling someone not to)" "w:唔好" "word-m4-hou2"
+  narrate [ "en:New word." "yue:唔好" "en:It means don't, when you tell someone not to do something. Say it aloud." ]
+  recall "don't (telling someone not to)" "唔好" "don't (telling someone not to)" "word-m4-hou2"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "食煙" "啦" ] "食煙啦。" "Have a cigarette." "w:食煙啦。"
+  narrate [ "en:Build the sentence: Have a cigarette." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "唔使" "客氣" ] "唔使客氣。" "No need to be polite. (No thanks.)" "w:唔使客氣。"
+  narrate [ "en:Build the sentence: No need to be polite. (No thanks.)." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "唔好" "客氣" "呀" ] "唔好客氣呀。" "Don't be polite. (Do have one.)" "w:唔好客氣呀。"
+  narrate [ "en:Build the sentence: Don't be polite. (Do have one.)." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "唔使" "唔該" ] "唔使唔該。" "No need to thank me. (You're welcome.)" "w:唔使唔該。"
+  narrate [ "en:Build the sentence: No need to thank me. (You're welcome.)." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "Culture note: a host offers, the guest declines politely (唔使客氣), the host insists (唔好客氣呀), and the guest then accepts or declines. Offer with 啦: 食煙啦 rather than asking 'Do you want one?'"
+  narrate [ "en:A note on manners. The host offers, the guest declines politely, the host insists, and only then does the guest accept or decline." "en:So offer with a polite suggestion rather than a yes or no question." ]
+  listen "唔該。" "Thank you." "word-m4-goi1"
+  narrate [ "en:Listen, and work out what it means." "yue:唔該。" "en:Listen again if you need to. Then reveal the text." ]
+  explain "Grammar: 啦 softens a command into a suggestion: 坐啦 'do sit'. 唔使 + verb = there is no need to; 唔好 + verb = don't. 唔使唔該 answers 唔該: 'no need for thanks'."
+  narrate [ "en:Grammar. The particle at the end turns a command into a polite suggestion." "en:No need to, plus a verb, says something is unnecessary. Don't, plus a verb, tells someone not to do it." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "You are the hostess. Tell your guest to sit anywhere she likes." "隨便坐啦。" "Sit anywhere you like." "w:隨便坐啦。"
+  narrate [ "en:You are the hostess. Tell your guest to sit anywhere she likes." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "You are the guest. Say: all right, thank you." "好，唔該。" "All right, thank you." "nar-yue-0573d2165d"
+  narrate [ "en:You are the guest. Say: all right, thank you." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Offer your guest a cigarette." "食煙啦。" "Have a cigarette." "w:食煙啦。"
+  narrate [ "en:Offer your guest a cigarette." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Decline politely: say there is no need to be polite." "唔使客氣。" "No need to be polite. (No thanks.)" "w:唔使客氣。"
+  narrate [ "en:Decline politely: say there is no need to be polite." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Insist, as the hostess: tell her not to be polite." "唔好客氣呀。" "Don't be polite. (Do have one.)" "w:唔好客氣呀。"
+  narrate [ "en:Insist, as the hostess: tell her not to be polite." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Your guest thanks you. Say there is no need for thanks." "唔使唔該。" "You're welcome." "w:唔使唔該。"
+  narrate [ "en:Your guest thanks you. Say there is no need for thanks." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "客氣" "w:客氣"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+  character "坐" "w:坐"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

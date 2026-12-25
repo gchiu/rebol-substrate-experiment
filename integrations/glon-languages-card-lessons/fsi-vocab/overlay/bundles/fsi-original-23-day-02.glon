@@ -1,0 +1,59 @@
+lesson-title: "Can it be cleaned?"
+lesson-objective: "Point out a spot, ask whether it can be cleaned, and reply 'we'll try'."
+cards: reduce [
+  explain "The tourist points out a spot on one of the garments."
+  narrate [ "en:The tourist points out a spot on one of the garments." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  build [ "噉" "唔該" "你" "同" "我" "拎" "出去" "啦" ] "噉，唔該你同我拎出去啦。" "In that case, please take them away for me." "w:噉，唔該你同我拎出去啦。"
+  narrate [ "en:Build the sentence: In that case, please take them away for me." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "印" "spot; mark; stain" "w:印" "w:印"
+  narrate [ "en:New word." "en:It means a spot, or stain. Say it aloud." ]
+  recall "spot; mark; stain" "印" "spot; mark; stain" "w:印"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "呢度" "有" "個" "印" ] "呢度有個印。" "There's a spot here." "w:呢度有個印。"
+  narrate [ "en:Build the sentence: There's a spot here." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "乾淨" "clean" "w:乾淨" "w:乾淨"
+  narrate [ "en:New word." "en:It means clean. Say it aloud." ]
+  recall "clean" "乾淨" "clean" "w:乾淨"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "唔知" "洗" "唔" "洗" "得" "乾淨" "呢" ] "唔知洗唔洗得乾淨呢？" "I wonder whether you can get it clean?" "w:唔知洗唔洗得乾淨呢？"
+  narrate [ "en:Build the sentence: I wonder whether you can get it clean?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "好似" "it seems; it looks like" "w:好似" "word-hou2-ci5"
+  narrate [ "en:New word." "yue:好似" "en:It means it seems. Say it aloud." ]
+  recall "it seems; it looks like" "好似" "it seems; it looks like" "word-hou2-ci5"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "好似" "唔" "得" "噃" ] "好似唔得噃。" "It looks like it can't be done." "w:好似唔得噃。"
+  narrate [ "en:Build the sentence: It looks like it can't be done." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "試" "吓" "啦" ] "試吓啦！" "But we'll give it a try." "w:試吓啦！"
+  narrate [ "en:Build the sentence: But we'll give it a try." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "諗" "think" "w:諗" "word-nam2"
+  narrate [ "en:New word." "yue:諗" "en:It means think. Say it aloud." ]
+  recall "think" "諗" "think" "word-nam2"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "我" "諗" "呢" "啲" "嘢" "洗" "得" "乾淨" ] "我諗呢啲嘢洗得乾淨。" "I think this stuff can be cleaned." "w:我諗呢啲嘢洗得乾淨。"
+  narrate [ "en:Build the sentence: I think this stuff can be cleaned." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "我" "諗" "呢" "啲" "嘢" "洗" "唔" "乾淨" ] "我諗呢啲嘢洗唔乾淨。" "I don't think this stuff can be cleaned." "w:我諗呢啲嘢洗唔乾淨。"
+  narrate [ "en:Build the sentence: I don't think this stuff can be cleaned." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "你" "架" "車" "整" "得" "好" ] "你架車整得好。" "Your car can be fixed." "w:你架車整得好。"
+  narrate [ "en:Build the sentence: Your car can be fixed." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "架" "車" "太" "舊" "整" "唔" "好" ] "架車太舊，整唔好。" "The car is too old: it can't be fixed." "w:架車太舊，整唔好。"
+  narrate [ "en:Build the sentence: The car is too old: it can't be fixed." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "Verb + 得 + result means it can be done with that result: 洗得乾淨 'can be washed clean', 整得好 'can be fixed'. The negative drops 得: 洗唔乾淨 'can't be washed clean'."
+  narrate [ "en:A verb, the particle, and a result, means it can be done with that result: can be washed clean." "en:The negative drops the particle: wash, not, clean, means it can't be washed clean." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "As the tourist, say there's a spot here: you wonder if it can be cleaned." "呢度有個印。唔知洗唔洗得乾淨呢？" "There's a spot here. I wonder whether you can get it clean?" "w:呢度有個印。唔知洗唔洗得乾淨呢？"
+  narrate [ "en:As the tourist, say there's a spot here: you wonder if it can be cleaned." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the roomboy, say it looks like it can't be done, but we'll give it a try." "好似唔得噃。試吓啦！" "It looks like it can't be done. But we'll give it a try." "w:好似唔得噃。試吓啦！"
+  narrate [ "en:As the roomboy, say it looks like it can't be done, but we'll give it a try." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  introduce "擔心" "worry" "w:擔心" "w:擔心"
+  narrate [ "en:New word." "en:It means worry. Say it aloud." ]
+  recall "worry" "擔心" "worry" "w:擔心"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  recall "Say don't worry: your car can be fixed." "唔使擔心，你架車整得好。" "Don't worry: your car can be fixed." "w:唔使擔心，你架車整得好。"
+  narrate [ "en:Say don't worry: your car can be fixed." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask if it can be fixed by tomorrow." "聽日整唔整得好呀？" "Can you get it fixed by tomorrow?" "w:聽日整唔整得好呀？"
+  narrate [ "en:Ask if it can be fixed by tomorrow." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "乾淨" "w:乾淨"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

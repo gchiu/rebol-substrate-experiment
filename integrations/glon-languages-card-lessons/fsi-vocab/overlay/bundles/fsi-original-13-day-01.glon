@@ -1,0 +1,59 @@
+lesson-title: "Where to?"
+lesson-objective: "Tell a taxi driver you don't remember the street name, and to go straight on for now."
+cards: reduce [
+  explain "FSI Lesson 13. A passenger takes a taxi."
+  narrate [ "en:Lesson thirteen. A passenger takes a taxi." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  build [ "去" "邊度" "呀" ] "去邊度呀？" "Where to?" "w:去邊度呀？"
+  narrate [ "en:Build the sentence: Where to?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "搭客" "passenger" "w:搭客" "w:搭客"
+  narrate [ "en:New word." "en:It means a passenger. Say it aloud." ]
+  recall "passenger" "搭客" "passenger" "w:搭客"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  recall "street" "街" "street" "word-gaai1"
+  narrate [ "en:From an earlier lesson. Say the Cantonese for this meaning, then reveal the answer." ]
+  recall "measure word for streets, roads and long things" "條" "measure word for streets, roads and long things" "w:條"
+  narrate [ "en:From an earlier lesson. Say the Cantonese for this meaning, then reveal the answer." ]
+  introduce "名" "name" "w:名" "word-meng2"
+  narrate [ "en:New word." "yue:名" "en:It means a name. Say it aloud." ]
+  recall "name" "名" "name" "word-meng2"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "叫做" "be called; be named" "w:叫做" "w:叫做"
+  narrate [ "en:New word." "en:It means: is called. Say it aloud." ]
+  recall "be called; be named" "叫做" "be called; be named" "w:叫做"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "嗰" "條" "街" "叫做" "咩名" "呀" ] "嗰條街叫做咩名呀？" "What's the name of that street?" "w:嗰條街叫做咩名呀？"
+  narrate [ "en:Build the sentence: What's the name of that street?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "我" "唔記得" "嗰" "條" "街" "叫做" "咩名" ] "我唔記得嗰條街叫做咩名。" "I don't remember the name of the street." "w:我唔記得嗰條街叫做咩名。"
+  narrate [ "en:Build the sentence: I don't remember the name of the street." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "一直" "straight (on)" "w:一直" "w:一直"
+  narrate [ "en:New word." "en:It means straight on. Say it aloud." ]
+  recall "straight (on)" "一直" "straight (on)" "w:一直"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "行" "go; walk; drive" "w:行" "word-haang4"
+  narrate [ "en:New word." "yue:行" "en:It means go, walk, or drive. Say it aloud." ]
+  recall "go; walk; drive" "行" "go; walk; drive" "word-haang4"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "你" "一直" "行" "先" ] "你一直行先。" "Go straight first." "w:你一直行先。"
+  narrate [ "en:Build the sentence: Go straight first." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "到" "arrive; get to" "w:到" "word-dou3"
+  narrate [ "en:New word." "yue:到" "en:It means arrive, or get to. Say it aloud." ]
+  recall "arrive; get to" "到" "arrive; get to" "word-dou3"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "到" "咁上下" "我" "話" "你" "聽" ] "到咁上下，我話你聽。" "I'll tell you as we go along." "w:到咁上下，我話你聽。"
+  narrate [ "en:Build the sentence: I'll tell you as we go along." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "一直行 'go straight on'; 先 at the end: for now, before anything else. 話你聽 'tell you' is literally 'say for you to hear'."
+  narrate [ "en:Straight, go, first: go straight on for now." "en:Say, you, hear: I will tell you." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "You are the driver. Ask where to." "去邊度呀？" "Where to?" "w:去邊度呀？"
+  narrate [ "en:You are the driver. Ask where to." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "You are the passenger. Say you don't remember the name of the street." "我唔記得嗰條街叫做咩名。" "I don't remember the name of the street." "w:我唔記得嗰條街叫做咩名。"
+  narrate [ "en:You are the passenger. Say you don't remember the name of the street." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Tell him to go straight first, and you'll tell him as you go along." "你一直行先。到咁上下，我話你聽。" "Go straight first. I'll tell you as we go along." "w:你一直行先。到咁上下，我話你聽。"
+  narrate [ "en:Tell him to go straight first, and you'll tell him as you go along." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "名" "w:名"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+  character "行" "w:行"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

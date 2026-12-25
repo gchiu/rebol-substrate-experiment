@@ -1,0 +1,61 @@
+lesson-title: "I wonder how much it is"
+lesson-objective: "Talk about other shoppers politely and ask a price indirectly with 唔知…呀."
+cards: reduce [
+  explain "Who is shopping? A lady, a gentleman, an English customer. And a polite way to ask a price."
+  narrate [ "en:In this session: other shoppers, and a polite way to ask a price." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  introduce "裙" "skirt" "w:裙" "w:裙"
+  narrate [ "en:New word." "en:It means a skirt. Say it aloud." ]
+  recall "skirt" "裙" "skirt" "w:裙"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "底裙" "slip; petticoat" "w:底裙" "w:底裙"
+  narrate [ "en:New word." "en:It means a slip, or petticoat. Say it aloud." ]
+  recall "slip; petticoat" "底裙" "slip; petticoat" "w:底裙"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "我" "想" "買" "兩" "條" "底裙" ] "我想買兩條底裙。" "I'd like to buy two slips." "w:我想買兩條底裙。"
+  narrate [ "en:Build the sentence: I'd like to buy two slips." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "位" "polite measure word for people" "w:位" "w:位"
+  narrate [ "en:New word." "en:It is the polite measure word for people. Say it aloud." ]
+  recall "polite measure word for people" "位" "polite measure word for people" "w:位"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "我" "唔" "識" "嗰" "位" "小姐" ] "我唔識嗰位小姐。" "I don't know that lady." "w:我唔識嗰位小姐。"
+  narrate [ "en:Build the sentence: I don't know that lady." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "人" "person" "w:人" "word-jan4"
+  narrate [ "en:New word." "yue:人" "en:It means a person. Say it aloud." ]
+  recall "person" "人" "person" "word-jan4"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "嗰" "個" "人" "想" "買" "件" "雨褸" ] "嗰個人想買件雨褸。" "That man wants to buy a raincoat." "w:嗰個人想買件雨褸。"
+  narrate [ "en:Build the sentence: That man wants to buy a raincoat." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "英國人" "an English person; a Briton" "w:英國人" "w:英國人"
+  narrate [ "en:New word." "en:It means an English person, or a Briton. Say it aloud." ]
+  recall "an English person; a Briton" "英國人" "an English person; a Briton" "w:英國人"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "嗰" "個" "英國人" "想" "買" "對" "襪" ] "嗰個英國人想買對襪。" "That English person wants to buy a pair of socks." "w:嗰個英國人想買對襪。"
+  narrate [ "en:Build the sentence: That English person wants to buy a pair of socks." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "嗰" "位" "先生" "想" "買" "條" "褲" ] "嗰位先生想買條褲。" "That gentleman wants to buy a pair of trousers." "w:嗰位先生想買條褲。"
+  narrate [ "en:Build the sentence: That gentleman wants to buy a pair of trousers." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "位 is the polite measure for people: 嗰位小姐 'that lady', 嗰位先生 'that gentleman'. 個 is the plain one: 嗰個人 'that person'."
+  narrate [ "en:This is the polite measure word for people: that lady, that gentleman. The plain one is the general measure word." ]
+  introduce "唔知" "don't know; (with a question particle at the end) I wonder" "w:唔知" "word-m4-zi1"
+  narrate [ "en:New word." "yue:唔知" "en:It means I don't know. Say it aloud." ]
+  recall "don't know; (with a question particle at the end) I wonder" "唔知" "don't know; (with a question particle at the end) I wonder" "word-m4-zi1"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "我" "唔知" "呢" "把" "遮" "要" "幾多" "錢" ] "我唔知呢把遮要幾多錢。" "I don't know how much this umbrella is." "w:我唔知呢把遮要幾多錢。"
+  narrate [ "en:Build the sentence: I don't know how much this umbrella is." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "我" "唔知" "呢" "把" "遮" "要" "幾多" "錢" "呀" ] "我唔知呢把遮要幾多錢呀？" "I wonder how much this umbrella is?" "w:我唔知呢把遮要幾多錢呀？"
+  narrate [ "en:Build the polite question: I wonder how much this umbrella is?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "唔知 + question word + 呀? is a polite, indirect question: 'I wonder how much...?' The person you ask is expected to tell you."
+  narrate [ "en:I don't know, with a question word and the particle at the end, makes a polite question: I wonder how much it is?" ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "Say that the lady wants to buy a skirt." "嗰位小姐想買條裙。" "That lady wants to buy a skirt." "w:嗰位小姐想買條裙。"
+  narrate [ "en:Say that the lady wants to buy a skirt." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say that the gentleman wants to buy a pair of socks." "嗰位先生想買對襪。" "That gentleman wants to buy a pair of socks." "w:嗰位先生想買對襪。"
+  narrate [ "en:Say that the gentleman wants to buy a pair of socks." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask politely: I wonder how much this umbrella is?" "我唔知呢把遮要幾多錢呀？" "I wonder how much this umbrella is?" "w:我唔知呢把遮要幾多錢呀？"
+  narrate [ "en:Ask politely: I wonder how much this umbrella is?" "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "人" "w:人"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+  character "位" "w:位"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

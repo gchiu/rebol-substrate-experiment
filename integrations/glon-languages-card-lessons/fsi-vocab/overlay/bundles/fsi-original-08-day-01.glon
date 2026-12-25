@@ -1,0 +1,75 @@
+lesson-title: "Do you have white socks?"
+lesson-objective: "Ask whether a shop has something, and answer questions about who it is for and what size."
+cards: reduce [
+  explain "FSI Lesson 8. A customer is buying socks in a department store. Today: do you have white socks, and what size?"
+  narrate [ "en:Lesson eight. A customer is buying socks in a department store. In this session: do you have white socks, and what size?" ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  introduce "短" "short" "w:短" "w:短"
+  narrate [ "en:New word." "en:It means short. Say it aloud." ]
+  recall "short" "短" "short" "w:短"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "短襪" "socks (ankle socks)" "w:短襪" "w:短襪"
+  narrate [ "en:New word." "en:It means socks: short socks. Say it aloud." ]
+  recall "socks (ankle socks)" "短襪" "socks (ankle socks)" "w:短襪"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "白" "white" "w:白" "w:白"
+  narrate [ "en:New word." "en:It means white. Say it aloud." ]
+  recall "white" "白" "white" "w:白"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "有" "have; there is, there are" "w:有" "word-jau5"
+  narrate [ "en:New word." "yue:有" "en:It means have, or there is. Say it aloud." ]
+  recall "have; there is, there are" "有" "have; there is, there are" "word-jau5"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "冇" "not have; there isn't, there aren't" "w:cm-15" "word-cm-15"
+  narrate [ "en:New word." "yue:冇" "en:It means not have, or there isn't. Say it aloud." ]
+  recall "not have; there isn't, there aren't" "冇" "not have; there isn't, there aren't" "word-cm-15"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  explain "有 'have' has its own negative: 冇 'not have' (never 唔有). 有冇…? 'have or not?' asks 'do you have…?' or 'is there…?'"
+  narrate [ "en:Have has its own negative, not have. Have, not have, asks: do you have? Or: is there?" ]
+  build [ "有" "冇" "白" "短襪" ] "有冇白短襪？" "Do you have white socks?" "w:有冇白短襪？"
+  narrate [ "en:Build the sentence: Do you have white socks?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  recall "sell" "賣" "sell" "word-cm-16"
+  narrate [ "en:From an earlier lesson. Say the Cantonese for this meaning, then reveal the answer." ]
+  build [ "有" "冇" "白" "短襪" "賣" "呀" ] "有冇白短襪賣呀？" "Do you have white socks for sale?" "w:有冇白短襪賣呀？"
+  narrate [ "en:Build the sentence: Do you have white socks for sale?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "有" ] "有。" "Yes, we have." "word-jau5"
+  narrate [ "en:Build the sentence: Yes, we have." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "着" "wear (clothes, shoes)" "w:着" "word-zoek3"
+  narrate [ "en:New word." "yue:着" "en:It means wear, for clothes and shoes. Say it aloud." ]
+  recall "wear (clothes, shoes)" "着" "wear (clothes, shoes)" "word-zoek3"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "㗎" "particle: it is so (explaining, or asking for an explanation)" "w:㗎" "word-gaa3"
+  narrate [ "en:New word." "yue:㗎" "en:It is a particle that explains, or asks for an explanation. Say it aloud." ]
+  recall "particle: it is so (explaining, or asking for an explanation)" "㗎" "particle: it is so (explaining, or asking for an explanation)" "word-gaa3"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "係" "唔係" "你" "着" "㗎" ] "係唔係你着㗎？" "Are they for you?" "w:係唔係你着㗎？"
+  narrate [ "en:Build the clerk's question: are they for you to wear?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "係" ] "係。" "That's right." "word-hai6"
+  narrate [ "en:Build the sentence: That's right." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "號" "number; size" "w:號" "word-hou6"
+  narrate [ "en:New word." "yue:號" "en:It means a number, or a size. Say it aloud." ]
+  recall "number; size" "號" "number; size" "word-hou6"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  recall "quite, rather (before an adjective); what (number)? (before a measure)" "幾" "quite, rather (before an adjective); what (number)? (before a measure)" "word-cm-82"
+  narrate [ "en:From an earlier lesson. Say the Cantonese for this meaning, then reveal the answer." ]
+  build [ "着" "幾" "號" "呀" ] "着幾號呀？" "What size do you wear?" "w:着幾號呀？"
+  narrate [ "en:Build the sentence: What size do you wear?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "九" "號" ] "九號。" "Size nine." "w:九號。"
+  narrate [ "en:Build the sentence: Size nine." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "You are the customer. Ask if they have white socks for sale." "有冇白短襪賣呀？" "Do you have white socks for sale?" "w:有冇白短襪賣呀？"
+  narrate [ "en:You are the customer. Ask if they have white socks for sale." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "You are the clerk. Say yes, and ask if they are for her." "有。係唔係你着㗎？" "Yes. Are they for you?" "w:有。係唔係你着㗎？"
+  narrate [ "en:You are the clerk. Say yes, and ask if they are for her." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the customer, say that's right." "係。" "That's right." "word-hai6"
+  narrate [ "en:As the customer, say that's right." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the clerk, ask what size she wears." "着幾號呀？" "What size do you wear?" "w:着幾號呀？"
+  narrate [ "en:As the clerk, ask what size she wears." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the customer, say size nine." "九號。" "Size nine." "w:九號。"
+  narrate [ "en:As the customer, say size nine." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "有" "w:有"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+  character "白" "w:白"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

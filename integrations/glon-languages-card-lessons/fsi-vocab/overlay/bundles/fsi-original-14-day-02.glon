@@ -1,0 +1,57 @@
+lesson-title: "Have you ever tried it?"
+lesson-objective: "Ask whether someone has ever done something, say not yet or never, and suggest trying it."
+cards: reduce [
+  explain "The local suggests a famous dish."
+  narrate [ "en:The local suggests a famous dish." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  introduce "乳豬" "roast suckling pig" "w:乳豬" "w:乳豬"
+  narrate [ "en:New word." "en:It means roast suckling pig. Say it aloud." ]
+  recall "roast suckling pig" "乳豬" "roast suckling pig" "w:乳豬"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  recall "pass; go past" "過" "pass; go past" "word-gwo3"
+  narrate [ "en:From an earlier lesson. Say the Cantonese for this meaning, then reveal the answer." ]
+  explain "過 after a verb means you have had the experience: 食過 'have eaten (it) before'. …未呀? at the end asks 'yet?': 你食過乳豬未呀? 'have you ever eaten suckling pig?'"
+  narrate [ "en:Pass, after a verb, means you have done it before: have eaten it before." "en:Not yet, at the end, asks: have you ever?" ]
+  build [ "你" "食" "過" "乳豬" "未" "呀" ] "你食過乳豬未呀？" "Have you ever eaten roast suckling pig?" "w:你食過乳豬未呀？"
+  narrate [ "en:Build the sentence: Have you ever eaten roast suckling pig?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "未" "呀" ] "未呀。" "Not yet." "w:未呀。"
+  narrate [ "en:Build the sentence: Not yet." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "一次" "once; one time" "w:一次" "word-jat1-ci3"
+  narrate [ "en:New word." "yue:一次" "en:It means once, one time. Say it aloud." ]
+  recall "once; one time" "一次" "once; one time" "word-jat1-ci3"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "都" "even (with a negative); all; also" "w:cm-124" "word-cm-124"
+  narrate [ "en:New meaning." "yue:都" "en:With a negative, it means: not even. Say it aloud." ]
+  recall "even (with a negative); all; also" "都" "even (with a negative); all; also" "word-cm-124"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "一次" "都" "未" "食" "過" ] "一次都未食過。" "I haven't eaten it even once." "w:一次都未食過。"
+  narrate [ "en:Build the sentence: I haven't eaten it even once." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  recall "try" "試" "try" "word-si3"
+  narrate [ "en:From an earlier lesson. Say the Cantonese for this meaning, then reveal the answer." ]
+  introduce "嗎" "particle: makes a question (…OK?)" "w:嗎" "word-maa3"
+  narrate [ "en:New word." "yue:嗎" "en:At the end of a sentence, it makes a question. Say it aloud." ]
+  recall "particle: makes a question (…OK?)" "嗎" "particle: makes a question (…OK?)" "word-maa3"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "試" "吓" "啦" "好" "嗎" ] "試吓啦，好嗎？" "Let's try it, OK?" "w:試吓啦，好嗎？"
+  narrate [ "en:Build the sentence: Let's try it, OK?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "好" "呀" ] "好呀。" "Fine." "nar-yue-db25319f50"
+  narrate [ "en:Build the sentence: Fine." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "嗎 turns a statement into a yes-or-no question: 好嗎? 'OK?' It is not used with questions that are already questions, such as 好唔好呀? 未 'not yet' means you still might."
+  narrate [ "en:This particle turns a statement into a yes or no question." "en:Not yet means you still might do it." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "As the local, ask if he has ever eaten roast suckling pig." "你食過乳豬未呀？" "Have you ever eaten roast suckling pig?" "w:你食過乳豬未呀？"
+  narrate [ "en:As the local, ask if he has ever eaten roast suckling pig." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the foreigner, say not yet: not even once." "未呀。一次都未食過。" "Not yet. I haven't eaten it even once." "w:未呀。一次都未食過。"
+  narrate [ "en:As the foreigner, say not yet: not even once." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the local, say: let's try it, OK?" "試吓啦，好嗎？" "Let's try it, OK?" "w:試吓啦，好嗎？"
+  narrate [ "en:As the local, say: let's try it, OK?" "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask if he has ever been to America." "你去過美國未呀？" "Have you ever been to America?" "w:你去過美國未呀？"
+  narrate [ "en:Ask if he has ever been to America." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say yes, you have." "去過。" "Yes, I have." "w:去過。"
+  narrate [ "en:Say yes, you have." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "試" "w:試"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+  character "過" "w:過"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

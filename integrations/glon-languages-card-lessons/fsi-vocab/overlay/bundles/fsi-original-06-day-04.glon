@@ -1,0 +1,73 @@
+lesson-title: "Socks, pens and umbrellas"
+lesson-objective: "Use the measure words for pairs, pens and umbrellas, and ask what something costs with 要."
+cards: reduce [
+  explain "Each kind of thing has its own measure word. Today: pairs, pens, umbrellas and clocks."
+  narrate [ "en:Each kind of thing has its own measure word. In this session: pairs, pens, umbrellas and clocks." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  introduce "襪" "socks" "w:襪" "w:襪"
+  narrate [ "en:New word." "en:It means socks. Say it aloud." ]
+  recall "socks" "襪" "socks" "w:襪"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "對" "pair (shoes, socks, chopsticks)" "w:對" "word-deoi3"
+  narrate [ "en:New word." "yue:對" "en:It means a pair, as in a pair of shoes or socks. Say it aloud." ]
+  recall "pair (shoes, socks, chopsticks)" "對" "pair (shoes, socks, chopsticks)" "word-deoi3"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "鞋" "shoes" "w:鞋" "w:鞋"
+  narrate [ "en:New word." "en:It means shoes. Say it aloud." ]
+  recall "shoes" "鞋" "shoes" "w:鞋"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "買" "對" "襪" ] "買對襪。" "Buy a pair of socks." "w:買對襪。"
+  narrate [ "en:Build the sentence: Buy a pair of socks." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "唔使" "買" "三" "對" "襪" "嘞" ] "唔使買三對襪嘞。" "You don't need to buy three pairs of socks now." "w:唔使買三對襪嘞。"
+  narrate [ "en:Build the sentence: You don't need to buy three pairs of socks now." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "筆" "pen; pencil (writing implement)" "w:筆" "word-bat1"
+  narrate [ "en:New word." "yue:筆" "en:It means a pen, or a pencil: anything to write with. Say it aloud." ]
+  recall "pen; pencil (writing implement)" "筆" "pen; pencil (writing implement)" "word-bat1"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "枝" "measure word for pens, pencils and bottles" "w:枝" "w:枝"
+  narrate [ "en:New word." "en:It is the measure word for pens, pencils and bottles. Say it aloud." ]
+  recall "measure word for pens, pencils and bottles" "枝" "measure word for pens, pencils and bottles" "w:枝"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "鉛筆" "pencil" "w:鉛筆" "w:鉛筆"
+  narrate [ "en:New word." "en:It means a pencil. Say it aloud." ]
+  recall "pencil" "鉛筆" "pencil" "w:鉛筆"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "想" "唔" "想" "買" "枝" "鉛筆" "呀" ] "想唔想買枝鉛筆呀？" "Would you like to buy a pencil?" "w:想唔想買枝鉛筆呀？"
+  narrate [ "en:Build the sentence: Would you like to buy a pencil?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "鐘" "clock" "w:鐘" "w:鐘"
+  narrate [ "en:New word." "en:It means a clock. Say it aloud." ]
+  recall "clock" "鐘" "clock" "w:鐘"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "我" "想" "買" "兩" "個" "鐘" ] "我想買兩個鐘。" "I'd like to buy two clocks." "w:我想買兩個鐘。"
+  narrate [ "en:Build the sentence: I'd like to buy two clocks." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "遮" "umbrella" "w:遮" "w:遮"
+  narrate [ "en:New word." "en:It means an umbrella. Say it aloud." ]
+  recall "umbrella" "遮" "umbrella" "w:遮"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "把" "measure word for things with handles (umbrellas)" "w:把" "w:把"
+  narrate [ "en:New word." "en:It is the measure word for things with handles, such as umbrellas. Say it aloud." ]
+  recall "measure word for things with handles (umbrellas)" "把" "measure word for things with handles (umbrellas)" "w:把"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "呢" "把" "遮" "幾多" "錢" "呀" ] "呢把遮幾多錢呀？" "How much is this umbrella?" "w:呢把遮幾多錢呀？"
+  narrate [ "en:Build the sentence: How much is this umbrella?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "呢" "把" "遮" "要" "幾多" "錢" "呀" ] "呢把遮要幾多錢呀？" "How much are you asking for this umbrella?" "w:呢把遮要幾多錢呀？"
+  narrate [ "en:Build the sentence: How much are you asking for this umbrella?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "要 + amount gives the asking price: 呢把遮要幾多錢呀? 'How much do you want for this umbrella?' 想唔想 'want or not' is a choice question, like 係唔係."
+  narrate [ "en:Want, plus an amount, is the asking price: how much do you want for this umbrella?" ]
+  build [ "嗰" "對" "鞋" "廿" "五" "蚊" ] "嗰對鞋廿五蚊。" "That pair of shoes is $25." "w:嗰對鞋廿五蚊。"
+  narrate [ "en:Build the sentence: That pair of shoes is $25." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "Ask a friend if she would like to buy a pencil." "想唔想買枝鉛筆呀？" "Would you like to buy a pencil?" "w:想唔想買枝鉛筆呀？"
+  narrate [ "en:Ask a friend if she would like to buy a pencil." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Tell her she doesn't need to buy three pairs of socks now." "唔使買三對襪嘞。" "You don't need to buy three pairs of socks now." "w:唔使買三對襪嘞。"
+  narrate [ "en:Tell her she doesn't need to buy three pairs of socks now." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask the shop how much they want for this umbrella." "呢把遮要幾多錢呀？" "How much are you asking for this umbrella?" "w:呢把遮要幾多錢呀？"
+  narrate [ "en:Ask the shop how much they want for this umbrella." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say that pair of shoes is twenty five dollars." "嗰對鞋廿五蚊。" "That pair of shoes is $25." "w:嗰對鞋廿五蚊。"
+  narrate [ "en:Say that pair of shoes is twenty five dollars." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "鞋" "w:鞋"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+  character "筆" "w:筆"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

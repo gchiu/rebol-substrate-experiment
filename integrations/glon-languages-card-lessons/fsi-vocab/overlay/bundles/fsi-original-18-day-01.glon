@@ -1,0 +1,63 @@
+lesson-title: "How long have you lived here?"
+lesson-objective: "Say where you are from, how long you have lived somewhere, and how long you plan to stay."
+cards: reduce [
+  explain "FSI Lesson 18. A university student, waiting for his girlfriend, talks to her elder sister."
+  narrate [ "en:Lesson eighteen. A university student, waiting for his girlfriend, talks to her elder sister." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  build [ "你" "係" "邊度" "人" "呀" ] "你係邊度人呀？" "Where are you from?" "fsi-02-04-p1"
+  narrate [ "en:Build the sentence: Where are you from?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "廣州" "Canton (Guangzhou)" "w:廣州" "word-gwong2-zau1"
+  narrate [ "en:New word." "yue:廣州" "en:It is the city of Canton. Say it aloud." ]
+  recall "Canton (Guangzhou)" "廣州" "Canton (Guangzhou)" "word-gwong2-zau1"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "廣州" ] "廣州。" "Canton." "word-gwong2-zau1"
+  narrate [ "en:Build the sentence: Canton." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "幾耐" "how long?" "w:幾耐" "word-gei2-noi6"
+  narrate [ "en:New word." "yue:幾耐" "en:It means how long? Say it aloud." ]
+  recall "how long?" "幾耐" "how long?" "word-gei2-noi6"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "你" "喺" "香港" "住" "咗" "幾耐" "呀" ] "你喺香港住咗幾耐呀？" "How long have you lived in Hong Kong?" "w:你喺香港住咗幾耐呀？"
+  narrate [ "en:Build the sentence: How long have you lived in Hong Kong?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "左右" "about; approximately (after a number)" "w:cm-180" "word-cm-180"
+  narrate [ "en:New word." "yue:左右" "en:After a number, it means about. Say it aloud." ]
+  recall "about; approximately (after a number)" "左右" "about; approximately (after a number)" "word-cm-180"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "兩" "年" "左右" ] "兩年左右。" "About two years." "w:兩年左右。"
+  narrate [ "en:Build the sentence: About two years." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "你" "打算" "重" "住" "幾耐" "呀" ] "你打算重住幾耐呀？" "How much longer do you plan to stay?" "w:你打算重住幾耐呀？"
+  narrate [ "en:Build the sentence: How much longer do you plan to stay?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "至少" "at least" "w:至少" "w:至少"
+  narrate [ "en:New word." "en:It means at least. Say it aloud." ]
+  recall "at least" "至少" "at least" "w:至少"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "至少" "一" "年" ] "至少一年。" "At least a year." "w:至少一年。"
+  narrate [ "en:Build the sentence: At least a year." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "大學" "university" "w:大學" "w:大學"
+  narrate [ "en:New word." "en:It means a university. Say it aloud." ]
+  recall "university" "大學" "university" "w:大學"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "我" "讀" "咗" "兩" "年" "大學" "喇" ] "我讀咗兩年大學喇。" "I've studied two years at the university." "w:我讀咗兩年大學喇。"
+  narrate [ "en:Build the sentence: I've studied two years at the university." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "畢業" "graduate" "w:畢業" "w:畢業"
+  narrate [ "en:New word." "en:It means graduate. Say it aloud." ]
+  recall "graduate" "畢業" "graduate" "w:畢業"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "重" "有" "一" "年" "就" "畢業" ] "重有一年就畢業。" "I still have another year, then I'll graduate." "w:重有一年就畢業。"
+  narrate [ "en:Build the sentence: I still have another year, then I'll graduate." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "How long something lasted comes after the verb, with 咗: 住咗兩年 'lived two years', 讀咗兩年大學 'studied two years at university'. 喇 at the end means it is still going on."
+  narrate [ "en:How long something lasted comes after the verb: lived two years. Studied two years at the university." "en:The particle at the end means it is still going on." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "You are the elder sister. Ask where he is from." "你係邊度人呀？" "Where are you from?" "fsi-02-04-p1"
+  narrate [ "en:You are the elder sister. Ask where he is from." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask how long he has lived in Hong Kong." "你喺香港住咗幾耐呀？" "How long have you lived in Hong Kong?" "w:你喺香港住咗幾耐呀？"
+  narrate [ "en:Ask how long he has lived in Hong Kong." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "You are the student. Say about two years." "兩年左右。" "About two years." "w:兩年左右。"
+  narrate [ "en:You are the student. Say about two years." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the sister, ask how much longer he plans to stay." "你打算重住幾耐呀？" "How much longer do you plan to stay?" "w:你打算重住幾耐呀？"
+  narrate [ "en:As the sister, ask how much longer he plans to stay." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the student, say at least a year: you've studied two years, one more and you'll graduate." "至少一年。我讀咗兩年大學喇。重有一年就畢業。" "At least a year. I've studied two years at the university. One more year, then I'll graduate." "w:至少一年。我讀咗兩年大學喇。重有一年就畢業。"
+  narrate [ "en:As the student, say at least a year: you've studied two years, one more and you'll graduate." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "大學" "w:大學"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

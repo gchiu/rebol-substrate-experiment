@@ -1,0 +1,49 @@
+lesson-title: "All fixed up"
+lesson-objective: "Say something is already done, invite someone round, and talk about buying a car."
+cards: reduce [
+  explain "Is the new house ready?"
+  narrate [ "en:Is the new house ready?" ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  introduce "整好" "fix up; get done properly" "w:整好" "w:整好"
+  narrate [ "en:New word." "en:It means fixed up, done properly. Say it aloud." ]
+  recall "fix up; get done properly" "整好" "fix up; get done properly" "w:整好"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "啲" "嘢" "整好" "晒" "未" "呀" ] "啲嘢整好晒未呀？" "Is everything fixed up by now?" "w:啲嘢整好晒未呀？"
+  narrate [ "en:Build the sentence: Is everything fixed up by now?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "已經" "already" "w:已經" "word-ji5-ging1"
+  narrate [ "en:New word." "yue:已經" "en:It means already. Say it aloud." ]
+  recall "already" "已經" "already" "word-ji5-ging1"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "已經" "整好" "晒" "嘞" ] "已經整好晒嘞。" "Yes, it's already all fixed up." "w:已經整好晒嘞。"
+  narrate [ "en:Build the sentence: Yes, it's already all fixed up." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "得閒" "請" "嚟" "坐" "吓" "啦" ] "得閒請嚟坐吓啦。" "When you have time, please come and visit." "w:得閒請嚟坐吓啦。"
+  narrate [ "en:Build the sentence: When you have time, please come and visit." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "一定" "certainly; definitely" "w:一定" "word-jat1-ding6"
+  narrate [ "en:New word." "yue:一定" "en:It means certainly. Say it aloud." ]
+  recall "certainly; definitely" "一定" "certainly; definitely" "word-jat1-ding6"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "噉" "你" "喺" "香港" "一定" "要" "買" "車" "㗎" ] "噉，你喺香港一定要買車㗎。" "Say, in Hong Kong you'll definitely want to buy a car." "w:噉，你喺香港一定要買車㗎。"
+  narrate [ "en:Build the sentence: Say, in Hong Kong you'll definitely want to buy a car." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "買" "咗" "未" "呀" ] "買咗未呀？" "Have you bought one yet?" "w:買咗未呀？"
+  narrate [ "en:Build the sentence: Have you bought one yet?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "我" "未" "買" "到" "噃" ] "我未買到噃。" "I haven't gotten around to buying one yet." "w:我未買到噃。"
+  narrate [ "en:Build the sentence: I haven't gotten around to buying one yet." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "你" "架" "車" "喺" "邊度" "買" "㗎" ] "你架車喺邊度買㗎？" "Where was yours bought?" "w:你架車喺邊度買㗎？"
+  narrate [ "en:Build the sentence: Where was yours bought?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "我" "或者" "去" "嗰度" "睇" "吓" "啦" ] "我或者去嗰度睇吓啦。" "Maybe I'll go there and have a look." "w:我或者去嗰度睇吓啦。"
+  narrate [ "en:Build the sentence: Maybe I'll go there and have a look." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "The verb suffix shows the focus: 買咗 'bought' (done), 去過 'have been' (experienced), 整好 'fixed up' (done properly), 搵到 'found' (attained). 未 + verb means 'not yet': 未買到 'haven't managed to buy yet'."
+  narrate [ "en:The verb suffix shows the focus: done, experienced, done properly, or attained." "en:Not yet, plus a verb, means it hasn't happened yet, but you still expect it to." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "As Mr Lee, ask if everything is fixed up." "啲嘢整好晒未呀？" "Is everything fixed up by now?" "w:啲嘢整好晒未呀？"
+  narrate [ "en:As Mr Lee, ask if everything is fixed up." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the newcomer, say it's all fixed: come and visit when you have time." "已經整好晒嘞。得閒請嚟坐吓啦。" "It's already all fixed up. When you have time, please come and visit." "w:已經整好晒嘞。得閒請嚟坐吓啦。"
+  narrate [ "en:As the newcomer, say it's all fixed: come and visit when you have time." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As Mr Lee, say in Hong Kong he'll definitely want a car: has he bought one?" "噉，你喺香港一定要買車㗎。買咗未呀？" "Say, in Hong Kong you'll definitely want to buy a car. Have you bought one yet?" "w:噉，你喺香港一定要買車㗎。買咗未呀？"
+  narrate [ "en:As Mr Lee, say in Hong Kong he'll definitely want a car: has he bought one?" "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the newcomer, say not yet; ask where Mr Lee's was bought." "我未買到噃。你架車喺邊度買㗎？" "I haven't gotten around to buying one yet. Where was yours bought?" "w:我未買到噃。你架車喺邊度買㗎？"
+  narrate [ "en:As the newcomer, say not yet; ask where Mr Lee's was bought." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "已經" "w:已經"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

@@ -1,0 +1,65 @@
+lesson-title: "She's gone out"
+lesson-objective: "Say someone has gone out, ask who is calling, and ask when she will be back."
+cards: reduce [
+  explain "Mrs Lee is not at home."
+  narrate [ "en:Mrs Lee is not at home." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  introduce "街" "street" "w:街" "word-gaai1"
+  narrate [ "en:New word." "yue:街" "en:It means a street. Say it aloud." ]
+  recall "street" "街" "street" "word-gaai1"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "去" "go" "w:去" "word-heoi3"
+  narrate [ "en:New word." "yue:去" "en:It means go. Say it aloud." ]
+  recall "go" "去" "go" "word-heoi3"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "去街" "go out" "w:去街" "w:去街"
+  narrate [ "en:New word." "en:It means to go out. Literally: go to the street. Say it aloud." ]
+  recall "go out" "去街" "go out" "w:去街"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "咗" "verb suffix: has done, did (the action is accomplished)" "w:咗" "word-zo2"
+  narrate [ "en:New word." "yue:咗" "en:After a verb, it shows the action is done. Say it aloud." ]
+  recall "verb suffix: has done, did (the action is accomplished)" "咗" "verb suffix: has done, did (the action is accomplished)" "word-zo2"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "噃" "sentence particle of reminder or protest" "w:噃" "word-bo3"
+  narrate [ "en:New word." "yue:噃" "en:At the end it says: that is definite, I am telling you. Say it aloud." ]
+  recall "sentence particle of reminder or protest" "噃" "sentence particle of reminder or protest" "word-bo3"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "佢" "去" "咗" "街" "噃" ] "佢去咗街噃。" "She's gone out." "w:佢去咗街噃。"
+  narrate [ "en:Build the sentence: She's gone out." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "咗 (zo2) goes straight after the verb: 去咗街 'has gone out'. 噃 (bo3) at the end makes it definite: 佢去咗街噃 'she's gone out, I'm afraid'."
+  narrate [ "en:This suffix goes straight after the verb: has gone out." "en:The particle at the end makes it definite: she has gone out, I am afraid." ]
+  introduce "貴姓" "your (honourable) surname; who is calling, please?" "w:貴姓" "w:貴姓"
+  narrate [ "en:New word." "en:It means your surname, politely. On the phone: who is calling? Say it aloud." ]
+  recall "your (honourable) surname; who is calling, please?" "貴姓" "your (honourable) surname; who is calling, please?" "w:貴姓"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "貴姓" "搵" "佢" "呀" ] "貴姓搵佢呀？" "Who is calling, please?" "w:貴姓搵佢呀？"
+  narrate [ "en:Build the sentence: Who is calling, please?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "張" "Cheung (surname)" "w:cm-24" "word-cm-24"
+  narrate [ "en:New word." "yue:張" "en:It is a surname: Cheung. Say it aloud." ]
+  recall "Cheung (surname)" "張" "Cheung (surname)" "word-cm-24"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "姓" "張" "嘅" ] "姓張嘅。" "My name is Cheung." "w:姓張嘅。"
+  narrate [ "en:Build the sentence: My name is Cheung." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "返嚟" "come back; return (here)" "w:返嚟" "word-faan1-lai4"
+  narrate [ "en:New word." "yue:返嚟" "en:It means come back. Say it aloud." ]
+  recall "come back; return (here)" "返嚟" "come back; return (here)" "word-faan1-lai4"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "幾時" "when?" "w:幾時" "word-gei2-si4"
+  narrate [ "en:New word." "yue:幾時" "en:It means when. Say it aloud." ]
+  recall "when?" "幾時" "when?" "word-gei2-si4"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "佢" "幾時" "返嚟" "呀" ] "佢幾時返嚟呀？" "When will she be back?" "w:佢幾時返嚟呀？"
+  narrate [ "en:Build the sentence: When will she be back?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "As Mr Cheung, ask again for Mrs Lee." "李太。" "Mrs Lee." "word-lei5-taai3"
+  narrate [ "en:As Mr Cheung, ask again for Mrs Lee." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the servant, say she's gone out, and ask who is calling." "佢去咗街噃。貴姓搵佢呀？" "She's gone out. Who is calling, please?" "w:佢去咗街噃。貴姓搵佢呀？"
+  narrate [ "en:As the servant, say she's gone out, and ask who is calling." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As Mr Cheung, say your name is Cheung, and ask when she will be back." "姓張嘅。佢幾時返嚟呀？" "My name is Cheung. When will she be back?" "w:姓張嘅。佢幾時返嚟呀？"
+  narrate [ "en:As Mr Cheung, say your name is Cheung, and ask when she will be back." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "街" "w:街"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+  character "張" "w:cm-24"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

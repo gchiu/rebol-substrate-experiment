@@ -1,0 +1,79 @@
+lesson-title: "Oranges, apples and sugar"
+lesson-objective: "Ask what fruit sells for, say 'the same', and buy sugar by the pound."
+cards: reduce [
+  explain "At the fruit counter: oranges, apples, and then sugar."
+  narrate [ "en:Now the customer goes over to the fruit counter." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  introduce "賣" "sell" "w:cm-16" "word-cm-16"
+  narrate [ "en:New word." "yue:賣" "en:It means sell. Say it aloud." ]
+  recall "sell" "賣" "sell" "word-cm-16"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  explain "買 maai5 'buy' rises from low; 賣 maai6 'sell' stays low and level. Listen and compare."
+  narrate [ "en:Buy and sell differ only in tone. Buy rises; sell stays low and level. Listen and compare." ]
+  listen "買" "buy" "word-maai5"
+  narrate [ "en:Listen, and work out what it means." "yue:買" "en:Listen again if you need to. Then reveal the text." ]
+  listen "賣" "sell" "word-cm-16"
+  narrate [ "en:Listen, and work out what it means." "yue:賣" "en:Listen again if you need to. Then reveal the text." ]
+  introduce "點" "how" "w:點:how" "word-dim2-how"
+  narrate [ "en:New meaning." "yue:點" "en:It means how. Say it aloud." ]
+  recall "how" "點" "how" "word-dim2-how"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "啲" "橙" "點" "賣" "呢" ] "啲橙點賣呢？" "What do the oranges sell for?" "w:啲橙點賣呢？"
+  narrate [ "en:Build the sentence: What do the oranges sell for?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "毫子" "ten cents (a dime)" "w:cm-44" "word-cm-44"
+  narrate [ "en:New word." "yue:毫子" "en:It means ten cents, a dime. Say it aloud." ]
+  recall "ten cents (a dime)" "毫子" "ten cents (a dime)" "word-cm-44"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "五" "毫子" "個" ] "五毫子個。" "Fifty cents each." "w:五毫子個。"
+  narrate [ "en:Build the sentence: Fifty cents each." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "啲" "蘋果" "呢" ] "啲蘋果呢？" "And the apples?" "w:啲蘋果呢？"
+  narrate [ "en:Build the sentence: And the apples?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "一樣" "the same" "w:一樣" "word-jat1-joeng6"
+  narrate [ "en:New word." "yue:一樣" "en:It means the same. Say it aloud." ]
+  recall "the same" "一樣" "the same" "word-jat1-joeng6"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "一樣" "五" "毫子" "個" ] "一樣，五毫子個。" "The same: fifty cents each." "w:一樣，五毫子個。"
+  narrate [ "en:Build the sentence: The same: fifty cents each." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "糖" "sugar" "w:糖" "w:糖"
+  narrate [ "en:New word." "en:It means sugar. Say it aloud." ]
+  recall "sugar" "糖" "sugar" "w:糖"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "磅" "pound (weight)" "w:磅" "w:磅"
+  narrate [ "en:New word." "en:It means a pound, in weight. Say it aloud." ]
+  recall "pound (weight)" "磅" "pound (weight)" "w:磅"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "我" "都" "想" "買" "兩" "磅" "糖" ] "我都想買兩磅糖。" "I also want to buy two pounds of sugar." "w:我都想買兩磅糖。"
+  narrate [ "en:Build the sentence: I also want to buy two pounds of sugar." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "幾多" "錢" "磅" "呀" ] "幾多錢磅呀？" "How much is it per pound?" "w:幾多錢磅呀？"
+  narrate [ "en:Build the sentence: How much is it per pound?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "毫" "ten cents (inside a price: six and a half dimes = 65 cents)" "w:毫" "w:毫"
+  narrate [ "en:New word." "en:It is ten cents, inside a price: six tens and a half is sixty five cents. Say it aloud." ]
+  recall "ten cents (inside a price: six and a half dimes = 65 cents)" "毫" "ten cents (inside a price: six and a half dimes = 65 cents)" "w:毫"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "半" "half" "w:半" "word-bun3"
+  narrate [ "en:New word." "yue:半" "en:It means half. Say it aloud." ]
+  recall "half" "半" "half" "word-bun3"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "六" "毫" "半" "磅" ] "六毫半磅。" "65 cents a pound." "w:六毫半磅。"
+  narrate [ "en:Build the sentence: 65 cents a pound." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "Money under a dollar uses 毫子 'dime': 五毫子 = 50 cents. 半 'half' after a measure adds half of it: 六毫半 = 65 cents, 三個半 = $3.50. FSI says 六毫半子; 六毫半 is common today."
+  narrate [ "en:Under a dollar, count in dimes: five dimes is fifty cents." "en:Half, after a measure, adds half of it: six dimes and a half is sixty five cents." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "Ask what the oranges sell for." "啲橙點賣呢？" "What do the oranges sell for?" "w:啲橙點賣呢？"
+  narrate [ "en:Ask what the oranges sell for." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the clerk, say fifty cents each." "五毫子個。" "Fifty cents each." "w:五毫子個。"
+  narrate [ "en:As the clerk, say fifty cents each." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask about the apples." "啲蘋果呢？" "And the apples?" "w:啲蘋果呢？"
+  narrate [ "en:Ask about the apples." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the clerk, say the same price." "一樣，五毫子個。" "The same: fifty cents each." "w:一樣，五毫子個。"
+  narrate [ "en:As the clerk, say the same price." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say you also want two pounds of sugar, and ask the price per pound." "我都想買兩磅糖。幾多錢磅呀？" "I also want two pounds of sugar. How much per pound?" "w:我都想買兩磅糖。幾多錢磅呀？"
+  narrate [ "en:Say you also want two pounds of sugar, and ask the price per pound." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the clerk, say sixty five cents a pound." "六毫半磅。" "65 cents a pound." "w:六毫半磅。"
+  narrate [ "en:As the clerk, say sixty five cents a pound." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "賣" "w:cm-16"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+  character "糖" "w:糖"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

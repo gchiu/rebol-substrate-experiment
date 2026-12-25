@@ -1,0 +1,55 @@
+lesson-title: "Fetching my daughter"
+lesson-objective: "Say you're picking someone up and taking them to visit someone, and say where people live."
+cards: reduce [
+  explain "Mrs Chan explains why she is going to the school."
+  narrate [ "en:Mrs Chan explains why she is going to the school." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  introduce "女" "daughter" "w:女:neoi2" "w:女:neoi2"
+  narrate [ "en:New word." "en:It means daughter. Say it aloud." ]
+  recall "daughter" "女" "daughter" "w:女:neoi2"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "接" "meet, fetch, pick up (a person)" "w:接" "word-zip3"
+  narrate [ "en:New word." "yue:接" "en:It means meet, fetch, or pick up a person. Say it aloud." ]
+  recall "meet, fetch, pick up (a person)" "接" "meet, fetch, pick up (a person)" "word-zip3"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "我" "去" "接" "我" "個" "女" ] "我去接我個女。" "I'm going to get my daughter." "w:我去接我個女。"
+  narrate [ "en:Build the sentence: I'm going to get my daughter." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "佢" "而家" "喺" "學校" "等" "我" ] "佢而家喺學校等我。" "She's at school now, waiting for me." "w:佢而家喺學校等我。"
+  narrate [ "en:Build the sentence: She's at school now, waiting for me." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "媽媽" "mother" "w:媽媽" "word-maa4-maa1"
+  narrate [ "en:New word." "yue:媽媽" "en:It means mother. Say it aloud." ]
+  recall "mother" "媽媽" "mother" "word-maa4-maa1"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "探" "visit (a person)" "w:探" "w:探"
+  narrate [ "en:New word." "en:It means visit a person. Say it aloud." ]
+  recall "visit (a person)" "探" "visit (a person)" "w:探"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "我" "帶" "佢" "去" "探" "我" "媽媽" ] "我帶佢去探我媽媽。" "I'm taking her to visit my mother." "w:我帶佢去探我媽媽。"
+  narrate [ "en:Build the sentence: I'm taking her to visit my mother." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "住" "live (somewhere)" "w:住" "word-zyu6"
+  narrate [ "en:New word." "yue:住" "en:It means live, somewhere. Say it aloud." ]
+  recall "live (somewhere)" "住" "live (somewhere)" "word-zyu6"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "你" "媽媽" "喺" "邊度" "住" "呀" ] "你媽媽喺邊度住呀？" "Where does your mother live?" "w:你媽媽喺邊度住呀？"
+  narrate [ "en:Build the sentence: Where does your mother live?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "佢" "喺" "九龍" "住" ] "佢喺九龍住。" "She lives in Kowloon." "w:佢喺九龍住。"
+  narrate [ "en:Build the sentence: She lives in Kowloon." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "喺 + place goes before most verbs: 佢喺學校等我 'she's at school waiting for me'. With 住 'live' it can go before or after: 佢喺九龍住 or 佢住喺九龍."
+  narrate [ "en:Be at, and a place, goes before most verbs: at school, waiting for me." "en:With live, it can go before or after: in Kowloon, live. Or: live in Kowloon." ]
+  build [ "佢" "住" "喺" "九龍" ] "佢住喺九龍。" "She lives in Kowloon." "w:佢住喺九龍。"
+  narrate [ "en:Build the sentence: She lives in Kowloon." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "As Mrs Chan, say you're going to get your daughter: she's at school waiting for you." "我去接我個女。佢而家喺學校等我。" "I'm going to get my daughter. She's at school now, waiting for me." "w:我去接我個女。佢而家喺學校等我。"
+  narrate [ "en:As Mrs Chan, say you're going to get your daughter: she's at school waiting for you." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say you're taking her to visit your mother." "我帶佢去探我媽媽。" "I'm taking her to visit my mother." "w:我帶佢去探我媽媽。"
+  narrate [ "en:Say you're taking her to visit your mother." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As Mrs Wong, ask where her mother lives." "你媽媽喺邊度住呀？" "Where does your mother live?" "w:你媽媽喺邊度住呀？"
+  narrate [ "en:As Mrs Wong, ask where her mother lives." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As Mrs Chan, say she lives in Kowloon." "佢喺九龍住。" "She lives in Kowloon." "w:佢喺九龍住。"
+  narrate [ "en:As Mrs Chan, say she lives in Kowloon." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "接" "w:接"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+  character "住" "w:住"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

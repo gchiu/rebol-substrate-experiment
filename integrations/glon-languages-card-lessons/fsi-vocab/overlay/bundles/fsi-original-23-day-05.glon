@@ -1,0 +1,61 @@
+lesson-title: "This morning, last night"
+lesson-objective: "Name the parts of the day for yesterday, today and tomorrow."
+cards: reduce [
+  explain "Morning, afternoon and night."
+  narrate [ "en:Morning, afternoon and night." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  introduce "今朝" "this morning" "w:今朝" "w:今朝"
+  narrate [ "en:New word." "en:It means this morning. Say it aloud." ]
+  recall "this morning" "今朝" "this morning" "w:今朝"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "今晚" "tonight" "w:今晚" "word-gam1-maan5"
+  narrate [ "en:New word." "yue:今晚" "en:It means tonight. Say it aloud." ]
+  recall "tonight" "今晚" "tonight" "word-gam1-maan5"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "琴晚" "last night" "w:琴晚" "w:琴晚"
+  narrate [ "en:New word." "en:It means last night. Say it aloud." ]
+  recall "last night" "琴晚" "last night" "w:琴晚"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "今朝" "今日" "下晝" "今晚" ] "今朝、今日下晝、今晚" "this morning, this afternoon, tonight" "w:今朝、今日下晝、今晚"
+  narrate [ "en:Build the sentence: this morning, this afternoon, tonight." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "琴日" "朝早" "琴日" "下晝" "琴晚" ] "琴日朝早、琴日下晝、琴晚" "yesterday morning, yesterday afternoon, last night" "w:琴日朝早、琴日下晝、琴晚"
+  narrate [ "en:Build the sentence: yesterday morning, yesterday afternoon, last night." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "聽晚" "tomorrow night" "w:聽晚" "w:聽晚"
+  narrate [ "en:New word." "en:It means tomorrow night. Say it aloud." ]
+  recall "tomorrow night" "聽晚" "tomorrow night" "w:聽晚"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "聽朝" "聽日" "下晝" "聽晚" ] "聽朝、聽日下晝、聽晚" "tomorrow morning, tomorrow afternoon, tomorrow night" "w:聽朝、聽日下晝、聽晚"
+  narrate [ "en:Build the sentence: tomorrow morning, tomorrow afternoon, tomorrow night." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "前日" "the day before yesterday" "w:前日" "w:前日"
+  narrate [ "en:New word." "en:It means the day before yesterday. Say it aloud." ]
+  recall "the day before yesterday" "前日" "the day before yesterday" "w:前日"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "佢" "係" "唔" "係" "前日" "到" "㗎" ] "佢係唔係前日到㗎？" "Did he arrive the day before yesterday?" "w:佢係唔係前日到㗎？"
+  narrate [ "en:Build the sentence: Did he arrive the day before yesterday?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "唔" "係" "佢" "琴日" "朝早" "到" "嘅" ] "唔係，佢琴日朝早到嘅。" "No, he arrived yesterday morning." "w:唔係，佢琴日朝早到嘅。"
+  narrate [ "en:Build the sentence: No, he arrived yesterday morning." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "夜" "late (in the evening)" "w:夜" "word-je6"
+  narrate [ "en:New word." "yue:夜" "en:In the evening, it means late. Say it aloud." ]
+  recall "late (in the evening)" "夜" "late (in the evening)" "word-je6"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "我哋" "琴晚" "好" "夜" "先至" "食飯" ] "我哋琴晚好夜先至食飯。" "We ate very late last night." "w:我哋琴晚好夜先至食飯。"
+  narrate [ "en:Build the sentence: We ate very late last night." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "我哋" "今晚" "好" "早" "食飯" ] "我哋今晚好早食飯。" "We're going to eat very early this evening." "w:我哋今晚好早食飯。"
+  narrate [ "en:Build the sentence: We're going to eat very early this evening." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "我哋" "今晚" "想" "早" "啲" "食飯" ] "我哋今晚想早啲食飯。" "We'd like dinner a little early tonight." "w:我哋今晚想早啲食飯。"
+  narrate [ "en:Build the sentence: We'd like dinner a little early tonight." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "今 'this', 琴 'last' and 聽 'next' go with 日 'day', 朝 'morning' and 晚 'night': 今朝, 琴晚, 聽朝. 夜 is late in the evening; 晏 is late in the day; 遲 is late for an appointment."
+  narrate [ "en:This, last and next go with day, morning and night: this morning, last night, tomorrow morning." "en:One word means late in the evening; another, late in the day; another, late for an appointment." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "Ask what time they want dinner tonight." "你今晚想幾點鐘食飯呀？" "What time do you want dinner tonight?" "w:你今晚想幾點鐘食飯呀？"
+  narrate [ "en:Ask what time they want dinner tonight." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "They say tonight we're going to the movies, so we'd like to eat a bit early." "我哋今晚去睇戲，所以想早啲食飯。" "Tonight we're going to the movies, so we'd like to eat a bit early." "w:我哋今晚去睇戲，所以想早啲食飯。"
+  narrate [ "en:They say tonight we're going to the movies, so we'd like to eat a bit early." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say it was very late last night before you went to bed." "我琴晚好夜先至瞓覺。" "It was very late last night before I went to bed." "w:我琴晚好夜先至瞓覺。"
+  narrate [ "en:Say it was very late last night before you went to bed." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "They say they went to bed late too." "我都好夜先至瞓覺。" "I went to bed late too." "w:我都好夜先至瞓覺。"
+  narrate [ "en:They say they went to bed late too." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "今朝" "w:今朝"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

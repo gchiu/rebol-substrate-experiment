@@ -1,0 +1,60 @@
+lesson-title: "Yes please, no thanks"
+lesson-objective: "Accept with 好呃，唔該, decline with 唔飲嘞 / 唔食嘞, and tell someone not to do something."
+cards: reduce [
+  explain "FSI Drills 5, 7, 8, 9 and 11: accepting, declining, and telling someone not to do something."
+  narrate [ "en:Now practise accepting, declining, and telling someone not to do something." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  introduce "呃" "particle: lively agreement (after good: OK!)" "w:呃" "w:呃"
+  narrate [ "en:New word." "en:It is a lively particle. With good it means: OK, agreed. Say it aloud." ]
+  recall "particle: lively agreement (after good: OK!)" "呃" "particle: lively agreement (after good: OK!)" "w:呃"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "少" "little; seldom" "w:少" "word-siu2"
+  narrate [ "en:New word." "yue:少" "en:It means little, or seldom. Say it aloud." ]
+  recall "little; seldom" "少" "little; seldom" "word-siu2"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "好" "呃" "唔該" ] "好呃。唔該。" "OK. Thanks." "w:好呃。唔該。"
+  narrate [ "en:Build the sentence: OK. Thanks." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "唔" "飲" "嘞" "唔該" ] "唔飲嘞，唔該。" "No thanks, not right now." "w:唔飲嘞，唔該。"
+  narrate [ "en:Build the sentence: No thanks, not right now." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "唔" "食" "嘞" "唔該" ] "唔食嘞，唔該。" "Not just now, thanks." "w:唔食嘞，唔該。"
+  narrate [ "en:Build the sentence: Not just now, thanks." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "少" "食" ] "少食。" "I don't smoke. (Literally: seldom smoke.)" "w:少食。"
+  narrate [ "en:Build the polite way to say you don't smoke. Literally: seldom smoke." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "好呃 (hou2 aak3) is a set phrase: 'OK, agreed', said before a pause: 好呃。唔該。 Compare 好，唔該 'OK, thanks' without a pause. A non-smoker refuses a cigarette with 少食."
+  narrate [ "en:Good with this particle is a set phrase for OK, agreed, followed by a pause." "en:A non smoker turns down a cigarette by saying: seldom smoke." ]
+  explain "Without 啦, a request becomes an order: 唔好食煙！ 'Don't smoke!' (to a child). With 啦 it is a polite request: 唔好食煙啦。 'Please don't smoke.'"
+  narrate [ "en:Without the softening particle, a request sounds like an order, as a parent might say to a child." "en:With it, the request is polite." ]
+  build [ "唔好" "食煙" ] "唔好食煙！" "Don't smoke!" "w:唔好食煙！"
+  narrate [ "en:Build the sentence: Don't smoke!" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "唔好" "食煙" "啦" ] "唔好食煙啦。" "Please don't smoke." "w:唔好食煙啦。"
+  narrate [ "en:Build the sentence: Please don't smoke." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "Respond: nod = accept with 好呃。唔該。; shake = decline with 唔 + verb + 嘞，唔該。"
+  narrate [ "en:Respond to each offer. If you nod, accept. If you shake your head, decline politely." ]
+  recall "Have some coffee? (You nod.)" "好呃。唔該。" "OK. Thanks." "w:好呃。唔該。"
+  narrate [ "en:The hostess offers coffee, and you nod. Accept." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Have a soft drink? (You shake your head.)" "唔飲嘞，唔該。" "No thanks, not right now." "w:唔飲嘞，唔該。"
+  narrate [ "en:She offers a soft drink, and you shake your head. Decline politely." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Have an orange? (You shake your head.)" "唔食嘞，唔該。" "Not just now, thanks." "w:唔食嘞，唔該。"
+  narrate [ "en:She offers an orange, and you shake your head. Decline politely." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Have a cigarette? (You don't smoke.)" "少食。" "I don't smoke." "w:少食。"
+  narrate [ "en:She offers a cigarette, but you don't smoke. Say so the colloquial way." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Tell a child abruptly: don't drink beer!" "唔好飲啤酒！" "Don't drink beer!" "w:唔好飲啤酒！"
+  narrate [ "en:Tell a child, abruptly, not to drink beer." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask a guest politely not to smoke." "唔好食煙啦。" "Please don't smoke." "w:唔好食煙啦。"
+  narrate [ "en:Ask a guest politely not to smoke." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  explain "Conversation (Drill 11): offer — decline — insist — accept or decline firmly."
+  narrate [ "en:A full exchange. The host offers, the guest declines, the host insists, and the guest answers." ]
+  recall "As the host, offer an apple." "食蘋果啦。" "Have an apple." "w:食蘋果啦。"
+  narrate [ "en:As the host, offer an apple." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the guest, decline politely." "唔使客氣。" "No thanks." "w:唔使客氣。"
+  narrate [ "en:As the guest, decline politely." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the host, insist that she has one." "唔好客氣呀。" "Oh, do have some." "w:唔好客氣呀。"
+  narrate [ "en:As the host, insist that she has one." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the guest, shake your head: really not." "我真係唔食咧。" "No thanks, really not." "w:我真係唔食咧。"
+  narrate [ "en:Shake your head. Say that you really won't have any." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "The host offers a beer, you decline, and the host insists. Say you really won't drink." "我真係唔飲咧。" "No thanks, I really won't drink." "w:我真係唔飲咧。"
+  narrate [ "en:You are the guest. After the host insists, say that you really won't drink." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "少" "w:少"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

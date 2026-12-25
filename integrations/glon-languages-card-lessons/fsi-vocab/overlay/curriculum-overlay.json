@@ -1,0 +1,2811 @@
+{
+ "schema": "glon-curriculum-overlay",
+ "version": 1,
+ "mainUnitId": "main-1",
+ "insertAfter": "unit-numbers-counting",
+ "units": [
+  {
+   "mainUnitId": "main-1",
+   "number": 5,
+   "title": "FSI 5 — Visiting a friend",
+   "level": "foundation",
+   "sourceCourse": "FSI Cantonese Basic Course, Volume 1 (1970)",
+   "sourceLessonNumber": 5,
+   "sourcePages": "104-126",
+   "description": "Vocabulary-first conversion of FSI Lesson 5: hosting a guest, offering and politely declining refreshments, and taking your leave. Covers the Basic Conversation, Notes, Drills 1-13 and Say It in Cantonese.",
+   "id": "unit-fsi-original-05",
+   "status": "preview",
+   "lessons": [
+    {
+     "id": "fsi-original-05-day-01",
+     "title": "Sit anywhere you like",
+     "bundle": "fsi-original-05-day-01",
+     "label": "Session 1",
+     "sourceSession": 1,
+     "goals": {
+      "conversational": [
+       "Offer a guest a seat.",
+       "Decline politely, and insist politely as a host."
+      ],
+      "grammar": [
+       "Use 啦 to soften a request into a polite suggestion.",
+       "Use 唔使 (no need) and 唔好 (don't)."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-05-day-02",
+     "title": "Tea and cookies",
+     "bundle": "fsi-original-05-day-02",
+     "label": "Session 2",
+     "sourceSession": 2,
+     "goals": {
+      "conversational": [
+       "Offer tea and cookies.",
+       "Say 'no thanks, not just now' and 'really, no thanks'."
+      ],
+      "grammar": [
+       "Use 嘞 for a change of situation: 'now'.",
+       "Use 吓 after a verb: 'have a try'.",
+       "Use 咧 to show you mean what you say."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-05-day-03",
+     "title": "I must be going",
+     "bundle": "fsi-original-05-day-03",
+     "label": "Session 3",
+     "sourceSession": 3,
+     "goals": {
+      "conversational": [
+       "Say what time it is and that you must go.",
+       "Ask a guest not to leave so soon."
+      ],
+      "grammar": [
+       "Use 要 + verb: must.",
+       "Tell the time with 點, 踏 and 個骨."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-05-day-04",
+     "title": "Have some coffee",
+     "bundle": "fsi-original-05-day-04",
+     "label": "Session 4",
+     "sourceSession": 4,
+     "goals": {
+      "conversational": [
+       "Offer rice, fruit and drinks.",
+       "Ask: would you like a soft drink?"
+      ],
+      "grammar": [
+       "食 + food 啦, 飲 + drink 啦: polite offers.",
+       "Verb 唔 verb: a yes-or-no question."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-05-day-05",
+     "title": "Yes please, no thanks",
+     "bundle": "fsi-original-05-day-05",
+     "label": "Session 5",
+     "sourceSession": 5,
+     "goals": {
+      "conversational": [
+       "Accept or decline an offer.",
+       "Say 'don't smoke' politely and abruptly."
+      ],
+      "grammar": [
+       "好呃: OK, agreed.",
+       "Without 啦 an imperative is a command: 唔好食煙！"
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-05-day-06",
+     "title": "Tea, but not coffee",
+     "bundle": "fsi-original-05-day-06",
+     "label": "Session 6",
+     "sourceSession": 6,
+     "goals": {
+      "conversational": [
+       "Say he drinks tea but not coffee.",
+       "Say what you have to study now, or needn't."
+      ],
+      "grammar": [
+       "但係 + 唔 + verb.",
+       "要 (must), 唔使 (needn't), 使唔使 (need to?)."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-05-day-07",
+     "title": "What would you like to drink?",
+     "bundle": "fsi-original-05-day-07",
+     "label": "Session 7",
+     "sourceSession": 7,
+     "goals": {
+      "conversational": [
+       "Ask what someone would like to drink.",
+       "Take a drinks order as a waiter."
+      ],
+      "grammar": [
+       "咩嘢 in place of the thing asked about.",
+       "係唔係都 + verb: also … ?"
+      ]
+     },
+     "contentStatus": "provisional"
+    }
+   ],
+   "contentStatus": "provisional: pending tutor review of characters, Jyutping and audio"
+  },
+  {
+   "mainUnitId": "main-1",
+   "number": 6,
+   "title": "FSI 6 — Shopping for clothes",
+   "level": "foundation",
+   "sourceCourse": "FSI Cantonese Basic Course, Volume 1 (1970)",
+   "sourceLessonNumber": 6,
+   "sourcePages": "127-151",
+   "description": "Vocabulary-first conversion of FSI Lesson 6: buying clothes, asking prices, numbers 20-99 and measure words. Covers the Basic Conversation, Notes 1-12, Drills 1-15 and Say It in Cantonese.",
+   "id": "unit-fsi-original-06",
+   "status": "preview",
+   "lessons": [
+    {
+     "id": "fsi-original-06-day-01",
+     "title": "How much is this shirt?",
+     "bundle": "fsi-original-06-day-01",
+     "label": "Session 1",
+     "sourceSession": 1,
+     "goals": {
+      "conversational": [
+       "Say that you want to buy a shirt.",
+       "Ask how much this one is, and give a price in dollars."
+      ],
+      "grammar": [
+       "Put a measure word between 呢 (this) and a noun: 呢件.",
+       "Use 件 alone before a noun to mean 'a': 買件恤衫."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-06-day-02",
+     "title": "Only twenty dollars each",
+     "bundle": "fsi-original-06-day-02",
+     "label": "Session 2",
+     "sourceSession": 2,
+     "goals": {
+      "conversational": [
+       "Ask whether those two are also $24 each.",
+       "Say 'give me this one' and 'one is enough'."
+      ],
+      "grammar": [
+       "Use 嗰 (that) with a number and a measure: 嗰兩件.",
+       "Ask a 係唔係 choice question.",
+       "Put the thing before the person after 畀: 畀呢件我."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-06-day-03",
+     "title": "Twenty to ninety-nine",
+     "bundle": "fsi-original-06-day-03",
+     "label": "Session 3",
+     "sourceSession": 3,
+     "goals": {
+      "conversational": [
+       "Say any number from 20 to 99.",
+       "Say what a pair of trousers or a tie costs."
+      ],
+      "grammar": [
+       "Tens multiply: 三十 'three tens'; then add the unit: 三十五.",
+       "Use 條 for long, narrow things: 一條褲, 一條呔."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-06-day-04",
+     "title": "Socks, pens and umbrellas",
+     "bundle": "fsi-original-06-day-04",
+     "label": "Session 4",
+     "sourceSession": 4,
+     "goals": {
+      "conversational": [
+       "Buy a pair of socks, a pencil, a clock or an umbrella.",
+       "Ask the asking price with 要幾多錢."
+      ],
+      "grammar": [
+       "對 for pairs, 枝 for pens and bottles, 把 for things with handles, 個 for most other things.",
+       "要 + amount = it costs (the asking price)."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-06-day-05",
+     "title": "I wonder how much it is",
+     "bundle": "fsi-original-06-day-05",
+     "label": "Session 5",
+     "sourceSession": 5,
+     "goals": {
+      "conversational": [
+       "Say who wants to buy what.",
+       "Ask politely: I wonder how much this is?"
+      ],
+      "grammar": [
+       "Use 位 as the polite measure for people: 嗰位小姐.",
+       "唔知…呀? turns 'I don't know' into a polite question."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-06-day-06",
+     "title": "Is it thirteen dollars?",
+     "bundle": "fsi-original-06-day-06",
+     "label": "Session 6",
+     "sourceSession": 6,
+     "goals": {
+      "conversational": [
+       "Ask a 係唔係 question about a price.",
+       "Say 'that one is also...' and 'this one is only...'."
+      ],
+      "grammar": [
+       "係唔係 + price + 呀? checks a price.",
+       "Remember the measure word: 佢買條褲, 佢買對鞋."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-06-day-07",
+     "title": "How many do you want?",
+     "bundle": "fsi-original-06-day-07",
+     "label": "Session 7",
+     "sourceSession": 7,
+     "goals": {
+      "conversational": [
+       "Ask how many someone wants and answer with a measure word.",
+       "Say 'one is not enough, please give me two'."
+      ],
+      "grammar": [
+       "幾多 + measure: 幾多條? 'how many?'",
+       "夠唔夠? 'is it enough?'"
+      ]
+     },
+     "contentStatus": "provisional"
+    }
+   ],
+   "contentStatus": "provisional: pending tutor review of characters, Jyutping and audio"
+  },
+  {
+   "mainUnitId": "main-1",
+   "number": 7,
+   "title": "FSI 7 — At the grocery",
+   "level": "foundation",
+   "sourceCourse": "FSI Cantonese Basic Course, Volume 1 (1970)",
+   "sourceLessonNumber": 7,
+   "sourcePages": "152-175",
+   "description": "Vocabulary-first conversion of FSI Lesson 7: buying meat, fruit and groceries by the catty and pound, prices with dollars and dimes, and 啲 for 'some' and 'the'. Covers the Basic Conversation, Notes 1-6, Drills 1-16 and Say It in Cantonese.",
+   "id": "unit-fsi-original-07",
+   "status": "preview",
+   "lessons": [
+    {
+     "id": "fsi-original-07-day-01",
+     "title": "Beef or pork?",
+     "bundle": "fsi-original-07-day-01",
+     "label": "Session 1",
+     "sourceSession": 1,
+     "goals": {
+      "conversational": [
+       "Ask 'what is this?' at a grocery counter.",
+       "Ask how much per catty, and order two catties."
+      ],
+      "grammar": [
+       "Use 呢啲 for 'this' or 'these' with meat and other mass nouns.",
+       "Put the measure after a price for 'per': 幾多錢斤?"
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-07-day-02",
+     "title": "Oranges, apples and sugar",
+     "bundle": "fsi-original-07-day-02",
+     "label": "Session 2",
+     "sourceSession": 2,
+     "goals": {
+      "conversational": [
+       "Ask how much the oranges sell for.",
+       "Give prices under a dollar, and 'per pound'."
+      ],
+      "grammar": [
+       "點賣? 'how do they sell?'",
+       "毫子 for dimes; 半 for a half: 六毫半 = 65 cents.",
+       "Tell 買 maai5 (buy) from 賣 maai6 (sell) by the tone."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-07-day-03",
+     "title": "Fish, chickens and cigarettes",
+     "bundle": "fsi-original-07-day-03",
+     "label": "Session 3",
+     "sourceSession": 3,
+     "goals": {
+      "conversational": [
+       "Ask the price of fish or chicken per catty.",
+       "Say a price like $1.20 a pack."
+      ],
+      "grammar": [
+       "啲 replaces any individual measure when there is no number: 啲橙, 啲遮.",
+       "After a number, use the noun's own measure: 兩隻雞, not 兩啲雞.",
+       "For $1.10 to $1.90, leave out 一: 個二 = $1.20."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-07-day-04",
+     "title": "By the yard, by the book",
+     "bundle": "fsi-original-07-day-04",
+     "label": "Session 4",
+     "sourceSession": 4,
+     "goals": {
+      "conversational": [
+       "Say 'per yard', 'for two yards' and 'each'.",
+       "Read a price with dollars and dimes."
+      ],
+      "grammar": [
+       "A standard measure after a price means 'per': 九蚊碼. An individual measure means 'each': 十蚊本.",
+       "個 for dollars with dimes: 十二個四 = $12.40."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-07-day-05",
+     "title": "Is five pounds enough?",
+     "bundle": "fsi-original-07-day-05",
+     "label": "Session 5",
+     "sourceSession": 5,
+     "goals": {
+      "conversational": [
+       "Answer yes and ask for two.",
+       "Say 'not enough, I want six'."
+      ],
+      "grammar": [
+       "愛唔愛…? 'do you want…?'",
+       "畀 + amount + 呢啲 + 我 'give me (amount) of these'."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-07-day-06",
+     "title": "What in the world is this?",
+     "bundle": "fsi-original-07-day-06",
+     "label": "Session 6",
+     "sourceSession": 6,
+     "goals": {
+      "conversational": [
+       "Ask 'what is this?' and 'who is that?'.",
+       "Answer 'it's a pencil' and say how many."
+      ],
+      "grammar": [
+       "係…嚟㗎? stresses the noun: 'what in the world is it?'",
+       "Answer with 係…嚟嘅."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-07-day-07",
+     "title": "Shopping for the week",
+     "bundle": "fsi-original-07-day-07",
+     "label": "Session 7",
+     "sourceSession": 7,
+     "goals": {
+      "conversational": [
+       "Ask what something sells for and say how many you want.",
+       "Ask 'aren't they…?' with 係唔係."
+      ],
+      "grammar": [
+       "點賣? and 幾多錢…? both ask the price.",
+       "係唔係 checks a price: 係唔係八毫子斤呀?"
+      ]
+     },
+     "contentStatus": "provisional"
+    }
+   ],
+   "contentStatus": "provisional: pending tutor review of characters, Jyutping and audio"
+  },
+  {
+   "mainUnitId": "main-1",
+   "number": 8,
+   "title": "FSI 8 — Sizes, colours and prices",
+   "level": "foundation",
+   "sourceCourse": "FSI Cantonese Basic Course, Volume 1 (1970)",
+   "sourceLessonNumber": 8,
+   "sourcePages": "176-199",
+   "description": "Vocabulary-first conversion of FSI Lesson 8: asking whether a shop has something, sizes and colours, describing things with adjectives, 'a bit bigger', 'which one' and 'sold out'. Covers the Basic Conversation, Notes 1-9, Drills 1-16 and Say It in Cantonese.",
+   "id": "unit-fsi-original-08",
+   "status": "preview",
+   "lessons": [
+    {
+     "id": "fsi-original-08-day-01",
+     "title": "Do you have white socks?",
+     "bundle": "fsi-original-08-day-01",
+     "label": "Session 1",
+     "sourceSession": 1,
+     "goals": {
+      "conversational": [
+       "Ask 'do you have … for sale?'",
+       "Say what size you wear."
+      ],
+      "grammar": [
+       "有 'have', 冇 'not have'; 有冇…? asks 'do you have…?'",
+       "係唔係…㗎? asks for an explanation."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-08-day-02",
+     "title": "Cheap and pretty",
+     "bundle": "fsi-original-08-day-02",
+     "label": "Session 2",
+     "sourceSession": 2,
+     "goals": {
+      "conversational": [
+       "Say something is both cheap and pretty.",
+       "Ask 'do you like them?' and say 'quite nice, but…'."
+      ],
+      "grammar": [
+       "Adjectives need no 'is': 呢啲好靚.",
+       "又…又… 'both … and …'.",
+       "Two-syllable verbs: 鍾唔鍾意? 'like or not?'"
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-08-day-03",
+     "title": "A bit bigger, please",
+     "bundle": "fsi-original-08-day-03",
+     "label": "Session 3",
+     "sourceSession": 3,
+     "goals": {
+      "conversational": [
+       "Ask 'do you have bigger ones?'",
+       "Say 'sorry, they're all sold out' and 'would black be all right?'"
+      ],
+      "grammar": [
+       "Adjective + 啲 = 'a bit -er': 大啲.",
+       "Adjective + 嘅 = 'the … one(s)': 大啲嘅.",
+       "Verb + 晒 = completely: 賣晒 'all sold'."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-08-day-04",
+     "title": "Which ones do you want?",
+     "bundle": "fsi-original-08-day-04",
+     "label": "Session 4",
+     "sourceSession": 4,
+     "goals": {
+      "conversational": [
+       "Ask 'which kind do you want?'",
+       "Say 'you'll take half a dozen, I suppose' and 'not so many'."
+      ],
+      "grammar": [
+       "邊 + measure = which: 邊種, 邊條.",
+       "啊 at the end: 'I suppose'.",
+       "唔使咁多 'not so many'."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-08-day-05",
+     "title": "Long, expensive, new",
+     "bundle": "fsi-original-08-day-05",
+     "label": "Session 5",
+     "sourceSession": 5,
+     "goals": {
+      "conversational": [
+       "Describe trousers, cloth, pencils and sweaters.",
+       "Say 'very', 'quite' and 'not very'."
+      ],
+      "grammar": [
+       "One-syllable adjective + noun: 長褲, 新冷衫.",
+       "好 / 幾 / 唔係幾 + adjective.",
+       "A modified adjective adds 嘅 before the noun: 好貴嘅鉛筆."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-08-day-06",
+     "title": "Do you think it fits?",
+     "bundle": "fsi-original-08-day-06",
+     "label": "Session 6",
+     "sourceSession": 6,
+     "goals": {
+      "conversational": [
+       "Ask 'do you think it's pretty?'",
+       "Say it fits well, is too narrow, or tastes good."
+      ],
+      "grammar": [
+       "你話 + choice question = 'do you think…?'",
+       "好食 / 好飲 'tasty'; 啱着 'fits well'."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-08-day-07",
+     "title": "Sold out",
+     "bundle": "fsi-original-08-day-07",
+     "label": "Session 7",
+     "sourceSession": 7,
+     "goals": {
+      "conversational": [
+       "Say 'sorry, they're all sold out; would … be all right?'",
+       "Ask for a bigger, cheaper or smaller one."
+      ],
+      "grammar": [
+       "Adjective + 嘅 stands for the noun: 美國嘅 'American ones'.",
+       "冇呀 'no, we don't'; 冇嘞 'not any more'."
+      ]
+     },
+     "contentStatus": "provisional"
+    }
+   ],
+   "contentStatus": "provisional: pending tutor review of characters, Jyutping and audio"
+  },
+  {
+   "mainUnitId": "main-1",
+   "number": 9,
+   "title": "FSI 9 — On the telephone",
+   "level": "foundation",
+   "sourceCourse": "FSI Cantonese Basic Course, Volume 1 (1970)",
+   "sourceLessonNumber": 9,
+   "sourcePages": "200-221",
+   "description": "Vocabulary-first conversion of FSI Lesson 9: making and answering telephone calls, taking a message, saying someone has gone out, and whose something is. Covers the Basic Conversation, Notes 1-9, Drills 1-12 and Say It in Cantonese.",
+   "id": "unit-fsi-original-09",
+   "status": "preview",
+   "lessons": [
+    {
+     "id": "fsi-original-09-day-01",
+     "title": "Who are you calling?",
+     "bundle": "fsi-original-09-day-01",
+     "label": "Session 1",
+     "sourceSession": 1,
+     "goals": {
+      "conversational": [
+       "Say 'hello, who are you calling?'",
+       "Ask for someone to come to the phone; ask the caller to speak louder."
+      ],
+      "grammar": [
+       "唔該你叫 + person + 聽電話啦 'please ask … to come to the phone'.",
+       "話? at the end: 'did you say?'"
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-09-day-02",
+     "title": "She's gone out",
+     "bundle": "fsi-original-09-day-02",
+     "label": "Session 2",
+     "sourceSession": 2,
+     "goals": {
+      "conversational": [
+       "Say 'she's gone out' and 'who is calling, please?'",
+       "Ask 'when will she be back?'"
+      ],
+      "grammar": [
+       "Verb + 咗: the action is done: 去咗街 'has gone out'.",
+       "噃 at the end: that's definite."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-09-day-03",
+     "title": "Can I take a message?",
+     "bundle": "fsi-original-09-day-03",
+     "label": "Session 3",
+     "sourceSession": 3,
+     "goals": {
+      "conversational": [
+       "Say 'probably a little after twelve; she's coming home for lunch'.",
+       "Ask someone to call you back."
+      ],
+      "grammar": [
+       "要 + verb = definitely going to.",
+       "叫佢打電話畀我 'ask her to phone me'."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-09-day-04",
+     "title": "Let me get a pen",
+     "bundle": "fsi-original-09-day-04",
+     "label": "Session 4",
+     "sourceSession": 4,
+     "goals": {
+      "conversational": [
+       "Ask 'does she know your number?' and give yours.",
+       "Say 'let me get a pen first' and 'I'll tell her'."
+      ],
+      "grammar": [
+       "你嘅電話 'your telephone': 嘅 marks the owner.",
+       "等我…先 'let me … first'.",
+       "話佢知 'tell her'."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-09-day-05",
+     "title": "Wrong number",
+     "bundle": "fsi-original-09-day-05",
+     "label": "Session 5",
+     "sourceSession": 5,
+     "goals": {
+      "conversational": [
+       "Say 'wrong number' and 'just a moment, please'.",
+       "Say someone has gone to work, home, out or to school."
+      ],
+      "grammar": [
+       "返 + place you usually go to: 返工, 返屋企, 返學.",
+       "Verb + 咗 + object: 返咗工 'has gone to work'."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-09-day-06",
+     "title": "Whose is this?",
+     "bundle": "fsi-original-09-day-06",
+     "label": "Session 6",
+     "sourceSession": 6,
+     "goals": {
+      "conversational": [
+       "Ask 'whose book is this?' and say 'it's mine'.",
+       "Say what someone likes, would like, and is going to do."
+      ],
+      "grammar": [
+       "邊個嘅? 'whose?'; 我嘅 'mine'.",
+       "鍾意 'like', 想 'would like to', 要 'going to'."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-09-day-07",
+     "title": "On the telephone",
+     "bundle": "fsi-original-09-day-07",
+     "label": "Session 7",
+     "sourceSession": 7,
+     "goals": {
+      "conversational": [
+       "Say 'about seven o'clock' and 'about ten dollars'.",
+       "Take and leave telephone messages."
+      ],
+      "grammar": [
+       "Number + 咁上下 = about.",
+       "點半 = half past one: 一 is left out before 點半."
+      ]
+     },
+     "contentStatus": "provisional"
+    }
+   ],
+   "contentStatus": "provisional: pending tutor review of characters, Jyutping and audio"
+  },
+  {
+   "mainUnitId": "main-1",
+   "number": 10,
+   "title": "FSI 10 — Asking the way",
+   "level": "foundation",
+   "sourceCourse": "FSI Cantonese Basic Course, Volume 1 (1970)",
+   "sourceLessonNumber": 10,
+   "sourcePages": "222-240",
+   "description": "Vocabulary-first conversion of FSI Lesson 10: asking where places are, here and there, opposite and next door, 'there is…', and 'can you see…?'. Covers the Basic Conversation, Notes, Drills 1-14 and Say It in Cantonese.",
+   "id": "unit-fsi-original-10",
+   "status": "preview",
+   "lessons": [
+    {
+     "id": "fsi-original-10-day-01",
+     "title": "Where is the Mandarin Hotel?",
+     "bundle": "fsi-original-10-day-01",
+     "label": "Session 1",
+     "sourceSession": 1,
+     "goals": {
+      "conversational": [
+       "Ask 'could you tell me where … is?'",
+       "Say 'there, over there' and 'I don't see it'."
+      ],
+      "grammar": [
+       "請問…喺邊度呀? 'could you tell me where … is?'",
+       "Verb + 到: 睇到 'see', 睇唔到 'can't see'."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-10-day-02",
+     "title": "Next to the bank",
+     "bundle": "fsi-original-10-day-02",
+     "label": "Session 2",
+     "sourceSession": 2,
+     "goals": {
+      "conversational": [
+       "Say 'opposite the Star Ferry Pier' and 'next to the bank'.",
+       "Ask 'is there a department store near here?'"
+      ],
+      "grammar": [
+       "Place + 對面 / 隔籬: 天星碼頭對面 'opposite the Star Ferry'.",
+       "Place + 有 + noun: 嗰便有間 'there's one over there'."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-10-day-03",
+     "title": "Here and there",
+     "bundle": "fsi-original-10-day-03",
+     "label": "Session 3",
+     "sourceSession": 3,
+     "goals": {
+      "conversational": [
+       "Say 'I'm here; you're there; where is he?'",
+       "Say someone is at the hotel, the bank or a restaurant."
+      ],
+      "grammar": [
+       "呢度 'here', 嗰度 'there', 邊度? 'where?'",
+       "Places: 餐室 (Western), 茶樓 (Cantonese teahouse)."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-10-day-04",
+     "title": "She's not at home",
+     "bundle": "fsi-original-10-day-04",
+     "label": "Session 4",
+     "sourceSession": 4,
+     "goals": {
+      "conversational": [
+       "Say 'Mrs Chan is not at home; she's at the restaurant'.",
+       "Ask 'is Mr Wong at home?'"
+      ],
+      "grammar": [
+       "唔喺 'is not at'; 喺唔喺…? 'is … at…?'",
+       "香港呢便 / 九龍嗰便: 'on the Hong Kong side', 'on the Kowloon side'."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-10-day-05",
+     "title": "Next door, at the door",
+     "bundle": "fsi-original-10-day-05",
+     "label": "Session 5",
+     "sourceSession": 5,
+     "goals": {
+      "conversational": [
+       "Say 'the bank is opposite the bus stop' and 'my office is on this side'.",
+       "Say 'Miss Wong told me Miss Lee is at the door'."
+      ],
+      "grammar": [
+       "Noun + 對面 / 隔籬 / 呢便.",
+       "邊便? 'which side?'"
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-10-day-06",
+     "title": "There's one across the street",
+     "bundle": "fsi-original-10-day-06",
+     "label": "Session 6",
+     "sourceSession": 6,
+     "goals": {
+      "conversational": [
+       "Ask 'is there a restaurant around here?' and answer.",
+       "Say 'there's a man at the door looking for you'."
+      ],
+      "grammar": [
+       "Place + 有 + noun (+ verb): 門口有個人搵你.",
+       "喺 + place + verb: 佢喺門口等朋友 'he's waiting at the door'."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-10-day-07",
+     "title": "Finding your way",
+     "bundle": "fsi-original-10-day-07",
+     "label": "Session 7",
+     "sourceSession": 7,
+     "goals": {
+      "conversational": [
+       "Ask a passer-by for places in town.",
+       "Answer a friend's questions about where things are."
+      ],
+      "grammar": [
+       "請問…喺邊度呀?",
+       "Place + 有 + noun."
+      ]
+     },
+     "contentStatus": "provisional"
+    }
+   ],
+   "contentStatus": "provisional: pending tutor review of characters, Jyutping and audio"
+  },
+  {
+   "mainUnitId": "main-1",
+   "number": 11,
+   "title": "FSI 11 — Paying and changing money",
+   "level": "foundation",
+   "sourceCourse": "FSI Cantonese Basic Course, Volume 1 (1970)",
+   "sourceLessonNumber": 11,
+   "sourcePages": "241-264",
+   "description": "Vocabulary-first conversion of FSI Lesson 11: paying a taxi, getting change, lending money, breaking a banknote, saying a lot or a little, and numbers into the thousands. Covers the Basic Conversation, Notes, Drills 1-16 and Say It in Cantonese.",
+   "id": "unit-fsi-original-11",
+   "status": "preview",
+   "lessons": [
+    {
+     "id": "fsi-original-11-day-01",
+     "title": "I forgot my money!",
+     "bundle": "fsi-original-11-day-01",
+     "label": "Session 1",
+     "sourceSession": 1,
+     "goals": {
+      "conversational": [
+       "Say 'oh no, I forgot to bring my money!'",
+       "Say 'give me back thirty cents, that'll do'."
+      ],
+      "grammar": [
+       "添! at the end: taken by surprise.",
+       "得嘞 'that'll be all right'."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-11-day-02",
+     "title": "Do you have small coins?",
+     "bundle": "fsi-original-11-day-02",
+     "label": "Session 2",
+     "sourceSession": 2,
+     "goals": {
+      "conversational": [
+       "Say 'I don't have any change'.",
+       "Say 'Eh? They've gone? Oh, they're here. Here!'"
+      ],
+      "grammar": [
+       "冇得 + verb: not have any available to: 冇得找 'no change to give'.",
+       "唔見咗 'lost; gone'."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-11-day-03",
+     "title": "I'll lend you some",
+     "bundle": "fsi-original-11-day-03",
+     "label": "Session 3",
+     "sourceSession": 3,
+     "goals": {
+      "conversational": [
+       "Say 'you'll need some money; I'll lend you some'.",
+       "Ask 'how much do you need?'"
+      ],
+      "grammar": [
+       "借住 'lend for a while'.",
+       "先 at the end: first (something else follows)."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-11-day-04",
+     "title": "A hundred-dollar bill",
+     "bundle": "fsi-original-11-day-04",
+     "label": "Session 4",
+     "sourceSession": 4,
+     "goals": {
+      "conversational": [
+       "Say 'I only have a hundred-dollar bill'.",
+       "Ask 'would you please break a hundred-dollar bill for me?'"
+      ],
+      "grammar": [
+       "得 + amount + 咋: only have.",
+       "同我 + verb: do it for me."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-11-day-05",
+     "title": "Can you buy it here?",
+     "bundle": "fsi-original-11-day-05",
+     "label": "Session 5",
+     "sourceSession": 5,
+     "goals": {
+      "conversational": [
+       "Ask 'is that OK?' and 'is it ready yet?'",
+       "Ask 'where can you buy it?' and 'is it for sale in Hong Kong?'"
+      ],
+      "grammar": [
+       "得唔得呀? 'is that OK?'; 得未呀? 'ready yet?'",
+       "有得 / 冇得 + verb: available, not available."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-11-day-06",
+     "title": "A lot, a little",
+     "bundle": "fsi-original-11-day-06",
+     "label": "Session 6",
+     "sourceSession": 6,
+     "goals": {
+      "conversational": [
+       "Say 'I have very little money, but he has a lot'.",
+       "Say 'Eh, my glasses are gone!'"
+      ],
+      "grammar": [
+       "好多 'a lot', 冇幾多 'not much', 好少 'very little', 少少 'a little'.",
+       "但係 'but'."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-11-day-07",
+     "title": "Changing money",
+     "bundle": "fsi-original-11-day-07",
+     "label": "Session 7",
+     "sourceSession": 7,
+     "goals": {
+      "conversational": [
+       "Ask to change small notes into a larger one, or to break a large one.",
+       "Say 'a thousand', 'a hundred and one' and 'four thousand and four'."
+      ],
+      "grammar": [
+       "換 + larger note; 唱 + smaller notes or coins.",
+       "零 (ling4) marks a missing place: 一百零一 = 101."
+      ]
+     },
+     "contentStatus": "provisional"
+    }
+   ],
+   "contentStatus": "provisional: pending tutor review of characters, Jyutping and audio"
+  },
+  {
+   "mainUnitId": "main-1",
+   "number": 12,
+   "title": "FSI 12 — Where are you going?",
+   "level": "foundation",
+   "sourceCourse": "FSI Cantonese Basic Course, Volume 1 (1970)",
+   "sourceLessonNumber": 12,
+   "sourcePages": "265-288",
+   "description": "Vocabulary-first conversion of FSI Lesson 12: greetings at the bus stop, going somewhere to do something, family members, where people live and work, following and taking people, and answering negative questions. Covers the Basic Conversation, Notes, Drills 1-15 and Say It in Cantonese.",
+   "id": "unit-fsi-original-12",
+   "status": "preview",
+   "lessons": [
+    {
+     "id": "fsi-original-12-day-01",
+     "title": "Where are you going?",
+     "bundle": "fsi-original-12-day-01",
+     "label": "Session 1",
+     "sourceSession": 1,
+     "goals": {
+      "conversational": [
+       "Ask 'where are you going?' and say 'I'm going to the bank to get some money'.",
+       "Ask 'what are you going there for?'"
+      ],
+      "grammar": [
+       "去 + place + what you will do there: 去銀行攞錢.",
+       "去邊度呀? is a greeting, like 'how are you?'"
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-12-day-02",
+     "title": "Fetching my daughter",
+     "bundle": "fsi-original-12-day-02",
+     "label": "Session 2",
+     "sourceSession": 2,
+     "goals": {
+      "conversational": [
+       "Say 'I'm going to get my daughter; I'm taking her to visit my mother'.",
+       "Ask 'where does your mother live?'"
+      ],
+      "grammar": [
+       "接 'fetch a person'; 帶 'take along'; 探 'visit'.",
+       "喺 + place + 住 'live in'."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-12-day-03",
+     "title": "Is it a Number 8?",
+     "bundle": "fsi-original-12-day-03",
+     "label": "Session 3",
+     "sourceSession": 3,
+     "goals": {
+      "conversational": [
+       "Say 'there's a bus coming; is it a Number 8?'",
+       "Say 'there's a Number 8 behind it'."
+      ],
+      "grammar": [
+       "架 for vehicles: 架車; 八號 'Number 8'.",
+       "後便 'behind'; 跟住 'following'."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-12-day-04",
+     "title": "My family",
+     "bundle": "fsi-original-12-day-04",
+     "label": "Session 4",
+     "sourceSession": 4,
+     "goals": {
+      "conversational": [
+       "Say 'my husband is not at home'.",
+       "Say 'my son is going to Kowloon'."
+      ],
+      "grammar": [
+       "我媽媽, 我爸爸, 我先生, 我太太: no measure word.",
+       "我個仔, 我個女, 我啲仔女: with a measure word."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-12-day-05",
+     "title": "Going to do what?",
+     "bundle": "fsi-original-12-day-05",
+     "label": "Session 5",
+     "sourceSession": 5,
+     "goals": {
+      "conversational": [
+       "Ask 'what is he going to Kowloon to do?'",
+       "Say 'I work in Central' and 'I live at 562 Nathan Road'."
+      ],
+      "grammar": [
+       "去 + place + 做咩嘢呀?",
+       "喺 + place + 做事 'work at'."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-12-day-06",
+     "title": "Follow me",
+     "bundle": "fsi-original-12-day-06",
+     "label": "Session 6",
+     "sourceSession": 6,
+     "goals": {
+      "conversational": [
+       "Say 'please follow me' and 'don't follow me'.",
+       "Say 'I'm taking my daughter to school' and 'I'm going with Miss Wong'."
+      ],
+      "grammar": [
+       "跟住 alone; 跟 before another verb.",
+       "送 'take and leave'; 帶 'take along'; 同 'with'."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-12-day-07",
+     "title": "You don't have a phone, do you?",
+     "bundle": "fsi-original-12-day-07",
+     "label": "Session 7",
+     "sourceSession": 7,
+     "goals": {
+      "conversational": [
+       "Answer 'you don't have a phone, do you?'",
+       "Say 'in front of the bank' and 'behind my office'."
+      ],
+      "grammar": [
+       "係呀 agrees with the question: 係呀, 冇電話 'right, no phone'.",
+       "前便 'in front'; 後便 'behind'."
+      ]
+     },
+     "contentStatus": "provisional"
+    }
+   ],
+   "contentStatus": "provisional: pending tutor review of characters, Jyutping and audio"
+  },
+  {
+   "mainUnitId": "main-1",
+   "number": 13,
+   "title": "FSI 13 — Directing a taxi",
+   "level": "foundation",
+   "sourceCourse": "FSI Cantonese Basic Course, Volume 1 (1970)",
+   "sourceLessonNumber": 13,
+   "sourcePages": "289-308",
+   "description": "Vocabulary-first conversion of FSI Lesson 13: giving directions to a driver, asking what something is called, saying what is and isn't allowed, and asking for faster, slower or cheaper. Covers the Basic Conversation, Notes, Drills 1-17 and Say It in Cantonese.",
+   "id": "unit-fsi-original-13",
+   "status": "preview",
+   "lessons": [
+    {
+     "id": "fsi-original-13-day-01",
+     "title": "Where to?",
+     "bundle": "fsi-original-13-day-01",
+     "label": "Session 1",
+     "sourceSession": 1,
+     "goals": {
+      "conversational": [
+       "Say 'I don't remember the name of that street'.",
+       "Say 'go straight first; I'll tell you as we go along'."
+      ],
+      "grammar": [
+       "條街叫做咩名呀? 'what is the street called?'",
+       "一直行 'go straight on'."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-13-day-02",
+     "title": "Turn right here",
+     "bundle": "fsi-original-13-day-02",
+     "label": "Session 2",
+     "sourceSession": 2,
+     "goals": {
+      "conversational": [
+       "Say 'turn right here' and 'a little farther on, turn left'.",
+       "Say 'pass a few buildings and that's it'."
+      ],
+      "grammar": [
+       "轉右, 轉左; 過啲 'a little farther'.",
+       "A, 就 B: 'A, then B'."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-13-day-03",
+     "title": "You can't stop here",
+     "bundle": "fsi-original-13-day-03",
+     "label": "Session 3",
+     "sourceSession": 3,
+     "goals": {
+      "conversational": [
+       "Say 'you can't stop here; turn in'.",
+       "Say 'inside there's a place to park' and 'I'll be right back'."
+      ],
+      "grammar": [
+       "唔可以 + verb: not allowed to.",
+       "有位泊車 'there's a place to park'; 我就返嚟 'I'll be right back'."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-13-day-04",
+     "title": "May I turn here?",
+     "bundle": "fsi-original-13-day-04",
+     "label": "Session 4",
+     "sourceSession": 4,
+     "goals": {
+      "conversational": [
+       "Ask 'may I stop here?' and 'is it OK to turn right here?'",
+       "Say 'I can lend you a hundred dollars'."
+      ],
+      "grammar": [
+       "可唔可以…呀? 'may I…?'",
+       "可以 also means 'able and willing': 我可以借一百蚊畀你."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-13-day-05",
+     "title": "Stop at Wing On",
+     "bundle": "fsi-original-13-day-05",
+     "label": "Session 5",
+     "sourceSession": 5,
+     "goals": {
+      "conversational": [
+       "Say 'please stop a little beyond Wing On'.",
+       "Ask 'what's that store called?' and 'how do you say shoes in English?'"
+      ],
+      "grammar": [
+       "喺 + place + 停車; 停喺 + place.",
+       "…英文叫做咩嘢呀? 'what is … in English?'"
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-13-day-06",
+     "title": "Faster, please",
+     "bundle": "fsi-original-13-day-06",
+     "label": "Session 6",
+     "sourceSession": 6,
+     "goals": {
+      "conversational": [
+       "Ask 'can you drive?' and 'who taught you to drive?'",
+       "Say 'please drive faster' and 'sell it cheaper'."
+      ],
+      "grammar": [
+       "Verb + 快啲 / 慢啲 / 平啲: more…",
+       "唔好…啦 (mid tone): friendly advice."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-13-day-07",
+     "title": "Giving directions",
+     "bundle": "fsi-original-13-day-07",
+     "label": "Session 7",
+     "sourceSession": 7,
+     "goals": {
+      "conversational": [
+       "Ask which building is Wing On, and what a street is called.",
+       "Direct a driver and say where to stop."
+      ],
+      "grammar": [
+       "叫做…",
+       "可以 / 唔可以; 過啲; 轉右, 轉左."
+      ]
+     },
+     "contentStatus": "provisional"
+    }
+   ],
+   "contentStatus": "provisional: pending tutor review of characters, Jyutping and audio"
+  },
+  {
+   "mainUnitId": "main-1",
+   "number": 14,
+   "title": "FSI 14 — Lunch in a Chinese restaurant",
+   "level": "foundation",
+   "sourceCourse": "FSI Cantonese Basic Course, Volume 1 (1970)",
+   "sourceLessonNumber": 14,
+   "sourcePages": "309-329",
+   "description": "Vocabulary-first conversion of FSI Lesson 14: asking for the menu, ordering, saying what you have and haven't tried, choosing between dishes, asking for more, and paying. Covers the Basic Conversation, Notes, Drills 1-15 and Say It in Cantonese.",
+   "id": "unit-fsi-original-14",
+   "status": "preview",
+   "lessons": [
+    {
+     "id": "fsi-original-14-day-01",
+     "title": "Bring me a menu",
+     "bundle": "fsi-original-14-day-01",
+     "label": "Session 1",
+     "sourceSession": 1,
+     "goals": {
+      "conversational": [
+       "Say 'waiter! please bring me a menu to look at'.",
+       "Say 'I don't know how to order; please recommend something'."
+      ],
+      "grammar": [
+       "拎 + thing + 嚟 'bring it here'.",
+       "Verb + 吓: have a quick go: 睇吓, 介紹吓."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-14-day-02",
+     "title": "Have you ever tried it?",
+     "bundle": "fsi-original-14-day-02",
+     "label": "Session 2",
+     "sourceSession": 2,
+     "goals": {
+      "conversational": [
+       "Ask 'have you ever eaten roast suckling pig?'",
+       "Say 'not yet; not even once' and 'let's try it, OK?'"
+      ],
+      "grammar": [
+       "Verb + 過 + …未呀? 'have you ever…?'",
+       "一次都未 + verb + 過 'not even once'."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-14-day-03",
+     "title": "Shrimp or fish?",
+     "bundle": "fsi-original-14-day-03",
+     "label": "Session 3",
+     "sourceSession": 3,
+     "goals": {
+      "conversational": [
+       "Ask 'would you like shrimp, or fish?'",
+       "Say 'either one; but I really like shrimp'."
+      ],
+      "grammar": [
+       "A 定係 B 呢? 'A or B?'",
+       "不過 'but'; 都係 softens: 'really, after all'."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-14-day-04",
+     "title": "Two more beers, please",
+     "bundle": "fsi-original-14-day-04",
+     "label": "Session 4",
+     "sourceSession": 4,
+     "goals": {
+      "conversational": [
+       "Say 'let's have a soup too' and 'two more bottles of beer, please'.",
+       "Say 'the suckling pig is really good' and 'the bill, please!'"
+      ],
+      "grammar": [
+       "重 before a verb: also, still.",
+       "多 + number + measure: more: 多兩枝啤酒."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-14-day-05",
+     "title": "A bowl of rice",
+     "bundle": "fsi-original-14-day-05",
+     "label": "Session 5",
+     "sourceSession": 5,
+     "goals": {
+      "conversational": [
+       "Say 'please give me another bowl of rice'.",
+       "Say 'bring another pair of chopsticks'."
+      ],
+      "grammar": [
+       "碗, 杯: measure words for a bowl of, a cup of.",
+       "拎多 + measure + 嚟 'bring another'."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-14-day-06",
+     "title": "Chinese or Western food?",
+     "bundle": "fsi-original-14-day-06",
+     "label": "Session 6",
+     "sourceSession": 6,
+     "goals": {
+      "conversational": [
+       "Ask 'Chinese food or Western food?' and say 'I like both'.",
+       "Say 'I've never been to this restaurant'."
+      ],
+      "grammar": [
+       "兩樣都鍾意 'like both kinds'.",
+       "未 + verb + 過 'never have…'; 一次都未… 'not even once'."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-14-day-07",
+     "title": "At the table",
+     "bundle": "fsi-original-14-day-07",
+     "label": "Session 7",
+     "sourceSession": 7,
+     "goals": {
+      "conversational": [
+       "Say 'don't eat so much!' and 'don't drive so fast!'",
+       "Say 'he has two cars, but I don't even have one'."
+      ],
+      "grammar": [
+       "唔好 + verb + 咁 + adjective 'don't … so…'.",
+       "一 + measure + 都冇 'not even one'."
+      ]
+     },
+     "contentStatus": "provisional"
+    }
+   ],
+   "contentStatus": "provisional: pending tutor review of characters, Jyutping and audio"
+  },
+  {
+   "mainUnitId": "main-1",
+   "number": 15,
+   "title": "FSI 15 — Which way, which floor?",
+   "level": "foundation",
+   "sourceCourse": "FSI Cantonese Basic Course, Volume 1 (1970)",
+   "sourceLessonNumber": 15,
+   "sourcePages": "330-349",
+   "description": "Vocabulary-first conversion of FSI Lesson 15: asking how to get somewhere on foot, first-then directions, going up and down floors in a department store, and pages and lessons. Covers the Basic Conversation, Notes, Drills 1-16 and Say It in Cantonese.",
+   "id": "unit-fsi-original-15",
+   "status": "preview",
+   "lessons": [
+    {
+     "id": "fsi-original-15-day-01",
+     "title": "How do I get to Wing On?",
+     "bundle": "fsi-original-15-day-01",
+     "label": "Session 1",
+     "sourceSession": 1,
+     "goals": {
+      "conversational": [
+       "Ask 'could you tell me how to get to Wing On from here?'",
+       "Say 'first go down to Queen's Road Central, then turn left'."
+      ],
+      "grammar": [
+       "由 + place + 點去 + place 呀? 'how do you get from … to …?'",
+       "…先, 然後… 'first…, then…'."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-15-day-02",
+     "title": "Past the market",
+     "bundle": "fsi-original-15-day-02",
+     "label": "Session 2",
+     "sourceSession": 2,
+     "goals": {
+      "conversational": [
+       "Say 'go straight till you get to Central Market, and turn right'.",
+       "Say 'when you get there, ask again'."
+      ],
+      "grammar": [
+       "行到 'walk as far as'; 過咗 'once past'.",
+       "去到 'when you get there'."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-15-day-03",
+     "title": "The sweater department",
+     "bundle": "fsi-original-15-day-03",
+     "label": "Session 3",
+     "sourceSession": 3,
+     "goals": {
+      "conversational": [
+       "Ask 'where is the sweater department?'",
+       "Say 'please go up to the third floor'."
+      ],
+      "grammar": [
+       "賣 + thing + 嗰個部 'the department that sells …'.",
+       "請 + verb: please (polite)."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-15-day-04",
+     "title": "Upstairs and downstairs",
+     "bundle": "fsi-original-15-day-04",
+     "label": "Session 4",
+     "sourceSession": 4,
+     "goals": {
+      "conversational": [
+       "Say 'he's waiting for you upstairs' and 'on the ground floor'.",
+       "Say 'I'm on the second floor; now I'm going up to the third'."
+      ],
+      "grammar": [
+       "樓上, 樓下, 地下; 上便, 下便, 出便, 入便.",
+       "上 / 落 + floor; 上去 / 落去."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-15-day-05",
+     "title": "Page forty, lesson three",
+     "bundle": "fsi-original-15-day-05",
+     "label": "Session 5",
+     "sourceSession": 5,
+     "goals": {
+      "conversational": [
+       "Ask 'what page did we get to last time?'",
+       "Say 'open your books to page ten'."
+      ],
+      "grammar": [
+       "第 + number = the …th: 第三課 'lesson three'.",
+       "頁 'page' and 課 'lesson' take a number directly."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-15-day-06",
+     "title": "First this, then that",
+     "bundle": "fsi-original-15-day-06",
+     "label": "Session 6",
+     "sourceSession": 6,
+     "goals": {
+      "conversational": [
+       "Say 'I'll go shopping first, and after that go to school'.",
+       "Say 'when you've passed the third intersection, turn left'."
+      ],
+      "grammar": [
+       "…先, 然後…",
+       "過咗第三個街口, 就轉左."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-15-day-07",
+     "title": "Around town and in the store",
+     "bundle": "fsi-original-15-day-07",
+     "label": "Session 7",
+     "sourceSession": 7,
+     "goals": {
+      "conversational": [
+       "Ask and give directions with first…then and intersections.",
+       "Ask which floor sells what."
+      ],
+      "grammar": [
+       "由…點去…?",
+       "上 / 落 + floor; 樓上, 樓下, 出便."
+      ]
+     },
+     "contentStatus": "provisional"
+    }
+   ],
+   "contentStatus": "provisional: pending tutor review of characters, Jyutping and audio"
+  },
+  {
+   "mainUnitId": "main-1",
+   "number": 17,
+   "title": "FSI 17 — Dates and trips",
+   "level": "intermediate",
+   "sourceCourse": "FSI Cantonese Basic Course, Volume 2 (1970)",
+   "sourceLessonNumber": 17,
+   "sourcePages": "23-42",
+   "description": "Vocabulary-first conversion of FSI Lesson 17: days of the week, months, years and dates, talking about trips and plans, relatives and addresses. Covers the Basic Conversation, Notes, Drills 1-16 and Say It in Cantonese.",
+   "id": "unit-fsi-original-17",
+   "status": "preview",
+   "lessons": [
+    {
+     "id": "fsi-original-17-day-01",
+     "title": "Going back next week",
+     "bundle": "fsi-original-17-day-01",
+     "label": "Session 1",
+     "sourceSession": 1,
+     "goals": {
+      "conversational": [
+       "Say 'long time no see' and 'I hear you're going back to America next week'.",
+       "Say 'I plan to go back on the 26th: that is, Thursday'."
+      ],
+      "grammar": [
+       "聽講… 'I hear…'; 打算 + verb 'plan to'.",
+       "Dates: number + 號; 即係 'that is'."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-17-day-02",
+     "title": "Maybe next February",
+     "bundle": "fsi-original-17-day-02",
+     "label": "Session 2",
+     "sourceSession": 2,
+     "goals": {
+      "conversational": [
+       "Say 'I'm not sure: maybe February next year'.",
+       "Say 'I went in 1967, to San Francisco and Washington'."
+      ],
+      "grammar": [
+       "Year + month + day: 出年二月.",
+       "笪 for places: 嗰兩笪地方 'those two places'."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-17-day-03",
+     "title": "Be sure to come and see me",
+     "bundle": "fsi-original-17-day-03",
+     "label": "Session 3",
+     "sourceSession": 3,
+     "goals": {
+      "conversational": [
+       "Say 'let me write my address for you; be sure to come and see me'.",
+       "Say 'yes, I was born there'."
+      ],
+      "grammar": [
+       "至緊要 + verb 'be sure to'.",
+       "嚟 + place + 坐 'come and visit'."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-17-day-04",
+     "title": "Monday to Sunday",
+     "bundle": "fsi-original-17-day-04",
+     "label": "Session 4",
+     "sourceSession": 4,
+     "goals": {
+      "conversational": [
+       "Say 'today is Thursday; tomorrow is Friday'.",
+       "Ask 'what day of the week is tomorrow?'"
+      ],
+      "grammar": [
+       "禮拜 + 一 to 六: Monday to Saturday; 禮拜日 or 禮拜: Sunday.",
+       "禮拜幾? 'what day of the week?'"
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-17-day-05",
+     "title": "What date is it?",
+     "bundle": "fsi-original-17-day-05",
+     "label": "Session 5",
+     "sourceSession": 5,
+     "goals": {
+      "conversational": [
+       "Ask 'what day of the month is Tuesday?' and answer.",
+       "Say 'I came on July 2nd' and ask 'what year was he born?'"
+      ],
+      "grammar": [
+       "Month: number + 月; 幾月? 'which month?'",
+       "幾號? 'which day of the month?'; 邊年? 'which year?'"
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-17-day-06",
+     "title": "Last year, this month",
+     "bundle": "fsi-original-17-day-06",
+     "label": "Session 6",
+     "sourceSession": 6,
+     "goals": {
+      "conversational": [
+       "Say 'he came last year' and 'he's coming next month'.",
+       "Ask 'when did he come?' and focus the answer on the time."
+      ],
+      "grammar": [
+       "舊年, 今年, 出年; 上個 / 呢個 / 下個 + 月 or 禮拜.",
+       "Past time in focus: subject + time + verb + 嘅."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-17-day-07",
+     "title": "When were you born?",
+     "bundle": "fsi-original-17-day-07",
+     "label": "Session 7",
+     "sourceSession": 7,
+     "goals": {
+      "conversational": [
+       "Ask and answer about days, dates and birthdays.",
+       "Talk about where you've been and when."
+      ],
+      "grammar": [
+       "禮拜幾? 幾號? 邊年?",
+       "舊年 / 今年 / 出年; 上個 / 下個."
+      ]
+     },
+     "contentStatus": "provisional"
+    }
+   ],
+   "contentStatus": "provisional: pending tutor review of characters, Jyutping and audio"
+  },
+  {
+   "mainUnitId": "main-1",
+   "number": 18,
+   "title": "FSI 18 — Before, after and how long",
+   "level": "intermediate",
+   "sourceCourse": "FSI Cantonese Basic Course, Volume 2 (1970)",
+   "sourceLessonNumber": 18,
+   "sourcePages": "44-63",
+   "description": "Vocabulary-first conversion of FSI Lesson 18: before, after and when clauses, how long something has lasted, studying and plans after graduation. Covers the Basic Conversation, Notes, Drills and Say It in Cantonese.",
+   "id": "unit-fsi-original-18",
+   "status": "preview",
+   "lessons": [
+    {
+     "id": "fsi-original-18-day-01",
+     "title": "How long have you lived here?",
+     "bundle": "fsi-original-18-day-01",
+     "label": "Session 1",
+     "sourceSession": 1,
+     "goals": {
+      "conversational": [
+       "Ask 'how long have you lived in Hong Kong?' and answer 'about two years'.",
+       "Say 'I've studied two years at the university; one more year and I'll graduate'."
+      ],
+      "grammar": [
+       "Time spent comes after the verb: 住咗兩年.",
+       "幾耐? 'how long?'; 至少 'at least'."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-18-day-02",
+     "title": "Before I came to Hong Kong",
+     "bundle": "fsi-original-18-day-02",
+     "label": "Session 2",
+     "sourceSession": 2,
+     "goals": {
+      "conversational": [
+       "Say 'before I came to Hong Kong, I studied in Taiwan'.",
+       "Ask 'when you were in Taiwan, where did you live?'"
+      ],
+      "grammar": [
+       "Clause + 之前 'before…'; clause + 嗰陣 'when…'.",
+       "以前 'previously'."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-18-day-03",
+     "title": "After you graduate",
+     "bundle": "fsi-original-18-day-03",
+     "label": "Session 3",
+     "sourceSession": 3,
+     "goals": {
+      "conversational": [
+       "Say 'it's still not decided, but I hope I can go to England to study'.",
+       "Say 'if I don't go abroad, I'll look for a job here'."
+      ],
+      "grammar": [
+       "Clause + 之後 'after…'.",
+       "如果…，就… 'if…, then…'."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-18-day-04",
+     "title": "Three years ago",
+     "bundle": "fsi-original-18-day-04",
+     "label": "Session 4",
+     "sourceSession": 4,
+     "goals": {
+      "conversational": [
+       "Say 'he went to America to study three years ago'.",
+       "Say 'before you leave, please phone me'."
+      ],
+      "grammar": [
+       "Number + time + 之前 / 之後: 三年之前 'three years ago'.",
+       "以前 / 以後 'previously / afterwards' before the verb."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-18-day-05",
+     "title": "For two years",
+     "bundle": "fsi-original-18-day-05",
+     "label": "Session 5",
+     "sourceSession": 5,
+     "goals": {
+      "conversational": [
+       "Say 'he took two years of English' and 'I played ball for an hour'.",
+       "Ask 'how long have you waited for him?'"
+      ],
+      "grammar": [
+       "Verb + 咗 or 過 + time spent; 喇 if it is still going on.",
+       "A time object comes after the time: 打咗一個鐘頭波."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-18-day-06",
+     "title": "It's been a year",
+     "bundle": "fsi-original-18-day-06",
+     "label": "Session 6",
+     "sourceSession": 6,
+     "goals": {
+      "conversational": [
+       "Say 'he's been married for a year'.",
+       "Say 'my children live on the Mainland'."
+      ],
+      "grammar": [
+       "Verb + 咗 + object + time: time since.",
+       "大陸 'the Mainland'."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-18-day-07",
+     "title": "Where did you live before?",
+     "bundle": "fsi-original-18-day-07",
+     "label": "Session 7",
+     "sourceSession": 7,
+     "goals": {
+      "conversational": [
+       "Ask and answer how long someone has lived and studied somewhere.",
+       "Talk about plans after graduation and marriage."
+      ],
+      "grammar": [
+       "之前 / 之後 / 嗰陣.",
+       "Verb + 咗 + time."
+      ]
+     },
+     "contentStatus": "provisional"
+    }
+   ],
+   "contentStatus": "provisional: pending tutor review of characters, Jyutping and audio"
+  },
+  {
+   "mainUnitId": "main-1",
+   "number": 19,
+   "title": "FSI 19 — Settling in",
+   "level": "intermediate",
+   "sourceCourse": "FSI Cantonese Basic Course, Volume 2 (1970)",
+   "sourceLessonNumber": 19,
+   "sourcePages": "64-92",
+   "description": "Vocabulary-first conversion of FSI Lesson 19: settling into a new home, past verb forms, 'not yet', 'only then', where and when things were bought, and money. Covers the Basic Conversation, Notes, Drills and Say It in Cantonese.",
+   "id": "unit-fsi-original-19",
+   "status": "preview",
+   "lessons": [
+    {
+     "id": "fsi-original-19-day-01",
+     "title": "Have you had breakfast?",
+     "bundle": "fsi-original-19-day-01",
+     "label": "Session 1",
+     "sourceSession": 1,
+     "goals": {
+      "conversational": [
+       "Ask 'have you had breakfast yet?' and answer 'not yet'.",
+       "Say 'last week we finally found one'."
+      ],
+      "grammar": [
+       "Verb + 咗 + 未呀? 'have you … yet?'; 未 'not yet'.",
+       "搵到 'found'; 先至 'only then, finally'."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-19-day-02",
+     "title": "Not until we hire a servant",
+     "bundle": "fsi-original-19-day-02",
+     "label": "Session 2",
+     "sourceSession": 2,
+     "goals": {
+      "conversational": [
+       "Say 'we won't move until after we hire a servant'.",
+       "Say 'my wife bought some glasses, plates and curtain material'."
+      ],
+      "grammar": [
+       "…之後，先至… 'not until after…'.",
+       "A list with 呀 after each item."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-19-day-03",
+     "title": "All fixed up",
+     "bundle": "fsi-original-19-day-03",
+     "label": "Session 3",
+     "sourceSession": 3,
+     "goals": {
+      "conversational": [
+       "Say 'it's already all fixed up; come and visit when you have time'.",
+       "Say 'I haven't got round to buying one yet'."
+      ],
+      "grammar": [
+       "Verb + 好 'done properly'; 已經 'already'.",
+       "一定 'certainly'."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-19-day-04",
+     "title": "Not yet",
+     "bundle": "fsi-original-19-day-04",
+     "label": "Session 4",
+     "sourceSession": 4,
+     "goals": {
+      "conversational": [
+       "Ask 'has he moved yet?' and answer 'not yet; maybe tomorrow'.",
+       "Say 'he won't have come back by tomorrow'."
+      ],
+      "grammar": [
+       "有冇 + verb? asks without assuming; verb + 咗 + 未? assumes it will happen.",
+       "Future time + 未 + verb: won't have … by then."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-19-day-05",
+     "title": "Where was it bought?",
+     "bundle": "fsi-original-19-day-05",
+     "label": "Session 5",
+     "sourceSession": 5,
+     "goals": {
+      "conversational": [
+       "Ask 'where did you buy this lighter?' and answer 'in Japan'.",
+       "Ask 'who did you rent your car from?'"
+      ],
+      "grammar": [
+       "Object first, then 喺邊度 / 幾時 / 同邊個 + verb + 㗎?",
+       "Answer with … + verb + 嘅."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-19-day-06",
+     "title": "Dollars and pounds",
+     "bundle": "fsi-original-19-day-06",
+     "label": "Session 6",
+     "sourceSession": 6,
+     "goals": {
+      "conversational": [
+       "Say 'we wanted to sell the car for fifteen thousand, but sold it for twelve thousand'.",
+       "Say 'one US dollar is about six Hong Kong dollars'."
+      ],
+      "grammar": [
+       "萬 'ten thousand': 一萬五千.",
+       "美金, 港紙; verb + 咗 + time."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-19-day-07",
+     "title": "Settling in",
+     "bundle": "fsi-original-19-day-07",
+     "label": "Session 7",
+     "sourceSession": 7,
+     "goals": {
+      "conversational": [
+       "Ask and answer 'have you … yet?'",
+       "Ask where things were bought."
+      ],
+      "grammar": [
+       "Verb + 咗 + 未?; 未.",
+       "喺邊度 + verb + 㗎?"
+      ]
+     },
+     "contentStatus": "provisional"
+    }
+   ],
+   "contentStatus": "provisional: pending tutor review of characters, Jyutping and audio"
+  },
+  {
+   "mainUnitId": "main-1",
+   "number": 20,
+   "title": "FSI 20 — By ship or by plane",
+   "level": "intermediate",
+   "sourceCourse": "FSI Cantonese Basic Course, Volume 2 (1970)",
+   "sourceLessonNumber": 20,
+   "sourcePages": "93-120",
+   "description": "Vocabulary-first conversion of FSI Lesson 20: travel by ship, plane, train and bus, reasons and consequences, how long a journey takes, approximate numbers and 'every'. Covers the Basic Conversation, Notes, Drills and Say It in Cantonese.",
+   "id": "unit-fsi-original-20",
+   "status": "preview",
+   "lessons": [
+    {
+     "id": "fsi-original-20-day-01",
+     "title": "Why didn't they go together?",
+     "bundle": "fsi-original-20-day-01",
+     "label": "Session 1",
+     "sourceSession": 1,
+     "goals": {
+      "conversational": [
+       "Say 'somebody told me Mr Cheung's family went back to America yesterday'.",
+       "Ask 'why didn't they go with Mr Cheung?' and answer 'he couldn't get away'."
+      ],
+      "grammar": [
+       "點解? 'why?'; 同…一齊 'together with'.",
+       "Verb + 得 'able to': 去得, 唔去得."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-20-day-02",
+     "title": "Afraid of flying",
+     "bundle": "fsi-original-20-day-02",
+     "label": "Session 2",
+     "sourceSession": 2,
+     "goals": {
+      "conversational": [
+       "Say 'if they waited until he was free, there wouldn't be time to take a ship'.",
+       "Say 'because Mrs Cheung is afraid of flying, she went first with the children by ship'."
+      ],
+      "grammar": [
+       "因為…，所以… 'because…, so…'.",
+       "而且 'furthermore'; 先 'first'."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-20-day-03",
+     "title": "How long does it take?",
+     "bundle": "fsi-original-20-day-03",
+     "label": "Session 3",
+     "sourceSession": 3,
+     "goals": {
+      "conversational": [
+       "Ask 'how long does it take by plane?' and answer 'only a little over one day'.",
+       "Say 'by ship it takes more than ten days'."
+      ],
+      "grammar": [
+       "要 + time 'it takes'.",
+       "多啲 'a little over'; 十幾 'ten and some'; 個半 'and a half'."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-20-day-04",
+     "title": "How many flights a week?",
+     "bundle": "fsi-original-20-day-04",
+     "label": "Session 4",
+     "sourceSession": 4,
+     "goals": {
+      "conversational": [
+       "Ask 'how many flights a week are there to America?'",
+       "Say 'I don't know: you'll have to ask him'."
+      ],
+      "grammar": [
+       "每 'every'; 班 for a flight or sailing.",
+       "開 'leave' (of vehicles)."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-20-day-05",
+     "title": "By bus, by train",
+     "bundle": "fsi-original-20-day-05",
+     "label": "Session 5",
+     "sourceSession": 5,
+     "goals": {
+      "conversational": [
+       "Say 'Mrs Lee went by bus' and ask 'where is that bus going?'",
+       "Say 'it's faster by train: just an hour and a half'."
+      ],
+      "grammar": [
+       "坐 / 搭 + vehicle 'go by'; 行路 'walk'.",
+       "每 / 日日 'every (day)'."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-20-day-06",
+     "title": "Back in an hour",
+     "bundle": "fsi-original-20-day-06",
+     "label": "Session 6",
+     "sourceSession": 6,
+     "goals": {
+      "conversational": [
+       "Say 'he'll be back in an hour: please call back later'.",
+       "Ask 'why didn't he go swimming with his wife yesterday?'"
+      ],
+      "grammar": [
+       "Time + 之後 + 返嚟 'back in…'.",
+       "點解 + 冇 / 唔 + verb?"
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-20-day-07",
+     "title": "Ship or plane?",
+     "bundle": "fsi-original-20-day-07",
+     "label": "Session 7",
+     "sourceSession": 7,
+     "goals": {
+      "conversational": [
+       "Ask how long a trip takes and answer with rough numbers.",
+       "Explain why you're taking a ship, not a plane."
+      ],
+      "grammar": [
+       "要 + time; 幾 / 半 / 多啲.",
+       "因為…，所以…; 點解?"
+      ]
+     },
+     "contentStatus": "provisional"
+    }
+   ],
+   "contentStatus": "provisional: pending tutor review of characters, Jyutping and audio"
+  },
+  {
+   "mainUnitId": "main-1",
+   "number": 21,
+   "title": "FSI 21 — Weather and comparisons",
+   "level": "intermediate",
+   "sourceCourse": "FSI Cantonese Basic Course, Volume 2 (1970)",
+   "sourceLessonNumber": 21,
+   "sourcePages": "122-145",
+   "description": "Vocabulary-first conversion of FSI Lesson 21: the weather and the seasons, comparing things, the most, height, weight and age, and how often. Covers the Basic Conversation, Notes, Drills and Say It in Cantonese.",
+   "id": "unit-fsi-original-21",
+   "status": "preview",
+   "lessons": [
+    {
+     "id": "fsi-original-21-day-01",
+     "title": "It's cold today",
+     "bundle": "fsi-original-21-day-01",
+     "label": "Session 1",
+     "sourceSession": 1,
+     "goals": {
+      "conversational": [
+       "Say 'today is a lot colder than yesterday'.",
+       "Ask 'do you think summer is better, or winter?'"
+      ],
+      "grammar": [
+       "Adjective + 過 + B 'more … than B'.",
+       "至 + adjective 'the most'."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-21-day-02",
+     "title": "Is it the same as here?",
+     "bundle": "fsi-original-21-day-02",
+     "label": "Session 2",
+     "sourceSession": 2,
+     "goals": {
+      "conversational": [
+       "Ask 'is the weather in Taiwan the same as here?'",
+       "Say 'about the same as here, but not as damp'."
+      ],
+      "grammar": [
+       "A 同 B 一樣 / 差唔多.",
+       "A 冇 B 咁 + adjective 'not as … as'; A 比 B + adjective."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-21-day-03",
+     "title": "Taller than me",
+     "bundle": "fsi-original-21-day-03",
+     "label": "Session 3",
+     "sourceSession": 3,
+     "goals": {
+      "conversational": [
+       "Say 'he is taller than I am' and 'he's not as tall as I am'.",
+       "Say 'these two are equally expensive'."
+      ],
+      "grammar": [
+       "A + adjective + 過 + B; A 比 B + adjective.",
+       "A 冇 B 咁 + adjective; 兩… 一樣咁 + adjective."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-21-day-04",
+     "title": "An inch taller",
+     "bundle": "fsi-original-21-day-04",
+     "label": "Session 4",
+     "sourceSession": 4,
+     "goals": {
+      "conversational": [
+       "Say 'he is an inch taller than I'.",
+       "Say 'this one is even prettier' and 'this is the biggest'."
+      ],
+      "grammar": [
+       "Adjective + 過 + B + amount: 高過我一吋.",
+       "重 + adjective + 啲 + 添; 至 + adjective."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-21-day-05",
+     "title": "How old? How tall?",
+     "bundle": "fsi-original-21-day-05",
+     "label": "Session 5",
+     "sourceSession": 5,
+     "goals": {
+      "conversational": [
+       "Ask 'how old is your father?' and answer '55; three years older than my mother'.",
+       "Say 'my elder brother is six feet tall, but I'm just five foot ten'."
+      ],
+      "grammar": [
+       "幾大? 'how old?'; 歲 'years old'.",
+       "幾 + adjective? 'how …?'; number + measure + adjective."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-21-day-06",
+     "title": "Always, sometimes, rarely",
+     "bundle": "fsi-original-21-day-06",
+     "label": "Session 6",
+     "sourceSession": 6,
+     "goals": {
+      "conversational": [
+       "Say 'I always eat out' and 'I rarely eat out'.",
+       "Ask 'which is easier: Mandarin or Cantonese?'"
+      ],
+      "grammar": [
+       "時時 / 好多時 / 有時 / 好少 before the verb.",
+       "易 'easy'; 難 'difficult'; 叻 'smart'."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-21-day-07",
+     "title": "Hotter than yesterday",
+     "bundle": "fsi-original-21-day-07",
+     "label": "Session 7",
+     "sourceSession": 7,
+     "goals": {
+      "conversational": [
+       "Compare with 過, 比 and 冇…咁.",
+       "Ask and answer how old, how tall and how often."
+      ],
+      "grammar": [
+       "Adjective + 過; 比; 冇…咁; 一樣.",
+       "至 + adjective; 重…啲添."
+      ]
+     },
+     "contentStatus": "provisional"
+    }
+   ],
+   "contentStatus": "provisional: pending tutor review of characters, Jyutping and audio"
+  },
+  {
+   "mainUnitId": "main-1",
+   "number": 22,
+   "title": "FSI 22 — How well you do it",
+   "level": "intermediate",
+   "sourceCourse": "FSI Cantonese Basic Course, Volume 2 (1970)",
+   "sourceLessonNumber": 22,
+   "sourcePages": "146-169",
+   "description": "Vocabulary-first conversion of FSI Lesson 22: saying how well, how fast or how carefully something is done, compliments and modest replies, brothers and sisters, and comparing how people do things. Covers the Basic Conversation, Notes, Drills and Say It in Cantonese.",
+   "id": "unit-fsi-original-22",
+   "status": "preview",
+   "lessons": [
+    {
+     "id": "fsi-original-22-day-01",
+     "title": "Your Cantonese is pretty good",
+     "bundle": "fsi-original-22-day-01",
+     "label": "Session 1",
+     "sourceSession": 1,
+     "goals": {
+      "conversational": [
+       "Say 'your Cantonese is pretty good now' and reply 'you praise me too much'.",
+       "Say 'the first time I talked with you, you had just begun to learn characters'."
+      ],
+      "grammar": [
+       "Verb + 得 + adjective: how it is done.",
+       "啱啱開始 'just begun'."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-22-day-02",
+     "title": "My writing is awful",
+     "bundle": "fsi-original-22-day-02",
+     "label": "Session 2",
+     "sourceSession": 2,
+     "goals": {
+      "conversational": [
+       "Ask 'how are you doing?' and answer 'my writing is awful'.",
+       "Say 'my brother writes well, but I don't write as well as he does'."
+      ],
+      "grammar": [
+       "Verb + 得 + 點呀? 'how is it going?'",
+       "Verb + 得 + 冇 + B + 咁 + adjective."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-22-day-03",
+     "title": "You're too modest",
+     "bundle": "fsi-original-22-day-03",
+     "label": "Session 3",
+     "sourceSession": 3,
+     "goals": {
+      "conversational": [
+       "Say 'I hear you cook Chinese food very well; I'd like to learn from you'.",
+       "Say 'you're too modest'."
+      ],
+      "grammar": [
+       "跟 + person + 學 'learn from'.",
+       "太 + adjective 'too'."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-22-day-04",
+     "title": "He writes clearly",
+     "bundle": "fsi-original-22-day-04",
+     "label": "Session 4",
+     "sourceSession": 4,
+     "goals": {
+      "conversational": [
+       "Say 'he writes very clearly' and 'I don't write very clearly'.",
+       "Ask 'do you write clearly?'"
+      ],
+      "grammar": [
+       "Verb + 得 + 好 / 唔係幾 + adjective; adjective-唔-adjective?",
+       "好 + adjective + verb: 好勤力讀書."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-22-day-05",
+     "title": "Better than me",
+     "bundle": "fsi-original-22-day-05",
+     "label": "Session 5",
+     "sourceSession": 5,
+     "goals": {
+      "conversational": [
+       "Say 'my younger brother speaks Cantonese better than I'.",
+       "Say 'she swims not as well as my elder sister'."
+      ],
+      "grammar": [
+       "Verb + 得 + adjective + 過 + B.",
+       "Verb + 得 + 冇 + B + 咁 + adjective; 同 B 一樣."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-22-day-06",
+     "title": "The toilet is leaking",
+     "bundle": "fsi-original-22-day-06",
+     "label": "Session 6",
+     "sourceSession": 6,
+     "goals": {
+      "conversational": [
+       "Say 'the toilet is leaking quite seriously'.",
+       "Ask 'is your watch running on time?'"
+      ],
+      "grammar": [
+       "漏得好緊要 'leaking badly'.",
+       "行得準 'keeps good time'."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-22-day-07",
+     "title": "You learn fast",
+     "bundle": "fsi-original-22-day-07",
+     "label": "Session 7",
+     "sourceSession": 7,
+     "goals": {
+      "conversational": [
+       "Compliment someone's Cantonese and answer modestly.",
+       "Compare how two people do something."
+      ],
+      "grammar": [
+       "Verb + 得 + adjective.",
+       "過獎; 太 + adjective."
+      ]
+     },
+     "contentStatus": "provisional"
+    }
+   ],
+   "contentStatus": "provisional: pending tutor review of characters, Jyutping and audio"
+  },
+  {
+   "mainUnitId": "main-1",
+   "number": 23,
+   "title": "FSI 23 — Hotel laundry and a wake-up call",
+   "level": "intermediate",
+   "sourceCourse": "FSI Cantonese Basic Course, Volume 2 (1970)",
+   "sourceLessonNumber": 23,
+   "sourcePages": "170-194",
+   "description": "Vocabulary-first conversion of FSI Lesson 23: asking hotel staff for laundry, pressing and a wake-up call, whether something can be done, getting things done, and the times of day. Covers the Basic Conversation, Notes, Drills and Say It in Cantonese.",
+   "id": "unit-fsi-original-23",
+   "status": "preview",
+   "lessons": [
+    {
+     "id": "fsi-original-23-day-01",
+     "title": "Clothes to be washed",
+     "bundle": "fsi-original-23-day-01",
+     "label": "Session 1",
+     "sourceSession": 1,
+     "goals": {
+      "conversational": [
+       "Say 'I have some clothes to be washed; I'm leaving the day after tomorrow in the morning'.",
+       "Ask 'will you be able to get them washed in time?'"
+      ],
+      "grammar": [
+       "Verb + 得 + 切 'in time'; 唔 + verb + 得切?",
+       "後日朝早 'the day after tomorrow, in the morning'."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-23-day-02",
+     "title": "Can it be cleaned?",
+     "bundle": "fsi-original-23-day-02",
+     "label": "Session 2",
+     "sourceSession": 2,
+     "goals": {
+      "conversational": [
+       "Say 'there's a spot here: I wonder whether you can get it clean?'",
+       "Say 'it looks like it can't be done, but we'll give it a try'."
+      ],
+      "grammar": [
+       "Verb + 得 + result: 洗得乾淨; 洗唔乾淨.",
+       "好似 'it seems'; 試吓 'try'."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-23-day-03",
+     "title": "Please press these trousers",
+     "bundle": "fsi-original-23-day-03",
+     "label": "Session 3",
+     "sourceSession": 3,
+     "goals": {
+      "conversational": [
+       "Say 'please get these trousers pressed for me'.",
+       "Say 'please wake me up tomorrow morning at 7:30'."
+      ],
+      "grammar": [
+       "唔該 你 同 我 + verb + 咗 + object: 'get it done for me'.",
+       "叫醒 'wake up'; 聽朝 'tomorrow morning'."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-23-day-04",
+     "title": "Another towel",
+     "bundle": "fsi-original-23-day-04",
+     "label": "Session 4",
+     "sourceSession": 4,
+     "goals": {
+      "conversational": [
+       "Say 'would you please bring another towel and a bar of soap'.",
+       "Ask 'have you hung up the clothes?' and answer 'in just a minute'."
+      ],
+      "grammar": [
+       "多 + measure + noun 'another'.",
+       "掛好 'hung up properly'."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-23-day-05",
+     "title": "This morning, last night",
+     "bundle": "fsi-original-23-day-05",
+     "label": "Session 5",
+     "sourceSession": 5,
+     "goals": {
+      "conversational": [
+       "Say 'this morning', 'tonight', 'last night' and 'tomorrow morning'.",
+       "Say 'we ate very late last night'."
+      ],
+      "grammar": [
+       "今 / 琴 / 聽 + 朝 / 晚: today, yesterday, tomorrow.",
+       "早 / 晏 / 夜 'early, late in the day, late at night'."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-23-day-06",
+     "title": "Every evening after dinner",
+     "bundle": "fsi-original-23-day-06",
+     "label": "Session 6",
+     "sourceSession": 6,
+     "goals": {
+      "conversational": [
+       "Say 'I get up every morning at 7:30'.",
+       "Say 'please excuse my late arrival: I got up late this morning'."
+      ],
+      "grammar": [
+       "朝朝 / 晚晚 + 都 'every morning / evening'.",
+       "遲 'late for an appointment'."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-23-day-07",
+     "title": "Anything else, sir?",
+     "bundle": "fsi-original-23-day-07",
+     "label": "Session 7",
+     "sourceSession": 7,
+     "goals": {
+      "conversational": [
+       "Ask whether things can be done in time.",
+       "Use the times of day."
+      ],
+      "grammar": [
+       "Verb + 得切 / 得乾淨 / 得好.",
+       "今朝, 琴晚, 聽朝, 後日."
+      ]
+     },
+     "contentStatus": "provisional"
+    }
+   ],
+   "contentStatus": "provisional: pending tutor review of characters, Jyutping and audio"
+  },
+  {
+   "mainUnitId": "main-1",
+   "number": 24,
+   "title": "FSI 24 — Tea on the veranda",
+   "level": "intermediate",
+   "sourceCourse": "FSI Cantonese Basic Course, Volume 2 (1970)",
+   "sourceLessonNumber": 24,
+   "sourcePages": "195-218",
+   "description": "Vocabulary-first conversion of FSI Lesson 24: asking for tea, rain coming, putting things in places, things that have gone cold, replacements, and accidents around the house. Covers the Basic Conversation, Notes, Drills and Say It in Cantonese.",
+   "id": "unit-fsi-original-24",
+   "status": "preview",
+   "lessons": [
+    {
+     "id": "fsi-original-24-day-01",
+     "title": "A pot of tea",
+     "bundle": "fsi-original-24-day-01",
+     "label": "Session 1",
+     "sourceSession": 1,
+     "goals": {
+      "conversational": [
+       "Say 'A Sei, would you please make me a pot of tea?'",
+       "Say 'it looks like it's going to rain'."
+      ],
+      "grammar": [
+       "會 + verb 'likely to'.",
+       "涼啲 'cooler'."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-24-day-02",
+     "title": "Close the windows",
+     "bundle": "fsi-original-24-day-02",
+     "label": "Session 2",
+     "sourceSession": 2,
+     "goals": {
+      "conversational": [
+       "Say 'I'll put it on this table, is that all right?'",
+       "Say 'please hurry and close the windows for me'."
+      ],
+      "grammar": [
+       "擺 + 喺 + place 'put it…'.",
+       "快啲 + verb 'hurry and…'."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-24-day-03",
+     "title": "The tea's gone cold",
+     "bundle": "fsi-original-24-day-03",
+     "label": "Session 3",
+     "sourceSession": 3,
+     "goals": {
+      "conversational": [
+       "Say 'the tea's gotten cold: let me make you another hot one'.",
+       "Say 'the tea's all drunk up: please make another potful'."
+      ],
+      "grammar": [
+       "Adjective + 咗 'has become'.",
+       "Verb + 過 + measure 'a replacement'; verb + 多 + measure 'one more'."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-24-day-04",
+     "title": "Be careful!",
+     "bundle": "fsi-original-24-day-04",
+     "label": "Session 4",
+     "sourceSession": 4,
+     "goals": {
+      "conversational": [
+       "Say 'be careful! Don't spill it!' and 'blast! I did spill it!'",
+       "Say 'it's lucky you didn't break the cup'."
+      ],
+      "grammar": [
+       "小心呀，唔好… 'be careful, don't…'.",
+       "好彩…啫 'luckily, at least…'; result compounds 跌爛, 倒瀉."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-24-day-05",
+     "title": "Rooms of the house",
+     "bundle": "fsi-original-24-day-05",
+     "label": "Session 5",
+     "sourceSession": 5,
+     "goals": {
+      "conversational": [
+       "Say 'put them on the bed' and 'he's in the living room reading the paper'.",
+       "Ask 'where did you put the tray?'"
+      ],
+      "grammar": [
+       "擺 + 喺 + place.",
+       "Rooms: 房, 廚房, 書房, 客廳."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-24-day-06",
+     "title": "Will it rain today?",
+     "bundle": "fsi-original-24-day-06",
+     "label": "Session 6",
+     "sourceSession": 6,
+     "goals": {
+      "conversational": [
+       "Ask 'do you think it'll rain today?' and answer 'not likely'.",
+       "Say 'it's likely to be colder today than yesterday'."
+      ],
+      "grammar": [
+       "會 / 唔會 / 會唔會?",
+       "Adjective + 咗: 凍咗, 濕咗, 舊咗."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-24-day-07",
+     "title": "Take care!",
+     "bundle": "fsi-original-24-day-07",
+     "label": "Session 7",
+     "sourceSession": 7,
+     "goals": {
+      "conversational": [
+       "Warn and react.",
+       "Ask where things are, and ask for replacements."
+      ],
+      "grammar": [
+       "會; 擺喺; 快啲.",
+       "凍咗; 沖過 / 沖多; 好彩."
+      ]
+     },
+     "contentStatus": "provisional"
+    }
+   ],
+   "contentStatus": "provisional: pending tutor review of characters, Jyutping and audio"
+  }
+ ],
+ "extend": [
+  {
+   "unitId": "unit-fsi-original-16",
+   "lessons": [
+    {
+     "id": "fsi-original-16-day-02",
+     "title": "What did you buy?",
+     "bundle": "fsi-original-16-day-02",
+     "label": "Session 2",
+     "sourceSession": 2,
+     "goals": {
+      "conversational": [
+       "Say 'I went window-shopping with my wife; I bought a lighter'.",
+       "Say 'no, just the lighter'."
+      ],
+      "grammar": [
+       "The plain verb sets the scene; verb + 咗 tells what you got done: 買咗個火機.",
+       "第二啲嘢 'other things'; 淨係…啫 'only'."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-16-day-03",
+     "title": "Where did you two go?",
+     "bundle": "fsi-original-16-day-03",
+     "label": "Session 3",
+     "sourceSession": 3,
+     "goals": {
+      "conversational": [
+       "Ask 'where did you go yesterday?' with 嚟.",
+       "Ask 'have you seen that film?' and answer 'not yet'."
+      ],
+      "grammar": [
+       "去邊度嚟呀? 'where have you been?'",
+       "齣 for films; 睇過…未呀? 'have you seen…?'"
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-16-day-04",
+     "title": "If I'm free today",
+     "bundle": "fsi-original-16-day-04",
+     "label": "Session 4",
+     "sourceSession": 4,
+     "goals": {
+      "conversational": [
+       "Say 'I didn't have time yesterday, and didn't go'.",
+       "Say 'if I'm free today, I'll go today; if I'm busy, I'll go tomorrow'."
+      ],
+      "grammar": [
+       "得閒 'free'; 唔得閒 'busy'.",
+       "A, 就 B: if A, then B."
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-16-day-05",
+     "title": "Did he, or will he?",
+     "bundle": "fsi-original-16-day-05",
+     "label": "Session 5",
+     "sourceSession": 5,
+     "goals": {
+      "conversational": [
+       "Say 'he didn't eat Western food yesterday' and 'he isn't going to tomorrow'.",
+       "Ask 'did he?' and 'will he?'"
+      ],
+      "grammar": [
+       "Past: 冇 + verb; 有冇 + verb?",
+       "Non-past: 唔 + verb; verb 唔 verb?"
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-16-day-06",
+     "title": "Yes, I did!",
+     "bundle": "fsi-original-16-day-06",
+     "label": "Session 6",
+     "sourceSession": 6,
+     "goals": {
+      "conversational": [
+       "Say 'I played mahjong yesterday, I didn't see a movie'.",
+       "Answer 'you didn't buy a shirt, did you?' with 'yes, I did!'"
+      ],
+      "grammar": [
+       "…嚟: that's what I did (not what you thought).",
+       "有! + verb + 咗 喇: yes I did!"
+      ]
+     },
+     "contentStatus": "provisional"
+    },
+    {
+     "id": "fsi-original-16-day-07",
+     "title": "Yesterday and today",
+     "bundle": "fsi-original-16-day-07",
+     "label": "Session 7",
+     "sourceSession": 7,
+     "goals": {
+      "conversational": [
+       "Ask and answer about yesterday's activities.",
+       "Say who someone went with, and contradict a wrong guess."
+      ],
+      "grammar": [
+       "冇 + verb; 有冇 + verb?; verb + 咗.",
+       "…嚟; 淨係; 得閒."
+      ]
+     },
+     "contentStatus": "provisional"
+    }
+   ]
+  }
+ ]
+}

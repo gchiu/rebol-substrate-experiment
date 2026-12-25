@@ -1,0 +1,26 @@
+{
+ "char": "梘",
+ "codepoint": "U+6898",
+ "strokeData": false,
+ "strokeConvention": null,
+ "strokes": [],
+ "medians": [],
+ "strokeCount": 11,
+ "radical": "木",
+ "decomposition": null,
+ "etymology": null,
+ "jyutping": "gaan2",
+ "mandarin": "jiǎn",
+ "forms": {
+  "traditional": "梘",
+  "simplified": "梘",
+  "colloquial": "梘"
+ },
+ "mnemonic": null,
+ "sources": [
+  "Unihan metadata only",
+  "Unicode Unihan metadata"
+ ],
+ "license": "Arphic Public License (stroke graphics); Unicode License (Unihan metadata)",
+ "strokeDataReason": "No verified stroke geometry in Make Me a Hanzi / hanzi-writer-data 2.0.1."
+}

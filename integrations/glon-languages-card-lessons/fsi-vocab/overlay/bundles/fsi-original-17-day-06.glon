@@ -1,0 +1,57 @@
+lesson-title: "Last year, this month"
+lesson-objective: "Say when something happened or will happen, using last, this and next."
+cards: reduce [
+  explain "Last, this and next."
+  narrate [ "en:Last, this and next." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  introduce "舊年" "last year" "w:舊年" "w:舊年"
+  narrate [ "en:New word." "en:It means last year. Say it aloud." ]
+  recall "last year" "舊年" "last year" "w:舊年"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "今年" "this year" "w:今年" "w:今年"
+  narrate [ "en:New word." "en:It means this year. Say it aloud." ]
+  recall "this year" "今年" "this year" "w:今年"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "上個" "last; previous (week, month)" "w:上個" "w:上個"
+  narrate [ "en:New word." "en:Before week or month, it means last. Say it aloud." ]
+  recall "last; previous (week, month)" "上個" "last; previous (week, month)" "w:上個"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "佢" "琴日" "嚟" "嘅" ] "佢琴日嚟嘅。" "He came yesterday." "w:佢琴日嚟嘅。"
+  narrate [ "en:Build the sentence: He came yesterday." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "佢" "舊年" "嚟" "嘅" ] "佢舊年嚟嘅。" "He came last year." "w:佢舊年嚟嘅。"
+  narrate [ "en:Build the sentence: He came last year." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "佢" "今年" "嚟" "嘅" ] "佢今年嚟嘅。" "He came this year." "w:佢今年嚟嘅。"
+  narrate [ "en:Build the sentence: He came this year." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "佢" "上個" "月" "嚟" "嘅" ] "佢上個月嚟嘅。" "He came last month." "w:佢上個月嚟嘅。"
+  narrate [ "en:Build the sentence: He came last month." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "佢" "呢" "個" "禮拜" "嚟" "嘅" ] "佢呢個禮拜嚟嘅。" "He came this week." "w:佢呢個禮拜嚟嘅。"
+  narrate [ "en:Build the sentence: He came this week." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "佢" "幾時" "嚟" "㗎" ] "佢幾時嚟㗎？" "When did he come?" "w:佢幾時嚟㗎？"
+  narrate [ "en:Build the sentence: When did he come?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "佢" "幾時" "嚟" "呀" ] "佢幾時嚟呀？" "When is he coming?" "w:佢幾時嚟呀？"
+  narrate [ "en:Build the sentence: When is he coming?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "佢" "下個" "月" "嚟" ] "佢下個月嚟。" "He's coming next month." "w:佢下個月嚟。"
+  narrate [ "en:Build the sentence: He's coming next month." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  recall "particle: that's how it was (focus on a past time)" "嘅" "particle: that's how it was (focus on a past time)" "word-ge3"
+  narrate [ "en:From an earlier lesson. Say the Cantonese for this meaning, then reveal the answer." ]
+  explain "When the time of a past event is the point, put 嘅 at the end: 佢幾時嚟㗎? 佢舊年嚟嘅 'it was last year that he came'. For a future event there is no 嘅: 佢幾時嚟呀? 佢下個月嚟."
+  narrate [ "en:When the time of a past event is the point, end with this particle: it was last year that he came." "en:For a future event, there is no particle: he is coming next month." ]
+  build [ "佢" "打算" "下個" "禮拜" "買" ] "佢打算下個禮拜買。" "She plans to buy it next week." "w:佢打算下個禮拜買。"
+  narrate [ "en:Build the sentence: She plans to buy it next week." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "我" "舊年" "七" "月" "十" "三" "號" "去" "嘅" ] "我舊年七月十三號去嘅。" "I went on July 13th last year." "w:我舊年七月十三號去嘅。"
+  narrate [ "en:Build the sentence: I went on July 13th last year." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "Ask when he came." "佢幾時嚟㗎？" "When did he come?" "w:佢幾時嚟㗎？"
+  narrate [ "en:Ask when he came." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say he came last week." "佢上個禮拜嚟嘅。" "He came last week." "w:佢上個禮拜嚟嘅。"
+  narrate [ "en:Say he came last week." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask when she is coming." "佢幾時嚟呀？" "When is she coming?" "w:佢幾時嚟呀？"
+  narrate [ "en:Ask when she is coming." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say she's coming in September next year." "佢出年九月嚟。" "She's coming in September next year." "w:佢出年九月嚟。"
+  narrate [ "en:Say she's coming in September next year." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say he went back to America last month." "佢上個月返咗美國。" "He went back to America last month." "w:佢上個月返咗美國。"
+  narrate [ "en:Say he went back to America last month." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "今年" "w:今年"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

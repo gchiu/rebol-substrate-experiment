@@ -1,0 +1,61 @@
+lesson-title: "Monday to Sunday"
+lesson-objective: "Say the days of the week and ask what day it is."
+cards: reduce [
+  explain "The days of the week are numbered from Monday."
+  narrate [ "en:The days of the week are numbered from Monday." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  build [ "禮拜" "一" ] "禮拜一" "Monday" "word-lai5-baai3-jat1"
+  narrate [ "en:Build the sentence: Monday." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "禮拜" "二" ] "禮拜二" "Tuesday" "w:禮拜二"
+  narrate [ "en:Build the sentence: Tuesday." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "禮拜" "三" ] "禮拜三" "Wednesday" "w:禮拜三"
+  narrate [ "en:Build the sentence: Wednesday." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "禮拜" "四" ] "禮拜四" "Thursday" "w:禮拜四"
+  narrate [ "en:Build the sentence: Thursday." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "禮拜" "五" ] "禮拜五" "Friday" "word-lai5-baai3-ng5"
+  narrate [ "en:Build the sentence: Friday." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "禮拜" "六" ] "禮拜六" "Saturday" "w:禮拜六"
+  narrate [ "en:Build the sentence: Saturday." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "日" "day; (after week) Sunday" "w:日" "word-jat6"
+  narrate [ "en:New word." "yue:日" "en:It means a day. After week, it means Sunday. Say it aloud." ]
+  recall "day; (after week) Sunday" "日" "day; (after week) Sunday" "word-jat6"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "禮拜" "日" ] "禮拜日" "Sunday" "w:禮拜日"
+  narrate [ "en:Build the sentence: Sunday." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "幾" "which? how many? (in dates)" "w:cm-82" "word-cm-82"
+  narrate [ "en:New word." "yue:幾" "en:In a date it means which. Say it aloud." ]
+  recall "which? how many? (in dates)" "幾" "which? how many? (in dates)" "word-cm-82"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "聽日" "禮拜" "幾" "呀" ] "聽日禮拜幾呀？" "What day of the week is tomorrow?" "w:聽日禮拜幾呀？"
+  narrate [ "en:Build the sentence: What day of the week is tomorrow?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "今日" "禮拜" "四" "聽日" "禮拜" "五" ] "今日禮拜四。聽日禮拜五。" "Today is Thursday. Tomorrow is Friday." "w:今日禮拜四。聽日禮拜五。"
+  narrate [ "en:Build the sentence: Today is Thursday. Tomorrow is Friday." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "我" "禮拜" "一" "去" "睇戲" ] "我禮拜一去睇戲。" "I'm going to a movie on Monday." "w:我禮拜一去睇戲。"
+  narrate [ "en:Build the sentence: I'm going to a movie on Monday." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "至" "until; to (a time)" "w:至" "word-zi3"
+  narrate [ "en:New word." "yue:至" "en:Between two times it means until. Say it aloud." ]
+  recall "until; to (a time)" "至" "until; to (a time)" "word-zi3"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "禮拜" "四" "至" "禮拜" "六" ] "禮拜四至禮拜六" "Thursday to Saturday" "w:禮拜四至禮拜六"
+  narrate [ "en:Build the sentence: Thursday to Saturday." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "聽日" "禮拜" ] "聽日禮拜。" "Tomorrow is Sunday." "w:聽日禮拜。"
+  narrate [ "en:Build the sentence: Tomorrow is Sunday." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "星期" "week (another word for 禮拜)" "w:星期" "w:星期"
+  narrate [ "en:New word." "en:It means a week, like the word you learned before. Say it aloud." ]
+  recall "week (another word for 禮拜)" "星期" "week (another word for 禮拜)" "w:星期"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  explain "禮拜 alone often means Sunday as well as 'week': 聽日禮拜 'tomorrow is Sunday'. 星期 'week' can replace 禮拜 everywhere except in meaning Sunday: 星期四 'Thursday'."
+  narrate [ "en:Week, on its own, often means Sunday too." "en:The other word for week works the same way, but it never means Sunday." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "Today is Tuesday. Ask what day tomorrow is." "聽日禮拜幾呀？" "What day of the week is tomorrow?" "w:聽日禮拜幾呀？"
+  narrate [ "en:Today is Tuesday. Ask what day tomorrow is." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say tomorrow is Wednesday." "聽日禮拜三。" "Tomorrow is Wednesday." "w:聽日禮拜三。"
+  narrate [ "en:Say tomorrow is Wednesday." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say you're going to a movie on Saturday." "我禮拜六去睇戲。" "I'm going to a movie on Saturday." "w:我禮拜六去睇戲。"
+  narrate [ "en:Say you're going to a movie on Saturday." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say he works from Thursday until Saturday." "佢禮拜四至禮拜六要返工。" "He has to go to work from Thursday until Saturday." "w:佢禮拜四至禮拜六要返工。"
+  narrate [ "en:Say he works from Thursday until Saturday." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "日" "w:日"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

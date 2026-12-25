@@ -1,0 +1,73 @@
+lesson-title: "My family"
+lesson-objective: "Name family members and say who is or isn't at home."
+cards: reduce [
+  explain "Family words."
+  narrate [ "en:Family words." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  introduce "仔" "son" "w:仔" "w:仔"
+  narrate [ "en:New word." "en:It means son. Say it aloud." ]
+  recall "son" "仔" "son" "w:仔"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "仔女" "children (sons and daughters)" "w:仔女" "w:仔女"
+  narrate [ "en:New word." "en:It means children: sons and daughters. Say it aloud." ]
+  recall "children (sons and daughters)" "仔女" "children (sons and daughters)" "w:仔女"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "先生" "husband (also Mr; teacher)" "w:cm-120" "word-cm-120"
+  narrate [ "en:New word." "yue:先生" "en:Here it means husband. Say it aloud." ]
+  recall "husband (also Mr; teacher)" "先生" "husband (also Mr; teacher)" "word-cm-120"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "太太" "wife; married woman" "w:cm-119" "word-cm-119"
+  narrate [ "en:New word." "yue:太太" "en:Here it means wife. Say it aloud." ]
+  recall "wife; married woman" "太太" "wife; married woman" "word-cm-119"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "爸爸" "father" "w:爸爸" "word-baa4-baa1"
+  narrate [ "en:New word." "yue:爸爸" "en:It means father. Say it aloud." ]
+  recall "father" "爸爸" "father" "word-baa4-baa1"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "女朋友" "girlfriend" "w:女朋友" "word-neoi5-pang4-jau5"
+  narrate [ "en:New word." "yue:女朋友" "en:It means girlfriend. Say it aloud." ]
+  recall "girlfriend" "女朋友" "girlfriend" "word-neoi5-pang4-jau5"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "男朋友" "boyfriend" "w:男朋友" "w:男朋友"
+  narrate [ "en:New word." "en:It means boyfriend. Say it aloud." ]
+  recall "boyfriend" "男朋友" "boyfriend" "w:男朋友"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "家姐" "elder sister" "w:家姐" "w:家姐"
+  narrate [ "en:New word." "en:It means elder sister. Say it aloud." ]
+  recall "elder sister" "家姐" "elder sister" "w:家姐"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "細佬" "younger brother" "w:細佬" "word-sai3-lou2"
+  narrate [ "en:New word." "yue:細佬" "en:It means younger brother. Say it aloud." ]
+  recall "younger brother" "細佬" "younger brother" "word-sai3-lou2"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  explain "Some family words take the owner directly: 我媽媽, 我爸爸, 我先生, 我太太. Others need a measure word: 我個仔 'my son', 我個女 'my daughter', 我啲仔女 'my children'. Brothers and sisters can go either way."
+  narrate [ "en:Some family words take the owner directly: my mother, my father, my husband, my wife." "en:Others need a measure word: my son, my daughter, my children." ]
+  build [ "我" "個" "仔" "而家" "去" "九龍" ] "我個仔而家去九龍。" "My son is going to Kowloon now." "w:我個仔而家去九龍。"
+  narrate [ "en:Build the sentence: My son is going to Kowloon now." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "我" "先生" "唔" "喺" "屋企" ] "我先生唔喺屋企。" "My husband is not at home." "w:我先生唔喺屋企。"
+  narrate [ "en:Build the sentence: My husband is not at home." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "我" "爸爸" "唔" "喺" "屋企" ] "我爸爸唔喺屋企。" "My father is not at home." "w:我爸爸唔喺屋企。"
+  narrate [ "en:Build the sentence: My father is not at home." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "我" "啲" "仔女" "唔" "喺" "屋企" ] "我啲仔女唔喺屋企。" "My children are not at home." "w:我啲仔女唔喺屋企。"
+  narrate [ "en:Build the sentence: My children are not at home." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "度" "place (after a person: at someone's place)" "w:度" "word-dou6"
+  narrate [ "en:New word." "yue:度" "en:After a person, it means their place: at someone's house. Say it aloud." ]
+  recall "place (after a person: at someone's place)" "度" "place (after a person: at someone's place)" "word-dou6"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "我" "先生" "帶" "啲" "仔女" "去" "黃" "太太" "度" ] "我先生帶啲仔女去黃太太度。" "My husband is taking the children to Mrs Wong's." "w:我先生帶啲仔女去黃太太度。"
+  narrate [ "en:Build the sentence: My husband is taking the children to Mrs Wong's." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "佢" "個" "女朋友" "唔" "喺" "屋企" ] "佢個女朋友唔喺屋企。" "His girlfriend is not at home." "w:佢個女朋友唔喺屋企。"
+  narrate [ "en:Build the sentence: His girlfriend is not at home." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "Say your wife is not at home." "我太太唔喺屋企。" "My wife is not at home." "w:我太太唔喺屋企。"
+  narrate [ "en:Say your wife is not at home." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say your daughter is at school." "我個女喺學校。" "My daughter is at school." "w:我個女喺學校。"
+  narrate [ "en:Say your daughter is at school." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say your elder sister lives in Kowloon." "我家姐喺九龍住。" "My elder sister lives in Kowloon." "w:我家姐喺九龍住。"
+  narrate [ "en:Say your elder sister lives in Kowloon." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say your younger brother is going to England." "我細佬去英國。" "My younger brother is going to England." "w:我細佬去英國。"
+  narrate [ "en:Say your younger brother is going to England." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "仔" "w:仔"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

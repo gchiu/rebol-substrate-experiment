@@ -1,0 +1,41 @@
+lesson-title: "I'll lend you some"
+lesson-objective: "Offer to lend money, ask how much is needed, and say how much is enough."
+cards: reduce [
+  explain "They get out of the taxi."
+  narrate [ "en:They get out of the taxi." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  introduce "用" "use; spend (money)" "w:用" "w:用"
+  narrate [ "en:New word." "en:It means use, or spend money. Say it aloud." ]
+  recall "use; spend (money)" "用" "use; spend (money)" "w:用"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "你" "要" "錢" "用" ] "你要錢用。" "You'll need some money to use." "w:你要錢用。"
+  narrate [ "en:Build the sentence: You'll need some money to use." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "借住" "lend (or borrow) for a while" "w:借住" "w:借住"
+  narrate [ "en:New word." "en:It means lend, for a while. Say it aloud." ]
+  recall "lend (or borrow) for a while" "借住" "lend (or borrow) for a while" "w:借住"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "我" "呢度" "借住" "畀" "你" "先" "啦" ] "我呢度借住畀你先啦。" "I'll lend you some of what I have here." "w:我呢度借住畀你先啦。"
+  narrate [ "en:Build the sentence: I'll lend you some of what I have here." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  recall "how much? how many?" "幾多" "how much? how many?" "word-gei2-do1"
+  narrate [ "en:From an earlier lesson. Say the Cantonese for this meaning, then reveal the answer." ]
+  build [ "要" "幾多" "呀" ] "要幾多呀？" "How much do you need?" "w:要幾多呀？"
+  narrate [ "en:Build the sentence: How much do you need?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "十" "蚊" "夠" "嘞" ] "十蚊夠嘞。" "Ten dollars will be enough." "w:十蚊夠嘞。"
+  narrate [ "en:Build the sentence: Ten dollars will be enough." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "先 'first' goes at the end, and implies something else will follow: 借住畀你先 'I'll lend you some first (so you can get through the day)'. 等一陣先 'wait a moment first'."
+  narrate [ "en:First goes at the end, and means something else will follow: I'll lend you some for now." ]
+  build [ "等" "一陣" "先" "啦" ] "等一陣先啦。" "Wait a minute first." "w:等一陣先啦。"
+  narrate [ "en:Build the sentence: Wait a minute first." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "As the brother, say she will need some money, and you'll lend her some." "你要錢用。我呢度借住畀你先啦。" "You'll need some money. I'll lend you some." "w:你要錢用。我呢度借住畀你先啦。"
+  narrate [ "en:As the brother, say she will need some money, and you'll lend her some." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask how much she needs." "要幾多呀？" "How much do you need?" "w:要幾多呀？"
+  narrate [ "en:Ask how much she needs." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the sister, say ten dollars will be enough." "十蚊夠嘞。" "Ten dollars will be enough." "w:十蚊夠嘞。"
+  narrate [ "en:As the sister, say ten dollars will be enough." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "用" "w:用"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+  character "借住" "w:借住"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

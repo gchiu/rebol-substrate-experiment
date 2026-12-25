@@ -1,0 +1,51 @@
+lesson-title: "Shrimp or fish?"
+lesson-objective: "Offer a choice, say either one is fine, and gently say which you prefer."
+cards: reduce [
+  explain "Shrimp or fish?"
+  narrate [ "en:Shrimp or fish?" ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  introduce "蝦" "shrimp; prawn" "w:蝦" "w:蝦"
+  narrate [ "en:New word." "en:It means shrimp, or prawn. Say it aloud." ]
+  recall "shrimp; prawn" "蝦" "shrimp; prawn" "w:蝦"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "定係" "or? (in a question: A or B?)" "w:定係" "word-ding6-hai6"
+  narrate [ "en:New word." "yue:定係" "en:In a question it means or: this, or that? Say it aloud." ]
+  recall "or? (in a question: A or B?)" "定係" "or? (in a question: A or B?)" "word-ding6-hai6"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  recall "particle: and…? (softens a question)" "呢" "particle: and…? (softens a question)" "w:呢:ne1"
+  narrate [ "en:From an earlier lesson. Say the Cantonese for this meaning, then reveal the answer." ]
+  build [ "你" "鍾意" "食" "蝦" "定係" "食" "魚" "呢" ] "你鍾意食蝦定係食魚呢？" "Do you prefer shrimp, or fish?" "w:你鍾意食蝦定係食魚呢？"
+  narrate [ "en:Build the sentence: Do you prefer shrimp, or fish?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  recall "as you like; either one" "隨便" "as you like; either one" "w:隨便"
+  narrate [ "en:From an earlier lesson. Say the Cantonese for this meaning, then reveal the answer." ]
+  build [ "隨便" "啦" ] "隨便啦。" "As you wish: either one." "w:隨便啦。"
+  narrate [ "en:Build the sentence: As you wish: either one." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "不過" "but; however" "w:不過" "word-bat1-gwo3"
+  narrate [ "en:New word." "yue:不過" "en:It means but, or however. Say it aloud." ]
+  recall "but; however" "不過" "but; however" "word-bat1-gwo3"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "都係" "really; after all (softens a statement)" "w:都係" "w:都係"
+  narrate [ "en:New word." "en:It softens what you say: really, after all. Say it aloud." ]
+  recall "really; after all (softens a statement)" "都係" "really; after all (softens a statement)" "w:都係"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "不過" "我" "都係" "鍾意" "食" "蝦" ] "不過我都係鍾意食蝦。" "Although I really like shrimp." "w:不過我都係鍾意食蝦。"
+  narrate [ "en:Build the sentence: Although I really like shrimp." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "A 定係 B 呢? asks which one: 你飲茶定係飲咖啡呢? 'tea or coffee?' It can't be answered 'no thanks'. 都係 is said lightly, to soften a preference: 'though I'd rather have shrimp'."
+  narrate [ "en:A or B asks which one. It cannot be answered: no thanks." "en:This word, said lightly, softens a preference." ]
+  build [ "你" "飲" "茶" "定係" "飲" "咖啡" "呢" ] "你飲茶定係飲咖啡呢？" "Would you like tea, or coffee?" "w:你飲茶定係飲咖啡呢？"
+  narrate [ "en:Build the sentence: Would you like tea, or coffee?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "魚" "同" "蝦" "都" "好" "好食" "不過" "我" "都係" "鍾意" "食" "蝦" ] "魚同蝦都好好食，不過我都係鍾意食蝦。" "Fish and shrimp are both good, but I really prefer shrimp." "w:魚同蝦都好好食，不過我都係鍾意食蝦。"
+  narrate [ "en:Build the sentence: Fish and shrimp are both good, but I really prefer shrimp." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "As the local, ask if he prefers shrimp or fish." "你鍾意食蝦定係食魚呢？" "Do you prefer shrimp, or fish?" "w:你鍾意食蝦定係食魚呢？"
+  narrate [ "en:As the local, ask if he prefers shrimp or fish." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the foreigner, say either one: but you really like shrimp." "隨便啦。不過我都係鍾意食蝦。" "Either one. Although I really like shrimp." "w:隨便啦。不過我都係鍾意食蝦。"
+  narrate [ "en:As the foreigner, say either one: but you really like shrimp." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask if she wants to go to Central or Kowloon." "你去中環定係去九龍呢？" "Are you going to Central or to Kowloon?" "w:你去中環定係去九龍呢？"
+  narrate [ "en:Ask if she wants to go to Central or Kowloon." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask if he wants beef or pork." "你愛牛肉定係愛豬肉呢？" "Do you want beef, or pork?" "w:你愛牛肉定係愛豬肉呢？"
+  narrate [ "en:Ask if he wants beef or pork." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "蝦" "w:蝦"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

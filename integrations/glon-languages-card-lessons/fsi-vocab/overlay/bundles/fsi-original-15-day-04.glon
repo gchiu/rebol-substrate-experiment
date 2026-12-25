@@ -1,0 +1,69 @@
+lesson-title: "Upstairs and downstairs"
+lesson-objective: "Say where someone is waiting, and say you are going up or down a floor."
+cards: reduce [
+  explain "Up and down, inside and outside."
+  narrate [ "en:Up and down, inside and outside." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  introduce "地下" "ground floor" "w:地下" "w:地下"
+  narrate [ "en:New word." "en:It means the ground floor. Say it aloud." ]
+  recall "ground floor" "地下" "ground floor" "w:地下"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "樓上" "upstairs" "w:樓上" "w:樓上"
+  narrate [ "en:New word." "en:It means upstairs. Say it aloud." ]
+  recall "upstairs" "樓上" "upstairs" "w:樓上"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "樓下" "downstairs" "w:樓下" "w:樓下"
+  narrate [ "en:New word." "en:It means downstairs. Say it aloud." ]
+  recall "downstairs" "樓下" "downstairs" "w:樓下"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "上便" "above; on top; upstairs" "w:上便" "w:上便"
+  narrate [ "en:New word." "en:It means above, or on top. Say it aloud." ]
+  recall "above; on top; upstairs" "上便" "above; on top; upstairs" "w:上便"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "下便" "below; under; downstairs" "w:下便" "w:下便"
+  narrate [ "en:New word." "en:It means below, or under. Say it aloud." ]
+  recall "below; under; downstairs" "下便" "below; under; downstairs" "w:下便"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "出便" "outside" "w:出便" "w:出便"
+  narrate [ "en:New word." "en:It means outside. Say it aloud." ]
+  recall "outside" "出便" "outside" "w:出便"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "佢" "喺" "樓上" "等" "你" ] "佢喺樓上等你。" "He's waiting for you upstairs." "w:佢喺樓上等你。"
+  narrate [ "en:Build the sentence: He's waiting for you upstairs." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "佢" "喺" "地下" "等" "你" ] "佢喺地下等你。" "He's waiting for you on the ground floor." "w:佢喺地下等你。"
+  narrate [ "en:Build the sentence: He's waiting for you on the ground floor." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "佢" "喺" "出便" "等" "你" ] "佢喺出便等你。" "He's waiting for you outside." "w:佢喺出便等你。"
+  narrate [ "en:Build the sentence: He's waiting for you outside." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "佢" "喺" "入便" "等" "你" ] "佢喺入便等你。" "He's waiting for you inside." "w:佢喺入便等你。"
+  narrate [ "en:Build the sentence: He's waiting for you inside." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "我" "喺" "二" "樓" "而家" "上" "三" "樓" ] "我喺二樓，而家上三樓。" "I'm on the second floor; now I'm going up to the third." "w:我喺二樓，而家上三樓。"
+  narrate [ "en:Build the sentence: I'm on the second floor; now I'm going up to the third." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "我" "喺" "三" "樓" "而家" "落" "二" "樓" ] "我喺三樓，而家落二樓。" "I'm on the third floor; now I'm going down to the second." "w:我喺三樓，而家落二樓。"
+  narrate [ "en:Build the sentence: I'm on the third floor; now I'm going down to the second." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "我" "由" "地下" "行" "上" "二" "樓" ] "我由地下行上二樓。" "I walked from the ground floor up to the second floor." "w:我由地下行上二樓。"
+  narrate [ "en:Build the sentence: I walked from the ground floor up to the second floor." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "上去" "go up (there)" "w:上去" "w:上去"
+  narrate [ "en:New word." "en:It means go up there. Say it aloud." ]
+  recall "go up (there)" "上去" "go up (there)" "w:上去"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "我" "都" "上去" ] "我都上去。" "I'm going up too." "w:我都上去。"
+  narrate [ "en:Build the sentence: I'm going up too." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "上 'go up', 落 'go down', 出 'go out', 入 'go in' are verbs: they take a place, or 嚟 (towards me) or 去 (away). 樓下 'downstairs' depends on where you are; 地下 is always the ground floor."
+  narrate [ "en:Up, down, out and in are verbs. They take a place, or come or go after them." "en:Downstairs depends on where you are. The ground floor is always the ground floor." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "Ask the clerk which floor to go up to for shoes." "買鞋上幾樓呀？" "What floor do I go up to for shoes?" "w:買鞋上幾樓呀？"
+  narrate [ "en:Ask the clerk which floor to go up to for shoes." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say: go up to the fourth floor." "上四樓啦。" "Go up to the fourth floor." "w:上四樓啦。"
+  narrate [ "en:Say: go up to the fourth floor." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask which floor umbrellas are on." "買遮喺幾樓呀？" "What floor are umbrellas on?" "w:買遮喺幾樓呀？"
+  narrate [ "en:Ask which floor umbrellas are on." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say: on the ground floor." "喺地下。" "On the ground floor." "w:喺地下。"
+  narrate [ "en:Say: on the ground floor." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say your father is waiting for him upstairs." "你爸爸喺樓上等你。" "Your father is waiting for you upstairs." "w:你爸爸喺樓上等你。"
+  narrate [ "en:Say your father is waiting for him upstairs." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "樓上" "w:樓上"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+  character "地下" "w:地下"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

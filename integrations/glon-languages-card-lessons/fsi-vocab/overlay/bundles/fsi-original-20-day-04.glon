@@ -1,0 +1,45 @@
+lesson-title: "How many flights a week?"
+lesson-objective: "Ask how many flights there are and when one leaves, and say you'd have to ask."
+cards: reduce [
+  explain "Flights to America."
+  narrate [ "en:Flights to America." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  introduce "每" "every; each" "w:每" "w:每"
+  narrate [ "en:New word." "en:It means every. Say it aloud." ]
+  recall "every; each" "每" "every; each" "w:每"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "班" "measure word for a flight or sailing (a trip)" "w:班" "w:班"
+  narrate [ "en:New word." "en:It is the measure word for a flight or a sailing. Say it aloud." ]
+  recall "measure word for a flight or sailing (a trip)" "班" "measure word for a flight or sailing (a trip)" "w:班"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "每" "個" "禮拜" "有" "幾" "多" "班" "飛機" "去" "美國" "呀" ] "每個禮拜有幾多班飛機去美國呀？" "How many flights each week are there going to America?" "w:每個禮拜有幾多班飛機去美國呀？"
+  narrate [ "en:Build the sentence: How many flights each week are there going to America?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "一" "日" "有" "三" "四" "班" "喇" ] "一日有三四班喇。" "There are three or four flights a day." "w:一日有三四班喇。"
+  narrate [ "en:Build the sentence: There are three or four flights a day." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "開" "leave; set off (of vehicles)" "w:開" "word-hoi1"
+  narrate [ "en:New word." "yue:開" "en:Of planes and trains, it means leave. Say it aloud." ]
+  recall "leave; set off (of vehicles)" "開" "leave; set off (of vehicles)" "word-hoi1"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "張" "先生" "搭" "嗰" "班" "幾時" "開" "呀" ] "張先生搭嗰班幾時開呀？" "The flight Mr Cheung is taking: when does it leave?" "w:張先生搭嗰班幾時開呀？"
+  narrate [ "en:Build the sentence: The flight Mr Cheung is taking: when does it leave?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "我" "唔知" "㗎" "要" "問" "吓" "佢" "先至" "知" "喇" ] "我唔知㗎。要問吓佢先至知喇。" "I don't know. You'll have to ask him to find out." "w:我唔知㗎。要問吓佢先至知喇。"
+  narrate [ "en:Build the sentence: I don't know. You'll have to ask him to find out." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "嗰" "架" "飛機" "坐" "得" "幾" "多" "人" "呀" ] "嗰架飛機坐得幾多人呀？" "How many people does that plane seat?" "w:嗰架飛機坐得幾多人呀？"
+  narrate [ "en:Build the sentence: How many people does that plane seat?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "嗰" "班" "飛機" "幾" "點" "鐘" "開" "呀" ] "嗰班飛機幾點鐘開呀？" "When does that flight leave?" "w:嗰班飛機幾點鐘開呀？"
+  narrate [ "en:Build the sentence: When does that flight leave?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "The aircraft takes 架; the flight, the trip, takes 班: 嗰架飛機 'that plane', 嗰班飛機 'that flight'. 要問吓佢先至知 'you'll only know when you ask him'."
+  narrate [ "en:The plane itself takes one measure word. The flight, the trip, takes another." "en:You will only know once you ask him." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "As Mr Ma, ask how many flights a week there are to America." "每個禮拜有幾多班飛機去美國呀？" "How many flights each week are there going to America?" "w:每個禮拜有幾多班飛機去美國呀？"
+  narrate [ "en:As Mr Ma, ask how many flights a week there are to America." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As Miss Lee, say three or four a day." "一日有三四班喇。" "There are three or four flights a day." "w:一日有三四班喇。"
+  narrate [ "en:As Miss Lee, say three or four a day." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As Mr Ma, ask when Mr Cheung's flight leaves." "張先生搭嗰班幾時開呀？" "When does Mr Cheung's flight leave?" "w:張先生搭嗰班幾時開呀？"
+  narrate [ "en:As Mr Ma, ask when Mr Cheung's flight leaves." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As Miss Lee, say you don't know: he'll have to ask him." "我唔知㗎。要問吓佢先至知喇。" "I don't know. You'll have to ask him to find out." "w:我唔知㗎。要問吓佢先至知喇。"
+  narrate [ "en:As Miss Lee, say you don't know: he'll have to ask him." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "每" "w:每"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

@@ -1,0 +1,73 @@
+lesson-title: "Do you think it fits?"
+lesson-objective: "Ask someone's opinion with 你話…?, and describe fit, width and taste."
+cards: reduce [
+  explain "Opinions: does it fit, is it pretty, is it tasty?"
+  narrate [ "en:Opinions: does it fit, is it pretty, is it tasty?" ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  introduce "話" "say; think (in a question: do you think…?)" "w:話" "word-waa6"
+  narrate [ "en:New word." "yue:話" "en:It means say. In a question: do you think? Say it aloud." ]
+  recall "say; think (in a question: do you think…?)" "話" "say; think (in a question: do you think…?)" "word-waa6"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "你" "話" "靚" "唔" "靚" "呀" ] "你話靚唔靚呀？" "Do you think it's pretty?" "w:你話靚唔靚呀？"
+  narrate [ "en:Build the sentence: Do you think it's pretty?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "啱" "right; correct; first syllable of 'fits well'" "w:啱" "word-ngaam1"
+  narrate [ "en:New word." "yue:啱" "en:It means right, or correct. It is also the first half of fits well. Say it aloud." ]
+  recall "right; correct; first syllable of 'fits well'" "啱" "right; correct; first syllable of 'fits well'" "word-ngaam1"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "啱着" "fits well (clothes)" "w:啱着" "w:啱着"
+  narrate [ "en:New word." "en:It means it fits well. Say it aloud." ]
+  recall "fits well (clothes)" "啱着" "fits well (clothes)" "w:啱着"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "呢" "件" "冷衫" "好" "啱着" ] "呢件冷衫好啱着。" "This sweater fits very well." "w:呢件冷衫好啱着。"
+  narrate [ "en:Build the sentence: This sweater fits very well." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "闊" "wide" "w:闊" "w:闊"
+  narrate [ "en:New word." "en:It means wide. Say it aloud." ]
+  recall "wide" "闊" "wide" "w:闊"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "窄" "narrow" "w:窄" "w:窄"
+  narrate [ "en:New word." "en:It means narrow. Say it aloud." ]
+  recall "narrow" "窄" "narrow" "w:窄"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "呢" "件" "冷衫" "好" "窄" ] "呢件冷衫好窄。" "This sweater is very narrow." "w:呢件冷衫好窄。"
+  narrate [ "en:Build the sentence: This sweater is very narrow." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "好食" "tasty (to eat)" "w:好食" "word-hou2-sik6"
+  narrate [ "en:New word." "yue:好食" "en:It means tasty, for food. Say it aloud." ]
+  recall "tasty (to eat)" "好食" "tasty (to eat)" "word-hou2-sik6"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "好飲" "tasty (to drink)" "w:好飲" "w:好飲"
+  narrate [ "en:New word." "en:It means tasty, for drinks. Say it aloud." ]
+  recall "tasty (to drink)" "好飲" "tasty (to drink)" "w:好飲"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "啲" "啤酒" "好" "好飲" ] "啲啤酒好好飲。" "The beer is very good." "w:啲啤酒好好飲。"
+  narrate [ "en:Build the sentence: The beer is very good." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "你" "話" "好" "唔" "好食" "呀" ] "你話好唔好食呀？" "Do you think it's tasty?" "w:你話好唔好食呀？"
+  narrate [ "en:Build the sentence: Do you think it's tasty?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "長衫" "cheongsam" "w:長衫" "w:長衫"
+  narrate [ "en:New word." "en:It means a cheongsam: a long Chinese dress with a high collar. Say it aloud." ]
+  recall "cheongsam" "長衫" "cheongsam" "w:長衫"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "短褲" "shorts" "w:短褲" "w:短褲"
+  narrate [ "en:New word." "en:It means shorts. Say it aloud." ]
+  recall "shorts" "短褲" "shorts" "w:短褲"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "佢" "唔" "鍾意" "着" "短褲" ] "佢唔鍾意着短褲。" "She doesn't like to wear shorts." "w:佢唔鍾意着短褲。"
+  narrate [ "en:Build the sentence: She doesn't like to wear shorts." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "佢" "唔" "鍾意" "着" "長衫" ] "佢唔鍾意着長衫。" "She doesn't like to wear cheongsams." "w:佢唔鍾意着長衫。"
+  narrate [ "en:Build the sentence: She doesn't like to wear cheongsams." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "佢" "件" "雨褸" "靚" "唔" "靚" "呀" ] "佢件雨褸靚唔靚呀？" "Is her raincoat pretty?" "w:佢件雨褸靚唔靚呀？"
+  narrate [ "en:Build the sentence: Is her raincoat pretty?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "你話…? 'you say…?' asks for an opinion: 你話靚唔靚呀? 'do you think it's pretty?' 好 + verb makes a 'good to…' adjective: 好食 'good to eat', 好飲 'good to drink'."
+  narrate [ "en:You say, with a choice question, asks for an opinion: do you think it is pretty?" "en:Good, plus eat or drink, means tasty." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "Ask a friend if she thinks it is expensive." "你話貴唔貴呀？" "Do you think it's expensive?" "w:你話貴唔貴呀？"
+  narrate [ "en:Ask a friend if she thinks it is expensive." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask if she thinks it fits." "你話啱唔啱着呀？" "Do you think it fits?" "w:你話啱唔啱着呀？"
+  narrate [ "en:Ask if she thinks it fits." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say this orange is both expensive and not tasty." "呢個橙又貴又唔好食。" "This orange is both expensive and not tasty." "w:呢個橙又貴又唔好食。"
+  narrate [ "en:Say this orange is both expensive and not tasty." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say this skirt is both wide and big." "呢條裙又闊又大。" "This skirt is both wide and big." "w:呢條裙又闊又大。"
+  narrate [ "en:Say this skirt is both wide and big." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "話" "w:話"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

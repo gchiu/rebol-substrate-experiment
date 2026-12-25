@@ -1,0 +1,57 @@
+lesson-title: "Is it the same as here?"
+lesson-objective: "Compare two places' weather, and give your own preference with a reason."
+cards: reduce [
+  explain "What is Taiwan's weather like?"
+  narrate [ "en:What is Taiwan's weather like?" ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  recall "the same" "一樣" "the same" "word-jat1-joeng6"
+  narrate [ "en:From an earlier lesson. Say the Cantonese for this meaning, then reveal the answer." ]
+  introduce "天氣" "weather" "w:cm-84" "word-cm-84"
+  narrate [ "en:New word." "yue:天氣" "en:It means the weather. Say it aloud." ]
+  recall "weather" "天氣" "weather" "word-cm-84"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "台灣" "嘅" "天氣" "係" "唔" "係" "同" "呢度" "一樣" "㗎" ] "台灣嘅天氣係唔係同呢度一樣㗎？" "Is the weather in Taiwan the same as here?" "w:台灣嘅天氣係唔係同呢度一樣㗎？"
+  narrate [ "en:Build the sentence: Is the weather in Taiwan the same as here?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "台灣" "嘅" "冷天" "重" "凍" "啲" "添" ] "台灣嘅冷天重凍啲添。" "Taiwan's winter is even colder." "w:台灣嘅冷天重凍啲添。"
+  narrate [ "en:Build the sentence: Taiwan's winter is even colder." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "噉" "熱天" "點" "呀" ] "噉，熱天點呀？" "What's the summer like?" "w:噉，熱天點呀？"
+  narrate [ "en:Build the sentence: What's the summer like?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "差唔多" "about the same; almost" "w:差唔多" "word-caa1-m4-do1"
+  narrate [ "en:New word." "yue:差唔多" "en:It means about the same. Say it aloud." ]
+  recall "about the same; almost" "差唔多" "about the same; almost" "word-caa1-m4-do1"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "濕" "damp; wet" "w:濕" "w:濕"
+  narrate [ "en:New word." "en:It means damp. Say it aloud." ]
+  recall "damp; wet" "濕" "damp; wet" "w:濕"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "同" "呢度" "差唔多" "但係" "冇" "呢度" "咁" "濕" ] "同呢度差唔多，但係冇呢度咁濕。" "About the same as here, but not as damp as here." "w:同呢度差唔多，但係冇呢度咁濕。"
+  narrate [ "en:Build the sentence: About the same as here, but not as damp as here." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "比" "compared with; than" "w:比" "w:比"
+  narrate [ "en:New word." "en:It means compared with. Say it aloud." ]
+  recall "compared with; than" "比" "compared with; than" "w:比"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "噉" "我" "話" "香港" "天氣" "比" "台灣" "好" ] "噉，我話香港天氣比台灣好。" "In that case, I say Hong Kong's weather is better than Taiwan's." "w:噉，我話香港天氣比台灣好。"
+  narrate [ "en:Build the sentence: In that case, I say Hong Kong's weather is better than Taiwan's." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "因為" "我" "唔" "怕" "濕" "至" "怕" "凍" ] "因為我唔怕濕，至怕凍。" "Because I don't mind the damp, but I can't stand the cold." "w:因為我唔怕濕，至怕凍。"
+  narrate [ "en:Build the sentence: Because I don't mind the damp, but I can't stand the cold." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "我" "就" "話" "台灣" "天氣" "比" "香港" "好" "嘞" ] "我就話台灣天氣比香港好嘞。" "Well, I say Taiwan's weather is better than Hong Kong's." "w:我就話台灣天氣比香港好嘞。"
+  narrate [ "en:Build the sentence: Well, I say Taiwan's weather is better than Hong Kong's." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "因為" "我" "唔" "怕" "凍" "至" "怕" "濕" ] "因為我唔怕凍，至怕濕！" "Because I'm not bothered by cold, but I can't stand damp!" "w:因為我唔怕凍，至怕濕！"
+  narrate [ "en:Build the sentence: Because I'm not bothered by cold, but I can't stand damp!" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "A 同 B 一樣 'A is the same as B'; 差唔多 'about the same'. A 冇 B 咁 + adjective 'A is not as … as B'. A 比 B + adjective 'A is more … than B'. 重 + adjective + 啲 添 'even more'."
+  narrate [ "en:A with B the same, means A is the same as B." "en:A not have B so damp, means A is not as damp as B." "en:A compared with B, better, means A is better than B." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "As the Hong Kong native, ask if Taiwan's weather is the same as here." "台灣嘅天氣係唔係同呢度一樣㗎？" "Is the weather in Taiwan the same as here?" "w:台灣嘅天氣係唔係同呢度一樣㗎？"
+  narrate [ "en:As the Hong Kong native, ask if Taiwan's weather is the same as here." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the Taiwanese, say Taiwan's winter is even colder." "台灣嘅冷天重凍啲添。" "Taiwan's winter is even colder." "w:台灣嘅冷天重凍啲添。"
+  narrate [ "en:As the Taiwanese, say Taiwan's winter is even colder." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the Hong Kong native, ask what summer is like." "噉，熱天點呀？" "What's the summer like?" "w:噉，熱天點呀？"
+  narrate [ "en:As the Hong Kong native, ask what summer is like." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the Taiwanese, say about the same, but not as damp." "同呢度差唔多，但係冇呢度咁濕。" "About the same as here, but not as damp as here." "w:同呢度差唔多，但係冇呢度咁濕。"
+  narrate [ "en:As the Taiwanese, say about the same, but not as damp." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the Hong Kong native, say Hong Kong's weather is better: you don't mind damp, but can't stand cold." "噉，我話香港天氣比台灣好。因為我唔怕濕，至怕凍。" "Then I say Hong Kong's weather is better than Taiwan's. Because I don't mind the damp, but I can't stand the cold." "w:噉，我話香港天氣比台灣好。因為我唔怕濕，至怕凍。"
+  narrate [ "en:As the Hong Kong native, say Hong Kong's weather is better: you don't mind damp, but can't stand cold." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "天氣" "w:cm-84"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

@@ -1,0 +1,55 @@
+lesson-title: "Better than me"
+lesson-objective: "Compare how well two people do something."
+cards: reduce [
+  explain "Comparing how people do things."
+  narrate [ "en:Comparing how people do things." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  build [ "我" "細佬" "講" "廣東話" "講" "得" "好" "過" "我" ] "我細佬講廣東話講得好過我。" "My younger brother speaks Cantonese better than I." "w:我細佬講廣東話講得好過我。"
+  narrate [ "en:Build the sentence: My younger brother speaks Cantonese better than I." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "游" "swim" "w:游" "word-jau4"
+  narrate [ "en:New word." "yue:游" "en:It means swim. Say it aloud." ]
+  recall "swim" "游" "swim" "word-jau4"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "佢" "游水" "游" "得" "冇" "我" "家姐" "咁" "好" ] "佢游水游得冇我家姐咁好。" "She swims not as well as my elder sister." "w:佢游水游得冇我家姐咁好。"
+  narrate [ "en:Build the sentence: She swims not as well as my elder sister." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "佢" "打牌" "打" "得" "快" "過" "我" ] "佢打牌打得快過我。" "He plays mahjong faster than I." "w:佢打牌打得快過我。"
+  narrate [ "en:Build the sentence: He plays mahjong faster than I." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "我" "打牌" "打" "得" "冇" "佢" "咁" "快" ] "我打牌打得冇佢咁快。" "I don't play as fast as he." "w:我打牌打得冇佢咁快。"
+  narrate [ "en:Build the sentence: I don't play as fast as he." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "佢" "寫字" "寫" "得" "同" "你" "一樣" "咁" "好" ] "佢寫字寫得同你一樣咁好。" "He writes just as well as you." "w:佢寫字寫得同你一樣咁好。"
+  narrate [ "en:Build the sentence: He writes just as well as you." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "流利" "fluent" "w:流利:lau4-lei6" "w:流利:lau4-lei6"
+  narrate [ "en:New word." "en:It means fluent. Say it aloud." ]
+  recall "fluent" "流利" "fluent" "w:流利:lau4-lei6"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "佢" "講" "英文" "講" "得" "好" "流利" ] "佢講英文講得好流利。" "He speaks English fluently." "w:佢講英文講得好流利。"
+  narrate [ "en:Build the sentence: He speaks English fluently." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "佢" "講" "得" "流利" "過" "我" ] "佢講得流利過我。" "She speaks more fluently than I do." "w:佢講得流利過我。"
+  narrate [ "en:Build the sentence: She speaks more fluently than I do." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "細聲" "quiet-voiced; softly" "w:細聲" "w:細聲"
+  narrate [ "en:New word." "en:It means quiet-voiced, softly. Say it aloud." ]
+  recall "quiet-voiced; softly" "細聲" "quiet-voiced; softly" "w:細聲"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  recall "loud; loudly" "大聲" "loud; loudly" "w:大聲"
+  narrate [ "en:From an earlier lesson. Say the Cantonese for this meaning, then reveal the answer." ]
+  build [ "佢" "講" "嘢" "講" "得" "好" "細聲" ] "佢講嘢講得好細聲。" "She speaks in a very small voice." "w:佢講嘢講得好細聲。"
+  narrate [ "en:Build the sentence: She speaks in a very small voice." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "唔該" "你" "叫" "佢" "講" "大聲" "啲" ] "唔該你叫佢講大聲啲。" "Ask her to speak a little louder." "w:唔該你叫佢講大聲啲。"
+  narrate [ "en:Build the sentence: Ask her to speak a little louder." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "Put the comparison after verb + 得: 講得好過我 'speaks better than me', 打得冇佢咁快 'plays not as fast as him', 寫得同你一樣咁好 'writes just as well as you'."
+  narrate [ "en:Put the comparison after the verb and this particle: speaks better than me." "en:Plays, not as fast as him. Writes just as well as you." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "Ask if their elder sister speaks Cantonese fluently." "你家姐講廣東話講得流利唔流利呀？" "Does your elder sister speak Cantonese fluently?" "w:你家姐講廣東話講得流利唔流利呀？"
+  narrate [ "en:Ask if their elder sister speaks Cantonese fluently." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "They say she speaks more fluently than they do." "佢講得流利過我。" "She speaks more fluently than I do." "w:佢講得流利過我。"
+  narrate [ "en:They say she speaks more fluently than they do." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say he doesn't drive as fast as your younger brother." "佢揸車揸得冇我細佬咁快。" "He doesn't drive as fast as my younger brother." "w:佢揸車揸得冇我細佬咁快。"
+  narrate [ "en:Say he doesn't drive as fast as your younger brother." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say the way you swim is terrible." "我游水游得好差。" "The way I swim is terrible!" "w:我游水游得好差。"
+  narrate [ "en:Say the way you swim is terrible." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "They say not so: you swim pretty well." "唔係，你游得幾好噃。" "Not so! You swim pretty well." "w:唔係，你游得幾好噃。"
+  narrate [ "en:They say not so: you swim pretty well." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "流利" "w:流利:lau4-lei6"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

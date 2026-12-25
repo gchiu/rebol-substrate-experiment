@@ -1,0 +1,73 @@
+lesson-title: "Here and there"
+lesson-objective: "Say where people and things are, and name places around town."
+cards: reduce [
+  explain "Here, there, and places around town."
+  narrate [ "en:Here, there, and places around town." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  introduce "呢度" "here" "w:呢度" "word-ni1-dou6"
+  narrate [ "en:New word." "yue:呢度" "en:It means here. Say it aloud." ]
+  recall "here" "呢度" "here" "word-ni1-dou6"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "嗰度" "there" "w:嗰度" "w:嗰度"
+  narrate [ "en:New word." "en:It means there. Say it aloud." ]
+  recall "there" "嗰度" "there" "w:嗰度"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "我" "喺" "呢度" ] "我喺呢度。" "I'm here." "w:我喺呢度。"
+  narrate [ "en:Build the sentence: I'm here." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "你" "喺" "嗰度" ] "你喺嗰度。" "You're there." "w:你喺嗰度。"
+  narrate [ "en:Build the sentence: You're there." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "佢" "喺" "邊度" "呀" ] "佢喺邊度呀？" "Where is he?" "w:佢喺邊度呀？"
+  narrate [ "en:Build the sentence: Where is he?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "你哋" "you (plural)" "w:你哋" "w:你哋"
+  narrate [ "en:New word." "en:It means you, more than one person. Say it aloud." ]
+  recall "you (plural)" "你哋" "you (plural)" "w:你哋"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  recall "we; us" "我哋" "we; us" "word-cm-106"
+  narrate [ "en:From an earlier lesson. Say the Cantonese for this meaning, then reveal the answer." ]
+  introduce "佢哋" "they; them" "w:cm-105" "word-cm-105"
+  narrate [ "en:New word." "yue:佢哋" "en:It means they, or them. Say it aloud." ]
+  recall "they; them" "佢哋" "they; them" "word-cm-105"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "我哋" "喺" "呢度" "你哋" "喺" "嗰度" "佢哋" "喺" "邊度" "呀" ] "我哋喺呢度；你哋喺嗰度；佢哋喺邊度呀？" "We're here; you're there; where are they?" "w:我哋喺呢度；你哋喺嗰度；佢哋喺邊度呀？"
+  narrate [ "en:Build the sentence: We're here; you're there; where are they?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "餐室" "Western-style restaurant (café)" "w:餐室" "w:餐室"
+  narrate [ "en:New word." "en:It means a Western style restaurant. Say it aloud." ]
+  recall "Western-style restaurant (café)" "餐室" "Western-style restaurant (café)" "w:餐室"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "茶樓" "Cantonese teahouse" "w:茶樓" "w:茶樓"
+  narrate [ "en:New word." "en:It means a Cantonese teahouse. Say it aloud." ]
+  recall "Cantonese teahouse" "茶樓" "Cantonese teahouse" "w:茶樓"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "寫字樓" "office" "w:寫字樓" "w:寫字樓"
+  narrate [ "en:New word." "en:It means an office. Say it aloud." ]
+  recall "office" "寫字樓" "office" "w:寫字樓"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "圖書館" "library" "w:圖書館" "w:圖書館"
+  narrate [ "en:New word." "en:It means a library. Say it aloud." ]
+  recall "library" "圖書館" "library" "w:圖書館"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "佢" "喺" "餐室" ] "佢喺餐室。" "He's at the restaurant." "w:佢喺餐室。"
+  narrate [ "en:Build the sentence: He's at the restaurant." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "佢" "喺" "茶樓" ] "佢喺茶樓。" "He's at the teahouse." "w:佢喺茶樓。"
+  narrate [ "en:Build the sentence: He's at the teahouse." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "佢" "喺" "寫字樓" ] "佢喺寫字樓。" "He's at the office." "w:佢喺寫字樓。"
+  narrate [ "en:Build the sentence: He's at the office." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "Restaurants: 餐室 serves Western food; 茶樓 is a Cantonese teahouse, where you choose snacks from trolleys. 喺 + place word: 喺酒店 'at the hotel'. A person or thing needs 呢度 or 嗰度 to become a place: 喺我呢度 'here with me'."
+  narrate [ "en:A note on restaurants. One kind serves Western food. The teahouse serves Cantonese snacks from trolleys." "en:A person becomes a place with here or there after them: here with me." ]
+  build [ "本" "書" "喺" "我" "呢度" ] "本書喺我呢度。" "The book is here with me." "w:本書喺我呢度。"
+  narrate [ "en:Build the sentence: The book is here with me." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "Ask where he is." "佢喺邊度呀？" "Where is he?" "w:佢喺邊度呀？"
+  narrate [ "en:Ask where he is." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say he is at the library." "佢喺圖書館。" "He's at the library." "w:佢喺圖書館。"
+  narrate [ "en:Say he is at the library." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say he is at the bank." "佢喺銀行。" "He's at the bank." "w:佢喺銀行。"
+  narrate [ "en:Say he is at the bank." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say the trousers are here and the shirt is there." "條褲喺呢度；件恤衫喺嗰度。" "The trousers are here; the shirt is there." "w:條褲喺呢度；件恤衫喺嗰度。"
+  narrate [ "en:Say the trousers are here and the shirt is there." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "茶樓" "w:茶樓"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+  character "書" "w:cm-95"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

@@ -1,0 +1,47 @@
+lesson-title: "You're too modest"
+lesson-objective: "Compliment someone's cooking, ask to learn from them, and answer a modest reply."
+cards: reduce [
+  explain "Miss Lee returns the compliment."
+  narrate [ "en:Miss Lee returns the compliment." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  recall "tasty (to eat)" "好食" "tasty (to eat)" "word-hou2-sik6"
+  narrate [ "en:From an earlier lesson. Say the Cantonese for this meaning, then reveal the answer." ]
+  build [ "呀" "我" "聽講" "你" "煮" "中菜" "煮" "得" "好" "好食" ] "呀，我聽講你煮中菜煮得好好食。" "Oh, I hear that you cook Chinese food very well." "w:呀，我聽講你煮中菜煮得好好食。"
+  narrate [ "en:Build the sentence: Oh, I hear that you cook Chinese food very well." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  recall "follow (before another verb)" "跟" "follow (before another verb)" "w:跟"
+  narrate [ "en:From an earlier lesson. Say the Cantonese for this meaning, then reveal the answer." ]
+  build [ "我" "好" "想" "跟" "你" "學" "吓" ] "我好想跟你學吓。" "I'd like very much to learn from you." "w:我好想跟你學吓。"
+  narrate [ "en:Build the sentence: I'd like very much to learn from you." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "唔得" "no good; won't do" "w:唔得" "w:唔得"
+  narrate [ "en:New word." "en:It means no good. Say it aloud." ]
+  recall "no good; won't do" "唔得" "no good; won't do" "w:唔得"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "你" "過獎" "啫" "我" "唔得" "嘅" ] "你過獎啫，我唔得嘅。" "You praise me too much. I'm no good." "w:你過獎啫，我唔得嘅。"
+  narrate [ "en:Build the sentence: You praise me too much. I'm no good." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "太" "too; excessively" "w:cm-40" "word-cm-40"
+  narrate [ "en:New word." "yue:太" "en:It means too. Say it aloud." ]
+  recall "too; excessively" "太" "too; excessively" "word-cm-40"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "謙虛" "modest" "w:謙虛" "w:謙虛"
+  narrate [ "en:New word." "en:It means modest. Say it aloud." ]
+  recall "modest" "謙虛" "modest" "w:謙虛"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "你" "太" "謙虛" "嘞" ] "你太謙虛嘞。" "You're too modest." "w:你太謙虛嘞。"
+  narrate [ "en:Build the sentence: You're too modest." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "呢" "條" "裙" "長" "啲" ] "呢條裙長啲。" "This skirt is a bit too long." "w:呢條裙長啲。"
+  narrate [ "en:Build the sentence: This skirt is a bit too long." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "With a verb object, repeat the verb before 得: 煮中國菜煮得好好食. 太 + adjective means 'much too': 太謙虛. Adjective + 啲 means 'a bit too': 長啲 'a bit long'."
+  narrate [ "en:With an object, repeat the verb: cook Chinese food, cook it well." "en:Too, plus an adjective, means much too. An adjective, and a little, means a bit too." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "As Miss Lee, say you hear she cooks Chinese food very well." "呀，我聽講你煮中菜煮得好好食。" "Oh, I hear that you cook Chinese food very well." "w:呀，我聽講你煮中菜煮得好好食。"
+  narrate [ "en:As Miss Lee, say you hear she cooks Chinese food very well." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say you'd like very much to learn from her." "我好想跟你學吓。" "I'd like very much to learn from you." "w:我好想跟你學吓。"
+  narrate [ "en:Say you'd like very much to learn from her." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As Miss Jones, say you praise me too much: I'm no good." "你過獎啫，我唔得嘅。" "You praise me too much. I'm no good." "w:你過獎啫，我唔得嘅。"
+  narrate [ "en:As Miss Jones, say you praise me too much: I'm no good." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As Miss Lee, say she's too modest." "你太謙虛嘞。" "You're too modest." "w:你太謙虛嘞。"
+  narrate [ "en:As Miss Lee, say she's too modest." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "太" "w:cm-40"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

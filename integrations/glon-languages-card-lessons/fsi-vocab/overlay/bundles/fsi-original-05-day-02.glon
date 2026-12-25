@@ -1,0 +1,79 @@
+lesson-title: "Tea and cookies"
+lesson-objective: "Offer tea and cookies, decline for now with 嘞, and decline firmly but politely with 真係…咧."
+cards: reduce [
+  explain "A servant brings in tea and cookies. The hostess offers them; the guest declines, then declines again."
+  narrate [ "en:A servant brings in tea and cookies. The hostess offers them, and the guest politely declines." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  introduce "飲" "drink" "w:cm-48" "word-cm-48"
+  narrate [ "en:New word." "yue:飲" "en:It means drink. Say it aloud." ]
+  recall "drink" "飲" "drink" "word-cm-48"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "茶" "tea" "w:茶" "word-caa4"
+  narrate [ "en:New word." "yue:茶" "en:It means tea. Say it aloud." ]
+  recall "tea" "茶" "tea" "word-caa4"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "食" "eat" "w:食" "word-sik6"
+  narrate [ "en:New word." "yue:食" "en:It means eat. Say it aloud." ]
+  recall "eat" "食" "eat" "word-sik6"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "餅" "cake; cookie" "w:餅" "word-beng2"
+  narrate [ "en:New word." "yue:餅" "en:It means a cake, or a cookie. Say it aloud." ]
+  recall "cake; cookie" "餅" "cake; cookie" "word-beng2"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  recall "no need to" "唔使" "no need to" "word-cm-147"
+  narrate [ "en:From an earlier lesson. Say the Cantonese for this meaning, then reveal the answer." ]
+  recall "polite; standing on ceremony" "客氣" "polite; standing on ceremony" "w:客氣"
+  narrate [ "en:From an earlier lesson. Say the Cantonese for this meaning, then reveal the answer." ]
+  build [ "飲" "茶" "啦" ] "飲茶啦。" "Have some tea." "w:飲茶啦。"
+  narrate [ "en:Build the sentence: Have some tea." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "食" "餅" "啦" ] "食餅啦。" "Have some cookies." "w:食餅啦。"
+  narrate [ "en:Build the sentence: Have some cookies." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "嘞" "particle: now, a change (lively)" "w:嘞" "w:嘞"
+  narrate [ "en:New word." "en:It is a particle for a change of situation. Here it means: not just now. Say it aloud." ]
+  recall "particle: now, a change (lively)" "嘞" "particle: now, a change (lively)" "w:嘞"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "唔使" "嘞" "唔該" ] "唔使嘞，唔該。" "No thanks (not just now), thank you." "w:唔使嘞，唔該。"
+  narrate [ "en:Build the sentence: No thanks (not just now), thank you." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "嘞 (laak3) is 啦 (change) plus a lively glottal ending. 唔使嘞 = 'not necessary now': not that you never want a cookie, just not at the moment."
+  narrate [ "en:This particle marks a change: it is now no longer necessary. It sounds lively and friendly." ]
+  introduce "試" "try" "w:試" "word-si3"
+  narrate [ "en:New word." "yue:試" "en:It means try. Say it aloud." ]
+  recall "try" "試" "try" "word-si3"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "吓" "verb suffix: a little, casually" "w:吓" "word-haa5"
+  narrate [ "en:New word." "yue:吓" "en:It goes after a verb and makes it casual: do it a little. Say it aloud." ]
+  recall "verb suffix: a little, casually" "吓" "verb suffix: a little, casually" "word-haa5"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "試" "吓" "啦" ] "試吓啦。" "Try a little." "w:試吓啦。"
+  narrate [ "en:Build the sentence: Try a little." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "真係" "really; truly" "w:真係" "w:真係"
+  narrate [ "en:New word." "en:It means really, or truly. Say it aloud." ]
+  recall "really; truly" "真係" "really; truly" "w:真係"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "咧" "particle: I mean it (polite, definite)" "w:咧" "w:咧"
+  narrate [ "en:New word." "en:It is a particle that shows you mean what you say, politely. Say it aloud." ]
+  recall "particle: I mean it (polite, definite)" "咧" "particle: I mean it (polite, definite)" "w:咧"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "真係" "唔使" "客氣" "咧" ] "真係唔使客氣咧。" "No thanks — really." "w:真係唔使客氣咧。"
+  narrate [ "en:Build the sentence: No thanks — really." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "吓 (haa5) after a verb gives a casual air: 試吓 'give it a try'. 咧 (le1) adds 'I mean it': 真係唔使客氣咧 is the guest's firm but polite third refusal."
+  narrate [ "en:After a verb, this suffix makes it casual: give it a try." "en:The final particle says the guest really means it, while staying polite." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "You are the hostess. Offer tea." "飲茶啦。" "Have some tea." "w:飲茶啦。"
+  narrate [ "en:You are the hostess. Offer tea." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "You are the guest. Thank her." "唔該。" "Thank you." "word-m4-goi1"
+  narrate [ "en:You are the guest. Thank her." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Offer the cookies." "食餅啦。" "Have some cookies." "w:食餅啦。"
+  narrate [ "en:Offer the cookies." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Decline: not just now, thanks." "唔使嘞，唔該。" "No thanks (not just now), thank you." "w:唔使嘞，唔該。"
+  narrate [ "en:Decline: not just now, thanks." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Urge her casually to try one." "試吓啦。" "Try a little." "w:試吓啦。"
+  narrate [ "en:Urge her casually to try one." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Decline firmly but politely: really, no thanks." "真係唔使客氣咧。" "No thanks — really." "w:真係唔使客氣咧。"
+  narrate [ "en:Decline firmly but politely: really, no thanks." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "茶" "w:茶"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+  character "飲" "w:cm-48"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

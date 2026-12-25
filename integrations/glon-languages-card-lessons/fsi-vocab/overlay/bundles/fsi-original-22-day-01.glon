@@ -1,0 +1,67 @@
+lesson-title: "Your Cantonese is pretty good"
+lesson-objective: "Pay a compliment, reply modestly, and say you've just begun something."
+cards: reduce [
+  explain "FSI Lesson 22. Miss Jones, a young foreign secretary in Hong Kong, talks with Miss Lee, who works in the same office."
+  narrate [ "en:Lesson twenty-two. Miss Jones, a young foreign secretary in Hong Kong, talks with Miss Lee, who works in the same office." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  introduce "得" "after a verb: in such a way (how it is done)" "w:得" "word-dak1"
+  narrate [ "en:New meaning." "yue:得" "en:After a verb, before an adjective, it tells how it is done. Say it aloud." ]
+  recall "after a verb: in such a way (how it is done)" "得" "after a verb: in such a way (how it is done)" "word-dak1"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "你" "嘅" "廣東話" "而家" "講" "得" "幾" "好" "噃" ] "你嘅廣東話而家講得幾好噃。" "Say! Your Cantonese is pretty good now." "w:你嘅廣東話而家講得幾好噃。"
+  narrate [ "en:Build the sentence: Say! Your Cantonese is pretty good now." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "過獎" "you praise me too much" "w:過獎" "w:過獎"
+  narrate [ "en:New word." "en:It means: you praise me too much. Say it aloud." ]
+  recall "you praise me too much" "過獎" "you praise me too much" "w:過獎"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "麻麻地" "so-so; just scraping by" "w:麻麻地" "w:麻麻地"
+  narrate [ "en:New word." "en:It means so-so. Say it aloud." ]
+  recall "so-so; just scraping by" "麻麻地" "so-so; just scraping by" "w:麻麻地"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "過獎" "嘞" "麻麻地" "啫" ] "過獎嘞，麻麻地啫。" "You overdo it: it just barely scrapes by." "w:過獎嘞，麻麻地啫。"
+  narrate [ "en:Build the sentence: You overdo it: it just barely scrapes by." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "論盡" "clumsy; awkward" "w:論盡" "w:論盡"
+  narrate [ "en:New word." "en:It means clumsy. Say it aloud." ]
+  recall "clumsy; awkward" "論盡" "clumsy; awkward" "w:論盡"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "我" "講" "得" "好" "論盡" "㗎" ] "我講得好論盡㗎。" "I speak very clumsily." "w:我講得好論盡㗎。"
+  narrate [ "en:Build the sentence: I speak very clumsily." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "第一次" "the first time" "w:第一次" "w:第一次"
+  narrate [ "en:New word." "en:It means the first time. Say it aloud." ]
+  recall "the first time" "第一次" "the first time" "w:第一次"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "傾偈" "have a chat" "w:傾偈:king1-gai2" "w:傾偈:king1-gai2"
+  narrate [ "en:New word." "en:It means have a chat. Say it aloud." ]
+  recall "have a chat" "傾偈" "have a chat" "w:傾偈:king1-gai2"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "啱啱" "just now; only a moment ago" "w:啱啱" "w:啱啱"
+  narrate [ "en:New word." "en:It means just now. Say it aloud." ]
+  recall "just now; only a moment ago" "啱啱" "just now; only a moment ago" "w:啱啱"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "開始" "begin" "w:開始" "w:開始"
+  narrate [ "en:New word." "en:It means begin. Say it aloud." ]
+  recall "begin" "開始" "begin" "w:開始"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "寫字" "write (characters)" "w:寫字" "w:寫字"
+  narrate [ "en:New word." "en:It means write characters. Say it aloud." ]
+  recall "write (characters)" "寫字" "write (characters)" "w:寫字"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "我" "第一次" "同" "你" "傾偈" "你" "啱啱" "開始" "學" "寫字" "係" "唔" "係" "呢" ] "我第一次同你傾偈，你啱啱開始學寫字，係唔係呢？" "The first time I talked with you, you had just begun to learn Chinese characters, isn't that right?" "w:我第一次同你傾偈，你啱啱開始學寫字，係唔係呢？"
+  narrate [ "en:Build the sentence: The first time I talked with you, you had just begun to learn Chinese characters, isn't that right?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "係" "我" "同" "我" "細佬" "兩" "個" "一齊" "學" ] "係。我同我細佬兩個一齊學。" "That's right. My younger brother and I are studying together." "w:係。我同我細佬兩個一齊學。"
+  narrate [ "en:Build the sentence: That's right. My younger brother and I are studying together." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "Verb + 得 + adjective says how something is done: 講得好 'speaks well', 講得好論盡 'speaks very clumsily'. 過獎 'you praise me too much' is the usual reply to a compliment."
+  narrate [ "en:A verb, this particle, and an adjective, say how something is done: speaks well, speaks clumsily." "en:You praise me too much, is the usual reply to a compliment." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "You are Miss Jones. Tell Miss Lee her Cantonese is pretty good now." "你嘅廣東話而家講得幾好噃。" "Your Cantonese is pretty good now." "w:你嘅廣東話而家講得幾好噃。"
+  narrate [ "en:You are Miss Jones. Tell Miss Lee her Cantonese is pretty good now." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "You are Miss Lee. Say you praise me too much: it's so-so; I speak very clumsily." "過獎嘞，麻麻地啫。我講得好論盡㗎。" "You praise me too much: it's so-so. I speak very clumsily." "w:過獎嘞，麻麻地啫。我講得好論盡㗎。"
+  narrate [ "en:You are Miss Lee. Say you praise me too much: it's so-so; I speak very clumsily." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As Miss Jones, say the first time you chatted, she had just begun to learn characters." "我第一次同你傾偈，你啱啱開始學寫字，係唔係呢？" "The first time I talked with you, you had just begun to learn characters, isn't that right?" "w:我第一次同你傾偈，你啱啱開始學寫字，係唔係呢？"
+  narrate [ "en:As Miss Jones, say the first time you chatted, she had just begun to learn characters." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As Miss Lee, say yes: you and your younger brother are studying together." "係。我同我細佬兩個一齊學。" "That's right. My younger brother and I are studying together." "w:係。我同我細佬兩個一齊學。"
+  narrate [ "en:As Miss Lee, say yes: you and your younger brother are studying together." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "開始" "w:開始"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

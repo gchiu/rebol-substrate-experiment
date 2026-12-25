@@ -1,0 +1,45 @@
+lesson-title: "Next door, at the door"
+lesson-objective: "Place things relative to each other, and pass on where someone is."
+cards: reduce [
+  explain "Next door, opposite, and at the door."
+  narrate [ "en:Next door, opposite, and at the door." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  introduce "門口" "doorway; at the door" "w:門口" "w:門口"
+  narrate [ "en:New word." "en:It means the doorway, or at the door. Say it aloud." ]
+  recall "doorway; at the door" "門口" "doorway; at the door" "w:門口"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "邊便" "which side?" "w:邊便" "w:邊便"
+  narrate [ "en:New word." "en:It means which side. Say it aloud." ]
+  recall "which side?" "邊便" "which side?" "w:邊便"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "間" "銀行" "喺" "車站" "對面" ] "間銀行喺車站對面。" "The bank is opposite the bus stop." "w:間銀行喺車站對面。"
+  narrate [ "en:Build the sentence: The bank is opposite the bus stop." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "間" "公司" "喺" "酒店" "對面" ] "間公司喺酒店對面。" "The department store is opposite the hotel." "w:間公司喺酒店對面。"
+  narrate [ "en:Build the sentence: The department store is opposite the hotel." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "間" "公司" "喺" "餐室" "隔籬" ] "間公司喺餐室隔籬。" "The department store is next to the restaurant." "w:間公司喺餐室隔籬。"
+  narrate [ "en:Build the sentence: The department store is next to the restaurant." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "我" "嘅" "寫字樓" "喺" "酒店" "呢便" ] "我嘅寫字樓喺酒店呢便。" "My office is on this side, with the hotel." "w:我嘅寫字樓喺酒店呢便。"
+  narrate [ "en:Build the sentence: My office is on this side, with the hotel." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "文華酒店" "喺" "邊便" "呀" ] "文華酒店喺邊便呀？" "Which side is the Mandarin Hotel on?" "w:文華酒店喺邊便呀？"
+  narrate [ "en:Build the sentence: Which side is the Mandarin Hotel on?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "黃" "小姐" "話" "我" "知" "李" "小姐" "喺" "門口" ] "黃小姐話我知李小姐喺門口。" "Miss Wong told me Miss Lee is at the door." "w:黃小姐話我知李小姐喺門口。"
+  narrate [ "en:Build the sentence: Miss Wong told me Miss Lee is at the door." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "你" "把" "遮" "喺" "李太" "嗰度" ] "你把遮喺李太嗰度。" "Your umbrella is there by Mrs Lee." "w:你把遮喺李太嗰度。"
+  narrate [ "en:Build the sentence: Your umbrella is there by Mrs Lee." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "枝" "原子筆" "喺" "我" "呢度" ] "枝原子筆喺我呢度。" "The ballpoint pen is here with me." "w:枝原子筆喺我呢度。"
+  narrate [ "en:Build the sentence: The ballpoint pen is here with me." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "Say the restaurant is next to the library." "間餐室喺圖書館隔籬。" "The restaurant is next to the library." "w:間餐室喺圖書館隔籬。"
+  narrate [ "en:Say the restaurant is next to the library." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say Miss Lee is at the door." "李小姐喺門口。" "Miss Lee is at the door." "w:李小姐喺門口。"
+  narrate [ "en:Say Miss Lee is at the door." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say Miss Wong told you Miss Lee is next door." "黃小姐話我知李小姐喺隔籬。" "Miss Wong told me Miss Lee is next door." "w:黃小姐話我知李小姐喺隔籬。"
+  narrate [ "en:Say Miss Wong told you Miss Lee is next door." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask which side the Star Ferry Pier is on." "天星碼頭喺邊便呀？" "Which side is the Star Ferry Pier on?" "w:天星碼頭喺邊便呀？"
+  narrate [ "en:Ask which side the Star Ferry Pier is on." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say it's over there." "喺嗰便。" "It's over there." "w:喺嗰便。"
+  narrate [ "en:Say it's over there." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "門口" "w:門口"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

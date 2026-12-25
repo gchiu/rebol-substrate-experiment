@@ -1,0 +1,32 @@
+lesson-title: "Around town and in the store"
+lesson-objective: "Ask the way, give step-by-step directions, and find things in a department store."
+cards: reduce [
+  explain "Say it in Cantonese (FSI section V). You speak to the classmate sitting next to you."
+  narrate [ "en:Say it in Cantonese. You speak to the classmate sitting next to you, and they respond." ]
+  recall "Ask where you read to last time." "我哋上次讀到邊度呀？" "Where did we read to last time?" "w:我哋上次讀到邊度呀？"
+  narrate [ "en:Ask where you read to last time." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "They say page three hundred." "讀到第三百頁。" "We read to page 300." "w:讀到第三百頁。"
+  narrate [ "en:They say page three hundred." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask how to get to the Mandarin Hotel." "請問，點去文華酒店呀？" "Could you please tell me how to get to the Mandarin Hotel?" "w:請問，點去文華酒店呀？"
+  narrate [ "en:Ask how to get to the Mandarin Hotel." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "They say: go straight, and when you get to the third intersection, turn left." "一直行，到咗第三個街口，轉左。" "Go straight, and when you get to the third intersection, turn left." "w:一直行，到咗第三個街口，轉左。"
+  narrate [ "en:They say: go straight, and when you get to the third intersection, turn left." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "In a department store, ask where the umbrella department is." "賣遮嗰個部喺邊度呀？" "Where is the umbrella department?" "w:賣遮嗰個部喺邊度呀？"
+  narrate [ "en:In a department store, ask where the umbrella department is." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "They say: on the ground floor." "喺地下。" "On the ground floor." "w:喺地下。"
+  narrate [ "en:They say: on the ground floor." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say you're going down to the ground floor to buy a raincoat: you'll wait for them there, OK?" "我落地下買雨褸，我喺嗰度等你，好嗎？" "I'm going down to the ground floor to buy a raincoat. I'll wait for you there, OK?" "w:我落地下買雨褸，我喺嗰度等你，好嗎？"
+  narrate [ "en:Say you're going down to the ground floor to buy a raincoat: you'll wait for them there, OK?" "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "They say: wait just a moment, and I'll go with you." "等陣，我同你去。" "Wait just a sec, and I'll go with you." "w:等陣，我同你去。"
+  narrate [ "en:They say: wait just a moment, and I'll go with you." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask what is for sale on the fourth floor." "四樓有啲咩嘢賣呀？" "What's for sale on the fourth floor?" "w:四樓有啲咩嘢賣呀？"
+  narrate [ "en:Ask what is for sale on the fourth floor." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say: go up to the third floor first, then go down to the first floor." "上三樓先，然後落一樓。" "Go up to the third floor first, then go down to the first floor." "w:上三樓先，然後落一樓。"
+  narrate [ "en:Say: go up to the third floor first, then go down to the first floor." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say his boyfriend is outside waiting for her." "你男朋友喺出便等你。" "Your boyfriend is outside waiting for you." "w:你男朋友喺出便等你。"
+  narrate [ "en:Say his boyfriend is outside waiting for her." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "She says: please ask him to come in." "唔該你叫佢入嚟啦。" "Please ask him to come in." "w:唔該你叫佢入嚟啦。"
+  narrate [ "en:She says: please ask him to come in." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "出便" "w:出便"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

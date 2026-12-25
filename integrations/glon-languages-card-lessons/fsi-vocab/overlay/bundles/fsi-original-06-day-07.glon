@@ -1,0 +1,52 @@
+lesson-title: "How many do you want?"
+lesson-objective: "Ask and answer how many, say whether one is enough, and run the whole shopping conversation."
+cards: reduce [
+  explain "Putting it together: how many, enough or not enough, and the whole conversation."
+  narrate [ "en:Putting it all together: how many, enough or not, and the whole shopping conversation." ]
+  recall "enough" "夠" "enough" "word-cm-183"
+  narrate [ "en:From an earlier lesson. Say the Cantonese for this meaning, then reveal the answer." ]
+  build [ "你" "買" "幾多" "條" "呀" ] "你買幾多條呀？" "How many are you going to buy?" "w:你買幾多條呀？"
+  narrate [ "en:Build the sentence: How many are you going to buy?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "我" "買" "兩" "條" ] "我買兩條。" "I'll buy two." "w:我買兩條。"
+  narrate [ "en:Build the sentence: I'll buy two." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "畀" "呢" "兩" "條" "呔" "我" "啦" ] "畀呢兩條呔我啦。" "Give me these two ties." "w:畀呢兩條呔我啦。"
+  narrate [ "en:Build the sentence: Give me these two ties." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "你" "買" "唔" "買" "呢" "對" "鞋" "呀" ] "你買唔買呢對鞋呀？" "Are you going to get this pair of shoes?" "w:你買唔買呢對鞋呀？"
+  narrate [ "en:Build the sentence: Are you going to get this pair of shoes?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "好" "畀" "呢" "對" "我" "啦" ] "好，畀呢對我啦。" "OK, give me this pair." "w:好，畀呢對我啦。"
+  narrate [ "en:Build the sentence: OK, give me this pair." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "唔使" "買" "六" "件" "恤衫" "三" "件" "夠" "嘞" ] "唔使買六件恤衫，三件夠嘞。" "You needn't buy six shirts; three is enough." "w:唔使買六件恤衫，三件夠嘞。"
+  narrate [ "en:Build the sentence: You needn't buy six shirts; three is enough." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "唔係" "三" "件" "唔" "夠" "要" "買" "六" "件" ] "唔係，三件唔夠，要買六件。" "No, three isn't enough; I need to get six." "w:唔係，三件唔夠，要買六件。"
+  narrate [ "en:Build the sentence: No, three isn't enough; I need to get six." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "一" "把" "遮" "夠" "唔" "夠" "呀" ] "一把遮夠唔夠呀？" "Is one umbrella enough?" "w:一把遮夠唔夠呀？"
+  narrate [ "en:Build the sentence: Is one umbrella enough?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "一" "把" "唔" "夠" "唔該" "你" "畀" "兩" "把" "我" "啦" ] "一把唔夠，唔該你畀兩把我啦。" "One isn't enough. Please give me two." "w:一把唔夠，唔該你畀兩把我啦。"
+  narrate [ "en:Build the sentence: One isn't enough. Please give me two." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "夠唔夠? 'enough or not?' Answer 夠嘞 'that's enough' or 唔夠 'not enough'. 唔該你畀兩把我啦 'please give me two': 唔該 + 你 makes a polite request."
+  narrate [ "en:Enough, not enough, asks if it is enough. Please, with you, makes a polite request." ]
+  explain "Say it in Cantonese (FSI section V). You ask your neighbour; then give his replies."
+  narrate [ "en:Say it in Cantonese. You ask your neighbour about his shopping, then give his replies." ]
+  recall "Ask your neighbour what he wants to buy." "你想買咩嘢呀？" "What do you want to buy?" "w:你想買咩嘢呀？"
+  narrate [ "en:Ask your neighbour what he wants to buy." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "He replies that he wants to buy a tie." "我想買條呔。" "I want to buy a tie." "w:我想買條呔。"
+  narrate [ "en:He replies that he wants to buy a tie." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask how many ties he wants." "你想買幾多條呀？" "How many do you want to buy?" "w:你想買幾多條呀？"
+  narrate [ "en:Ask how many ties he wants." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "He replies that he wants two ties." "我想買兩條。" "I want to buy two." "w:我想買兩條。"
+  narrate [ "en:He replies that he wants two ties." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask how much these shoes cost." "呢對鞋幾多錢呀？" "How much are these shoes?" "w:呢對鞋幾多錢呀？"
+  narrate [ "en:Ask how much these shoes cost." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "They are sixty dollars a pair." "六十蚊一對。" "$60 a pair." "w:六十蚊一對。"
+  narrate [ "en:They are sixty dollars a pair." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask whether three pairs of socks are enough." "三對襪夠唔夠呀？" "Are three pairs of socks enough?" "w:三對襪夠唔夠呀？"
+  narrate [ "en:Ask whether three pairs of socks are enough." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "He doesn't need three; two pairs are enough." "唔使三對，兩對夠嘞。" "I don't need three; two pairs are enough." "w:唔使三對，兩對夠嘞。"
+  narrate [ "en:He doesn't need three; two pairs are enough." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask who that gentleman is." "嗰位先生係邊個呀？" "Who is that gentleman?" "w:嗰位先生係邊個呀？"
+  narrate [ "en:Ask who that gentleman is." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "He says he doesn't know." "我唔知。" "I don't know." "w:我唔知。"
+  narrate [ "en:He says he doesn't know." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "遮" "w:遮"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

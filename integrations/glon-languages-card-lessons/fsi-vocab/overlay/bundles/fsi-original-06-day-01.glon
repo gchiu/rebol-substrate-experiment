@@ -1,0 +1,81 @@
+lesson-title: "How much is this shirt?"
+lesson-objective: "Say what you want to buy, and ask and answer how much something costs."
+cards: reduce [
+  explain "FSI Lesson 6. A customer is shopping for a shirt in a department store. Today: 'May I help you?' and 'How much is this one?'"
+  narrate [ "en:Lesson six. A customer is shopping for a shirt in a department store. In this session: may I help you, and how much is this one?" ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  introduce "售貨員" "sales clerk" "w:售貨員" "w:售貨員"
+  narrate [ "en:New word." "en:It means a sales clerk. Say it aloud." ]
+  recall "sales clerk" "售貨員" "sales clerk" "w:售貨員"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "顧客" "customer" "w:顧客" "w:顧客"
+  narrate [ "en:New word." "en:It means a customer. Say it aloud." ]
+  recall "customer" "顧客" "customer" "w:顧客"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "買" "buy" "w:買" "word-maai5"
+  narrate [ "en:New word." "yue:買" "en:It means buy. Say it aloud." ]
+  recall "buy" "買" "buy" "word-maai5"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  recall "what" "咩嘢" "what" "word-me1-je5"
+  narrate [ "en:From an earlier lesson. Say the Cantonese for this meaning, then reveal the answer." ]
+  build [ "買" "咩嘢" "呀" ] "買咩嘢呀？" "Buy what? (May I help you?)" "w:買咩嘢呀？"
+  narrate [ "en:Build what the sales clerk says. Literally: buy what? It means: may I help you?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "恤衫" "shirt" "w:恤衫" "word-seot1-saam1"
+  narrate [ "en:New word." "yue:恤衫" "en:It means a shirt. Say it aloud." ]
+  recall "shirt" "恤衫" "shirt" "word-seot1-saam1"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "件" "measure word for clothes (shirts, coats)" "w:件" "word-gin6"
+  narrate [ "en:New word." "yue:件" "en:It is the measure word for clothes, such as shirts and coats. Say it aloud." ]
+  recall "measure word for clothes (shirts, coats)" "件" "measure word for clothes (shirts, coats)" "word-gin6"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "想" "want to; would like to" "w:想" "word-soeng2"
+  narrate [ "en:New word." "yue:想" "en:It means want to, or would like to. Say it aloud." ]
+  recall "want to; would like to" "想" "want to; would like to" "word-soeng2"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "我" "想" "買" "件" "恤衫" ] "我想買件恤衫。" "I'd like to buy a shirt." "w:我想買件恤衫。"
+  narrate [ "en:Build the sentence: I'd like to buy a shirt." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "Measure words: Cantonese puts a measure word between a number, or 呢 'this', and a noun. 件 is the measure for shirts. 買件恤衫 'buy a shirt': a measure with no number means one."
+  narrate [ "en:A note on measure words. Cantonese puts a measure word between a number and a noun. This one is the measure word for shirts and coats." "en:Used without a number, it means one: buy a shirt." ]
+  introduce "錢" "money" "w:錢" "word-cin2"
+  narrate [ "en:New word." "yue:錢" "en:It means money. Say it aloud." ]
+  recall "money" "錢" "money" "word-cin2"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "幾多" "how much; how many" "w:幾多" "word-gei2-do1"
+  narrate [ "en:New word." "yue:幾多" "en:It means how much, or how many. Say it aloud." ]
+  recall "how much; how many" "幾多" "how much; how many" "word-gei2-do1"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "幾多" "錢" "呀" ] "幾多錢呀？" "How much is it?" "w:幾多錢呀？"
+  narrate [ "en:Build the sentence: How much is it?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "呢" "this (before a measure word)" "w:呢" "word-ni1"
+  narrate [ "en:New word." "yue:呢" "en:It means this. It goes before a measure word. Say it aloud." ]
+  recall "this (before a measure word)" "呢" "this (before a measure word)" "word-ni1"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "呢" "件" "幾多" "錢" "呀" ] "呢件幾多錢呀？" "How much is this one?" "w:呢件幾多錢呀？"
+  narrate [ "en:Build the sentence: How much is this one?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "蚊" "dollar" "w:cm-36" "word-cm-36"
+  narrate [ "en:New word." "yue:蚊" "en:It means dollar. Say it aloud." ]
+  recall "dollar" "蚊" "dollar" "word-cm-36"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "廿" "twenty (short form, before a unit digit)" "w:廿" "w:廿"
+  narrate [ "en:New word." "en:It is twenty, in its short form before a unit: twenty four. Say it aloud." ]
+  recall "twenty (short form, before a unit digit)" "廿" "twenty (short form, before a unit digit)" "w:廿"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "呢" "件" "廿" "四" "蚊" ] "呢件廿四蚊。" "This one is twenty-four dollars." "w:呢件廿四蚊。"
+  narrate [ "en:Build the sentence: This one is twenty-four dollars." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "呢件 'this one': 呢 needs a measure after it, never the noun alone. A price needs no verb: 呢件廿四蚊 'this one (is) $24'."
+  narrate [ "en:This, always with a measure word after it: this one. A price needs no verb: this one, twenty four dollars." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "You are the sales clerk. Ask the customer what she would like." "買咩嘢呀？" "May I help you?" "w:買咩嘢呀？"
+  narrate [ "en:You are the sales clerk. Ask the customer what she would like." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "You are the customer. Say you would like to buy a shirt." "我想買件恤衫。" "I'd like to buy a shirt." "w:我想買件恤衫。"
+  narrate [ "en:You are the customer. Say you would like to buy a shirt." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Point at a shirt and ask how much this one is." "呢件幾多錢呀？" "How much is this one?" "w:呢件幾多錢呀？"
+  narrate [ "en:Point at a shirt and ask how much this one is." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the clerk, say this one is twenty four dollars." "呢件廿四蚊。" "This one is $24." "w:呢件廿四蚊。"
+  narrate [ "en:As the clerk, say this one is twenty four dollars." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "買" "w:買"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+  character "錢" "w:錢"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

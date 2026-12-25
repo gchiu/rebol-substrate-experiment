@@ -1,0 +1,76 @@
+lesson-title: "What would you like to drink?"
+lesson-objective: "Ask what someone will drink, order for others, and play the whole visit."
+cards: reduce [
+  explain "FSI Drills 10 and 12, Say It in Cantonese, and the whole visit."
+  narrate [ "en:Asking what people will drink, taking an order, and finally the whole visit." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  introduce "咩嘢" "what" "w:咩嘢" "word-me1-je5"
+  narrate [ "en:New word." "yue:咩嘢" "en:It means what. Say it aloud." ]
+  recall "what" "咩嘢" "what" "word-me1-je5"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "你" "飲" "咩嘢" "呀" ] "你飲咩嘢呀？" "What would you like to drink?" "w:你飲咩嘢呀？"
+  narrate [ "en:Build the sentence: What would you like to drink?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "Culture note: rather than a yes/no offer, ask 飲啲咩嘢呀？ 'What will you have to drink?' The question word stands where the answer goes: 你飲咩嘢呀？ — 我飲茶。"
+  narrate [ "en:A good host asks what the guest will drink, rather than whether she wants a drink." "en:The question word stands where the answer will go." ]
+  build [ "飲" "啲" "咩嘢" "呀" ] "飲啲咩嘢呀？" "What will you have to drink?" "w:飲啲咩嘢呀？"
+  narrate [ "en:Build the sentence: What will you have to drink?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "朋友" "friend" "w:cm-121" "word-cm-121"
+  narrate [ "en:New word." "yue:朋友" "en:It means friend. Say it aloud." ]
+  recall "friend" "朋友" "friend" "word-cm-121"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "邊個" "who" "w:邊個" "word-bin1-go3"
+  narrate [ "en:New word." "yue:邊個" "en:It means who. Say it aloud." ]
+  recall "who" "邊個" "who" "word-bin1-go3"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "我哋" "we; us" "w:cm-106" "word-cm-106"
+  narrate [ "en:New word." "yue:我哋" "en:It means we, or us. Say it aloud." ]
+  recall "we; us" "我哋" "we; us" "word-cm-106"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "你" "朋友" "飲" "咩嘢" "呀" ] "你朋友飲咩嘢呀？" "What would your friend like to drink?" "w:你朋友飲咩嘢呀？"
+  narrate [ "en:Build the sentence: What would your friend like to drink?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "邊個" "飲" "酒" "呀" ] "邊個飲酒呀？" "Who is drinking alcohol?" "w:邊個飲酒呀？"
+  narrate [ "en:Build the sentence: Who is drinking alcohol?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  recall "Ask what his friend will drink." "佢朋友飲咩嘢呀？" "What would his friend like to drink?" "w:佢朋友飲咩嘢呀？"
+  narrate [ "en:Ask what his friend will drink." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say that we and our friends will drink wine." "我哋朋友飲酒。" "Our friends will have wine." "w:我哋朋友飲酒。"
+  narrate [ "en:Say that our friends will have wine." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  introduce "都" "also; too" "w:cm-124" "word-cm-124"
+  narrate [ "en:New word." "yue:都" "en:It means also, as in: me as well. Say it aloud." ]
+  recall "also; too" "都" "also; too" "word-cm-124"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "何生" "Mr Ho" "w:何生" "w:何生"
+  narrate [ "en:New word." "en:It means Mr Ho. Say it aloud." ]
+  recall "Mr Ho" "何生" "Mr Ho" "w:何生"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "何太" "Mrs Ho" "w:何太" "w:何太"
+  narrate [ "en:New word." "en:It means Mrs Ho. Say it aloud." ]
+  recall "Mrs Ho" "何太" "Mrs Ho" "w:何太"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  explain "A waiter asks: 小姐係唔係都飲茶呀？ 'Will the young lady have tea too?' — 唔係。佢飲咖啡。 'No, she'll have coffee.'"
+  narrate [ "en:To ask: will she have it too, say: is it or not, also, then the verb." ]
+  build [ "小姐" "係" "唔係" "都" "飲" "茶" "呀" ] "小姐係唔係都飲茶呀？" "Will the young lady have tea too?" "w:小姐係唔係都飲茶呀？"
+  narrate [ "en:Build the sentence: Will the young lady have tea too?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "Role-play: you are the waiter, then the customer."
+  narrate [ "en:Role-play. First you are the waiter, then the customer." ]
+  recall "As the waiter, ask Mr Ho what he will have." "何生飲咩嘢呀？" "What will you have, Mr Ho?" "w:何生飲咩嘢呀？"
+  narrate [ "en:As the waiter, ask Mr Ho what he will have." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the customer, say you'll have beer." "我飲啤酒。" "I'll have beer." "w:我飲啤酒。"
+  narrate [ "en:As the customer, say you'll have beer." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the waiter, ask: will Mrs Ho have beer too?" "何太係唔係都飲啤酒呀？" "Will Mrs Ho have beer too?" "w:何太係唔係都飲啤酒呀？"
+  narrate [ "en:Ask whether Mrs Ho will have beer too." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the customer, say: no, she'll have a soft drink." "唔係。佢飲汽水。" "No. She'll have a soft drink." "w:唔係。佢飲汽水。"
+  narrate [ "en:As the customer, say: no, she'll have a soft drink." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  explain "Say it in Cantonese (FSI V): the whole visit."
+  narrate [ "en:Say it in Cantonese. The whole visit, from arrival to goodbye." ]
+  recall "Offer your guest tea." "飲茶啦。" "Have some tea." "w:飲茶啦。"
+  narrate [ "en:Offer your guest tea." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "It's 6:30 and you have to go. (6:30: the minute hand on 6.)" "而家六點踏六。我要走嘞。" "It's 6:30. I have to go." "w:而家六點踏六。我要走嘞。"
+  narrate [ "en:Say it is six thirty and you have to go." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the host, say: don't go so soon!" "唔好咁快走啦！" "Don't go so soon!" "w:唔好咁快走啦！"
+  narrate [ "en:As the host, say: don't go so soon!" "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the guest, say: no, I really have to go." "唔係呀——真係要走嘞。" "No — I really have to go." "w:唔係呀——真係要走嘞。"
+  narrate [ "en:As the guest, say: no, I really have to go." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "朋友" "w:cm-121"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

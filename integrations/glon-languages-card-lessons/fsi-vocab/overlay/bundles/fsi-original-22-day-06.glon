@@ -1,0 +1,55 @@
+lesson-title: "The toilet is leaking"
+lesson-objective: "Say how badly something is going, and how well a watch keeps time."
+cards: reduce [
+  explain "Things in the house."
+  narrate [ "en:Things in the house." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  introduce "廁所" "toilet" "w:廁所" "w:廁所"
+  narrate [ "en:New word." "en:It means the toilet. Say it aloud." ]
+  recall "toilet" "廁所" "toilet" "w:廁所"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "漏" "leak" "w:漏" "w:漏"
+  narrate [ "en:New word." "en:It means leak. Say it aloud." ]
+  recall "leak" "漏" "leak" "w:漏"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "緊要" "serious; important" "w:緊要" "w:緊要"
+  narrate [ "en:New word." "en:It means serious. Say it aloud." ]
+  recall "serious; important" "緊要" "serious; important" "w:緊要"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "廁所" "漏" "得" "好" "緊要" ] "廁所漏得好緊要。" "The toilet is leaking quite seriously." "w:廁所漏得好緊要。"
+  narrate [ "en:Build the sentence: The toilet is leaking quite seriously." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "廁所" "漏" "得" "唔" "係" "幾" "緊要" ] "廁所漏得唔係幾緊要。" "The toilet isn't leaking very badly." "w:廁所漏得唔係幾緊要。"
+  narrate [ "en:Build the sentence: The toilet isn't leaking very badly." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "水喉" "water pipe; tap" "w:水喉" "w:水喉"
+  narrate [ "en:New word." "en:It means a water pipe, or tap. Say it aloud." ]
+  recall "water pipe; tap" "水喉" "water pipe; tap" "w:水喉"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "水喉" "漏" "得" "點" "呀" ] "水喉漏得點呀？" "How's the leak in the water pipes?" "w:水喉漏得點呀？"
+  narrate [ "en:Build the sentence: How's the leak in the water pipes?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "水喉" "漏" "得" "好" "緊要" "噃" ] "水喉漏得好緊要噃。" "The pipes are leaking badly." "w:水喉漏得好緊要噃。"
+  narrate [ "en:Build the sentence: The pipes are leaking badly." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "準" "accurate; on time" "w:準" "w:準"
+  narrate [ "en:New word." "en:It means accurate, on time. Say it aloud." ]
+  recall "accurate; on time" "準" "accurate; on time" "w:準"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "你" "個" "錶" "行" "得" "準" "唔" "準" "呀" ] "你個錶行得準唔準呀？" "Is your watch running on time?" "w:你個錶行得準唔準呀？"
+  narrate [ "en:Build the sentence: Is your watch running on time?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "行" "得" "好" "準" "而家" "四" "點" "三" "個" "字" ] "行得好準。而家四點三個字。" "Running right on time: it's now 4:15." "w:行得好準。而家四點三個字。"
+  narrate [ "en:Build the sentence: Running right on time: it's now 4:15." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "你" "識" "唔" "識" "整" "呀" ] "你識唔識整呀？" "Can you fix it?" "w:你識唔識整呀？"
+  narrate [ "en:Build the sentence: Can you fix it?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "The same pattern works for things: 漏得好緊要 'leaking badly', 行得準 'running on time'. 行 'walk' also means 'run', of a watch."
+  narrate [ "en:The same pattern works for things: leaking badly; running on time." "en:Walk, of a watch, means run." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "Say the water is leaking pretty badly." "水喉漏得好緊要。" "The water is leaking pretty badly." "w:水喉漏得好緊要。"
+  narrate [ "en:Say the water is leaking pretty badly." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "They ask if you can fix it." "你識唔識整呀？" "Can you fix it?" "w:你識唔識整呀？"
+  narrate [ "en:They ask if you can fix it." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask if their watch is running on time." "你個錶行得準唔準呀？" "Is your watch running on time?" "w:你個錶行得準唔準呀？"
+  narrate [ "en:Ask if their watch is running on time." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say it's running fast." "行得快啲。" "It's running a bit fast." "w:行得快啲。"
+  narrate [ "en:Say it's running fast." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "小心" "w:小心"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

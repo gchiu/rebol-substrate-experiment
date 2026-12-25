@@ -1,0 +1,59 @@
+lesson-title: "A lot, a little"
+lesson-objective: "Say someone has a lot, not much or very little, and that something is lost."
+cards: reduce [
+  explain "A lot, not much, and a little."
+  narrate [ "en:A lot, not much, and a little." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  introduce "好多" "a lot; many; much" "w:好多" "word-teacher-66f77ff6db32"
+  narrate [ "en:New word." "yue:好多" "en:It means a lot, or many. Say it aloud." ]
+  recall "a lot; many; much" "好多" "a lot; many; much" "word-teacher-66f77ff6db32"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  recall "but" "但係" "but" "word-daan6-hai6"
+  narrate [ "en:From an earlier lesson. Say the Cantonese for this meaning, then reveal the answer." ]
+  introduce "冇幾多" "not much; not many" "w:冇幾多" "w:冇幾多"
+  narrate [ "en:New word." "en:It means not much, or not many. Say it aloud." ]
+  recall "not much; not many" "冇幾多" "not much; not many" "w:冇幾多"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "好少" "very little; very few" "w:好少" "w:好少"
+  narrate [ "en:New word." "en:It means very little, or very few. Say it aloud." ]
+  recall "very little; very few" "好少" "very little; very few" "w:好少"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "少少" "a little" "w:cm-93" "word-cm-93"
+  narrate [ "en:New word." "yue:少少" "en:It means a little. Say it aloud." ]
+  recall "a little" "少少" "a little" "word-cm-93"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "佢" "有" "好多" "錢" "但係" "我" "冇幾多" "咋" ] "佢有好多錢，但係我冇幾多咋。" "He has a lot of money, but I don't have much." "w:佢有好多錢，但係我冇幾多咋。"
+  narrate [ "en:Build the sentence: He has a lot of money, but I don't have much." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "我" "得" "好少" "錢" "但係" "佢" "有" "好多" ] "我得好少錢，但係佢有好多。" "I have very little money, but he has a lot." "w:我得好少錢，但係佢有好多。"
+  narrate [ "en:Build the sentence: I have very little money, but he has a lot." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "畀" "少少" "糖" "我" "啦" ] "畀少少糖我啦。" "Please give me a little sugar." "w:畀少少糖我啦。"
+  narrate [ "en:Build the sentence: Please give me a little sugar." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "少少" "好" "啦" ] "少少好啦。" "A little bit is fine." "w:少少好啦。"
+  narrate [ "en:Build the sentence: A little bit is fine." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "佢" "有" "好多" "朋友" "但係" "我" "得" "好少" "咋" ] "佢有好多朋友，但係我得好少咋。" "He has a lot of friends, but I have just a few." "w:佢有好多朋友，但係我得好少咋。"
+  narrate [ "en:Build the sentence: He has a lot of friends, but I have just a few." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "好多, 冇幾多 and 好少 go before a noun, or stand alone: 佢都有好多 'he has a lot too'. 少少 'a little' is for things you can't count, like sugar."
+  narrate [ "en:A lot, not much and very little go before a noun, or stand alone." "en:A little is for things you can't count, like sugar." ]
+  introduce "眼鏡" "eyeglasses" "w:眼鏡" "w:眼鏡"
+  narrate [ "en:New word." "en:It means eyeglasses. Say it aloud." ]
+  recall "eyeglasses" "眼鏡" "eyeglasses" "w:眼鏡"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "副" "measure word for eyeglasses" "w:副" "w:副"
+  narrate [ "en:New word." "en:It is the measure word for eyeglasses. Say it aloud." ]
+  recall "measure word for eyeglasses" "副" "measure word for eyeglasses" "w:副"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "咦" "我" "副" "眼鏡" "唔見" "咗" "嘅" ] "咦，我副眼鏡唔見咗嘅？" "Eh? My glasses are gone?" "w:咦，我副眼鏡唔見咗嘅？"
+  narrate [ "en:Build the sentence: Eh? My glasses are gone?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "咦" "我" "把" "遮" "唔見" "咗" "嘅" ] "咦，我把遮唔見咗嘅？" "Eh? My umbrella is gone?" "w:咦，我把遮唔見咗嘅？"
+  narrate [ "en:Build the sentence: Eh? My umbrella is gone?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "Say you don't have much money, but he has a lot." "我冇幾多錢，但係佢有好多。" "I don't have much money, but he has a lot." "w:我冇幾多錢，但係佢有好多。"
+  narrate [ "en:Say you don't have much money, but he has a lot." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say he drinks very little beer." "佢飲好少啤酒。" "He drinks very little beer." "w:佢飲好少啤酒。"
+  narrate [ "en:Say he drinks very little beer." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Surprised, say that your pen is gone." "咦，我枝筆唔見咗嘅？" "Eh? My pen is gone?" "w:咦，我枝筆唔見咗嘅？"
+  narrate [ "en:Surprised, say that your pen is gone." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "眼鏡" "w:眼鏡"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

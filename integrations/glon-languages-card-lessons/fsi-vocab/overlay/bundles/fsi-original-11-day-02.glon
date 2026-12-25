@@ -1,0 +1,61 @@
+lesson-title: "Do you have small coins?"
+lesson-objective: "Say you have no change, ask for small coins, and react when something seems lost."
+cards: reduce [
+  explain "The driver has no change."
+  narrate [ "en:The driver has no change." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  introduce "司機" "driver; taxi driver" "w:司機" "w:司機"
+  narrate [ "en:New word." "en:It means a driver, or a taxi driver. Say it aloud." ]
+  recall "driver; taxi driver" "司機" "driver; taxi driver" "w:司機"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "冇得" "not have (any) available to" "w:冇得" "w:冇得"
+  narrate [ "en:New word." "en:Before a verb it means: there is none available to. Say it aloud." ]
+  recall "not have (any) available to" "冇得" "not have (any) available to" "w:冇得"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "我" "冇得" "找" ] "我冇得找。" "I don't have any change." "w:我冇得找。"
+  narrate [ "en:Build the sentence: I don't have any change." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "散銀" "small coins; change" "w:散銀" "w:散銀"
+  narrate [ "en:New word." "en:It means small coins, or change. Say it aloud." ]
+  recall "small coins; change" "散銀" "small coins; change" "w:散銀"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "你" "有" "冇" "散銀" "呀" ] "你有冇散銀呀？" "Do you have any small coins?" "w:你有冇散銀呀？"
+  narrate [ "en:Build the sentence: Do you have any small coins?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "有" "有" ] "有，有。" "Yes, I have." "w:有，有。"
+  narrate [ "en:Build the sentence: Yes, I have." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "咦" "eh? oh-oh! (surprise, distress)" "w:咦" "w:咦"
+  narrate [ "en:New word." "en:It is a cry of surprise, like: what? Oh no! Say it aloud." ]
+  recall "eh? oh-oh! (surprise, distress)" "咦" "eh? oh-oh! (surprise, distress)" "w:咦"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "唔見" "lose; can't find; be nowhere to be seen" "w:唔見" "w:唔見"
+  narrate [ "en:New word." "en:It means lose, or can't find. Say it aloud." ]
+  recall "lose; can't find; be nowhere to be seen" "唔見" "lose; can't find; be nowhere to be seen" "w:唔見"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "嘅" "particle: is it? (doubt, a rising 'that's how it is')" "w:嘅:ge2" "w:嘅:ge2"
+  narrate [ "en:New word." "en:At the end, rising, it doubts: is it really so? Say it aloud." ]
+  recall "particle: is it? (doubt, a rising 'that's how it is')" "嘅" "particle: is it? (doubt, a rising 'that's how it is')" "w:嘅:ge2"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "咦" "唔見" "咗" "嘅" ] "咦！唔見咗嘅？" "Eh? Disappeared?" "w:咦！唔見咗嘅？"
+  narrate [ "en:Build the sentence: Eh? Disappeared?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "喺度" "here; is here (at this place)" "w:喺度" "w:喺度"
+  narrate [ "en:New word." "en:It means: it is here. Say it aloud." ]
+  recall "here; is here (at this place)" "喺度" "here; is here (at this place)" "w:喺度"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "嗱" "here! (handing something over)" "w:嗱" "word-naa4"
+  narrate [ "en:New word." "yue:嗱" "en:It means: here! as you hand something over. Say it aloud." ]
+  recall "here! (handing something over)" "嗱" "here! (handing something over)" "word-naa4"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "呀" "喺度" "嗱" "呢度" "七" "毫子" ] "呀，喺度。嗱，呢度七毫子。" "Oh, they're here. Here, here's seventy cents." "w:呀，喺度。嗱，呢度七毫子。"
+  narrate [ "en:Build the sentence: Oh, they're here. Here, here's seventy cents." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "冇得 + verb: nothing available to do it with: 冇得找 'no change to give'. 唔見咗 'gone; lost'. 嘅? (ge2) at the end adds doubt: 'is that how it is?'"
+  narrate [ "en:Not have, plus a verb: nothing available. No change to give." "en:Lost, with the suffix for a finished action: it has gone." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "You are the driver. Say you have no change, and ask if he has small coins." "我冇得找。你有冇散銀呀？" "I don't have any change. Do you have any small coins?" "w:我冇得找。你有冇散銀呀？"
+  narrate [ "en:You are the driver. Say you have no change, and ask if he has small coins." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the brother, say yes, then, surprised, ask if it has disappeared." "有，有。咦！唔見咗嘅？" "Yes, I have. Eh? Disappeared?" "w:有，有。咦！唔見咗嘅？"
+  narrate [ "en:As the brother, say yes, then, surprised, ask if it has disappeared." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say: oh, they're here. Here, here's seventy cents." "呀，喺度。嗱，呢度七毫子。" "Oh, they're here. Here, here's seventy cents." "w:呀，喺度。嗱，呢度七毫子。"
+  narrate [ "en:Say: oh, they're here. Here, here's seventy cents." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "司機" "w:司機"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

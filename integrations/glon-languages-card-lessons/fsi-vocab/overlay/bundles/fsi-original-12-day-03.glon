@@ -1,0 +1,57 @@
+lesson-title: "Is it a Number 8?"
+lesson-objective: "Say a bus is coming, ask its number, and say what is behind it."
+cards: reduce [
+  explain "Mrs Wong looks down the street and sees a bus coming."
+  narrate [ "en:Mrs Wong looks down the street and sees a bus coming." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  recall "come; (after a verb) towards here" "嚟" "come; (after a verb) towards here" "word-lai4"
+  narrate [ "en:From an earlier lesson. Say the Cantonese for this meaning, then reveal the answer." ]
+  introduce "架" "measure word for vehicles" "w:架" "word-gaa3"
+  narrate [ "en:New word." "yue:架" "en:It is the measure word for vehicles. Say it aloud." ]
+  recall "measure word for vehicles" "架" "measure word for vehicles" "word-gaa3"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "呀" "有" "架" "車" "嚟" "嘞" ] "呀，有架車嚟嘞。" "Oh, there's a bus coming." "w:呀，有架車嚟嘞。"
+  narrate [ "en:Build the sentence: Oh, there's a bus coming." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "號" "number (of a bus, a house)" "w:號" "word-hou6"
+  narrate [ "en:New meaning." "yue:號" "en:It means number: of a bus, or a house. Say it aloud." ]
+  recall "number (of a bus, a house)" "號" "number (of a bus, a house)" "word-hou6"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "係" "唔" "係" "八" "號" "呀" ] "係唔係八號呀？" "Is it a Number 8?" "w:係唔係八號呀？"
+  narrate [ "en:Build the sentence: Is it a Number 8?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  recall "clear; clearly" "清楚" "clear; clearly" "word-cing1-co2"
+  narrate [ "en:From an earlier lesson. Say the Cantonese for this meaning, then reveal the answer." ]
+  build [ "我" "睇" "唔" "清楚" ] "我睇唔清楚。" "I can't see clearly." "w:我睇唔清楚。"
+  narrate [ "en:Build the sentence: I can't see clearly." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "唔" "係" "八" "號" "係" "三" "號" ] "唔係八號，係三號。" "It's not a Number 8, it's a Number 3." "w:唔係八號，係三號。"
+  narrate [ "en:Build the sentence: It's not a Number 8, it's a Number 3." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "後便" "behind; at the back" "w:後便" "w:後便"
+  narrate [ "en:New word." "en:It means behind, or at the back. Say it aloud." ]
+  recall "behind; at the back" "後便" "behind; at the back" "w:後便"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "後便" "有" "架" "八" "號" ] "後便有架八號。" "There's a Number 8 behind it." "w:後便有架八號。"
+  narrate [ "en:Build the sentence: There's a Number 8 behind it." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "冇錯" "that's right; correct" "w:冇錯" "w:冇錯"
+  narrate [ "en:New word." "en:It means: that's right. Say it aloud." ]
+  recall "that's right; correct" "冇錯" "that's right; correct" "w:冇錯"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "跟住" "follow; come behind" "w:跟住" "w:跟住"
+  narrate [ "en:New word." "en:It means following, or coming behind. Say it aloud." ]
+  recall "follow; come behind" "跟住" "follow; come behind" "w:跟住"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "冇錯" "三" "號" "後便" "跟住" "有" "架" "八" "號" ] "冇錯，三號後便跟住有架八號。" "That's right: behind the Number 3, there's a Number 8 following." "w:冇錯，三號後便跟住有架八號。"
+  narrate [ "en:Build the sentence: That's right: behind the Number 3, there's a Number 8 following." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "架 is the measure for vehicles: 架車 'the bus'. Bus numbers use 號: 八號 'Number 8'. 三號後便 'behind the Number 3'."
+  narrate [ "en:This is the measure word for vehicles. Bus numbers use the word for number: Number 8." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "As Mrs Wong, say a bus is coming, ask if it's a Number 8, and say you can't see clearly." "有架車嚟嘞。係唔係八號呀？我睇唔清楚。" "There's a bus coming. Is it a Number 8? I can't see clearly." "w:有架車嚟嘞。係唔係八號呀？我睇唔清楚。"
+  narrate [ "en:As Mrs Wong, say a bus is coming, ask if it's a Number 8, and say you can't see clearly." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As Mrs Chan, say it's a Number 3, and there's a Number 8 behind it." "唔係八號，係三號。後便有架八號。" "It's not a Number 8, it's a Number 3. There's a Number 8 behind it." "w:唔係八號，係三號。後便有架八號。"
+  narrate [ "en:As Mrs Chan, say it's a Number 3, and there's a Number 8 behind it." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As Mrs Wong, say: that's right." "冇錯。" "That's right." "w:冇錯。"
+  narrate [ "en:As Mrs Wong, say: that's right." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "號" "w:號"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+  character "車" "w:車"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

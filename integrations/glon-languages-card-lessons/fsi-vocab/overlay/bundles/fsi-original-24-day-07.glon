@@ -1,0 +1,40 @@
+lesson-title: "Take care!"
+lesson-objective: "Handle everyday household moments: weather, putting things away, accidents."
+cards: reduce [
+  explain "Say it in Cantonese (FSI section V). You speak to the person sitting next to you."
+  narrate [ "en:Say it in Cantonese. You speak to the person sitting next to you, and they reply." ]
+  recall "Say it looks like rain." "好似會落雨噃。" "It looks like rain." "w:好似會落雨噃。"
+  narrate [ "en:Say it looks like rain." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "They say they'll go close the windows." "我去閂窗啦。" "I'll go close the windows." "w:我去閂窗啦。"
+  narrate [ "en:They say they'll go close the windows." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say take care, don't spill the beer!" "小心呀，唔好倒瀉啲啤酒呀！" "Take care! Don't spill the beer!" "w:小心呀，唔好倒瀉啲啤酒呀！"
+  narrate [ "en:Say take care, don't spill the beer!" "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "They say: oh no, I spilled it! Quick, bring a cloth to wipe it up!" "弊喇！倒瀉咗！快啲拎塊布嚟抹啦！" "Oh no, I spilled it! Quick, bring a cloth to wipe it up!" "w:弊喇！倒瀉咗！快啲拎塊布嚟抹啦！"
+  narrate [ "en:They say: oh no, I spilled it! Quick, bring a cloth to wipe it up!" "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say this skirt is too long." "呢條裙太長。" "This skirt is too long." "w:呢條裙太長。"
+  narrate [ "en:Say this skirt is too long." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "They say well then, wear a shorter one." "噉，着條短啲嘅啦。" "Well then, wear a shorter one." "w:噉，着條短啲嘅啦。"
+  narrate [ "en:They say well then, wear a shorter one." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  introduce "今次" "this time" "w:今次" "w:今次"
+  narrate [ "en:New word." "en:It means this time. Say it aloud." ]
+  recall "this time" "今次" "this time" "w:今次"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  recall "Ask what they broke this time." "你今次跌爛咗咩嘢呀？" "What did you break this time?" "w:你今次跌爛咗咩嘢呀？"
+  narrate [ "en:Ask what they broke this time." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  introduce "玻璃" "glass (the material)" "w:玻璃" "w:玻璃"
+  narrate [ "en:New word." "en:It means glass, the material. Say it aloud." ]
+  recall "glass (the material)" "玻璃" "glass (the material)" "w:玻璃"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  recall "They say just a water glass, that's all." "跌爛咗隻玻璃杯啫。" "Just a water glass, that's all." "w:跌爛咗隻玻璃杯啫。"
+  narrate [ "en:They say just a water glass, that's all." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  introduce "沖涼房" "bathroom" "w:沖涼房" "w:沖涼房"
+  narrate [ "en:New word." "en:It means the bathroom. Say it aloud." ]
+  recall "bathroom" "沖涼房" "bathroom" "w:沖涼房"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  recall "Say there aren't any towels in the bathroom." "沖涼房冇毛巾。" "There aren't any towels in the bathroom." "w:沖涼房冇毛巾。"
+  narrate [ "en:Say there aren't any towels in the bathroom." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "They ask A Sei to take some towels into the bathroom." "阿四，唔該你拎啲毛巾入沖涼房啦。" "A Sei, would you please take some towels into the bathroom." "w:阿四，唔該你拎啲毛巾入沖涼房啦。"
+  narrate [ "en:They ask A Sei to take some towels into the bathroom." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "落雨" "w:落雨"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

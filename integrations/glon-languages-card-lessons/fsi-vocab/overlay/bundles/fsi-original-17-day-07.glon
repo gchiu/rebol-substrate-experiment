@@ -1,0 +1,34 @@
+lesson-title: "When were you born?"
+lesson-objective: "Talk about dates, trips, plans and relatives."
+cards: reduce [
+  explain "Say it in Cantonese (FSI section V). You speak to the person sitting next to you."
+  narrate [ "en:Say it in Cantonese. You speak to the person sitting next to you, and they reply." ]
+  recall "Ask what day of the week it is today." "今日禮拜幾呀？" "What day of the week is it today?" "w:今日禮拜幾呀？"
+  narrate [ "en:Ask what day of the week it is today." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask what day of the month Thursday is." "禮拜四幾號呀？" "What day of the month is Thursday?" "w:禮拜四幾號呀？"
+  narrate [ "en:Ask what day of the month Thursday is." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask when they came to Hong Kong." "你幾時嚟香港㗎？" "When did you come to Hong Kong?" "w:你幾時嚟香港㗎？"
+  narrate [ "en:Ask when they came to Hong Kong." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "They say they came last year." "我舊年嚟嘅。" "I came last year." "w:我舊年嚟嘅。"
+  narrate [ "en:They say they came last year." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say you hear he arrived last month: is that right?" "聽講你上個月到，係唔係呀？" "I hear you arrived last month: is that right?" "w:聽講你上個月到，係唔係呀？"
+  narrate [ "en:Say you hear he arrived last month: is that right?" "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "They say no, they came this month." "唔係，我呢個月嚟嘅。" "No, I came this month." "w:唔係，我呢個月嚟嘅。"
+  narrate [ "en:They say no, they came this month." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask what day they are free: you'd like to ask them to dinner." "你禮拜幾得閒呀？我想請你食飯。" "What day are you free? I'd like to ask you to dinner." "w:你禮拜幾得閒呀？我想請你食飯。"
+  narrate [ "en:Ask what day they are free: you'd like to ask them to dinner." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "They say: how about tomorrow?" "聽日好唔好呀？" "How about tomorrow?" "w:聽日好唔好呀？"
+  narrate [ "en:They say: how about tomorrow?" "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask if they have been to England before." "你有冇去過英國呀？" "Have you been to England before?" "w:你有冇去過英國呀？"
+  narrate [ "en:Ask if they have been to England before." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "They say yes, they went in 1968 and came back last year." "有，一九六八年去嘅，舊年返嚟。" "Yes, I went in 1968, and came back last year." "w:有，一九六八年去嘅，舊年返嚟。"
+  narrate [ "en:They say yes, they went in 1968 and came back last year." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask if they have relatives in the States." "你喺美國有冇親戚呀？" "Do you have relatives in the States?" "w:你喺美國有冇親戚呀？"
+  narrate [ "en:Ask if they have relatives in the States." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "They say no relatives, but a few friends in San Francisco." "冇親戚，但係喺三藩市有幾個朋友。" "No relatives there, but I have a few friends in San Francisco." "w:冇親戚，但係喺三藩市有幾個朋友。"
+  narrate [ "en:They say no relatives, but a few friends in San Francisco." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say: be sure to come and see me when you get to San Francisco." "到咗三藩市，至緊要嚟我度坐吓啊。" "Be sure to come and see me when you get to San Francisco." "w:到咗三藩市，至緊要嚟我度坐吓啊。"
+  narrate [ "en:Say: be sure to come and see me when you get to San Francisco." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "親戚" "w:親戚"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

@@ -1,0 +1,49 @@
+lesson-title: "First this, then that"
+lesson-objective: "Say what you'll do first and next, and give directions by intersections."
+cards: reduce [
+  explain "First this, then that."
+  narrate [ "en:First this, then that." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  build [ "唔該" "你" "去" "中環" "先" "然後" "去" "九龍" ] "唔該你去中環先，然後去九龍。" "Please go to Central first, and after that go to Kowloon." "w:唔該你去中環先，然後去九龍。"
+  narrate [ "en:Build the sentence: Please go to Central first, and after that go to Kowloon." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "我" "想" "去" "買嘢" "先" "然後" "返學" ] "我想去買嘢先，然後返學。" "I think I'll go shopping first, and after that go to school." "w:我想去買嘢先，然後返學。"
+  narrate [ "en:Build the sentence: I think I'll go shopping first, and after that go to school." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "換衫" "change clothes" "w:換衫" "w:換衫"
+  narrate [ "en:New word." "en:It means change clothes. Say it aloud." ]
+  recall "change clothes" "換衫" "change clothes" "w:換衫"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "叫車" "call for a cab" "w:叫車" "w:叫車"
+  narrate [ "en:New word." "en:It means call for a cab. Say it aloud." ]
+  recall "call for a cab" "叫車" "call for a cab" "w:叫車"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "我" "想" "換衫" "先" "然後" "打電話" "叫車" ] "我想換衫先，然後打電話叫車。" "I'll change clothes first, and then call for a cab." "w:我想換衫先，然後打電話叫車。"
+  narrate [ "en:Build the sentence: I'll change clothes first, and then call for a cab." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "街口" "intersection; street corner" "w:街口" "w:街口"
+  narrate [ "en:New word." "en:It means an intersection, or street corner. Say it aloud." ]
+  recall "intersection; street corner" "街口" "intersection; street corner" "w:街口"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "過" "三" "個" "街口" "就" "到" "嘞" ] "過三個街口，就到嘞。" "Pass three intersections, and there it is." "w:過三個街口，就到嘞。"
+  narrate [ "en:Build the sentence: Pass three intersections, and there it is." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "過" "咗" "第" "三" "個" "街口" "就" "轉左" ] "過咗第三個街口，就轉左。" "When you've passed the third intersection, turn left." "w:過咗第三個街口，就轉左。"
+  narrate [ "en:Build the sentence: When you've passed the third intersection, turn left." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "由" "呢度" "點" "去" "天星碼頭" "呀" ] "由呢度點去天星碼頭呀？" "How do you get to the Star Ferry from here?" "w:由呢度點去天星碼頭呀？"
+  narrate [ "en:Build the sentence: How do you get to the Star Ferry from here?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "出去" "go out" "w:出去" "word-ceot1-heoi3"
+  narrate [ "en:New word." "yue:出去" "en:It means go out. Say it aloud." ]
+  recall "go out" "出去" "go out" "word-ceot1-heoi3"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "我" "而家" "出去" "德輔道中" "等" "你" ] "我而家出去德輔道中等你。" "Now I'm going out to Des Voeux Road Central to wait for you." "w:我而家出去德輔道中等你。"
+  narrate [ "en:Build the sentence: Now I'm going out to Des Voeux Road Central to wait for you." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "唔" "好" "由" "呢度" "出去" ] "唔好由呢度出去。" "Don't go out this way." "w:唔好由呢度出去。"
+  narrate [ "en:Build the sentence: Don't go out this way." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "Say you'll have a cup of tea first, and then go to work." "我想飲杯茶先，然後返工。" "I'll have a cup of tea first, and then go to work." "w:我想飲杯茶先，然後返工。"
+  narrate [ "en:Say you'll have a cup of tea first, and then go to work." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask how to get to Central Market from here." "由呢度點去中環街市呀？" "How do you get to Central Market from here?" "w:由呢度點去中環街市呀？"
+  narrate [ "en:Ask how to get to Central Market from here." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say: after you pass the Mandarin Hotel, turn right." "過咗文華酒店，就轉右。" "After you pass the Mandarin Hotel, turn right." "w:過咗文華酒店，就轉右。"
+  narrate [ "en:Say: after you pass the Mandarin Hotel, turn right." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "街口" "w:街口"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

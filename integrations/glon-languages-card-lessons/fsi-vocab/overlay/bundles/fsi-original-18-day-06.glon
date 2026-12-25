@@ -1,0 +1,55 @@
+lesson-title: "It's been a year"
+lesson-objective: "Say how long it has been since something happened, and say where people live now."
+cards: reduce [
+  explain "How long since."
+  narrate [ "en:How long since." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  introduce "結" "tie; the verb part of get married" "w:結" "w:結"
+  narrate [ "en:New word." "en:In get married, it is the verb part: married, with the suffix for done between. Say it aloud." ]
+  recall "tie; the verb part of get married" "結" "tie; the verb part of get married" "w:結"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "婚" "marriage; the object part of get married" "w:婚" "w:婚"
+  narrate [ "en:New word." "en:It is the marriage part of get married. Say it aloud." ]
+  recall "marriage; the object part of get married" "婚" "marriage; the object part of get married" "w:婚"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "搬" "move (house, things)" "w:搬" "w:搬"
+  narrate [ "en:New word." "en:It means move, as in move house. Say it aloud." ]
+  recall "move (house, things)" "搬" "move (house, things)" "w:搬"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "佢" "結" "咗" "婚" "一" "年" ] "佢結咗婚一年。" "He's been married for one year." "w:佢結咗婚一年。"
+  narrate [ "en:Build the sentence: He's been married for one year." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "佢" "搬" "咗" "屋" "兩" "年" ] "佢搬咗屋兩年。" "It's been two years since he moved." "w:佢搬咗屋兩年。"
+  narrate [ "en:Build the sentence: It's been two years since he moved." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "我" "架" "車" "買" "咗" "三" "年" ] "我架車買咗三年。" "I've had this car for three years." "w:我架車買咗三年。"
+  narrate [ "en:Build the sentence: I've had this car for three years." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "呢" "間" "屋" "我哋" "住" "咗" "三" "個" "月" "喇" ] "呢間屋我哋住咗三個月喇。" "We've lived in this house three months." "w:呢間屋我哋住咗三個月喇。"
+  narrate [ "en:Build the sentence: We've lived in this house three months." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "大陸" "the mainland (of China)" "w:大陸" "w:大陸"
+  narrate [ "en:New word." "en:It means the Mainland of China. Say it aloud." ]
+  recall "the mainland (of China)" "大陸" "the mainland (of China)" "w:大陸"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "我" "嘅" "細路哥" "住" "喺" "大陸" ] "我嘅細路哥住喺大陸。" "My children live on the Mainland." "w:我嘅細路哥住喺大陸。"
+  narrate [ "en:Build the sentence: My children live on the Mainland." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "澳門" "Macau" "w:澳門" "w:澳門"
+  narrate [ "en:New word." "en:It means Macau. Say it aloud." ]
+  recall "Macau" "澳門" "Macau" "w:澳門"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "我" "媽媽" "住" "喺" "澳門" ] "我媽媽住喺澳門。" "My mother lives in Macau." "w:我媽媽住喺澳門。"
+  narrate [ "en:Build the sentence: My mother lives in Macau." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "佢" "以前" "住" "喺" "澳門" "而家" "住" "喺" "邊度" "呀" ] "佢以前住喺澳門，而家住喺邊度呀？" "She lived in Macau before. Where does she live now?" "w:佢以前住喺澳門，而家住喺邊度呀？"
+  narrate [ "en:Build the sentence: She lived in Macau before. Where does she live now?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "With an object, the time since comes after the whole verb phrase: 佢結咗婚一年 'it's been a year since he married'. A topic first is also common: 呢間屋我哋住咗三個月喇."
+  narrate [ "en:With an object, the time since comes after the whole verb phrase: married, one year." "en:Putting the topic first is also common: this house, we have lived in it three months." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "Say you've been married three years." "我結咗婚三年。" "I've been married three years." "w:我結咗婚三年。"
+  narrate [ "en:Say you've been married three years." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask how long they have been married." "你結咗婚幾耐呀？" "How long have you been married?" "w:你結咗婚幾耐呀？"
+  narrate [ "en:Ask how long they have been married." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "They say not very long: only eleven months." "冇幾耐，淨係十一個月啫。" "Not very long: only eleven months." "w:冇幾耐，淨係十一個月啫。"
+  narrate [ "en:They say not very long: only eleven months." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say he lives in Canton." "佢住喺廣州。" "He lives in Canton." "w:佢住喺廣州。"
+  narrate [ "en:Say he lives in Canton." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "大陸" "w:大陸"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

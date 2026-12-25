@@ -1,0 +1,47 @@
+lesson-title: "Follow me"
+lesson-objective: "Ask someone to follow you or not, and say who you're going with or taking somewhere."
+cards: reduce [
+  explain "Following, taking, and going with someone."
+  narrate [ "en:Following, taking, and going with someone." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  build [ "唔該" "你" "跟住" "我" "嚟" "啦" ] "唔該你跟住我嚟啦。" "Please follow me." "w:唔該你跟住我嚟啦。"
+  narrate [ "en:Build the sentence: Please follow me." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  recall "don't (do it)" "唔好" "don't (do it)" "word-m4-hou2"
+  narrate [ "en:From an earlier lesson. Say the Cantonese for this meaning, then reveal the answer." ]
+  build [ "唔好" "跟住" "我" "嚟" "啦" ] "唔好跟住我嚟啦。" "Don't follow me, please." "w:唔好跟住我嚟啦。"
+  narrate [ "en:Build the sentence: Don't follow me, please." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "跟" "follow (before another verb)" "w:跟" "w:跟"
+  narrate [ "en:New word." "en:It means follow, before another verb. Say it aloud." ]
+  recall "follow (before another verb)" "跟" "follow (before another verb)" "w:跟"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "使" "唔" "使" "跟" "你" "去" "呀" ] "使唔使跟你去呀？" "Should I follow you?" "w:使唔使跟你去呀？"
+  narrate [ "en:Build the sentence: Should I follow you?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "送" "take (someone) to a place and leave them; deliver" "w:送" "w:送"
+  narrate [ "en:New word." "en:It means take someone to a place and leave them there. Say it aloud." ]
+  recall "take (someone) to a place and leave them; deliver" "送" "take (someone) to a place and leave them; deliver" "w:送"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "我" "送" "我" "個" "女" "去" "學校" ] "我送我個女去學校。" "I'm taking my daughter to school." "w:我送我個女去學校。"
+  narrate [ "en:Build the sentence: I'm taking my daughter to school." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "我" "同" "黃" "小姐" "去" ] "我同黃小姐去。" "I'm going with Miss Wong." "w:我同黃小姐去。"
+  narrate [ "en:Build the sentence: I'm going with Miss Wong." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "黃" "太太" "唔" "同" "我" "太太" "去" ] "黃太太唔同我太太去。" "Mrs Wong isn't going with my wife." "w:黃太太唔同我太太去。"
+  narrate [ "en:Build the sentence: Mrs Wong isn't going with my wife." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "我" "唔" "想" "同" "李太" "去" ] "我唔想同李太去。" "I don't want to go with Mrs Lee." "w:我唔想同李太去。"
+  narrate [ "en:Build the sentence: I don't want to go with Mrs Lee." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "跟住 'follow' can be the only verb; 跟 must have another verb after it: 跟你去. 送 'see someone to a place and leave them'; 帶 'take along' (they stay with you). 同 'with' has a negative: 唔同我去 'not going with me'."
+  narrate [ "en:Follow, on its own, can be the only verb. The short form must have another verb after it." "en:Take and leave, versus take along. With has a negative: not going with me." ]
+  build [ "佢" "帶" "我" "去" "買嘢" ] "佢帶我去買嘢。" "She took me shopping." "w:佢帶我去買嘢。"
+  narrate [ "en:Build the sentence: She took me shopping." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "Ask who he's going shopping with." "你同邊個去買嘢呀？" "Who are you going shopping with?" "w:你同邊個去買嘢呀？"
+  narrate [ "en:Ask who he's going shopping with." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say you're going with your wife." "我同我太太去。" "I'm going with my wife." "w:我同我太太去。"
+  narrate [ "en:Say you're going with your wife." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say you're taking your son to Dr Chan's." "我送我個仔去陳醫生度。" "I'm taking my son to Dr Chan's." "w:我送我個仔去陳醫生度。"
+  narrate [ "en:Say you're taking your son to Dr Chan's." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask if you should follow him." "使唔使跟你去呀？" "Should I follow you?" "w:使唔使跟你去呀？"
+  narrate [ "en:Ask if you should follow him." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "送" "w:送"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

@@ -1,0 +1,46 @@
+lesson-title: "On the telephone"
+lesson-objective: "Give approximate times and prices, pass messages on, and run whole telephone calls."
+cards: reduce [
+  explain "Putting it together: about what time, and whole telephone calls."
+  narrate [ "en:Putting it all together: about what time, and whole telephone calls." ]
+  introduce "咁上下" "approximately; about" "w:咁上下" "w:咁上下"
+  narrate [ "en:New word." "en:After a number it means about, or approximately. Say it aloud." ]
+  recall "approximately; about" "咁上下" "approximately; about" "w:咁上下"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "而家" "七" "點" "咁上下" "啦" ] "而家七點咁上下啦。" "It's about seven o'clock." "w:而家七點咁上下啦。"
+  narrate [ "en:Build the sentence: It's about seven o'clock." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  recall "half; half past (after 點)" "半" "half; half past (after 點)" "word-bun3"
+  narrate [ "en:From an earlier lesson. Say the Cantonese for this meaning, then reveal the answer." ]
+  build [ "而家" "點" "半" "咁上下" "啦" ] "而家點半咁上下啦。" "It's about half past one." "w:而家點半咁上下啦。"
+  narrate [ "en:Build the sentence: It's about half past one." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "呢" "條" "短褲" "十" "蚊" "咁上下" "啦" ] "呢條短褲十蚊咁上下啦。" "These shorts are about ten dollars." "w:呢條短褲十蚊咁上下啦。"
+  narrate [ "en:Build the sentence: These shorts are about ten dollars." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "咁上下 after a number makes it approximate. With 點半 'half past one', the 一 is left out: 點半 alone means 1:30."
+  narrate [ "en:About, after a number, makes it approximate. Half past one leaves out the word one." ]
+  build [ "叫" "佢" "返嚟" "食晏" "啦" ] "叫佢返嚟食晏啦。" "Tell her to come back for lunch." "w:叫佢返嚟食晏啦。"
+  narrate [ "en:Build the sentence: Tell her to come back for lunch." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "Say it in Cantonese (FSI section V). On the telephone: you speak, then the other person responds."
+  narrate [ "en:Say it in Cantonese. On the telephone: you speak first, then the other person responds." ]
+  recall "Answer the phone: hello, who are you calling?" "喂，搵邊位呀？" "Hello, who are you calling?" "w:喂，搵邊位呀？"
+  narrate [ "en:Answer the phone: hello, who are you calling?" "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "The caller asks for Mr Cheung to come to the phone." "唔該你叫張先生聽電話啦。" "Please ask Mr Cheung to come to the phone." "w:唔該你叫張先生聽電話啦。"
+  narrate [ "en:The caller asks for Mr Cheung to come to the phone." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say Mr Cheung is out, and ask what it is about." "張先生出咗街。有咩嘢事呀？" "Mr Cheung is out. What is it about?" "w:張先生出咗街。有咩嘢事呀？"
+  narrate [ "en:Say Mr Cheung is out, and ask what it is about." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "The caller says his name is Wong, and asks Mr Cheung to call him when he gets back." "我姓黃。佢返嚟，唔該你叫佢打電話畀我啦。" "My name is Wong. Please ask him to call me when he gets back." "w:我姓黃。佢返嚟，唔該你叫佢打電話畀我啦。"
+  narrate [ "en:The caller says his name is Wong, and asks Mr Cheung to call him when he gets back." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask what his name was, and ask him to speak louder." "你叫咩名話？唔該大聲啲啦。" "What did you say your name was? Please speak louder." "w:你叫咩名話？唔該大聲啲啦。"
+  narrate [ "en:Ask what his name was, and ask him to speak louder." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say Mrs Ho has gone to work." "何太返咗工。" "Mrs Ho has gone to work." "w:何太返咗工。"
+  narrate [ "en:Say Mrs Ho has gone to work." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask when Mr Chan is coming home." "陳先生幾時返嚟呀？" "When is Mr Chan coming home?" "w:陳先生幾時返嚟呀？"
+  narrate [ "en:Ask when Mr Chan is coming home." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say you don't know, and ask if there's a message." "我唔知。有咩嘢事呀？" "I don't know. Is there a message?" "w:我唔知。有咩嘢事呀？"
+  narrate [ "en:Say you don't know, and ask if there's a message." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Tell the caller he has the wrong number." "搭錯線。" "You have the wrong number." "w:搭錯線。"
+  narrate [ "en:Tell the caller he has the wrong number." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say: when he comes back, I'll tell him." "佢返嚟，我話佢知啦。" "When he comes back, I'll tell him." "w:佢返嚟，我話佢知啦。"
+  narrate [ "en:Say: when he comes back, I'll tell him." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "電話" "w:電話"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

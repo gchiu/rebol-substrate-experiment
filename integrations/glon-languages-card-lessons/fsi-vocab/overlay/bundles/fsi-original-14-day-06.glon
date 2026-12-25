@@ -1,0 +1,71 @@
+lesson-title: "Chinese or Western food?"
+lesson-objective: "Choose between kinds of food, say you like both, and talk about what you have and haven't done."
+cards: reduce [
+  explain "Kinds of food, and things you have and haven't done."
+  narrate [ "en:Kinds of food, and things you have and haven't done." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  introduce "中菜" "Chinese food" "w:中菜" "w:中菜"
+  narrate [ "en:New word." "en:It means Chinese food. Say it aloud." ]
+  recall "Chinese food" "中菜" "Chinese food" "w:中菜"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "西餐" "Western food; a Western meal" "w:西餐" "word-sai1-caan1"
+  narrate [ "en:New word." "yue:西餐" "en:It means Western food. Say it aloud." ]
+  recall "Western food; a Western meal" "西餐" "Western food; a Western meal" "word-sai1-caan1"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "上海菜" "Shanghai food" "w:上海菜" "w:上海菜"
+  narrate [ "en:New word." "en:It means Shanghai food. Say it aloud." ]
+  recall "Shanghai food" "上海菜" "Shanghai food" "w:上海菜"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "廣東菜" "Cantonese food" "w:廣東菜" "w:廣東菜"
+  narrate [ "en:New word." "en:It means Cantonese food. Say it aloud." ]
+  recall "Cantonese food" "廣東菜" "Cantonese food" "w:廣東菜"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "日本菜" "Japanese food" "w:日本菜" "w:日本菜"
+  narrate [ "en:New word." "en:It means Japanese food. Say it aloud." ]
+  recall "Japanese food" "日本菜" "Japanese food" "w:日本菜"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "你" "鍾意" "中菜" "定係" "西餐" "呢" ] "你鍾意中菜定係西餐呢？" "Would you prefer Chinese food, or Western food?" "w:你鍾意中菜定係西餐呢？"
+  narrate [ "en:Build the sentence: Would you prefer Chinese food, or Western food?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "隨便" "啦" "中菜" "同" "西餐" "都" "得" ] "隨便啦。中菜同西餐都得。" "Either one. Chinese and Western food are both fine." "w:隨便啦。中菜同西餐都得。"
+  narrate [ "en:Build the sentence: Either one. Chinese and Western food are both fine." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "樣" "kind; sort" "w:樣" "word-joeng6"
+  narrate [ "en:New word." "yue:樣" "en:It means a kind, or sort. Say it aloud." ]
+  recall "kind; sort" "樣" "kind; sort" "word-joeng6"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "我" "兩" "樣" "都" "鍾意" ] "我兩樣都鍾意。" "I like both kinds." "w:我兩樣都鍾意。"
+  narrate [ "en:Build the sentence: I like both kinds." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "酒家" "Chinese restaurant" "w:酒家" "nar-yue-4c1777fc06"
+  narrate [ "en:New word." "yue:酒家" "en:It means a Chinese restaurant. Say it aloud." ]
+  recall "Chinese restaurant" "酒家" "Chinese restaurant" "nar-yue-4c1777fc06"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "我" "未" "嚟" "過" "呢" "間" "酒家" ] "我未嚟過呢間酒家。" "I've never been to this restaurant." "w:我未嚟過呢間酒家。"
+  narrate [ "en:Build the sentence: I've never been to this restaurant." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "我" "未" "揸" "過" "車" ] "我未揸過車。" "I've never driven a car." "w:我未揸過車。"
+  narrate [ "en:Build the sentence: I've never driven a car." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "你" "食" "晒" "啲" "蝦" "未" "呀" ] "你食晒啲蝦未呀？" "Have you eaten up all the shrimp?" "w:你食晒啲蝦未呀？"
+  narrate [ "en:Build the sentence: Have you eaten up all the shrimp?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "食" "晒" "嘞" "我" "重" "想" "愛" "啲" "添" ] "食晒嘞，我重想愛啲添。" "I've eaten them all, and I want some more." "w:食晒嘞，我重想愛啲添。"
+  narrate [ "en:Build the sentence: I've eaten them all, and I want some more." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  recall "time (occasion)" "次" "time (occasion)" "word-ci3"
+  narrate [ "en:From an earlier lesson. Say the Cantonese for this meaning, then reveal the answer." ]
+  build [ "你" "去" "過" "幾多" "次" "呀" ] "你去過幾多次呀？" "How many times have you been there?" "w:你去過幾多次呀？"
+  narrate [ "en:Build the sentence: How many times have you been there?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "一次" "都" "未" "去" "過" ] "一次都未去過。" "I've never been even once." "w:一次都未去過。"
+  narrate [ "en:Build the sentence: I've never been even once." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "未 + verb + 過 'have never…': 我未嚟過 'I've never been here'. 晒 + 未呀? 'all … yet?' 一次都未去過 'not been even once'."
+  narrate [ "en:Not yet, a verb, and the experience ending: have never done it." "en:Not even once: one time, even, not yet, gone." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "Ask if she prefers Shanghai food or Cantonese food." "你鍾意上海菜定係廣東菜呢？" "Would you prefer Shanghai food or Cantonese food?" "w:你鍾意上海菜定係廣東菜呢？"
+  narrate [ "en:Ask if she prefers Shanghai food or Cantonese food." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say you like both." "我兩樣都鍾意。" "I like both kinds." "w:我兩樣都鍾意。"
+  narrate [ "en:Say you like both." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask if he has ever used chopsticks." "你用過筷子未呀？" "Have you ever used chopsticks?" "w:你用過筷子未呀？"
+  narrate [ "en:Ask if he has ever used chopsticks." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say not yet." "未。" "Not yet." "word-mei6"
+  narrate [ "en:Say not yet." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask if he has eaten Japanese food before." "你食過日本菜未呀？" "Have you eaten Japanese food before?" "w:你食過日本菜未呀？"
+  narrate [ "en:Ask if he has eaten Japanese food before." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "中菜" "w:中菜"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

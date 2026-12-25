@@ -1,0 +1,73 @@
+lesson-title: "Clothes to be washed"
+lesson-objective: "Ask hotel staff for laundry, say when you're leaving, and ask if it can be done in time."
+cards: reduce [
+  explain "FSI Lesson 23. A tourist in a Hong Kong hotel has rung for the roomboy."
+  narrate [ "en:Lesson twenty-three. A tourist in a Hong Kong hotel has rung for the roomboy." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  introduce "侍仔" "roomboy; waiter (in a hotel)" "w:侍仔" "w:侍仔"
+  narrate [ "en:New word." "en:It means a roomboy in a hotel. Say it aloud." ]
+  recall "roomboy; waiter (in a hotel)" "侍仔" "roomboy; waiter (in a hotel)" "w:侍仔"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "吩咐" "instructions; to instruct" "w:吩咐" "w:吩咐"
+  narrate [ "en:New word." "en:It means instructions. Say it aloud." ]
+  recall "instructions; to instruct" "吩咐" "instructions; to instruct" "w:吩咐"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "先生" "有" "咩嘢" "吩咐" "呀" ] "先生有咩嘢吩咐呀？" "Yes sir: you called?" "w:先生有咩嘢吩咐呀？"
+  narrate [ "en:Build the sentence: Yes sir: you called?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "衫" "clothes" "w:衫" "word-saam1"
+  narrate [ "en:New word." "yue:衫" "en:It means clothes. Say it aloud." ]
+  recall "clothes" "衫" "clothes" "word-saam1"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "洗" "wash" "w:洗" "word-sai2"
+  narrate [ "en:New word." "yue:洗" "en:It means wash. Say it aloud." ]
+  recall "wash" "洗" "wash" "word-sai2"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "我" "有" "啲" "衫" "要" "洗" "嘅" ] "我有啲衫要洗嘅。" "I have some clothes to be washed." "w:我有啲衫要洗嘅。"
+  narrate [ "en:Build the sentence: I have some clothes to be washed." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "好" "畀" "我" "就" "得" "嘞" ] "好，畀我就得嘞。" "Fine: give them to me and they'll be done." "w:好，畀我就得嘞。"
+  narrate [ "en:Build the sentence: Fine: give them to me and they'll be done." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "後日" "the day after tomorrow" "w:後日" "w:後日"
+  narrate [ "en:New word." "en:It means the day after tomorrow. Say it aloud." ]
+  recall "the day after tomorrow" "後日" "the day after tomorrow" "w:後日"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "朝早" "morning" "w:朝早" "w:朝早"
+  narrate [ "en:New word." "en:It means morning. Say it aloud." ]
+  recall "morning" "朝早" "morning" "w:朝早"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "我" "後日" "朝早" "要" "走" "嘞" ] "我後日朝早要走嘞。" "I'm leaving the day after tomorrow in the morning." "w:我後日朝早要走嘞。"
+  narrate [ "en:Build the sentence: I'm leaving the day after tomorrow in the morning." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "切" "in time (after verb + 得)" "w:切" "w:切"
+  narrate [ "en:New word." "en:After a verb and the particle for able to, it means in time. Say it aloud." ]
+  recall "in time (after verb + 得)" "切" "in time (after verb + 得)" "w:切"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "洗" "唔" "洗" "得" "切" "呢" ] "洗唔洗得切呢？" "Will you be able to get them washed in time?" "w:洗唔洗得切呢？"
+  narrate [ "en:Build the sentence: Will you be able to get them washed in time?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "得" "嘅" ] "得嘅。" "Yes indeed." "w:得嘅。"
+  narrate [ "en:Build the sentence: Yes indeed." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "下晝" "afternoon" "w:下晝" "w:下晝"
+  narrate [ "en:New word." "en:It means afternoon. Say it aloud." ]
+  recall "afternoon" "下晝" "afternoon" "w:下晝"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "拎返嚟" "bring back" "w:拎返嚟" "w:拎返嚟"
+  narrate [ "en:New word." "en:It means bring back. Say it aloud." ]
+  recall "bring back" "拎返嚟" "bring back" "w:拎返嚟"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "聽日" "下晝" "一定" "拎返嚟" "畀" "你" ] "聽日下晝一定拎返嚟畀你。" "We'll bring it back to you tomorrow afternoon without fail." "w:聽日下晝一定拎返嚟畀你。"
+  narrate [ "en:Build the sentence: We'll bring it back to you tomorrow afternoon without fail." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "先生有咩嘢吩咐呀? 'what instructions does the gentleman have?' is how staff answer a call. Verb + 得 + 切 means 'able to … in time': 洗得切 'can wash in time'; 洗唔洗得切? 'can you get it washed in time?'"
+  narrate [ "en:What instructions does the gentleman have? is how staff answer a call." "en:Wash, able to, in time, means it can be washed in time." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "You are the roomboy. Answer the call." "先生有咩嘢吩咐呀？" "Yes sir: you called?" "w:先生有咩嘢吩咐呀？"
+  narrate [ "en:You are the roomboy. Answer the call." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "You are the tourist. Say you have some clothes to be washed." "我有啲衫要洗嘅。" "I have some clothes to be washed." "w:我有啲衫要洗嘅。"
+  narrate [ "en:You are the tourist. Say you have some clothes to be washed." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the roomboy, say fine, give them to me." "好，畀我就得嘞。" "Fine: give them to me and they'll be done." "w:好，畀我就得嘞。"
+  narrate [ "en:As the roomboy, say fine, give them to me." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the tourist, say you're leaving the day after tomorrow in the morning: can they be washed in time?" "我後日朝早要走嘞。洗唔洗得切呢？" "I'm leaving the day after tomorrow in the morning. Will you be able to get them washed in time?" "w:我後日朝早要走嘞。洗唔洗得切呢？"
+  narrate [ "en:As the tourist, say you're leaving the day after tomorrow in the morning: can they be washed in time?" "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the roomboy, say yes: we'll bring them back tomorrow afternoon without fail." "得嘅。聽日下晝一定拎返嚟畀你。" "Yes indeed. We'll bring it back to you tomorrow afternoon without fail." "w:得嘅。聽日下晝一定拎返嚟畀你。"
+  narrate [ "en:As the roomboy, say yes: we'll bring them back tomorrow afternoon without fail." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "洗" "w:洗"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

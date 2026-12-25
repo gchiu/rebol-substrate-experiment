@@ -1,0 +1,41 @@
+lesson-title: "My writing is awful"
+lesson-objective: "Ask how someone is doing, say how well people write, and compare."
+cards: reduce [
+  explain "How is the writing going?"
+  narrate [ "en:How is the writing going?" ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  build [ "學" "得" "點" "呀" ] "學得點呀？" "How are you doing?" "w:學得點呀？"
+  narrate [ "en:Build the sentence: How are you doing?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "差" "poor; bad" "w:差" "w:差"
+  narrate [ "en:New word." "en:It means poor, or bad. Say it aloud." ]
+  recall "poor; bad" "差" "poor; bad" "w:差"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "寫" "得" "好" "差" ] "寫得好差。" "My writing is awful." "w:寫得好差。"
+  narrate [ "en:Build the sentence: My writing is awful." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "我" "細佬" "寫" "得" "唔錯" "但係" "我" "寫" "得" "冇" "佢" "咁" "靚" ] "我細佬寫得唔錯，但係我寫得冇佢咁靚。" "My younger brother writes pretty well, but I don't write as well as he." "w:我細佬寫得唔錯，但係我寫得冇佢咁靚。"
+  narrate [ "en:Build the sentence: My younger brother writes pretty well, but I don't write as well as he." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "呢" "啲" "字" "係" "唔" "係" "你" "寫" "㗎" ] "呢啲字係唔係你寫㗎？" "These characters: are they ones you wrote?" "w:呢啲字係唔係你寫㗎？"
+  narrate [ "en:Build the sentence: These characters: are they ones you wrote?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "冇錯" ] "冇錯。" "That's right." "w:冇錯。"
+  narrate [ "en:Build the sentence: That's right." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "寫" "得" "唔錯" "呀" "學" "得" "幾" "快" "噃" ] "寫得唔錯呀。學得幾快噃。" "They're written quite well. You learn fast!" "w:寫得唔錯呀。學得幾快噃。"
+  narrate [ "en:Build the sentence: They're written quite well. You learn fast!" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "先生" "好" "啫" ] "先生好啫。" "It's just that the teacher is good." "w:先生好啫。"
+  narrate [ "en:Build the sentence: It's just that the teacher is good." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "點呀? after verb + 得 asks how it's going: 學得點呀? 'how is your learning going?' To compare how two people do something: 我寫得冇佢咁靚 'I don't write as nicely as he does'."
+  narrate [ "en:How, after a verb and this particle, asks how it is going." "en:To compare: I write not as nicely as he does." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "As Miss Jones, ask how she's doing." "學得點呀？" "How are you doing?" "w:學得點呀？"
+  narrate [ "en:As Miss Jones, ask how she's doing." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As Miss Lee, say your writing is awful: your brother writes well, but you don't write as well." "寫得好差。我細佬寫得唔錯，但係我寫得冇佢咁靚。" "My writing is awful. My younger brother writes pretty well, but I don't write as well as he." "w:寫得好差。我細佬寫得唔錯，但係我寫得冇佢咁靚。"
+  narrate [ "en:As Miss Lee, say your writing is awful: your brother writes well, but you don't write as well." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As Miss Jones, see some characters and ask if she wrote them." "呢啲字係唔係你寫㗎？" "These characters: are they ones you wrote?" "w:呢啲字係唔係你寫㗎？"
+  narrate [ "en:As Miss Jones, see some characters and ask if she wrote them." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say they're quite well written: she learns fast!" "寫得唔錯呀。學得幾快噃。" "They're written quite well. You learn fast!" "w:寫得唔錯呀。學得幾快噃。"
+  narrate [ "en:Say they're quite well written: she learns fast!" "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As Miss Lee, say it's just that the teacher is good." "先生好啫。" "It's just that the teacher is good." "w:先生好啫。"
+  narrate [ "en:As Miss Lee, say it's just that the teacher is good." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "寫字" "w:寫字"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

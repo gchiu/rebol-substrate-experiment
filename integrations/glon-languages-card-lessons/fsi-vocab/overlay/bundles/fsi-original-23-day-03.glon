@@ -1,0 +1,59 @@
+lesson-title: "Please press these trousers"
+lesson-objective: "Ask for something to be done for you, offer a list, and ask for a wake-up call."
+cards: reduce [
+  explain "One more thing."
+  narrate [ "en:One more thing." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  introduce "熨" "iron; press" "w:熨" "w:熨"
+  narrate [ "en:New word." "en:It means iron, or press. Say it aloud." ]
+  recall "iron; press" "熨" "iron; press" "w:熨"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "呀" "重" "有" "唔該" "你" "同" "我" "熨" "咗" "呢" "條" "褲" "啦" ] "呀，重有！唔該你同我熨咗呢條褲啦。" "Oh, there's something else! Please get these trousers pressed for me." "w:呀，重有！唔該你同我熨咗呢條褲啦。"
+  narrate [ "en:Build the sentence: Oh, there's something else! Please get these trousers pressed for me." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "好" "呀" ] "好呀。" "Yes, sir." "nar-yue-db25319f50"
+  narrate [ "en:Build the sentence: Yes, sir." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "單" "list; bill" "w:單" "w:單"
+  narrate [ "en:New word." "en:It means a list. Say it aloud." ]
+  recall "list; bill" "單" "list; bill" "w:單"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "等" "我" "寫" "返" "張" "單" "畀" "你" "啦" ] "等我寫返張單畀你啦。" "I'll write you a list." "w:等我寫返張單畀你啦。"
+  narrate [ "en:Build the sentence: I'll write you a list." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "重" "有" "咩嘢" "吩咐" "呀" ] "重有咩嘢吩咐呀？" "Anything else, sir?" "w:重有咩嘢吩咐呀？"
+  narrate [ "en:Build the sentence: Anything else, sir?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "瞓覺" "sleep; go to bed" "w:瞓覺" "word-fan3-gaau3"
+  narrate [ "en:New word." "yue:瞓覺" "en:It means sleep, go to bed. Say it aloud." ]
+  recall "sleep; go to bed" "瞓覺" "sleep; go to bed" "word-fan3-gaau3"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "我" "而家" "瞓覺" "嘞" ] "我而家瞓覺嘞。" "I'm going to bed now." "w:我而家瞓覺嘞。"
+  narrate [ "en:Build the sentence: I'm going to bed now." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "聽朝" "tomorrow morning" "w:聽朝" "w:聽朝"
+  narrate [ "en:New word." "en:It means tomorrow morning. Say it aloud." ]
+  recall "tomorrow morning" "聽朝" "tomorrow morning" "w:聽朝"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "叫醒" "wake (someone) up" "w:叫醒" "w:叫醒"
+  narrate [ "en:New word." "en:It means wake someone up. Say it aloud." ]
+  recall "wake (someone) up" "叫醒" "wake (someone) up" "w:叫醒"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "唔該" "你" "聽朝" "七" "點" "半" "叫醒" "我" "啦" ] "唔該你聽朝七點半叫醒我啦。" "Please wake me up tomorrow morning at 7:30." "w:唔該你聽朝七點半叫醒我啦。"
+  narrate [ "en:Build the sentence: Please wake me up tomorrow morning at 7:30." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "早" "early" "w:早" "word-zou2"
+  narrate [ "en:New word." "yue:早" "en:It means early. Say it aloud." ]
+  recall "early" "早" "early" "word-zou2"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "我" "要" "早" "啲" "出街" ] "我要早啲出街。" "I want to go out a little early." "w:我要早啲出街。"
+  narrate [ "en:Build the sentence: I want to go out a little early." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "唔該你同我熨咗條褲 'please get the trousers pressed for me': 咗 in a request means 'get it done', by you or by someone else. 早啲 'a little earlier than usual'."
+  narrate [ "en:Please, for me, press, done, these trousers: the suffix for done in a request means get it done." "en:Early, a little, means earlier than usual." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "As the tourist, say oh, something else: please get these trousers pressed." "呀，重有！唔該你同我熨咗呢條褲啦。" "Oh, there's something else! Please get these trousers pressed for me." "w:呀，重有！唔該你同我熨咗呢條褲啦。"
+  narrate [ "en:As the tourist, say oh, something else: please get these trousers pressed." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the roomboy, say yes sir: anything else?" "好呀。重有咩嘢吩咐呀？" "Yes, sir. Anything else?" "w:好呀。重有咩嘢吩咐呀？"
+  narrate [ "en:As the roomboy, say yes sir: anything else?" "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the tourist, say you're going to bed: please wake you at 7:30 tomorrow." "我而家瞓覺嘞。唔該你聽朝七點半叫醒我啦。" "I'm going to bed now. Please wake me up tomorrow morning at 7:30." "w:我而家瞓覺嘞。唔該你聽朝七點半叫醒我啦。"
+  narrate [ "en:As the tourist, say you're going to bed: please wake you at 7:30 tomorrow." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say you want to go out a little early." "我要早啲出街。" "I want to go out a little early." "w:我要早啲出街。"
+  narrate [ "en:Say you want to go out a little early." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "早" "w:早"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

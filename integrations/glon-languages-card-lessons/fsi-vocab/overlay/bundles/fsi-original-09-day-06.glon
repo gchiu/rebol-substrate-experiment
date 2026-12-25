@@ -1,0 +1,45 @@
+lesson-title: "Whose is this?"
+lesson-objective: "Ask and say whose something is, and tell 鍾意, 想 and 要 apart."
+cards: reduce [
+  explain "Whose is it, and what would you like?"
+  narrate [ "en:Whose is it, and what would you like?" ]
+  build [ "呢" "本" "書" "係" "邊個" "嘅" "呀" ] "呢本書係邊個嘅呀？" "Whose book is this?" "w:呢本書係邊個嘅呀？"
+  narrate [ "en:Build the sentence: Whose book is this?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "係" "我" "嘅" ] "係我嘅。" "It's mine." "w:係我嘅。"
+  narrate [ "en:Build the sentence: It's mine." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "嗰" "把" "遮" "係" "邊個" "㗎" ] "嗰把遮係邊個㗎？" "Whose is that umbrella?" "w:嗰把遮係邊個㗎？"
+  narrate [ "en:Build the sentence: Whose is that umbrella?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "係" "我" "工人" "嘅" ] "係我工人嘅。" "It's my servant's." "w:係我工人嘅。"
+  narrate [ "en:Build the sentence: It's my servant's." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "邊" "枝" "原子筆" "係" "你" "嘅" "呀" ] "邊枝原子筆係你嘅呀？" "Which ballpoint pen is yours?" "w:邊枝原子筆係你嘅呀？"
+  narrate [ "en:Build the sentence: Which ballpoint pen is yours?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "黑色" "嗰" "枝" ] "黑色嗰枝。" "The black one." "w:黑色嗰枝。"
+  narrate [ "en:Build the sentence: The black one." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "邊個嘅 'whose' versus 邊個 'which one': 邊個嘅朋友? 'whose friend?' 邊個朋友? 'which friend?' A few nouns take the owner directly: 我朋友, 我工人, 李小姐屋企."
+  narrate [ "en:Who, plus the possessive particle, means whose. Without it: which one." "en:A few nouns take the owner directly: my friend, my servant." ]
+  build [ "我" "好" "鍾意" "飲" "啤酒" ] "我好鍾意飲啤酒。" "I like beer very much." "w:我好鍾意飲啤酒。"
+  narrate [ "en:Build the sentence: I like beer very much." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "佢" "想" "飲" "咩嘢" "呀" ] "佢想飲咩嘢呀？" "What would he like to drink?" "w:佢想飲咩嘢呀？"
+  narrate [ "en:Build the sentence: What would he like to drink?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "佢" "鍾意" "飲" "咩嘢" "呀" ] "佢鍾意飲咩嘢呀？" "What does he like to drink? (What would he like?)" "w:佢鍾意飲咩嘢呀？"
+  narrate [ "en:Build the sentence: What does he like to drink? (What would he like?)." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "佢" "唔" "鍾意" "飲" "咖啡" ] "佢唔鍾意飲咖啡。" "He doesn't like coffee." "w:佢唔鍾意飲咖啡。"
+  narrate [ "en:Build the sentence: He doesn't like coffee." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "佢" "話" "我" "知" "佢" "想" "返嚟" "食晏" ] "佢話我知佢想返嚟食晏。" "She told me she was planning to come home for lunch." "w:佢話我知佢想返嚟食晏。"
+  narrate [ "en:Build the sentence: She told me she was planning to come home for lunch." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "佢" "話" "我" "知" "佢" "要" "返嚟" "食晏" ] "佢話我知佢要返嚟食晏。" "She told me she was coming home for lunch." "w:佢話我知佢要返嚟食晏。"
+  narrate [ "en:Build the sentence: She told me she was coming home for lunch." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "鍾意 'like' (in general), 想 'would like to' (maybe), 要 'going to' (decided). In a question, 鍾意飲咩嘢呀? is a polite way to ask what someone would like."
+  narrate [ "en:Like, in general. Would like to, maybe. Going to, decided." "en:In a question, like is a polite way to ask what someone wants." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "Ask whose pencils these are." "呢啲筆係邊個嘅呀？" "Whose pencils are these?" "w:呢啲筆係邊個嘅呀？"
+  narrate [ "en:Ask whose pencils these are." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say they are Miss Lee's." "係李小姐嘅。" "They're Miss Lee's." "w:係李小姐嘅。"
+  narrate [ "en:Say they are Miss Lee's." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask which umbrella is yours." "邊把遮係你嘅呀？" "Which umbrella is yours?" "w:邊把遮係你嘅呀？"
+  narrate [ "en:Ask which umbrella is yours." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say the bigger one." "大啲嗰把。" "The bigger one." "w:大啲嗰把。"
+  narrate [ "en:Say the bigger one." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say he would like some coffee very much." "佢好想飲咖啡。" "He'd like to have some coffee very much." "w:佢好想飲咖啡。"
+  narrate [ "en:Say he would like some coffee very much." "en:Say it in Cantonese. Then reveal the answer to check." ]
+]

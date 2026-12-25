@@ -1,0 +1,83 @@
+lesson-title: "Beef or pork?"
+lesson-objective: "Ask what something is, say what you want, and ask the price per catty."
+cards: reduce [
+  explain "FSI Lesson 7. A customer is at the meat counter of a grocery store. Today: what is this, beef or pork, and how much per catty?"
+  narrate [ "en:Lesson seven. A customer is at the meat counter of a grocery store. In this session: what is this, beef or pork, and how much per catty?" ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  introduce "伙記" "shop assistant; clerk" "w:伙記" "w:伙記"
+  narrate [ "en:New word." "en:It means a shop assistant, or clerk. Say it aloud." ]
+  recall "shop assistant; clerk" "伙記" "shop assistant; clerk" "w:伙記"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  recall "buy" "買" "buy" "word-maai5"
+  narrate [ "en:From an earlier lesson. Say the Cantonese for this meaning, then reveal the answer." ]
+  build [ "買" "咩嘢" "呀" ] "買咩嘢呀？" "What will you have?" "w:買咩嘢呀？"
+  narrate [ "en:Build what the clerk says: what will you have?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  recall "a little; comparative marker" "啲" "a little; comparative marker" "word-di1"
+  narrate [ "en:From an earlier lesson. Say the Cantonese for this meaning, then reveal the answer." ]
+  build [ "呢" "啲" "係" "咩嘢" "呀" ] "呢啲係咩嘢呀？" "What's this?" "w:呢啲係咩嘢呀？"
+  narrate [ "en:Build the sentence: What's this?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "嚟㗎" "particles stressing the noun in a question: what in the world is…?" "w:嚟㗎" "w:嚟㗎"
+  narrate [ "en:New word." "en:With is, before it, it stresses the noun: what in the world is this? Say it aloud." ]
+  recall "particles stressing the noun in a question: what in the world is…?" "嚟㗎" "particles stressing the noun in a question: what in the world is…?" "w:嚟㗎"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "呢" "啲" "係" "咩嘢" "嚟㗎" ] "呢啲係咩嘢嚟㗎？" "What's this?" "w:呢啲係咩嘢嚟㗎？"
+  narrate [ "en:Build the customer's question, with stress on what: what is this?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "牛肉" "beef" "w:牛肉" "word-ngau4-juk6"
+  narrate [ "en:New word." "yue:牛肉" "en:It means beef. Say it aloud." ]
+  recall "beef" "牛肉" "beef" "word-ngau4-juk6"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "呢" "啲" "係" "牛肉" ] "呢啲係牛肉。" "This is beef." "w:呢啲係牛肉。"
+  narrate [ "en:Build the sentence: This is beef." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "愛" "want; want to have" "w:愛" "w:愛"
+  narrate [ "en:New word." "en:It means want, or want to have. Say it aloud." ]
+  recall "want; want to have" "愛" "want; want to have" "w:愛"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "呢" "particle: and...? what about...? (softens a question)" "w:呢:ne1" "w:呢:ne1"
+  narrate [ "en:New word." "en:At the end of a question it softens it. After a noun alone it means: and what about...? Say it aloud." ]
+  recall "particle: and...? what about...? (softens a question)" "呢" "particle: and...? what about...? (softens a question)" "w:呢:ne1"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "你" "愛" "唔" "愛" "呢" ] "你愛唔愛呢？" "Do you want some?" "w:你愛唔愛呢？"
+  narrate [ "en:Build the sentence: Do you want some?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "豬肉" "pork" "w:豬肉" "w:豬肉"
+  narrate [ "en:New word." "en:It means pork. Say it aloud." ]
+  recall "pork" "豬肉" "pork" "w:豬肉"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "唔" "愛" "我" "想" "愛" "啲" "豬肉" ] "唔愛，我想愛啲豬肉。" "No, I don't; I want some pork." "w:唔愛，我想愛啲豬肉。"
+  narrate [ "en:Build the sentence: No, I don't; I want some pork." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "啲 is the measure for 'some' and for plurals: 啲豬肉 'some pork', 呢啲 'this (meat)' or 'these'. 愛唔愛呢? 'want or not?' FSI uses 愛 oi3 here; today you will more often hear 要."
+  narrate [ "en:This measure word means some, or the. With this in front, it means this, or these." "en:Want, or not want, makes the question. Today people often use a different verb for want here." ]
+  introduce "斤" "catty (about 600 g)" "w:斤" "word-gan1"
+  narrate [ "en:New word." "yue:斤" "en:It means a catty, about six hundred grams. Say it aloud." ]
+  recall "catty (about 600 g)" "斤" "catty (about 600 g)" "word-gan1"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "幾多" "錢" "斤" "呀" ] "幾多錢斤呀？" "How much is it per catty?" "w:幾多錢斤呀？"
+  narrate [ "en:Build the sentence: How much is it per catty?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "銀錢" "dollar (in a price with dimes); money" "w:銀錢:ngan4-cin2" "w:銀錢:ngan4-cin2"
+  narrate [ "en:New word." "en:It means dollars, after a price with dimes: four dollars sixty. Say it aloud." ]
+  recall "dollar (in a price with dimes); money" "銀錢" "dollar (in a price with dimes); money" "w:銀錢:ngan4-cin2"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "呢" "啲" "四" "個" "六" "銀錢" "斤" ] "呢啲四個六銀錢斤。" "This is $4.60 per catty." "w:呢啲四個六銀錢斤。"
+  narrate [ "en:Build the sentence: This is $4.60 per catty." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "Prices with dimes: 四個六 = $4.60 (four dollars, six dimes). 個 is the dollar measure here, and the price comes before the unit: 四個六銀錢斤 '$4.60 a catty'."
+  narrate [ "en:A price with dimes: four, the dollar measure word, six. That is four dollars sixty." "en:The price comes first and the unit last: four dollars sixty, per catty." ]
+  build [ "畀" "兩" "斤" "我" "啦" ] "畀兩斤我啦。" "Please give me two catties." "w:畀兩斤我啦。"
+  narrate [ "en:Build the sentence: Please give me two catties." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "You are the clerk. Ask the customer what she will have." "買咩嘢呀？" "What will you have?" "w:買咩嘢呀？"
+  narrate [ "en:You are the clerk. Ask the customer what she will have." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the customer, ask what this is." "呢啲係咩嘢嚟㗎？" "What's this?" "w:呢啲係咩嘢嚟㗎？"
+  narrate [ "en:As the customer, ask what this is." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the clerk, say it is beef, and ask if she wants some." "呢啲係牛肉。你愛唔愛呢？" "This is beef. Do you want some?" "w:呢啲係牛肉。你愛唔愛呢？"
+  narrate [ "en:As the clerk, say it is beef, and ask if she wants some." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the customer, say no: you want some pork. Ask how much per catty." "唔愛，我想愛啲豬肉。幾多錢斤呀？" "No, I want some pork. How much per catty?" "w:唔愛，我想愛啲豬肉。幾多錢斤呀？"
+  narrate [ "en:As the customer, say no: you want some pork. Ask how much per catty." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the clerk, say it is four dollars sixty a catty." "呢啲四個六銀錢斤。" "This is $4.60 per catty." "w:呢啲四個六銀錢斤。"
+  narrate [ "en:As the clerk, say it is four dollars sixty a catty." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the customer, ask for two catties." "畀兩斤我啦。" "Please give me two catties." "w:畀兩斤我啦。"
+  narrate [ "en:As the customer, ask for two catties." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "豬肉" "w:豬肉"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+  character "斤" "w:斤"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

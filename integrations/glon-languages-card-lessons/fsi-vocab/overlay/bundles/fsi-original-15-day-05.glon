@@ -1,0 +1,61 @@
+lesson-title: "Page forty, lesson three"
+lesson-objective: "Talk about pages and lessons in class, and use 'the first, the second…'."
+cards: reduce [
+  explain "In the classroom: pages and lessons."
+  narrate [ "en:In the classroom: pages and lessons." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  introduce "讀" "read; study" "w:讀" "w:讀"
+  narrate [ "en:New word." "en:It means read, or study. Say it aloud." ]
+  recall "read; study" "讀" "read; study" "w:讀"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "頁" "page" "w:頁" "w:頁"
+  narrate [ "en:New word." "en:It means a page. Say it aloud." ]
+  recall "page" "頁" "page" "w:頁"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "課" "lesson" "w:課" "word-fo3"
+  narrate [ "en:New word." "yue:課" "en:It means a lesson. Say it aloud." ]
+  recall "lesson" "課" "lesson" "word-fo3"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "第" "ordinal prefix: the …th" "w:第" "word-dai6"
+  narrate [ "en:New word." "yue:第" "en:Before a number, it makes it: the first, the second, the third. Say it aloud." ]
+  recall "ordinal prefix: the …th" "第" "ordinal prefix: the …th" "word-dai6"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "上次" "last time" "w:上次" "w:上次"
+  narrate [ "en:New word." "en:It means last time. Say it aloud." ]
+  recall "last time" "上次" "last time" "w:上次"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "我哋" "上次" "讀" "到" "第" "幾" "頁" "呀" ] "我哋上次讀到第幾頁呀？" "What page did we get to last time?" "w:我哋上次讀到第幾頁呀？"
+  narrate [ "en:Build the sentence: What page did we get to last time?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "讀" "到" "第" "四" "十" "三" "頁" ] "讀到第四十三頁。" "We got to page 43." "w:讀到第四十三頁。"
+  narrate [ "en:Build the sentence: We got to page 43." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "我哋" "上次" "讀" "第" "幾" "課" "呀" ] "我哋上次讀第幾課呀？" "What lesson did we do last time?" "w:我哋上次讀第幾課呀？"
+  narrate [ "en:Build the sentence: What lesson did we do last time?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "第" "三" "課" ] "第三課。" "We did lesson 3." "w:第三課。"
+  narrate [ "en:Build the sentence: We did lesson 3." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "打開" "open (a book)" "w:打開" "w:打開"
+  narrate [ "en:New word." "en:It means open, a book. Say it aloud." ]
+  recall "open (a book)" "打開" "open (a book)" "w:打開"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "打開" "本" "書" "第" "十" "頁" ] "打開本書第十頁。" "Open your book to page 10." "w:打開本書第十頁。"
+  narrate [ "en:Build the sentence: Open your book to page 10." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "第" "二" "架" "車" ] "第二架車" "the second car" "w:第二架車"
+  narrate [ "en:Build the sentence: the second car." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "第" "二" "條" "街" ] "第二條街" "the next street" "w:第二條街"
+  narrate [ "en:Build the sentence: the next street." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "第 + number + measure: the …th: 第三課 'the third lesson'. Floors don't take 第: 三樓 'the third floor'. 頁 and 課 go straight after a number: 四十頁 'forty pages'; 第四十頁 'page forty'."
+  narrate [ "en:Before a number and measure word: the third lesson. Floors do not take it." "en:Forty pages, versus the fortieth page." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "Ask what lesson you did last time." "我哋上次讀第幾課呀？" "What lesson did we do last time?" "w:我哋上次讀第幾課呀？"
+  narrate [ "en:Ask what lesson you did last time." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say lesson fourteen." "第十四課。" "Lesson 14." "w:第十四課。"
+  narrate [ "en:Say lesson fourteen." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask what page you read to last time." "上次讀到第幾頁呀？" "What page did we read to last time?" "w:上次讀到第幾頁呀？"
+  narrate [ "en:Ask what page you read to last time." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say page three hundred." "第三百頁。" "Page 300." "w:第三百頁。"
+  narrate [ "en:Say page three hundred." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "讀" "w:讀"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+  character "第" "w:第"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

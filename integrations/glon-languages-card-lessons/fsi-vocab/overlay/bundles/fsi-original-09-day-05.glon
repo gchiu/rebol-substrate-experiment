@@ -1,0 +1,95 @@
+lesson-title: "Wrong number"
+lesson-objective: "Handle a wrong number, ask a caller to wait, and say where someone has gone."
+cards: reduce [
+  explain "Telephone talk: wrong numbers, waiting, and where people have gone."
+  narrate [ "en:Telephone talk: wrong numbers, waiting, and where people have gone." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  introduce "錯" "wrong; mistaken" "w:錯" "w:錯"
+  narrate [ "en:New word." "en:It means wrong, or mistaken. Say it aloud." ]
+  recall "wrong; mistaken" "錯" "wrong; mistaken" "w:錯"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "線" "line (telephone line); thread" "w:線" "w:線"
+  narrate [ "en:New word." "en:It means a line: a telephone line. Say it aloud." ]
+  recall "line (telephone line); thread" "線" "line (telephone line); thread" "w:線"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "搭" "connect; (of a phone line) put through" "w:搭" "word-daap3"
+  narrate [ "en:New word." "yue:搭" "en:It means connect, or put through. Say it aloud." ]
+  recall "connect; (of a phone line) put through" "搭" "connect; (of a phone line) put through" "word-daap3"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "搭" "錯" "線" ] "搭錯線。" "Wrong number!" "w:搭錯線。"
+  narrate [ "en:Build the sentence: Wrong number!" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "一陣" "a moment; a while" "w:一陣" "w:一陣"
+  narrate [ "en:New word." "en:It means a moment, or a while. Say it aloud." ]
+  recall "a moment; a while" "一陣" "a moment; a while" "w:一陣"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "唔該" "你" "等" "一陣" "啦" ] "唔該你等一陣啦。" "Just a moment, please." "w:唔該你等一陣啦。"
+  narrate [ "en:Build the sentence: Just a moment, please." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "返" "go back, return (to a place you go to regularly)" "w:返" "word-faan1"
+  narrate [ "en:New word." "yue:返" "en:It means go back, to a place you go to regularly. Say it aloud." ]
+  recall "go back, return (to a place you go to regularly)" "返" "go back, return (to a place you go to regularly)" "word-faan1"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "工" "work; a job" "w:工" "word-gung1"
+  narrate [ "en:New word." "yue:工" "en:It means work, or a job. Say it aloud." ]
+  recall "work; a job" "工" "work; a job" "word-gung1"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "返工" "go to work" "w:返工" "word-faan1-gung1"
+  narrate [ "en:New word." "yue:返工" "en:It means go to work. Say it aloud." ]
+  recall "go to work" "返工" "go to work" "word-faan1-gung1"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "佢" "返" "咗" "工" "噃" ] "佢返咗工噃。" "I'm sorry, but he's gone to work." "w:佢返咗工噃。"
+  narrate [ "en:Build the sentence: I'm sorry, but he's gone to work." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "出" "go out; out" "w:出" "w:出"
+  narrate [ "en:New word." "en:It means go out, or out. Say it aloud." ]
+  recall "go out; out" "出" "go out; out" "w:出"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "出街" "go out" "w:出街" "w:出街"
+  narrate [ "en:New word." "en:It means go out. Say it aloud." ]
+  recall "go out" "出街" "go out" "w:出街"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "佢" "出" "咗" "街" "噃" ] "佢出咗街噃。" "I'm sorry, but she's gone out." "w:佢出咗街噃。"
+  narrate [ "en:Build the sentence: I'm sorry, but she's gone out." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "屋企" "home" "w:屋企" "word-uk1-kei2"
+  narrate [ "en:New word." "yue:屋企" "en:It means home. Say it aloud." ]
+  recall "home" "屋企" "home" "word-uk1-kei2"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "返屋企" "go home" "w:返屋企" "word-faan1-uk1-kei2"
+  narrate [ "en:New word." "yue:返屋企" "en:It means go home. Say it aloud." ]
+  recall "go home" "返屋企" "go home" "word-faan1-uk1-kei2"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "佢" "返" "咗" "屋企" "噃" ] "佢返咗屋企噃。" "I'm sorry, but he's gone home." "w:佢返咗屋企噃。"
+  narrate [ "en:Build the sentence: I'm sorry, but he's gone home." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "返學" "go to school" "w:返學" "word-faan1-hok6"
+  narrate [ "en:New word." "yue:返學" "en:It means go to school. Say it aloud." ]
+  recall "go to school" "返學" "go to school" "word-faan1-hok6"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "佢" "返" "咗" "學" "噃" ] "佢返咗學噃。" "He's gone to school." "w:佢返咗學噃。"
+  narrate [ "en:Build the sentence: He's gone to school." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "返 'go back' is for places you go to regularly: 返工 'work', 返屋企 'home', 返學 'school'. 咗 goes after the verb, before its object: 返咗工, 出咗街."
+  narrate [ "en:Go back is used for places you go to regularly: work, home and school." "en:The suffix for a finished action goes after the verb and before its object." ]
+  introduce "打" "hit; (with telephone) make a call" "w:打" "word-daa2"
+  narrate [ "en:New word." "yue:打" "en:It means hit. With the telephone: to phone. Say it aloud." ]
+  recall "hit; (with telephone) make a call" "打" "hit; (with telephone) make a call" "word-daa2"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "嚟" "come; (after a verb) towards here" "w:嚟" "word-lai4"
+  narrate [ "en:New word." "yue:嚟" "en:It means come. After a verb: towards here. Say it aloud." ]
+  recall "come; (after a verb) towards here" "嚟" "come; (after a verb) towards here" "word-lai4"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  explain "再打嚟 'phone again, this way': call back. 再 'again' goes before the verb."
+  narrate [ "en:Again, phone, come: call back." ]
+  build [ "等" "一陣" "再" "打" "嚟" "啦" ] "等一陣再打嚟啦。" "Call back in a little while." "w:等一陣再打嚟啦。"
+  narrate [ "en:Build the sentence: Call back in a little while." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "A caller asks for Mr Lee. He has gone to work." "佢返咗工噃。" "He's gone to work." "w:佢返咗工噃。"
+  narrate [ "en:A caller asks for Mr Lee. He has gone to work." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask the caller to wait a moment." "唔該你等一陣啦。" "Just a moment, please." "w:唔該你等一陣啦。"
+  narrate [ "en:Ask the caller to wait a moment." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask for Mrs Ho to come to the phone." "唔該你叫何太聽電話啦。" "Please ask Mrs Ho to come to the phone." "w:唔該你叫何太聽電話啦。"
+  narrate [ "en:Ask for Mrs Ho to come to the phone." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say she's gone out, and ask who is calling." "佢出咗街噃。貴姓搵佢呀？" "She's gone out. Who is calling, please?" "w:佢出咗街噃。貴姓搵佢呀？"
+  narrate [ "en:Say she's gone out, and ask who is calling." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Tell him to call back later." "等一陣再打嚟啦。" "Call back in a little while." "w:等一陣再打嚟啦。"
+  narrate [ "en:Tell him to call back later." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "錯" "w:錯"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

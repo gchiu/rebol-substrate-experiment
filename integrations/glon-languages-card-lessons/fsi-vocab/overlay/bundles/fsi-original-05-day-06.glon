@@ -1,0 +1,62 @@
+lesson-title: "Tea, but not coffee"
+lesson-objective: "Contrast what someone does and doesn't do with 但係, and say what you must or needn't do."
+cards: reduce [
+  explain "FSI Drill 6 and Note B8: but; must and needn't."
+  narrate [ "en:Now: but, must, and need not." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  introduce "但係" "but" "w:但係" "word-daan6-hai6"
+  narrate [ "en:New word." "yue:但係" "en:It means but. Say it aloud." ]
+  recall "but" "但係" "but" "word-daan6-hai6"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "佢" "飲" "茶" "但係" "唔" "飲" "咖啡" ] "佢飲茶，但係唔飲咖啡。" "He drinks tea, but not coffee." "w:佢飲茶，但係唔飲咖啡。"
+  narrate [ "en:Build the sentence: He drinks tea, but not coffee." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "寫" "write" "w:寫" "word-se2"
+  narrate [ "en:New word." "yue:寫" "en:It means to write, as with a pen. Say it aloud." ]
+  recall "write" "寫" "write" "word-se2"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "中文" "Chinese (written language)" "w:cm-118" "word-cm-118"
+  narrate [ "en:New word." "yue:中文" "en:It means written Chinese. Say it aloud." ]
+  recall "Chinese (written language)" "中文" "Chinese (written language)" "word-cm-118"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "英文" "English (language)" "w:英文" "word-jing1-man2"
+  narrate [ "en:New word." "yue:英文" "en:It means English. Say it aloud." ]
+  recall "English (language)" "英文" "English (language)" "word-jing1-man2"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "佢" "識" "寫" "中文" "但係" "唔" "識" "寫" "英文" ] "佢識寫中文，但係唔識寫英文。" "He can write Chinese, but not English." "w:佢識寫中文，但係唔識寫英文。"
+  narrate [ "en:Build the sentence: He can write Chinese, but not English." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "The subject is not repeated after 但係: 佢飲茶，但係唔飲咖啡。"
+  narrate [ "en:After but, you don't need to repeat he." ]
+  recall "He drinks soft drinks, but not beer." "佢飲汽水，但係唔飲啤酒。" "He drinks soft drinks, but not beer." "w:佢飲汽水，但係唔飲啤酒。"
+  narrate [ "en:Say that he drinks soft drinks, but not beer." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "He drinks coffee, but not tea." "佢飲咖啡，但係唔飲茶。" "He drinks coffee, but not tea." "w:佢飲咖啡，但係唔飲茶。"
+  narrate [ "en:Say that he drinks coffee, but not tea." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "He eats apples, but not oranges." "佢食蘋果，但係唔食橙。" "He eats apples, but not oranges." "w:佢食蘋果，但係唔食橙。"
+  narrate [ "en:Say that he eats apples, but not oranges." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "He eats cookies, but doesn't drink tea." "佢食餅，但係唔飲茶。" "He eats cookies, but doesn't drink tea." "w:佢食餅，但係唔飲茶。"
+  narrate [ "en:Say that he eats cookies, but doesn't drink tea." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  explain "要 + verb = must. To say 'needn't', use 唔使 + verb (not 唔要). To ask 'do you need to?', use 使唔使 + verb."
+  narrate [ "en:Must goes before the verb. For need not, Cantonese does not negate must: it uses no need to." "en:To ask whether something is necessary, use need, not, need." ]
+  introduce "學" "learn; study" "w:學" "word-hok6"
+  narrate [ "en:New word." "yue:學" "en:It means learn, or study. Say it aloud." ]
+  recall "learn; study" "學" "learn; study" "word-hok6"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "使" "need to (in questions: need to or not?)" "w:使" "w:使"
+  narrate [ "en:New word." "en:It means need to. You hear it in the question: need to or not? Say it aloud." ]
+  recall "need to (in questions: need to or not?)" "使" "need to (in questions: need to or not?)" "w:使"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "我" "而家" "要" "學" "英文" ] "我而家要學英文。" "I have to study English now." "w:我而家要學英文。"
+  narrate [ "en:Build the sentence: I have to study English now." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "我" "而家" "唔使" "學" "英文" ] "我而家唔使學英文。" "I don't have to study English now." "w:我而家唔使學英文。"
+  narrate [ "en:Build the sentence: I don't have to study English now." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "你" "而家" "使" "唔" "使" "學" "英文" "呀" ] "你而家使唔使學英文呀？" "Do you have to study English now?" "w:你而家使唔使學英文呀？"
+  narrate [ "en:Build the sentence: Do you have to study English now?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  recall "Say you have to leave now." "我而家要走嘞。" "I have to leave now." "w:我而家要走嘞。"
+  narrate [ "en:Say you have to leave now." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say you don't have to leave yet." "我而家唔使走。" "I don't have to leave now." "w:我而家唔使走。"
+  narrate [ "en:Say you don't have to leave yet." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask if she has to leave now." "你而家使唔使走呀？" "Do you have to leave now?" "w:你而家使唔使走呀？"
+  narrate [ "en:Ask if she has to leave now." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "英文" "w:英文"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

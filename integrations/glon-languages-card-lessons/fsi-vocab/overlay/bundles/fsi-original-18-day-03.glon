@@ -1,0 +1,51 @@
+lesson-title: "After you graduate"
+lesson-objective: "Say what you hope to do, what you haven't decided, and what you'll do if a plan falls through."
+cards: reduce [
+  explain "What will he do after university?"
+  narrate [ "en:What will he do after university?" ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  introduce "之後" "after (at the end of a clause)" "w:之後" "w:之後"
+  narrate [ "en:New word." "en:At the end of a clause, it means after. Say it aloud." ]
+  recall "after (at the end of a clause)" "之後" "after (at the end of a clause)" "w:之後"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "你" "畢業" "之後" "打算" "去" "邊度" "呀" ] "你畢業之後，打算去邊度呀？" "After you graduate, what do you plan to do?" "w:你畢業之後，打算去邊度呀？"
+  narrate [ "en:Build the sentence: After you graduate, what do you plan to do?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "決定" "decide" "w:決定" "w:決定"
+  narrate [ "en:New word." "en:It means decide. Say it aloud." ]
+  recall "decide" "決定" "decide" "w:決定"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "而家" "重" "未" "決定" ] "而家重未決定。" "It's still not decided yet." "w:而家重未決定。"
+  narrate [ "en:Build the sentence: It's still not decided yet." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "希望" "hope" "w:希望" "w:希望"
+  narrate [ "en:New word." "en:It means hope. Say it aloud." ]
+  recall "hope" "希望" "hope" "w:希望"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "留學" "study abroad" "w:留學" "w:留學"
+  narrate [ "en:New word." "en:It means study abroad. Say it aloud." ]
+  recall "study abroad" "留學" "study abroad" "w:留學"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "但係" "我" "希望" "可以" "去" "英國" "留學" ] "但係我希望可以去英國留學。" "But I hope to be able to go to England to study." "w:但係我希望可以去英國留學。"
+  narrate [ "en:Build the sentence: But I hope to be able to go to England to study." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "如果" "if" "w:如果" "word-jyu4-gwo2"
+  narrate [ "en:New word." "yue:如果" "en:It means if. Say it aloud." ]
+  recall "if" "如果" "if" "word-jyu4-gwo2"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "搵嘢做" "look for a job" "w:搵嘢做" "w:搵嘢做"
+  narrate [ "en:New word." "en:It means look for a job. Say it aloud." ]
+  recall "look for a job" "搵嘢做" "look for a job" "w:搵嘢做"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "如果" "唔" "去" "留學" "就" "喺" "度" "搵嘢做" ] "如果唔去留學，就喺度搵嘢做。" "If I don't go abroad to study, I'll look for a job here." "w:如果唔去留學，就喺度搵嘢做。"
+  narrate [ "en:Build the sentence: If I don't go abroad to study, I'll look for a job here." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "畢業 'graduate' splits around 咗: 畢咗業之後 'after graduating'. 如果…，就… 'if…, then…'."
+  narrate [ "en:Graduate splits around the suffix for done: after graduating." "en:If, and then: if I don't go abroad, I will look for a job here." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "As the sister, ask what he plans to do after he graduates." "你畢業之後，打算去邊度呀？" "After you graduate, what do you plan to do?" "w:你畢業之後，打算去邊度呀？"
+  narrate [ "en:As the sister, ask what he plans to do after he graduates." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the student, say it's not decided, but you hope to go to England to study." "而家重未決定，但係我希望可以去英國留學。" "It's still not decided, but I hope to be able to go to England to study." "w:而家重未決定，但係我希望可以去英國留學。"
+  narrate [ "en:As the student, say it's not decided, but you hope to go to England to study." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say if you don't go abroad, you'll look for a job here." "如果唔去留學，就喺度搵嘢做。" "If I don't go abroad to study, I'll look for a job here." "w:如果唔去留學，就喺度搵嘢做。"
+  narrate [ "en:Say if you don't go abroad, you'll look for a job here." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "希望" "w:希望"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

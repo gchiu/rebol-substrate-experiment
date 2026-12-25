@@ -1,0 +1,39 @@
+lesson-title: "What in the world is this?"
+lesson-objective: "Ask what something is with 係…嚟㗎, answer with 係…嚟嘅, and ask how many."
+cards: reduce [
+  explain "A question-and-answer game: what is this, and how many are there?"
+  narrate [ "en:A question and answer game: what is this, and how many are there?" ]
+  introduce "嚟嘅" "particles stressing the noun in the answer: it is a…" "w:嚟嘅" "w:嚟嘅"
+  narrate [ "en:New word." "en:It goes after a noun in the answer: it is a pencil. Say it aloud." ]
+  recall "particles stressing the noun in the answer: it is a…" "嚟嘅" "particles stressing the noun in the answer: it is a…" "w:嚟嘅"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "呢" "枝" "係" "咩嘢" "嚟㗎" ] "呢枝係咩嘢嚟㗎？" "What's this?" "w:呢枝係咩嘢嚟㗎？"
+  narrate [ "en:Build the sentence: What's this?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "呢" "枝" "係" "鉛筆" "嚟嘅" ] "呢枝係鉛筆嚟嘅。" "It's a pencil." "w:呢枝係鉛筆嚟嘅。"
+  narrate [ "en:Build the sentence: It's a pencil." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "嗰" "個" "係" "邊個" "嚟㗎" ] "嗰個係邊個嚟㗎？" "Who in the world is that?" "w:嗰個係邊個嚟㗎？"
+  narrate [ "en:Build the sentence: Who in the world is that?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "係…嚟㗎? stresses what is enclosed: 呢啲係咩嘢嚟㗎? 'what (in the world) is this?' The answer can use 係…嚟嘅: 呢枝係鉛筆嚟嘅 'it's a pencil'. 呢啲 works for one thing or many."
+  narrate [ "en:Is, with this particle at the end, stresses the noun: what in the world is this?" "en:The answer uses the matching ending: it is a pencil." ]
+  build [ "鉛筆" "嗰" "啲" "係" "鉛筆" ] "鉛筆。嗰啲係鉛筆。" "A pencil. Those are pencils." "w:鉛筆。嗰啲係鉛筆。"
+  narrate [ "en:Build the sentence: A pencil. Those are pencils." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "幾多" "枝" "呢" ] "幾多枝呢？" "How many?" "w:幾多枝呢？"
+  narrate [ "en:Build the sentence: How many?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "四" "枝" ] "四枝。" "Four." "w:四枝。"
+  narrate [ "en:Build the sentence: Four." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "Point at some apples and ask what they are." "呢啲係咩嘢嚟㗎？" "What's this?" "w:呢啲係咩嘢嚟㗎？"
+  narrate [ "en:Point at some apples and ask what they are." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Answer: apples. Those are apples." "蘋果。嗰啲係蘋果。" "Apples. Those are apples." "w:蘋果。嗰啲係蘋果。"
+  narrate [ "en:Answer: apples. Those are apples." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask how many." "幾多個呢？" "How many?" "w:幾多個呢？"
+  narrate [ "en:Ask how many." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Answer: three." "三個。" "Three." "w:三個。"
+  narrate [ "en:Answer: three." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Point at a book and ask what it is." "嗰本係咩嘢嚟㗎？" "What's that?" "w:嗰本係咩嘢嚟㗎？"
+  narrate [ "en:Point at a book and ask what it is." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Answer: it is a book." "嗰本係書嚟嘅。" "It's a book." "w:嗰本係書嚟嘅。"
+  narrate [ "en:Answer: it is a book." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "鉛筆" "w:鉛筆"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

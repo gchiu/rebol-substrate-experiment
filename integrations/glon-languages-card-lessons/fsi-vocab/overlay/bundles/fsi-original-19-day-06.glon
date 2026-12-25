@@ -1,0 +1,61 @@
+lesson-title: "Dollars and pounds"
+lesson-objective: "Say large sums, change money, and say how long something took."
+cards: reduce [
+  explain "Money, and how long things took."
+  narrate [ "en:Money, and how long things took." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  introduce "萬" "ten thousand" "w:萬" "w:萬"
+  narrate [ "en:New word." "en:It means ten thousand. Say it aloud." ]
+  recall "ten thousand" "萬" "ten thousand" "w:萬"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "一" "萬" "五" "千" "蚊" ] "一萬五千蚊" "fifteen thousand dollars" "w:一萬五千蚊"
+  narrate [ "en:Build the sentence: fifteen thousand dollars." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "結果" "in the end; finally" "w:結果" "w:結果"
+  narrate [ "en:New word." "en:It means in the end. Say it aloud." ]
+  recall "in the end; finally" "結果" "in the end; finally" "w:結果"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "呢" "架" "車" "要" "賣" "一" "萬" "五" "千" "蚊" "結果" "賣" "咗" "一" "萬" "二" "千" "蚊" ] "呢架車要賣一萬五千蚊，結果賣咗一萬二千蚊。" "We wanted to sell this car for $15,000, but finally sold it for $12,000." "w:呢架車要賣一萬五千蚊，結果賣咗一萬二千蚊。"
+  narrate [ "en:Build the sentence: We wanted to sell this car for $15,000, but finally sold it for $12,000." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "美金" "American money; US dollars" "w:美金" "w:美金"
+  narrate [ "en:New word." "en:It means American money. Say it aloud." ]
+  recall "American money; US dollars" "美金" "American money; US dollars" "w:美金"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "港紙" "Hong Kong money" "w:港紙" "w:港紙"
+  narrate [ "en:New word." "en:It means Hong Kong money. Say it aloud." ]
+  recall "Hong Kong money" "港紙" "Hong Kong money" "w:港紙"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "一" "蚊" "美金" "換" "到" "六" "蚊" "港紙" "左右" ] "一蚊美金換到六蚊港紙左右。" "One US dollar can be exchanged for about six Hong Kong dollars." "w:一蚊美金換到六蚊港紙左右。"
+  narrate [ "en:Build the sentence: One US dollar can be exchanged for about six Hong Kong dollars." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "兩" "蚊" "美金" "換" "到" "幾" "多" "錢" "港紙" "呀" ] "兩蚊美金換到幾多錢港紙呀？" "How much Hong Kong money can you get for two US dollars?" "w:兩蚊美金換到幾多錢港紙呀？"
+  narrate [ "en:Build the sentence: How much Hong Kong money can you get for two US dollars?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "人工" "wages" "w:人工" "word-jan4-gung1"
+  narrate [ "en:New word." "yue:人工" "en:It means wages. Say it aloud." ]
+  recall "wages" "人工" "wages" "word-jan4-gung1"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "佢" "搵" "工人" "搵" "咗" "好" "耐" ] "佢搵工人，搵咗好耐。" "He looked for a servant for a long time." "w:佢搵工人，搵咗好耐。"
+  narrate [ "en:Build the sentence: He looked for a servant for a long time." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "煮飯" "cook (a meal)" "w:煮飯" "word-zyu2-faan6"
+  narrate [ "en:New word." "yue:煮飯" "en:It means cook a meal. Say it aloud." ]
+  recall "cook (a meal)" "煮飯" "cook (a meal)" "word-zyu2-faan6"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "煮" "cook" "w:煮" "w:煮"
+  narrate [ "en:New word." "en:It means cook. Say it aloud." ]
+  recall "cook" "煮" "cook" "w:煮"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "佢" "煮飯" "煮" "咗" "半" "個" "鐘頭" ] "佢煮飯，煮咗半個鐘頭。" "She cooked for half an hour." "w:佢煮飯，煮咗半個鐘頭。"
+  narrate [ "en:Build the sentence: She cooked for half an hour." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "Large numbers go by ten thousands: 一萬五千 'fifteen thousand'. 結果 'in the end'. When an object comes first, repeat the verb with 咗 and the time: 搵工人，搵咗好耐."
+  narrate [ "en:Large numbers go by ten thousands: one ten thousand, five thousand." "en:With an object, repeat the verb, then the time: looked for a servant, looked a long time." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "Say ten US dollars is about sixty Hong Kong dollars." "十蚊美金換到六十蚊港紙左右。" "Ten US dollars is about sixty Hong Kong dollars." "w:十蚊美金換到六十蚊港紙左右。"
+  narrate [ "en:Say ten US dollars is about sixty Hong Kong dollars." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say his wages are twenty thousand." "佢嘅人工兩萬蚊。" "His wages are twenty thousand dollars." "w:佢嘅人工兩萬蚊。"
+  narrate [ "en:Say his wages are twenty thousand." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say he looked for a house for several months." "佢搵屋，搵咗幾個月。" "He looked for a house for several months." "w:佢搵屋，搵咗幾個月。"
+  narrate [ "en:Say he looked for a house for several months." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say you moved, and it took several hours." "我搬屋，搬咗幾個鐘頭。" "I moved house, and it took several hours." "w:我搬屋，搬咗幾個鐘頭。"
+  narrate [ "en:Say you moved, and it took several hours." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "萬" "w:萬"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

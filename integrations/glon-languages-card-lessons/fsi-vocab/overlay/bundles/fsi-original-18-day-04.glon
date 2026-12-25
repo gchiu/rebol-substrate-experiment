@@ -1,0 +1,51 @@
+lesson-title: "Three years ago"
+lesson-objective: "Say how long before or after, and talk about before and afterwards."
+cards: reduce [
+  explain "Before, after and at the time."
+  narrate [ "en:Before, after, and at the time." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  build [ "佢" "三" "年" "之前" "去" "美國" "留學" ] "佢三年之前去美國留學。" "He went to America to study three years ago." "w:佢三年之前去美國留學。"
+  narrate [ "en:Build the sentence: He went to America to study three years ago." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "佢" "三" "年" "之後" "去" "美國" "留學" ] "佢三年之後去美國留學。" "Three years later, he went to America to study." "w:佢三年之後去美國留學。"
+  narrate [ "en:Build the sentence: Three years later, he went to America to study." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "佢" "嗰陣" "去" "美國" "留學" ] "佢嗰陣去美國留學。" "At that time he went to America to study." "w:佢嗰陣去美國留學。"
+  narrate [ "en:Build the sentence: At that time he went to America to study." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "佢" "以前" "喺" "呢度" "住" ] "佢以前喺呢度住。" "He lived here previously." "w:佢以前喺呢度住。"
+  narrate [ "en:Build the sentence: He lived here previously." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "以後" "afterwards" "w:以後" "w:以後"
+  narrate [ "en:New word." "en:It means afterwards. Say it aloud." ]
+  recall "afterwards" "以後" "afterwards" "w:以後"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "佢" "以後" "喺" "呢度" "住" ] "佢以後喺呢度住。" "He lived here afterwards." "w:佢以後喺呢度住。"
+  narrate [ "en:Build the sentence: He lived here afterwards." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "你" "走" "之前" "唔該" "你" "打電話" "畀" "我" ] "你走之前，唔該你打電話畀我。" "Before you leave, please phone me." "w:你走之前，唔該你打電話畀我。"
+  narrate [ "en:Build the sentence: Before you leave, please phone me." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "佢" "嚟" "咗" "香港" "之後" "打算" "買" "架" "車" ] "佢嚟咗香港之後，打算買架車。" "After he gets to Hong Kong, he plans to buy a car." "w:佢嚟咗香港之後，打算買架車。"
+  narrate [ "en:Build the sentence: After he gets to Hong Kong, he plans to buy a car." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "結婚" "get married" "w:結婚" "w:結婚"
+  narrate [ "en:New word." "en:It means get married. Say it aloud." ]
+  recall "get married" "結婚" "get married" "w:結婚"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "我" "結婚" "嗰陣" "我" "媽媽" "喺" "台灣" ] "我結婚嗰陣，我媽媽喺台灣。" "When I got married, my mother was in Taiwan." "w:我結婚嗰陣，我媽媽喺台灣。"
+  narrate [ "en:Build the sentence: When I got married, my mother was in Taiwan." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "搬屋" "move house" "w:搬屋" "w:搬屋"
+  narrate [ "en:New word." "en:It means move house. Say it aloud." ]
+  recall "move house" "搬屋" "move house" "w:搬屋"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "我" "搬屋" "嗰陣" "唔" "使" "買" "嘢" ] "我搬屋嗰陣，唔使買嘢。" "When I move, I won't need to buy anything." "w:我搬屋嗰陣，唔使買嘢。"
+  narrate [ "en:Build the sentence: When I move, I won't need to buy anything." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "With a number and a time word, 之前 and 之後 mean 'ago' and 'later': 三年之前, 三年之後. 嗰陣 alone means 'at that time'. 以前 and 以後 go before the verb, or before the subject."
+  narrate [ "en:With a number and a time word, before means ago, and after means later." "en:Previously and afterwards go before the verb." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "Say before you leave, please tell me." "你走之前，唔該你話我知。" "Before you leave, please tell me." "w:你走之前，唔該你話我知。"
+  narrate [ "en:Say before you leave, please tell me." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say when you were at university, you lived at your relative's house." "我讀大學嗰陣，喺親戚屋企住。" "When I was at the university, I lived at my relative's house." "w:我讀大學嗰陣，喺親戚屋企住。"
+  narrate [ "en:Say when you were at university, you lived at your relative's house." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask: when you were at university, did you live at your relative's house?" "你讀大學嗰陣，係唔係喺親戚屋企住呀？" "When you were at the university, did you live at your relative's house?" "w:你讀大學嗰陣，係唔係喺親戚屋企住呀？"
+  narrate [ "en:Ask: when you were at university, did you live at your relative's house?" "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say after he got to Hong Kong, he bought a car." "佢嚟咗香港之後，買咗架車。" "After he got to Hong Kong, he bought a car." "w:佢嚟咗香港之後，買咗架車。"
+  narrate [ "en:Say after he got to Hong Kong, he bought a car." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "結婚" "w:結婚"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

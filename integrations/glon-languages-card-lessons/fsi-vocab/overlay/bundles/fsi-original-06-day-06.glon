@@ -1,0 +1,54 @@
+lesson-title: "Is it thirteen dollars?"
+lesson-objective: "Ask whether something costs a given price, compare this one with that one, and supply measure words."
+cards: reduce [
+  explain "Prices again: checking a price, 'that one too', and 'this one is only...'."
+  narrate [ "en:In this session: checking a price, that one too, and this one is only." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  introduce "原子筆" "ballpoint pen" "w:原子筆" "w:原子筆"
+  narrate [ "en:New word." "en:It means a ballpoint pen. Say it aloud." ]
+  recall "ballpoint pen" "原子筆" "ballpoint pen" "w:原子筆"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "錶" "watch" "w:錶" "w:錶"
+  narrate [ "en:New word." "en:It means a watch. Say it aloud." ]
+  recall "watch" "錶" "watch" "w:錶"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "底褲" "underpants" "w:底褲" "w:底褲"
+  narrate [ "en:New word." "en:It means underpants. Say it aloud." ]
+  recall "underpants" "底褲" "underpants" "w:底褲"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "呢" "件" "恤衫" "係" "唔係" "十" "三" "蚊" "呀" ] "呢件恤衫係唔係十三蚊呀？" "Is this shirt $13?" "w:呢件恤衫係唔係十三蚊呀？"
+  narrate [ "en:Build the sentence: Is this shirt $13?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "嗰" "枝" "原子筆" "係" "唔係" "一" "蚊" "呀" ] "嗰枝原子筆係唔係一蚊呀？" "Is that ballpoint pen $1?" "w:嗰枝原子筆係唔係一蚊呀？"
+  narrate [ "en:Build the sentence: Is that ballpoint pen $1?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "呢" "個" "錶" "五" "十" "九" "蚊" ] "呢個錶五十九蚊。" "This watch is $59." "w:呢個錶五十九蚊。"
+  narrate [ "en:Build the sentence: This watch is $59." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "嗰" "件" "都" "係" "十" "一" "蚊" ] "嗰件都係十一蚊。" "That one is $11 too." "w:嗰件都係十一蚊。"
+  narrate [ "en:Build the sentence: That one is $11 too." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "呢" "條" "八" "蚊" "啫" ] "呢條八蚊啫。" "This pair is only $8." "w:呢條八蚊啫。"
+  narrate [ "en:Build the sentence: This pair is only $8." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "咁" "嗰" "把" "係" "唔係" "都" "係" "十" "八" "蚊" "呀" ] "咁，嗰把係唔係都係十八蚊呀？" "Well, is that one $18 too?" "w:咁，嗰把係唔係都係十八蚊呀？"
+  narrate [ "en:Build the sentence: Well, is that one $18 too?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "A price can stand without a verb (呢件十一蚊), or with 係 (呢件係十一蚊). The measure word can stand for the noun: 嗰件 'that one (shirt)', 呢條 'this pair (of trousers)'."
+  narrate [ "en:A price can stand without a verb, or with is. And the measure word can stand for the noun: that one, this pair." ]
+  explain "Supply the measure word. FSI Drill 10: 'She is buying...' Each noun takes its own measure."
+  narrate [ "en:Now supply the right measure word for each thing she buys." ]
+  recall "Say she is buying a pair of trousers." "佢買條褲。" "She's buying a pair of trousers." "w:佢買條褲。"
+  narrate [ "en:Say she is buying a pair of trousers." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say she is buying a pair of shoes." "佢買對鞋。" "She's buying a pair of shoes." "w:佢買對鞋。"
+  narrate [ "en:Say she is buying a pair of shoes." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say she is buying an umbrella." "佢買把遮。" "She's buying an umbrella." "w:佢買把遮。"
+  narrate [ "en:Say she is buying an umbrella." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say she is buying a raincoat." "佢買件雨褸。" "She's buying a raincoat." "w:佢買件雨褸。"
+  narrate [ "en:Say she is buying a raincoat." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say she is buying a pencil." "佢買枝鉛筆。" "She's buying a pencil." "w:佢買枝鉛筆。"
+  narrate [ "en:Say she is buying a pencil." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say she is buying a bottle of beer." "佢買枝啤酒。" "She's buying a bottle of beer." "w:佢買枝啤酒。"
+  narrate [ "en:Say she is buying a bottle of beer." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say she is buying a clock." "佢買個鐘。" "She's buying a clock." "w:佢買個鐘。"
+  narrate [ "en:Say she is buying a clock." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "對" "w:對"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+  character "枝" "w:枝"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

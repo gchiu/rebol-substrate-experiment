@@ -1,0 +1,63 @@
+lesson-title: "It's cold today"
+lesson-objective: "Talk about the cold, say something is the coldest, and ask which season is better."
+cards: reduce [
+  explain "FSI Lesson 21. It's February in Hong Kong. A Hong Kong native talks about the weather with a native of Taiwan."
+  narrate [ "en:Lesson twenty-one. It's February in Hong Kong. A Hong Kong native talks about the weather with a native of Taiwan." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  introduce "凍" "cold" "w:凍" "word-dung3"
+  narrate [ "en:New word." "yue:凍" "en:It means cold. Say it aloud." ]
+  recall "cold" "凍" "cold" "word-dung3"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "今日" "好" "凍" "噃" ] "今日好凍噃！" "Gosh, it's cold today!" "w:今日好凍噃！"
+  narrate [ "en:Build the sentence: Gosh, it's cold today!" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "係" "呀" "今日" "凍" "過" "琴日" "好" "多" ] "係呀。今日凍過琴日好多。" "Sure is. Today is a lot colder than yesterday." "w:係呀。今日凍過琴日好多。"
+  narrate [ "en:Build the sentence: Sure is. Today is a lot colder than yesterday." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "至" "most (before an adjective)" "w:至" "word-zi3"
+  narrate [ "en:New meaning." "yue:至" "en:Before an adjective, it means most. Say it aloud." ]
+  recall "most (before an adjective)" "至" "most (before an adjective)" "word-zi3"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "時時" "always; all the time" "w:時時" "w:時時"
+  narrate [ "en:New word." "en:It means always. Say it aloud." ]
+  recall "always; all the time" "時時" "always; all the time" "w:時時"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "二" "月" "時時" "都" "係" "至" "凍" "嘅" "嘞" ] "二月時時都係至凍嘅嘞。" "February is always the coldest month." "w:二月時時都係至凍嘅嘞。"
+  narrate [ "en:Build the sentence: February is always the coldest month." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "熱天" "hot weather; summer" "w:熱天" "w:熱天"
+  narrate [ "en:New word." "en:It means hot weather, or summer. Say it aloud." ]
+  recall "hot weather; summer" "熱天" "hot weather; summer" "w:熱天"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "冷天" "cold weather; winter" "w:冷天" "w:冷天"
+  narrate [ "en:New word." "en:It means cold weather, or winter. Say it aloud." ]
+  recall "cold weather; winter" "冷天" "cold weather; winter" "w:冷天"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "覺得" "feel; think" "w:覺得" "word-gok3-dak1"
+  narrate [ "en:New word." "yue:覺得" "en:It means feel, or think. Say it aloud." ]
+  recall "feel; think" "覺得" "feel; think" "word-gok3-dak1"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "噉" "你" "覺得" "熱天" "好" "定係" "冷天" "好" "呀" ] "噉，你覺得熱天好，定係冷天好呀？" "Do you think summer is better, or winter is better?" "w:噉，你覺得熱天好，定係冷天好呀？"
+  narrate [ "en:Build the sentence: Do you think summer is better, or winter is better?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "比較" "comparatively; rather" "w:比較" "w:比較"
+  narrate [ "en:New word." "en:It means comparatively. Say it aloud." ]
+  recall "comparatively; rather" "比較" "comparatively; rather" "w:比較"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "我" "話" "熱天" "比較" "好" "啲" "嘞" ] "我話熱天比較好啲嘞。" "I think summer is a bit better." "w:我話熱天比較好啲嘞。"
+  narrate [ "en:Build the sentence: I think summer is a bit better." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "因為" "我" "至" "怕" "凍" "嘅" ] "因為我至怕凍嘅。" "Because what I hate most is cold weather." "w:因為我至怕凍嘅。"
+  narrate [ "en:Build the sentence: Because what I hate most is cold weather." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "Adjective + 過 + B means 'more … than B': 凍過琴日 'colder than yesterday'; 好多 after it means 'by far'. 至 before an adjective means 'most': 至凍 'coldest'."
+  narrate [ "en:An adjective, then pass, then B, means more than B: colder than yesterday." "en:Most, before an adjective, makes it the most: coldest." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "You are the Hong Kong native. Say it's cold today!" "今日好凍噃！" "Gosh, it's cold today!" "w:今日好凍噃！"
+  narrate [ "en:You are the Hong Kong native. Say it's cold today!" "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "You are the Taiwanese. Say sure: today is a lot colder than yesterday." "係呀。今日凍過琴日好多。" "Sure is. Today is a lot colder than yesterday." "w:係呀。今日凍過琴日好多。"
+  narrate [ "en:You are the Taiwanese. Say sure: today is a lot colder than yesterday." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the Hong Kong native, say February is always the coldest." "二月時時都係至凍嘅嘞。" "February is always the coldest month." "w:二月時時都係至凍嘅嘞。"
+  narrate [ "en:As the Hong Kong native, say February is always the coldest." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the Taiwanese, ask if summer or winter is better." "噉，你覺得熱天好，定係冷天好呀？" "Do you think summer is better, or winter?" "w:噉，你覺得熱天好，定係冷天好呀？"
+  narrate [ "en:As the Taiwanese, ask if summer or winter is better." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the Hong Kong native, say summer is a bit better, because you hate the cold most." "我話熱天比較好啲嘞。因為我至怕凍嘅。" "I think summer is a bit better. Because what I hate most is the cold." "w:我話熱天比較好啲嘞。因為我至怕凍嘅。"
+  narrate [ "en:As the Hong Kong native, say summer is a bit better, because you hate the cold most." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "凍" "w:凍"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

@@ -1,0 +1,59 @@
+lesson-title: "Let me get a pen"
+lesson-objective: "Give and take a telephone number, and say you'll pass the message on."
+cards: reduce [
+  explain "The servant writes down the number."
+  narrate [ "en:The servant writes down the number." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  introduce "知" "know (a fact)" "w:知" "word-zi1"
+  narrate [ "en:New word." "yue:知" "en:It means know, a fact. Say it aloud." ]
+  recall "know (a fact)" "知" "know (a fact)" "word-zi1"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "佢" "知" "唔" "知" "你" "嘅" "電話" "幾多" "號" "呀" ] "佢知唔知你嘅電話幾多號呀？" "Does she know your telephone number?" "w:佢知唔知你嘅電話幾多號呀？"
+  narrate [ "en:Build the sentence: Does she know your telephone number?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "佢" "唔知" "㗎" ] "佢唔知㗎。" "She doesn't know." "w:佢唔知㗎。"
+  narrate [ "en:Build the sentence: She doesn't know." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "嘅 after a person shows the owner: 你嘅電話 'your telephone', 我嘅 'mine'."
+  narrate [ "en:After a person, this particle shows the owner: your telephone, mine." ]
+  introduce "攞" "fetch; go and get" "w:攞" "word-lo2"
+  narrate [ "en:New word." "yue:攞" "en:It means fetch, or go and get. Say it aloud." ]
+  recall "fetch; go and get" "攞" "fetch; go and get" "word-lo2"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "等" "wait; let (someone do something)" "w:等" "word-dang2"
+  narrate [ "en:New word." "yue:等" "en:It means wait. Before a person: let them. Say it aloud." ]
+  recall "wait; let (someone do something)" "等" "wait; let (someone do something)" "word-dang2"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "先" "first (at the end: before anything else)" "w:先" "word-sin1"
+  narrate [ "en:New word." "yue:先" "en:At the end it means first, before anything else. Say it aloud." ]
+  recall "first (at the end: before anything else)" "先" "first (at the end: before anything else)" "word-sin1"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "等" "我" "攞" "枝" "筆" "先" "啦" ] "等我攞枝筆先啦。" "Let me get a pen first." "w:等我攞枝筆先啦。"
+  narrate [ "en:Build the sentence: Let me get a pen first." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "喂" "幾多" "號" "話" ] "喂，幾多號話？" "Hello, what number did you say?" "w:喂，幾多號話？"
+  narrate [ "en:Build the sentence: Hello, what number did you say?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "七" "八" "六" "零" "五" "九" ] "七八六零五九。" "786059." "w:七八六零五九。"
+  narrate [ "en:Build the sentence: 786059." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "好" "佢" "返嚟" "我" "話" "佢" "知" "啦" ] "好，佢返嚟，我話佢知啦。" "All right: when she comes back, I'll tell her." "w:好，佢返嚟，我話佢知啦。"
+  narrate [ "en:Build the sentence: All right: when she comes back, I'll tell her." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "好" "唔該" ] "好，唔該。" "Fine, thanks." "nar-yue-0573d2165d"
+  narrate [ "en:Build the sentence: Fine, thanks." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "等我攞枝筆先 'let me get a pen first': 等 + person = let them; 先 at the end = first. 話佢知 'tell her': say, so that she knows."
+  narrate [ "en:Wait, me, get a pen, first: let me get a pen first." "en:Say, her, know: tell her." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "As the servant, ask if Mrs Lee knows his number." "佢知唔知你嘅電話幾多號呀？" "Does she know your telephone number?" "w:佢知唔知你嘅電話幾多號呀？"
+  narrate [ "en:As the servant, ask if Mrs Lee knows his number." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As Mr Cheung, say she doesn't know." "佢唔知㗎。" "She doesn't know." "w:佢唔知㗎。"
+  narrate [ "en:As Mr Cheung, say she doesn't know." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the servant, say: let me get a pen first." "等我攞枝筆先啦。" "Let me get a pen first." "w:等我攞枝筆先啦。"
+  narrate [ "en:As the servant, say: let me get a pen first." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask what number he said." "喂，幾多號話？" "Hello, what number did you say?" "w:喂，幾多號話？"
+  narrate [ "en:Ask what number he said." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As Mr Cheung, give the number seven eight six zero five nine." "七八六零五九。" "786059." "w:七八六零五九。"
+  narrate [ "en:As Mr Cheung, give the number seven eight six zero five nine." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the servant, say you'll tell her when she comes back." "好，佢返嚟，我話佢知啦。" "All right: when she comes back, I'll tell her." "w:好，佢返嚟，我話佢知啦。"
+  narrate [ "en:As the servant, say you'll tell her when she comes back." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "知" "w:知"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+  character "等" "w:等"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

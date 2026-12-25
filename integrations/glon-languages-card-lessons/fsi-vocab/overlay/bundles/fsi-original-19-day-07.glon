@@ -1,0 +1,36 @@
+lesson-title: "Settling in"
+lesson-objective: "Talk about a new home, things you've bought, and what's done and not yet done."
+cards: reduce [
+  explain "Say it in Cantonese (FSI section V). You speak to the person next to you."
+  narrate [ "en:Say it in Cantonese. You speak to the person next to you, and they reply." ]
+  introduce "報紙" "newspaper" "w:報紙" "w:報紙"
+  narrate [ "en:New word." "en:It means a newspaper. Say it aloud." ]
+  recall "newspaper" "報紙" "newspaper" "w:報紙"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  recall "Ask if they have read today's newspaper yet." "你睇咗今日嘅報紙未呀？" "Have you read today's newspaper yet?" "w:你睇咗今日嘅報紙未呀？"
+  narrate [ "en:Ask if they have read today's newspaper yet." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  introduce "晏" "late" "w:晏" "w:晏"
+  narrate [ "en:New word." "en:It means late. Say it aloud." ]
+  recall "late" "晏" "late" "w:晏"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  recall "They say not yet: they got up late." "未呀。我好晏先至起身。" "Not yet. I got up very late." "w:未呀。我好晏先至起身。"
+  narrate [ "en:They say not yet: they got up late." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask if they have found a house yet." "你搵到屋未呀？" "Have you found a house yet?" "w:你搵到屋未呀？"
+  narrate [ "en:Ask if they have found a house yet." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "They say yes: last week they finally found one." "搵到嘞。上個禮拜先至搵到。" "Yes. Last week we finally found one." "w:搵到嘞。上個禮拜先至搵到。"
+  narrate [ "en:They say yes: last week they finally found one." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask when they plan to move." "你打算幾時搬呀？" "When do you plan to move?" "w:你打算幾時搬呀？"
+  narrate [ "en:Ask when they plan to move." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "They say not until they've bought furniture." "買咗傢俬之後，先至搬。" "Not until we've bought furniture." "w:買咗傢俬之後，先至搬。"
+  narrate [ "en:They say not until they've bought furniture." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask where they bought their tea set." "你套杯碟喺邊度買㗎？" "Where did you buy your tea set?" "w:你套杯碟喺邊度買㗎？"
+  narrate [ "en:Ask where they bought their tea set." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "They say at Wing On Company." "喺永安公司買嘅。" "At Wing On Company." "w:喺永安公司買嘅。"
+  narrate [ "en:They say at Wing On Company." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask if their servant can cook." "你個工人識唔識煮飯呀？" "Can your servant cook?" "w:你個工人識唔識煮飯呀？"
+  narrate [ "en:Ask if their servant can cook." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "They say yes, and the wages aren't dear." "識，人工都唔貴。" "Yes, and the wages aren't expensive." "w:識，人工都唔貴。"
+  narrate [ "en:They say yes, and the wages aren't dear." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "報紙" "w:報紙"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

@@ -1,0 +1,71 @@
+lesson-title: "You can't stop here"
+lesson-objective: "Say stopping isn't allowed, direct the driver into a driveway, and ask him to wait."
+cards: reduce [
+  explain "The driver can't stop outside the building."
+  narrate [ "en:The driver can't stop outside the building." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  introduce "停" "stop" "w:停" "w:停"
+  narrate [ "en:New word." "en:It means stop. Say it aloud." ]
+  recall "stop" "停" "stop" "w:停"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "停車" "stop the car" "w:停車" "w:停車"
+  narrate [ "en:New word." "en:It means stop the car. Say it aloud." ]
+  recall "stop the car" "停車" "stop the car" "w:停車"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "可以" "may; can (be allowed to; be willing to)" "w:cm-68" "word-cm-68"
+  narrate [ "en:New word." "yue:可以" "en:It means may, or can: be allowed to. Say it aloud." ]
+  recall "may; can (be allowed to; be willing to)" "可以" "may; can (be allowed to; be willing to)" "word-cm-68"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "呢度" "唔" "可以" "停車" ] "呢度唔可以停車。" "You can't stop here." "w:呢度唔可以停車。"
+  narrate [ "en:Build the sentence: You can't stop here." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "入" "go in; enter" "w:入" "w:入"
+  narrate [ "en:New word." "en:It means go in. Say it aloud." ]
+  recall "go in; enter" "入" "go in; enter" "w:入"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "入去" "go in" "w:入去" "w:入去"
+  narrate [ "en:New word." "en:It means go in, there. Say it aloud." ]
+  recall "go in" "入去" "go in" "w:入去"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "轉" "turn" "w:cm-142" "word-cm-142"
+  narrate [ "en:New word." "yue:轉" "en:It means turn. Say it aloud." ]
+  recall "turn" "轉" "turn" "word-cm-142"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "轉" "入去" "啦" ] "轉入去啦。" "Turn in." "w:轉入去啦。"
+  narrate [ "en:Build the sentence: Turn in." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "位" "place; space; seat" "w:位" "w:位"
+  narrate [ "en:New meaning." "en:It means a place, a space, or a seat. Say it aloud." ]
+  recall "place; space; seat" "位" "place; space; seat" "w:位"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "泊車" "park a car" "w:泊車" "w:泊車"
+  narrate [ "en:New word." "en:It means park a car. Say it aloud." ]
+  recall "park a car" "泊車" "park a car" "w:泊車"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "入便" "inside" "w:入便" "w:入便"
+  narrate [ "en:New word." "en:It means inside. Say it aloud." ]
+  recall "inside" "入便" "inside" "w:入便"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "入便" "有" "位" "泊車" ] "入便有位泊車。" "Inside there's a place to park." "w:入便有位泊車。"
+  narrate [ "en:Build the sentence: Inside there's a place to park." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "好" "嘞" "喺" "呢度" "停車" "啦" ] "好嘞。喺呢度停車啦。" "OK, stop here." "w:好嘞。喺呢度停車啦。"
+  narrate [ "en:Build the sentence: OK, stop here." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "等陣" "wait a moment" "w:等陣" "word-dang2-zan6"
+  narrate [ "en:New word." "yue:等陣" "en:It means wait a moment. Say it aloud." ]
+  recall "wait a moment" "等陣" "wait a moment" "word-dang2-zan6"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "唔該" "你" "等陣" "我" "就" "返嚟" ] "唔該你等陣，我就返嚟。" "Please wait: I'll be right back." "w:唔該你等陣，我就返嚟。"
+  narrate [ "en:Build the sentence: Please wait: I'll be right back." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "可以 'may, be allowed to': 呢度唔可以停車 'you can't stop here'. With stopping and parking, the place can go first or after: 喺呢度停車 or 停喺呢度. 就 before a verb: right away."
+  narrate [ "en:May, be allowed to: here, not allowed to stop." "en:With stopping and parking, the place can come before or after the verb." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "As the driver, say he can't stop here." "呢度唔可以停車。" "You can't stop here." "w:呢度唔可以停車。"
+  narrate [ "en:As the driver, say he can't stop here." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the passenger, point to the driveway: turn in; inside there's a place to park." "轉入去啦。入便有位泊車。" "Turn in. Inside there's a place to park." "w:轉入去啦。入便有位泊車。"
+  narrate [ "en:As the passenger, point to the driveway: turn in; inside there's a place to park." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say: OK, stop here. Please wait, I'll be right back." "好嘞。喺呢度停車啦。唔該你等陣，我就返嚟。" "OK, stop here. Please wait, I'll be right back." "w:好嘞。喺呢度停車啦。唔該你等陣，我就返嚟。"
+  narrate [ "en:Say: OK, stop here. Please wait, I'll be right back." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "停" "w:停"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+  character "入" "w:入"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

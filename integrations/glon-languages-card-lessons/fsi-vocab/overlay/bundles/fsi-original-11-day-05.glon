@@ -1,0 +1,49 @@
+lesson-title: "Can you buy it here?"
+lesson-objective: "Ask if something is all right or ready, and whether something is available."
+cards: reduce [
+  explain "All right, ready, and available."
+  narrate [ "en:All right, ready, and available." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  build [ "我" "想" "而家" "食飯" "得" "唔" "得" "呀" ] "我想而家食飯，得唔得呀？" "I'd like to eat now. Is that OK?" "w:我想而家食飯，得唔得呀？"
+  narrate [ "en:Build the sentence: I'd like to eat now. Is that OK?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "唔" "得" "要" "等" "一陣" "先" ] "唔得。要等一陣先。" "Not OK. We have to wait a while." "w:唔得。要等一陣先。"
+  narrate [ "en:Build the sentence: Not OK. We have to wait a while." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "未" "not yet" "w:未" "word-mei6"
+  narrate [ "en:New word." "yue:未" "en:It means not yet. Say it aloud." ]
+  recall "not yet" "未" "not yet" "word-mei6"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "我" "件" "長衫" "得" "未" "呀" ] "我件長衫得未呀？" "Is my dress ready yet?" "w:我件長衫得未呀？"
+  narrate [ "en:Build the sentence: Is my dress ready yet?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "未" "得" ] "未得。" "Not yet." "w:未得。"
+  narrate [ "en:Build the sentence: Not yet." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "有得" "have available to; can (be had)" "w:有得" "w:有得"
+  narrate [ "en:New word." "en:Before a verb it means: available to. Say it aloud." ]
+  recall "have available to; can (be had)" "有得" "have available to; can (be had)" "w:有得"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  recall "sell" "賣" "sell" "word-cm-16"
+  narrate [ "en:From an earlier lesson. Say the Cantonese for this meaning, then reveal the answer." ]
+  build [ "邊度" "有得" "賣" "呀" ] "邊度有得賣呀？" "Where can you buy it?" "w:邊度有得賣呀？"
+  narrate [ "en:Build the sentence: Where can you buy it?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "嗰" "種" "車" "香港" "有" "冇得" "賣" "呀" ] "嗰種車，香港有冇得賣呀？" "That kind of car: is it for sale in Hong Kong?" "w:嗰種車，香港有冇得賣呀？"
+  narrate [ "en:Build the sentence: That kind of car: is it for sale in Hong Kong?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "佢" "飲" "晒" "啲" "汽水" "咁" "我" "冇得" "飲" "添" ] "佢飲晒啲汽水。咁，我冇得飲添。" "He drank up all the soft drinks. So I've none to drink, blast it!" "w:佢飲晒啲汽水。咁，我冇得飲添。"
+  narrate [ "en:Build the sentence: He drank up all the soft drinks. So I've none to drink, blast it!" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  recall "England; Britain" "英國" "England; Britain" "w:英國"
+  narrate [ "en:From an earlier lesson. Say the Cantonese for this meaning, then reveal the answer." ]
+  build [ "英國" "有" "日本" "啤酒" "賣" "美國" "都" "有得" "賣" ] "英國有日本啤酒賣，美國都有得賣。" "England has Japanese beer for sale; America has it too." "w:英國有日本啤酒賣，美國都有得賣。"
+  narrate [ "en:Build the sentence: England has Japanese beer for sale; America has it too." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "得唔得呀? 'will that be all right?'; 得未呀? 'is it ready yet?'; 未得 'not yet'. 有得 + verb: there is the chance to: 有得賣 'for sale', 冇得飲 'nothing to drink'."
+  narrate [ "en:OK, not OK? Will that be all right? Ready yet? Not yet." "en:Have available, before a verb: for sale. None to drink." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "Say you'd like to study Cantonese, and ask where one can study it." "我想學廣東話。邊度有得學呀？" "I'd like to study Cantonese. Where can one study it?" "w:我想學廣東話。邊度有得學呀？"
+  narrate [ "en:Say you'd like to study Cantonese, and ask where one can study it." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask whether that kind of watch is for sale in Japan." "呢種錶，日本有冇得賣呀？" "This kind of watch: can you buy it in Japan?" "w:呢種錶，日本有冇得賣呀？"
+  narrate [ "en:Ask whether that kind of watch is for sale in Japan." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask if it's ready yet." "得未呀？" "Is it ready yet?" "w:得未呀？"
+  narrate [ "en:Ask if it's ready yet." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say it's ready now." "得嘞。" "It's ready." "w:得嘞。"
+  narrate [ "en:Say it's ready now." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "賣" "w:cm-16"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

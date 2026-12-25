@@ -1,0 +1,63 @@
+lesson-title: "Fish, chickens and cigarettes"
+lesson-objective: "Use 啲 for 'the' and 'some', and the measures for chickens and packets."
+cards: reduce [
+  explain "More shopping, and more about 啲."
+  narrate [ "en:More shopping, and more about the measure word for some." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  introduce "魚" "fish" "w:魚" "w:魚"
+  narrate [ "en:New word." "en:It means fish. Say it aloud." ]
+  recall "fish" "魚" "fish" "w:魚"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "呢" "啲" "魚" "幾多" "錢" "斤" "呀" ] "呢啲魚幾多錢斤呀？" "How much is this fish per catty?" "w:呢啲魚幾多錢斤呀？"
+  narrate [ "en:Build the sentence: How much is this fish per catty?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "呢" "啲" "魚" "三" "個" "四" "銀錢" "斤" ] "呢啲魚三個四銀錢斤。" "This fish is $3.40 a catty." "w:呢啲魚三個四銀錢斤。"
+  narrate [ "en:Build the sentence: This fish is $3.40 a catty." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "雞" "chicken" "w:雞" "w:雞"
+  narrate [ "en:New word." "en:It means chicken. Say it aloud." ]
+  recall "chicken" "雞" "chicken" "w:雞"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "隻" "measure word for chickens, shoes, socks and ships" "w:隻" "w:隻"
+  narrate [ "en:New word." "en:It is the measure word for chickens, shoes and socks. Say it aloud." ]
+  recall "measure word for chickens, shoes, socks and ships" "隻" "measure word for chickens, shoes, socks and ships" "w:隻"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "呢" "兩" "隻" "雞" "四" "蚊" "斤" ] "呢兩隻雞四蚊斤。" "These two chickens are $4 a catty." "w:呢兩隻雞四蚊斤。"
+  narrate [ "en:Build the sentence: These two chickens are $4 a catty." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "啲 'some, the' replaces any individual measure: 嗰把遮 'that umbrella', 嗰啲遮 'those umbrellas'. After a number, use the noun's own measure: 兩隻雞 'two chickens', never 兩啲雞."
+  narrate [ "en:This measure word for some replaces the individual measure: those umbrellas." "en:But after a number, always use the noun's own measure word: two chickens." ]
+  introduce "嗰啲" "those; that (for mass nouns)" "w:嗰啲" "w:嗰啲"
+  narrate [ "en:New word." "en:It means those, or that, for things you don't count one by one. Say it aloud." ]
+  recall "those; that (for mass nouns)" "嗰啲" "those; that (for mass nouns)" "w:嗰啲"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "畀" "嗰" "啲" "橙" "我" "啦" ] "畀嗰啲橙我啦。" "Give me those oranges." "w:畀嗰啲橙我啦。"
+  narrate [ "en:Build the sentence: Give me those oranges." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "畀" "嗰" "啲" "我" "啦" ] "畀嗰啲我啦。" "Give me those." "w:畀嗰啲我啦。"
+  narrate [ "en:Build the sentence: Give me those." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "包" "pack; packet" "w:包" "word-baau1"
+  narrate [ "en:New word." "yue:包" "en:It means a pack, or packet. Say it aloud." ]
+  recall "pack; packet" "包" "pack; packet" "word-baau1"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "煙仔" "cigarette" "w:煙仔" "w:煙仔"
+  narrate [ "en:New word." "en:It means a cigarette. Say it aloud." ]
+  recall "cigarette" "煙仔" "cigarette" "w:煙仔"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "啲" "煙仔" "個" "二" "銀錢" "包" ] "啲煙仔個二銀錢包。" "The cigarettes are $1.20 a pack." "w:啲煙仔個二銀錢包。"
+  narrate [ "en:Build the sentence: The cigarettes are $1.20 a pack." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "For $1.10 to $1.90 the 一 is left out: 個二銀錢 = $1.20, 個一 = $1.10."
+  narrate [ "en:From one dollar ten to one dollar ninety, leave out the word one: the dollar measure, then two, is one dollar twenty." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "Say you would like to buy some beef." "我想買啲牛肉。" "I'd like to buy some beef." "w:我想買啲牛肉。"
+  narrate [ "en:Say you would like to buy some beef." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say he also wants to buy some beef." "佢都想買啲牛肉。" "He also wants to buy some beef." "w:佢都想買啲牛肉。"
+  narrate [ "en:Say he also wants to buy some beef." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say you would like to buy a pack of cigarettes." "我想買包煙仔。" "I'd like to buy a pack of cigarettes." "w:我想買包煙仔。"
+  narrate [ "en:Say you would like to buy a pack of cigarettes." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say you would like to buy a chicken." "我想買隻雞。" "I'd like to buy a chicken." "w:我想買隻雞。"
+  narrate [ "en:Say you would like to buy a chicken." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask how much these chickens are per catty." "呢啲雞幾多錢斤呀？" "How much are these chickens per catty?" "w:呢啲雞幾多錢斤呀？"
+  narrate [ "en:Ask how much these chickens are per catty." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "魚" "w:魚"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+  character "雞" "w:雞"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

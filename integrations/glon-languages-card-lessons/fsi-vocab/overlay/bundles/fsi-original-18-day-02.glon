@@ -1,0 +1,51 @@
+lesson-title: "Before I came to Hong Kong"
+lesson-objective: "Say what you did before something else, and where you were at the time."
+cards: reduce [
+  explain "Where did he study before?"
+  narrate [ "en:Where did he study before?" ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  introduce "以前" "previously; before" "w:以前" "w:以前"
+  narrate [ "en:New word." "en:It means previously, or before. Say it aloud." ]
+  recall "previously; before" "以前" "previously; before" "w:以前"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "你" "以前" "喺" "邊度" "讀" "書" "呀" ] "你以前喺邊度讀書呀？" "Where did you study before?" "w:你以前喺邊度讀書呀？"
+  narrate [ "en:Build the sentence: Where did you study before?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "之前" "before (at the end of a clause)" "w:之前" "word-zi1-cin4"
+  narrate [ "en:New word." "yue:之前" "en:At the end of a clause, it means before. Say it aloud." ]
+  recall "before (at the end of a clause)" "之前" "before (at the end of a clause)" "word-zi1-cin4"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "台灣" "Taiwan" "w:台灣" "w:台灣"
+  narrate [ "en:New word." "en:It means Taiwan. Say it aloud." ]
+  recall "Taiwan" "台灣" "Taiwan" "w:台灣"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "我" "未" "嚟" "香港" "之前" "我" "喺" "台灣" "讀" "書" ] "我未嚟香港之前，我喺台灣讀書。" "Before I came to Hong Kong, I studied in Taiwan." "w:我未嚟香港之前，我喺台灣讀書。"
+  narrate [ "en:Build the sentence: Before I came to Hong Kong, I studied in Taiwan." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "喺" "嗰度" "住" "咗" "幾" "年" ] "喺嗰度住咗幾年。" "I lived there for several years." "w:喺嗰度住咗幾年。"
+  narrate [ "en:Build the sentence: I lived there for several years." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "嗰陣" "when; at the time (at the end of a clause)" "w:嗰陣" "w:嗰陣"
+  narrate [ "en:New word." "en:At the end of a clause, it means when, at the time. Say it aloud." ]
+  recall "when; at the time (at the end of a clause)" "嗰陣" "when; at the time (at the end of a clause)" "w:嗰陣"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "你" "喺" "台灣" "嗰陣" "喺" "邊度" "住" "呀" ] "你喺台灣嗰陣，喺邊度住呀？" "When you were in Taiwan, where did you live?" "w:你喺台灣嗰陣，喺邊度住呀？"
+  narrate [ "en:Build the sentence: When you were in Taiwan, where did you live?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "台北" "Taipei" "w:台北" "w:台北"
+  narrate [ "en:New word." "en:It means Taipei. Say it aloud." ]
+  recall "Taipei" "台北" "Taipei" "w:台北"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "喺" "台北" ] "喺台北。" "In Taipei." "w:喺台北。"
+  narrate [ "en:Build the sentence: In Taipei." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "之前 'before' and 嗰陣 'when' end the first clause; the main clause follows, never the other way round: 我未嚟香港之前，我喺台灣讀書. 未 before the verb is common in a 之前 clause and does not change the meaning."
+  narrate [ "en:Before, and when, end the first clause. The main clause always follows." "en:Not yet, before the verb, is common in a before clause, and does not change the meaning." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "As the sister, ask where he studied before." "你以前喺邊度讀書呀？" "Where did you study before?" "w:你以前喺邊度讀書呀？"
+  narrate [ "en:As the sister, ask where he studied before." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the student, say before you came to Hong Kong you studied in Taiwan, for several years." "我未嚟香港之前，我喺台灣讀書。喺嗰度住咗幾年。" "Before I came to Hong Kong, I studied in Taiwan. I lived there for several years." "w:我未嚟香港之前，我喺台灣讀書。喺嗰度住咗幾年。"
+  narrate [ "en:As the student, say before you came to Hong Kong you studied in Taiwan, for several years." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the sister, ask where he lived when he was in Taiwan." "你喺台灣嗰陣，喺邊度住呀？" "When you were in Taiwan, where did you live?" "w:你喺台灣嗰陣，喺邊度住呀？"
+  narrate [ "en:As the sister, ask where he lived when he was in Taiwan." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the student, say in Taipei." "喺台北。" "In Taipei." "w:喺台北。"
+  narrate [ "en:As the student, say in Taipei." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "以前" "w:以前"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

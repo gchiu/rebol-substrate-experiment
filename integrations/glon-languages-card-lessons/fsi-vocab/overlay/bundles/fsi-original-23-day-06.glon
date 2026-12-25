@@ -1,0 +1,55 @@
+lesson-title: "Every evening after dinner"
+lesson-objective: "Say what you do every morning or evening, and apologise for being late."
+cards: reduce [
+  explain "Every day."
+  narrate [ "en:Every day." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  introduce "朝朝" "every morning" "w:朝朝" "w:朝朝"
+  narrate [ "en:New word." "en:It means every morning. Say it aloud." ]
+  recall "every morning" "朝朝" "every morning" "w:朝朝"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "我" "朝朝" "七" "點" "半" "起身" ] "我朝朝七點半起身。" "I get up every morning at 7:30." "w:我朝朝七點半起身。"
+  narrate [ "en:Build the sentence: I get up every morning at 7:30." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "晚晚" "every evening" "w:晚晚" "w:晚晚"
+  narrate [ "en:New word." "en:It means every evening. Say it aloud." ]
+  recall "every evening" "晚晚" "every evening" "w:晚晚"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "完" "finish (after a verb)" "w:完" "word-jyun4"
+  narrate [ "en:New word." "yue:完" "en:After a verb, it means finished. Say it aloud." ]
+  recall "finish (after a verb)" "完" "finish (after a verb)" "word-jyun4"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "我" "晚晚" "食" "完" "飯" "都" "學" "廣東話" ] "我晚晚食完飯都學廣東話。" "Every evening after dinner I study Cantonese." "w:我晚晚食完飯都學廣東話。"
+  narrate [ "en:Build the sentence: Every evening after dinner I study Cantonese." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "你" "好" "勤力" "噃" ] "你好勤力噃！" "You're very industrious!" "w:你好勤力噃！"
+  narrate [ "en:Build the sentence: You're very industrious!" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "對唔住" "我" "遲" "咗" "我" "今朝" "好" "晏" "先至" "起身" ] "對唔住，我遲咗。我今朝好晏先至起身。" "Please excuse my late arrival: I got up late this morning." "w:對唔住，我遲咗。我今朝好晏先至起身。"
+  narrate [ "en:Build the sentence: Please excuse my late arrival: I got up late this morning." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "唔" "緊要" "我" "都" "係" "啱啱" "到" ] "唔緊要。我都係啱啱到。" "That's all right. I've just arrived." "w:唔緊要。我都係啱啱到。"
+  narrate [ "en:Build the sentence: That's all right. I've just arrived." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "夜晚" "night; at night" "w:夜晚" "word-je6-maan5"
+  narrate [ "en:New word." "yue:夜晚" "en:It means night. Say it aloud." ]
+  recall "night; at night" "夜晚" "night; at night" "word-je6-maan5"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "你" "朝早" "讀" "書" "定係" "夜晚" "讀" "書" "呀" ] "你朝早讀書，定係夜晚讀書呀？" "Do you study in the morning or at night?" "w:你朝早讀書，定係夜晚讀書呀？"
+  narrate [ "en:Build the sentence: Do you study in the morning or at night?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "我" "朝早" "讀" "夜晚" "都" "讀" ] "我朝早讀，夜晚都讀。" "I study in the morning and at night too." "w:我朝早讀，夜晚都讀。"
+  narrate [ "en:Build the sentence: I study in the morning and at night too." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "我哋" "晚晚" "都" "好" "早" "瞓覺" ] "我哋晚晚都好早瞓覺。" "We go to bed quite early every night." "w:我哋晚晚都好早瞓覺。"
+  narrate [ "en:Build the sentence: We go to bed quite early every night." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "我哋" "比較" "夜" "瞓覺" ] "我哋比較夜瞓覺。" "We go to bed comparatively late." "w:我哋比較夜瞓覺。"
+  narrate [ "en:Build the sentence: We go to bed comparatively late." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "A doubled time word means 'every', with 都 before the verb: 朝朝都, 晚晚都. 遲咗 'I'm late'. 食完飯 'after eating'."
+  narrate [ "en:A doubled time word means every, with also before the verb." "en:Late, done, means I am late." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "Say you get up every morning at 6:30." "我朝朝六點半起身。" "I get up every morning at 6:30." "w:我朝朝六點半起身。"
+  narrate [ "en:Say you get up every morning at 6:30." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say every evening after dinner you study Cantonese." "我晚晚食完飯都學廣東話。" "Every evening after dinner I study Cantonese." "w:我晚晚食完飯都學廣東話。"
+  narrate [ "en:Say every evening after dinner you study Cantonese." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say sorry you're late: you got up late this morning." "對唔住，我遲咗。我今朝好晏先至起身。" "Please excuse my late arrival: I got up late this morning." "w:對唔住，我遲咗。我今朝好晏先至起身。"
+  narrate [ "en:Say sorry you're late: you got up late this morning." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "They say that's all right: they've just arrived." "唔緊要。我都係啱啱到。" "That's all right. I've just arrived." "w:唔緊要。我都係啱啱到。"
+  narrate [ "en:They say that's all right: they've just arrived." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "晚晚" "w:晚晚"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

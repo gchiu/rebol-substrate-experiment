@@ -1,0 +1,61 @@
+lesson-title: "Not until we hire a servant"
+lesson-objective: "Say when you plan to move, say you won't do something until after something else, and list purchases."
+cards: reduce [
+  explain "When will they move?"
+  narrate [ "en:When will they move?" ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  introduce "噉" "so; well then; like that" "w:噉" "w:噉"
+  narrate [ "en:New word." "en:At the start it means so, or well then. At the end of a list, it means that kind of thing. Say it aloud." ]
+  recall "so; well then; like that" "噉" "so; well then; like that" "w:噉"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "噉" "你" "打算" "幾時" "搬" "呢" ] "噉，你打算幾時搬呢？" "So when do you plan to move?" "w:噉，你打算幾時搬呢？"
+  narrate [ "en:Build the sentence: So when do you plan to move?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  recall "servant; domestic helper" "工人" "servant; domestic helper" "word-gung1-jan4"
+  narrate [ "en:From an earlier lesson. Say the Cantonese for this meaning, then reveal the answer." ]
+  introduce "請到" "manage to hire" "w:請到" "w:請到"
+  narrate [ "en:New word." "en:It means manage to hire. Say it aloud." ]
+  recall "manage to hire" "請到" "manage to hire" "w:請到"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "等" "我哋" "請到" "工人" "之後" "先至" "搬" ] "等我哋請到工人之後，先至搬。" "We won't move until after we hire a servant." "w:等我哋請到工人之後，先至搬。"
+  narrate [ "en:Build the sentence: We won't move until after we hire a servant." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "你" "有" "冇" "買" "嘢" "呀" ] "你有冇買嘢呀？" "Have you bought things for the house?" "w:你有冇買嘢呀？"
+  narrate [ "en:Build the sentence: Have you bought things for the house?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "碟" "plate" "w:碟" "word-dip6"
+  narrate [ "en:New word." "yue:碟" "en:It means a plate. Say it aloud." ]
+  recall "plate" "碟" "plate" "word-dip6"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "窗簾布" "curtain material" "w:窗簾布" "w:窗簾布"
+  narrate [ "en:New word." "en:It means curtain material. Say it aloud." ]
+  recall "curtain material" "窗簾布" "curtain material" "w:窗簾布"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "上個" "禮拜" "我" "太太" "買" "咗" "啲" "杯" "呀" "碟" "呀" "窗簾布" "呀" "噉" "啫" ] "上個禮拜我太太買咗啲杯呀，碟呀，窗簾布呀，噉啫。" "Last week my wife bought some glasses, and plates, and some curtain material: that kind of stuff, that's all." "w:上個禮拜我太太買咗啲杯呀，碟呀，窗簾布呀，噉啫。"
+  narrate [ "en:Build the sentence: Last week my wife bought some glasses, and plates, and some curtain material: that kind of stuff, that's all." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "傢俬" "furniture" "w:傢俬" "w:傢俬"
+  narrate [ "en:New word." "en:It means furniture. Say it aloud." ]
+  recall "furniture" "傢俬" "furniture" "w:傢俬"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "套" "measure word for sets (furniture, dishes)" "w:套" "w:套"
+  narrate [ "en:New word." "en:It is the measure word for a set. Say it aloud." ]
+  recall "measure word for sets (furniture, dishes)" "套" "measure word for sets (furniture, dishes)" "w:套"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "租" "rent" "w:租" "w:租"
+  narrate [ "en:New word." "en:It means rent. Say it aloud." ]
+  recall "rent" "租" "rent" "w:租"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "佢" "重" "租" "咗" "套" "傢俬" "添" "噃" ] "佢重租咗套傢俬添噃。" "She also rented a set of furniture, too." "w:佢重租咗套傢俬添噃。"
+  narrate [ "en:Build the sentence: She also rented a set of furniture, too." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "先至 after a 之後 clause means 'not until then': 請到工人之後，先至搬 'only after we hire a servant will we move'. In a list, put 呀 after each item; 噉 at the end means 'that kind of thing'."
+  narrate [ "en:Only then, after an after clause, means: not until then." "en:In a list, put this particle after each item." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "As Mr Lee, ask when he plans to move." "噉，你打算幾時搬呢？" "So when do you plan to move?" "w:噉，你打算幾時搬呢？"
+  narrate [ "en:As Mr Lee, ask when he plans to move." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the newcomer, say you won't move until after you hire a servant." "等我哋請到工人之後，先至搬。" "We won't move until after we hire a servant." "w:等我哋請到工人之後，先至搬。"
+  narrate [ "en:As the newcomer, say you won't move until after you hire a servant." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As Mr Lee, ask if he has bought things." "你有冇買嘢呀？" "Have you bought things?" "w:你有冇買嘢呀？"
+  narrate [ "en:As Mr Lee, ask if he has bought things." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the newcomer, say your wife rented a set of furniture." "我太太租咗套傢俬。" "My wife rented a set of furniture." "w:我太太租咗套傢俬。"
+  narrate [ "en:As the newcomer, say your wife rented a set of furniture." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "傢俬" "w:傢俬"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

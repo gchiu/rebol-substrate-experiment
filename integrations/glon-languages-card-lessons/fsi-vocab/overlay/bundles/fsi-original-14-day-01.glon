@@ -1,0 +1,65 @@
+lesson-title: "Bring me a menu"
+lesson-objective: "Call the waiter, ask for the menu, and ask a friend to recommend something."
+cards: reduce [
+  explain "FSI Lesson 14. A Hong Kong native and a foreign friend have lunch in a Chinese restaurant."
+  narrate [ "en:Lesson fourteen. A Hong Kong native and a foreign friend have lunch in a Chinese restaurant." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  recall "shop assistant; clerk" "伙記" "shop assistant; clerk" "w:伙記"
+  narrate [ "en:From an earlier lesson. Say the Cantonese for this meaning, then reveal the answer." ]
+  build [ "呀" "伙記" ] "呀，伙記！" "Waiter!" "w:呀，伙記！"
+  narrate [ "en:Build the sentence: Waiter!" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "菜牌" "menu" "w:菜牌" "w:菜牌"
+  narrate [ "en:New word." "en:It means a menu. Say it aloud." ]
+  recall "menu" "菜牌" "menu" "w:菜牌"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "拎" "carry; take" "w:拎" "word-ling1"
+  narrate [ "en:New word." "yue:拎" "en:It means carry, or take. Say it aloud." ]
+  recall "carry; take" "拎" "carry; take" "word-ling1"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "拎嚟" "bring (here)" "w:拎嚟" "w:拎嚟"
+  narrate [ "en:New word." "en:It means bring here. Say it aloud." ]
+  recall "bring (here)" "拎嚟" "bring (here)" "w:拎嚟"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "睇吓" "have a look" "w:睇吓" "w:睇吓"
+  narrate [ "en:New word." "en:It means have a look. Say it aloud." ]
+  recall "have a look" "睇吓" "have a look" "w:睇吓"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "唔該" "你" "拎" "個" "菜牌" "嚟" "畀" "我" "睇吓" "啦" ] "唔該你拎個菜牌嚟畀我睇吓啦。" "Please bring me a menu to have a look at." "w:唔該你拎個菜牌嚟畀我睇吓啦。"
+  narrate [ "en:Build the sentence: Please bring me a menu to have a look at." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "好" "呀" "就" "嚟" ] "好呀，就嚟。" "Yes sir: coming right away." "w:好呀，就嚟。"
+  narrate [ "en:Build the sentence: Yes sir: coming right away." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "外國人" "foreigner" "w:外國人" "word-ngoi6-gwok3-jan4"
+  narrate [ "en:New word." "yue:外國人" "en:It means a foreigner. Say it aloud." ]
+  recall "foreigner" "外國人" "foreigner" "word-ngoi6-gwok3-jan4"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "點菜" "order food (from a list)" "w:點菜" "w:點菜"
+  narrate [ "en:New word." "en:It means order food. Say it aloud." ]
+  recall "order food (from a list)" "點菜" "order food (from a list)" "w:點菜"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "我" "唔" "識" "點菜" "㗎" ] "我唔識點菜㗎。" "I don't know how to order food." "w:我唔識點菜㗎。"
+  narrate [ "en:Build the sentence: I don't know how to order food." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "介紹" "recommend; introduce" "w:介紹" "w:介紹"
+  narrate [ "en:New word." "en:It means recommend, or introduce. Say it aloud." ]
+  recall "recommend; introduce" "介紹" "recommend; introduce" "w:介紹"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "唔該" "你" "介紹" "吓" "啦" ] "唔該你介紹吓啦。" "Please make a recommendation." "w:唔該你介紹吓啦。"
+  narrate [ "en:Build the sentence: Please make a recommendation." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "咁" "等" "我" "點" "啦" ] "咁，等我點啦。" "Well then, I'll choose." "w:咁，等我點啦。"
+  narrate [ "en:Build the sentence: Well then, I'll choose." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "拎…嚟 'bring here', 拎…去 'take there': the thing goes in the middle: 拎個菜牌嚟. Verb + 吓 is a quick, casual go: 睇吓 'have a look', 介紹吓 'make a suggestion'."
+  narrate [ "en:Carry, a thing, come: bring it here. The thing goes in the middle." "en:A verb plus this ending means a quick go: have a look, make a suggestion." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "You are the local. Call the waiter, and ask for a menu." "伙記！唔該你拎個菜牌嚟畀我睇吓啦。" "Waiter! Please bring me a menu to have a look at." "w:伙記！唔該你拎個菜牌嚟畀我睇吓啦。"
+  narrate [ "en:You are the local. Call the waiter, and ask for a menu." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "You are the waiter. Say: coming right away." "好呀，就嚟。" "Yes sir: coming right away." "w:好呀，就嚟。"
+  narrate [ "en:You are the waiter. Say: coming right away." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "You are the foreigner. Say you don't know how to order: please recommend something." "我唔識點菜㗎。唔該你介紹吓啦。" "I don't know how to order food. Please make a recommendation." "w:我唔識點菜㗎。唔該你介紹吓啦。"
+  narrate [ "en:You are the foreigner. Say you don't know how to order: please recommend something." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the local, say: well then, I'll choose." "咁，等我點啦。" "Well then, I'll choose." "w:咁，等我點啦。"
+  narrate [ "en:As the local, say: well then, I'll choose." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "菜牌" "w:菜牌"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+  character "拎" "w:拎"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

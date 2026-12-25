@@ -1,0 +1,67 @@
+lesson-title: "Turn right here"
+lesson-objective: "Tell the driver to turn right or left, go a little farther, and say you've arrived."
+cards: reduce [
+  explain "The passenger directs the taxi."
+  narrate [ "en:The passenger directs the taxi." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  introduce "轉右" "turn right" "w:轉右" "word-zyun2-jau6"
+  narrate [ "en:New word." "yue:轉右" "en:It means turn right. Say it aloud." ]
+  recall "turn right" "轉右" "turn right" "word-zyun2-jau6"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "喺" "呢度" "轉右" ] "喺呢度轉右。" "Turn right here." "w:喺呢度轉右。"
+  narrate [ "en:Build the sentence: Turn right here." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "轉左" "turn left" "w:轉左" "word-zyun2-zo2"
+  narrate [ "en:New word." "yue:轉左" "en:It means turn left. Say it aloud." ]
+  recall "turn left" "轉左" "turn left" "word-zyun2-zo2"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "過啲" "a little farther on; beyond" "w:過啲" "w:過啲"
+  narrate [ "en:New word." "en:It means a little farther on. Say it aloud." ]
+  recall "a little farther on; beyond" "過啲" "a little farther on; beyond" "w:過啲"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "過啲" "轉左" ] "過啲，轉左。" "Just a little farther on, turn left." "w:過啲，轉左。"
+  narrate [ "en:Build the sentence: Just a little farther on, turn left." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "係" "唔" "係" "呢度" "呀" ] "係唔係呢度呀？" "Is this the place?" "w:係唔係呢度呀？"
+  narrate [ "en:Build the sentence: Is this the place?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "添" "particle: still more; in addition" "w:添" "word-tim1"
+  narrate [ "en:New meaning." "yue:添" "en:At the end it can mean: still more. Say it aloud." ]
+  recall "particle: still more; in addition" "添" "particle: still more; in addition" "word-tim1"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "唔" "係" "過啲" "添" ] "唔係，過啲添。" "No, still farther." "w:唔係，過啲添。"
+  narrate [ "en:Build the sentence: No, still farther." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "過" "pass; go past" "w:過" "word-gwo3"
+  narrate [ "en:New word." "yue:過" "en:It means pass, or go past. Say it aloud." ]
+  recall "pass; go past" "過" "pass; go past" "word-gwo3"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "就" "then; right away" "w:就" "word-zau6"
+  narrate [ "en:New word." "yue:就" "en:It means then, or right away. Say it aloud." ]
+  recall "then; right away" "就" "then; right away" "word-zau6"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "過" "幾" "間" "就" "係" "嘞" ] "過幾間，就係嘞。" "Pass a few buildings more and that's it." "w:過幾間，就係嘞。"
+  narrate [ "en:Build the sentence: Pass a few buildings more and that's it." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "到" "嘞" ] "到嘞！" "Here it is!" "w:到嘞！"
+  narrate [ "en:Build the sentence: Here it is!" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "左手便" "left-hand side; on the left" "w:左手便" "w:左手便"
+  narrate [ "en:New word." "en:It means the left hand side. Say it aloud." ]
+  recall "left-hand side; on the left" "左手便" "left-hand side; on the left" "w:左手便"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "喺" "左手便" "嗰" "間" ] "喺左手便嗰間。" "It's that building on the left." "w:喺左手便嗰間。"
+  narrate [ "en:Build the sentence: It's that building on the left." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "A, 就 B: 'when A, then B': 過幾間, 就係嘞 'pass a few buildings, then that's it'. 就 comes after the subject of the second part and right before its verb."
+  narrate [ "en:A, then B: pass a few buildings, then that's it." "en:Then comes right before the verb of the second part." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "As the passenger, say: turn right here." "喺呢度轉右。" "Turn right here." "w:喺呢度轉右。"
+  narrate [ "en:As the passenger, say: turn right here." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say: a little farther on, turn left." "過啲，轉左。" "Just a little farther on, turn left." "w:過啲，轉左。"
+  narrate [ "en:Say: a little farther on, turn left." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the driver, ask: is this the place?" "係唔係呢度呀？" "Is this the place?" "w:係唔係呢度呀？"
+  narrate [ "en:As the driver, ask: is this the place?" "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the passenger, say no, still farther: pass a few buildings and that's it." "唔係，過啲添。過幾間，就係嘞。" "No, still farther. Pass a few buildings more and that's it." "w:唔係，過啲添。過幾間，就係嘞。"
+  narrate [ "en:As the passenger, say no, still farther: pass a few buildings and that's it." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say: here it is! It's the building on the left." "到嘞！喺左手便嗰間。" "Here it is! It's that building on the left." "w:到嘞！喺左手便嗰間。"
+  narrate [ "en:Say: here it is! It's the building on the left." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "轉右" "w:轉右"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+  character "轉左" "w:轉左"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

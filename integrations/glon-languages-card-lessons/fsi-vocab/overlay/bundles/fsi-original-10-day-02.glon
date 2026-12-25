@@ -1,0 +1,59 @@
+lesson-title: "Next to the bank"
+lesson-objective: "Say where something is, ask whether there is one nearby, and say you see it now."
+cards: reduce [
+  explain "The tourist also wants a department store."
+  narrate [ "en:The tourist also wants a department store." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  introduce "對面" "opposite; across the street" "w:對面" "w:對面"
+  narrate [ "en:New word." "en:It means opposite, or across the street. Say it aloud." ]
+  recall "opposite; across the street" "對面" "opposite; across the street" "w:對面"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "天星碼頭" "the Star Ferry Pier" "w:天星碼頭" "w:天星碼頭"
+  narrate [ "en:New word." "en:It is the Star Ferry Pier, in Hong Kong. Say it aloud." ]
+  recall "the Star Ferry Pier" "天星碼頭" "the Star Ferry Pier" "w:天星碼頭"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "喺" "天星碼頭" "對面" ] "喺天星碼頭對面。" "It's opposite the Star Ferry Pier." "w:喺天星碼頭對面。"
+  narrate [ "en:Build the sentence: It's opposite the Star Ferry Pier." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "公司" "department store; company" "w:公司" "word-gung1-si1"
+  narrate [ "en:New word." "yue:公司" "en:It means a department store, or a company. Say it aloud." ]
+  recall "department store; company" "公司" "department store; company" "word-gung1-si1"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "左近" "nearby; hereabouts" "w:左近" "w:左近"
+  narrate [ "en:New word." "en:It means nearby. With this before it: around here. Say it aloud." ]
+  recall "nearby; hereabouts" "左近" "nearby; hereabouts" "w:左近"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "呢" "左近" "有" "冇" "公司" "呀" ] "呢左近有冇公司呀？" "Is there a department store near here?" "w:呢左近有冇公司呀？"
+  narrate [ "en:Build the sentence: Is there a department store near here?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "間" "measure word for buildings" "w:間" "word-gaan1"
+  narrate [ "en:New word." "yue:間" "en:It is the measure word for buildings. Say it aloud." ]
+  recall "measure word for buildings" "間" "measure word for buildings" "word-gaan1"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "有" "呢" "嗰便" "有" "間" ] "有。呢，嗰便有間。" "Yes, there is. There's one over there." "w:有。呢，嗰便有間。"
+  narrate [ "en:Build the sentence: Yes, there is. There's one over there." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "銀行" "bank" "w:cm-128" "word-cm-128"
+  narrate [ "en:New word." "yue:銀行" "en:It means a bank. Say it aloud." ]
+  recall "bank" "銀行" "bank" "word-cm-128"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "隔籬" "next door; next to" "w:隔籬" "w:隔籬"
+  narrate [ "en:New word." "en:It means next door, or next to. Say it aloud." ]
+  recall "next door; next to" "隔籬" "next door; next to" "w:隔籬"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "喺" "嗰" "間" "銀行" "隔籬" ] "喺嗰間銀行隔籬。" "Next to the bank." "w:喺嗰間銀行隔籬。"
+  narrate [ "en:Build the sentence: Next to the bank." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "呀" "睇" "到" "嘞" "唔該" ] "呀！睇到嘞！唔該。" "Oh, I see it! Thanks." "w:呀！睇到嘞！唔該。"
+  narrate [ "en:Build the sentence: Oh, I see it! Thanks." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "A place word can follow another: 天星碼頭對面 'opposite the Star Ferry', 銀行隔籬 'next to the bank'. Place + 有 + noun means 'there is': 嗰便有間 'there's one over there'."
+  narrate [ "en:A place word can follow a noun: the Star Ferry, opposite. The bank, next door." "en:A place, then have, then a noun, means there is: over there, there is one." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "As the local, say it's opposite the Star Ferry Pier." "喺天星碼頭對面。" "It's opposite the Star Ferry Pier." "w:喺天星碼頭對面。"
+  narrate [ "en:As the local, say it's opposite the Star Ferry Pier." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the tourist, ask if there is a department store near here." "呢左近有冇公司呀？" "Is there a department store near here?" "w:呢左近有冇公司呀？"
+  narrate [ "en:As the tourist, ask if there is a department store near here." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the local, say yes: there's one over there, next to the bank." "有。呢，嗰便有間。喺嗰間銀行隔籬。" "Yes. There's one over there, next to the bank." "w:有。呢，嗰便有間。喺嗰間銀行隔籬。"
+  narrate [ "en:As the local, say yes: there's one over there, next to the bank." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the tourist, say: oh, I see it! Thanks." "呀！睇到嘞！唔該。" "Oh, I see it! Thanks." "w:呀！睇到嘞！唔該。"
+  narrate [ "en:As the tourist, say: oh, I see it! Thanks." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "銀行" "w:cm-128"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

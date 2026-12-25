@@ -1,0 +1,86 @@
+lesson-title: "Have some coffee"
+lesson-objective: "Offer food and drink by name, and ask whether someone would like a drink."
+cards: reduce [
+  explain "FSI Drills 1-4: offer different food and drinks with the same pattern."
+  narrate [ "en:Now offer different food and drinks with the same pattern." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  introduce "飯" "rice; a meal" "w:飯" "word-faan6"
+  narrate [ "en:New word." "yue:飯" "en:It means rice, or a meal. Say it aloud." ]
+  recall "rice; a meal" "飯" "rice; a meal" "word-faan6"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "食飯" "have a meal; eat" "w:食飯" "word-sik6-faan6"
+  narrate [ "en:New word." "yue:食飯" "en:It means have a meal. Literally: eat rice. Say it aloud." ]
+  recall "have a meal; eat" "食飯" "have a meal; eat" "word-sik6-faan6"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "蘋果" "apple" "w:蘋果" "word-ping4-gwo2"
+  narrate [ "en:New word." "yue:蘋果" "en:It means apple. Say it aloud." ]
+  recall "apple" "蘋果" "apple" "word-ping4-gwo2"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "橙" "orange" "w:橙" "word-caang2"
+  narrate [ "en:New word." "yue:橙" "en:It means orange. Say it aloud." ]
+  recall "orange" "橙" "orange" "word-caang2"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "蕉" "banana" "w:蕉" "w:蕉"
+  narrate [ "en:New word." "en:It means banana. Say it aloud." ]
+  recall "banana" "蕉" "banana" "w:蕉"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "食飯" "啦" ] "食飯啦。" "Dinner is ready; come and eat." "w:食飯啦。"
+  narrate [ "en:Build the sentence: Dinner is ready; come and eat." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "食" "蘋果" "啦" ] "食蘋果啦。" "Have an apple." "w:食蘋果啦。"
+  narrate [ "en:Build the sentence: Have an apple." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "咖啡" "coffee" "w:咖啡" "word-gaa3-fe1"
+  narrate [ "en:New word." "yue:咖啡" "en:It means coffee. Say it aloud." ]
+  recall "coffee" "咖啡" "coffee" "word-gaa3-fe1"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "汽水" "soft drink" "w:汽水" "word-hei3-seoi2"
+  narrate [ "en:New word." "yue:汽水" "en:It means a soft drink. Say it aloud." ]
+  recall "soft drink" "汽水" "soft drink" "word-hei3-seoi2"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "啤酒" "beer" "w:啤酒" "word-be1-zau2"
+  narrate [ "en:New word." "yue:啤酒" "en:It means beer. Say it aloud." ]
+  recall "beer" "啤酒" "beer" "word-be1-zau2"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "水" "water" "w:cm-60" "word-cm-60"
+  narrate [ "en:New word." "yue:水" "en:It means water. Say it aloud." ]
+  recall "water" "水" "water" "word-cm-60"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "牛奶" "milk" "w:牛奶" "w:牛奶"
+  narrate [ "en:New word." "en:It means milk. Say it aloud." ]
+  recall "milk" "牛奶" "milk" "w:牛奶"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "酒" "alcoholic drink; wine" "w:酒" "word-zau2"
+  narrate [ "en:New word." "yue:酒" "en:It means wine, or any alcoholic drink. Say it aloud." ]
+  recall "alcoholic drink; wine" "酒" "alcoholic drink; wine" "word-zau2"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "飲" "咖啡" "啦" ] "飲咖啡啦。" "Have some coffee." "w:飲咖啡啦。"
+  narrate [ "en:Build the sentence: Have some coffee." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "飲" "牛奶" "啦" ] "飲牛奶啦。" "Have some milk." "w:飲牛奶啦。"
+  narrate [ "en:Build the sentence: Have some milk." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "Yes-or-no questions: verb + 唔 + verb. 飲唔飲汽水呀？ = 'Would you like a soft drink?' (Note: a choice question invites a polite 'no'; with food at hand, 飲茶啦 is kinder.)"
+  narrate [ "en:To ask a yes or no question, say the verb, then not, then the verb again." "en:But a yes or no offer invites a polite no, so a host usually just says: have some." ]
+  build [ "飲" "唔" "飲" "汽水" "呀" ] "飲唔飲汽水呀？" "Would you like a soft drink?" "w:飲唔飲汽水呀？"
+  narrate [ "en:Build the sentence: Would you like a soft drink?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "Substitution: say each offer in Cantonese."
+  narrate [ "en:Substitution practice. Say each offer in Cantonese." ]
+  recall "Tell everyone that dinner is ready." "食飯啦。" "Dinner is ready; come and eat." "w:食飯啦。"
+  narrate [ "en:Tell everyone that dinner is ready." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Offer an orange." "食橙啦。" "Have an orange." "w:食橙啦。"
+  narrate [ "en:Offer an orange." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Offer a banana." "食蕉啦。" "Have a banana." "w:食蕉啦。"
+  narrate [ "en:Offer a banana." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Offer some water." "飲水啦。" "Have some water." "w:飲水啦。"
+  narrate [ "en:Offer some water." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Offer a beer." "飲啤酒啦。" "Have a beer." "w:飲啤酒啦。"
+  narrate [ "en:Offer a beer." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Offer a drink (alcohol)." "飲酒啦。" "Have a drink." "w:飲酒啦。"
+  narrate [ "en:Offer a drink (alcohol)." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask if she would like a beer." "飲唔飲啤酒呀？" "Would you like a beer?" "w:飲唔飲啤酒呀？"
+  narrate [ "en:Ask if she would like a beer." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask if she would like some milk." "飲唔飲牛奶呀？" "Would you like some milk?" "w:飲唔飲牛奶呀？"
+  narrate [ "en:Ask if she would like some milk." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "蘋果" "w:蘋果"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+  character "水" "w:cm-60"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

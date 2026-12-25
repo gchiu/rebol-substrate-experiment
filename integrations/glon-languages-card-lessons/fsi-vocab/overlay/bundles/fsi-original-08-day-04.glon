@@ -1,0 +1,57 @@
+lesson-title: "Which ones do you want?"
+lesson-objective: "Compare two prices, ask and answer 'which ones?', and say 'not so many'."
+cards: reduce [
+  explain "Two kinds of socks, two prices."
+  narrate [ "en:Two kinds of socks, at two prices." ]
+  explain "New words first: listen, repeat, then say each word from its meaning."
+  narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
+  build [ "呢" "啲" "三" "蚊" "呢" "啲" "三" "個" "半" ] "呢啲三蚊，呢啲三個半。" "These are three dollars, these are $3.50." "w:呢啲三蚊，呢啲三個半。"
+  narrate [ "en:Build the sentence: These are three dollars, these are $3.50." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "邊" "which (before a measure word)" "w:邊" "word-bin1"
+  narrate [ "en:New word." "yue:邊" "en:It means which. It goes before a measure word. Say it aloud." ]
+  recall "which (before a measure word)" "邊" "which (before a measure word)" "word-bin1"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "種" "kind; type" "w:種" "word-zung2"
+  narrate [ "en:New word." "yue:種" "en:It means a kind, or type. Say it aloud." ]
+  recall "kind; type" "種" "kind; type" "word-zung2"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "你" "愛" "邊" "種" "呢" ] "你愛邊種呢？" "Which ones do you want?" "w:你愛邊種呢？"
+  narrate [ "en:Build the sentence: Which ones do you want?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "愛" "三" "個" "半" "嘅" "啦" ] "愛三個半嘅啦。" "I'd like the $3.50 ones." "w:愛三個半嘅啦。"
+  narrate [ "en:Build the sentence: I'd like the $3.50 ones." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "打" "dozen" "w:打:daa1" "w:打:daa1"
+  narrate [ "en:New word." "en:It means a dozen. Say it aloud." ]
+  recall "dozen" "打" "dozen" "w:打:daa1"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  recall "half" "半" "half" "word-bun3"
+  narrate [ "en:From an earlier lesson. Say the Cantonese for this meaning, then reveal the answer." ]
+  introduce "啊" "particle: I suppose, I take it (you know the answer)" "w:啊" "w:啊"
+  narrate [ "en:New word." "en:At the end it means: I suppose. You expect the other person to agree. Say it aloud." ]
+  recall "particle: I suppose, I take it (you know the answer)" "啊" "particle: I suppose, I take it (you know the answer)" "w:啊"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "買" "半" "打" "啊" ] "買半打啊。" "You'll take half a dozen, I suppose." "w:買半打啊。"
+  narrate [ "en:Build the sentence: You'll take half a dozen, I suppose." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "咁多" "so many; so much" "w:咁多" "word-gam3-do1"
+  narrate [ "en:New word." "yue:咁多" "en:It means so many, or so much. Say it aloud." ]
+  recall "so many; so much" "咁多" "so many; so much" "word-gam3-do1"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "唔使" "咁多" "三" "對" "夠" "嘞" ] "唔使咁多。三對夠嘞。" "I don't need so many. Three pairs are enough." "w:唔使咁多。三對夠嘞。"
+  narrate [ "en:Build the sentence: I don't need so many. Three pairs are enough." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "邊 'which' goes before a measure, like 呢 and 嗰: 邊種 'which kind', 邊條 'which one'. 啊 (aa4) at the end says 'I suppose so': the speaker expects agreement."
+  narrate [ "en:Which goes before a measure word, like this and that: which kind, which one." "en:The particle at the end says: I suppose. The speaker expects you to agree." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "As the clerk, say these are three dollars and these are three fifty." "呢啲三蚊，呢啲三個半。" "These are $3, these are $3.50." "w:呢啲三蚊，呢啲三個半。"
+  narrate [ "en:As the clerk, say these are three dollars and these are three fifty." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask which ones she wants." "你愛邊種呢？" "Which ones do you want?" "w:你愛邊種呢？"
+  narrate [ "en:Ask which ones she wants." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the customer, ask for the three fifty ones." "愛三個半嘅啦。" "I'd like the $3.50 ones." "w:愛三個半嘅啦。"
+  narrate [ "en:As the customer, ask for the three fifty ones." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the clerk, say: half a dozen, I suppose." "買半打啊。" "You'll take half a dozen, I suppose." "w:買半打啊。"
+  narrate [ "en:As the clerk, say: half a dozen, I suppose." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "As the customer, say not so many: three pairs are enough." "唔使咁多。三對夠嘞。" "I don't need so many. Three pairs are enough." "w:唔使咁多。三對夠嘞。"
+  narrate [ "en:As the customer, say not so many: three pairs are enough." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say you want to buy two ties, then ask which two." "我想買兩條呔。買邊兩條呢？" "I want to buy two ties. Which two?" "w:我想買兩條呔。買邊兩條呢？"
+  narrate [ "en:Say you want to buy two ties, then ask which two." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "種" "w:種"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

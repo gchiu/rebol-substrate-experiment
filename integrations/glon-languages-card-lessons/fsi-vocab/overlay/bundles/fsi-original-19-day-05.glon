@@ -1,0 +1,43 @@
+lesson-title: "Where was it bought?"
+lesson-objective: "Ask where, when and from whom something was bought or made, and answer."
+cards: reduce [
+  explain "When the point is where, when or from whom, put the thing first and end with 㗎 or 嘅."
+  narrate [ "en:When the point is where, when or from whom, put the thing first and end with a particle." ]
+  build [ "呢" "個" "火機" "喺" "邊度" "買" "㗎" ] "呢個火機喺邊度買㗎？" "Where did you buy this lighter?" "w:呢個火機喺邊度買㗎？"
+  narrate [ "en:Build the sentence: Where did you buy this lighter?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "呢" "個" "火機" "喺" "日本" "買" "嘅" ] "呢個火機喺日本買嘅。" "I bought this lighter in Japan." "w:呢個火機喺日本買嘅。"
+  narrate [ "en:Build the sentence: I bought this lighter in Japan." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "呢" "個" "火機" "幾時" "買" "㗎" ] "呢個火機幾時買㗎？" "When did you buy this lighter?" "w:呢個火機幾時買㗎？"
+  narrate [ "en:Build the sentence: When did you buy this lighter?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "上個" "禮拜" "一" "買" "嘅" ] "上個禮拜一買嘅。" "I bought it last Monday." "w:上個禮拜一買嘅。"
+  narrate [ "en:Build the sentence: I bought it last Monday." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "你" "架" "車" "同" "邊個" "租" "㗎" ] "你架車同邊個租㗎？" "Who did you rent your car from?" "w:你架車同邊個租㗎？"
+  narrate [ "en:Build the sentence: Who did you rent your car from?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "我" "喺" "永安公司" "買" "咗" "啲" "杯" ] "我喺永安公司買咗啲杯。" "I bought some glasses at Wing On Company." "w:我喺永安公司買咗啲杯。"
+  narrate [ "en:Build the sentence: I bought some glasses at Wing On Company." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  build [ "啲" "杯" "喺" "永安公司" "買" "嘅" ] "啲杯喺永安公司買嘅。" "These glasses were bought at Wing On Company." "w:啲杯喺永安公司買嘅。"
+  narrate [ "en:Build the sentence: These glasses were bought at Wing On Company." "en:Tap the words in order to build the sentence, then say it aloud." ]
+  introduce "枱" "table" "w:枱" "w:枱"
+  narrate [ "en:New word." "en:It means a table. Say it aloud." ]
+  recall "table" "枱" "table" "w:枱"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  introduce "椅" "chair" "w:椅" "w:椅"
+  narrate [ "en:New word." "en:It means a chair. Say it aloud." ]
+  recall "chair" "椅" "chair" "w:椅"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  build [ "你" "張" "椅" "喺" "邊度" "整" "㗎" ] "你張椅喺邊度整㗎？" "Where was your chair made?" "w:你張椅喺邊度整㗎？"
+  narrate [ "en:Build the sentence: Where was your chair made?" "en:Tap the words in order to build the sentence, then say it aloud." ]
+  explain "呢個火機喺邊度買㗎? stresses where. To stress what you bought, say it the plain way: 我喺永安公司買咗啲杯."
+  narrate [ "en:Where was this lighter bought? stresses where." "en:To stress what you bought, say it the plain way: at Wing On, I bought some glasses." ]
+  explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
+  recall "Ask where they bought their furniture." "你套傢俬喺邊度買㗎？" "Where did you buy your furniture?" "w:你套傢俬喺邊度買㗎？"
+  narrate [ "en:Ask where they bought their furniture." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say it was bought in Hong Kong." "喺香港買嘅。" "It was bought in Hong Kong." "w:喺香港買嘅。"
+  narrate [ "en:Say it was bought in Hong Kong." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask where your table was made." "你張枱喺邊度整㗎？" "Where was your table made?" "w:你張枱喺邊度整㗎？"
+  narrate [ "en:Ask where your table was made." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say this kind of shoe is made in England." "呢種鞋喺英國整嘅。" "This kind of shoe is made in England." "w:呢種鞋喺英國整嘅。"
+  narrate [ "en:Say this kind of shoe is made in England." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "枱" "w:枱"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

@@ -1,0 +1,36 @@
+lesson-title: "Finding your way"
+lesson-objective: "Ask the way and answer, and talk about where people and things are."
+cards: reduce [
+  explain "Say it in Cantonese (FSI section V). First you ask a passer-by; then a friend."
+  narrate [ "en:Say it in Cantonese. First you ask a passer by. Then you ask a friend." ]
+  introduce "學生" "student" "w:學生" "w:學生"
+  narrate [ "en:New word." "en:It means a student. Say it aloud." ]
+  recall "student" "學生" "student" "w:學生"
+  narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
+  recall "Ask a passer-by where the Star Ferry is." "請問，天星碼頭喺邊度呀？" "Could you please tell me where the Star Ferry is?" "w:請問，天星碼頭喺邊度呀？"
+  narrate [ "en:Ask a passer-by where the Star Ferry is." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "He points: there, over there." "呢，喺嗰便。" "There! It's over there." "w:呢，喺嗰便。"
+  narrate [ "en:He points: there, over there." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask if there is a bus stop around here." "呢左近有冇車站呀？" "Is there a bus stop around here?" "w:呢左近有冇車站呀？"
+  narrate [ "en:Ask if there is a bus stop around here." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "He says yes, there's one opposite the library." "有。圖書館對面有個。" "Yes, there's one opposite the library." "w:有。圖書館對面有個。"
+  narrate [ "en:He says yes, there's one opposite the library." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask a friend where her umbrella is." "你把遮喺邊度呀？" "Where is your umbrella?" "w:你把遮喺邊度呀？"
+  narrate [ "en:Ask a friend where her umbrella is." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "She says it's here." "喺呢度。" "It's here." "w:喺呢度。"
+  narrate [ "en:She says it's here." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask if she can see what is across the street." "你睇唔睇到對面有咩嘢呀？" "Can you see what's across the street?" "w:你睇唔睇到對面有咩嘢呀？"
+  narrate [ "en:Ask if she can see what is across the street." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "She says there's a teahouse across the street." "對面有間茶樓。" "Across the street there's a teahouse." "w:對面有間茶樓。"
+  narrate [ "en:She says there's a teahouse across the street." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask if Mr Wong is in his office now." "黃先生而家喺唔喺寫字樓呀？" "Is Mr Wong in his office now?" "w:黃先生而家喺唔喺寫字樓呀？"
+  narrate [ "en:Ask if Mr Wong is in his office now." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "She says no, he's at home." "唔喺，佢喺屋企。" "No, he's at home." "w:唔喺，佢喺屋企。"
+  narrate [ "en:She says no, he's at home." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say there's a man over there making a phone call: does she know him?" "嗰便有個人打電話，你識唔識佢呀？" "There's a man over there making a phone call. Do you know him?" "w:嗰便有個人打電話，你識唔識佢呀？"
+  narrate [ "en:Say there's a man over there making a phone call: does she know him?" "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "She says yes, he's her student." "識，佢係我學生。" "Yes, he's my student." "w:識，佢係我學生。"
+  narrate [ "en:She says yes, he's her student." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "學生" "w:學生"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]

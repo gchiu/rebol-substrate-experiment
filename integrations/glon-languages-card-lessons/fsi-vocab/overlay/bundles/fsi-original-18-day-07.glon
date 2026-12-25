@@ -1,0 +1,32 @@
+lesson-title: "Where did you live before?"
+lesson-objective: "Talk about how long, before and after."
+cards: reduce [
+  explain "Say it in Cantonese (FSI section V). You speak to the person next to you."
+  narrate [ "en:Say it in Cantonese. You speak to the person next to you, and they reply." ]
+  recall "Ask how long they have lived here." "你喺呢度住咗幾耐呀？" "How long have you lived here?" "w:你喺呢度住咗幾耐呀？"
+  narrate [ "en:Ask how long they have lived here." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "They say about two years." "兩年左右。" "About two years." "w:兩年左右。"
+  narrate [ "en:They say about two years." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask how much longer they plan to stay." "你打算重住幾耐呀？" "How much longer do you plan to stay?" "w:你打算重住幾耐呀？"
+  narrate [ "en:Ask how much longer they plan to stay." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "They say they can't say: maybe one year, maybe ten." "話唔定，或者一年，或者十年。" "Can't say for sure: maybe one year, maybe ten." "w:話唔定，或者一年，或者十年。"
+  narrate [ "en:They say they can't say: maybe one year, maybe ten." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask where they lived before they came here." "你未嚟呢度之前喺邊度住呀？" "Where did you live before you came here?" "w:你未嚟呢度之前喺邊度住呀？"
+  narrate [ "en:Ask where they lived before they came here." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "They say before they came here, they lived in Taiwan." "我未嚟呢度之前，喺台灣住。" "Before I came here, I lived in Taiwan." "w:我未嚟呢度之前，喺台灣住。"
+  narrate [ "en:They say before they came here, they lived in Taiwan." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say you attended university in England: you lived there for three years." "我喺英國讀大學，喺嗰度住咗三年。" "I attended university in England: I lived there for three years." "w:我喺英國讀大學，喺嗰度住咗三年。"
+  narrate [ "en:Say you attended university in England: you lived there for three years." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "They say after they graduate, they plan to go to England to study." "我畢業之後，打算去英國留學。" "After I graduate, I plan to go to England for further study." "w:我畢業之後，打算去英國留學。"
+  narrate [ "en:They say after they graduate, they plan to go to England to study." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Say their car is very nice: when did they get it?" "你架車好靚，你幾時買㗎？" "That car of yours is very nice. When did you get it?" "w:你架車好靚，你幾時買㗎？"
+  narrate [ "en:Say their car is very nice: when did they get it?" "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "They say they bought it after they got to Hong Kong." "我嚟咗香港之後買嘅。" "I bought it after I got to Hong Kong." "w:我嚟咗香港之後買嘅。"
+  narrate [ "en:They say they bought it after they got to Hong Kong." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "Ask how long they played ball yesterday." "你琴日打咗幾耐波呀？" "How long did you play ball yesterday?" "w:你琴日打咗幾耐波呀？"
+  narrate [ "en:Ask how long they played ball yesterday." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  recall "They say three hours." "打咗三個鐘頭。" "We played for three hours." "w:打咗三個鐘頭。"
+  narrate [ "en:They say three hours." "en:Say it in Cantonese. Then reveal the answer to check." ]
+  character "畢業" "w:畢業"
+  narrate [ "en:Look at how this word is written. Tap a character to see its strokes, then try writing it." ]
+]
