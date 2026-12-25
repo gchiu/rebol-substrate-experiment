@@ -35,7 +35,7 @@ cards: reduce [
   narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
   build [ "試" "吓" "啦" "好" "嗎" ] "試吓啦，好嗎？" "Let's try it, OK?" "w:試吓啦，好嗎？"
   narrate [ "en:Build the sentence: Let's try it, OK?" "en:Tap the words in order to build the sentence, then say it aloud." ]
-  build [ "好" "呀" ] "好呀。" "Fine." "nar-yue-db25319f50"
+  build [ "好" "呀" ] "好呀。" "Fine." "w:好呀。"
   narrate [ "en:Build the sentence: Fine." "en:Tap the words in order to build the sentence, then say it aloud." ]
   explain "嗎 turns a statement into a yes-or-no question: 好嗎? 'OK?' It is not used with questions that are already questions, such as 好唔好呀? 未 'not yet' means you still might."
   narrate [ "en:This particle turns a statement into a yes or no question." "en:Not yet means you still might do it." ]

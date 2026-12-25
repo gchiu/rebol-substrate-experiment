@@ -33,7 +33,7 @@ cards: reduce [
   narrate [ "en:Build the sentence: Would you please break a hundred-dollar bill for me?" "en:Tap the words in order to build the sentence, then say it aloud." ]
   build [ "得" "十" "張" "十" "蚊" "紙" "好" "唔" "好" "呀" ] "得。十張十蚊紙好唔好呀？" "Sure. Are ten tens OK?" "w:得。十張十蚊紙好唔好呀？"
   narrate [ "en:Build the sentence: Sure. Are ten tens OK?" "en:Tap the words in order to build the sentence, then say it aloud." ]
-  build [ "好" "呀" ] "好呀。" "Fine." "nar-yue-db25319f50"
+  build [ "好" "呀" ] "好呀。" "Fine." "w:好呀。"
   narrate [ "en:Build the sentence: Fine." "en:Tap the words in order to build the sentence, then say it aloud." ]
   explain "得 + amount + 咋 'have only', implying it is not enough: 我得張一百蚊紙咋. Compare 我有兩件恤衫 'I have two shirts' with 我得兩件恤衫咋 'I have only two shirts'. 同我 'for me, on my behalf'."
   narrate [ "en:Only have, an amount, and the particle for just: I only have a hundred dollar bill." "en:For me, on my behalf: break it for me." ]

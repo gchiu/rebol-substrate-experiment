@@ -18203,7 +18203,7 @@
    "jyutping": "keoi5 hou2 kan4 lik6 duk6 syu1.",
    "gloss": "He studies very hard.",
    "pos": "sentence",
-   "audio": "nar-yue-2015f49c0b",
+   "audio": "",
    "note": "FSI vocabulary-first conversion (fsi-original-22-day-04)",
    "characters": [
     {
@@ -18244,7 +18244,7 @@
     }
    ],
    "used": true,
-   "audioMissing": false,
+   "audioMissing": true,
    "contentStatus": "provisional",
    "source": "GL-LANG-CANTONESE-FSI-VOCAB (FSI Cantonese Basic Course)"
   },
@@ -52295,7 +52295,7 @@
    "jyutping": "hou2 aa3.",
    "gloss": "Fine.",
    "pos": "sentence",
-   "audio": "nar-yue-db25319f50",
+   "audio": "",
    "note": "FSI vocabulary-first conversion (fsi-original-11-day-04)",
    "characters": [
     {
@@ -52312,7 +52312,7 @@
     }
    ],
    "used": true,
-   "audioMissing": false,
+   "audioMissing": true,
    "contentStatus": "provisional",
    "source": "GL-LANG-CANTONESE-FSI-VOCAB (FSI Cantonese Basic Course)"
   },
@@ -53087,7 +53087,7 @@
    "jyutping": "hou2, m4 goi1.",
    "gloss": "All right, thank you.",
    "pos": "sentence",
-   "audio": "nar-yue-0573d2165d",
+   "audio": "",
    "note": "FSI vocabulary-first conversion (fsi-original-05-day-01)",
    "characters": [
     {
@@ -53110,7 +53110,7 @@
     }
    ],
    "used": true,
-   "audioMissing": false,
+   "audioMissing": true,
    "contentStatus": "provisional",
    "source": "GL-LANG-CANTONESE-FSI-VOCAB (FSI Cantonese Basic Course)"
   },
@@ -81671,7 +81671,7 @@
    "jyutping": "tai2 ji1 sang1",
    "gloss": "see a doctor",
    "pos": "verb",
-   "audio": "nar-yue-291a98de96",
+   "audio": "",
    "note": "",
    "characters": [
     {
@@ -81694,7 +81694,7 @@
     }
    ],
    "used": true,
-   "audioMissing": false,
+   "audioMissing": true,
    "contentStatus": "provisional",
    "source": "GL-LANG-CANTONESE-FSI-VOCAB (FSI Cantonese Basic Course)"
   },
@@ -86719,7 +86719,7 @@
    "jyutping": "gaai1 si5",
    "gloss": "food market",
    "pos": "noun",
-   "audio": "nar-yue-48c28979e0",
+   "audio": "",
    "note": "",
    "characters": [
     {
@@ -86736,7 +86736,7 @@
     }
    ],
    "used": true,
-   "audioMissing": false,
+   "audioMissing": true,
    "contentStatus": "provisional",
    "source": "GL-LANG-CANTONESE-FSI-VOCAB (FSI Cantonese Basic Course)"
   },
@@ -90943,7 +90943,7 @@
    "jyutping": "zau2 gaa1",
    "gloss": "Chinese restaurant",
    "pos": "noun",
-   "audio": "nar-yue-4c1777fc06",
+   "audio": "",
    "note": "",
    "characters": [
     {
@@ -90960,7 +90960,7 @@
     }
    ],
    "used": true,
-   "audioMissing": false,
+   "audioMissing": true,
    "contentStatus": "provisional",
    "source": "GL-LANG-CANTONESE-FSI-VOCAB (FSI Cantonese Basic Course)"
   },

@@ -91,7 +91,8 @@ class Base:
                           1 if e.get("kind") in ("sentence", "word") else 2)
         self.rec: dict[str, list] = {}
         for e in sorted(self.man.values(), key=rank):
-            if e.get("lang") == "en" or not e.get("url") or not HAN.search(e.get("text") or ""):
+            if (e.get("lang") == "en" or e.get("kind") == "narration" or not e.get("url")
+                    or not HAN.search(e.get("text") or "")):
                 continue
             self.rec.setdefault(norm(e["text"]), []).append(e)
 
@@ -169,8 +170,15 @@ class Course:
                                                  row[3] if len(row) > 3 else "")
         return Word(lex_id, chars, jyut, gloss, pos, audio, True, row[3] if len(row) > 3 else "")
 
-    def _audio_ok(self, rid) -> bool:
-        return bool(rid) and rid in self.base.man
+    def _audio_ok(self, rid, chars: str = "") -> bool:
+        """A usable card clip: in the manifest and not narration. A lexicon entry's own
+        clip is kept even when its text is a homophone (the shared lexicon gives 酒 the
+        zau2 clip recorded as 走): the player plays the entry's clip, so the card must
+        agree with it. Those cases are listed for the tutor."""
+        e = self.base.man.get(rid) if rid else None
+        if not e or e.get("kind") == "narration" or e.get("lang") == "en":
+            return False
+        return not chars or norm(e.get("text") or "") == norm(chars)
 
     def _homograph(self, chars: str, jyut: str) -> bool:
         readings = {w["jyutping"] for w in self.base.by_chars.get(chars, [])}

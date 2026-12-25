@@ -38,8 +38,8 @@ Design, coverage and test record: `docs/design/GL-LANG-CANTONESE-FSI-VOCAB.md`.
   narration cannot give an answer away.
 - Audio is reused only when an existing Cantonese recording has exactly the
   card's text, or the lexicon entry for that word and reading has one. Characters
-  with more than one reading never borrow a clip by text. Nothing is
-  synthesised in Cantonese: everything else goes to the tutor queue, and a
+  with more than one reading never borrow a clip by text, and narration clips are
+  never card audio. Nothing is synthesised in Cantonese: everything else goes to the tutor queue, and a
   listening card without a recording is left out until one exists.
 - Each bundle stays under the reader's block limit (500 cells).
 - A word already taught is never introduced again as new: the session reviews it
@@ -75,6 +75,8 @@ python3 tools/make_characters.py --src <char sources> --base <preview tree> --ov
 python3 tools/build_preview.py --base <preview tree> --out <test tree> --build-id <id>
 python3 tools/test_fsi_lessons.py <base url> <test tree> [--mobile] [--narration] [--lessons fsi-original-06]
 ```
+
+The test covers every lesson the overlay adds or extends, in course order.
 
 The base preview tree is the vocabulary-01 preview (`/var/tmp/glon-fsi-vocab-01-preview`
 on the VPS), which is only read.

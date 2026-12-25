@@ -31,7 +31,7 @@ cards: reduce [
   narrate [ "en:Now put the words together into what the hostess says." ]
   build [ "隨便" "坐" "啦" ] "隨便坐啦。" "Sit anywhere you like." "w:隨便坐啦。"
   narrate [ "en:Build the sentence: Sit anywhere you like." "en:Tap the words in order to build the sentence, then say it aloud." ]
-  build [ "好" "唔該" ] "好，唔該。" "All right, thank you." "nar-yue-0573d2165d"
+  build [ "好" "唔該" ] "好，唔該。" "All right, thank you." "w:好，唔該。"
   narrate [ "en:Build the guest's reply: All right, thank you." "en:Tap the words in order to build the sentence, then say it aloud." ]
   introduce "煙" "cigarette; tobacco" "w:煙" "w:煙"
   narrate [ "en:New word." "en:It means a cigarette, or tobacco. Say it aloud." ]
@@ -70,7 +70,7 @@ cards: reduce [
   explain "Role-play. Say each turn aloud in Cantonese, then reveal the answer to check."
   recall "You are the hostess. Tell your guest to sit anywhere she likes." "隨便坐啦。" "Sit anywhere you like." "w:隨便坐啦。"
   narrate [ "en:You are the hostess. Tell your guest to sit anywhere she likes." "en:Say it in Cantonese. Then reveal the answer to check." ]
-  recall "You are the guest. Say: all right, thank you." "好，唔該。" "All right, thank you." "nar-yue-0573d2165d"
+  recall "You are the guest. Say: all right, thank you." "好，唔該。" "All right, thank you." "w:好，唔該。"
   narrate [ "en:You are the guest. Say: all right, thank you." "en:Say it in Cantonese. Then reveal the answer to check." ]
   recall "Offer your guest a cigarette." "食煙啦。" "Have a cigarette." "w:食煙啦。"
   narrate [ "en:Offer your guest a cigarette." "en:Say it in Cantonese. Then reveal the answer to check." ]

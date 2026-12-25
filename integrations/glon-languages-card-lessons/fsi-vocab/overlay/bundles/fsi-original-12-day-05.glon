@@ -17,9 +17,9 @@ cards: reduce [
   narrate [ "en:New word." "yue:醫生" "en:It means a doctor. Say it aloud." ]
   recall "doctor" "醫生" "doctor" "word-ji1-sang1"
   narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
-  introduce "睇醫生" "see a doctor" "w:睇醫生" "nar-yue-291a98de96"
-  narrate [ "en:New word." "yue:睇醫生" "en:It means see a doctor. Say it aloud." ]
-  recall "see a doctor" "睇醫生" "see a doctor" "nar-yue-291a98de96"
+  introduce "睇醫生" "see a doctor" "w:睇醫生" "w:睇醫生"
+  narrate [ "en:New word." "en:It means see a doctor. Say it aloud." ]
+  recall "see a doctor" "睇醫生" "see a doctor" "w:睇醫生"
   narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
   build [ "佢" "接" "佢" "個" "女" "去" "睇醫生" ] "佢接佢個女去睇醫生。" "She's meeting her daughter to take her to the doctor." "w:佢接佢個女去睇醫生。"
   narrate [ "en:Build the sentence: She's meeting her daughter to take her to the doctor." "en:Tap the words in order to build the sentence, then say it aloud." ]

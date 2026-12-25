@@ -132,6 +132,20 @@ def main() -> int:
             lessons.append({k: v for k, v in l.items() if k != "goals"})
         units.insert(at, u | {"lessons": lessons})
         at += 1
+    # FSI chapter units in chapter order within the slots they hold: the existing FSI 16
+    # unit must come after FSI 15 and before FSI 17, and FSI 25-30 stay where they are.
+    fsi = re.compile(r"^unit-fsi-original-(\d\d)$")
+    slots = [i for i, u in enumerate(units) if fsi.match(u["id"])]
+    ordered = sorted((units[i] for i in slots), key=lambda u: int(fsi.match(u["id"]).group(1)))
+    for i, u in zip(slots, ordered):
+        if u.get("mainUnitId") != units[i].get("mainUnitId"):
+            raise SystemExit(f"ordering {u['id']} would move it out of {u.get('mainUnitId')}")
+        units[i] = u
+    # unit numbers are positions within the main unit (display only; progress is keyed by
+    # lesson id): renumber the main units that received new units, so FSI 16 shows as 16
+    for main in {u["mainUnitId"] for u in cov["units"]}:
+        for n, u in enumerate((u for u in units if u.get("mainUnitId") == main), 1):
+            u["number"] = n
     for x in cov.get("extend", []):
         unit = next(u for u in units if u["id"] == x["unitId"])
         have = {l["id"] for l in unit["lessons"]}

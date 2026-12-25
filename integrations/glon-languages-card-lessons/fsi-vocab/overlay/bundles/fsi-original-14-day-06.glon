@@ -35,9 +35,9 @@ cards: reduce [
   narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
   build [ "我" "兩" "樣" "都" "鍾意" ] "我兩樣都鍾意。" "I like both kinds." "w:我兩樣都鍾意。"
   narrate [ "en:Build the sentence: I like both kinds." "en:Tap the words in order to build the sentence, then say it aloud." ]
-  introduce "酒家" "Chinese restaurant" "w:酒家" "nar-yue-4c1777fc06"
-  narrate [ "en:New word." "yue:酒家" "en:It means a Chinese restaurant. Say it aloud." ]
-  recall "Chinese restaurant" "酒家" "Chinese restaurant" "nar-yue-4c1777fc06"
+  introduce "酒家" "Chinese restaurant" "w:酒家" "w:酒家"
+  narrate [ "en:New word." "en:It means a Chinese restaurant. Say it aloud." ]
+  recall "Chinese restaurant" "酒家" "Chinese restaurant" "w:酒家"
   narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
   build [ "我" "未" "嚟" "過" "呢" "間" "酒家" ] "我未嚟過呢間酒家。" "I've never been to this restaurant." "w:我未嚟過呢間酒家。"
   narrate [ "en:Build the sentence: I've never been to this restaurant." "en:Tap the words in order to build the sentence, then say it aloud." ]

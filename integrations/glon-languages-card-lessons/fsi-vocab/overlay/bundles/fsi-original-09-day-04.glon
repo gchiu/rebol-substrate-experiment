@@ -35,7 +35,7 @@ cards: reduce [
   narrate [ "en:Build the sentence: 786059." "en:Tap the words in order to build the sentence, then say it aloud." ]
   build [ "好" "佢" "返嚟" "我" "話" "佢" "知" "啦" ] "好，佢返嚟，我話佢知啦。" "All right: when she comes back, I'll tell her." "w:好，佢返嚟，我話佢知啦。"
   narrate [ "en:Build the sentence: All right: when she comes back, I'll tell her." "en:Tap the words in order to build the sentence, then say it aloud." ]
-  build [ "好" "唔該" ] "好，唔該。" "Fine, thanks." "nar-yue-0573d2165d"
+  build [ "好" "唔該" ] "好，唔該。" "Fine, thanks." "w:好，唔該。"
   narrate [ "en:Build the sentence: Fine, thanks." "en:Tap the words in order to build the sentence, then say it aloud." ]
   explain "等我攞枝筆先 'let me get a pen first': 等 + person = let them; 先 at the end = first. 話佢知 'tell her': say, so that she knows."
   narrate [ "en:Wait, me, get a pen, first: let me get a pen first." "en:Say, her, know: tell her." ]

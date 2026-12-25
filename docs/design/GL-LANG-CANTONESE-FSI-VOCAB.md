@@ -59,50 +59,92 @@ Every lesson is marked `contentStatus: provisional` until the tutor has reviewed
 
 ## 4. Audio
 
-- **Cantonese.** No Cantonese speech is synthesised. A card reuses an approved
-  recording only when that recording has exactly the card's text, or when the
-  lexicon entry for that word and reading has one; characters with more than one
-  reading never borrow a clip by text. 357 cards reuse an existing recording. All
-  other expressions are in one deduplicated queue for the tutor
-  (`recording-queue/RECORDING-QUEUE.md`): 1,727 items, 386 words and 1,341 sentences,
-  words first, in lesson order. Listening cards without a recording (127) are left
-  out until one exists.
-- **English narration.** 2,692 segments, Kokoro `af_heart`, speed 0.95, made offline.
-  Every clip is checked with Whisper (§6). The narration on/off control is
-  unchanged and independent of the Cantonese audio.
+- **Cantonese.** No Cantonese speech is generated for these lessons. A card uses an
+  existing course clip only if the clip's text is exactly the card's, or if it is the
+  shared lexicon entry's own clip for that word and reading. Characters with more
+  than one reading never borrow a clip by text, and narration clips are never used
+  as card audio.
+
+  Most of the existing course audio is Azure neural TTS made for the earlier
+  lessons; only 8 clips in the course are teacher recordings. So the **618 cards
+  with audio play the course's existing clips: 612 TTS and 6 teacher recordings.**
+  Their audio has the same standing as the rest of the course; it is not
+  teacher-approved.
+
+  The other **2,403 cards** wait for the tutor. They share **1,733 recordings**
+  (389 words, 1,344 sentences), listed once each, words first in lesson order, in
+  `recording-queue/RECORDING-QUEUE.md`. The 127 listening cards without a
+  recording are left out until one exists.
+- **English narration.** 2,692 segments, made offline with Kokoro `af_heart` at
+  speed 0.95. Every clip is checked with Whisper (§6). The narration on/off control
+  is unchanged and independent of the Cantonese audio.
 
 ## 5. Lessons
 
-| FSI | Topic | Sessions | Cards | With a recording | Waiting for one | Listening held back |
+| FSI | Topic | Sessions | Cards | Cards with course audio | of which teacher-recorded | Cards waiting for a recording |
 |---:|---|---:|---:|---:|---:|---:|
-| 5 | Visiting a friend | 7 | 250 | 43 | 107 | 5 |
-| 6 | Shopping for clothes | 7 | 216 | 23 | 111 | 9 |
-| 7 | At the grocery | 7 | 195 | 17 | 111 | 7 |
-| 8 | Sizes, colours and prices | 7 | 209 | 33 | 94 | 7 |
-| 9 | On the telephone | 7 | 205 | 33 | 92 | 7 |
-| 10 | Asking the way | 7 | 182 | 12 | 100 | 6 |
-| 11 | Paying and changing money | 7 | 182 | 21 | 88 | 7 |
-| 12 | Where are you going? | 7 | 186 | 20 | 96 | 7 |
-| 13 | Directing a taxi | 7 | 195 | 19 | 103 | 6 |
-| 14 | Lunch in a Chinese restaurant | 7 | 206 | 22 | 108 | 7 |
-| 15 | Which way, which floor? | 7 | 163 | 9 | 88 | 6 |
-| 16 | What did you do yesterday? (Sessions 2-7) | 6 | 143 | 9 | 89 | 5 |
-| 17 | Dates, trips, addresses | 7 | 185 | 14 | 109 | 6 |
-| 18 | Before, after and how long | 7 | 168 | 9 | 98 | 6 |
-| 19 | Settling in | 7 | 174 | 14 | 99 | 6 |
-| 20 | By ship or by plane | 7 | 172 | 16 | 95 | 6 |
-| 21 | Weather and comparisons | 7 | 171 | 12 | 102 | 6 |
-| 22 | How well you do it | 7 | 163 | 7 | 100 | 6 |
-| 23 | Hotel laundry; times of day | 7 | 182 | 12 | 104 | 6 |
-| 24 | Tea on the veranda | 7 | 183 | 12 | 106 | 6 |
-| **All** | | **139** | **3,730** | **357** | **2,000** | **127** |
+| 5 | Visiting a friend | 7 | 250 | 78 | 0 | 126 |
+| 6 | Shopping for clothes | 7 | 216 | 39 | 0 | 134 |
+| 7 | At the grocery | 7 | 195 | 29 | 0 | 127 |
+| 8 | Sizes, colours and prices | 7 | 209 | 58 | 0 | 111 |
+| 9 | On the telephone | 7 | 205 | 60 | 0 | 107 |
+| 10 | Asking the way | 7 | 182 | 22 | 0 | 126 |
+| 11 | Paying and changing money | 7 | 182 | 35 | 2 | 108 |
+| 12 | Where are you going? | 7 | 186 | 34 | 0 | 114 |
+| 13 | Directing a taxi | 7 | 195 | 36 | 0 | 124 |
+| 14 | Lunch in a Chinese restaurant | 7 | 206 | 35 | 0 | 132 |
+| 15 | Which way, which floor? | 7 | 163 | 14 | 0 | 113 |
+| 16 | What did you do yesterday? (Sessions 2-7) | 6 | 143 | 15 | 0 | 102 |
+| 17 | Dates, trips, addresses | 7 | 185 | 20 | 0 | 130 |
+| 18 | Before, after and how long | 7 | 168 | 15 | 0 | 121 |
+| 19 | Settling in | 7 | 174 | 24 | 0 | 119 |
+| 20 | By ship or by plane | 7 | 172 | 29 | 2 | 112 |
+| 21 | Weather and comparisons | 7 | 171 | 23 | 0 | 116 |
+| 22 | How well you do it | 7 | 163 | 10 | 2 | 121 |
+| 23 | Hotel laundry; times of day | 7 | 182 | 22 | 0 | 128 |
+| 24 | Tea on the veranda | 7 | 183 | 20 | 0 | 132 |
+| **All** | | **139** | **3,730** | **618** | **6** | **2,403** |
 
-116 characters that the base course lacks have new stroke and reading files, made
-from Make Me a Hanzi and Unihan.
+Cards without an audio field (explanations and character cards) make up the rest.
+The 116 characters that the base course lacks now have stroke and reading files,
+made from Make Me a Hanzi and Unihan.
+
+Course order after the build: foundation units 1-4, then FSI 5-15, FSI 16 (Session 1
+as before, then Sessions 2-7), then FSI 17-24, all in main unit 1. FSI 25-30 stay
+in main unit 2.
 
 ## 6. Tests
 
-See §9 for the results of the final run.
+Test tree: a copy of the vocabulary-01 preview with the overlay, build
+`20261225-fsi05-24-vocab-04`, served only on the VPS loopback interface. Production
+and the shared previews were not changed.
+
+| Check | Result |
+|---|---|
+| Generator `--check` (committed output current) | pass |
+| `test_fsi_lessons.py --static-only`: all 139 lessons in course order | **pass**: 3,730 cards; every card without audio is in the queue |
+| Browser, desktop, every card | BROWSER_DESKTOP |
+| Browser, phone width, every card | BROWSER_MOBILE |
+| Browser, narration order and the English-narration switch | BROWSER_NARRATION |
+| Whisper check of every English narration clip | 2,692 clips: 2,459 exact, mean 0.989; the 13 below 0.8 are transcription spellings (digits, "Mr.", "alright", "passerby") |
+| `validate-content.py` (course publication gate) | fails, as expected for provisional lessons: 1,539 errors are cards without a recording (the tutor queue); 13 are the shared-lexicon homophone clips (below); 2 are in FSI 25 and already in the base. No other errors. |
+| `validate_jyutping.py --all-lessons` | Compared with the base: 2,403 new errors are cards without a recording; 66 are the homophone clips, by card and narration; 42 are five shared-lexicon words whose per-character readings disagree with the word reading (below); 6 are clips whose text differs from the card only by the full stop (唔該 / 唔該。). No errors in the new lexicon entries. |
+
+Defects the tests found and that are fixed in this branch:
+
+- **Course order.** The build put FSI 17-24 before the existing FSI 16 unit. FSI
+  units are now ordered by chapter, and unit numbers in main unit 1 are positions
+  (FSI 16 shows as Unit 16, not 5). Unit numbers are for display only; progress
+  is keyed by lesson id, and the order of existing lessons is unchanged.
+- **Narration clips used as card audio.** Four cards played Azure narration MP3s
+  from FSI 26/29. Narration clips are now never used as card audio; those cards
+  wait for a recording.
+- **Test coverage.** The test ignored the FSI 16 Sessions 2-7 (added by extension)
+  and did not apply the FSI 16 known-words rule; both are fixed.
+- **Narration wording**, from the Whisper check: "Here is a new meaning." (was heard
+  as "New meeting"); the FSI 24 servant is named by her role in prompts, because
+  Kokoro does not say Ah Sei clearly; a clearer FSI 21 comparison explanation; the
+  FSI 11 surprise particle 咦 described rather than spelled out.
 
 ## 7. For the tutor
 
@@ -124,6 +166,26 @@ See §9 for the results of the final run.
   - 差 for FSI 曳 'awful';
   - 傾偈 gai2, where the shared lexicon has gai1.
 
+Also for the tutor or lexicon maintainer, from the shared lexicon (not changed here):
+
+- **Homophone clips.** Five shared lexicon entries play a clip recorded under another
+  character with the same syllable:
+  - 酒 uses the 走 clip (zau2);
+  - 筆 uses the 不 clip (bat1);
+  - 布 uses the 報 clip (bou3);
+  - 架 uses the 㗎 clip (gaa3);
+  - 衫 uses the 三 clip (saam1).
+
+  The sound is the same, but the validators reject the text mismatch. A recording
+  of each word would clear them.
+- **Per-character readings.** Five entries' character readings disagree with the
+  word reading:
+  - 媽媽: maa4 maa1, characters maa1 maa1;
+  - 爸爸: baa4 baa1, characters baa4 baa4;
+  - 朝早: ziu1 zou2, but 朝 is listed as ciu4;
+  - 大聲: daai6 seng1, but 聲 is listed as sing1;
+  - 哎呀: aai1 jaa3, but 呀 is listed as aa3.
+
 Nothing in the lessons is marked approved; the tutor's corrections go into the plan
 files, and regeneration updates every card that uses the word.
 
@@ -136,11 +198,7 @@ files, and regeneration updates every card that uses the word.
 - Drills that need a recording (listening, choice of tone) wait for the tutor's
   recordings.
 
-## 9. Test record
-
-(Filled in from the final run; see the end of this file.)
-
-## 10. Licensing
+## 9. Licensing
 
 The FSI *Cantonese Basic Course* (1970) is a US Government work in the public domain.
 Character stroke data is from Make Me a Hanzi (Arphic Public License) and readings

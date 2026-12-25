@@ -5,9 +5,9 @@ cards: reduce [
   narrate [ "en:The passer by goes on." ]
   explain "New words first: listen, repeat, then say each word from its meaning."
   narrate [ "en:First the new words. Listen and repeat, then say each word from its meaning." ]
-  introduce "街市" "food market" "w:街市" "nar-yue-48c28979e0"
-  narrate [ "en:New word." "yue:街市" "en:It means a food market. Say it aloud." ]
-  recall "food market" "街市" "food market" "nar-yue-48c28979e0"
+  introduce "街市" "food market" "w:街市" "w:街市"
+  narrate [ "en:New word." "en:It means a food market. Say it aloud." ]
+  recall "food market" "街市" "food market" "w:街市"
   narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
   introduce "中環街市" "Central Market" "w:中環街市" "w:中環街市"
   narrate [ "en:New word." "en:It is Central Market, in Hong Kong. Say it aloud." ]

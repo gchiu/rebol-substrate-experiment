@@ -11,7 +11,7 @@ cards: reduce [
   narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
   build [ "呀" "重" "有" "唔該" "你" "同" "我" "熨" "咗" "呢" "條" "褲" "啦" ] "呀，重有！唔該你同我熨咗呢條褲啦。" "Oh, there's something else! Please get these trousers pressed for me." "w:呀，重有！唔該你同我熨咗呢條褲啦。"
   narrate [ "en:Build the sentence: Oh, there's something else! Please get these trousers pressed for me." "en:Tap the words in order to build the sentence, then say it aloud." ]
-  build [ "好" "呀" ] "好呀。" "Yes, sir." "nar-yue-db25319f50"
+  build [ "好" "呀" ] "好呀。" "Yes, sir." "w:好呀。"
   narrate [ "en:Build the sentence: Yes, sir." "en:Tap the words in order to build the sentence, then say it aloud." ]
   introduce "單" "list; bill" "w:單" "w:單"
   narrate [ "en:New word." "en:It means a list. Say it aloud." ]

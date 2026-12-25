@@ -25,7 +25,7 @@ cards: reduce [
   narrate [ "en:New word." "yue:勤力" "en:It means hard-working. Say it aloud." ]
   recall "hard-working; industrious" "勤力" "hard-working; industrious" "word-teacher-a0e93a95e2ac"
   narrate [ "en:Say the Cantonese for this meaning. Then reveal the answer to check." ]
-  build [ "佢" "好" "勤力" "讀" "書" ] "佢好勤力讀書。" "He studies very hard." "nar-yue-2015f49c0b"
+  build [ "佢" "好" "勤力" "讀" "書" ] "佢好勤力讀書。" "He studies very hard." "w:佢好勤力讀書。"
   narrate [ "en:Build the sentence: He studies very hard." "en:Tap the words in order to build the sentence, then say it aloud." ]
   introduce "懶" "lazy" "w:懶" "w:懶"
   narrate [ "en:New word." "en:It means lazy. Say it aloud." ]

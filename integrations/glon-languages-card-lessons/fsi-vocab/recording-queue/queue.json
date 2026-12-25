@@ -1404,6 +1404,16 @@
    "reason": "new word in this lesson"
   },
   {
+   "text": "睇醫生",
+   "jyutping": "tai2 ji1 sang1",
+   "english": "see a doctor",
+   "kind": "word",
+   "firstLesson": "fsi-original-12-day-05",
+   "firstSlide": 9,
+   "uses": 1,
+   "reason": "new word in this lesson"
+  },
+  {
    "text": "買嘢",
    "jyutping": "maai5 je5",
    "english": "go shopping; buy things",
@@ -1884,6 +1894,16 @@
    "reason": "new word in this lesson"
   },
   {
+   "text": "酒家",
+   "jyutping": "zau2 gaa1",
+   "english": "Chinese restaurant",
+   "kind": "word",
+   "firstLesson": "fsi-original-14-day-06",
+   "firstSlide": 18,
+   "uses": 1,
+   "reason": "new word in this lesson"
+  },
+  {
    "text": "路人",
    "jyutping": "lou6 jan4",
    "english": "pedestrian; passer-by",
@@ -1920,6 +1940,16 @@
    "kind": "word",
    "firstLesson": "fsi-original-15-day-01",
    "firstSlide": 14,
+   "uses": 1,
+   "reason": "new word in this lesson"
+  },
+  {
+   "text": "街市",
+   "jyutping": "gaai1 si5",
+   "english": "food market",
+   "kind": "word",
+   "firstLesson": "fsi-original-15-day-02",
+   "firstSlide": 3,
    "uses": 1,
    "reason": "new word in this lesson"
   },
@@ -3871,6 +3901,16 @@
    "firstLesson": "fsi-original-05-day-01",
    "firstSlide": 15,
    "uses": 2,
+   "reason": "sentence built in this lesson"
+  },
+  {
+   "text": "好，唔該。",
+   "jyutping": "hou2, m4 goi1.",
+   "english": "All right, thank you.",
+   "kind": "sentence",
+   "firstLesson": "fsi-original-05-day-01",
+   "firstSlide": 16,
+   "uses": 3,
    "reason": "sentence built in this lesson"
   },
   {
@@ -8171,6 +8211,16 @@
    "firstLesson": "fsi-original-11-day-04",
    "firstSlide": 16,
    "uses": 2,
+   "reason": "sentence built in this lesson"
+  },
+  {
+   "text": "好呀。",
+   "jyutping": "hou2 aa3.",
+   "english": "Fine.",
+   "kind": "sentence",
+   "firstLesson": "fsi-original-11-day-04",
+   "firstSlide": 17,
+   "uses": 4,
    "reason": "sentence built in this lesson"
   },
   {
@@ -15630,6 +15680,16 @@
    "kind": "sentence",
    "firstLesson": "fsi-original-22-day-04",
    "firstSlide": 10,
+   "uses": 1,
+   "reason": "sentence built in this lesson"
+  },
+  {
+   "text": "佢好勤力讀書。",
+   "jyutping": "keoi5 hou2 kan4 lik6 duk6 syu1.",
+   "english": "He studies very hard.",
+   "kind": "sentence",
+   "firstLesson": "fsi-original-22-day-04",
+   "firstSlide": 13,
    "uses": 1,
    "reason": "sentence built in this lesson"
   },

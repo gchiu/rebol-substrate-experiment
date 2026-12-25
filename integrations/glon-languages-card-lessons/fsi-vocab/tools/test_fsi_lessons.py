@@ -114,6 +114,9 @@ def static_checks(web: Path, lessons, fails):
         if lid not in in_cur:
             fails.append(f"{lid}: not in curriculum")
             continue
+        m16 = re.match(r"fsi-original-(\d\d)-", lid)
+        if m16 and int(m16.group(1)) >= 16:   # FSI 16 Session 1 is known from chapter 16 on, as in the generator
+            known |= set(fk.known(base, upto=16))
         src = (web / "bundles" / (lid + ".glon")).read_text(encoding="utf-8")
         cs = cards_of(src)
         plan = json.loads((web / "narration" / (lid + ".json")).read_text(encoding="utf-8"))
@@ -370,7 +373,13 @@ def main() -> int:
     base, web = sys.argv[1], Path(sys.argv[2])
     args = sys.argv[3:]
     ov = json.loads((OVERLAY / "curriculum-overlay.json").read_text(encoding="utf-8"))
-    lessons = [l["id"] for u in ov["units"] for l in u["lessons"]]
+    ours = {l["id"] for u in ov["units"] + ov.get("extend", []) for l in u["lessons"]}
+    cur = json.loads((web / "student" / "curriculum.json").read_text(encoding="utf-8"))
+    lessons = [l["id"] for u in cur["units"] for l in u["lessons"] if l["id"] in ours]   # course order
+    missing = ours - set(lessons)
+    if missing:
+        print("FAIL overlay lessons not in the built curriculum:", sorted(missing))
+        return 1
     if "--lessons" in args:
         want = args[args.index("--lessons") + 1].split(",")
         lessons = [l for l in lessons if l in want or any(l.startswith(w) for w in want)]
