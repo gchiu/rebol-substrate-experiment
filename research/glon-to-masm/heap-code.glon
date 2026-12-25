@@ -1,0 +1,34 @@
+;; heap-code.glon -- can compiled code live outside the 20,000 cells of the code space?  Yes on S1: it runs a cell wherever it is.
+;; move-code copies the code of a masm word into an array of cells (a STRING!, which the collector does not move), adds the
+;; distance to each LIT and ZBRANCH that points into the word, and gives the word its new entry.  Keep the array in a global.
+;; It takes a constant that happens to equal an address of the word for one: a compiler would know which are addresses.
+[
+;; move-code ( :masm-word array n -> new-entry ): the array has room for n cells
+move-code: masm 3 [
+    LIT 16 DIV LIT SCRATCH_F !
+    LIT T_STRING SUB LIT 1 ADD LIT SCRATCH_B !
+    DUP LIT 16 MOD SUB LIT SCRATCH_E !
+    LIT SCRATCH_E @ @ LIT SCRATCH_A !
+    LIT SCRATCH_B @ LIT SCRATCH_A @ SUB LIT SCRATCH_D !
+    LIT SCRATCH_A @ LIT SCRATCH_F @ ADD LIT SCRATCH_F !
+    LIT SCRATCH_A @ LIT SCRATCH_C !
+  next:
+    LIT SCRATCH_C @ LIT SCRATCH_F @ LT ZBRANCH done
+    LIT SCRATCH_C @ @ DUP LIT SCRATCH_C @ LIT SCRATCH_D @ ADD !
+    LIT SCRATCH_C @ LIT 1 ADD LIT SCRATCH_C !
+    DUP LIT 0 EQ ZBRANCH not-lit DROP BRANCH address
+  not-lit:
+    DUP LIT 5 EQ ZBRANCH not-branch DROP BRANCH address
+  not-branch:
+    LIT 6 EQ ZBRANCH next
+    LIT SCRATCH_C @ @ LIT SCRATCH_C @ LIT SCRATCH_D @ ADD ! BRANCH step
+  address:
+    LIT SCRATCH_C @ @ LIT SCRATCH_A @ GE LIT SCRATCH_C @ @ LIT SCRATCH_F @ LT MUL LIT SCRATCH_D @ MUL
+    LIT SCRATCH_C @ @ ADD LIT SCRATCH_C @ LIT SCRATCH_D @ ADD !
+  step:
+    LIT SCRATCH_C @ LIT 1 ADD LIT SCRATCH_C ! BRANCH next
+  done:
+    LIT SCRATCH_B @ LIT SCRATCH_E @ !
+    LIT SCRATCH_B @ LIT 16 MUL ARITY 1 EXIT
+]
+]

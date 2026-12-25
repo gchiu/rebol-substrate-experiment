@@ -1,0 +1,47 @@
+;; link.glon -- can masm that is already there reach a global of Glon and another masm word, and raise the right SIN!?
+;; Yes, with the assembler as it is: an empty LIT is filled in when the program loads, as modules/loop.glon does for its errors.
+[
+total: 5
+;; slot-of ( 'word -> address ): where the global's value is, or 0.  The global context is [parent count cap word value word value ...].
+slot-of: masm 1 [
+    LIT 16 DIV LIT SCRATCH_C !
+    LIT GC_GLOBAL_CTX @ LIT 16 DIV LIT 16 MUL LIT SCRATCH_A !
+    LIT SCRATCH_A @ LIT 1 ADD @ LIT SCRATCH_B !
+    LIT SCRATCH_A @ LIT 3 ADD LIT SCRATCH_A !
+  so-loop:
+    LIT SCRATCH_B @ ZBRANCH so-no
+    LIT SCRATCH_A @ @ LIT 16 DIV LIT SCRATCH_C @ EQ ZBRANCH so-next
+    LIT SCRATCH_A @ LIT 1 ADD LIT 16 MUL ARITY 1 EXIT
+  so-next:
+    LIT SCRATCH_A @ LIT 2 ADD LIT SCRATCH_A !
+    LIT SCRATCH_B @ LIT 1 SUB LIT SCRATCH_B !
+    BRANCH so-loop
+  so-no:
+    INT 0 ARITY 1 EXIT
+]
+;; entry-of ( :masm-word -> address ), fill ( address value -> )
+entry-of: masm 1 [ DUP LIT 16 MOD SUB @ LIT 16 MUL ARITY 1 EXIT ]
+fill: masm 2 [ LIT 16 DIV LIT SCRATCH_A ! LIT 16 DIV LIT SCRATCH_B ! LIT SCRATCH_A @ LIT SCRATCH_B @ ! ARITY 0 EXIT ]
+
+twice: masm 1 [ LIT 2 MUL ARITY 1 EXIT ]
+;; add-twice ( n -> total ): total: + total twice n, or SIN! 'demo for a negative n.  Empty: the block of the error at +10, `twice`
+;; at the LIT before each indirect jump, the slot of `total` twice.
+add-twice: masm 1 [
+    BRANCH go
+  error:
+    LIT 0 CALL run-block
+  go:
+    DUP LIT 0 GE ZBRANCH error
+    CALL to-twice DROP
+    LIT 0 @ ADD DUP LIT 0 !
+    ARITY 1 EXIT
+  to-twice:
+    LIT 0 LIT REG_IP !
+]
+at: entry-of :add-twice
+raw-block: masm 1 [ LIT 16 MUL ARITY 1 EXIT ]
+fill + at 6 raw-block [ raise create-sin 'demo 'negative none ]
+fill + at 58 slot-of 'total
+fill + at 64 slot-of 'total
+fill + at 86 entry-of :twice
+]

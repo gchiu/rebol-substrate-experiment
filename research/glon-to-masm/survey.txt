@@ -1,0 +1,21 @@
+                     files functions   words   functions in class A B C D       words in class, %
+the Glon translator      5        69    2333       60      0      6      3     83    0    6   10
+libraries               28       332    7354      210     52     30     40     54   17   14   15
+view                    63      1217   41141      878    197     28    114     50   30    3   17
+LaTeX, DEFLATE           7        79    2783       63      9      1      6     40   16    9   35
+games, traffic          19       368   12790      350      4      0     14     98    1    0    1
+all                    122      2065   66401     1561    262     65    177     60   21    4   14
+
+passed: 61 of the functions are given a closure by some call
+  259  reduce
+  162  a block as data
+  121  either of a computed block
+   90  makes a closure
+   32  do of a computed block
+   32  do
+   14  judge
+   13  a function of a computed block
+    9  invoke
+    8  case
+    5  reduce of a computed block
+    1  judge of a computed block

@@ -1,0 +1,12 @@
+                          cells   words frozen S1, s    native, s
+fib, evaluated                0      17       1.8206       0.1113
+fib, compiled               310      17       0.0398       0.0023
+fib, compiled, no checks      230      17       0.0279       0.0015
+sum-gcd, evaluated            0      47       1.6420       0.0852
+sum-gcd, compiled           736      47       0.0390       0.0021
+sum-gcd, compiled, no checks      527      47       0.0279       0.0020
+longest, evaluated            0      58       4.3308       0.2453
+longest, compiled           678      58       0.0699       0.0046
+longest, compiled, no checks      531      58       0.0518       0.0035
+
+the Glon translator on itself: 6271 million S1 instructions, 83.1% of them in the evaluator, 16.9% in masm
