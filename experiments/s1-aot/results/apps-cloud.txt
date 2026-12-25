@@ -1,0 +1,10 @@
+# ./build_apps.sh BIN && ./bench_apps.py BIN ../.. 3
+# 25 December 2026, cloud machine, Xeon 2.30 GHz, 4 processors, Linux 6.18, GCC 13.3.0 -O2
+best of 3, milliseconds           frozen       fast  evaluator    package   frozen/package  same output
+fib 25: recursion                  1757.0     1131.5      108.7      109.2      16.1  yes
+traffic: 25 cars, 300 steps        2922.5     1839.8      207.2      219.7      13.3  yes
+LaTeX to MathML, its tests           47.7       30.9        6.3        7.0       6.8  yes
+JSON, its J2 tests                 2710.4     1854.4      271.5      185.4      14.6  yes
+DEFLATE, its unit tests             122.4       76.3       12.0       11.6      10.6  yes
+Patrol, the game's rules           7277.5     4517.7      663.6      511.0      14.2  yes
+Kaka, the game's rules             2246.4     1400.2      171.6      150.5      14.9  yes

@@ -12,7 +12,7 @@ Three backends, side by side. A program is linked with one of them:
 | Fast interpreter | `../s1-fast/s1_fast.c` | `s1_run_fast` inside this one |
 | Ahead of time | `s1_aot.c` with a file made by `translate.py` | contains the other two |
 
-Nothing uses it by default.
+Nothing uses it by default. How to build and check everything again: `BUILD.md`.
 
 ## Building a program
 
@@ -74,7 +74,7 @@ reports nothing.
 
 | Test | Result |
 |---|---|
-| `prove-blocks.sh`: Lean 4 proves what a block does, and finds every block of a generated file to be the proved translation (`FORMAL.md`) | 24 files, 930 to 1,091 blocks each: all |
+| `prove-blocks.sh`: Lean 4 proves what a block does, and finds every block of a generated file to be the proved translation (`FORMAL.md`) | the evaluator for each profile and every recipe, 930 to 1,091 blocks each: all (`results/proof.txt`) |
 | `random_diff.py`: random programs, half of them changing their own code. Each runs as it is, after C has replaced its code, and with one cell changed. All of M, output, signal | 79,554 runs, 0 differ. GCC -O0 and -O1, Clang -O2 (Zig), the form without computed jumps, and 32-bit cells |
 | `check-mistakes.py`: 14 mistakes put in on purpose | all noticed |
 | `lean_diff.py`: the pinned Lean model, with cells of 64 and 32 bits, Windows' `long`, and three sizes of memory (`MODEL-COVERAGE.md`) | 0 differ |
@@ -87,20 +87,21 @@ which differs between any two builds.
 
 ## Speed
 
-Milliseconds, GCC -O2, cloud machine, one run each. "Evaluator" has native code for Glon's evaluator only,
-"package" also for the program's own masm.
+Milliseconds, GCC -O2, cloud machine, best of 3 (`results/apps-cloud.txt`). "Evaluator" has native code for Glon's
+evaluator only, "package" also for the program's own masm.
 
 | Program | Frozen | Fast | Evaluator | Package | Frozen / package |
 |---|---|---|---|---|---|
-| fib 25 | 1,643 | 1,115 | 109 | 110 | 15.0 |
-| Traffic, 25 cars, 300 steps | 2,953 | 1,945 | 221 | 218 | 13.6 |
-| LaTeX to MathML, its tests | 48 | 30 | 7.2 | 5.8 | 8.2 |
-| JSON, its J2 tests | 2,690 | 1,911 | 274 | 182 | 14.8 |
-| DEFLATE, its unit tests | 130 | 116 | 12.1 | 12.0 | 10.8 |
-| Patrol, the game's rules | 7,562 | 4,643 | 699 | 555 | 13.6 |
-| Kaka, the game's rules | 2,240 | 1,372 | 171 | 151 | 14.8 |
+| fib 25 | 1,757 | 1,132 | 109 | 109 | 16.1 |
+| Traffic, 25 cars, 300 steps | 2,923 | 1,840 | 207 | 220 | 13.3 |
+| LaTeX to MathML, its tests | 48 | 31 | 6.3 | 7.0 | 6.8 |
+| JSON, its J2 tests | 2,710 | 1,854 | 272 | 185 | 14.6 |
+| DEFLATE, its unit tests | 122 | 76 | 12.0 | 11.6 | 10.6 |
+| Patrol, the game's rules | 7,278 | 4,518 | 664 | 511 | 14.2 |
+| Kaka, the game's rules | 2,246 | 1,400 | 172 | 151 | 14.9 |
 
-A Windows laptop, built with Zig, on mains, best of 2. Measured before the stale check was added:
+A Windows laptop, built with Zig, on mains, best of 2 (`results/apps-windows.txt`). Measured
+before the stale check was added:
 
 | Program | Frozen | Fast | Evaluator | Package | Frozen / package |
 |---|---|---|---|---|---|
@@ -125,4 +126,4 @@ LaTeX and DEFLATE are short, and their times include starting the program.
 The backend: `s1_aot.c`, `s1_aot.h`. Making blocks: `aot.py`, `recipes/`, `translate.py`, `code_dump.c`,
 `evaluator.c`, `evaluators.sh`, `cc-aot`. The proof: `lean/`, `prove-blocks.sh`, `FORMAL.md`. Tests:
 `random_diff.py` and `diff_driver.c`, `check-mistakes.py`, `check-stale.py`; against the model `lean_diff.py`,
-`lean-setup.sh`, `run_images.c`, `ExtRunner.lean`, `MODEL-PIN`, `MODEL-COVERAGE.md`. Timings: `build_apps.sh`, `bench_apps.py`.
+`lean-setup.sh`, `run_images.c`, `ExtRunner.lean`, `MODEL-PIN`, `MODEL-COVERAGE.md`. Timings: `build_apps.sh`, `bench_apps.py`, `results/`.

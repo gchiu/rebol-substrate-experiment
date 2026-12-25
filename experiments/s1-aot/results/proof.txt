@@ -1,0 +1,17 @@
+# ./prove-blocks.sh WORK ...: the evaluator for each profile, and each recipe
+'Aot.block_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+evaluators/constrained-notask.h: 930 blocks (13000 cells): all as proved
+evaluators/constrained.h: 930 blocks (13000 cells): all as proved
+evaluators/default.h: 930 blocks (13000 cells): all as proved
+evaluators/desktop-1m.h: 939 blocks (13063 cells): all as proved
+evaluators/desktop-256k.h: 940 blocks (13063 cells): all as proved
+evaluators/desktop-4m.h: 939 blocks (13063 cells): all as proved
+evaluators/large.h: 939 blocks (13063 cells): all as proved
+evaluators/server-https.h: 939 blocks (13063 cells): all as proved
+evaluators/server.h: 939 blocks (13063 cells): all as proved
+fib/blocks.h: 930 blocks (13000 cells): all as proved
+glon/blocks.h: 1006 blocks (14456 cells): all as proved
+json/blocks.h: 1091 blocks (15572 cells): all as proved
+kaka/blocks.h: 1017 blocks (14634 cells): all as proved
+patrol/blocks.h: 979 blocks (13931 cells): all as proved
+traffic/blocks.h: 968 blocks (13783 cells): all as proved

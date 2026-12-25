@@ -4,7 +4,7 @@
 cloud machine and 1.5 to 2.8 times on a Ryzen laptop (1.5 to 1.9 in Windows). **It replaces nothing.** `s1.c` is the
 authoritative S1, byte for byte the frozen one, and `s1_fast.c` includes it: memory, layout,
 assembler and `host()` are the frozen ones, and the frozen loop is still there as
-`s1_run_frozen`. No opcode is added. Not merged, not pushed, not the default anywhere.
+`s1_run_frozen`. No opcode is added. Not merged, and not the default anywhere.
 
 A program gets it by linking `s1_fast.c` in place of `s1.c`. For any makefile:
 
