@@ -1,0 +1,7 @@
+# The Lean 4 model of frozen S1 that lean_diff.py compares with (MODEL-COVERAGE.md).
+branch     research/glon-formal-verification
+commit     c6ea67e59ba4bcb1fd4d7969ae5d9d1f56e441cf
+tree       research/formal-verification
+model      research/formal-verification/lean/S1/Model.lean b7281327406eeb1c8e471e12add6dbe28d8104c0
+toolchain  leanprover/lean4:v4.33.1
+frozen     s1-frozen-v1 f90496c26dc45c7a387d8fc8639cd2781507d3d2
