@@ -11,14 +11,12 @@
 ;;   each local, (function, copy of the original) for each function
 [
 ;; ---- reading and writing cells; addresses are integers ----
-g2m/code: masm 1 [ DUP LIT 16 MOD SUB @ LIT 16 MUL ARITY 1 EXIT ]
-g2m/arity: masm 1 [ DUP LIT 16 MOD SUB LIT 1 ADD @ LIT 16 MUL ARITY 1 EXIT ]
-g2m/tag: masm 1 [ LIT 16 MOD LIT 16 MUL ARITY 1 EXIT ]
 g2m/at: masm 1 [ DUP LIT 16 MOD SUB LIT 16 MUL ARITY 1 EXIT ]
 g2m/put-number: masm 2 [ LIT 16 DIV LIT SCRATCH_A ! LIT 16 DIV LIT SCRATCH_B ! LIT SCRATCH_A @ LIT SCRATCH_B @ ! ARITY 0 EXIT ]
 g2m/put-value: masm 2 [ LIT SCRATCH_A ! LIT 16 DIV LIT SCRATCH_B ! LIT SCRATCH_A @ LIT SCRATCH_B @ ! ARITY 0 EXIT ]
 g2m/copy-cell: masm 2 [ LIT 16 DIV LIT SCRATCH_B ! LIT 16 DIV @ LIT SCRATCH_B @ ! ARITY 0 EXIT ]
-g2m/holds?: masm 2 [ LIT 16 DIV LIT SCRATCH_A ! LIT 16 DIV @ LIT SCRATCH_A @ EQ LIT 16 MUL ARITY 1 EXIT ]
+g2m/same-cell?: masm 2 [ LIT 16 DIV @ LIT SCRATCH_A ! LIT 16 DIV @ LIT SCRATCH_A @ EQ LIT 16 MUL ARITY 1 EXIT ]
+g2m/number-at: masm 1 [ LIT 16 DIV @ LIT 16 MUL ARITY 1 EXIT ]
 g2m/tag-at: masm 1 [ LIT 16 DIV @ LIT 16 MOD LIT 16 MUL ARITY 1 EXIT ]
 g2m/table: masm 1 [
     LIT 16 DIV LIT SCRATCH_F !
@@ -41,43 +39,15 @@ g2m/find: masm 1 [
   fi-loop:
     LIT SCRATCH_B @ ZBRANCH fi-no
     LIT SCRATCH_A @ @ LIT SCRATCH_C @ EQ ZBRANCH fi-next
-    LIT SCRATCH_A @ LIT 1 ADD LIT 16 MUL ARITY 1 EXIT
+    LIT SCRATCH_A @ LIT 1 ADD LIT 16 MUL BRANCH fi-end
   fi-next:
     LIT SCRATCH_A @ LIT 2 ADD LIT SCRATCH_A !
     LIT SCRATCH_B @ LIT 1 SUB LIT SCRATCH_B !
     BRANCH fi-loop
   fi-no:
-    INT 0 ARITY 1 EXIT
-]
-;; g2m/same-function? ( :f :g -> 1|0 ): the same parameters, body and place of binding, cell by cell
-g2m/same-function?: masm 2 [
-    LIT 8 SUB LIT SCRATCH_B ! LIT 8 SUB LIT SCRATCH_A !
-    LIT REG_SP @ LIT SCRATCH_F !
-    LIT SCRATCH_A @ LIT 2 ADD @ LIT SCRATCH_B @ LIT 2 ADD @ EQ ZBRANCH sf-no
-    LIT SCRATCH_A @ LIT 4 ADD @ LIT SCRATCH_B @ LIT 4 ADD @ EQ ZBRANCH sf-no
     LIT 0
-    LIT SCRATCH_A @ @ LIT SCRATCH_B @ @
-    LIT SCRATCH_A @ LIT 1 ADD @ LIT SCRATCH_B @ LIT 1 ADD @
-  sf-pair:
-    DUP ZBRANCH sf-yes
-    LIT SCRATCH_D ! LIT SCRATCH_C !
-    LIT SCRATCH_C @ LIT 16 MOD LIT 6 EQ ZBRANCH sf-no
-    LIT SCRATCH_D @ LIT 16 MOD LIT 6 EQ ZBRANCH sf-no
-    LIT SCRATCH_C @ LIT 6 SUB LIT SCRATCH_C ! LIT SCRATCH_D @ LIT 6 SUB LIT SCRATCH_D !
-    LIT SCRATCH_C @ @ LIT SCRATCH_D @ @ EQ ZBRANCH sf-no
-    LIT SCRATCH_C @ LIT 1 ADD @ LIT 0 LT LIT SCRATCH_D @ LIT 1 ADD @ LIT 0 LT EQ ZBRANCH sf-no
-    LIT SCRATCH_C @ @ LIT SCRATCH_E !
-  sf-cell:
-    LIT SCRATCH_E @ ZBRANCH sf-pair
-    LIT SCRATCH_C @ LIT 1 ADD LIT SCRATCH_E @ ADD @ LIT SCRATCH_D @ LIT 1 ADD LIT SCRATCH_E @ ADD @ NE ZBRANCH sf-next
-    LIT SCRATCH_C @ LIT 1 ADD LIT SCRATCH_E @ ADD @ LIT SCRATCH_D @ LIT 1 ADD LIT SCRATCH_E @ ADD @
-  sf-next:
-    LIT SCRATCH_E @ LIT 1 SUB LIT SCRATCH_E !
-    BRANCH sf-cell
-  sf-no:
-    LIT SCRATCH_F @ LIT REG_SP ! INT 0 ARITY 1 EXIT
-  sf-yes:
-    LIT SCRATCH_F @ LIT REG_SP ! INT 1 ARITY 1 EXIT
+  fi-end:
+    ARITY 1 EXIT
 ]
 
 ;; ---- called by compiled code ----
@@ -90,25 +60,31 @@ g2m/sin-type: masm 0 [ LIT SCRATCH_D @ LIT 32 DIV LIT 0 ADD @ ARITY 1 EXIT ]
 g2m/sin-id: masm 0 [
     LIT SCRATCH_D @ LIT 128 LT ZBRANCH si-unbound
     LIT SCRATCH_D @ LIT 64 LT ZBRANCH si-math
-    LIT SCRATCH_D @ LIT 32 MOD LIT 0 ADD @ ARITY 1 EXIT
+    LIT SCRATCH_D @ LIT 32 MOD LIT 0 ADD @ BRANCH si-end
   si-math:
-    LIT SCRATCH_D @ LIT 32 DIV LIT 0 ADD @ ARITY 1 EXIT
+    LIT SCRATCH_D @ LIT 32 DIV LIT 0 ADD @ BRANCH si-end
   si-unbound:
-    LIT SCRATCH_A @ ARITY 1 EXIT
+    LIT SCRATCH_A @
+  si-end:
+    ARITY 1 EXIT
 ]
 g2m/sin-arg: masm 0 [
     LIT SCRATCH_D @ LIT 128 LT ZBRANCH sa-none
     LIT SCRATCH_D @ LIT 32 DIV LIT 1 EQ ZBRANCH sa-first
-    LIT SCRATCH_B @ ARITY 1 EXIT
+    LIT SCRATCH_B @ BRANCH sa-end
   sa-first:
-    LIT SCRATCH_A @ ARITY 1 EXIT
+    LIT SCRATCH_A @ BRANCH sa-end
   sa-none:
-    NONE ARITY 1 EXIT
+    NONE
+  sa-end:
+    ARITY 1 EXIT
 ]
 ;; g2m/deep: there is no room for another call.  The evaluator's own check stops the machine, or raises in a task
 g2m/deep: masm 0 [ LIT 0 @ LIT REG_SP ! again: LIT 0 CALL run-block BRANCH again ]
 ;; ---- arithmetic ----
 ;; Compiled code goes to these with ( operands, where to go on ), and has ( result ) when it goes on.
+;; The product a * b of cells 16a and b wraps around at 64 bits.  If it does, it is not what 16b goes into a times, since the rest of a
+;; division is smaller than 16b and what is lost is a multiple of 2 to the 64th
 ;; g2m/integers ( a b operation -> a b ), g2m/integer ( a operation -> a ): are they integers?
 g2m/integers: masm 0 [
     LIT SCRATCH_C ! LIT SCRATCH_D ! LIT SCRATCH_B ! LIT SCRATCH_A !
@@ -140,17 +116,13 @@ g2m/add: masm 0 [
 g2m/subtract: masm 0 [ LIT SCRATCH_C ! LIT -16 DIV BRANCH 0 ]
 g2m/multiply: masm 0 [
     LIT SCRATCH_C ! LIT SCRATCH_B ! LIT SCRATCH_A !
-    LIT SCRATCH_A @ INT 536870912 DIV LIT 0 EQ ZBRANCH mu-slow
-    LIT SCRATCH_B @ INT 536870912 DIV LIT 0 EQ ZBRANCH mu-slow
-  mu-product:
-    LIT SCRATCH_A @ LIT SCRATCH_B @ LIT 16 DIV MUL LIT SCRATCH_C @ LIT REG_IP !
-  mu-slow:
-    LIT SCRATCH_B @ ZBRANCH mu-product
-    LIT SCRATCH_A @ LIT 0 LT LIT SCRATCH_B @ LIT 0 LT NE LIT SCRATCH_D !
-    LIT 1 LIT SCRATCH_B @ LIT 0 LT LIT 2 MUL SUB LIT SCRATCH_B @ LIT 16 DIV MUL LIT SCRATCH_E !
-    LIT 1 LIT SCRATCH_A @ LIT 0 LT LIT 2 MUL SUB LIT SCRATCH_A @ LIT 16 DIV MUL
-    LIT 576460752303423487 LIT SCRATCH_D @ ADD LIT SCRATCH_E @ DIV LE ZBRANCH mu-over
-    BRANCH mu-product
+    LIT SCRATCH_B @ ZBRANCH mu-zero
+    LIT SCRATCH_A @ LIT SCRATCH_B @ LIT 16 DIV MUL
+    DUP LIT SCRATCH_B @ DIV LIT 16 MUL LIT SCRATCH_A @ EQ ZBRANCH mu-over
+  mu-end:
+    LIT SCRATCH_C @ LIT REG_IP !
+  mu-zero:
+    LIT 0 BRANCH mu-end
   mu-over:
     LIT 64 BRANCH 0
 ]
@@ -177,16 +149,6 @@ g2m/equal: masm 0 [
   eq-not:
     LIT 0 LIT SCRATCH_C @ LIT REG_IP !
 ]
-;; a value that a word can hold without being run or escaping: a number, none, a word, a string or a SIN!
-g2m/plain: masm 0 [
-    LIT 16 MOD DUP LIT 6 LT ZBRANCH pl-more
-    DROP LIT 1 EXIT
-  pl-more:
-    DUP LIT 12 EQ ZBRANCH pl-sin
-    DROP LIT 1 EXIT
-  pl-sin:
-    LIT 14 EQ EXIT
-]
 ;; g2m/enter ( arguments record -> result count ): where the evaluator's word for each compiled function goes.  The record of a function is
 ;; an array like a unit's: 0 the unit's table   1 how many parameters   2 where its code begins   3 a block for the evaluator to run
 ;; instead   then from 4 what each parameter must be: 0 an integer, 1 a plain value.
@@ -205,7 +167,8 @@ g2m/enter: masm 0 [
     LIT SCRATCH_D @ LIT 5 ADD @ LIT SCRATCH_C !
   re-plain:
     LIT SCRATCH_C @ ZBRANCH re-names
-    LIT SCRATCH_E @ @ @ CALL 0 ZBRANCH re-no
+    LIT 0 LIT SCRATCH_E @ @ @ BRANCH en-plain
+  re-was-plain:
     LIT SCRATCH_E @ LIT 1 ADD LIT SCRATCH_E !
     LIT SCRATCH_C @ LIT 1 SUB LIT SCRATCH_C !
     BRANCH re-plain
@@ -237,11 +200,20 @@ g2m/enter: masm 0 [
     LIT REG_SP @ LIT SCRATCH_A !
   en-each:
     LIT SCRATCH_B @ ZBRANCH en-call
-    LIT SCRATCH_A @ @ LIT SCRATCH_E @ LIT 3 ADD LIT SCRATCH_B @ ADD @ ZBRANCH en-integer
-    CALL 0 ZBRANCH re-no
-    BRANCH en-next
+    LIT 0 LIT SCRATCH_A @ @ LIT SCRATCH_E @ LIT 3 ADD LIT SCRATCH_B @ ADD @ ZBRANCH en-integer
+    ;; a value that a word can hold without being run or escaping: a number, none, a word, a string or a SIN!.  Below it, where to go on
+  en-plain:
+    LIT 16 MOD DUP LIT 6 LT ZBRANCH en-more
+    DROP LIT REG_IP !
+  en-more:
+    LIT 12 SUB DUP LIT 2 SUB MUL ZBRANCH en-go
+    BRANCH en-not
+  en-go:
+    LIT REG_IP !
   en-integer:
-    LIT 16 MOD LIT 0 EQ ZBRANCH re-no
+    LIT 16 MOD ZBRANCH en-go
+  en-not:
+    DROP BRANCH re-no
   en-next:
     LIT SCRATCH_A @ LIT 1 ADD LIT SCRATCH_A !
     LIT SCRATCH_B @ LIT 1 SUB LIT SCRATCH_B !
@@ -250,11 +222,15 @@ g2m/enter: masm 0 [
     LIT 0 LIT SCRATCH_E @ LIT 2 ADD @ LIT 0 !
   en-back:
     DUP LIT -1 EQ ZBRANCH en-one
-    DROP LIT 0 EXIT
+    DROP
+  en-zero:
+    LIT 0 BRANCH en-exit
   en-one:
-    LIT 16 EXIT
+    LIT 16
+  en-exit:
+    EXIT
   re-failed:
-    LIT 1 LIT SCRATCH_D @ LIT 1 ADD ! BRANCH re-no
+    LIT 1 LIT SCRATCH_D @ LIT 1 ADD !
   re-no:
     LIT 0 @ LIT 16 MUL LIT 0 @ LIT 3 ADD @ CALL run-block
     LIT SCRATCH_A ! LIT SCRATCH_A @ ZBRANCH en-none
@@ -262,9 +238,7 @@ g2m/enter: masm 0 [
   en-none:
     LIT 16 DIV LIT 1 ADD @ LIT REG_SP @ ADD LIT 1 ADD LIT REG_SP !
     LIT SCRATCH_A @ ZBRANCH en-zero
-    LIT SCRATCH_B @ LIT 16 EXIT
-  en-zero:
-    LIT 0 EXIT
+    LIT SCRATCH_B @ BRANCH en-one
 ]
 
 ;; ---- back to the evaluator ----

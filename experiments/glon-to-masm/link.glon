@@ -1,7 +1,7 @@
 ;; link.glon -- the rest of what a compiled source needs: run once, when it is loaded.
 [
 g2m/fail: func [why what] [ raise create-sin 'g2m why what ]
-g2m/number-at: masm 1 [ LIT 16 DIV @ LIT 16 MUL ARITY 1 EXIT ]
+g2m/code: func [value] [ g2m/number-at g2m/at :value ]
 g2m/slot: func [word] [
     a: g2m/find word
     either a [ a ] [ g2m/fail 'not-defined word ]
@@ -27,7 +27,7 @@ g2m/fill 5 [ none none overflow divide-by-zero ]
 g2m/fill 10 [ + - * / < > <= >= print loop/repeat loop/range ]
 g2m/put :g2m/sin-type 8 g2m/words-at
 g2m/put :g2m/sin-id 26 + g2m/words-at 10
-g2m/put :g2m/sin-id 57 + g2m/words-at 5
+g2m/put :g2m/sin-id 43 + g2m/words-at 5
 g2m/put-block :g2m/raise 10 [ raise create-sin g2m/sin-type g2m/sin-id g2m/sin-arg ]
 g2m/put-block :g2m/deep 7 [ none ]
 g2m/raises: func [code cells] [ i: 0  loop/while [ < i block-len cells ] [ g2m/put :code block-at cells i g2m/code :g2m/raise  i: + i 1 ] ]
@@ -35,17 +35,17 @@ g2m/raises :g2m/over [ 6 ]
 g2m/raises :g2m/integers [ 54 66 ]
 g2m/raises :g2m/integer [ 35 ]
 g2m/raises :g2m/add [ 52 ]
-g2m/raises :g2m/multiply [ 152 ]
+g2m/raises :g2m/multiply [ 59 ]
 g2m/raises :g2m/divide [ 32 44 ]
 g2m/put :g2m/subtract 8 + g2m/code :g2m/add 7
-g2m/put :g2m/enter 116 g2m/code :g2m/plain
-g2m/put :g2m/enter 386 g2m/code :g2m/plain
-g2m/put :g2m/enter 433 + g2m/code :g2m/enter 445
+g2m/put :g2m/enter 95 + g2m/code :g2m/enter 106
+g2m/put :g2m/enter 335 + g2m/code :g2m/enter 403
+g2m/put :g2m/enter 429 + g2m/code :g2m/enter 441
 ;; three cells that last: 30 the record of the function entered   31 where the data stack then was   32 where its room ends
 g2m/lasts: func [code i cells] [ j: 0  loop/while [ < j block-len cells ] [ g2m/put :code block-at cells j + g2m/words-at i  j: + j 1 ] ]
-g2m/lasts :g2m/enter 30 [ 1 4 323 507 514 ]
-g2m/lasts :g2m/enter 31 [ 313 ]
-g2m/lasts :g2m/enter 32 [ 286 ]
+g2m/lasts :g2m/enter 30 [ 1 4 307 486 493 ]
+g2m/lasts :g2m/enter 31 [ 297 ]
+g2m/lasts :g2m/enter 32 [ 270 ]
 g2m/lasts :g2m/raise 31 [ 4 ]
 g2m/lasts :g2m/deep 32 [ 1 ]
 g2m/lasts :g2m/astray 31 [ 4 ]
@@ -76,7 +76,7 @@ g2m/check-guard: func [word slot] [
             ] [ none ]
             i: + i 2
         ]
-    ] [ either g2m/holds? slot + * n 16 9 [ none ] [ g2m/fail 'redefined word ] ]
+    ] [ either = g2m/number-at slot + * n 16 9 [ none ] [ g2m/fail 'redefined word ] ]
 ]
 g2m/unit: func [depth guards plains locals functions] [
     t: g2m/table + + + + 8 * 2 block-len guards block-len plains block-len locals * 2 block-len functions
@@ -112,8 +112,45 @@ g2m/entry: func [unit cells kinds code block] [
     loop/while [ < i block-len kinds ] [ g2m/put-number + + a 4 i block-at kinds i  i: + i 1 ]
     t
 ]
+;; the same parameters, body and place of binding, cell by cell.  g2m/pairs: the addresses of values still to compare; too many are not the same
+g2m/pairs-table: g2m/table 1000
+g2m/pairs: + 1 g2m/at g2m/pairs-table
+g2m/same-function?: func [f copy] [
+    a: g2m/at :f
+    b: g2m/at :copy
+    g2m/put-number g2m/pairs a
+    g2m/put-number + g2m/pairs 1 b
+    g2m/put-number + g2m/pairs 2 + a 1
+    g2m/put-number + g2m/pairs 3 + b 1
+    k: 4  n: 0  i: 0
+    ok: either g2m/same-cell? + a 2 + b 2 [ g2m/same-cell? + a 4 + b 4 ] [ 0 ]
+    loop/while [ either ok [ > k 0 ] [ 0 ] ] [
+        k: - k 2
+        a: g2m/number-at + g2m/pairs k
+        b: g2m/number-at + + g2m/pairs k 1
+        ok: either = 6 g2m/tag-at a [ = 6 g2m/tag-at b ] [ 0 ]
+        either ok [
+            a: - g2m/number-at a 6
+            b: - g2m/number-at b 6
+            n: + 2 g2m/number-at a
+            ok: either g2m/same-cell? a b [ = < g2m/number-at + a 1 0 < g2m/number-at + b 1 0 ] [ 0 ]
+            i: 2
+            loop/while [ either ok [ < i n ] [ 0 ] ] [
+                either g2m/same-cell? + a i + b i [ none ] [
+                    g2m/put-number + g2m/pairs k + a i
+                    g2m/put-number + + g2m/pairs k 1 + b i
+                    k: + k 2
+                    ok: < k 1000
+                ]
+                i: + i 1
+            ]
+        ] [ none ]
+    ]
+    ok
+]
 g2m/check: func [word f copy] [
-    either = 8 g2m/tag :f [ none ] [ g2m/fail 'not-a-function word ]
+    g2m/put-value g2m/pairs :f
+    either = 8 g2m/tag-at g2m/pairs [ none ] [ g2m/fail 'not-a-function word ]
     either g2m/same-function? :f :copy [ none ] [ g2m/fail 'not-the-function-compiled word ]
 ]
 ;; f gets the body of the stub; the copy gets f's own
