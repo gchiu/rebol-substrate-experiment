@@ -1,0 +1,23 @@
+Windows 11 Pro 10.0.22631, Ryzen 5 7535U, 16 GB, mains power; Git Bash; Python 3.14.7; 25-26 December 2026
+commit 62be93699be49b032c6b95faa70f18ea315aa567
+CC: zig cc -target x86_64-windows-gnu (Zig 0.13.0 for Linux, run in WSL); the programs are native Windows .exe files
+
+bootstrap.sh, 2 min 49 s with compiling:
+frozen S1:  8bb4f52b695d3c44: 18177 cells of code, 1204 blocks, evaluator, translator
+native:     8bb4f52b695d3c44: 18177 cells of code, 1204 blocks, evaluator, translator
+s1-aot: current (translation 8bb4f52b695d3c44)
+the native translator made itself again, byte for byte, but for the time in its header
+sha256sum gives the same name
+translate.py gives the same file
+
+The images and first.h equal those made on Linux.
+
+replay.py, inputs kept on Linux:
+94 inputs, 12 of them to be refused: 0 results of 188 not the same
+
+the translator itself translated   best, s    most memory, MB
+translate.py                       0.215      20.4
+Glon, native                       1.158      13.6
+Glon, frozen S1                    22.238     13.1
+
+aot report: evaluator 939 of 939 blocks in use, masm 263 of 263, 0 differ
