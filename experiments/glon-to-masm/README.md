@@ -17,7 +17,7 @@ plain values; `+ - * / < > <= >= =`; `print`; `either`; `return`; `loop/while`, 
 of functions of the same source. Everything else is refused by name: blocks and strings as values, `block-at`, `do`, `reduce`, `judge`,
 functions as values, words from elsewhere. So is a function that calls a refused one. `refused/` has each case and its message.
 
-A function that reads a global which the source defines as a block, `masm`, `func` or `reduce` is refused too: it could never run compiled.
+A function that reads a global which the source defines as a block, `masm`, `func` or `reduce` is refused too: unless the program put something else there first, it could never run compiled.
 
 If a compiled function is given something that it was not compiled for, such as a function or a block, the evaluator does that call. Such a call needs
 more room than an ordinary one: a recursion in which every call goes back to the evaluator reaches 19 deep, not the evaluator's 40.
@@ -44,7 +44,33 @@ this wrong: it stopped where the evaluator gives a wrong answer.
 
 ## How it is tested
 
-@TESTS@
+| | | result |
+|---|---|---|
+| `fuzz.py`, fast interpreter | 3,000 random programs, and `cases/` | no difference |
+| `fuzz.py`, frozen S1, compiler in Glon | 60 random programs, and `cases/` | no difference |
+| `compare.py` | `compile.glon` and `reference.py`, the same compiler in Python: the same file, or the same refusals | no difference in 532 of 541 sources; 9 excluded |
+| `check-mistakes.py` | 30 mistakes put into the compiler or the support code | all noticed: `results/mistakes.txt` |
+| `lean/prove.sh` | below | 36 theorems, 158 pieces of code |
+
+What the 3,000 programs do and do not show, counted by call (`cases/`, 3,013 compiled calls, was in each of the three runs of 1,000; 23 calls added to `cases/` later pass too):
+
+| | calls |
+|---|---|
+| the same, and compiled code ran | 69,442 |
+| the same, but evaluated both times: redefined words, arguments of other types, refused functions | 26,728 |
+| the same, but the line calls no function | 77,364 |
+| both stop the machine at the same place | 257 |
+| both run out of stack: compared only up to there | 387 |
+| neither ends in the time allowed: not compared to the end | 4, in 43 programs |
+| the program has nothing that compiles | 55, in 1 program |
+| **different** | **0** |
+
+On frozen S1: 4,206 compiled, 574 evaluated both times, 1,554 without a call, 28 stops, 17 out of stack, 1 program that does not end.
+
+`compare.py` excludes 8 sources of more than 40,000 characters and one nested too deeply (`integrity/stack-ok.glon`): the Glon
+compiler stops with an error and writes nothing. Python takes them.
+
+Not tested at all: compiled code inside tasks; stage 2's code on native Windows. The native back end ran the five programs only.
 
 `reference.py` is independent of the Glon compiler, but one author wrote both from one reading of the runtime.
 
@@ -74,13 +100,14 @@ A compiled program can be translated to native code as before: `../s1-aot`, unch
 
 `results/measurements.md` has compiled against evaluated, `results/density.md` each step of stage 2.
 
-@SPEED@
+Compiled code is 27 to 85 times faster than evaluated, and memory is the same within 0.2 MB. Against stage 1 the five programs take 1,300
+cells and not 5,990, frozen S1 runs them 10% to 40% faster, native code runs as before (`primes` slower), and loading takes 2 to 5 ms more.
 
 Before a program there are 3,408 cells left for compiled code. The traffic simulation `nasch.glon`, which did not fit in stage 1, does:
 7 of its 27 functions compile, to 384 cells. 200 steps end in the same state, in 0.58 s and not 0.70: its inner loops use blocks, so the
 evaluator still does them.
 
-The compiler itself takes a source of up to 40,000 characters. `modules/json.glon` and `view/glon/intent.glon` are longer; Python takes them.
+The compiler itself takes a source of up to 40,000 characters. Eight of the repository's files are longer; Python takes them.
 A source may have 250 functions. If the code does not fit, loading stops with an error; nothing runs half compiled.
 
 ## Is a compiled file intact, and is it current?

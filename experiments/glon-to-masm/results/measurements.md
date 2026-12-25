@@ -1,45 +1,43 @@
-measure.py BUILD WORK 3, a program at a time, two at once, on 4 shared cores (GCC 13, x86-64 Linux).
+measure.py, 3 to 5 rounds, on 4 shared cores (GCC 13, x86-64 Linux).  The code of stage 2.
 
 | program | call | back end | evaluated | compiled | times faster | memory, evaluated | memory, compiled |
 |---|---|---|---|---|---|---|---|
-| fib | fib 24 | frozen S1 | 1271.5 ms | 29.84 ms | 43 | 2.04 MB | 2.05 MB |
-| fib | fib 24 | fast | 843.0 ms | 18.87 ms | 45 | 2.01 MB | 2.06 MB |
-| fib | fib 24 | native | 70.5 ms | 1.37 ms | 51 | 2.53 MB | 2.64 MB |
-| gcd | sum-gcd 2000 144 | frozen S1 | 225.6 ms | 5.35 ms | 42 | 2.02 MB | 2.06 MB |
-| gcd | sum-gcd 2000 144 | fast | 130.0 ms | 4.36 ms | 30 | 2.00 MB | 2.09 MB |
-| gcd | sum-gcd 2000 144 | native | 12.8 ms | 0.58 ms | 22 | 2.55 MB | 2.62 MB |
-| collatz | longest 300 | frozen S1 | 201.4 ms | 4.10 ms | 49 | 2.02 MB | 2.09 MB |
-| collatz | longest 300 | fast | 151.7 ms | 2.23 ms | 68 | 2.00 MB | 2.10 MB |
-| collatz | longest 300 | native | 11.7 ms | 0.22 ms | 54 | 2.55 MB | 2.61 MB |
-| primes | primes 1500 | frozen S1 | 128.1 ms | 3.31 ms | 39 | 1.98 MB | 2.14 MB |
-| primes | primes 1500 | fast | 90.5 ms | 2.48 ms | 36 | 2.00 MB | 2.07 MB |
-| primes | primes 1500 | native | 8.1 ms | 0.20 ms | 41 | 2.54 MB | 2.61 MB |
-| mandelbrot | mandelbrot 24 16 60 | frozen S1 | 273.9 ms | 6.31 ms | 43 | 1.99 MB | 2.10 MB |
-| mandelbrot | mandelbrot 24 16 60 | fast | 175.2 ms | 4.21 ms | 42 | 2.01 MB | 2.10 MB |
-| mandelbrot | mandelbrot 24 16 60 | native | 16.4 ms | 0.41 ms | 40 | 2.57 MB | 2.65 MB |
+| fib | fib 24 | frozen S1 | 1274.7 ms | 17.14 ms | 74 | 2.00 MB | 2.09 MB |
+| fib | fib 24 | fast | 646.8 ms | 12.99 ms | 50 | 2.00 MB | 2.10 MB |
+| fib | fib 24 | native | 68.6 ms | 1.36 ms | 50 | 2.53 MB | 2.58 MB |
+| gcd | sum-gcd 2000 144 | frozen S1 | 213.1 ms | 3.51 ms | 61 | 2.02 MB | 2.09 MB |
+| gcd | sum-gcd 2000 144 | fast | 126.4 ms | 2.16 ms | 59 | 2.02 MB | 2.09 MB |
+| gcd | sum-gcd 2000 144 | native | 12.3 ms | 0.39 ms | 31 | 2.50 MB | 2.60 MB |
+| collatz | longest 300 | frozen S1 | 200.7 ms | 2.37 ms | 85 | 2.00 MB | 2.09 MB |
+| collatz | longest 300 | fast | 127.9 ms | 1.52 ms | 84 | 2.03 MB | 2.09 MB |
+| collatz | longest 300 | native | 11.6 ms | 0.18 ms | 64 | 2.51 MB | 2.61 MB |
+| primes | primes 1500 | frozen S1 | 133.2 ms | 2.28 ms | 58 | 2.02 MB | 2.10 MB |
+| primes | primes 1500 | fast | 79.9 ms | 1.90 ms | 42 | 2.00 MB | 2.09 MB |
+| primes | primes 1500 | native | 7.6 ms | 0.28 ms | 27 | 2.51 MB | 2.59 MB |
+| mandelbrot | mandelbrot 24 16 60 | frozen S1 | 273.4 ms | 5.44 ms | 50 | 2.00 MB | 2.11 MB |
+| mandelbrot | mandelbrot 24 16 60 | fast | 172.6 ms | 3.33 ms | 52 | 2.02 MB | 2.11 MB |
+| mandelbrot | mandelbrot 24 16 60 | native | 16.6 ms | 0.44 ms | 38 | 2.52 MB | 2.61 MB |
 
 | program | code, cells | source, tokens | source, bytes | compiled file, bytes |
 |---|---|---|---|---|
-| fib | 412 | 27 | 67 | 1877 |
-| gcd | 1275 | 69 | 195 | 5173 |
-| collatz | 1057 | 84 | 360 | 5113 |
-| primes | 1131 | 65 | 261 | 5092 |
-| mandelbrot | 2115 | 116 | 580 | 9882 |
+| fib | 123 | 27 | 67 | 1485 |
+| gcd | 227 | 69 | 195 | 3124 |
+| collatz | 266 | 84 | 360 | 2986 |
+| primes | 233 | 65 | 261 | 2715 |
+| mandelbrot | 451 | 116 | 580 | 4215 |
 
-support.glon and link.glon take 2,301 cells of code once in a program.  Before them 14,810 of the 20,480 cells are in use, so
-some 3,400 are left for compiled code.  The reader refuses more: "masm code space exhausted".  The layout allows no larger CODE_CAP.
+support.glon and link.glon take 2,006 cells of code once in a program.  Code may use the first 20,224 cells; 14,810 are in use before
+them, so 3,408 are left for compiled code.  (Stage 1: 2,301 and 3,113.  Its own report said some 3,400, from a limit 256 too high.)
 
-| best of 5, whole process | fib | mandelbrot |
+| to compile, best of 5, whole process | fib | mandelbrot |
 |---|---|---|
-| start with the source alone, frozen S1 | 1.6 ms | 1.5 ms |
-| and with support, link and the compiled file | 4.6 ms | 6.8 ms |
-| the same two, native | 1.6, 2.3 ms | 1.7, 2.6 ms |
-| to compile: in Glon on frozen S1 | 133 ms | 408 ms |
-| in Glon on ../s1-fast | 99 ms | 285 ms |
-| in Python | 27 ms | 28 ms |
+| in Glon on frozen S1 | 149 ms | 327 ms |
+| in Glon on ../s1-fast | 115 ms | 230 ms |
+| in Python | 30 ms | 30 ms |
 
-Recursion: `deep: func [n] [ either = n 0 [ 0 ] [ + 1 deep - n 1 ] ]` reaches a depth of 40 evaluated and 968 compiled.
-A deeper call stops the evaluator; compiled code then stops in the same way, but later.
+Recursion: `deep: func [n] [ either = n 0 [ 0 ] [ + 1 deep - n 1 ] ]` reaches a depth of 40 evaluated and 1,734 compiled.
+A deeper call stops the evaluator; compiled code then stops in the same way, but later.  If a call goes back to the evaluator each time,
+because an argument or a global is not what it was compiled for, the depth is 19.
 
-demo/shop/demos/nasch.glon, a traffic simulation: 10 of 27 functions compile, to 3,609 cells, and that does not fit.  Its
-inner loops are among the other 17, which use block-at.
+demo/shop/demos/nasch.glon, a traffic simulation: 7 of 27 functions compile, to 384 cells.  200 steps end with the same positions, speeds
+and random seed, in 0.58 s and not 0.70 on frozen S1, 0.43 and not 0.53 on ../s1-fast.

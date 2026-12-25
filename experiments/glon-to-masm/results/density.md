@@ -60,4 +60,18 @@ each step, on a shared machine: differences under some 15% mean nothing.
 | step 4 | 5.9 to 9.0 | 2.07 to 2.10 | 1381 |
 | step 5 | 6.9 to 11.8 | 2.07 to 2.11 | 1734 |
 
-@FINAL@
+## Stage 1 and the end of stage 2, measured one after the other (`density.py`, 5 rounds)
+
+| | cells | frozen S1, ms | native, ms | to load, ms | memory, MB |
+|---|---|---|---|---|---|
+| fib | 412, now 123 | 25.11, now 16.39 | 1.452, now 1.325 | 4.5, now 6.7 | 2.07, now 2.07 |
+| gcd | 1275, now 227 | 5.78, now 3.48 | 0.388, now 0.391 | 7.0, now 10.3 | 2.10, now 2.10 |
+| collatz | 1057, now 266 | 3.23, now 2.25 | 0.210, now 0.197 | 6.5, now 9.9 | 2.10, now 2.11 |
+| primes | 1131, now 233 | 3.32, now 2.34 | 0.199, now 0.261 | 6.2, now 9.5 | 2.09, now 2.11 |
+| mandelbrot | 2115, now 451 | 6.23, now 5.59 | 0.398, now 0.429 | 6.8, now 11.5 | 2.07, now 2.11 |
+
+Recursion of `deep`: 968, now 1,734. What got worse: loading, by 2 to 5 ms, since support.glon compares functions in plain Glon now
+(step 5) and has more to fill in; and `primes` on the native back end. Native speed is otherwise the same within the noise.
+
+The repository, without the last rule: 85,237 cells for 211 functions, now 17,764 for 204. Of these, 64 read a block or
+code from a global and would go back to the evaluator at every call; they are refused now. The 140 left take 13,038 cells, 93 each.
