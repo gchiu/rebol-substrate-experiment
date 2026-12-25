@@ -1,29 +1,32 @@
-;; function.glon -- the Glon-to-masm compiler, part 2 of 5: goes over the body of each function and says its code.
+;; function.glon -- the Glon-to-masm compiler, part 2 of 6: goes over the body of each function and says its code.
 [
 ;; ---- what is said ----
 ;; o/type and o/value hold one item for each token of the masm to be written:
 ;;   1 a number   2 a label, here   3 a label, gone to   4 a word of op/names   5 an address of support.glon, of op/fills
-;;   6 the place of a global   7 where a function was made   8 a word as a value   9 g.again   10 the table
-;; labels: L1.. are 1.., E1.. are 20001.., F1.. are 22001.., P1.. are 24001.., and the three of a function's own word 26000..
-op/words: [ LIT INT ZBRANCH BRANCH CALL EXIT DUP DROP @ ! ADD SUB MUL DIV MOD EQ NE LT GT LE GE NONE PRINT
-    REG_RP REG_SP SCRATCH_A SCRATCH_B SCRATCH_D SCRATCH_F run-block ]
-op/names: reduce [ "LIT" "INT" "ZBRANCH" "BRANCH" "CALL" "EXIT" "DUP" "DROP" "@" "!" "ADD" "SUB" "MUL" "DIV" "MOD" "EQ" "NE" "LT" "GT" "LE" "GE" "NONE" "PRINT"
-    "REG_RP" "REG_SP" "SCRATCH_A" "SCRATCH_B" "SCRATCH_D" "SCRATCH_F" "run-block" ]
-op/sizes: [ 2 2 2 5 21 17 1 1 1 1 2 2 2 2 2 2 2 2 2 2 2 2 2 ]
-op/fills: [ {deep} {raise} {astray} {plain} {multiply} {divide} {equal} {ready} ]
-op/fill-names: reduce [ "deep" "raise" "astray" "plain" "multiply" "divide" "equal" "ready" ]
-op/labels: [ no one zero ]
+;;   6 the place of a global   7 where a function was made   8 a word as a value   9 a place in the same piece, in write.glon alone
+;;   11 a cell of a function's own: 64 * function + its number, which is c/back for the address to go back to
+;; and what settle.glon puts code in the place of, with the number of a call in k/from:
+;;   12 before its arguments   13 after it   14 after its arguments, if one gives a variable a value
+;;   15 before a return's jump: 1024 * (1 + the innermost call whose arguments it is in) + values under the one returned   16 where a function begins
+;; labels: L1.. are 1.., E1.. are 20001.., F1.. are 22001.., P1.. are 24001..
+op/words: [ LIT INT ZBRANCH BRANCH JSR GO DUP DROP @ ! ADD SUB MUL DIV MOD EQ NE LT GT LE GE NONE PRINT REG_SP SCRATCH_A SCRATCH_F ]
+op/names: reduce [ "LIT" "INT" "ZBRANCH" "BRANCH" "" "" "DUP" "DROP" "@" "!" "ADD" "SUB" "MUL" "DIV" "MOD" "EQ" "NE" "LT" "GT" "LE" "GE" "NONE" "PRINT"
+    "REG_SP" "SCRATCH_A" "SCRATCH_F" ]
+;; JSR is LIT and where to go on, BRANCH; GO is LIT REG_IP !
+op/sizes: [ 2 2 2 5 7 3 1 1 1 1 2 2 2 2 2 2 2 2 2 2 2 2 2 ]
+op/fills: [ {deep} {raise} {astray} {over} {integers} {integer} {add} {subtract} {multiply} {divide} {equal} ]
+op/fill-names: reduce [ "deep" "raise" "astray" "over" "integers" "integer" "add" "subtract" "multiply" "divide" "equal" ]
 op/teach: func [words type from] [
     i: 0
     loop/while [ < i block-len words ] [ b/set o/words o/symbol block-at words i + type * 16 + from i  i: + i 1 ]
 ]
 op/teach op/words 4 0
 op/teach op/fills 5 0
-op/teach op/labels 3 26000
 num: func [n] [ o/add 1 n ]
 ref: func [label] [ o/add 3 label ]
 def: func [label] [ o/add 2 label ]
-at: func [k] [ say [ LIT REG_RP @ LIT ] num k say [ ADD ] ]
+c/back: 57
+at: func [k] [ say [ LIT ] o/add 11 + * 64 c/f k ]
 
 ;; ---- functions of the source, from 0 ----
 u/most: 250
@@ -34,8 +37,11 @@ u/body: b/make u/most
 u/arity: b/make u/most
 u/vars: b/make u/most             ;; parameters and locals, in this pass
 u/places: b/make u/most           ;; and in the last
-u/size: b/make u/most             ;; cells of the return stack
-u/deepest: b/make u/most          ;; and of the data stack
+u/size: b/make u/most             ;; cells for them, the counters of loops and the address to go back to
+u/deepest: b/make u/most          ;; the most values on the data stack
+u/saved: b/make u/most            ;; and those that calls keep there
+u/from: b/make u/most             ;; its code in o/type
+u/to: b/make u/most
 u/result: b/make u/most           ;; what is known of its result, as v/kind
 u/touch: b/make u/most            ;; 1: changes RV_SITE
 u/returns: b/make u/most          ;; 1: uses return
@@ -59,22 +65,25 @@ k/count: 0
 k/from: b/make k/most
 k/to: b/make k/most
 k/inside: b/make k/most           ;; 1: to work out what is returned
-;; errors: 32 * kind + word, or 1000 + a name
+k/outer: b/make k/most            ;; the call whose arguments it is in, or -1
+k/late: b/make k/most             ;; 1: an argument gives a variable a value
+k/wanted: b/make k/most           ;; the variables wanted after it, if it may come back to the function
+;; names used before they have a value
 e/most: 1500
 e/count: 0
 e/code: b/make e/most
-c/error: func [code] [
-    i: b/find-end e/code e/count code
+c/error: func [name] [
+    i: b/find-end e/code e/count name
     either < i e/count [ none ] [
         either < e/count e/most [ none ] [ c/never "too many errors" ]
-        b/set e/code e/count code
+        b/set e/code e/count name
         e/count: + e/count 1
     ]
     + 20001 i
 ]
 b/find-end: func [array n x] [ i: 0 loop/while [ either < i n [ - x s/raw-at array i ] [ 0 ] ] [ i: + i 1 ] i ]
 ;; native word -> its place in link.glon's words
-c/op-error: func [kind op] [ c/error + * 32 kind either < op 9 [ - op 1 ] [ either = op 10 [ 8 ] [ - op 5 ] ] ]
+c/op-number: func [op] [ either < op 9 [ - op 1 ] [ either = op 10 [ 8 ] [ - op 5 ] ] ]
 
 ;; ---- the function being gone over ----
 c/f: 0
@@ -96,6 +105,7 @@ c/most-hidden: 0
 c/binds: 0
 c/touched: 0
 c/finish: 0
+c/under: -1                       ;; the innermost call whose arguments are being said
 c/returning: 0                    ;; how many returns are waiting for their value
 c/label: func [] [ either < u/labels 19990 [ none ] [ c/never "too many labels" ] u/labels: + u/labels 1  u/labels ]
 c/push: func [] [ c/d: + c/d 1  either > c/d c/deepest [ c/deepest: c/d ] [ none ] ]
@@ -225,7 +235,7 @@ c/load: func [name] [
     at v say [ @ ] c/push
     c/k: either bit/has c/whole v [ 0 ] [ s/raw-at v/kind c/var v ]
     c/known: + v 1
-    either bit/has c/sure v [ none ] [ c/need-unset v say [ DUP LIT -2 NE ZBRANCH ] ref c/error + 1000 name ]
+    either bit/has c/sure v [ none ] [ c/need-unset v say [ DUP LIT -2 NE ZBRANCH ] ref c/error name ]
 ]
 none
 ]

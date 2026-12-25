@@ -1,10 +1,10 @@
-;; compile.glon -- the Glon-to-masm compiler, part 5 of 5.
+;; compile.glon -- the Glon-to-masm compiler, part 6 of 6.
 ;;
 ;;   c/compile SOURCE OUT REPORT PARTIAL      three file names; PARTIAL 1: compile the functions that can be, 0: all or none
 ;;
 ;; OUT is made only if something is compiled.  REPORT says what was, and why the rest was not.
 ;; glon-to-masm is its command line.  Needs the file and loop modules, a profile with a large managed heap (compiler.profile), and
-;; ../s1-aot-glon/cells.glon and the four other parts before it.
+;; ../s1-aot-glon/cells.glon and the five other parts before it.
 [
 ;; ---- the top level of the source ----
 u/define: func [name i] [
@@ -63,7 +63,10 @@ c/make: func [] [
         either s/raw-at u/why f [ none ] [ b/set w/names w/count f  w/count: + w/count 1 ]
         f: + f 1
     ]
+    w/times w/count func [j] [ y/function s/raw-at w/names j ]
+    f: o/n
     c/stubs
+    y/pass f o/n
     q/make
     q/place
     c/comment line c/head
@@ -88,12 +91,8 @@ c/head-end: 0
 c/comment: func [] [ put/byte 59 put/byte 59 ]                  ;; two semicolons in a string would begin a comment
 c/stubs: func [] [
     i: 0
-    code: 0
     loop/while [ < i e/count ] [
-        code: s/raw-at e/code i
-        def + 20001 i
-        either < code 1000 [ say [ LIT ] num code ] [ say [ LIT ] o/add 8 - code 1000 say [ LIT SCRATCH_A ! LIT 128 ] ]
-        say [ LIT SCRATCH_D ! BRANCH {raise} ]
+        def + 20001 i say [ LIT ] o/add 8 s/raw-at e/code i say [ LIT SCRATCH_A ! LIT 128 BRANCH {raise} ]
         i: + i 1
     ]
 ]

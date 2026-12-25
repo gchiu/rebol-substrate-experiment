@@ -587,14 +587,13 @@ class Writer:
         for op in piece:
             if op[1] is None: self.lines += [' '.join(row)] if row else []; row = [op[0] + ':']; continue
             a = op[1]
-            if op[0] == 'GO': row.append('LIT REG_IP !'); at += 3; continue
-            if op[0] == 'JSR':
-                self.fill.append((self.piece(p), at + 1, '.%d' % (at + 7))); far = a[0] == '{' or self.place[a][0] != p
-                if far: self.fill.append((self.piece(p), at + 3, a[1:-1] if a[0] == '{' else '@' + a))
-                row.append('LIT 0 BRANCH ' + ('0' if far else a)); at += 7; continue
-            if a and a[0] == '{': self.fill.append((self.piece(p), at + OPERAND[op[0]], a[1:-1])); a = '0'
-            elif op[0] in ('ZBRANCH', 'BRANCH', 'CALL') and self.place[a][0] != p: self.fill.append((self.piece(p), at + OPERAND[op[0]], '@' + a)); a = '0'
-            row.append(op[0] + (' ' + a if a else '')); at += size(op)
+            if op[0] == 'GO': row.append('LIT REG_IP !')
+            else:
+                k = at + OPERAND.get(op[0], 0); far = a and (a[0] == '{' or op[0] in ('ZBRANCH', 'BRANCH', 'JSR') and self.place[a][0] != p)
+                if op[0] == 'JSR': self.fill.append((self.piece(p), at + 1, '.%d' % (at + 7)))
+                if far: self.fill.append((self.piece(p), k, a[1:-1] if a[0] == '{' else '@' + a)); a = '0'
+                row.append(('LIT 0 BRANCH' if op[0] == 'JSR' else op[0]) + (' ' + a if a else ''))
+            at += size(op)
             if len(row) >= 16: self.lines.append(' '.join(row)); row = []
         if row: self.lines.append(' '.join(row))
 

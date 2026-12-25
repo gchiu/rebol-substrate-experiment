@@ -1,0 +1,195 @@
+;; settle.glon -- the Glon-to-masm compiler, part 4 of 6: what a call must not lose, and what does nothing.
+;;
+;; The variables of a function are cells of its own, so a call that may come back to it must keep, on the data stack, those that are
+;; still wanted after it.  Which ones can be said only when the whole function has been.  Then its code goes from o/type and o/value to
+;; t/op, t/type and t/value: one item for each operation, with its operand.
+[
+t/most: 24000
+t/count: 8                        ;; the first 8 are no operation, so that one can always look back
+t/op: b/make t/most               ;; a word of op/names, or -1: a label
+t/type: b/make t/most             ;; of its operand, as o/type; 0 none
+t/value: b/make t/most
+b/set t/op 0 99  b/set t/op 1 99  b/set t/op 2 99  b/set t/op 3 99  b/set t/op 4 99  b/set t/op 5 99  b/set t/op 6 99  b/set t/op 7 99
+
+;; ---- what does nothing is left out ----
+t/is: func [back op] [ = op s/raw-at t/op - t/count back ]
+t/cell?: func [back] [
+    ;; is it LIT and the cell of a variable, a global or SCRATCH_A?
+    i: - t/count back
+    type: s/raw-at t/type i
+    either s/raw-at t/op i [ 0 ] [ either = type 11 [ 1 ] [ either = type 6 [ 1 ] [ either = type 4 [ = 24 s/raw-at t/value i ] [ 0 ] ] ] ]
+]
+t/same?: func [] [
+    ;; the last but two and the last
+    either = s/raw-at t/type - t/count 3 s/raw-at t/type - t/count 1 [ = s/raw-at t/value - t/count 3 s/raw-at t/value - t/count 1 ] [ 0 ]
+]
+t/set: func [back op type value] [
+    i: - t/count back
+    b/set t/op i op
+    b/set t/type i type
+    b/set t/value i value
+]
+t/put: func [op type value] [
+    either < t/count t/most [ none ] [ c/never "too much code" ]
+    t/count: + t/count 1
+    t/set 1 op type value
+]
+t/less: func [n] [ t/count: - t/count n ]
+t/remove: func [back] [
+    ;; those after it move down
+    loop/while [ > back 1 ] [
+        i: - t/count back
+        back: - back 1
+        t/set + back 1 s/raw-at t/op + i 1 s/raw-at t/type + i 1 s/raw-at t/value + i 1
+    ]
+    t/less 1
+]
+t/label: func [label] [
+    ;; a jump to where it goes anyway is left out
+    n: 1
+    loop/while [ t/is n -1 ] [ n: + n 1 ]
+    either either t/is n 3 [ = label s/raw-at t/value - t/count n ] [ 0 ] [ t/remove n ] [ none ]
+    t/put -1 0 label
+]
+t/drop: func [] [
+    either either t/is 1 1 [ 1 ] [ either t/is 1 21 [ 1 ] [ t/is 1 6 ] ] [ t/less 1 ] [
+    either either t/is 1 8 [ t/cell? 2 ] [ 0 ] [ t/less 2 ] [
+        ;; a value given to a variable and not used further
+        n: 0
+        either either t/is 1 9 [ t/cell? 2 ] [ 0 ] [
+            n: either either t/is 3 9 [ either t/is 4 0 [ either = 1 s/raw-at t/type - t/count 4 [ = c/site s/raw-at t/value - t/count 4 ] [ 0 ] ] [ 0 ] ] [ 0 ] [ 6 ] [ 3 ]
+        ] [ none ]
+        either either n [ t/is n 6 ] [ 0 ] [ t/remove n ] [ t/put 7 0 0 ]
+    ] ]
+]
+t/get: func [] [
+    either either t/cell? 1 [ t/same? ] [ 0 ] [
+        either t/is 2 9 [ t/set 3 6 0 0  t/set 2 0 s/raw-at t/type - t/count 1 s/raw-at t/value - t/count 1  t/set 1 9 0 0 ] [
+            either t/is 2 8 [ t/set 1 6 0 0 ] [ t/put 8 0 0 ]
+        ]
+    ] [ t/put 8 0 0 ]
+]
+t/add: func [op type value] [
+    either < op 0 [ t/label value ] [
+    either either t/is 1 3 [ 1 ] [ t/is 1 5 ] [ none ] [               ;; nothing comes here
+    either = op 7 [ t/drop ] [
+    either = op 8 [ t/get ] [
+    either either = op 9 [ either t/is 2 8 [ either t/cell? 1 [ t/same? ] [ 0 ] ] [ 0 ] ] [ 0 ] [ t/less 3 ] [
+        either either = op 2 [ either t/is 1 12 [ either t/is 2 0 [ either = 1 s/raw-at t/type - t/count 2 [ = 16 s/raw-at t/value - t/count 2 ] [ 0 ] ] [ 0 ] ] [ 0 ] ] [ 0 ] [
+            t/less 2 ] [ none ]
+        t/put op type value
+    ] ] ] ] ]
+]
+
+;; ---- what is wanted after each call ----
+y/live: b/make 26100              ;; variables that are wanted at a label
+y/changed: 0
+bit/or: func [a b] [ either = a b [ a ] [ - + a b bit/and a b ] ]
+y/more: func [array i set] [ either = set s/raw-at array i [ none ] [ b/set array i set  y/changed: 1 ] ]
+y/kept: func [call wanted] [ bit/or wanted s/raw-at k/wanted call ]
+y/scan: func [from i] [
+    ;; from the end to the beginning
+    x: 0
+    type: 0
+    value: 0
+    loop/while [ > i from ] [
+        i: - i 1
+        type: s/raw-at o/type i
+        either either = type 4 [ 1 ] [ = type 1 ] [ none ] [
+            value: s/raw-at o/value i
+            either = type 11 [ x: either = 8 s/raw-at o/value + i 1 [ bit/with x - value * 64 c/f ] [ bit/less x - value * 64 c/f ] ] [
+            either = type 2 [ y/more y/live value x ] [
+            either = type 3 [
+                type: s/raw-at o/value - i 1
+                either = type 3 [ x: s/raw-at y/live value ] [ either = type 2 [ x: bit/or x s/raw-at y/live value ] [ none ] ]
+            ] [
+            either = type 13 [ either s/raw-at u/around s/raw-at k/to value [ y/more k/wanted value x  x: 0 ] [ none ] ] [
+            either either = type 12 [ = 0 s/raw-at k/late value ] [ = type 14 ] [ x: y/kept value x ] [ none ]
+            ] ] ] ]
+        ]
+    ]
+]
+
+;; ---- the code goes over ----
+y/pass: func [i e] [
+    type: 0
+    value: 0
+    loop/while [ < i e ] [
+        type: s/raw-at o/type i
+        value: s/raw-at o/value i
+        i: + i 1
+        either = type 4 [
+            either < value 5 [ t/add value s/raw-at o/type i s/raw-at o/value i  i: + i 1 ] [ t/add value 0 0 ]
+        ] [ either = type 2 [ t/add -1 0 value ] [
+            ;; it is said after all the others, and goes over from there
+            end: o/n
+            y/instead type value
+            y/pass end o/n
+            o/n! end
+        ] ]
+    ]
+]
+y/instead: func [type value] [
+    either = type 12 [ either s/raw-at k/late value [ none ] [ y/save s/raw-at k/wanted value ] ] [
+    either = type 13 [ y/restore value s/raw-at k/wanted value ] [
+    either = type 14 [ y/save s/raw-at k/wanted value  y/again value s/raw-at k/wanted value ] [
+    either = type 15 [ y/leave value ] [ either y/recursive? [ say [ LIT REG_SP @ LIT SCRATCH_F @ GE ZBRANCH {deep} ] ] [ none ] ]
+    ] ] ]
+]
+y/count: func [set] [ n: 0  loop/while [ set ] [ n: + n bit/odd set  set: / set 2 ] n ]
+y/keeps: func [n] [ b/set u/saved c/f + n s/raw-at u/saved c/f ]
+y/save: func [set] [
+    y/keeps y/count set
+    i: 0
+    loop/while [ set ] [ either bit/odd set [ at i say [ @ ] ] [ none ]  set: / set 2  i: + i 1 ]
+]
+y/restore: func [call set] [
+    i: c/back
+    either set [
+        say [ LIT SCRATCH_A ! ]
+        loop/while [ >= i 0 ] [ either bit/has set i [ at i say [ ! ] ] [ none ]  i: - i 1 ]
+        either s/raw-at k/late call [ y/drops s/raw-at u/arity s/raw-at k/to call ] [ none ]
+        say [ LIT SCRATCH_A @ ]
+    ] [ none ]
+]
+y/drops: func [n] [ loop/while [ n ] [ say [ DROP ]  n: - n 1 ] ]
+y/again: func [call set] [
+    ;; the arguments, which lie under what is kept, are said again
+    n: s/raw-at u/arity s/raw-at k/to call
+    i: n
+    either set [
+        y/keeps n
+        loop/while [ i ] [ say [ LIT REG_SP @ LIT ] num - + y/count set n 1 say [ ADD @ ]  i: - i 1 ]
+    ] [ none ]
+]
+y/leave: func [value] [
+    ;; a value is returned: what lies under it goes
+    call: - / value 1024 1
+    n: - value * 1024 + call 1
+    loop/while [ >= call 0 ] [
+        either s/raw-at k/late call [ none ] [ n: + n y/count s/raw-at k/wanted call ]
+        call: s/raw-at k/outer call
+    ]
+    either n [
+        say [ LIT SCRATCH_A ! ]
+        either < n 11 [ y/drops n ] [ say [ LIT REG_SP @ LIT ] num n say [ ADD LIT REG_SP ! ] ]
+        say [ LIT SCRATCH_A @ ]
+    ] [ none ]
+]
+y/recursive?: func [] [
+    i: 0
+    loop/while [ either < i k/count [ = 0 either = c/f s/raw-at k/from i [ s/raw-at u/around s/raw-at k/to i ] [ 0 ] ] [ 0 ] ] [ i: + i 1 ]
+    < i k/count
+]
+y/function: func [f] [
+    c/f: f
+    b/clear u/around u/count
+    b/set u/around f 1
+    u/spread u/around k/to k/from
+    b/set u/saved f 0
+    y/changed: y/recursive?
+    loop/while [ y/changed ] [ y/changed: 0  y/scan s/raw-at u/from f s/raw-at u/to f ]
+    y/pass s/raw-at u/from f s/raw-at u/to f
+]
+none
+]

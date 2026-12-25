@@ -137,10 +137,10 @@ bit/and: masm 2 [
   ba-done:
     LIT SCRATCH_D @ LIT 16 MUL ARITY 1 EXIT
 ]
-bit/of: b/make 20
-c/i: 0
+bit/of: b/make 58
 c/n: 1
-loop/while [ < c/i 20 ] [ b/set bit/of c/i c/n  c/n: + c/n c/n  c/i: + c/i 1 ]
+b/set bit/of 0 1
+loop/while [ < c/n 58 ] [ b/set bit/of c/n * 2 s/raw-at bit/of - c/n 1  c/n: + c/n 1 ]
 bit/has: func [set v] [ bit/odd / set s/raw-at bit/of v ]
 bit/with: func [set v] [ either bit/has set v [ set ] [ + set s/raw-at bit/of v ] ]
 bit/less: func [set v] [ either bit/has set v [ - set s/raw-at bit/of v ] [ set ] ]

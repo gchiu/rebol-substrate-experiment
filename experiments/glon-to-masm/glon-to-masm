@@ -10,7 +10,7 @@ partial=0; case ${3-} in --partial) partial=1 ;; '') ;; *) usage ;; esac
 H=$(cd "$(dirname "$0")" && pwd); W=$(mktemp -d); trap 'rm -rf "$W"' EXIT          # Glon may read and write only in here
 cp "$1" "$W/in.glon"; echo "c/compile \"in.glon\" \"out.glon\" \"report.txt\" $partial" > "$W/job.glon"
 "$GLON" --io-root "$W" --allow-file-read --allow-file-write "$H/../s1-aot-glon/cells.glon" \
-    "$H/read.glon" "$H/function.glon" "$H/expression.glon" "$H/write.glon" "$H/compile.glon" "$W/job.glon" > "$W/said" || { cat "$W/said" >&2; exit 3; }
+    "$H/read.glon" "$H/function.glon" "$H/expression.glon" "$H/settle.glon" "$H/write.glon" "$H/compile.glon" "$W/job.glon" > "$W/said" || { cat "$W/said" >&2; exit 3; }
 cat "$W/report.txt"
 [ -f "$W/out.glon" ] || exit 1
 cp "$W/out.glon" "$2"

@@ -1,4 +1,4 @@
-;; expression.glon -- the Glon-to-masm compiler, part 3 of 5: the code of each expression, and going over all functions until nothing
+;; expression.glon -- the Glon-to-masm compiler, part 3 of 6: the code of each expression, and going over all functions until nothing
 ;; changes.  A word that takes i and e takes the form where something begins and the end of its block, and answers where it ends.
 ;;
 ;; A call of a Glon function takes some 90 of the return stack's 4,096 cells, so c/expression does all that has expressions in it
@@ -20,15 +20,15 @@ c/plainly: func [] [
 ]
 c/value: func [i e] [ i: c/expression i e  c/plainly  i ]
 c/literal: func [i e op] [ either f/block? i e [ i ] [ c/no-name "" op " needs a block written out" ] ]
-c/type: func [cell op kind k known] [
-    ;; the check that the value in SCRATCH_A or _B is an integer
-    either k [
-        say [ LIT ] o/add 4 cell say [ @ LIT 16 MOD LIT 0 EQ ZBRANCH ] ref c/op-error kind op
-        either known [ c/whole: bit/with c/whole - known 1 ] [ none ]
+c/check: func [op k known k2 known2] [
+    ;; are the last values integers?  k2 is -1 if there is but one
+    either either k [ 1 ] [ > k2 0 ] [
+        say [ LIT ] num c/op-number op
+        either < k2 0 [ say [ JSR {integer} ] ] [ say [ JSR {integers} ] ]
     ] [ none ]
+    either either k [ known ] [ 0 ] [ c/whole: bit/with c/whole - known 1 ] [ none ]
+    either either > k2 0 [ known2 ] [ 0 ] [ c/whole: bit/with c/whole - known2 1 ] [ none ]
 ]
-c/in-a: 25
-c/in-b: 26
 
 ;; ---- arithmetic ----
 c/number?: 0                      ;; 1: the second argument is the number c/second
@@ -37,66 +37,41 @@ c/k1: 0
 c/k2: 0
 c/plain-number?: func [i e] [ either < i e [ either s/raw-at f/kind i [ 0 ] [ = 0 s/raw-at f/big i ] ] [ 0 ] ]
 c/finish-two: func [op k known binds second tagged] [
-    ;; both arguments are said; c/number? is set
-    either c/number? [ say [ LIT SCRATCH_A ! ] c/pop 1  c/k: 0  c/known: 0 ] [ say [ LIT SCRATCH_B ! LIT SCRATCH_A ! ] c/pop 2 ]
+    ;; both arguments are on the stack, or the second is a number; c/number? is set
     either = binds c/binds [ none ] [ known: 0 ]                       ;; the second argument gave a variable another value
+    either c/number? [ c/pop 1  c/k: -1  c/known: 0 ] [ c/pop 2 ]
     c/k1: k
     c/k2: c/k
     c/second: second
-    either = op 9 [ none ] [ c/type c/in-a op 0 k known  c/type c/in-b op 1 c/k c/known ]
-    either < op 3 [ c/add op ] [ either = op 3 [ c/multiply ] [ either = op 4 [ c/divide ] [ c/compare op tagged ] ] ]
+    either = op 9 [ none ] [ c/check op k known c/k c/known ]
+    either < op 3 [ c/add op ] [ either = op 3 [ c/say-second say [ JSR {multiply} ] ] [ either = op 4 [ c/divide ] [ c/compare op tagged ] ] ]
     c/got 0
 ]
-c/small?: func [n limit] [ either < n limit [ > n - 0 limit ] [ 0 ] ]
+c/say-second: func [] [ either c/number? [ say [ INT ] num c/second ] [ none ] ]
 c/high: 576460752303423487
 c/low: - - 0 c/high 1
 c/add: func [op] [
-    over: c/error 64
     k: c/second
-    either either c/number? [ c/small? k 1099511627776 ] [ 0 ] [
+    either either c/number? [ either = op 2 [ > k c/low ] [ 1 ] ] [ 0 ] [
         either = op 2 [ k: - 0 k ] [ none ]
-        say [ LIT SCRATCH_A @ INT ]
-        either >= k 0 [ num - c/high k say [ LE ZBRANCH ] ] [ num - c/low k say [ GE ZBRANCH ] ]
-        ref over say [ LIT SCRATCH_A @ INT ] num k say [ ADD ]
-    ] [
-        say [ LIT SCRATCH_A @ LIT 16 DIV ]
-        either c/number? [ say [ LIT ] num k ] [ say [ LIT SCRATCH_B @ LIT 16 DIV ] ]
-        either = op 1 [ say [ ADD ] ] [ say [ SUB ] ]
-        say [ DUP LIT ] num c/high say [ LE ZBRANCH ] ref over say [ DUP LIT ] num c/low say [ GE ZBRANCH ] ref over say [ LIT 16 MUL ]
-    ]
-]
-c/multiply: func [] [
-    slow: c/label
-    end: c/label
-    either c/number? [ say [ INT ] num c/second say [ LIT SCRATCH_B ! ] ] [ none ]
-    say [ LIT SCRATCH_A @ INT 536870912 DIV LIT 0 EQ ZBRANCH ] ref slow
-    either either c/number? [ c/small? c/second 536870912 ] [ 0 ] [ none ] [ say [ LIT SCRATCH_B @ INT 536870912 DIV LIT 0 EQ ZBRANCH ] ref slow ]
-    say [ LIT SCRATCH_A @ LIT SCRATCH_B @ LIT 16 DIV MUL BRANCH ] ref end def slow say [ CALL {multiply} ] def end
+        say [ DUP INT ]
+        either >= k 0 [ num - c/high k say [ LE ] ] [ num - c/low k say [ GE ] ]
+        say [ ZBRANCH {over} INT ] num k say [ ADD ]
+    ] [ c/say-second  either = op 1 [ say [ JSR {add} ] ] [ say [ JSR {subtract} ] ] ]
 ]
 c/divide: func [] [
-    k: c/second
-    either c/number? [
-        either either = k 0 [ 1 ] [ = k -1 ] [ say [ INT ] num k say [ LIT SCRATCH_B ! CALL {divide} ] ] [
-            say [ LIT SCRATCH_A @ LIT 16 DIV LIT ] num k say [ DIV LIT 16 MUL ] ]
-    ] [
-        slow: c/label
-        end: c/label
-        say [ LIT SCRATCH_B @ LIT 16 DIV LIT 1 ADD LIT 2 DIV ZBRANCH ] ref slow
-        say [ LIT SCRATCH_A @ LIT 16 DIV LIT SCRATCH_B @ LIT 16 DIV DIV LIT 16 MUL BRANCH ] ref end def slow say [ CALL {divide} ] def end
-    ]
+    c/say-second
+    either either c/number? [ either = c/second 0 [ 0 ] [ either = c/second -1 [ 0 ] [ 1 ] ] ] [ 0 ] [ say [ DIV LIT 16 MUL ] ] [ say [ JSR {divide} ] ]
 ]
 c/compare: func [op tagged] [
-    either either = op 9 [ either c/number? [ 0 ] [ either c/k1 [ c/k2 ] [ 0 ] ] ] [ 0 ] [ say [ CALL {equal} ] ] [
-        say [ LIT SCRATCH_A @ ]
-        either c/number? [ say [ INT ] num c/second ] [ say [ LIT SCRATCH_B @ ] ]
-        o/add 4 either = op 9 [ 15 ] [ + op 12 ]
-    ]
+    c/say-second
+    either either = op 9 [ either c/number? [ 0 ] [ either c/k1 [ c/k2 ] [ 0 ] ] ] [ 0 ] [ say [ JSR {equal} ] ] [ o/add 4 either = op 9 [ 15 ] [ + op 12 ] ]
     either tagged [ say [ LIT 16 MUL ] ] [ none ]
 ]
 c/print: func [] [
-    say [ LIT SCRATCH_A ! ] c/pop 1
-    c/type c/in-a 10 0 c/k c/known
-    say [ LIT SCRATCH_A @ LIT 16 DIV PRINT LIT -1 ]
+    c/pop 1
+    c/check 10 c/k c/known -1 0
+    say [ LIT 16 DIV PRINT LIT -1 ]
     c/got 2
 ]
 
@@ -200,17 +175,18 @@ c/skip: func [i e] [
 c/hide: func [] [
     c/hidden: + c/hidden 1
     either > c/hidden c/most-hidden [ c/most-hidden: c/hidden ] [ none ]
-    - + s/raw-at u/places c/f c/hidden 1
+    n: - + s/raw-at u/places c/f c/hidden 1
+    either < n c/back [ n ] [ c/never "too many loops in loops" ]
 ]
 c/repeat: func [name i e] [
     i: c/value i e
     body: c/literal i e name
-    say [ LIT SCRATCH_A ! ] c/pop 1
-    c/type c/in-a 14 0 c/k c/known
+    c/pop 1
+    c/check 14 c/k c/known -1 0
     n: c/hide
     top: c/label
     out: c/label
-    say [ LIT SCRATCH_A @ ] at n say [ ! ]
+    at n say [ ! ]
     c/may body
     c/in-block body :c/not-whole
     sure: c/sure
@@ -242,12 +218,11 @@ c/bounds: func [i e] [
     i: c/value i e
     k2: c/k
     either f/block? i e [ none ] [ c/never "loop/range needs a block written out" ]
-    say [ LIT SCRATCH_B ! LIT SCRATCH_A ! ] c/pop 2
-    c/type c/in-a 15 0 k 0
-    c/type c/in-b 15 1 k2 0
+    c/pop 2
+    c/check 15 k 0 k2 0
     i
 ]
-c/range-start: func [n m] [ say [ LIT SCRATCH_A @ ] at n say [ ! LIT SCRATCH_B @ ] at m say [ ! ] ]
+c/range-start: func [n m] [ at m say [ ! ] at n say [ ! ] ]
 c/range-step: func [top n m out] [ def top at n say [ @ ] at m say [ @ LT ZBRANCH ] ref out at n say [ @ ] ]
 c/range-give: func [w global] [
     either global [ b/set u/plain w u/pass  say [ LIT ] o/add 6 w say [ ! ] ] [
@@ -301,18 +276,29 @@ c/call-begins: func [name] [
     b/set k/from k/count c/f
     b/set k/to k/count g
     b/set k/inside k/count c/returning
+    b/set k/outer k/count c/under
+    b/set k/late k/count 0
+    b/set k/wanted k/count 0
+    o/add 12 k/count
+    c/under: k/count
     k/count: + k/count 1
     either s/raw-at u/touch g [ c/touch ] [ none ]
     g
 ]
-c/call: func [g] [ say [ CALL ] ref + 22001 g  c/pop s/raw-at u/arity g  c/got s/raw-at u/result g ]
+c/call: func [g call binds] [
+    c/under: s/raw-at k/outer call
+    ;; an argument gives a variable a value: what is wanted after the call is kept after the arguments, and they are said again
+    either = binds c/binds [ none ] [ b/set k/late call 1  o/add 14 call ]
+    say [ JSR ] ref + 22001 g o/add 13 call
+    c/pop s/raw-at u/arity g  c/got s/raw-at u/result g
+]
 c/return-begins: func [] [ b/set u/returns c/f 1  c/returning: + c/returning 1  c/touch  say [ LIT ] o/add 7 c/f say [ LIT 24619 ! ]  c/touched: 0 ]
 c/return: func [] [
     c/returning: - c/returning 1
     c/raise-to u/result c/f c/k
     either c/touched [ say [ LIT 24619 @ LIT ] o/add 7 c/f say [ EQ ZBRANCH {astray} ] ] [ none ]
     c/touched: 1
-    either > c/d 1 [ say [ LIT SCRATCH_A ! LIT REG_SP @ LIT ] num - c/d 1 say [ ADD LIT REG_SP ! LIT SCRATCH_A @ ] ] [ none ]
+    o/add 15 + * 1024 + c/under 1 - c/d 1
     say [ BRANCH ] ref c/finish
     c/k: 0
 ]
@@ -390,6 +376,8 @@ c/expression: func [i e] [
         c/finish-two s/raw-at n/word name k known binds s/raw-at f/value j - 1 truth
     ] [ either = how 7 [ i: c/control s/raw-at n/word name name i e ] [ either = how 4 [
         k: c/call-begins name
+        number: c/under
+        binds: c/binds
         j: 0
         loop/while [ < j s/raw-at u/arity k ] [
             i: c/expression i e
@@ -397,7 +385,7 @@ c/expression: func [i e] [
             c/raise-to v/kind + * 20 k j c/k
             j: + j 1
         ]
-        c/call k
+        c/call k number binds
     ] [ either how [
         either = how 3 [ c/return-begins ] [ none ]
         either = how 2 [ name: s/raw-at f/value i  i: + i 1 ] [ none ]
@@ -406,7 +394,7 @@ c/expression: func [i e] [
     ] [ none ] ] ] ]
     either truth [
         c/plainly
-        either c/k [ say [ LIT SCRATCH_A ! LIT SCRATCH_A @ LIT 0 NE LIT SCRATCH_A @ NONE NE MUL ] ] [ none ]
+        either c/k [ say [ LIT 2 DIV ] ] [ none ]
     ] [ none ]
     i
 ]
@@ -428,7 +416,7 @@ c/turn: func [array from middle n] [
 c/function: func [f] [
     c/f: f
     c/serial: + c/serial 1
-    c/vars: 0  c/d: 0  c/deepest: 1  c/hidden: 0  c/most-hidden: 0  c/binds: 0  c/touched: 0  c/whole: 0  c/returning: 0
+    c/vars: 0  c/d: 0  c/deepest: 1  c/hidden: 0  c/most-hidden: 0  c/binds: 0  c/touched: 0  c/whole: 0  c/returning: 0  c/under: -1
     c/parameters
     b: s/raw-at u/body f
     c/find-locals + b 1 s/raw-at f/next b
@@ -442,18 +430,15 @@ c/function: func [f] [
     middle: o/n
     c/enter n
     c/ahead from middle
-    def c/finish
-    n: + c/vars c/most-hidden
-    either n [ say [ LIT REG_RP @ LIT ] num n say [ ADD LIT REG_RP ! ] ] [ none ]
-    say [ EXIT ]
-    b/set u/size f n
+    def c/finish at c/back say [ @ GO ]
+    b/set u/from f from
+    b/set u/to f o/n
+    b/set u/size f + 1 + c/vars c/most-hidden
     b/set u/vars f c/vars
     b/set u/deepest f c/deepest
 ]
 c/enter: func [params] [
-    n: + c/vars c/most-hidden
-    def + 22001 c/f say [ LIT SCRATCH_F @ LIT REG_RP @ LE ZBRANCH {deep} ]
-    either n [ say [ LIT REG_RP @ LIT ] num n say [ SUB LIT REG_RP ! ] ] [ none ]
+    def + 22001 c/f at c/back say [ ! ] o/add 16 0
     j: params
     loop/while [ > j 0 ] [ j: - j 1  at j say [ ! ] ]
     loop/while [ < j c/vars ] [
