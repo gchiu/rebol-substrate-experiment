@@ -1,0 +1,119 @@
+;; text.glon -- the state of translate.glon, and the text of what a block does.
+;; A source may have at most 511 forms, so the translator is in four files, loaded in this order:
+;; text.glon, blocks.glon, write.glon, translate.glon.
+
+aot/top: 20480            ;; no code image ends above this
+aot/room: 131072          ;; cells of all images
+aot/most: 8192            ;; blocks; translate.py takes 65,535
+
+;; ---- all images, one after the other ----
+aot/pool: b/make aot/room
+b/length! aot/pool 0
+aot/flags: b/make aot/room        ;; for each cell: +1 an instruction starts here, +2 a leader
+aot/names: none
+aot/count: 0                      ;; images
+aot/image-at: b/make 4096         ;; where an image's cell 0 would be, in the pool
+aot/image-end: b/make 4096
+aot/base: 0
+
+;; ---- blocks, from 1 ----
+aot/blocks: 0
+aot/b-start: b/make aot/most      ;; address
+aot/b-image: b/make aot/most      ;; the image it was made from
+aot/b-end: b/make aot/most        ;; address
+aot/b-why: b/make aot/most        ;; 0 its last instruction ends it, 1 a leader follows, 2 no more code
+aot/b-down: b/make aot/most
+aot/b-up: b/make aot/most
+aot/b-images: b/make aot/most     ;; a bit for each image that has it
+aot/b-next: b/make aot/most       ;; the next with the same address, or 0
+aot/first: b/make aot/top         ;; address -> its first block
+aot/there: b/make aot/top         ;; address -> how many
+
+;; ---- the block being gone through ----
+;; A held value is a number: 4n the constant n, 4i+1 the constant in cell i of the pool, 4i+2 the name ti.
+aot/held: b/make 20480
+aot/hold: 0
+aot/down: 0
+aot/up: 0
+aot/last: 0                       ;; the last name given
+aot/at: 0                         ;; the image's cell 0 in the pool
+aot/end: 0
+aot/say: 0                        ;; 1: write the text
+
+;; ---- text ----
+aot/line: b/make 131072           ;; what is written to the file, or hashed, next
+b/length! aot/line 0
+nl: mk-string reduce [ 10 32 32 ]
+t-m: "M[sp + "      t-m=: "] = "       t-semi: ";"          t-cell: "cell t"      t-=m: " = M[sp + "
+t-end: "];"           t-sp+: "sp += "    t-plain: "if (ODD(!PLAIN("                 t-))): "))) "
+t-=mem: " = M["     t-=sp: " = sp + "  t-any: " GO_ANY("     t-);: ");"           t-over: "HAND_OVER("
+t-c: ", "           t-sp=: "sp = "     t-mem: "M["           t-free: "if (ODD(!FREE("
+t-hit: " || (ucell)("                  t--sp: " - (sp + "    t-))<: ")) < "       t-)): ")) "
+t-if: "if ("        t-==0: " == 0)"    t-neg: " = W_SUB(0, " t-div: "if (ODD((ucell)"
+t-div2: " + 1 <= 1)) "                 t-=: " = "            t-go: "GO("           t-any0: "GO_ANY("
+t-ip: "ip = "       t-sync: "; SYNC(ip, sp); return;"        t-wide: "((cell)"    t-ll: "LL)"
+t-min: "INTPTR_MIN" t-add: "W_ADD("    t-sub: "W_SUB("       t-mul: "W_MUL("
+t-ops: reduce [ " / " " % " "" " == " " != " " < " " > " " <= " " >= " ]
+
+;; one step adds to the line without looking; what a step can add must stay below this
+aot/full: 130000
+aot/check-line: func [] [ either > s/raw-length aot/line aot/full [ raise create-sin 'aot 'line-too-long aot/block ] [ none ] ]
+put/int: func [n] [ put/numbers aot/line n 1 2 ]
+
+;; a cell of the pool as a C constant; the smallest cell is not a C literal
+put/cell: func [i] [
+    either > b/clip aot/pool i -2147483648 [ put/numbers aot/pool i 1 1 ] [
+        either b/same? aot/pool i aot/lowest 1 [ put/text t-min ] [
+            put/text t-wide put/numbers aot/pool i 1 3 put/text t-ll
+        ]
+    ]
+]
+put/held: func [x] [
+    k: - x * 4 / x 4
+    either = k 2 [ put/byte 116 put/int / x 4 ] [
+        either = k 1 [ put/cell / x 4 ] [ put/byte 40 put/int / x 4 put/byte 41 ]
+    ]
+]
+
+;; what a held value is, for asking if it is a certain small number; a name is none of them
+held/is: func [x] [
+    k: - x * 4 / x 4
+    either = k 0 [ / x 4 ] [ either = k 1 [ b/clip aot/pool / x 4 ] [ -7 ] ]
+]
+held/name?: func [x] [ = 2 - x * 4 / x 4 ]
+
+aot/new: func [] [ aot/last: + aot/last 1  + 2 * 4 aot/last ]
+aot/off: func [] [ - aot/down aot/hold ]
+
+aot/push: func [x] [
+    b/set aot/held aot/hold x
+    aot/hold: + aot/hold 1
+    o: - aot/down aot/hold
+    either > - 0 o aot/up [ aot/up: - 0 o ] [ none ]
+    either aot/say [ put/text nl put/text t-m put/int o put/text t-m= put/held x put/byte 59 ] [ none ]
+]
+aot/pop: func [] [
+    either aot/hold [
+        aot/hold: - aot/hold 1
+        s/raw-at aot/held aot/hold
+    ] [
+        t: aot/new
+        either aot/say [ aot/say-cell t put/text t-=m put/int aot/down put/text t-end ] [ none ]
+        aot/down: + aot/down 1
+        t
+    ]
+]
+aot/say-cell: func [t] [ put/text nl put/text t-cell put/int / t 4 ]
+
+;; a jump to a constant: linked if there is exactly one block at that address
+aot/jump: func [x] [
+    a: held/is x
+    put/text nl
+    either either < a 256 [ 0 ] [ either < a aot/top [ = 1 s/raw-at aot/there a ] [ 0 ] ] [
+        put/text t-go put/int s/raw-at aot/first a put/text t-c put/int a put/text t-);
+    ] [ put/text t-any0 put/held x put/text t-); ]
+]
+aot/say-sp: func [] [ put/text nl put/text t-sp+ put/int aot/off put/byte 59 ]
+aot/go: func [x] [ either aot/say [ aot/say-sp aot/jump x ] [ none ] ]
+aot/hand-over: func [a off] [ put/text t-over put/int a put/text t-c put/int off put/text t-); ]
+none

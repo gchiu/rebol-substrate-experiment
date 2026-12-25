@@ -1,0 +1,194 @@
+;; write.glon -- the hash that names a translation, and the file.
+
+;; ---- the hash ----
+aot/k: b/make 64
+aot/h: b/make 8
+aot/fill: func [array numbers] [
+    i: 0
+    loop/while [ < i block-len numbers ] [ b/set array i block-at numbers i  i: + i 1 ]
+]
+aot/fill aot/k [
+    1116352408 1899447441 3049323471 3921009573 961987163 1508970993 2453635748 2870763221
+    3624381080 310598401 607225278 1426881987 1925078388 2162078206 2614888103 3248222580
+    3835390401 4022224774 264347078 604807628 770255983 1249150122 1555081692 1996064986
+    2554220882 2821834349 2952996808 3210313671 3336571891 3584528711 113926993 338241895
+    666307205 773529912 1294757372 1396182291 1695183700 1986661051 2177026350 2456956037
+    2730485921 2820302411 3259730800 3345764771 3516065817 3600352804 4094571909 275423344
+    430227734 506948616 659060556 883997877 958139571 1322822218 1537002063 1747873779
+    1955562222 2024104815 2227730452 2361852424 2428436474 2756734187 3204031479 3329325298 ]
+aot/fill aot/h [
+    1779033703 3144134277 1013904242 2773480762 1359893119 2600822924 528734635 1541459225 ]
+;; the tables stay while they are held here
+aot/s: b/make 65536
+aot/u: b/make 65536
+aot/hash-line: func [] [ sha/add aot/line  b/length! aot/line 0 ]
+aot/id: none
+aot/hash-end: func [] [
+    n: sha/count
+    put/byte 128
+    loop/while [ - 56 - + n s/raw-length aot/line * 64 / + n s/raw-length aot/line 64 ] [ put/byte 0 ]
+    put/text io/u32 / * n 8 4294967296
+    put/text io/u32 - * n 8 * 4294967296 / * n 8 4294967296
+    aot/hash-line
+    aot/hex sha/state 0
+    aot/hex sha/state 1
+    aot/id: s/slice aot/line 0 16
+    b/length! aot/line 0
+]
+aot/hex: func [n] [
+    d: 268435456
+    loop/while [ d ] [
+        q: - / n d * 16 / n * 16 d
+        put/byte + q either > q 9 [ 87 ] [ 48 ]
+        d: / d 16
+    ]
+]
+aot/hash-images: func [] [
+    image: 0
+    loop/while [ < image aot/count ] [
+        aot/choose image
+        put/byte 0 put/text aot/name image put/byte 32 put/int aot/end
+        i: 256
+        loop/while [ < i aot/end ] [
+            n: either < - aot/end i 2048 [ - aot/end i ] [ 2048 ]
+            put/numbers aot/pool + aot/at i n 0
+            aot/hash-line
+            i: + i n
+        ]
+        image: + image 1
+    ]
+]
+aot/name: func [image] [ either aot/base [ block-at aot/names image ] [ "program" ] ]
+
+;; ---- writing: step after step adds to aot/line; when there is enough, it goes to the file ----
+aot/out: 0
+aot/step: 0                       ;; 0 the head, 1 the table of blocks, 2 their cells, 3 their text, 4 done
+aot/block: 1
+aot/cell: 0
+aot/column: 0
+aot/was: 0
+aot/sent: 0
+line: func [s] [ put/text s put/byte 10 ]
+quoted: func [s] [ put/byte 34 put/text s put/byte 34 ]
+define: func [name n last] [ put/text name put/text t-= put/int n put/text last ]
+
+aot/head: func [] [
+    top: 0
+    i: 0
+    loop/while [ < i aot/count ] [
+        top: either > s/raw-at aot/image-end i top [ s/raw-at aot/image-end i ] [ top ]
+        i: + i 1
+    ]
+    aot/highest: top
+    line "/* made by translate.py; do not edit */"
+    line "#ifdef S1_AOT_TABLES"
+    put/text "#define S1_AOT_ID " quoted aot/id put/byte 10
+    put/text "enum { "
+    define "CODE_END" top t-c define "EVALUATOR_END" aot/base t-c define "BLOCKS" aot/blocks t-c
+    define "IMAGES" either aot/base [ aot/count ] [ 0 ] " };"
+    put/byte 10
+    either aot/any-wide? [
+        put/text "_Static_assert(sizeof(cell) == 8, " quoted "these numbers need cells of 64 bits" line t-);
+    ] [ none ]
+    put/text "static const struct { const char *name; int end; } image[] = { "
+    i: 0
+    loop/while [ either < i 32 [ < i aot/count ] [ 0 ] ] [
+        either i [ put/text t-c ] [ none ]
+        put/byte 123 quoted aot/name i put/text t-c put/int s/raw-at aot/image-end i put/byte 125
+        i: + i 1
+    ]
+    line " };"
+    line "static const struct s1_block block[BLOCKS + 1] = { {0, 0, 0, 0},"
+]
+aot/highest: 0
+aot/cells-at: func [b] [ + s/raw-at aot/b-start b s/raw-at aot/image-at s/raw-at aot/b-image b ]
+aot/cells-of: func [b] [ - s/raw-at aot/b-end b s/raw-at aot/b-start b ]
+aot/any-wide?: func [] [
+    b: 1
+    w: 0
+    loop/while [ either w [ 0 ] [ <= b aot/blocks ] ] [ w: b/wide? aot/pool aot/cells-at b aot/cells-of b  b: + b 1 ]
+    w
+]
+aot/hex-short: func [n] [
+    d: 1
+    loop/while [ >= / n d 16 ] [ d: * d 16 ]
+    loop/while [ d ] [
+        q: - / n d * 16 / n * 16 d
+        put/byte + q either > q 9 [ 87 ] [ 48 ]
+        d: / d 16
+    ]
+]
+aot/row: func [b] [
+    put/text "  {" put/int s/raw-at aot/b-start b put/text t-c put/int aot/cells-of b put/text t-c
+    put/int aot/was put/text ", 0x" aot/hex-short s/raw-at aot/b-images b line "},"
+    aot/was: + aot/was aot/cells-of b
+]
+aot/was-of: func [b] [
+    i: aot/cells-at b
+    stop: + i aot/cells-of b
+    column: aot/column
+    loop/while [ < i stop ] [
+        aot/check-line
+        put/text either column [ t-c ] [ "  " ]
+        put/cell i
+        column: + column 1
+        either = column 16 [ put/text "," put/byte 10  column: 0 ] [ none ]
+        i: + i 1
+    ]
+    aot/column: column
+]
+aot/text-of: func [b] [
+    aot/choose s/raw-at aot/b-image b
+    start: s/raw-at aot/b-start b
+    put/text "case " put/int b put/text ": BEGIN(" put/int b put/text t-c put/int start put/text t-c
+    put/int s/raw-at aot/b-up b put/text t-c put/int s/raw-at aot/b-down b put/text ") {"
+    aot/through start
+    line " }"
+]
+aot/next-step: func [] [
+    aot/step: + aot/step 1
+    aot/block: 1
+]
+aot/more: func [] [
+    either = aot/step 0 [ aot/head aot/next-step ] [
+        either > aot/block aot/blocks [
+            either = aot/step 1 [ line "};" line "static const cell was[] = {" ] [
+                either = aot/step 2 [ either aot/column [ put/text "," put/byte 10 ] [ none ] line "};" line "#else"  aot/say: 1 ] [
+                    line "#endif"
+                ]
+            ]
+            aot/next-step
+        ] [
+            either = aot/step 1 [ aot/row aot/block ] [ either = aot/step 2 [ aot/was-of aot/block ] [ aot/text-of aot/block ] ]
+            aot/block: + aot/block 1
+        ]
+    ]
+]
+;; the host takes at most 4,096 bytes at a time, and may write fewer
+aot/fail: func [e] [ raise e ]
+aot/write: func [] [
+    n: - s/raw-length aot/line aot/sent
+    either n [
+        io/write aot/out s/slice aot/line aot/sent either > n 4096 [ 4096 ] [ n ]
+            func [n] [ aot/sent: + aot/sent n  aot/write ]
+            :aot/fail
+    ] [
+        b/length! aot/line 0
+        aot/sent: 0
+        either < aot/step 4 [
+            loop/while [ either < aot/step 4 [ < s/raw-length aot/line 65536 ] [ 0 ] ] [ aot/more ]
+            aot/write
+        ] [ io/close aot/out func [x] [ aot/report ] :aot/fail ]
+    ]
+]
+aot/report: func [] [
+    put/text aot/id put/text ": " put/int - aot/highest 256 put/text " cells of code, " put/int aot/blocks put/text " blocks, "
+    either aot/base [
+        put/text aot/name 0
+        i: 1
+        loop/while [ < i aot/count ] [ put/text t-c put/text aot/name i  i: + i 1 ]
+    ] [ put/int aot/count put/text " programs" ]
+    s/print aot/line
+    b/length! aot/line 0
+]
+none

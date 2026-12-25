@@ -1,0 +1,21 @@
+translated   by                    seconds  /Python        MB
+fib          translate.py            0.060               19.0
+             frozen S1               6.800    113.7      10.8
+             fast interpreter        4.399     73.6      10.8
+             native evaluator        0.827     13.8      11.2
+             native, all             0.573      9.6      11.4
+json         translate.py            0.066               19.2
+             frozen S1               8.184    124.1      10.7
+             fast interpreter        5.416     82.1      10.8
+             native evaluator        0.930     14.1      11.2
+             native, all             0.694     10.5      11.4
+glon         translate.py            0.089               20.5
+             frozen S1               9.170    103.4      10.8
+             fast interpreter        5.770     65.1      10.8
+             native evaluator        0.986     11.1      11.1
+             native, all             0.697      7.9      11.4
+translator   translate.py            0.070               20.2
+             frozen S1               9.077    129.3      10.8
+             fast interpreter        6.008     85.6      10.7
+             native evaluator        1.021     14.5      11.3
+             native, all             0.766     10.9      11.4

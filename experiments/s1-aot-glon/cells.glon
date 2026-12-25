@@ -1,0 +1,419 @@
+;; cells.glon -- arrays of whole cells, decimal text and SHA-256's inner part, for translate.glon.
+;;
+;; A Glon integer has 60 bits and S1's cells have 64, so the cells of a code image never
+;; become Glon values: they stay in an array, and Glon names them by their index.
+;;
+;; An array is a STRING! whose `bytes` are whole cells.  The collector does not look inside
+;; strings and never moves one.  s/raw-at reads an array when the cell is a small number.
+;;
+;; UNCHECKED, like the s/raw- words of strings-ext.glon: translate.glon checks before it calls.
+;;
+;; State between calls is in the first cells of the visual buffer G1_VIS (r0_s1.h), at the same address in
+;; every profile, and used by nothing else in a command line program:
+;;   29460 array written to   29461 S table   29462 U table   29463..29465 entries of the parts of SHA
+;;   29466..29479 sums and bytes taken   29480..29499 numbers   29500..29563 W   29564..29579 H, a..h
+[
+;; b/make ( n -> array ): n cells, all 0; its length is n
+b/make: masm 1 [
+    LIT 16 DIV LIT SCRATCH_F !
+    LIT SCRATCH_F @ LIT 16 ADD LIT 16 DIV LIT 16 MUL LIT GC_KIND_STRING CALL alloc LIT SCRATCH_C !
+    LIT SCRATCH_F @ LIT SCRATCH_C @ !
+  mk-loop:
+    LIT SCRATCH_F @ ZBRANCH mk-done
+    LIT 0 LIT SCRATCH_C @ LIT SCRATCH_F @ ADD !
+    LIT SCRATCH_F @ LIT 1 SUB LIT SCRATCH_F !
+    BRANCH mk-loop
+  mk-done:
+    LIT SCRATCH_C @ LIT T_STRING ADD ARITY 1 EXIT
+]
+
+;; b/set ( array i n -> ), b/length! ( array n -> )
+b/set: masm 3 [
+    LIT 16 DIV LIT SCRATCH_A !
+    LIT 16 DIV ADD LIT T_STRING SUB LIT 1 ADD LIT SCRATCH_B !
+    LIT SCRATCH_A @ LIT SCRATCH_B @ ! ARITY 0 EXIT
+]
+b/length!: masm 2 [
+    LIT 16 DIV LIT SCRATCH_A !
+    LIT T_STRING SUB LIT SCRATCH_B !
+    LIT SCRATCH_A @ LIT SCRATCH_B @ ! ARITY 0 EXIT
+]
+
+;; b/find ( array i end n -> j ): the first j of [i, end) that holds n, or end
+b/find: masm 4 [
+    LIT 16 DIV LIT SCRATCH_C !
+    LIT 16 DIV LIT SCRATCH_B !
+    LIT 16 DIV LIT SCRATCH_A !
+    LIT T_STRING SUB LIT 1 ADD LIT SCRATCH_F !
+  bf-loop:
+    LIT SCRATCH_A @ LIT SCRATCH_B @ LT ZBRANCH bf-done
+    LIT SCRATCH_F @ LIT SCRATCH_A @ ADD @ LIT SCRATCH_C @ NE ZBRANCH bf-done
+    LIT SCRATCH_A @ LIT 1 ADD LIT SCRATCH_A !
+    BRANCH bf-loop
+  bf-done:
+    LIT SCRATCH_A @ LIT 16 MUL ARITY 1 EXIT
+]
+
+;; b/copy ( array i from j n -> ): n cells of `from` from j on, to i and on
+b/copy: masm 5 [
+    LIT 16 DIV LIT SCRATCH_F !
+    LIT 16 DIV ADD LIT T_STRING SUB LIT SCRATCH_A !
+    LIT 16 DIV ADD LIT T_STRING SUB LIT SCRATCH_B !
+  by-loop:
+    LIT SCRATCH_F @ ZBRANCH by-done
+    LIT SCRATCH_A @ LIT SCRATCH_F @ ADD @ LIT SCRATCH_B @ LIT SCRATCH_F @ ADD !
+    LIT SCRATCH_F @ LIT 1 SUB LIT SCRATCH_F !
+    BRANCH by-loop
+  by-done:
+    ARITY 0 EXIT
+]
+
+;; b/clip ( array i -> n ): the cell as a Glon integer; one beyond 2^40 either way gives 2^40 that way
+b/clip: masm 2 [
+    LIT 16 DIV ADD LIT T_STRING SUB LIT 1 ADD @
+    DUP LIT 1099511627776 LT ZBRANCH bc-high
+    DUP LIT -1099511627776 GT ZBRANCH bc-low
+    LIT 16 MUL ARITY 1 EXIT
+  bc-high:
+    DROP INT 1099511627776 ARITY 1 EXIT
+  bc-low:
+    DROP INT -1099511627776 ARITY 1 EXIT
+]
+
+;; b/same? ( array i j n -> 1|0 ): the n cells from i are the n cells from j
+b/same?: masm 4 [
+    LIT 16 DIV LIT SCRATCH_F !
+    LIT 16 DIV LIT SCRATCH_B !
+    LIT 16 DIV LIT SCRATCH_A !
+    LIT T_STRING SUB DUP LIT SCRATCH_A @ ADD LIT SCRATCH_A !
+    LIT SCRATCH_B @ ADD LIT SCRATCH_B !
+  bs-loop:
+    LIT SCRATCH_F @ ZBRANCH bs-yes
+    LIT SCRATCH_A @ LIT SCRATCH_F @ ADD @ LIT SCRATCH_B @ LIT SCRATCH_F @ ADD @ EQ ZBRANCH bs-no
+    LIT SCRATCH_F @ LIT 1 SUB LIT SCRATCH_F !
+    BRANCH bs-loop
+  bs-yes:
+    INT 1 ARITY 1 EXIT
+  bs-no:
+    INT 0 ARITY 1 EXIT
+]
+
+;; b/wide? ( array i n -> 1|0 ): one of the n cells from i does not fit 32 bits
+b/wide?: masm 3 [
+    LIT 16 DIV LIT SCRATCH_F !
+    LIT 16 DIV ADD LIT T_STRING SUB LIT SCRATCH_A !
+  bw-loop:
+    LIT SCRATCH_F @ ZBRANCH bw-no
+    LIT SCRATCH_A @ LIT SCRATCH_F @ ADD @ LIT SCRATCH_B !
+    LIT SCRATCH_B @ LIT -2147483648 GE LIT SCRATCH_B @ LIT 2147483648 LT MUL ZBRANCH bw-yes
+    LIT SCRATCH_F @ LIT 1 SUB LIT SCRATCH_F !
+    BRANCH bw-loop
+  bw-yes:
+    INT 1 ARITY 1 EXIT
+  bw-no:
+    INT 0 ARITY 1 EXIT
+]
+
+;; ---- text: everything is added at the end of one array, chosen by put/to ----
+put/to: masm 1 [ LIT T_STRING SUB LIT 29460 ! ARITY 0 EXIT ]
+
+put/byte: masm 1 [
+    LIT 16 DIV
+    LIT 29460 @ @ LIT 1 ADD LIT 29460 @ !
+    LIT 29460 @ DUP @ ADD ! ARITY 0 EXIT
+]
+
+put/text: masm 1 [
+    LIT T_STRING SUB LIT SCRATCH_A !
+    LIT SCRATCH_A @ @ LIT SCRATCH_F !
+    LIT 29460 @ DUP @ ADD LIT 1 ADD LIT SCRATCH_B !
+    LIT 29460 @ @ LIT SCRATCH_F @ ADD LIT 29460 @ !
+  pt-loop:
+    LIT SCRATCH_F @ ZBRANCH pt-done
+    LIT SCRATCH_A @ LIT 1 ADD LIT SCRATCH_A !
+    LIT SCRATCH_A @ @ LIT SCRATCH_B @ !
+    LIT SCRATCH_B @ LIT 1 ADD LIT SCRATCH_B !
+    LIT SCRATCH_F @ LIT 1 SUB LIT SCRATCH_F !
+    BRANCH pt-loop
+  pt-done:
+    ARITY 0 EXIT
+]
+
+;; put/lines ( string -> ): as put/text, but CR LF becomes LF, also across two calls
+put/lines: masm 1 [
+    LIT T_STRING SUB LIT SCRATCH_A !
+    LIT SCRATCH_A @ @ LIT SCRATCH_F !
+    LIT 29460 @ DUP @ ADD LIT SCRATCH_B !
+  pl-loop:
+    LIT SCRATCH_F @ ZBRANCH pl-done
+    LIT SCRATCH_A @ LIT 1 ADD LIT SCRATCH_A !
+    LIT SCRATCH_A @ @ LIT 10 EQ
+    LIT SCRATCH_B @ LIT 29460 @ GT MUL
+    LIT SCRATCH_B @ @ LIT 13 EQ MUL ZBRANCH pl-put
+    LIT SCRATCH_B @ LIT 1 SUB LIT SCRATCH_B !
+  pl-put:
+    LIT SCRATCH_B @ LIT 1 ADD LIT SCRATCH_B !
+    LIT SCRATCH_A @ @ LIT SCRATCH_B @ !
+    LIT SCRATCH_F @ LIT 1 SUB LIT SCRATCH_F !
+    BRANCH pl-loop
+  pl-done:
+    LIT SCRATCH_B @ LIT 29460 @ SUB LIT 29460 @ ! ARITY 0 EXIT
+]
+
+;; put/numbers ( array i n how -> ): n cells from i in decimal.  how 0: each with a space before it;
+;; 1: each in parentheses; 3: just the digits.  how 2: the integer i itself, once.
+put/numbers: masm 4 [
+    LIT 29480 !
+    LIT 16 DIV LIT 29481 !
+    LIT 16 DIV LIT 29482 !
+    LIT T_STRING SUB LIT 1 ADD LIT 29482 @ ADD LIT 29483 !
+    LIT 29460 @ DUP @ ADD LIT 1 ADD LIT SCRATCH_B !
+    LIT 29480 @ LIT 32 EQ ZBRANCH pn-loop
+    LIT 29482 LIT 29483 !
+  pn-loop:
+    LIT 29481 @ ZBRANCH pn-done
+    LIT 29480 @ LIT 32 LT ZBRANCH pn-value
+    LIT 32 LIT 29480 @ LIT 2 DIV ADD LIT SCRATCH_B @ !
+    LIT SCRATCH_B @ LIT 1 ADD LIT SCRATCH_B !
+  pn-value:
+    LIT 29483 @ @ LIT SCRATCH_F !
+    LIT SCRATCH_F @ LIT 0 LT ZBRANCH pn-plus
+    LIT 45 LIT SCRATCH_B @ !
+    LIT SCRATCH_B @ LIT 1 ADD LIT SCRATCH_B !
+    BRANCH pn-digits
+  pn-plus:
+    LIT 0 LIT SCRATCH_F @ SUB LIT SCRATCH_F !
+  pn-digits:
+    LIT 0 LIT SCRATCH_C !
+  pn-take:
+    LIT 48 LIT SCRATCH_F @ LIT 10 MOD SUB
+    LIT SCRATCH_C @ LIT 1 ADD LIT SCRATCH_C !
+    LIT SCRATCH_F @ LIT 10 DIV DUP LIT SCRATCH_F !
+    LIT 0 EQ ZBRANCH pn-take
+  pn-give:
+    LIT SCRATCH_C @ ZBRANCH pn-close
+    LIT SCRATCH_B @ !
+    LIT SCRATCH_B @ LIT 1 ADD LIT SCRATCH_B !
+    LIT SCRATCH_C @ LIT 1 SUB LIT SCRATCH_C !
+    BRANCH pn-give
+  pn-close:
+    LIT 29480 @ LIT 16 EQ ZBRANCH pn-next
+    LIT 41 LIT SCRATCH_B @ !
+    LIT SCRATCH_B @ LIT 1 ADD LIT SCRATCH_B !
+  pn-next:
+    LIT 29483 @ LIT 1 ADD LIT 29483 !
+    LIT 29481 @ LIT 1 SUB LIT 29481 !
+    BRANCH pn-loop
+  pn-done:
+    LIT SCRATCH_B @ LIT 29460 @ SUB LIT 1 SUB LIT 29460 @ ! ARITY 0 EXIT
+]
+
+;; read/numbers ( array string -> ): adds the numbers of a text to the array.  A number may go on in the
+;; next call, so a text must end with a space.  A letter counts as a number, minus its code; read/letters
+;; says how many there were.
+;;   29490 minus the number so far   29491 0 between numbers, 1 in one, 2 in a negative one   29492 letters
+read/begin: masm 0 [ LIT 0 LIT 29490 ! LIT 0 LIT 29491 ! LIT 0 LIT 29492 ! ARITY 0 EXIT ]
+read/letters: masm 0 [ LIT 29492 @ LIT 16 MUL ARITY 1 EXIT ]
+read/numbers: masm 2 [
+    LIT T_STRING SUB LIT SCRATCH_A !
+    LIT T_STRING SUB LIT SCRATCH_B !
+    LIT SCRATCH_A @ @ LIT SCRATCH_F !
+  rn-loop:
+    LIT SCRATCH_F @ ZBRANCH rn-done
+    LIT SCRATCH_F @ LIT 1 SUB LIT SCRATCH_F !
+    LIT SCRATCH_A @ LIT 1 ADD LIT SCRATCH_A !
+    LIT SCRATCH_A @ @ LIT SCRATCH_C !
+    LIT SCRATCH_C @ LIT 32 GT ZBRANCH rn-space
+    LIT SCRATCH_C @ LIT 45 EQ ZBRANCH rn-digit
+    LIT 2 LIT 29491 !
+    BRANCH rn-loop
+  rn-digit:
+    LIT SCRATCH_C @ LIT 48 LT LIT SCRATCH_C @ LIT 57 GT ADD ZBRANCH rn-ten
+    LIT 0 LIT SCRATCH_C @ SUB LIT 29490 !
+    LIT 2 LIT 29491 !
+    LIT 29492 @ LIT 1 ADD LIT 29492 !
+    BRANCH rn-loop
+  rn-ten:
+    LIT 29490 @ LIT 10 MUL LIT SCRATCH_C @ LIT 48 SUB SUB LIT 29490 !
+    LIT 29491 @ ZBRANCH rn-first
+    BRANCH rn-loop
+  rn-first:
+    LIT 1 LIT 29491 !
+    BRANCH rn-loop
+  rn-space:
+    LIT 29491 @ ZBRANCH rn-loop
+    LIT 29491 @ LIT 1 EQ ZBRANCH rn-add
+    LIT 0 LIT 29490 @ SUB LIT 29490 !
+  rn-add:
+    LIT SCRATCH_B @ @ LIT 1 ADD LIT SCRATCH_B @ !
+    LIT 29490 @ LIT SCRATCH_B @ DUP @ ADD !
+    LIT 0 LIT 29490 ! LIT 0 LIT 29491 !
+    BRANCH rn-loop
+  rn-done:
+    ARITY 0 EXIT
+]
+
+;; ---- SHA-256 ----
+;; S1 has no AND, OR or XOR.  Spread the bits of a number two apart, with zeros between, and add
+;; three such numbers: each pair of bits then counts how many of the three had a 1 there.  Its low bit is
+;; their XOR, its high bit their majority.  S spreads 16 bits; U takes 8 pairs apart again,
+;; to low bits + 2^32 * high bits.
+sha/tables: masm 2 [
+    LIT T_STRING SUB LIT 1 ADD LIT 29462 !
+    LIT T_STRING SUB LIT 1 ADD LIT 29461 !
+    LIT 1 LIT SCRATCH_A !
+  st-loop:
+    LIT SCRATCH_A @ LIT 65536 LT ZBRANCH st-done
+    LIT 29461 @ LIT SCRATCH_A @ LIT 2 DIV ADD @ LIT 4 MUL LIT SCRATCH_A @ LIT 2 MOD ADD
+    LIT 29461 @ LIT SCRATCH_A @ ADD !
+    LIT 29462 @ LIT SCRATCH_A @ LIT 4 DIV ADD @ LIT 2 MUL LIT SCRATCH_A @ LIT 2 MOD ADD
+    LIT SCRATCH_A @ LIT 2 DIV LIT 2 MOD LIT 4294967296 MUL ADD
+    LIT 29462 @ LIT SCRATCH_A @ ADD !
+    LIT SCRATCH_A @ LIT 1 ADD LIT SCRATCH_A !
+    BRANCH st-loop
+  st-done:
+    ARITY 0 EXIT
+]
+
+;; Three parts that only sha/add calls, from S1 code.  Their addresses are put in 29463..29465.
+;; sha/sum: 29466 29467 29468 -> their XOR in 29469 and majority in 29470
+sha/sum: masm 0 [
+    LIT 29466 @ LIT 65536 MOD LIT 29461 @ ADD @
+    LIT 29467 @ LIT 65536 MOD LIT 29461 @ ADD @ ADD
+    LIT 29468 @ LIT 65536 MOD LIT 29461 @ ADD @ ADD LIT 29471 !
+    LIT 29471 @ LIT 65536 MOD LIT 29462 @ ADD @
+    LIT 29471 @ LIT 65536 DIV LIT 29462 @ ADD @ LIT 256 MUL ADD LIT 29472 !
+    LIT 29466 @ LIT 65536 DIV LIT 29461 @ ADD @
+    LIT 29467 @ LIT 65536 DIV LIT 29461 @ ADD @ ADD
+    LIT 29468 @ LIT 65536 DIV LIT 29461 @ ADD @ ADD LIT 29471 !
+    LIT 29471 @ LIT 65536 MOD LIT 29462 @ ADD @
+    LIT 29471 @ LIT 65536 DIV LIT 29462 @ ADD @ LIT 256 MUL ADD LIT 29471 !
+    LIT 29472 @ LIT 4294967296 MOD LIT 29471 @ LIT 4294967296 MOD LIT 65536 MUL ADD LIT 29469 !
+    LIT 29472 @ LIT 4294967296 DIV LIT 29471 @ LIT 4294967296 DIV LIT 65536 MUL ADD LIT 29470 !
+    EXIT
+]
+
+;; sha/schedule: W[16..63].  x rotated right by r is (x + (x mod 2^r) * 2^32) / 2^r.
+sha/schedule: masm 0 [
+    LIT 16 LIT 29473 !
+  ss-loop:
+    LIT 29473 @ LIT 64 LT ZBRANCH ss-done
+    LIT 29485 LIT 29473 @ ADD @ LIT 29474 !
+    LIT 29474 @ DUP LIT 128 MOD LIT 4294967296 MUL ADD LIT 128 DIV LIT 29466 !
+    LIT 29474 @ DUP LIT 262144 MOD LIT 4294967296 MUL ADD LIT 262144 DIV LIT 29467 !
+    LIT 29474 @ LIT 8 DIV LIT 29468 !
+    CALL ss-sum
+    LIT 29469 @ LIT 29475 !
+    LIT 29498 LIT 29473 @ ADD @ LIT 29474 !
+    LIT 29474 @ DUP LIT 131072 MOD LIT 4294967296 MUL ADD LIT 131072 DIV LIT 29466 !
+    LIT 29474 @ DUP LIT 524288 MOD LIT 4294967296 MUL ADD LIT 524288 DIV LIT 29467 !
+    LIT 29474 @ LIT 1024 DIV LIT 29468 !
+    CALL ss-sum
+    LIT 29469 @ LIT 29475 @ ADD
+    LIT 29484 LIT 29473 @ ADD @ ADD
+    LIT 29493 LIT 29473 @ ADD @ ADD LIT 4294967296 MOD
+    LIT 29500 LIT 29473 @ ADD !
+    LIT 29473 @ LIT 1 ADD LIT 29473 !
+    BRANCH ss-loop
+  ss-done:
+    EXIT
+  ss-sum:
+    LIT 29463 @ LIT REG_IP !
+]
+
+;; sha/rounds: H = 29564..29571, a..h = 29572..29579, K at the address in 29478
+sha/rounds: masm 0 [
+    LIT 0 LIT 29473 !
+  sr-load:
+    LIT 29564 LIT 29473 @ ADD @ LIT 29572 LIT 29473 @ ADD !
+    LIT 29473 @ LIT 1 ADD LIT 29473 !
+    LIT 29473 @ LIT 8 EQ ZBRANCH sr-load
+    LIT 0 LIT 29473 !
+  sr-loop:
+    LIT 29473 @ LIT 64 LT ZBRANCH sr-add
+    LIT 29576 @ DUP LIT 64 MOD LIT 4294967296 MUL ADD LIT 64 DIV LIT 29466 !
+    LIT 29576 @ DUP LIT 2048 MOD LIT 4294967296 MUL ADD LIT 2048 DIV LIT 29467 !
+    LIT 29576 @ DUP LIT 33554432 MOD LIT 4294967296 MUL ADD LIT 33554432 DIV LIT 29468 !
+    CALL sr-sum
+    LIT 29579 @ LIT 29469 @ ADD LIT 29478 @ LIT 29473 @ ADD @ ADD LIT 29500 LIT 29473 @ ADD @ ADD LIT 29476 !
+    LIT 29576 @ LIT 29466 ! LIT 29577 @ LIT 29467 ! LIT 0 LIT 29468 !
+    CALL sr-sum
+    LIT 29476 @ LIT 29470 @ ADD LIT 29476 !
+    LIT 4294967295 LIT 29576 @ SUB LIT 29466 ! LIT 29578 @ LIT 29467 !
+    CALL sr-sum
+    LIT 29476 @ LIT 29470 @ ADD LIT 29476 !
+    LIT 29572 @ DUP LIT 4 MOD LIT 4294967296 MUL ADD LIT 4 DIV LIT 29466 !
+    LIT 29572 @ DUP LIT 8192 MOD LIT 4294967296 MUL ADD LIT 8192 DIV LIT 29467 !
+    LIT 29572 @ DUP LIT 4194304 MOD LIT 4294967296 MUL ADD LIT 4194304 DIV LIT 29468 !
+    CALL sr-sum
+    LIT 29469 @ LIT 29477 !
+    LIT 29572 @ LIT 29466 ! LIT 29573 @ LIT 29467 ! LIT 29574 @ LIT 29468 !
+    CALL sr-sum
+    LIT 29578 @ LIT 29579 ! LIT 29577 @ LIT 29578 ! LIT 29576 @ LIT 29577 !
+    LIT 29575 @ LIT 29476 @ ADD LIT 4294967296 MOD LIT 29576 !
+    LIT 29574 @ LIT 29575 ! LIT 29573 @ LIT 29574 ! LIT 29572 @ LIT 29573 !
+    LIT 29476 @ LIT 29477 @ ADD LIT 29470 @ ADD LIT 4294967296 MOD LIT 29572 !
+    LIT 29473 @ LIT 1 ADD LIT 29473 !
+    BRANCH sr-loop
+  sr-add:
+    LIT 0 LIT 29473 !
+  sr-more:
+    LIT 29564 LIT 29473 @ ADD @ LIT 29572 LIT 29473 @ ADD @ ADD LIT 4294967296 MOD LIT 29564 LIT 29473 @ ADD !
+    LIT 29473 @ LIT 1 ADD LIT 29473 !
+    LIT 29473 @ LIT 8 EQ ZBRANCH sr-more
+    EXIT
+  sr-sum:
+    LIT 29463 @ LIT REG_IP !
+]
+
+;; sha/add ( string -> ): 29479 is the number of bytes so far
+sha/add: masm 1 [
+    LIT T_STRING SUB LIT SCRATCH_A !
+    LIT SCRATCH_A @ @ LIT SCRATCH_F !
+  sa-loop:
+    LIT SCRATCH_F @ ZBRANCH sa-done
+    LIT SCRATCH_F @ LIT 1 SUB LIT SCRATCH_F !
+    LIT SCRATCH_A @ LIT 1 ADD LIT SCRATCH_A !
+    LIT 29500 LIT 29479 @ LIT 64 MOD LIT 4 DIV ADD LIT SCRATCH_B !
+    LIT SCRATCH_B @ @ LIT 16777216 MOD LIT 256 MUL LIT SCRATCH_A @ @ ADD LIT SCRATCH_B @ !
+    LIT 29479 @ LIT 1 ADD LIT 29479 !
+    LIT 29479 @ LIT 64 MOD LIT 0 EQ ZBRANCH sa-loop
+    CALL sa-schedule
+    CALL sa-rounds
+    BRANCH sa-loop
+  sa-done:
+    ARITY 0 EXIT
+  sa-schedule:
+    LIT 29464 @ LIT REG_IP !
+  sa-rounds:
+    LIT 29465 @ LIT REG_IP !
+]
+
+;; sha/part ( masm-word i -> ): put the word's address in cell 29463 + i
+sha/part: masm 2 [
+    LIT 16 DIV LIT 29463 ADD LIT SCRATCH_A !
+    DUP LIT 16 MOD SUB @ LIT SCRATCH_A @ ! ARITY 0 EXIT
+]
+sha/part :sha/sum 0
+sha/part :sha/schedule 1
+sha/part :sha/rounds 2
+
+;; sha/begin ( k:array h:array -> ), sha/state ( i -> n )
+sha/begin: masm 2 [
+    LIT T_STRING SUB LIT 1 ADD LIT SCRATCH_A !
+    LIT T_STRING SUB LIT 1 ADD LIT 29478 !
+    LIT 0 LIT 29479 !
+    LIT 8 LIT SCRATCH_F !
+  sb-loop:
+    LIT SCRATCH_F @ LIT 1 SUB LIT SCRATCH_F !
+    LIT SCRATCH_A @ LIT SCRATCH_F @ ADD @ LIT 29564 LIT SCRATCH_F @ ADD !
+    LIT SCRATCH_F @ LIT 0 EQ ZBRANCH sb-loop
+    ARITY 0 EXIT
+]
+sha/count: masm 0 [ LIT 29479 @ LIT 16 MUL ARITY 1 EXIT ]
+sha/state: masm 1 [ LIT 16 DIV LIT 29564 ADD @ LIT 16 MUL ARITY 1 EXIT ]
+
+;; the addresses above are right only if the visual buffer is where they say
+cells/buffer: masm 0 [ LIT G1_VIS_DATA LIT 16 MUL ARITY 1 EXIT ]
+either = 29458 cells/buffer [ none ] [ raise create-sin 'cells 'buffer cells/buffer ]
+]

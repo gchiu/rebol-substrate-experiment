@@ -1,0 +1,5 @@
+recipes   7 compared, 0 different
+refused   14 compared, 0 different
+lines     2 compared, 0 different
+strange   6 compared, 0 different
+programs  4 compared, 0 different

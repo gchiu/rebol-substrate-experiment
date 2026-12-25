@@ -1,0 +1,292 @@
+;; blocks.glon -- what each instruction does, where blocks start and end, and which are the same.
+
+;; ---- one instruction; true if it ends the block ----
+aot/fetch: func [a after off] [
+    x: aot/pop
+    n: held/is x
+    either = n 0 [ aot/push * 4 after ] [
+        t: aot/new
+        either = n 1 [
+            either aot/say [ aot/say-cell t put/text t-=sp put/int aot/off put/byte 59 ] [ none ]
+        ] [
+            either aot/say [
+                put/text nl put/text t-plain put/held x put/text t-))) aot/hand-over a off
+                aot/say-cell t put/text t-=mem put/held x put/text t-end
+            ] [ none ]
+        ]
+        aot/push t
+    ]
+    0
+]
+aot/store: func [a after off] [
+    x: aot/pop
+    v: aot/pop
+    n: held/is x
+    either = n 0 [
+        either held/name? v [
+            either aot/say [ aot/say-sp put/text t-any put/held v put/text t-); ] [ none ]
+        ] [ aot/go v ]
+        1
+    ] [
+        either = n 1 [
+            either aot/say [ put/text nl put/text t-sp= put/held v put/byte 59 put/text t-any put/int after put/text t-); ] [ none ]
+            1
+        ] [
+            either aot/say [
+                put/text nl
+                either either > n 1 [ < n 256 ] [ 0 ] [ put/text t-mem put/int n put/text t-m= ] [
+                    put/text t-free put/held x put/byte 41
+                    either aot/hold [
+                        put/text t-hit put/held x put/text t--sp put/int aot/off put/text t-))< put/int aot/hold
+                    ] [ none ]
+                    put/text t-)) aot/hand-over a off
+                    put/text nl put/text t-mem put/held x put/text t-m=
+                ]
+                put/held v put/byte 59
+            ] [ none ]
+            0
+        ]
+    ]
+]
+aot/host: func [a id off] [
+    either = id 5 [
+        x: aot/pop
+        t: aot/new
+        either aot/say [ aot/say-cell t put/text t-neg put/held x put/text t-); ] [ none ]
+        aot/push t
+        0
+    ] [
+        either either < id 0 [ 1 ] [ > id 11 ] [
+            either aot/say [ put/text nl aot/hand-over a off ] [ none ]
+            1
+        ] [
+            b: aot/pop
+            x: aot/pop
+            t: aot/new
+            either aot/say [
+                either < id 3 [
+                    aot/say-cell t put/text t-=
+                    put/text either = id 0 [ t-add ] [ either = id 1 [ t-sub ] [ t-mul ] ]
+                    put/held x put/text t-c put/held b put/text t-);
+                ] [
+                    either < id 5 [
+                        n: held/is b
+                        either either held/name? b [ 1 ] [ either = n 0 [ 1 ] [ = n -1 ] ] [
+                            put/text nl put/text t-div put/held b put/text t-div2 aot/hand-over a off
+                        ] [ none ]
+                    ] [ none ]
+                    aot/say-cell t put/text t-= put/held x put/text block-at t-ops - id 3 put/held b put/byte 59
+                ]
+            ] [ none ]
+            aot/push t
+            0
+        ]
+    ]
+]
+aot/zbranch: func [i after] [
+    x: aot/pop
+    either aot/say [
+        aot/say-sp
+        put/text nl put/text t-if put/held x put/text t-==0
+        aot/jump + 1 * 4 i
+        aot/jump * 4 after
+    ] [ none ]
+    1
+]
+aot/halt: func [after] [
+    either aot/say [
+        put/text nl put/text t-ip put/int after put/text "; " put/text t-sp+ put/int aot/off put/text t-sync
+    ] [ none ]
+    1
+]
+aot/one: func [op a after] [
+    either < op 4 [
+        either < op 2 [
+            either = op 0 [ aot/push + 1 * 4 + aot/at + a 1 ] [
+                x: aot/pop
+                b/set aot/held aot/hold x
+                aot/hold: + aot/hold 1
+                aot/push x
+            ]
+            0
+        ] [
+            either = op 3 [ aot/fetch a after aot/off ] [
+                either aot/hold [ aot/hold: - aot/hold 1 ] [ aot/down: + aot/down 1 ]
+                0
+            ]
+        ]
+    ] [
+        either < op 6 [
+            either = op 4 [ aot/store a after aot/off ] [ aot/zbranch + aot/at + a 1 after ]
+        ] [
+            either = op 6 [ aot/host a b/clip aot/pool + aot/at + a 1 aot/off ] [ aot/halt after ]
+        ]
+    ]
+]
+
+aot/size: func [op] [ either either = op 0 [ 1 ] [ either = op 5 [ 1 ] [ = op 6 ] ] [ 2 ] [ 1 ] ]
+;; the instruction at a, or -1
+aot/op: func [a] [
+    either < a aot/end [
+        op: b/clip aot/pool + aot/at a
+        either either < op 0 [ 1 ] [ > op 7 ] [ -1 ] [
+            either > + a aot/size op aot/end [ -1 ] [ op ]
+        ]
+    ] [ -1 ]
+]
+
+;; go through the block at start; its end is in aot/stop, why in aot/why
+aot/stop: 0
+aot/why: 0
+aot/through: func [start] [
+    aot/hold: 0  aot/down: 0  aot/up: 0  aot/last: 0
+    a: start
+    on: 1
+    loop/while [ on ] [
+        aot/check-line
+        either either = a start [ 0 ] [ either < a aot/end [ > s/raw-at aot/flags + aot/at a 2 ] [ 0 ] ] [
+            aot/go * 4 a
+            aot/why: 1
+            on: 0
+        ] [
+            op: aot/op a
+            either < op 0 [
+                either aot/say [ put/text nl aot/hand-over a aot/off ] [ none ]
+                aot/why: 2
+                on: 0
+            ] [
+                after: + a aot/size op
+                either aot/one op a after [ aot/why: 0  on: 0 ] [ none ]
+                a: after
+            ]
+        ]
+    ]
+    aot/stop: a
+]
+
+;; ---- leaders ----
+;; Every leader is found in one pass: a flag may be put on a cell before it is known that an instruction starts
+;; there, and only a cell with both counts.
+aot/lead: func [a] [
+    either either < a 256 [ 0 ] [ < a aot/end ] [
+        i: + aot/at a
+        n: s/raw-at aot/flags i
+        either < n 2 [ b/set aot/flags i + n 2 ] [ none ]
+    ] [ none ]
+]
+aot/leaders: func [] [
+    a: 256
+    before: 0                     ;; the cell after the last instruction
+    free: 0                       ;; that instruction is a LIT of neither 0 nor 1
+    aot/lead 256
+    loop/while [ < a aot/end ] [
+        op: aot/op a
+        either < op 0 [ a: + a 1 ] [
+            after: + a aot/size op
+            i: + aot/at a
+            b/set aot/flags i + 1 s/raw-at aot/flags i
+            n: 2
+            either = after + a 2 [ n: b/clip aot/pool + i 1 ] [ none ]
+            either < op 4 [
+                either = op 0 [ aot/lead n ] [ none ]
+            ] [
+                either = op 4 [
+                    either either = before a [ free ] [ 0 ] [ none ] [ aot/lead after ]
+                ] [
+                    either = op 5 [ aot/lead n aot/lead after ] [
+                        either = op 7 [ aot/lead after ] [
+                            either either < n 0 [ 1 ] [ > n 11 ] [ aot/lead after ] [ none ]
+                        ]
+                    ]
+                ]
+            ]
+            before: after
+            free: either = op 0 [ either = n 0 [ 0 ] [ either = n 1 [ 0 ] [ 1 ] ] ] [ 0 ]
+            a: after
+        ]
+    ]
+]
+
+;; ---- blocks ----
+aot/choose: func [image] [
+    aot/at: s/raw-at aot/image-at image
+    aot/end: s/raw-at aot/image-end image
+]
+;; block b has these cells at the same address in the image chosen
+aot/equal?: func [b] [
+    start: s/raw-at aot/b-start b
+    n: - s/raw-at aot/b-end b start
+    either <= + start n aot/end [
+        b/same? aot/pool + aot/at start + start s/raw-at aot/image-at s/raw-at aot/b-image b n
+    ] [ 0 ]
+]
+;; and going through them would end at the same place
+aot/again?: func [b] [
+    either aot/equal? b [
+        start: s/raw-at aot/b-start b
+        stop: s/raw-at aot/b-end b
+        why: s/raw-at aot/b-why b
+        i: b/find aot/flags + aot/at + start 1 + aot/at stop 3
+        either = i + aot/at stop [
+            either = why 0 [ 1 ] [
+                either < stop aot/end [
+                    either = 3 s/raw-at aot/flags i [ = why 1 ] [ either = why 2 [ < aot/op stop 0 ] [ 0 ] ]
+                ] [ = why 2 ]
+            ]
+        ] [ 0 ]
+    ] [ 0 ]
+]
+aot/search: func [a exact?] [
+    b: either s/raw-at aot/there a [ s/raw-at aot/first a ] [ 0 ]
+    on: b
+    loop/while [ on ] [
+        either either exact? [
+            either = aot/stop s/raw-at aot/b-end b [ aot/equal? b ] [ 0 ]
+        ] [ aot/again? b ] [ on: 0 ] [ b: s/raw-at aot/b-next b  on: b ]
+    ]
+    b
+]
+aot/add: func [a image] [
+    aot/blocks: + aot/blocks 1
+    b: aot/blocks
+    either >= b aot/most [ raise create-sin 'aot 'too-many-blocks b ] [ none ]
+    b/set aot/b-start b a
+    b/set aot/b-image b image
+    b/set aot/b-end b aot/stop
+    b/set aot/b-why b aot/why
+    b/set aot/b-down b aot/down
+    b/set aot/b-up b aot/up
+    n: s/raw-at aot/there a
+    either n [
+        p: s/raw-at aot/first a
+        loop/while [ s/raw-at aot/b-next p ] [ p: s/raw-at aot/b-next p ]
+        b/set aot/b-next p b
+    ] [ b/set aot/first a b ]
+    b/set aot/there a + n 1
+    b
+]
+aot/find-blocks: func [] [
+    aot/say: 0
+    image: 0
+    bit: 1
+    loop/while [ < image aot/count ] [
+        aot/choose image
+        aot/leaders
+        stop: + aot/at aot/end
+        i: b/find aot/flags + aot/at 256 stop 3
+        loop/while [ < i stop ] [
+            a: - i aot/at
+            b: aot/search a 0
+            either b [ none ] [
+                aot/through a
+                b: aot/search a 1
+                either b [ none ] [ b: aot/add a image ]
+            ]
+            either aot/base [ b/set aot/b-images b + bit s/raw-at aot/b-images b ] [ none ]
+            i: b/find aot/flags + i 1 stop 3
+        ]
+        image: + image 1
+        bit: either aot/base [ * bit 2 ] [ 0 ]
+    ]
+]
+none

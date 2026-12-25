@@ -1,0 +1,5 @@
+frozen S1:  1d17079be71a2de9: 18320 cells of code, 1212 blocks, evaluator, translator
+native:     1d17079be71a2de9: 18320 cells of code, 1212 blocks, evaluator, translator
+s1-aot: current (translation 1d17079be71a2de9)
+the native translator made itself again, byte for byte
+translate.py gives the same file

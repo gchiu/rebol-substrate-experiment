@@ -1,0 +1,29 @@
+#!/bin/sh
+# translate-glon OUT.h --evaluator IMAGE [NAME=IMAGE ...]
+# translate-glon OUT.h --programs FILE
+# The command line of ../s1-aot/translate.py, for the translator in Glon.  $GLON is the program that runs it: one
+# that bootstrap.sh made, or a `glon` built with MODULES=file,loop MEM_PROFILE=server-https.
+set -eu
+usage() { sed -n '2,5s/^# //p' "$0" >&2; exit 2; }
+H=$(cd "$(dirname "$0")" && pwd); [ $# -ge 3 ] && [ -n "${GLON:-}" ] || usage
+out=$1; how=$2; shift 2
+W=$(mktemp -d); trap 'rm -rf "$W"' EXIT                   # Glon may read and write only in here
+cp "${SOURCE:-$H/../s1-aot/translate.py}" "$W/source.txt"   # its text is part of the hash
+case $how in
+--programs) [ $# = 1 ] || usage
+    cp "$1" "$W/programs.txt"
+    echo 'aot/translate-programs "source.txt" "out.h" "programs.txt"' > "$W/job.glon" ;;
+--evaluator)
+    cp "$1" "$W/0.txt"; shift; names='"evaluator"'; files='"0.txt"'; n=0
+    for a; do
+        n=$((n + 1)); name=${a%%=*}
+        case $a in *=*) ;; *) echo "$a: not NAME=IMAGE" >&2; exit 1 ;; esac
+        case $name in ''|*[!A-Za-z0-9_-]*) echo "$a: not NAME=IMAGE" >&2; exit 1 ;; esac
+        cp "${a#*=}" "$W/$n.txt"; names="$names \"$name\""; files="$files \"$n.txt\""
+    done
+    echo "aot/translate \"source.txt\" \"out.h\" reduce [ $names ] reduce [ $files ]" > "$W/job.glon" ;;
+*) usage ;;
+esac
+"$GLON" --io-root "$W" --allow-file-read --allow-file-write \
+    "$H/cells.glon" "$H/text.glon" "$H/blocks.glon" "$H/write.glon" "$H/translate.glon" "$W/job.glon"
+cp "$W/out.h" "$out"

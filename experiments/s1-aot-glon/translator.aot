@@ -1,0 +1,6 @@
+# the Glon translator itself: its evaluator, and the masm of cells.glon and the libraries it needs
+program translate-glon
+profile server-https
+source  glon.c r0_s1_session.c r0_s1_show.c r0_s1_runtime.c glon_io_file.c glon_io_file_posix.c glon_io_file_cli.c
+flags   -DGLON_MODULE_FILE -DGLON_MODULE_LOOP -pthread
+app     translator experiments/s1-aot-glon/cells.glon experiments/s1-aot-glon/text.glon experiments/s1-aot-glon/blocks.glon experiments/s1-aot-glon/write.glon experiments/s1-aot-glon/translate.glon

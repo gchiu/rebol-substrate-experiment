@@ -1,0 +1,20 @@
+'Aot.block_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aot.block_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aot.s1_run_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aot.s1_run_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+ev-constrained-notask.h: 930 blocks (13000 cells, 64 bits only): all as proved
+ev-constrained.h: 930 blocks (13000 cells, 64 bits only): all as proved
+ev-default.h: 930 blocks (13000 cells, 64 bits only): all as proved
+ev-desktop-1m.h: 939 blocks (13063 cells, 64 bits only): all as proved
+ev-desktop-256k.h: 940 blocks (13063 cells, 64 bits only): all as proved
+ev-desktop-4m.h: 939 blocks (13063 cells, 64 bits only): all as proved
+ev-large.h: 939 blocks (13063 cells, 64 bits only): all as proved
+ev-server-https.h: 939 blocks (13063 cells, 64 bits only): all as proved
+ev-server.h: 939 blocks (13063 cells, 64 bits only): all as proved
+fib.h: 930 blocks (13000 cells, 64 bits only): all as proved
+traffic.h: 968 blocks (13783 cells, 64 bits only): all as proved
+glon.h: 1006 blocks (14456 cells, 64 bits only): all as proved
+json.h: 1091 blocks (15572 cells, 64 bits only): all as proved
+patrol.h: 979 blocks (13931 cells, 64 bits only): all as proved
+kaka.h: 1017 blocks (14634 cells, 64 bits only): all as proved
+translator.h: 1212 blocks (18325 cells, 64 bits only): all as proved

@@ -1,0 +1,15 @@
+noticed  a read from memory guarded the wrong way round                 Lean refuses
+noticed  a fetch hands over with SP as after it                         Lean refuses
+noticed  how far a block pushes is not kept                             Lean refuses
+noticed  no block starts after a store                                  Lean accepts
+noticed  no guard for division by -1                                    glon.aot comes out right
+noticed  a leader inside does not stop a block from being taken again   glon.aot comes out right
+noticed  a jump is linked though there are two blocks                   glon.aot comes out right
+noticed  the last cell of a block is not compared                       glon.aot comes out right
+noticed  -2^31 written as a plain number                                glon.aot comes out right
+noticed  one bit of a SHA-256 constant                                  Lean accepts
+noticed  a minus sign is lost                                           Lean accepts
+noticed  a store over a held value is not seen                          Lean refuses
+noticed  a store to SP does not end the block                           Lean refuses
+noticed  the last instruction of the code is not one                    Lean accepts
+14 mistakes, 0 missed

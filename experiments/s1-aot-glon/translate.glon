@@ -1,0 +1,160 @@
+;; translate.glon -- experiments/s1-aot/translate.py again, in Glon: S1 code as C, for s1_aot.c.
+;;
+;;   aot/translate SOURCE OUT NAMES FILES     code images: NAMES and FILES are blocks of strings, the first
+;;                                            is the evaluator's
+;;   aot/translate-programs SOURCE OUT FILE   the programs of a test harness
+;;
+;; The C is the same, byte for byte.  SOURCE is translate.py itself: its text is part of the hash that names
+;; a translation.  What the words mean (a leader, a held value, when to hand over) is said there.
+;;
+;; Two differences inside.  A block is gone through twice: once for where it ends, then, when every block is
+;; known, for its text; so no text is kept.  And a block already made from the same cells for an earlier image is
+;; recognised before it is gone through again, if it ends for the same reason.
+;;
+;; Needs the file and loop modules, cells.glon, text.glon, blocks.glon and write.glon before it, and a profile with a large managed heap (server-https).
+;; ---- reading ----
+;; each: what to do with a piece of the file; then: what to do at its end
+aot/read: func [name each then] [
+    io/open name 'read func [h] [ aot/read-more h :each :then ] :aot/fail
+]
+aot/read-more: func [h each then] [
+    io/read h 4096
+        func [piece] [
+            either s/length piece [ each piece  aot/read-more h :each :then ] [
+                io/close h func [x] [ then ] :aot/fail
+            ]
+        ]
+        :aot/fail
+]
+aot/more-numbers: func [piece] [
+    ;; a piece of n bytes has at most n / 2 numbers, rounded up
+    either > + s/raw-length aot/pool s/length piece aot/limit [ raise create-sin 'aot 'images-too-large aot/limit ] [ none ]
+    read/numbers aot/pool piece
+]
+
+;; the two cells at the end of the room: its smallest number, for put/cell; and what may be used below them
+aot/lowest: - aot/room 1
+aot/limit: - aot/room 8
+
+;; the arrays are used once
+aot/used: 0
+aot/start: func [] [
+    either aot/used [ raise create-sin 'aot 'one-translation-in-a-session none ] [ none ]
+    aot/used: 1
+    b/length! aot/pool aot/lowest
+    read/begin
+    read/numbers aot/pool "-9223372036854775808 "
+    b/length! aot/pool 0
+    b/length! aot/line 0
+    put/to aot/line
+]
+aot/source: func [name then] [
+    aot/read name func [piece] [ put/lines piece  either > s/raw-length aot/line 100000 [ aot/full: 0 aot/check-line ] [ none ] ] func [] [
+        sha/tables aot/s aot/u
+        sha/begin aot/k aot/h
+        aot/hash-line
+        then
+    ]
+]
+aot/finish: func [out] [
+    aot/hash-images
+    aot/hash-end
+    aot/find-blocks
+    io/open out 'write func [h] [ aot/out: h  aot/write ] :aot/fail
+]
+
+;; an image file: the end of the code, then the cells from 256 to there
+aot/add-image: func [from] [
+    n: - s/raw-length aot/pool from
+    end: either n [ b/clip aot/pool from ] [ 0 ]
+    name: block-at aot/names aot/count
+    either either read/letters [ 0 ] [ = - n 1 - end 256 ] [ none ] [ raise create-sin 'aot 'not-a-code-image name ]
+    either > end aot/top [ raise create-sin 'aot 'code-too-long name ] [ none ]
+    b/set aot/image-at aot/count - + from 1 256
+    b/set aot/image-end aot/count end
+    either aot/count [
+        either either < end aot/base [ 0 ] [ b/same? aot/pool 1 + from 1 - aot/base 256 ] [ none ] [
+            raise create-sin 'aot 'not-this-evaluator name
+        ]
+    ] [ aot/base: end ]
+    aot/count: + aot/count 1
+]
+aot/images: func [files out] [
+    either < aot/count block-len files [
+        from: s/raw-length aot/pool
+        read/begin
+        aot/read block-at files aot/count :aot/more-numbers func [] [
+            read/numbers aot/pool " "
+            aot/add-image from
+            aot/images files out
+        ]
+    ] [ aot/finish out ]
+]
+between: func [n low high] [ either >= n low [ <= n high ] [ 0 ] ]
+letter?: func [c] [ either between c 48 57 [ 1 ] [ either between c 65 90 [ 1 ] [ between c 97 122 ] ] ]
+;; letters, digits, - and _, with at least one letter or digit
+aot/good-name?: func [s] [
+    i: 0
+    good: 0
+    bad: 0
+    loop/while [ < i s/length s ] [
+        c: s/raw-at s i
+        either letter? c [ good: 1 ] [ either either = c 45 [ 1 ] [ = c 95 ] [ none ] [ bad: 1 ] ]
+        i: + i 1
+    ]
+    either bad [ 0 ] [ good ]
+]
+aot/translate: func [source out names files] [
+    either either block-len files [ = block-len names block-len files ] [ 0 ] [ none ] [ raise create-sin 'aot 'names-and-files files ]
+    either > block-len files 32 [ raise create-sin 'aot 'at-most-31-applications block-len files ] [ none ]
+    i: 0
+    loop/while [ < i block-len names ] [
+        either aot/good-name? block-at names i [ none ] [ raise create-sin 'aot 'bad-name block-at names i ]
+        i: + i 1
+    ]
+    aot/start
+    aot/names: names
+    aot/source source func [] [ aot/images files out ]
+]
+
+;; ---- programs: `P id start`, `address value` for each cell that is not 0, `E` ----
+aot/given: none                   ;; the numbers of the file; a letter is minus its code
+aot/more-given: func [piece] [
+    either > + s/raw-length aot/given s/length piece aot/room [ raise create-sin 'aot 'programs-too-large aot/room ] [ none ]
+    read/numbers aot/given piece
+]
+;; the program whose addresses and values start at i; answers where its E is
+aot/program: func [i] [
+    end: 257
+    at: - s/raw-length aot/pool 256
+    loop/while [ >= b/clip aot/given i 0 ] [
+        a: b/clip aot/given i
+        either either >= a 256 [ < a 8192 ] [ 0 ] [
+            end: either >= a end [ + a 1 ] [ end ]
+            either >= + at a aot/limit [ raise create-sin 'aot 'programs-too-large aot/count ] [ none ]
+            b/copy aot/pool + at a aot/given + i 1 1
+        ] [ none ]
+        i: + i 2
+    ]
+    either >= aot/count 4096 [ raise create-sin 'aot 'too-many-programs aot/count ] [ none ]
+    b/set aot/image-at aot/count at
+    b/set aot/image-end aot/count end
+    aot/count: + aot/count 1
+    b/length! aot/pool + at end
+    i
+]
+aot/translate-programs: func [source out file] [
+    aot/start
+    aot/given: b/make aot/room
+    b/length! aot/given 0
+    read/begin
+    aot/source source func [] [
+        aot/read file :aot/more-given func [] [
+            read/numbers aot/given " "
+            i: 0
+            loop/while [ < i s/raw-length aot/given ] [ i: + 1 aot/program + i 3 ]
+            aot/finish out
+        ]
+    ]
+]
+none
