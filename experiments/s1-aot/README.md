@@ -1,0 +1,128 @@
+# Native code for S1, made ahead of time (experimental)
+
+S1 code that is known when a program is built becomes C, and is compiled in with the rest. No opcode is
+added, nothing is made executable at run time, and equivalence is **strict**: every cell of M that S1
+writes is written.
+
+Three backends, side by side. A program is linked with one of them:
+
+| Backend | File | |
+|---|---|---|
+| Frozen S1 | `s1.c` | the authority; unchanged |
+| Fast interpreter | `../s1-fast/s1_fast.c` | `s1_run_fast` inside this one |
+| Ahead of time | `s1_aot.c` with a file made by `translate.py` | contains the other two |
+
+Nothing uses it by default.
+
+## Building a program
+
+    ./aot.py build recipes/json.aot OUT     translate, compile, run, and require "current"
+    ./aot.py check recipes/json.aot OUT     is OUT still what the sources give?  exits 1 if not
+
+A recipe names the C sources, the memory profile, and how the program loads each of its
+applications. `aot.py` never keeps a translation: each build makes it again from the sources.
+
+Other ways: `./evaluators.sh OUT` translates Glon's evaluator alone, for each profile, and
+`S1_AOT_BLOCKS=OUT CC=$PWD/cc-aot make ...` puts it into any makefile.
+
+## How it works
+
+1. `code_dump.c`, a build with the fast interpreter, writes down the code region when a program ends:
+   Glon's evaluator, and behind it the masm of whatever was loaded.
+2. `translate.py` cuts that into blocks and writes C. Within a block IP is a constant, SP moves
+   once, and a value just pushed is not read back.
+3. `s1_aot.c` runs a block **only while the cells it was made from still hold the same**. Everything else
+   runs in an interpreter in the same file: the fast one's text with more checks.
+
+| What changes code | What happens |
+|---|---|
+| C between runs: the assembler, masm, a loader | `s1_run` starts by comparing the code region with what it last saw, and looks at every block again if it differs |
+| A store by the program | It is carried out one instruction at a time by the frozen text; the blocks that no longer match are dropped at once, also the one that did it |
+| A stack that reaches into the code | The same, for every push |
+
+Division by 0 or -1, addresses outside M, the registers' own cells, unknown opcodes and HOST ids, and HOST
+12 to 15 go to the frozen text with M[0] and M[1] right, as in the fast interpreter.
+
+## Stale translations
+
+A translation that no longer fits is never wrong, only slow. It is noticed in two places.
+
+**When building.** `translate.py` puts a hash of everything the translation comes from (each code
+image, and its own text) into the file and the program. The same sources give the same file and
+the same program, byte for byte, in any directory. `aot.py check` makes the translation again and compares.
+
+**When running.** At its end the program compares M with its translation, and writes to standard error
+if they do not fit:
+
+    s1-aot: STALE: the application's masm is not what was translated (translation ae32142983c0279e)
+    s1-aot:   evaluator: 930 of 930 blocks in use
+    s1-aot:   masm: 1238 cells; nearest to one: 63 of its 64 blocks in use, 1 differ, 0 cells behind it
+
+| Verdict | |
+|---|---|
+| `current` | nothing is written unless asked |
+| `STALE: Glon's evaluator ...` | the evaluator changed, or another profile |
+| `STALE: the application's masm ...` | other masm, or loaded in another order |
+| `INCOMPLETE` | all fits, and there is masm behind it that was not translated |
+
+`S1_AOT_REPORT=1` always reports, `0` never; `S1_AOT_LOG=FILE` writes to a file, for windowed programs.
+C can ask with `s1_aot_status()` (`s1_aot.h`). A program that changes its own code is not called
+stale for it. A program built with the evaluator alone does not report its masm. A program that dies of a signal
+reports nothing.
+
+## Checked
+
+| Test | Result |
+|---|---|
+| `prove-blocks.sh`: Lean 4 proves what a block does, and finds every block of a generated file to be the proved translation (`FORMAL.md`) | 24 files, 930 to 1,091 blocks each: all |
+| `random_diff.py`: random programs, half of them changing their own code. Each runs as it is, after C has replaced its code, and with one cell changed. All of M, output, signal | 79,554 runs, 0 differ. GCC -O0 and -O1, Clang -O2 (Zig), the form without computed jumps, and 32-bit cells |
+| `check-mistakes.py`: 14 mistakes put in on purpose | all noticed |
+| `lean_diff.py`: the pinned Lean model, with cells of 64 and 32 bits, Windows' `long`, and three sizes of memory (`MODEL-COVERAGE.md`) | 0 differ |
+| `check-stale.py`: reproducible, and every way to be stale is noticed | 19 of 19 |
+| `scripts/ci/native-suite.sh` | 33 of 35 pass; `conformance` and `file-inplace` fail, as on frozen S1. The 18 View test targets give the same results as on frozen S1 |
+
+A random run that dies outside M must leave the same M: there is nothing mapped around M in these tests.
+In a normal build such an access hits whatever lies there, which C leaves undefined and
+which differs between any two builds.
+
+## Speed
+
+Milliseconds, GCC -O2, cloud machine, one run each. "Evaluator" has native code for Glon's evaluator only,
+"package" also for the program's own masm.
+
+| Program | Frozen | Fast | Evaluator | Package | Frozen / package |
+|---|---|---|---|---|---|
+| fib 25 | 1,643 | 1,115 | 109 | 110 | 15.0 |
+| Traffic, 25 cars, 300 steps | 2,953 | 1,945 | 221 | 218 | 13.6 |
+| LaTeX to MathML, its tests | 48 | 30 | 7.2 | 5.8 | 8.2 |
+| JSON, its J2 tests | 2,690 | 1,911 | 274 | 182 | 14.8 |
+| DEFLATE, its unit tests | 130 | 116 | 12.1 | 12.0 | 10.8 |
+| Patrol, the game's rules | 7,562 | 4,643 | 699 | 555 | 13.6 |
+| Kaka, the game's rules | 2,240 | 1,372 | 171 | 151 | 14.8 |
+
+A Windows laptop, built with Zig, on mains, best of 2. Measured before the stale check was added:
+
+| Program | Frozen | Fast | Evaluator | Package | Frozen / package |
+|---|---|---|---|---|---|
+| fib 25 | 3,250 | 1,866 | 145 | 145 | 22.4 |
+| Traffic, 25 cars, 300 steps | 4,513 | 2,695 | 207 | 215 | 21.0 |
+| LaTeX to MathML, its tests | 94 | 67 | 28 | 30 | 3.1 |
+| JSON, its J2 tests | 4,194 | 2,395 | 343 | 226 | 18.6 |
+| DEFLATE, its unit tests | 221 | 144 | 36 | 38 | 5.8 |
+| Patrol, the game's rules | 13,080 | 6,771 | 909 | 750 | 17.4 |
+| Kaka, the game's rules | 3,699 | 2,041 | 253 | 227 | 16.3 |
+
+LaTeX and DEFLATE are short, and their times include starting the program.
+
+## What it costs
+
+- **Size.** About 0.3 MB for each program, of which the cells kept for comparison are 0.14 MB.
+- **Building.** About 10 s more for each program with GCC.
+- **The code region is compared at every `s1_run`**, about 2.5 microseconds.
+
+## Files
+
+The backend: `s1_aot.c`, `s1_aot.h`. Making blocks: `aot.py`, `recipes/`, `translate.py`, `code_dump.c`,
+`evaluator.c`, `evaluators.sh`, `cc-aot`. The proof: `lean/`, `prove-blocks.sh`, `FORMAL.md`. Tests:
+`random_diff.py` and `diff_driver.c`, `check-mistakes.py`, `check-stale.py`; against the model `lean_diff.py`,
+`lean-setup.sh`, `run_images.c`, `ExtRunner.lean`, `MODEL-PIN`, `MODEL-COVERAGE.md`. Timings: `build_apps.sh`, `bench_apps.py`.
