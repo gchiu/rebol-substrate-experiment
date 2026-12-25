@@ -12,4 +12,5 @@ noticed  a minus sign is lost                                           Lean acc
 noticed  a store over a held value is not seen                          Lean refuses
 noticed  a store to SP does not end the block                           Lean refuses
 noticed  the last instruction of the code is not one                    Lean accepts
-14 mistakes, 0 missed
+noticed  the first digits of the name are of the wrong word of the hash Lean accepts
+15 mistakes, 0 missed

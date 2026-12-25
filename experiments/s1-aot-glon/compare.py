@@ -1,28 +1,39 @@
 #!/usr/bin/env python3
-"""compare.py GLON WORK [PART ...] -- the translator in Glon against translate.py: the same bytes, the same line said.
+"""compare.py GLON WORK [PART ...] -- the translator in Glon against translate.py: the same bytes, the same line said,
+once translate.py's file has the name its content gives (reference.py).
 GLON is a program for translate-glon to use.  PARTS (all if none is given):
   recipes     every recipe of ../s1-aot and the translator itself
   profiles    Glon's evaluator for every profile
   programs    the test harness's random programs, 40 batches of 16
   strange     600 images of random cells, many of them no code at all, with constants of every size, 1 to 4 to a file
   refused     what translate.py refuses, and that nothing is written then
-  lines       translate.py's text with CR LF
+KEEP=DIR in the environment keeps every input there, with the SHA-256 of what must come out, for replay.py.
 SEED in the environment gives other random ones, and FEW a tenth as many."""
-import concurrent.futures as cf, os, random, subprocess, sys
+import concurrent.futures as cf, hashlib, json, os, random, shutil, subprocess, sys
 H = os.path.dirname(os.path.abspath(__file__)); A = H + '/../s1-aot'; R = os.path.abspath(H + '/../..')
 sys.path.insert(0, A); import aot
 glon, W, parts = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2]), sys.argv[3:]
 seed = int(os.environ.get('SEED', '1')); few = 10 if os.environ.get('FEW') else 1; os.makedirs(W, exist_ok=True)
 
 
-def both(name, args, source=A + '/translate.py'):
+def keep(name, args, text, said):
+    d = os.environ['KEEP']; os.makedirs(d, exist_ok=True); put = []
+    for i, a in enumerate(args):
+        left, eq, f = a.partition('=') if '=' in a else ('', '', a)
+        if i and os.path.isfile(f): shutil.copy(f, '%s/%s.%d' % (d, name, i)); a = [left + eq, '%s.%d' % (name, i)]
+        put.append(a)
+    with open('%s/%s.json' % (d, name), 'w') as o: json.dump([put, hashlib.sha256(text).hexdigest() if text else None, said], o)
+
+
+def both(name, args):
     """The two results for one command line: '' if they are the same"""
     p, g = '%s/%s.py.h' % (W, name), '%s/%s.glon.h' % (W, name)
     for f in p, g:
         if os.path.exists(f): os.remove(f)
-    a = subprocess.run([sys.executable, source, p, *args], capture_output=True, text=True)
-    b = subprocess.run([H + '/translate-glon', g, *args], capture_output=True, text=True, env=dict(os.environ, GLON=glon, SOURCE=source))
+    a = subprocess.run([sys.executable, H + '/reference.py', p, *args], capture_output=True, text=True)
+    b = subprocess.run([H + '/translate-glon', g, *args], capture_output=True, text=True, env=dict(os.environ, GLON=glon))
     pt, gt = (open(f, 'rb').read() if os.path.exists(f) else None for f in (p, g))
+    if os.environ.get('KEEP'): keep(name, args, pt, a.stdout)
     if a.returncode:
         return '' if b.returncode and gt is None and pt is None else 'translate.py refuses it, the other does not'
     if b.returncode: return 'the Glon one stopped: ' + b.stderr[-300:]
@@ -115,17 +126,8 @@ def refused():
     return [(k, lambda k=k, i=i: both('r%d' % i, cases[k])) for i, k in enumerate(cases)]
 
 
-def lines():
-    d = W + '/crlf'; os.makedirs(d, exist_ok=True)
-    t = open(A + '/translate.py', 'rb').read()
-    open(d + '/a.py', 'wb').write(t.replace(b'\n', b'\r\n'))
-    open(d + '/b.py', 'wb').write(t + b'#\r\r\n# \r# x\n#\r')           # a CR that is not the end of a line stays
-    f = image('line', [0, 5, 7])
-    return [(n, lambda n=n: both('line-' + n, ['--evaluator', f], '%s/%s.py' % (d, n))) for n in 'ab']
-
-
 bad = 0
-for part in parts or ['recipes', 'profiles', 'programs', 'strange', 'refused', 'lines']:
+for part in parts or ['recipes', 'profiles', 'programs', 'strange', 'refused']:
     todo = globals()[part]()
     with cf.ThreadPoolExecutor(int(os.environ.get('JOBS', os.cpu_count()))) as ex:
         said = [(n, f.result()) for n, f in [(n, ex.submit(f)) for n, f in todo]]

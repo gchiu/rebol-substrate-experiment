@@ -1,5 +1,6 @@
-frozen S1:  1d17079be71a2de9: 18320 cells of code, 1212 blocks, evaluator, translator
-native:     1d17079be71a2de9: 18320 cells of code, 1212 blocks, evaluator, translator
-s1-aot: current (translation 1d17079be71a2de9)
+frozen S1:  8bb4f52b695d3c44: 18177 cells of code, 1204 blocks, evaluator, translator
+native:     8bb4f52b695d3c44: 18177 cells of code, 1204 blocks, evaluator, translator
+s1-aot: current (translation 8bb4f52b695d3c44)
 the native translator made itself again, byte for byte
+sha256sum gives the same name
 translate.py gives the same file

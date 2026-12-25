@@ -3,4 +3,3 @@ profiles  9 compared, 0 different
 programs  40 compared, 0 different
 strange   60 compared, 0 different
 refused   14 compared, 0 different
-lines     2 compared, 0 different

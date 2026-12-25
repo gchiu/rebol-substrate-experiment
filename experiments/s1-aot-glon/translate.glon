@@ -1,17 +1,18 @@
 ;; translate.glon -- experiments/s1-aot/translate.py again, in Glon: S1 code as C, for s1_aot.c.
 ;;
-;;   aot/translate SOURCE OUT NAMES FILES     code images: NAMES and FILES are blocks of strings, the first
-;;                                            is the evaluator's
-;;   aot/translate-programs SOURCE OUT FILE   the programs of a test harness
+;;   aot/translate OUT NAMES FILES     code images: NAMES and FILES are blocks of strings, the first is the evaluator's
+;;   aot/translate-programs OUT FILE   the programs of a test harness
 ;;
-;; The C is the same, byte for byte.  SOURCE is translate.py itself: its text is part of the hash that names
-;; a translation.  What the words mean (a leader, a held value, when to hand over) is said there.
+;; The C is the same, byte for byte, but for the name of the translation: translate.py makes it from the images and its
+;; own text, this from the file made (write.glon).  reference.py gives translate.py's file that name.
+;; What the words mean (a leader, a held value, when to hand over) is said in translate.py.
 ;;
-;; Two differences inside.  A block is gone through twice: once for where it ends, then, when every block is
-;; known, for its text; so no text is kept.  And a block already made from the same cells for an earlier image is
+;; Two differences inside.  A block is gone through once for where it ends, then, when every block is known,
+;; again for its text; so no text is kept.  And a block already made from the same cells for an earlier image is
 ;; recognised before it is gone through again, if it ends for the same reason.
 ;;
-;; Needs the file and loop modules, cells.glon, text.glon, blocks.glon and write.glon before it, and a profile with a large managed heap (server-https).
+;; Needs the file and loop modules; cells.glon, text.glon, blocks.glon and write.glon before it; and a profile
+;; with a large managed heap (server-https).
 ;; ---- reading ----
 ;; each: what to do with a piece of the file; then: what to do at its end
 aot/read: func [name each then] [
@@ -48,18 +49,9 @@ aot/start: func [] [
     b/length! aot/line 0
     put/to aot/line
 ]
-aot/source: func [name then] [
-    aot/read name func [piece] [ put/lines piece  either > s/raw-length aot/line 100000 [ aot/full: 0 aot/check-line ] [ none ] ] func [] [
-        sha/tables aot/s aot/u
-        sha/begin aot/k aot/h
-        aot/hash-line
-        then
-    ]
-]
 aot/finish: func [out] [
-    aot/hash-images
-    aot/hash-end
     aot/find-blocks
+    aot/hash
     io/open out 'write func [h] [ aot/out: h  aot/write ] :aot/fail
 ]
 
@@ -104,7 +96,7 @@ aot/good-name?: func [s] [
     ]
     either bad [ 0 ] [ good ]
 ]
-aot/translate: func [source out names files] [
+aot/translate: func [out names files] [
     either either block-len files [ = block-len names block-len files ] [ 0 ] [ none ] [ raise create-sin 'aot 'names-and-files files ]
     either > block-len files 32 [ raise create-sin 'aot 'at-most-31-applications block-len files ] [ none ]
     i: 0
@@ -114,7 +106,7 @@ aot/translate: func [source out names files] [
     ]
     aot/start
     aot/names: names
-    aot/source source func [] [ aot/images files out ]
+    aot/images files out
 ]
 
 ;; ---- programs: `P id start`, `address value` for each cell that is not 0, `E` ----
@@ -143,18 +135,16 @@ aot/program: func [i] [
     b/length! aot/pool + at end
     i
 ]
-aot/translate-programs: func [source out file] [
+aot/translate-programs: func [out file] [
     aot/start
     aot/given: b/make aot/room
     b/length! aot/given 0
     read/begin
-    aot/source source func [] [
-        aot/read file :aot/more-given func [] [
-            read/numbers aot/given " "
-            i: 0
-            loop/while [ < i s/raw-length aot/given ] [ i: + 1 aot/program + i 3 ]
-            aot/finish out
-        ]
+    aot/read file :aot/more-given func [] [
+        read/numbers aot/given " "
+        i: 0
+        loop/while [ < i s/raw-length aot/given ] [ i: + 1 aot/program + i 3 ]
+        aot/finish out
     ]
 ]
 none

@@ -21,6 +21,7 @@ MISTAKES = [
     ('a store over a held value is not seen', 'blocks.glon', 'either aot/hold [\n                        put/text t-hit', 'either 0 [\n                        put/text t-hit'),
     ('a store to SP does not end the block', 'blocks.glon', 'put/int after put/text t-); ] [ none ]\n            1', 'put/int after put/text t-); ] [ none ]\n            0'),
     ('the last instruction of the code is not one', 'blocks.glon', 'either > + a aot/size op aot/end', 'either >= + a aot/size op aot/end'),
+    ('the first digits of the name are of the wrong word of the hash', 'write.glon', 'aot/hex sha/state 0', 'aot/hex sha/state 2'),
 ]
 
 
@@ -49,7 +50,7 @@ def one(m):
 
 
 w = work + '/glon/'
-subprocess.run([sys.executable, A + '/translate.py', work + '/glon.right.h', '--evaluator', w + 'evaluator.txt', 'latex=' + w + 'latex.txt', 'deflate=' + w + 'deflate.txt'], check=True, stdout=subprocess.DEVNULL)
+subprocess.run([sys.executable, H + '/reference.py', work + '/glon.right.h', '--evaluator', w + 'evaluator.txt', 'latex=' + w + 'latex.txt', 'deflate=' + w + 'deflate.txt'], check=True, stdout=subprocess.DEVNULL)
 if lean and subprocess.run([A + '/prove-blocks.sh', lean, work + '/glon.right.h'], capture_output=True).returncode: sys.exit('Lean refuses the right file')
 missed = 0
 with cf.ThreadPoolExecutor(os.cpu_count()) as ex:

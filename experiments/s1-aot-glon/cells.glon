@@ -139,27 +139,6 @@ put/text: masm 1 [
     ARITY 0 EXIT
 ]
 
-;; put/lines ( string -> ): as put/text, but CR LF becomes LF, also across two calls
-put/lines: masm 1 [
-    LIT T_STRING SUB LIT SCRATCH_A !
-    LIT SCRATCH_A @ @ LIT SCRATCH_F !
-    LIT 29460 @ DUP @ ADD LIT SCRATCH_B !
-  pl-loop:
-    LIT SCRATCH_F @ ZBRANCH pl-done
-    LIT SCRATCH_A @ LIT 1 ADD LIT SCRATCH_A !
-    LIT SCRATCH_A @ @ LIT 10 EQ
-    LIT SCRATCH_B @ LIT 29460 @ GT MUL
-    LIT SCRATCH_B @ @ LIT 13 EQ MUL ZBRANCH pl-put
-    LIT SCRATCH_B @ LIT 1 SUB LIT SCRATCH_B !
-  pl-put:
-    LIT SCRATCH_B @ LIT 1 ADD LIT SCRATCH_B !
-    LIT SCRATCH_A @ @ LIT SCRATCH_B @ !
-    LIT SCRATCH_F @ LIT 1 SUB LIT SCRATCH_F !
-    BRANCH pl-loop
-  pl-done:
-    LIT SCRATCH_B @ LIT 29460 @ SUB LIT 29460 @ ! ARITY 0 EXIT
-]
-
 ;; put/numbers ( array i n how -> ): n cells from i in decimal.  how 0: each with a space before it;
 ;; 1: each in parentheses; 3: just the digits.  how 2: the integer i itself, once.
 put/numbers: masm 4 [

@@ -47,13 +47,12 @@ jobs = [(n, work + '/' + n + '/evaluator.txt', [(a, '%s/%s/%s.txt' % (work, n, a
 print('%-12s %-18s %10s %8s %9s' % ('translated', 'by', 'seconds', '/Python', 'MB'))
 for name, ev, apps in jobs:
     with tempfile.TemporaryDirectory() as d:
-        shutil.copy(A + '/translate.py', d + '/source.txt')
         for i, f in enumerate([ev, *(f for _, f in apps)]): shutil.copy(f, '%s/%d.txt' % (d, i))
         with open(d + '/job.glon', 'w') as f:
-            f.write('aot/translate "source.txt" "out.h" reduce [ "evaluator" %s ] reduce [ %s ]\n' % (
+            f.write('aot/translate "out.h" reduce [ "evaluator" %s ] reduce [ %s ]\n' % (
                 ' '.join('"%s"' % n for n, _ in apps), ' '.join('"%d.txt"' % i for i in range(len(apps) + 1))))
         py = [sys.executable, A + '/translate.py', d + '/py.h', '--evaluator', ev, *('%s=%s' % a for a in apps)]
-        t = [run(py) for _ in range(times)]; base = min(x for x, _ in t)
+        t = [run(py) for _ in range(times)]; subprocess.run([sys.executable, H + '/reference.py', *py[2:]], check=True, stdout=subprocess.DEVNULL); base = min(x for x, _ in t)
         print('%-12s %-18s %10.3f %8s %9.1f' % (name, 'translate.py', base, '', max(m for _, m in t) / 1024))
         for how, program, n in glon:
             t = []

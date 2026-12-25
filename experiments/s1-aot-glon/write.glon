@@ -1,6 +1,8 @@
 ;; write.glon -- the hash that names a translation, and the file.
 
 ;; ---- the hash ----
+;; A translation's name is the start of the SHA-256 of the file itself, with the name's 16 digits left out.  So any
+;; difference in the file gives another name, whatever made it, and anyone can work it out from the file.
 aot/k: b/make 64
 aot/h: b/make 8
 aot/fill: func [array numbers] [
@@ -22,7 +24,7 @@ aot/fill aot/h [
 aot/s: b/make 65536
 aot/u: b/make 65536
 aot/hash-line: func [] [ sha/add aot/line  b/length! aot/line 0 ]
-aot/id: none
+aot/id: ""
 aot/hash-end: func [] [
     n: sha/count
     put/byte 128
@@ -41,21 +43,6 @@ aot/hex: func [n] [
         q: - / n d * 16 / n * 16 d
         put/byte + q either > q 9 [ 87 ] [ 48 ]
         d: / d 16
-    ]
-]
-aot/hash-images: func [] [
-    image: 0
-    loop/while [ < image aot/count ] [
-        aot/choose image
-        put/byte 0 put/text aot/name image put/byte 32 put/int aot/end
-        i: 256
-        loop/while [ < i aot/end ] [
-            n: either < - aot/end i 2048 [ - aot/end i ] [ 2048 ]
-            put/numbers aot/pool + aot/at i n 0
-            aot/hash-line
-            i: + i n
-        ]
-        image: + image 1
     ]
 ]
 aot/name: func [image] [ either aot/base [ block-at aot/names image ] [ "program" ] ]
@@ -180,6 +167,21 @@ aot/write: func [] [
             aot/write
         ] [ io/close aot/out func [x] [ aot/report ] :aot/fail ]
     ]
+]
+;; the whole file goes by twice: first to be hashed, then to be written with its name in it
+aot/again: func [] [ aot/step: 0  aot/block: 1  aot/column: 0  aot/was: 0  b/length! aot/line 0 ]
+aot/hash: func [] [
+    sha/tables aot/s aot/u
+    sha/begin aot/k aot/h
+    aot/id: ""
+    aot/again
+    loop/while [ < aot/step 4 ] [
+        aot/more
+        either > s/raw-length aot/line 32768 [ aot/hash-line ] [ none ]
+    ]
+    aot/hash-line
+    aot/hash-end
+    aot/again
 ]
 aot/report: func [] [
     put/text aot/id put/text ": " put/int - aot/highest 256 put/text " cells of code, " put/int aot/blocks put/text " blocks, "
