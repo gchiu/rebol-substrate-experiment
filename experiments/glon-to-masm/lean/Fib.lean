@@ -87,13 +87,14 @@ termination_by n
 
 def opNames : List String := ["ADD", "SUB", "MUL", "DIV", "MOD", "NEG", "EQ", "NE", "LT", "GT", "LE", "GE"]
 def R.show : R → String
-  | .A => "LIT SCRATCH_A" | .B => "LIT SCRATCH_B" | .C => "LIT SCRATCH_C" | .D => "LIT SCRATCH_D" | .F => "LIT SCRATCH_F"
-  | .v i => "LIT {v:f:" ++ toString i ++ "}" | .ret => "LIT {v:f:r}" | .site => "LIT 24619"
+  | .A => "LIT SCRATCH_A" | .B => "LIT SCRATCH_B" | .C => "LIT SCRATCH_C" | .D => "LIT SCRATCH_D"
+  | .v i => "LIT {v:f:" ++ toString i ++ "}" | .ret => "LIT {v:f:r}" | .site => "LIT 24619" | .rp => "LIT REG_RP" | .mem a => s!"LIT {a}"
 def I.show : I → String
   | .lit n => s!"LIT {n}" | .int n => s!"INT {n}" | .none => "NONE" | .get r => s!"{r.show} @" | .set r => s!"{r.show} !"
   | .op id => opNames.getD id.toNat "?" | .dup => "DUP" | .drop => "DROP" | .zb l => s!"ZBRANCH {l}" | .go l => s!"BRANCH {l}"
   | .jsr l => s!"JSR {l}" | .back => "GO" | .lower k => s!"LIT REG_SP @ LIT {k} ADD LIT REG_SP !" | .pick k => s!"LIT REG_SP @ LIT {k} ADD @"
-  | .room => "LIT REG_SP @ LIT SCRATCH_F @ GE ZBRANCH deep"
+  | .fetch => "@" | .store => "!" | .arity n => s!"ARITY {n}" | .exit => "EXIT"
+  | .room => s!"LIT REG_SP @ LIT {"{floor}"} @ GE ZBRANCH deep"
 def text (l : List I) : String := " ".intercalate (l.map I.show)
 
 end Glon

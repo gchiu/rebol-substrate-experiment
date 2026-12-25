@@ -326,6 +326,7 @@ theorem while_correct {top out : String} {cond body : List I} {st : List Int} (I
 Each rule of `shorter`: whatever comes after (c) and whatever is there, the machine does the same with the one as with the other. -/
 
 theorem drop_int (n : Int) (c : List I) (s : S) : run (int n :: drop :: c) s = run c s := rfl
+theorem drop_lit (n : Int) (c : List I) (s : S) : run (lit n :: drop :: c) s = run c s := rfl
 theorem drop_none (c : List I) (s : S) : run (I.none :: drop :: c) s = run c s := rfl
 theorem drop_dup (c : List I) (x : Int) (st : List Int) (m : M) : run (dup :: drop :: c) ⟨x :: st, m⟩ = run c ⟨x :: st, m⟩ := rfl
 theorem drop_get (r : R) (c : List I) (s : S) : run (get r :: drop :: c) s = run c s := rfl

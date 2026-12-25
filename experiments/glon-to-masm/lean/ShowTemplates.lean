@@ -1,6 +1,7 @@
 /- ShowTemplates.lean - the code that is proved right, as text, for check-templates.py.  Each line has a source, or the name of a word of
 support.glon, then | and the code; `f` is the function shown, and names with a colon are labels. -/
 import Fib
+import Cells
 open Glon I R
 def ks : List Int := [0, 1, 5, -1, -5, 536870911, 536870912, -536870912, 1099511627776, -1099511627776, 576460752303423487, -576460752303423488]
 /-- A function: with the check for room if it may call itself. -/
@@ -23,7 +24,8 @@ def main : IO Unit := do
     line s!"[f: func [a b] [{o} a b]]" (fn 2 (text (two ++ Glon.compare id)))
     for k in ks do line s!"[f: func [a] [{o} a {k}]]" (fn 1 (text (load 0 ++ compareK id k)))
   line "[f: func [a b] [= a b] g: func [] [f none none]]" (fn 2 (text (two ++ [jsr "equal", lit 16, op 2])))
-  for (w, c) in [("add", add), ("subtract", subtract), ("multiply", multiply), ("divide", divide), ("integers", integers), ("integer", integer), ("equal", equal), ("over", over)] do
+  for (w, c) in [("add", add), ("subtract", subtract), ("multiply", multiply), ("divide", divide), ("integers", integers), ("integer", integer), ("equal", equal), ("over", over),
+      ("block-at", blockAt), ("block-len", blockLen), ("hold", hold), ("run", runWord)] do
     line w (text c)
   for (w, c) in words do line w (text c)
   let branch (yes no : List I) := s!"{text ([zb "other"] ++ yes ++ [go "end"])} other: {text no} end:"
@@ -45,4 +47,10 @@ def main : IO Unit := do
   line "[f: func [a] [loop/repeat a [1]] g: func [] [f none]]" (fn 1 s!"{text (load 0 ++ [lit 9, jsr "integer", I.set (v 1)])} {loop (repeatTest 1 "out") [int 1]}")
   line "[f: func [a] [loop/range 'i 0 a [i]]]" (fn 1 s!"{text ([int 0] ++ load 0 ++ [I.set (v 3), I.set (v 2)])} {loop (rangeTest 2 3 1 "out") (load 1)}")
   line "[f: func [a] [loop/while [< a 3] [1]]]" (fn 1 s!"{loop (load 0 ++ [int 3, op 8] ++ [zb "out"]) [int 1]}")
+  line "[f: func [b i] [block-at b i]]" (fn 2 (text (two ++ [jsr "block-at"])))
+  line "[f: func [b] [block-len b]]" (fn 1 (text (load 0 ++ [jsr "block-len"])))
+  line "[f: func [b i] [x: block-at b i x]]" (fn 2 (text (two ++ [jsr "block-at", jsr "hold"] ++ assign 2 ++ [drop] ++ load 2)))
+  let put := s!"put!: masm 3 [ {text (putWord ++ [exit])} ]"
+  line s!"[{put} f: func [b i x] [put! b i x]]" (fn 3 (text (two ++ load 2 ++ wordCall 88888 ++ [lit (-1)])))
+  line s!"[{put} f: func [b i] [put! b i 5 block-at b i]]" (fn 2 (text (two ++ [int 5] ++ wordCall 88888 ++ [lit (-1), drop] ++ two ++ [jsr "block-at"])))
   line "programs/fib.glon" s!"F: {text fib1} L2: {text (fib2 ++ [jsr "F"] ++ fib3 ++ [jsr "F"] ++ fib4 ++ [jsr "add"])} L3: fin: {text leave}"

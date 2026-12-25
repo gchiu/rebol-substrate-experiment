@@ -3,11 +3,12 @@ Templates.lean - the code that glon-to-masm writes does what the evaluator's rul
 for variables, calls, loops and returns, whatever the code inside them is, if that code does what it should.
 
 The machine here has a data stack, and named cells: SCRATCH_A to _F, the cells of a function's own (its variables, the counters of its
-loops, and where it goes back to), RV_SITE.  The arithmetic is that of the pinned model of frozen S1 with results that wrap (`Aot.arith`,
+loops, and where it goes back to), RV_SITE, REG_RP; and memory by its
+addresses, for blocks and the return stack.  The arithmetic is that of the pinned model of frozen S1 with results that wrap (`Aot.arith`,
 ../../s1-aot/lean).  prove.sh compares the text of the code below, printed by ShowTemplates.lean, with what the compiler and support.glon have.
 
 Not proved here: that S1 running the cells is this machine (that masm puts these instructions there, that the named cells are different
-cells and no part of the stack, that link.glon fills in the right addresses), that the compiler puts the pieces together as the theorems
+cells and no part of the stack or of a block, that link.glon fills in the right addresses), that the compiler puts the pieces together as the theorems
 ask (which variables it keeps across a call, what it knows to be an integer), g2m/enter, and that the evaluator follows the rules.
 Those are tested, by fuzz.py.
 -/
@@ -19,7 +20,7 @@ set_option linter.unusedVariables false
 
 /-! ## The machine -/
 
-inductive R where | A | B | C | D | F | v (i : Nat) | ret | site deriving DecidableEq, Repr
+inductive R where | A | B | C | D | v (i : Nat) | ret | site | rp | mem (a : Int) deriving DecidableEq, Repr
 
 inductive I where
   | lit (n : Int)          -- LIT n
@@ -35,7 +36,10 @@ inductive I where
   | go (l : String)        -- BRANCH l
   | jsr (l : String)       -- LIT where-to-go-on BRANCH l
   | back                   -- LIT REG_IP !
-  | room                   -- LIT REG_SP @ LIT SCRATCH_F @ GE ZBRANCH {deep}: here, there is room
+  | room                   -- LIT REG_SP @ LIT {floor} @ GE ZBRANCH {deep}: here, there is room
+  | fetch | store          -- @ and ! with an address that was worked out
+  | arity (n : Int)        -- ARITY n: how many results, as a value
+  | exit                   -- EXIT: back to where the top of the return stack says, and that is taken off
   deriving DecidableEq, Repr
 
 abbrev M := R → Int
@@ -69,6 +73,10 @@ def run : List I → S → Out
   | .go l :: _, s => .goes l s
   | .jsr l :: c, s => .calls l c s
   | .room :: c, s => run c s
+  | .fetch :: c, s => match s.st with | a :: st => run c ⟨s.m (.mem a) :: st, s.m⟩ | [] => .bad
+  | .store :: c, s => match s.st with | a :: x :: st => run c ⟨st, s.m.put (.mem a) x⟩ | _ => .bad
+  | .arity n :: c, s => run c ⟨16 * n :: s.st, s.m⟩
+  | .exit :: _, s => .backs (s.m (.mem (s.m .rp))) ⟨s.st, s.m.put .rp (s.m .rp + 1)⟩
   | .back :: _, s => match s.st with | x :: st => .backs x ⟨st, s.m⟩ | [] => .bad
 
 /-! ### Code in its place
@@ -179,11 +187,22 @@ def eqWords : List I :=
    get B, lit 16, op 4, dup, lit 2, op 11, zb "eq-no", lit 5, op 10, zb "eq-not",
    get A, lit 16, op 3, get B, lit 16, op 3, op 6, get C, back]
 def eqNot : List I := [lit 0, get C, back]
+def blockAt : List I := [set C, set B, set A, get A, lit 16, op 4, lit 6, op 6, zb "ba-block", get B, lit 16, op 4, lit 0, op 6, zb "ba-index",
+  get B, lit 0, op 11, zb "ba-range", get B, lit 16, op 3, get A, lit 6, op 1, fetch, op 8, zb "ba-range",
+  get A, lit 4, op 1, get B, lit 16, op 3, op 0, fetch, get C, back]
+def blockLen : List I := [set C, set A, get A, lit 16, op 4, lit 6, op 6, zb "bl-block", get A, lit 6, op 1, fetch, lit 16, op 2, get C, back]
+def hold : List I := [set C, set A, get A, lit 16, op 4, dup, lit 6, op 8, zb "ho-more", drop, get A, get C, back]
+def hoYes : List I := [get A, get C, back]
+def hoMore : List I := [dup, lit 6, op 6, zb "ho-other", drop, get A, lit 5, op 1, fetch, lit 0, op 8, zb "ho-yes", go "ho-no"]
+def hoOther : List I := [lit 12, op 1, dup, lit 2, op 1, op 2, zb "ho-yes", lit 205, go "raise"]
+def runWord : List I := [get rp, lit 1, op 1, set rp, get rp, store, back]
 /-- What follows each label in support.glon's words. -/
 def words : List (String × List I) := [("ad-both", both), ("ad-over", [lit 64, go "raise"]), ("mu-end", [get C, back]), ("mu-zero", [lit 0, go "mu-end"]),
   ("mu-over", [lit 64, go "raise"]), ("di-zero", [drop, set A, lit 96, go "raise"]), ("di-over", [int (-576460752303423488), set A, lit 64, go "raise"]),
   ("in-first", [get D, go "raise"]), ("in-second", [get D, lit 32, op 0, go "raise"]), ("in-not", [get D, go "raise"]),
-  ("eq-words", eqWords), ("eq-no", drop :: eqNot), ("eq-not", eqNot)]
+  ("eq-words", eqWords), ("eq-no", drop :: eqNot), ("eq-not", eqNot),
+  ("ba-block", [lit 11, go "raise"]), ("ba-index", [lit 43, go "raise"]), ("ba-range", [lit 171, go "raise"]), ("bl-block", [lit 12, go "raise"]),
+  ("ho-yes", hoYes), ("ho-more", hoMore), ("ho-other", hoOther), ("ho-no", [lit 205, go "raise"])]
 def prog (l : String) : Option (List I) := words.lookup l
 
 /-! ## Cells -/

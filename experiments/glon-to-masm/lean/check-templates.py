@@ -8,7 +8,7 @@ import reference as r
 
 def numbered(code, keep=()):
     """The same text for the same code, whatever the labels are called"""
-    names = {}; out = []; w = code.split(); told = {'deep', 'raise', 'astray', 'over', 'integers', 'integer', 'add', 'subtract', 'multiply', 'divide', 'equal'} | set(keep)
+    names = {}; out = []; w = code.split(); told = {'deep', 'raise', 'astray', 'over', 'integers', 'integer', 'add', 'subtract', 'multiply', 'divide', 'equal', 'block-at', 'block-len', 'hold', 'run'} | set(keep)
     for i, t in enumerate(w):
         l = t[:-1] if t[-1] == ':' else t if i and w[i - 1] in ('ZBRANCH', 'BRANCH', 'JSR') else ''
         if l and l not in told: names.setdefault(l, '<%d>' % len(names)); t = names[l] + t[len(l):]
@@ -21,13 +21,13 @@ def compiled(source):
     short = source[0] != '['; u = r.Unit(open(H + '/' + source).read() if short else source, False); assert not u.why, u.why
     f = u.fns['f'] if 'f' in u.fns else next(iter(u.fns.values())); code = f.out
     if short: code = ' '.join(a + ':' if b is None else (a + ' ' + b).strip() for a, b in r.shorter(r.operations(code))).split()
-    code = ' '.join(code).replace('{v:%s:' % f.name, '{v:f:').replace('{site:f}', '77777'); return numbered(re.sub(r'(ZBRANCH|BRANCH|JSR) \{(\w+)\}', r'\1 \2', code))
+    code = ' '.join(code).replace('{v:%s:' % f.name, '{v:f:').replace('{site:f}', '77777').replace('{masm:put!}', '88888'); return numbered(re.sub(r'(ZBRANCH|BRANCH|JSR) \{([\w-]+)\}', r'\1 \2', code))
 
 
 def support():
     """The words of support.glon, in pieces: from the start, and from each label"""
     text = re.sub(r';;[^\n]*', '', open(H + '/support.glon').read()); out = {}
-    for name in ['add', 'subtract', 'multiply', 'divide', 'integers', 'integer', 'equal', 'over']:
+    for name in ['add', 'subtract', 'multiply', 'divide', 'integers', 'integer', 'equal', 'over', 'block-at', 'block-len', 'hold', 'run']:
         code = re.search(r'g2m/' + name + r': masm 0 \[(.*?)\]', text, re.S)[1].replace('LIT REG_IP !', 'GO').replace('BRANCH 0', 'BRANCH ' + ('ad-both' if name == 'subtract' else 'raise'))
         pieces = {name: []}; at = name
         for t in code.split():
