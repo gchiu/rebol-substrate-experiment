@@ -1,0 +1,11 @@
+;; return from inside an operation, and what the evaluator does when its cell for return is overwritten; return.txt has the calls
+[
+mark: 'green
+inside: func [n] [ + 1 + 2 either > n 0 [ return n ] [ 3 ] ]
+gives: func [n] [ return n ]
+gives-two: func [n] [ return gives n ]
+four: func [a b c d] [ + a d ]
+gives-four: func [n] [ return four n n n n ]
+three-and-one: func [a b c] [ either > a 0 [ d: 1 ] [ 0 ]  a ]
+gives-three: func [n] [ return three-and-one n 1 1 ]
+]

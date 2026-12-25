@@ -1,0 +1,10 @@
+;; a variable that changes while its old value waits, two mistakes at once; changes.txt has the calls
+[
+mark: 'green
+changes: func [x] [ y: + x either 1 [ x: mark 3 ] [ 0 ]  + x 1 ]
+changes-in-loop: func [x n] [ y: + x 1  loop/repeat n [ y: + x 1  x: mark ]  y ]
+times-large: func [a] [ * a 576460752303423487 ]
+both-wrong: func [a b] [ + a b ]
+less-both-wrong: func [a b] [ < a b ]
+any: func [] [ + both-wrong mark none less-both-wrong none mark ]      ;; so that no parameter is known to be an integer
+]

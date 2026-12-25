@@ -1,0 +1,22 @@
+an overflow of + is let through                         2 programs differ
++ k overflows one too late                              23 programs differ
+* k is not checked when k is large                      1 programs differ
+/ 0 goes to the fast path                               7 programs differ
+< and <= are taken for each other                       2 programs differ
+the type of the second argument is not checked          28 programs differ
+the second argument is checked first                    1 programs differ
+0 is true                                               4 programs differ
+none is true                                            3 programs differ
+words are compared by their cells                       2 programs differ
+a value from a branch is trusted after it               NOT NOTICED 
+a variable set in one branch counts as set              25 programs differ
+what is known outlives an assignment                    1 programs differ
+return leaves values on the stack                       1 programs differ
+return does not stop where the evaluator does           7 programs differ
+the index of four names is forgotten                    6 programs differ
+a loop trusts what its body changes                     1 programs differ
+loop/range runs once too often                          1 programs differ
+no result is not none                                   8 programs differ
+redefined words are not noticed                         2 programs differ
+globals that hold a function are not noticed            1 programs differ
+an argument is taken for an integer                     40 programs differ

@@ -1,0 +1,8 @@
+;; the same where a function does it to itself; return-self.txt has the calls
+[
+mark: 'green
+own-fourth: func [a b c] [ return d: + a b ]
+own-fourth-before: func [a b c] [ d: 1  return d: + a b ]
+again: func [n a b c] [ either > n 0 [ return again - n 1 + a b b c ] [ return a ] ]
+no-return: func [n a b c] [ either > n 0 [ return no-return - n 1 + a b b c ] [ a ] ]
+]

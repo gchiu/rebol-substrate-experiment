@@ -4,12 +4,12 @@ each call answers, which SIN! it raises, and what the globals hold after it.  GL
 one to believe).  Each program has 3 functions and 30 calls, some of them after a function or + has been given a new meaning.
 
 --compiler CMD: compile with CMD FILE OUT instead of reference.py."""
-import re, os, random, shlex, subprocess, sys
+import glob, os, random, re, shlex, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 H = os.path.dirname(os.path.abspath(__file__))
 NUMBERS = [0, 1, -1, 2, 3, 7, -5, 10, 16, 536870911, 536870912, -536870912, -536870913, 2 ** 40, -2 ** 40, 2 ** 58, -2 ** 58, 2 ** 59 - 1, -2 ** 59, 2 ** 59 - 2, 759250124, 759250125]
 SMALL = [0, 1, 2, 3, -1, 5]
-OTHER = ['none', "'red", "'green", '"text"', ':f0', '[ 1 2 ]', 'mark', ':+', "judge [ raise create-sin 'a 'b 3 ]"]
+OTHER = ['none', "'red", "'green", '"text"', ':f0', '[ 1 2 ]', 'mark', ':+', 'block-at [ green: ] 0', 'block-at [ :red ] 0', "judge [ raise create-sin 'a 'b 3 ]"]
 GLOBALS = ['count', 'total', 'app/state', 'mark']
 
 
@@ -27,6 +27,9 @@ class Gen:
             if y < .68: return ':' + r.choice(self.vars) if self.vars else '1'
             if y < .71: return 'none'
             return self.num()
+        if x < .33 and self.vars:                               # two values that are often no integers, or a large number written out
+            v = r.choice(self.vars); w = r.choice(self.vars + ['mark', 'mark', '536870912', '1152921504606847', '576460752303423487', '-576460752303423488'])
+            return '%s %s %s' % (r.choice('+ * < = = /'.split()), v, w)
         if x < .62: return '%s %s %s' % (r.choice('+ - * / + - *'.split()), self.expr(d - 1), self.expr(d - 1))
         if x < .74: return '%s %s %s' % (r.choice('< > <= >= = ='.split()), self.expr(d - 1), self.expr(d - 1))
         if x < .82: return 'either %s [ %s ] [ %s ]' % (self.expr(d - 1), self.body(d - 1, 2), self.body(d - 1, 2))
@@ -80,8 +83,8 @@ class Gen:
         src = '[\n%s\n%s\n]\n' % ('\n'.join('%s: %s' % (g, "'green" if g == 'mark' else i) for i, g in enumerate(GLOBALS)), '\n'.join(self.function(i) for i in range(3)))
         calls = []; r = self.r
         for k in range(30):
-            n, p, fuel = r.choice(self.fns); a = [r.choice(OTHER) if r.random() < .12 else str(r.choice(NUMBERS if r.random() < .4 else SMALL)) for _ in range(p)]
-            if fuel: a[0] = str(r.randrange(5))
+            n, p, fuel = r.choice(self.fns); a = [r.choice(OTHER) if r.random() < .2 else str(r.choice(NUMBERS if r.random() < .4 else SMALL)) for _ in range(p)]
+            if fuel: a[0] = str(r.randrange(4))
             c = ' '.join([n] + a); x = r.random()
             c = 'invoke :%s' % c if x < .1 else '+ 1 ' + c if x < .2 else 'either 1 [ %s ] [ 0 ]' % c if x < .3 else c
             calls.append('[ judge [ %s ] ]' % c if x < .99 else '[ w: func [ ] [ return %s ] judge [ w ] ]' % c)
@@ -91,20 +94,29 @@ class Gen:
         return src, calls
 
 
+def cases():
+    """What random programs meet too seldom.  Many calls to a run, but one to a run if it may stop the machine"""
+    for f in sorted(glob.glob(H + '/cases/*.txt')):
+        l = open(f).read().split('\n')[:-1]; n = 1 if 'return' in f else 40
+        for i in range(0, len(l), n): yield f[:-4] + '.glon', l[i:i + n]
+
+
 def one(a):
-    glon, work, seed, compiler = a; r = random.Random(seed); src, calls = Gen(r).program(); d = '%s/%d' % (work, seed); os.makedirs(d, exist_ok=True)
+    glon, work, seed, compiler, only, k = a; r = random.Random(seed); src, calls = Gen(r).program() if seed else (open(only[0]).read(), only[1]); d = '%s/%d%s' % (work, seed, '' if seed else '-%d' % k); os.makedirs(d, exist_ok=True)
     def w(n, t): open(d + '/' + n, 'w').write(t); return d + '/' + n
     s = w('src.glon', src); c = [w('c%02d.glon' % i, x + '\n') for i, x in enumerate(calls)]
     p = subprocess.run([*compiler, s, d + '/masm.glon'], capture_output=True, text=True)
     if p.returncode: return seed, 'refused', p.stdout[-300:] + p.stderr[-300:]
     said = []
     for extra in [], [H + '/support.glon', H + '/link.glon', d + '/masm.glon']:
-        try: q = subprocess.run([glon, s, *extra, *c], capture_output=True, text=True, timeout=10)
+        try: q = subprocess.run([glon, s, *extra, *c], capture_output=True, encoding='latin-1', timeout=5)
         except subprocess.TimeoutExpired: return seed, 'slow', ''
         said.append((q.returncode, re.sub(r'#\[word \d+\]', '#[word]', q.stdout).split('\n')[3 if extra else 1:], q.stderr if q.returncode else ''))
     if 'code space exhausted' in said[1][2]: return seed, 'too large', ''
     if 'halted' in said[0][2]:                              # the machine stops: at the same place, after the same output?
         at = [x[2].split('glon: ')[-1] for x in said]
+        rp = [int((re.search(r'RP=(\d+)', x[2]) or [0, 0])[1]) for x in said]
+        if all(20480 <= x < 20600 for x in rp): return seed, 'both out of stack', ''       # endless recursion: how deep it gets may differ
         if at[0] == at[1] and said[0][:2] == said[1][:2]: subprocess.run(['rm', '-r', d]); return seed, 'both stop', ''
         return seed, 'DIFFERENT', 'stops: %s %s' % tuple(at)
     if said[0][:2] == said[1][:2]: subprocess.run(['rm', '-r', d]); return seed, 'same', len(said[0][1])
@@ -118,12 +130,12 @@ def main():
     if len(a) not in (3, 4): sys.exit(__doc__)
     glon, work, n = os.path.abspath(a[0]), os.path.abspath(a[1]), int(a[2]); seed = int(a[3]) if len(a) > 3 else 1; count = {}; shown = 0
     with ThreadPoolExecutor(os.cpu_count()) as pool:
-        for s, how, more in pool.map(one, [(glon, work, seed + i, compiler) for i in range(n)]):
+        for s, how, more in pool.map(one, [(glon, work, 0, compiler, c, k) for k, c in enumerate(cases())] + [(glon, work, seed + i, compiler, None, 0) for i in range(n)]):
             count[how] = count.get(how, 0) + 1
             if how == 'same': count['lines'] = count.get('lines', 0) + more
-            elif how not in ("both stop", "too large", "slow"):
+            elif how not in ("both stop", "both out of stack", "too large", "slow"):
                 shown += 1
-                if shown <= 12: print(s, how, more)
+                if shown <= 12: print(s or 'a case:', how, more)
     print(', '.join('%s %d' % x for x in sorted(count.items()))); sys.exit(any(x in count for x in ('DIFFERENT', 'refused')))
 
 

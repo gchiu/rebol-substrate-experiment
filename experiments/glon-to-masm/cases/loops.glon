@@ -1,0 +1,13 @@
+;; loops that change what they use; variables without a value; loops.txt has the calls
+[
+mark: 'green
+changes-in-while: func [x n] [ y: + x 1  i: 0  loop/while [ < i n ] [ y: * x 2  i: + i 1  x: either > i 1 [ mark ] [ x ] ]  y ]
+changes-in-condition: func [x] [ y: + x 1  loop/while [ y: + x 1  x: mark  0 ] [ ]  x ]
+range-word: func [i n] [ s: 0  loop/range 'i 0 n [ s: + s i  i: 7 ]  + s i ]
+range-none: func [n] [ i: mark  loop/range 'i 0 n [ ]  + i 1 ]
+nested: func [n] [ s: 0  loop/range 'i 0 n [ loop/range 'j i n [ s: + s * i j ] ]  s ]
+from-loop: func [n] [ loop/range 'i 0 100 [ either = i n [ return * i i ] [ 0 ] ]  -1 ]
+unset: func [n] [ either n [ x: 1 ] [ 0 ]  x ]
+unset-order: func [n] [ either n [ x: 1 ] [ 0 ]  + mark x ]
+from-branch: func [a n] [ y: mark  either n [ y: + a 1 ] [ 0 ]  + y 1 ]
+]

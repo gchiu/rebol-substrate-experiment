@@ -1,0 +1,23 @@
+a-string: not compiled: a string
+a-block: not compiled: a block as a value
+a-word: not compiled: a word as a value: 'red
+a-function: not compiled: takes the value of ok without using it
+a-large-number: not compiled: a number too large: 576460752303423488
+block-words: not compiled: block-at is not supported
+does-invoke: not compiled: invoke is not supported
+does-do: not compiled: do is not supported
+does-judge: not compiled: judge is not supported
+does-raise: not compiled: raise is not supported
+inner-function: not compiled: func is not supported
+block-not-written-out: not compiled: either needs a block written out
+loop-body-in-a-variable: not compiled: loop/repeat needs a block written out
+unknown-word: not compiled: s/length is not defined in this source
+unknown-set: not compiled: sets nowhere, which is not a variable of this source
+sets-native: not compiled: assigns print
+missing-argument: not compiled: an argument is missing
+global-name: not compiled: global/limit: names with local/ and global/ are not supported
+odd-parameter: not compiled: a parameter that is not a plain word
+same-parameter: not compiled: two parameters of one name
+many-names: not compiled: more than 16 parameters and locals
+calls-one: not compiled: calls block-words, which is not compiled
+calls-that: not compiled: calls calls-one, which is not compiled

@@ -1,0 +1,10 @@
+;; words and other values compared, and print; values.txt has the calls
+[
+mark: 'green
+same: func [a b] [ = a b ]
+either-same: func [a b] [ either = a b [ 1 ] [ 2 ] ]
+print-as-value: func [n] [ either print n [ 1 ] [ 2 ] ]
+print-last: func [n] [ print n ]
+print-stored: func [n] [ x: print n  x ]
+any: func [] [ + same mark none either-same none mark ]             ;; so that no parameter is known to be an integer
+]
