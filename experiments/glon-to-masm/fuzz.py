@@ -9,7 +9,7 @@ A program is run whole first.  If it then does not get to its end, each of its c
 machine does not hide the others.  The last lines count every call: what was compared, and what was not and why.  After each call a
 probe looks if compiled code was entered at all (a function puts where to go back to into a cell of its own): calls that were evaluated both
 times, and lines that call nothing, did the same but say little about compiled code, and are counted apart."""
-import glob, os, random, re, shlex, subprocess, sys
+import glob, hashlib, os, random, re, shlex, shutil, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 H = os.path.dirname(os.path.abspath(__file__))
 NUMBERS = [0, 1, -1, 2, 3, 7, -5, 10, 16, 536870911, 536870912, -536870912, -536870913, 2 ** 40, -2 ** 40, 2 ** 58, -2 ** 58, 2 ** 59 - 1, -2 ** 59, 2 ** 59 - 2, 759250124, 759250125]
@@ -148,6 +148,7 @@ def run(glon, files, limit):
     """How it ends (end, stop, space, slow), the lines it printed, and more: where the machine stopped and what its RP was"""
     try: q = subprocess.run([glon, *files], capture_output=True, encoding='latin-1', timeout=limit); out, err = q.stdout, q.stderr
     except subprocess.TimeoutExpired as e: return 'slow', (e.stdout or b'').decode('latin-1').split('\n')[:-1], ''
+    out, err = out.replace('\r\n', '\n'), err.replace('\r\n', '\n')
     out, err = (re.sub(r'(SIN! escape \w+) \d+', r'\1 #', x) for x in (out, err))        # the number of a function's place in all that is loaded
     lines = re.sub(r'#\[word \d+\]|(?<=\[ 1536 )\d+(?= 0 0 0)', '#', out).split('\n')        # the numbers symbols have inside
     if 'code space exhausted' in err: return 'space', lines, ''
@@ -157,6 +158,11 @@ def run(glon, files, limit):
         ip, sp, rp = map(int, m.groups())
         return 'stop', lines, 'IP=%d %s' % (ip, err.split('glon: ')[-1]), rp
     return 'end', lines + [str(q.returncode)], re.sub(r'.*?glon: ', '', err, flags=re.S) if q.returncode else ''
+
+
+def keep_sum(name, *runs):
+    """For comparing machines: with SUMS=DIR, a file for each program says what both its runs did, as a hash, or that one took too long"""
+    if os.environ.get('SUMS'): open('%s/%s' % (os.environ['SUMS'], name), 'w').write('slow' if any(r[0] == 'slow' for r in runs) else hashlib.sha256(repr([r[:3] for r in runs]).encode()).hexdigest())
 
 
 def judge(a, b):
@@ -186,7 +192,7 @@ def probe(masm):
 def one(a):
     """The program's own verdict, and one for each call"""
     glon, work, seed, compiler, only, k = a; r = random.Random(seed); src, calls = Gen(r).program() if seed else (open(only[0]).read(), only[1]); d = '%s/%d%s' % (work, seed, '' if seed else '-%d' % k); os.makedirs(d, exist_ok=True)
-    def w(n, t): open(d + '/' + n, 'w').write(t); return d + '/' + n
+    def w(n, t): open(d + '/' + n, 'w', newline='\n').write(t); return d + '/' + n
     texts = calls; s = w('src.glon', src); c = [w('c%02d.glon' % i, x + '\n') for i, x in enumerate(calls)]
     p = subprocess.run([*compiler, s, d + '/masm.glon', '--partial'], capture_output=True, text=True); n = re.search(r'(\d+) of (\d+) functions compiled', p.stdout)
     if not n: return seed, 'refused' if p.returncode == 1 else 'DIFFERENT', {'refused': len(c)}, p.stdout[-300:] + p.stderr[-300:], (0, 3)
@@ -197,7 +203,7 @@ def one(a):
         x, y = run(glon, [s, *cs], limit), run(glon, [*before, *(f for c in cs for f in (c, look))], limit)
         ran = [l == RAN for l in y[1] if l in (RAN, NOT)]; y = (y[0], [l for l in y[1] if l not in (RAN, NOT)], *y[2:])
         return (x[0], x[1][1:], *x[2:]), (y[0], y[1][skip:], *y[2:]), ran
-    x, y, ran = both(c, 5 if seed else 20); how = judge(x, y)
+    x, y, ran = both(c, 5 if seed else 20); how = judge(x, y); keep_sum('%d-%d' % (seed, k), x, y)
     if how == 'DIFFERENT':
         k = next((i for i, (u, v) in enumerate(zip(x[1], y[1])) if u != v), -1)
         return seed, how, {how: 1}, 'line %d: evaluated %s %s, compiled %s %s' % (k, (x[0], *x[2:]), x[1][k:k + 2], (y[0], *y[2:]), y[1][k:k + 2]), n
@@ -211,7 +217,7 @@ def one(a):
         for i, f in enumerate(c):
             x, y, ran = both([f], 2); v = judge(x, y); z = kind(i, v, ran[:1] == [True]); calls[z] = calls.get(z, 0) + 1
             if v == 'DIFFERENT': how = v; why = 'call %d alone: evaluated %s %s, compiled %s %s' % (i, (x[0], *x[2:]), x[1][-3:], (y[0], *y[2:]), y[1][-3:])
-    if how != 'DIFFERENT': subprocess.run(['rm', '-r', d])
+    if how != 'DIFFERENT': shutil.rmtree(d)
     return seed, how, calls, why, n
 
 

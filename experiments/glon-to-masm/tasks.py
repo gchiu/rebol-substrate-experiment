@@ -8,9 +8,9 @@ which no compiled function was entered are counted apart.
 
 A task has little stack, and running out of it is a SIN! that says which of the two stacks it was.  Compiled code needs less of the return stack, so
 it may be the other one, or later, or never.  What such a round leaves behind can then differ, and it is counted by which version ran out."""
-import os, random, re, subprocess, sys
+import os, random, re, shutil, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
-from fuzz import Gen, run, judge, probe, RAN, NOT, H
+from fuzz import Gen, run, judge, probe, keep_sum, RAN, NOT, H
 TASK = os.path.abspath(os.environ.get('GLON_TASK') or H + '/../../modules/task.glon')
 PUT = "[ keep!: masm 3 [ LIT SCRATCH_C ! LIT SCRATCH_B ! DUP LIT 16 MOD SUB LIT SCRATCH_A ! LIT SCRATCH_C @ LIT SCRATCH_A @ LIT 2 ADD LIT SCRATCH_B @ LIT 16 DIV ADD ! ARITY 0 EXIT ] ]\n"
 
@@ -42,7 +42,7 @@ def verdict(x, y):
 
 def one(a):
     glon, work, seed = a; r = random.Random(seed); src, calls = Gen(r).program(); d = '%s/%d' % (work, seed); os.makedirs(d, exist_ok=True)
-    def w(n, t): open(d + '/' + n, 'w').write(t); return d + '/' + n
+    def w(n, t): open(d + '/' + n, 'w', newline='\n').write(t); return d + '/' + n
     s = w('src.glon', src); t = rounds(r, calls); c = [w('r%02d.glon' % i, x + '\n') for i, x in enumerate(t)]; keep = w('keep.glon', PUT)
     p = subprocess.run([sys.executable, H + '/reference.py', s, d + '/masm.glon', '--partial'], capture_output=True, text=True)
     if not os.path.exists(d + '/masm.glon'): return seed, 'refused', {'refused': len(c)}, ''
@@ -53,7 +53,7 @@ def one(a):
         ran = [l == RAN for l in y[1] if l in (RAN, NOT)]; y = (y[0], [l for l in y[1] if l not in (RAN, NOT)], *y[2:])
         return (x[0], x[1][3:], *x[2:]), (y[0], y[1][5:], *y[2:]), ran
     def kind(v, ran): return v if v != 'same' else 'same, compiled' if ran else 'same, evaluated both times'
-    x, y, ran = both(c); how = verdict(x, y); count = {}; why = ''; real = [i for i, q in enumerate(t) if ' spawn [' in q]
+    x, y, ran = both(c); keep_sum('t%d' % seed, x, y); how = verdict(x, y); count = {}; why = ''; real = [i for i, q in enumerate(t) if ' spawn [' in q]
     if how == 'same' and len(ran) == len(c):
         for i in real: v = kind(how, ran[i]); count[v] = count.get(v, 0) + 1
     else:
@@ -61,7 +61,7 @@ def one(a):
         for i in real:
             x, y, ran = both([c[i]]); v = kind(verdict(x, y), ran[:1] == [True]); count[v] = count.get(v, 0) + 1
             if v == 'DIFFERENT': how = v; why = why or 'round %d: %s %s' % (i, x[1][-11:], y[1][-11:])
-    if how != 'DIFFERENT': subprocess.run(['rm', '-r', d])
+    if how != 'DIFFERENT': shutil.rmtree(d)
     return seed, how, count, why
 
 
