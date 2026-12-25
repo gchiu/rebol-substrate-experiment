@@ -4,7 +4,7 @@ each call answers, which SIN! it raises, and what the globals hold after it.  GL
 one to believe).  Each program has 3 functions and 30 calls, some of them after a function or + has been given a new meaning.
 
 --compiler CMD: compile with CMD FILE OUT instead of reference.py."""
-import os, random, shlex, subprocess, sys
+import re, os, random, shlex, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 H = os.path.dirname(os.path.abspath(__file__))
 NUMBERS = [0, 1, -1, 2, 3, 7, -5, 10, 16, 536870911, 536870912, -536870912, -536870913, 2 ** 40, -2 ** 40, 2 ** 58, -2 ** 58, 2 ** 59 - 1, -2 ** 59, 2 ** 59 - 2, 759250124, 759250125]
@@ -30,7 +30,7 @@ class Gen:
         if x < .62: return '%s %s %s' % (r.choice('+ - * / + - *'.split()), self.expr(d - 1), self.expr(d - 1))
         if x < .74: return '%s %s %s' % (r.choice('< > <= >= = ='.split()), self.expr(d - 1), self.expr(d - 1))
         if x < .82: return 'either %s [ %s ] [ %s ]' % (self.expr(d - 1), self.body(d - 1, 2), self.body(d - 1, 2))
-        if x < .86: return self.assign(d)
+        if x < .87: return self.assign(d)
         if x < .885: return 'print ' + self.expr(d - 1)
         if x < .90: return 'return ' + self.expr(d - 1)
         if x < .93 and self.loops < 2: return self.loop(d)
@@ -48,7 +48,9 @@ class Gen:
     def assign(self, d):
         r = self.r; x = r.random()
         if x < .2: g = r.choice(GLOBALS); return ("set '%s %s" if r.random() < .3 or '/' not in g and r.random() < .3 else '%s: %s') % (g, self.expr(d - 1))
-        v = r.choice(self.locals + self.free); return '%s: %s' % (v, self.expr(d - 1))
+        v = r.choice(self.locals + self.free)
+        if x < .5: return 'either %s [ %s: %s %s ] [ %s ]' % (self.expr(0), v, r.choice(['mark', 'none', ':a' if 'a' in self.vars else 'none']), self.num(), self.num())
+        return '%s: %s' % (v, self.expr(d - 1))
 
     def loop(self, d):
         r = self.r; self.loops += 1; x = r.random(); k = 'k%d' % self.loops
@@ -99,7 +101,7 @@ def one(a):
     for extra in [], [H + '/support.glon', H + '/link.glon', d + '/masm.glon']:
         try: q = subprocess.run([glon, s, *extra, *c], capture_output=True, text=True, timeout=10)
         except subprocess.TimeoutExpired: return seed, 'slow', ''
-        said.append((q.returncode, q.stdout.split('\n')[3 if extra else 1:], q.stderr if q.returncode else ''))
+        said.append((q.returncode, re.sub(r'#\[word \d+\]', '#[word]', q.stdout).split('\n')[3 if extra else 1:], q.stderr if q.returncode else ''))
     if 'code space exhausted' in said[1][2]: return seed, 'too large', ''
     if 'halted' in said[0][2]:                              # the machine stops: at the same place, after the same output?
         at = [x[2].split('glon: ')[-1] for x in said]
@@ -119,7 +121,7 @@ def main():
         for s, how, more in pool.map(one, [(glon, work, seed + i, compiler) for i in range(n)]):
             count[how] = count.get(how, 0) + 1
             if how == 'same': count['lines'] = count.get('lines', 0) + more
-            elif how not in ('both stop', 'too large'):
+            elif how not in ("both stop", "too large", "slow"):
                 shown += 1
                 if shown <= 12: print(s, how, more)
     print(', '.join('%s %d' % x for x in sorted(count.items()))); sys.exit(any(x in count for x in ('DIFFERENT', 'refused')))

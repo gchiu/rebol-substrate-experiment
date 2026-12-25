@@ -41,9 +41,9 @@ def read(text):
         if c == '"':
             at = text.find('"', at + 1) + 1
             if not at: raise No('a string without its end')
-        elif c.isdigit() or c == '-' and text[at + 1:at + 2].isdigit():
+        elif digit(c) or c == '-' and digit(text[at + 1:at + 2]):
             at += 1
-            while at < len(text) and text[at].isdigit(): at += 1
+            while at < len(text) and digit(text[at]): at += 1
         else:
             while at < len(text) and text[at] not in ' \t\n\v\f\r[]': at += 1
             if at - start > 60: raise No('a word of more than 60 letters: ' + text[start:at])
@@ -52,7 +52,22 @@ def read(text):
     return stack[0]
 
 
-def number(t): return t[0].isdigit() or t[0] == '-' and t[1:2].isdigit()
+def digit(c): return '0' <= c <= '9'
+def number(t): return digit(t[0]) or t[0] == '-' and digit(t[1:2])
+
+
+def kind(x):
+    """What the reader makes of it"""
+    if isinstance(x, Block): return 'block'
+    if number(x): return 'number'
+    if x[0] == '"': return 'string'
+    if x[0] == "'": return 'lit'
+    if x[0] == ':' and len(x) > 1: return 'get'
+    return 'set' if x[-1] == ':' and len(x) > 1 else 'word'
+
+
+def bare(x): return x[1:] if kind(x) in ('lit', 'get') else x[:-1] if kind(x) == 'set' else x
+def is_lit(b, i): return i < len(b) and kind(b[i]) == 'lit'
 
 
 class Source:
@@ -68,7 +83,7 @@ class Source:
             x = b[i]
             if x == 'vocabulary': raise No('vocabulary is not supported')
             if x == 'do' and i + 1 < len(b) and isinstance(b[i + 1], Block): self.top(b[i + 1]); i += 2; continue
-            if isinstance(x, str) and x[-1] == ':' and len(x) > 1 and x[0] not in "\"'":
+            if kind(x) == 'set':
                 n = x[:-1]
                 if n in self.functions or n in self.data: raise No(n + ' is defined twice')
                 if b[i + 1:i + 2] == ['func'] and i + 3 < len(b) and isinstance(b[i + 2], Block) and isinstance(b[i + 3], Block):
@@ -82,15 +97,15 @@ class Fn:
     def __init__(self, unit, name):
         self.u, self.name, self.out = unit, name, []; self.params, self.body = unit.src.functions[name]
         for p in self.params:
-            if not isinstance(p, str) or number(p) or p[0] in "\"':" or p[-1] == ':' or '/' in p or p in KEYWORD: raise No('a parameter that is not a plain word')
+            if kind(p) != 'word' or p == ':' or '/' in p or p in KEYWORD: raise No('a parameter that is not a plain word')
         if len(set(self.params)) != len(self.params): raise No('two parameters of one name')
         self.vars = list(self.params); self.local = []; self.find_locals(self.body)
-        self.hidden = self.most_hidden = 0; self.touched = False; self.d = 0; self.deepest = 1
+        self.hidden = self.most_hidden = 0; self.touched = False; self.d = self.binds = 0; self.deepest = 1
 
     def find_locals(self, b):
         for x in b:
             if isinstance(x, Block): self.find_locals(x)
-            elif x[-1] == ':' and x[0] not in "\"':" and '/' not in x and len(x) > 1:
+            elif kind(x) == 'set' and '/' not in x:
                 n = x[:-1]
                 if n in self.params or n in self.u.src.data or n in self.u.src.functions or 'local/' + n in self.local: continue
                 self.local.append('local/' + n)
@@ -145,7 +160,7 @@ class Fn:
                     self.say('LIT %d EQ ZBRANCH %s' % (HASHED - 1, l))
                 self.say('LIT %d LIT %d !' % (HASHED, SITE))
                 if unsure: self.say('%s:' % l)
-        self.at(self.slot(v)); self.say('!'); self.sure.add(v); self.maybe.add(v)
+        self.binds += 1; self.at(self.slot(v)); self.say('!'); self.sure.add(v); self.maybe.add(v)
 
     def need_unset(self, v):
         if (self.name, v) not in self.u.unset: self.u.unset.add((self.name, v)); self.u.changed = True
@@ -178,7 +193,7 @@ class Fn:
     def find_ranged(self, b):
         for i, x in enumerate(b):
             if isinstance(x, Block): yield from self.find_ranged(x)
-            elif x == 'loop/range' and i + 1 < len(b) and isinstance(b[i + 1], str) and b[i + 1][0] == "'": yield b[i + 1][1:]
+            elif x == 'loop/range' and is_lit(b, i + 1): yield bare(b[i + 1])
 
     def result(self, k):
         if k > self.u.result.get(self.name, 0): self.u.result[self.name] = k; self.u.changed = True
@@ -204,22 +219,22 @@ class Fn:
 
     def expr(self, b, i):
         if i >= len(b): raise No('an argument is missing')
-        x = b[i]; i += 1; self.known = None
-        if isinstance(x, Block): raise No('a block as a value')
-        if number(x):
+        x = b[i]; i += 1; self.known = None; t = kind(x)
+        if t == 'block': raise No('a block as a value')
+        if t == 'number':
             n = int(x)
             if not -HIGH - 1 <= n <= HIGH: raise No('a number too large: ' + x)
             self.say('INT %d' % n); self.push(); self.k = 0; return i
-        if x[0] == '"': raise No('a string')
-        if x[0] == "'": raise No('a word as a value: ' + x)
+        if t == 'string': raise No('a string')
+        if t == 'lit': raise No('a word as a value: ' + x)
         if x == 'none': self.say('NONE'); self.push(); self.k = 1; return i
-        if x[0] == ':' and len(x) > 1:
+        if t == 'get':
             t, v = self.what(x[1:])
             if t != 'var': raise No('takes the value of %s without using it' % x[1:])
             self.load(v); return i
-        if x[-1] == ':' and len(x) > 1: i = self.value(b, i); self.assign(x[:-1]); return i
-        if x == 'set' and i < len(b) and isinstance(b[i], str) and b[i][0] == "'" and self.what(x)[0] == '':
-            w = b[i][1:]
+        if t == 'set': i = self.value(b, i); self.assign(bare(x)); return i
+        if x == 'set' and is_lit(b, i) and self.what(x)[0] == '':
+            w = bare(b[i])
             if w not in self.u.src.data: raise No('sets %s, which is not a variable of this source' % w)
             if w in self.params: raise No('sets %s, a parameter' % w)
             i = self.value(b, i + 1); self.u.plain(w); self.say('DUP LIT {slot:%s} !' % w); return i
@@ -250,7 +265,7 @@ class Fn:
         for p in params:
             i = self.value(b, i)
             if self.k > self.u.kind.get((f, p), 0): self.u.kind[f, p] = self.k; self.u.changed = True
-        self.say('CALL %s' % self.u.entry(f)); self.d -= len(params); self.push(); self.k = self.u.result.get(f, 0); return i
+        self.say('CALL %s' % self.u.entry(f)); self.d -= len(params); self.push(); self.k = self.u.result.get(f, 0); self.known = None; return i
 
     # ---- arithmetic: the operands go to SCRATCH_A and SCRATCH_B, or the second is a number k ----
     def check(self, cell, kind, op, known):
@@ -259,10 +274,11 @@ class Fn:
         if k and v: self.whole.add(v)
 
     def two(self, op, b, i, check=True):
-        i = self.value(b, i); one = self.k, self.known; k = None
-        if i < len(b) and isinstance(b[i], str) and number(b[i]) and -HIGH - 1 <= int(b[i]) <= HIGH: k = int(b[i]); i += 1; self.say('LIT SCRATCH_A !'); self.d -= 1; two = 0, None
+        i = self.value(b, i); one = self.k, self.known; k = None; binds = self.binds
+        if i < len(b) and kind(b[i]) == 'number' and -HIGH - 1 <= int(b[i]) <= HIGH: k = int(b[i]); i += 1; self.say('LIT SCRATCH_A !'); self.d -= 1; two = 0, None
         else:
             i = self.value(b, i); two = self.k, self.known; self.say('LIT SCRATCH_B ! LIT SCRATCH_A !'); self.d -= 2
+        if self.binds != binds: one = one[0], None                       # the second argument gave a variable another value
         if check: self.check('SCRATCH_A', 0, op, one); self.check('SCRATCH_B', 1, op, two)
         self.kinds = one[0], two[0]; return i, k
 
@@ -316,7 +332,7 @@ class Fn:
     def truth(self, b, i):
         """A value as 0 or not 0"""
         x = b[i] if i < len(b) else None
-        if isinstance(x, str) and self.what(x) == ('native', x) and (x in COMPARE or x == '='):
+        if x is not None and kind(x) == 'word' and self.what(x)[0] == 'native' and (x in COMPARE or x == '='):
             self.u.guard(x); return (self.do_equal if x == '=' else self.do_compare)(x, b, i + 1, False)
         i = self.value(b, i)
         if self.k: self.say('LIT SCRATCH_A ! LIT SCRATCH_A @ LIT 0 NE LIT SCRATCH_A @ NONE NE MUL')
@@ -332,8 +348,8 @@ class Fn:
         """The variables a loop may give another value"""
         for i, x in enumerate(b):
             if isinstance(x, Block): yield from self.assigned(x)
-            elif x[-1] == ':' and len(x) > 1: yield self.what(x[:-1])[1]
-            elif x == 'loop/range' and i + 1 < len(b) and isinstance(b[i + 1], str): yield self.what(b[i + 1][1:])[1]
+            elif kind(x) == 'set': yield self.what(bare(x))[1]
+            elif x == 'loop/range' and is_lit(b, i + 1): yield self.what(bare(b[i + 1]))[1]
 
     def may(self, b):
         """What a loop's block assigns may have its value from the round before"""
@@ -364,9 +380,9 @@ class Fn:
         """Where the expression at i ends"""
         if i >= len(b): raise No('an argument is missing')
         x = b[i]; i += 1
-        if isinstance(x, Block) or number(x) or x[0] in "\"':" or x == 'none': return i
-        if x[-1] == ':' and len(x) > 1 or x == 'return': return self.skip(b, i)
-        if x == 'set' and i < len(b) and isinstance(b[i], str) and b[i][0] == "'": return self.skip(b, i + 1)
+        if kind(x) not in ('set', 'word') or x == 'none': return i
+        if kind(x) == 'set' or x == 'return': return self.skip(b, i)
+        if x == 'set' and is_lit(b, i): return self.skip(b, i + 1)
         t, v = self.what(x); n = 0
         if t == 'function': n = len(self.u.src.functions[v][0])
         if t in ('native', 'loop'): n = {'print': 1, 'either': 3, 'loop/range': 4}.get(v, 2)
@@ -385,7 +401,7 @@ class Fn:
         self.loop(body, inside); self.say('%s: NONE' % out); self.hidden -= 1; self.got(1); return i + 1
 
     def do_range(self, op, b, i):
-        if i >= len(b) or not isinstance(b[i], str) or b[i][0] != "'" or len(b[i]) < 2: raise No('loop/range needs a word written out')
+        if not is_lit(b, i) or len(b[i]) < 2: raise No('loop/range needs a word written out')
         w = b[i][1:]
         if '/' in w or w[-1] == ':': raise No('loop/range with ' + w)
         if w in self.params: v = w
@@ -527,10 +543,11 @@ class Writer:
         out = []; skip = False
         for i, x in enumerate(b):
             if skip: skip = False; out.append(x); continue
-            if isinstance(x, Block): out.append(self.source(f, x)); continue
-            if number(x) or x[0] in "\"'" or x in ('none', 'return'): out.append(x if not number(x) else str(int(x))); continue
-            if x == 'set' and i + 1 < len(b) and isinstance(b[i + 1], str) and b[i + 1][0] == "'": out.append(x); skip = True; continue
-            a, w, z = ('', x[:-1], ':') if x[-1] == ':' and len(x) > 1 else (':', x[1:], '') if x[0] == ':' and len(x) > 1 else ('', x, ''); t, v = f.what(w)
+            t = kind(x)
+            if t == 'block': out.append(self.source(f, x)); continue
+            if t in ('number', 'string', 'lit') or x in ('none', 'return'): out.append(x if t != 'number' else str(int(x))); continue
+            if x == 'set' and is_lit(b, i + 1): out.append(x); skip = True; continue
+            a, z = ':' * (t == 'get'), ':' * (t == 'set'); t, v = f.what(bare(x))
             out.append("set '%s" % v if z and t == 'global' else a + v + z)
         return '[%s]' % ' '.join(out)
 
@@ -567,7 +584,8 @@ def main():
     if not u.every: sys.exit('no functions')
     if u.why and not partial: sys.exit(1)
     if not u.fns: sys.exit('nothing to compile')
-    w = Writer(u); open(a[1], 'wb').write(('\n'.join(w.lines) + '\n').encode('latin-1'))
+    w = Writer(u); text = ('\n'.join(w.lines) + '\n').encode('latin-1'); at = text.index(b'\n', text.index(b';; source')) + 1
+    open(a[1], 'wb').write(text[:at] + b';; content ' + hashlib.sha256(text).hexdigest().encode() + b'\n' + text[at:])
     print('%d of %d functions compiled, %d cells of code' % (len(u.fns), len(u.every), w.cells))
 
 
