@@ -18,13 +18,13 @@ def main():
     w = lambda n, t: (open(work + '/' + n, 'w').write(t), work + '/' + n)[1]; cells = {}
 
     def made(source, name):
-        masm = '%s/%s.masm.glon' % (work, name); r = subprocess.run([sys.executable, H + '/reference.py', source, masm], capture_output=True, text=True, check=True); cells[name] = int(re.search(r'(\d+) cells', r.stdout)[1])
+        masm = '%s/%s.masm.glon' % (work, name); r = subprocess.run([sys.executable, H + '/reference.py', source, masm, '--partial'], capture_output=True, text=True, check=True); cells[name] = int(re.search(r'(\d+) cells', r.stdout)[1])
         return [source, H + '/support.glon', H + '/link.glon', masm]
     size = lambda *files: (subprocess.run([work + '/dump', *files], env=dict(os.environ, S1_DUMP=work + '/i.txt'), check=True, stdout=subprocess.DEVNULL), int(open(work + '/i.txt').readline()))[1]
     none = w('none.glon', '[ 0 ]\n'); print('support.glon and link.glon: %d cells' % (size(H + '/support.glon', H + '/link.glon', none) - size(none)))
     print('| | cells | frozen S1, ms | native, ms | to load, ms | memory, MB |\n|---|---|---|---|---|---|')
     def prepare(p):
-        name, call, times = p; files = made('%s/programs/%s.glon' % (H, name), name); native = '%s/%s.native' % (work, name)
+        name, call, times = p; files = made(m.PLACE.get(name, '%s/programs/%s.glon' % (H, name)), name); native = '%s/%s.native' % (work, name)
         subprocess.run([work + '/dump', *files, none], env=dict(os.environ, S1_DUMP='%s/%s.txt' % (work, name)), check=True, stdout=subprocess.DEVNULL)
         subprocess.run([sys.executable, m.A + '/translate.py', native + '.h', '--evaluator', work + '/evaluator.txt', '%s=%s/%s.txt' % (name, work, name)], check=True, stdout=subprocess.DEVNULL)
         m.cc(native, P, *m.RUNTIME, frozen, '-DS1_AOT_BLOCKS="%s.h"' % native, m.A + '/s1_aot.c'); return files, w(name + '.run.glon', '[ %s ]\n' % ' '.join([call] * times)), native
