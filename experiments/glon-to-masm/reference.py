@@ -507,17 +507,53 @@ class Unit:
         return ' '.join('%s: LIT {word:%s} LIT SCRATCH_A ! LIT 128 BRANCH {raise}' % (l, w) for w, l in self.errors.items()).split()
 
 
-def chunks(words):
-    """The code in pieces that masm takes: at most 511 tokens, 64 labels and 128 references each"""
-    pieces = [[]]; tokens = labels = refs = i = 0
+def operations(words):
+    """The words in twos: an operation and its operand, '' if it has none, None for a label"""
+    out = []; i = 0
     while i < len(words):
         w = words[i]
-        if w[-1] == ':': n = 1; item = (w[:-1], None)
-        elif w in OPERAND or w in ('INT', 'ARITY'): n = 2; item = (w, words[i + 1])
-        else: n = 1; item = (w, '')
-        if w in ('JSR', 'GO'): tokens += 2
+        if w[-1] == ':': out.append((w[:-1], None)); i += 1
+        elif w in OPERAND or w in ('INT', 'ARITY'): out.append((w, words[i + 1])); i += 2
+        else: out.append((w, '')); i += 1
+    return out
+
+
+def cell(op): return op[0] == 'LIT' and (op[1][:3] == '{v:' or op[1][:6] == '{slot:' or op[1] == 'SCRATCH_A')
+
+
+def shorter(ops):
+    """What does nothing is left out.  Each operation is looked at once, with those kept just before it"""
+    out = []; get, put = ('@', ''), ('!', '')
+    for op in ops:
+        w, a = op; back = lambda n: out[-n] if len(out) >= n else ('', '')
+        if a is None:                                                    # a jump to where it goes anyway
+            n = 1
+            while back(n)[1] is None: n += 1
+            if back(n) == ('BRANCH', w): del out[-n]
+        elif back(1)[0] in ('BRANCH', 'GO'): continue                    # nothing comes here
+        elif w == 'DROP':
+            if back(1)[0] in ('INT', 'NONE', 'DUP'): out.pop(); continue
+            if back(1) == get and cell(back(2)): del out[-2:]; continue
+            if back(1) == put and cell(back(2)):                         # a value given to a variable and not used further
+                n = 6 if back(3) == put and back(4) == ('LIT', '%d' % SITE) else 3
+                if back(n) == ('DUP', ''): del out[-n]; continue
+        elif op == get and cell(back(1)):
+            v = back(1)
+            if back(2) == put and back(3) == v: out[-3:] = [('DUP', ''), v, put]; continue
+            if back(2) == get and back(3) == v: out[-1:] = [('DUP', '')]; continue
+        elif op == put and cell(back(1)) and back(2) == get and back(3) == back(1): del out[-3:]; continue
+        elif w == 'ZBRANCH' and back(1) == ('MUL', '') and back(2) == ('LIT', '16'): del out[-2:]
+        out.append(op)
+    return out
+
+
+def chunks(words):
+    """The code in pieces that masm takes: at most 511 tokens, 64 labels and 128 references each"""
+    pieces = [[]]; tokens = labels = refs = 0
+    for item in shorter(operations(words)):
+        w = item[0]; n = 1 + (item[1] not in (None, '')) + 2 * (w in ('JSR', 'GO'))
         if tokens + n > 500 or labels > 60 or refs > 120: pieces.append([]); tokens = labels = refs = 0
-        pieces[-1].append(item); tokens += n; labels += item[1] is None; refs += w in ('ZBRANCH', 'BRANCH', 'CALL', 'JSR'); i += n
+        pieces[-1].append(item); tokens += n; labels += item[1] is None; refs += w in ('ZBRANCH', 'BRANCH', 'CALL', 'JSR')
     return pieces
 
 
