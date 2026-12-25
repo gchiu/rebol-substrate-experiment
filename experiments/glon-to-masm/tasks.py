@@ -11,7 +11,7 @@ it may be the other one, or later, or never.  What such a round leaves behind ca
 import os, random, re, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 from fuzz import Gen, run, judge, probe, RAN, NOT, H
-TASK = os.path.abspath(H + '/../../modules/task.glon')
+TASK = os.path.abspath(os.environ.get('GLON_TASK') or H + '/../../modules/task.glon')
 PUT = "[ keep!: masm 3 [ LIT SCRATCH_C ! LIT SCRATCH_B ! DUP LIT 16 MOD SUB LIT SCRATCH_A ! LIT SCRATCH_C @ LIT SCRATCH_A @ LIT 2 ADD LIT SCRATCH_B @ LIT 16 DIV ADD ! ARITY 0 EXIT ] ]\n"
 
 
