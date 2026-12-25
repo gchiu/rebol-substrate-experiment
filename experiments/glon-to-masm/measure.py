@@ -62,4 +62,4 @@ def main():
     for s in sizes: print('| %s | %d | %d | %d | %d |' % s)
 
 
-main()
+if __name__ == "__main__": main()

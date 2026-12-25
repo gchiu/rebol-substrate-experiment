@@ -530,30 +530,11 @@ class Writer:
 
     def function(self, n):
         """The word the evaluator calls, a copy of the source, and the function's new body"""
-        f = self.u.fns[n]; k = len(f.params); say = self.lines.append; words = ['LIT', '{table}', 'CALL', '{ready}', 'ZBRANCH', 'no']
-        for j, p in enumerate(f.params):
-            words += ['LIT', 'REG_SP', '@', 'LIT', '%d' % (k - 1 - j), 'ADD', '@']
-            words += 'LIT 16 MOD LIT 0 EQ ZBRANCH no'.split() if self.u.kind.get((n, p), 0) == 0 else 'CALL {plain} ZBRANCH no'.split()
-        words += ['CALL', '@' + self.u.entry(n)]
-        if self.u.result.get(n, 0) == 2: words += 'DUP LIT -1 EQ ZBRANCH one DROP LIT 0 EXIT one:'.split()
-        words += 'LIT 16 EXIT no: LIT {again} CALL run-block LIT SCRATCH_A ! LIT SCRATCH_A @ ZBRANCH zero LIT SCRATCH_B !'.split()
-        drop = ('LIT REG_SP @ LIT %d ADD LIT REG_SP !' % k).split() if k else []
-        words += drop + 'LIT SCRATCH_B @ LIT 16 EXIT zero:'.split() + drop + 'LIT 0 EXIT'.split()
-        out = []; at = i = 0
-        while i < len(words):
-            w = words[i]
-            if w[-1] == ':': out.append(w); i += 1; continue
-            if w in OPERAND:
-                a = words[i + 1]; i += 2
-                if a[0] in '{@': self.fill.append((n + '.in', at + OPERAND[w], a[1:-1] + ('' if a != '{again}' and a != '{table}' else ' ' + n) if a[0] == '{' else a)); a = '0'
-                out.append(w + ' ' + a)
-            else: out.append(w); i += 1
-            at += SIZE.get(w, 2)
-        self.cells += at
-        say('%s.in: masm %d [' % (n, k)); say(' '.join(out)); say(']')
+        f = self.u.fns[n]; k = len(f.params); say = self.lines.append; self.cells += 7
+        say('%s.in: masm %d [ LIT 0 BRANCH 0 ]' % (n, k))
         say('%s.copy: func [%s] %s' % (n, ' '.join(f.params), self.source(f, f.body)))
         say('%s.stub: func [%s] [%s]' % (n, ' '.join('p%d' % (j + 1) for j in range(k)), ' '.join([n + '.in'] + [':p%d' % (j + 1) for j in range(k)])))
-        say('%s.again: [invoke g2m/pick %s.table :%s.copy%s]' % (n, self.base, n, (' g2m/arg %d' % k) * k))
+        say('%s.again: [invoke g2m/pick %s.table :%s.copy%s]' % (n, self.base, n, (' g2m/arg %d' % (k + 1)) * k))
 
     def source(self, f, b):
         """A body again, with each name written so that it means what it was taken to mean"""
@@ -574,6 +555,12 @@ class Writer:
         calls = min(1 + f.size for f in u.fns.values()); depth = max(f.deepest for f in u.fns.values()) + 1
         say('do ['); say('%s.table: g2m/unit %d %d [%s] [%s] [%s] [%s]' % (self.base, calls, depth, ' '.join(sorted(u.guards) + ['create-sin', 'raise'] + names),
                                                                              ' '.join(sorted(u.plains)), ' '.join(locals_), ' '.join(names))); say(']')
+        say('do [')
+        for n in names:
+            f = u.fns[n]; p, off = self.place[u.entry(n)]; kinds = ' '.join('%d' % min(1, u.kind.get((n, x), 0)) for x in f.params)
+            say('%s.entry: g2m/entry %s.table [%s] + g2m/code :%s %d %s.again' % (n, self.base, kinds, self.piece(p), off, n))
+            say('g2m/put :%s.in 1 + 1 g2m/at %s.entry' % (n, n)); say('g2m/put :%s.in 3 g2m/code :g2m/enter' % n)
+        say(']')
         for i in range(0, len(self.fill), 60):
             say('do [')
             for code, at, what in self.fill[i:i + 60]:
@@ -581,8 +568,6 @@ class Writer:
                 elif what[:5] == 'slot:': say("g2m/put :%s %d g2m/slot '%s" % (code, at, what[5:]))
                 elif what[:5] == 'site:': say('g2m/put :%s %d g2m/number-at + 3 g2m/at :%s' % (code, at, what[5:]))
                 elif what[:5] == 'word:': say("g2m/put-word :%s %d '%s" % (code, at, what[5:]))
-                elif what[:6] == 'again ': say('g2m/put-block :%s %d %s.again' % (code, at, what[6:]))
-                elif what[:6] == 'table ': say('g2m/put :%s %d + 1 g2m/at %s.table' % (code, at, self.base))
                 else: say('g2m/put :%s %d g2m/code :g2m/%s' % (code, at, what))
             say(']')
         say('do [')

@@ -155,9 +155,12 @@ g2m/plain: masm 0 [
   pl-sin:
     LIT 14 EQ EXIT
 ]
-;; g2m/ready ( table -> 1|0 ): may the compiled code run?  Sets SCRATCH_C and SCRATCH_F
-g2m/ready: masm 0 [
-    LIT SCRATCH_D !
+;; g2m/enter ( arguments record -> result count ): where the evaluator's word for each compiled function goes.  The record of a function is
+;; an array like a unit's: 0 the unit's table   1 how many parameters   2 where its code begins   3 a block for the evaluator to run
+;; instead   then from 4 what each parameter must be: 0 an integer, 1 a plain value.
+;; May the compiled code run?  Then SCRATCH_C and SCRATCH_F are set
+g2m/enter: masm 0 [
+    LIT 0 ! LIT 0 @ @ LIT SCRATCH_D !
     LIT SCRATCH_D @ LIT 8 ADD LIT SCRATCH_E !
     LIT SCRATCH_D @ LIT 4 ADD @ LIT SCRATCH_C !
   re-guard:
@@ -199,13 +202,41 @@ g2m/ready: masm 0 [
     LIT SCRATCH_F @ LIT 24634 @ LT ZBRANCH re-yes
     LIT 24634 @ LIT SCRATCH_F !
   re-yes:
-    LIT 1 EXIT
+    LIT 0 @ LIT SCRATCH_E !
+    LIT SCRATCH_E @ LIT 1 ADD @ LIT SCRATCH_B !
+    LIT REG_SP @ LIT SCRATCH_A !
+  en-each:
+    LIT SCRATCH_B @ ZBRANCH en-call
+    LIT SCRATCH_A @ @ LIT SCRATCH_E @ LIT 3 ADD LIT SCRATCH_B @ ADD @ ZBRANCH en-integer
+    CALL 0 ZBRANCH re-no
+    BRANCH en-next
+  en-integer:
+    LIT 16 MOD LIT 0 EQ ZBRANCH re-no
+  en-next:
+    LIT SCRATCH_A @ LIT 1 ADD LIT SCRATCH_A !
+    LIT SCRATCH_B @ LIT 1 SUB LIT SCRATCH_B !
+    BRANCH en-each
+  en-call:
+    LIT 0 >R LIT SCRATCH_E @ LIT 2 ADD @ LIT 0 !
+  en-back:
+    DUP LIT -1 EQ ZBRANCH en-one
+    DROP LIT 0 EXIT
+  en-one:
+    LIT 16 EXIT
+  re-failed:
+    LIT 1 LIT SCRATCH_D @ LIT 1 ADD ! BRANCH re-no
   re-tight:
     DROP
   re-no:
+    LIT 0 @ LIT 16 MUL LIT 0 @ LIT 3 ADD @ CALL run-block
+    LIT SCRATCH_A ! LIT SCRATCH_A @ ZBRANCH en-none
+    LIT SCRATCH_B !
+  en-none:
+    LIT 16 DIV LIT 1 ADD @ LIT REG_SP @ ADD LIT 1 ADD LIT REG_SP !
+    LIT SCRATCH_A @ ZBRANCH en-zero
+    LIT SCRATCH_B @ LIT 16 EXIT
+  en-zero:
     LIT 0 EXIT
-  re-failed:
-    LIT 1 LIT SCRATCH_D @ LIT 1 ADD ! LIT 0 EXIT
 ]
 
 ;; ---- back to the evaluator ----
@@ -231,8 +262,8 @@ g2m/pick: masm 2 [
   pi-done:
     LIT SCRATCH_E @ ARITY 1 EXIT
 ]
-;; g2m/arg ( n -> value ): in a block run for a function of n parameters, the next of them.  Those already given lie above
-;; the others, so the next one is always as deep
+;; g2m/arg ( n -> value ): in the block that a record has for a function of n - 1 parameters, the next of them.  Those already given
+;; lie above the others and the record, so the next one is always as deep
 g2m/arg: masm 1 [ LIT 16 DIV LIT REG_SP @ ADD @ ARITY 1 EXIT ]
 ;; g2m/astray: `return` has its value, but RV_SITE is no longer its own function's.  The evaluator then returns from the nearest call of
 ;; the function that RV_SITE names, or stops the machine if there is none.  So it does here: it runs [return g2m/held], with that

@@ -112,7 +112,7 @@ def run(glon, files, limit):
     """How it ends (end, stop, space, slow), the lines it printed, and more: where the machine stopped and what its RP was"""
     try: q = subprocess.run([glon, *files], capture_output=True, encoding='latin-1', timeout=limit); out, err = q.stdout, q.stderr
     except subprocess.TimeoutExpired as e: return 'slow', (e.stdout or b'').decode('latin-1').split('\n')[:-1], ''
-    lines = re.sub(r'#\[word \d+\]', '#[word]', out).split('\n')
+    lines = re.sub(r'#\[word \d+\]|(?<=\[ 1536 )\d+(?= 0 0 0)', '#', out).split('\n')        # the numbers symbols have inside
     if 'code space exhausted' in err: return 'space', lines, ''
     if 'halted' in err:
         ip, sp, rp = map(int, re.search(r'IP=(\d+) SP=(\d+) RP=(\d+)', err).groups())
