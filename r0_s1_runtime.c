@@ -3338,8 +3338,9 @@ static void emit_build_hash(void) {
     asm_branch(zloop);
     asm_patch_here(j_zdone);
     /* insert each pair: for i in [0, count), RV_WORD = data[2i], slot = i.
-     * RV_SITE is the loop counter: it is written only by r_return and is never
-     * live during binding, so using it here preserves the caller's RV_T4. */
+     * RV_SITE is the loop counter: r_return reads its site only after its
+     * argument, so it is not live during binding; using it here preserves the
+     * caller's RV_T4. */
     e_cell(RV_T3); asm_toR();                    /* save count on R (hash_insert clobbers RV_T3's role) */
     asm_lit(0); e_setc(RV_SITE);                 /* i = 0 */
     cell iloop = asm_here();
@@ -4744,17 +4745,19 @@ static void emit_invoke_closure(void) {
  * return address. Intermediate activations' epilogues never run. */
 static void emit_return(void) {
     r_return = asm_here();
-    /* site_id = M[RV_BLK + BLK_SITE] */
-    e_cell(RV_BLK); asm_lit(BLK_SITE); asm_host(HOST_ADD); asm_fetch(); emit_decode_site(); e_setc(RV_SITE);
-    e_cell(RV_SITE); asm_lit(0); asm_host(HOST_EQ);
-    cell j_ok = asm_zbranch_fwd();
-    asm_host(HOST_DUMP); asm_halt();                 /* return outside function */
-    asm_patch_here(j_ok);
+    /* outside a function the block's raw site is 0 or -1 (decoded: 0) */
+    e_cell(RV_BLK); asm_lit(BLK_SITE); asm_host(HOST_ADD); asm_fetch();
+    asm_dup(); asm_lit(1); asm_host(HOST_ADD); asm_host(HOST_MUL);
+    cell j_outside = asm_zbranch_fwd();
     /* evaluate the return argument (one sub-expression) -> [r.., N] */
     to_subexpr[n_subexpr++] = emit_call_fwd();
+    /* site_id = M[RV_BLK + BLK_SITE]: only now, since the argument may
+     * overwrite RV_SITE (another `return`, a fourth binding in a context,
+     * `func`), while the running block is the same after it as before */
+    e_cell(RV_BLK); asm_lit(BLK_SITE); asm_host(HOST_ADD); asm_fetch(); emit_decode_site(); e_setc(RV_SITE);
     /* preserve result set into RV_RES_BUF */
-    e_pop_to(RV_T6);                                 /* RV_T6 = tagged N */
-    e_cell(RV_T6); asm_lit(16); asm_host(HOST_DIV); e_setc(RV_N); /* RV_N = count */
+    asm_dup(); e_pop_to(RV_T6);                      /* RV_T6 = tagged N */
+    asm_lit(16); asm_host(HOST_DIV); e_setc(RV_N);   /* RV_N = count */
     asm_lit(0); e_setc(RV_T4);
     cell pres_loop = asm_here();
     e_cell(RV_T4); e_cell(RV_N); asm_host(HOST_LT);
@@ -4767,10 +4770,8 @@ static void emit_return(void) {
     /* find the live activation with site_id (walk RV_FRAME chain) */
     e_cell(RV_FRAME); e_setc(RV_T2);
     cell find_loop = asm_here();
-    e_cell(RV_T2); asm_lit(0); asm_host(HOST_EQ);
-    cell j_nonzero = asm_zbranch_fwd();
-    asm_host(HOST_DUMP); asm_halt();                 /* no matching activation */
-    asm_patch_here(j_nonzero);
+    e_cell(RV_T2);
+    cell j_none = asm_zbranch_fwd();
     e_cell(RV_T2); asm_lit(FRAME_SITE); asm_host(HOST_ADD); asm_fetch();
     e_cell(RV_SITE); asm_host(HOST_EQ);
     cell j_nomatch = asm_zbranch_fwd();
@@ -4804,6 +4805,9 @@ static void emit_return(void) {
     asm_patch_here(j_trapframe);
     e_cell(RV_T2); asm_fetch(); e_setc(RV_T2);         /* frame = prev */
     asm_branch(find_loop);
+    asm_patch_here(j_outside);                       /* return outside function */
+    asm_patch_here(j_none);                          /* no matching activation */
+    asm_host(HOST_DUMP); asm_halt();
 }
 
 /* INVOKE-RAW: ( raw -- result-set )  call a first-class RAW S1 fragment.
