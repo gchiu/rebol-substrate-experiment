@@ -109,6 +109,8 @@ def cases():
         l = open(f).read().split('\n')[:-1]; n = 1 if 'return' in f else 40
         for i in range(0, len(l), n): yield f[:-4] + '.glon', l[i:i + n]
     for f in 'add', 'subtract', 'multiply', 'divide': yield H + '/cases/arithmetic.glon', ['[ judge [ %s %d %d ] ]' % (f, a, b) for a in NUMBERS for b in NUMBERS]
+    f = H + '/cases/constants.glon'; names = re.findall(r'^(\S+): func', open(f).read(), re.M)
+    for i in range(0, len(names), 7): yield f, ['[ judge [ %s %d ] ]' % (n, a) for n in names[i:i + 7] for a in NUMBERS]
 
 
 def run(glon, files, limit):
@@ -118,7 +120,9 @@ def run(glon, files, limit):
     lines = re.sub(r'#\[word \d+\]|(?<=\[ 1536 )\d+(?= 0 0 0)', '#', out).split('\n')        # the numbers symbols have inside
     if 'code space exhausted' in err: return 'space', lines, ''
     if 'halted' in err:
-        ip, sp, rp = map(int, re.search(r'IP=(\d+) SP=(\d+) RP=(\d+)', err).groups())
+        m = re.search(r'IP=(\d+) SP=(\d+) RP=(\d+)', err)
+        if not m: return 'stop', lines, err, 0
+        ip, sp, rp = map(int, m.groups())
         return 'stop', lines, 'IP=%d %s' % (ip, err.split('glon: ')[-1]), rp
     return 'end', lines + [str(q.returncode)], err if q.returncode else ''
 

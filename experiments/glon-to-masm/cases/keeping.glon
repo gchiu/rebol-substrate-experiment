@@ -1,0 +1,9 @@
+;; variables that must be kept when a function calls itself
+[
+argument: func [n] [ m: * n 10 either n [ r: argument either 1 [ m: + 70 n - n 1 ] [ 0 ] + r m ] [ 0 ] ]
+argument-old: func [n] [ m: * n 10 either n [ r: argument either > n 2 [ m: + 70 n - n 1 ] [ - n 1 ] + * 1000 r m ] [ 5 ] ]
+round: func [n] [ s: * n 10 r: 0 i: 0 loop/while [ < i 2 ] [ r: + r s r: + r either n [ round - n 1 ] [ 0 ] i: + i 1 ] r ]
+round-range: func [n] [ s: * n 10 r: 0 loop/range 'i 0 3 [ r: + r * s i r: + r either n [ round-range - n 1 ] [ 0 ] ] r ]
+even: func [n] [ m: * n 3 either n [ + m odd either 1 [ m: + m 1 - n 1 ] [ 0 ] ] [ 1 ] ]
+odd: func [n] [ m: * n 7 either n [ k: even - n 1 + k m ] [ 0 ] ]
+]

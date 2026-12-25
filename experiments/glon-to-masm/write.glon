@@ -219,15 +219,22 @@ w/locals: func [j] [
     i: s/raw-at u/arity f
     loop/while [ < i s/raw-at u/vars f ] [ w/sort-in s/raw-at v/name + * 20 f i  i: + i 1 ]
 ]
+w/lines: 0
+w/begin: func [] [
+    ;; a `do` has up to 60 lines: the reader takes at most 512 values in a block, and three lines of an entry have 22
+    either = w/lines * 60 / w/lines 60 [ either w/lines [ line "]" ] [ none ] line "do [" ] [ none ]
+    w/lines: + w/lines 1
+]
+w/end: func [] [ either w/lines [ line "]" ] [ none ] w/lines: 0 ]
 w/entry: func [j] [
     f: s/raw-at w/names j
     l: + 22001 f
     n: s/raw-at u/arity f
-    put/function f put/text ".entry: g2m/entry " put/base put/text ".table " put/int s/raw-at u/size f put/text " ["
+    w/begin put/function f put/text ".entry: g2m/entry " put/base put/text ".table " put/int s/raw-at u/size f put/text " ["
     w/times n func [j] [ either j [ put/byte 32 ] [ none ] put/int < 0 s/raw-at v/kind + * 20 f j ]
     put/text "] + g2m/code :" put/piece - s/raw-at l/piece l 1 put/byte 32 put/int s/raw-at l/at l put/byte 32 put/function f line ".again"
-    put/text "g2m/put :" put/function f put/text ".in 1 + 1 g2m/at " put/function f line ".entry"
-    put/text "g2m/put :" put/function f line ".in 3 g2m/code :g2m/enter"
+    w/begin put/text "g2m/put :" put/function f put/text ".in 1 + 1 g2m/at " put/function f line ".entry"
+    w/begin put/text "g2m/put :" put/function f line ".in 3 g2m/code :g2m/enter"
 ]
 ;; what goes into cells is put there by lines of up to 200 that have the piece and w/base in common
 w/key: func [j] [
@@ -253,12 +260,6 @@ w/base: func [j] [
     either = type 7 [ put/text "g2m/number-at + 3 g2m/at :" put/function value ] [
     either = type 9 [ put/text "g2m/code :" put/piece s/raw-at x/code j ] [ put/text "+ 1 g2m/at " put/function / value 64 put/text ".entry" ]
     ] ] ] ]
-]
-w/lines: 0
-w/begin: func [] [
-    ;; a `do` has up to 60 lines
-    either = w/lines * 60 / w/lines 60 [ either w/lines [ line "]" ] [ none ] line "do [" ] [ none ]
-    w/lines: + w/lines 1
 ]
 w/word: func [j] [
     either = 8 s/raw-at x/type j [
@@ -288,17 +289,16 @@ w/group: func [i] [
 ]
 w/link: func [] [
     w/table
-    line "do [" w/times w/count :w/entry line "]"
+    w/times w/count :w/entry w/end
     w/times x/count :w/word
     w/times x/count func [j] [ either s/raw-at x/said j [ none ] [ w/group j ] ]
-    either w/lines [ line "]" ] [ none ]
-    line "do ["
-    w/times w/count func [j] [ f: s/raw-at w/names j  put/text "g2m/check '" put/function f put/text " :" put/function f put/text " :" put/function f line ".copy" ]
+    w/end
+    w/times w/count func [j] [ f: s/raw-at w/names j  w/begin put/text "g2m/check '" put/function f put/text " :" put/function f put/text " :" put/function f line ".copy" ]
     w/times w/count func [j] [
         f: s/raw-at w/names j
-        put/text "g2m/install " put/base put/text ".table :" put/function f put/text " :" put/function f put/text ".copy :" put/function f line ".stub"
+        w/begin put/text "g2m/install " put/base put/text ".table :" put/function f put/text " :" put/function f put/text ".copy :" put/function f line ".stub"
     ]
-    line "none" line "]"
+    w/begin line "none" w/end
 ]
 
 ;; ---- SHA-256 of an array, written in the line ----

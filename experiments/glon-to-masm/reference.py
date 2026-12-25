@@ -624,12 +624,12 @@ class Writer:
         depth = sum(f.deepest + f.saved + 3 for f in u.fns.values())
         say('do ['); say('%s.table: g2m/unit %d [%s] [%s] [%s] [%s]' % (self.base, depth, ' '.join(sorted(u.guards) + ['create-sin', 'raise'] + names),
                                                                              ' '.join(sorted(u.plains)), ' '.join(locals_), ' '.join(names))); say(']')
-        say('do [')
+        entries = []
         for n in names:
             f = u.fns[n]; p, off = self.place[u.entry(n)]; size = f.size; kinds = ' '.join('%d' % min(1, u.kind.get((n, x), 0)) for x in f.params)
-            say('%s.entry: g2m/entry %s.table %d [%s] + g2m/code :%s %d %s.again' % (n, self.base, size, kinds, self.piece(p), off, n))
-            say('g2m/put :%s.in 1 + 1 g2m/at %s.entry' % (n, n)); say('g2m/put :%s.in 3 g2m/code :g2m/enter' % n)
-        say(']')
+            entries.append('%s.entry: g2m/entry %s.table %d [%s] + g2m/code :%s %d %s.again' % (n, self.base, size, kinds, self.piece(p), off, n))
+            entries.append('g2m/put :%s.in 1 + 1 g2m/at %s.entry' % (n, n)); entries.append('g2m/put :%s.in 3 g2m/code :g2m/enter' % n)
+        self.does(entries)
         many, single = {}, []
         for code, at, what in self.fill:
             if what[0] == '@': p, off = self.place[what[1:]]; base = 'g2m/code :' + self.piece(p)
@@ -642,11 +642,12 @@ class Writer:
             many.setdefault((code, base), []).append('%d %d' % (at, off))
         for (code, base), cells in many.items():
             for i in range(0, len(cells), 200): single.append('g2m/address :%s %s [ %s ]' % (code, base, ' '.join(cells[i:i + 200])))
-        for i in range(0, len(single), 60): say('do ['); self.lines += single[i:i + 60]; say(']')
-        say('do [')
-        for n in names: say("g2m/check '%s :%s :%s.copy" % (n, n, n))
-        for n in names: say('g2m/install %s.table :%s :%s.copy :%s.stub' % (self.base, n, n, n))
-        say('none'); say(']')
+        self.does(single)
+        self.does(["g2m/check '%s :%s :%s.copy" % (n, n, n) for n in names] + ['g2m/install %s.table :%s :%s.copy :%s.stub' % (self.base, n, n, n) for n in names] + ['none'])
+
+    def does(self, lines):
+        """The reader takes at most 512 values in a block: none of these lines has more than 10, and the entry of a function 22 in three"""
+        for i in range(0, len(lines), 60): self.lines += ['do ['] + lines[i:i + 60] + [']']
 
 
 def main():
