@@ -108,6 +108,7 @@ def cases():
     for f in sorted(glob.glob(H + '/cases/*.txt')):
         l = open(f).read().split('\n')[:-1]; n = 1 if 'return' in f else 40
         for i in range(0, len(l), n): yield f[:-4] + '.glon', l[i:i + n]
+    for f in 'add', 'subtract', 'multiply', 'divide': yield H + '/cases/arithmetic.glon', ['[ judge [ %s %d %d ] ]' % (f, a, b) for a in NUMBERS for b in NUMBERS]
 
 
 def run(glon, files, limit):
@@ -158,7 +159,7 @@ def one(a):
         x, y = run(glon, [s, *cs], limit), run(glon, [*before, *(f for c in cs for f in (c, look))], limit)
         ran = [l == RAN for l in y[1] if l in (RAN, NOT)]; y = (y[0], [l for l in y[1] if l not in (RAN, NOT)], *y[2:])
         return (x[0], x[1][1:], *x[2:]), (y[0], y[1][skip:], *y[2:]), ran
-    x, y, ran = both(c, 5); how = judge(x, y)
+    x, y, ran = both(c, 5 if seed else 20); how = judge(x, y)
     if how == 'DIFFERENT':
         k = next((i for i, (u, v) in enumerate(zip(x[1], y[1])) if u != v), -1)
         return seed, how, {how: 1}, 'line %d: evaluated %s %s, compiled %s %s' % (k, (x[0], *x[2:]), x[1][k:k + 2], (y[0], *y[2:]), y[1][k:k + 2]), n

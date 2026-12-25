@@ -1,0 +1,7 @@
+;; fuzz.py calls these with every pair of its NUMBERS
+[
+add: func [a b] [ + a b ]
+subtract: func [a b] [ - a b ]
+multiply: func [a b] [ * a b ]
+divide: func [a b] [ / a b ]
+]
