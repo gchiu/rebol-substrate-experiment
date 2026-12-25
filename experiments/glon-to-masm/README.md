@@ -1,4 +1,4 @@
-# Glon to masm, stages 1 and 2
+# Glon to masm, stages 1 to 3
 
 A compiler, written in Glon, from Glon functions to masm. The compiled functions replace their originals in a running Glon and must do
 what the evaluator does: the same values, the same printing, the same SIN!s, the same stops. It is an experiment: S1, the runtime, the AOT
@@ -12,21 +12,51 @@ back end and the libraries are as they were, and there is no new primitive and n
 
 ## What is compiled
 
-A source is one block `[ ... ]`. In its functions: integers and `none`; parameters, locals, and globals of the same source that hold
-plain values; `+ - * / < > <= >= =`; `print`; `either`; `return`; `loop/while`, `loop/repeat`, `loop/range`; `set 'global`; and calls
-of functions of the same source. Everything else is refused by name: blocks and strings as values, `block-at`, `do`, `reduce`, `judge`,
-functions as values, words from elsewhere. So is a function that calls a refused one. `refused/` has each case and its message.
+A source is one block `[ ... ]`. In its functions: integers, `none` and words such as `'red`; parameters, locals, and globals of the same source that
+hold values; `+ - * / < > <= >= =`; `print`; `either`; `return`; `loop/while`, `loop/repeat`, `loop/range`; `set 'global`; calls of functions of the
+same source; **`block-at` and `block-len`; and the source's own small `masm` words**, which is how Glon programs change a block (there is no word for
+it in the language). Everything else is refused by name: strings, blocks written inside a function, `do`, `reduce`, `judge`, functions as values,
+words from elsewhere. So is a function that calls a refused one. `refused/` has each case and its message.
 
-A function that reads a global which the source defines as a block, `masm`, `func` or `reduce` is refused too: unless the program put something else there first, it could never run compiled.
-
-If a compiled function is given something that it was not compiled for, such as a function or a block, the evaluator does that call. Such a call needs
+If a compiled function is given something that it was not compiled for, such as a function, the evaluator does that call. Such a call needs
 more room than an ordinary one: a recursion in which every call goes back to the evaluator reaches 19 deep, not the evaluator's 40.
-If `+`, a loop word, or one of the functions is given a new meaning, the originals come back for good.
+If `+`, a loop word, a masm word or one of the functions is given a new meaning, the originals come back for good.
 
-What differs from the evaluator: how much room there is (below), and the numbers that symbols have inside.
+Of the repository's 422 other Glon files, 73 have something that compiles, and in those 411 functions do (stage 2: 48 files, 140 functions). The most common
+reason against one is a word from another file; then `reduce` and strings.
 
-Of the repository's 416 Glon files, 48 have something that compiles, and in those 140 functions do. Most real functions use blocks.
-(Stage 1 said 204: 64 of those read a block or code from a global, so every call of them went back to the evaluator.)
+## Blocks
+
+- **The same block, not a copy.** A block is one value, whatever it is called: what is changed under one name is changed under all, in compiled and evaluated code
+  alike. Values are read when the evaluator would read them, so an argument that changes a block is seen by the next argument and not by the one before.
+- **Any value may be in it.** What `block-at` gives is checked where it is used, and the SIN! for a wrong type, index or value is the evaluator's.
+- **Binding.** Compiled code makes no blocks and runs none, so it never binds. A block that belongs to a call is only handled by the evaluator.
+- **Masm words.** One is called only if its text shows that it uses its arguments, the scratch cells and memory, and leaves by `EXIT` with none or one
+  result on every way through. So it cannot allocate, collect, raise, switch tasks or call Glon. Any other is refused, with the reason.
+
+### The one difference from the evaluator
+
+A variable that is given a *function* from a block: the evaluator would call it when the variable is next read, with arguments that no compiler can know.
+Compiled code raises `[g2m not-compiled <value>]` at the assignment, and does the same for a block that belongs to a call. Reading such a value from a block,
+comparing it, or giving it back is as before. No program in the repository does this; twelve lines of `cases/blocks.txt` do, to show it.
+
+### A bug of stages 1 and 2, repaired here
+
+In Glon a function that assigns `i:` writes to the global `i`, if the program has one. The support code had ten such variables: `a b i j k n p s t ok`. Loading a compiled file
+changed a program's globals with these names, without a word, or crashed. They have names of their own now (`g2m-i`). The random tests had no such names, and have them in one program
+of three now: with the old support code 22 of 60 programs differ.
+
+## Tasks
+
+Tasks (`modules/task.glon`) are cooperative: one runs until it says `yield`, `task-wait` or ends. Compiled code can say none of these, since such words use the
+machine's registers and are refused as masm words, and it calls only compiled functions. So a compiled call that has begun ends before another task
+runs, and it is safe that a function has only one set of cells for its variables. A `yield` *between* compiled calls, or while the arguments of one
+are worked out by the evaluator, comes before the cells are set. A SIN! or a stop leaves nothing in them that is read later: each call sets its own.
+The room on the stack is looked up again at each entry, because each task has its own small stack.
+
+`tasks.py` tests this: random programs whose calls run in three tasks at a time, giving way between and inside the arguments. The one difference
+found is allowed: a task that runs out of stack gets a SIN! that says which of its two stacks it was, and compiled code uses less of the return stack, so
+it may say 3 (data) and not 5 (return). No round was found where only the compiled version ran out.
 
 ## What the code looks like
 
@@ -48,64 +78,81 @@ this wrong: it stopped where the evaluator gives a wrong answer.
 |---|---|---|
 | `fuzz.py`, fast interpreter | 3,000 random programs, and `cases/` | no difference |
 | `fuzz.py`, frozen S1, compiler in Glon | 60 random programs, and `cases/` | no difference |
-| `compare.py` | `compile.glon` and `reference.py`, the same compiler in Python: the same file, or the same refusals | no difference in 532 of 541 sources; 9 excluded |
-| `check-mistakes.py` | 30 mistakes put into the compiler or the support code | all noticed: `results/mistakes.txt` |
-| `lean/prove.sh` | below | 36 theorems, 158 pieces of code |
+| `tasks.py`, fast interpreter | 3,000 random programs in tasks | no difference |
+| `compare.py` | `compile.glon` and `reference.py`, the same compiler in Python: the same file, or the same refusals | no difference in 535 of 544 sources; 9 excluded |
+| `check-mistakes.py` | 46 mistakes put into the compiler or the support code | all noticed: `results/mistakes.txt` |
+| `lean/prove.sh` | below | 43 theorems, 175 pieces of code |
+| `windows.py` | the same tests on native Windows, against what Linux did | WINDOWS |
 
-What the 3,000 programs do and do not show, counted by call (`cases/`, 3,013 compiled calls, was in each of the three runs of 1,000; 23 calls added to `cases/` later pass too):
+What the 3,000 programs do and do not show, counted by call (`cases/`, 3,277 compiled calls, was in each of the three runs of 1,000):
 
 | | calls |
 |---|---|
-| the same, and compiled code ran | 69,442 |
-| the same, but evaluated both times: redefined words, arguments of other types, refused functions | 26,728 |
-| the same, but the line calls no function | 77,364 |
-| both stop the machine at the same place | 257 |
-| both run out of stack: compared only up to there | 387 |
-| neither ends in the time allowed: not compared to the end | 4, in 43 programs |
-| the program has nothing that compiles | 55, in 1 program |
+| the same, and compiled code ran | 75,507 |
+| the same, but evaluated both times: redefined words, arguments of other types, refused functions | 23,427 |
+| the same, but the line calls no function | 184,539 |
+| both stop the machine at the same place | 246 |
+| both run out of stack: compared only up to there | 198 |
+| a function put in a variable (above): compared only up to there | 36, the same 12 three times |
+| neither ends in the time allowed: not compared to the end | in 6 programs |
+| the reader itself refuses the program: `set` of a name that is also a parameter | 735, in 8 programs |
 | **different** | **0** |
 
-On frozen S1: 4,206 compiled, 574 evaluated both times, 1,554 without a call, 28 stops, 17 out of stack, 1 program that does not end.
+On frozen S1: 4,557 compiled, 498 evaluated both times, 3,659 without a call, 30 stops, 11 out of stack, 12 functions in variables, 94 in a program that the reader refuses, and 2 programs that do not end.
+
+In tasks, 8,999 rounds of nine calls: 7,497 the same with compiled code, 568 the same but evaluated, 95 where both run out of stack (not compared further), 11
+both stop, and 828 excluded because program, tests and task module together do not fit the code space.
 
 `compare.py` excludes 8 sources of more than 40,000 characters and one nested too deeply (`integrity/stack-ok.glon`): the Glon
 compiler stops with an error and writes nothing. Python takes them.
 
-Not tested at all: compiled code inside tasks; stage 2's code on native Windows. The native back end ran the five programs only.
+Not tested: compiled code together with the network, file and window modules. The native back end ran the six programs only.
 
 `reference.py` is independent of the Glon compiler, but one author wrote both from one reading of the runtime.
 
 ## What Lean 4 proves
 
-`lean/prove.sh` checks 36 theorems, on the pinned model of S1's arithmetic and Lean's three usual axioms:
+`lean/prove.sh` checks 43 theorems, on the pinned model of S1's arithmetic and Lean's three usual axioms:
 
 - `Templates.lean`: each operation gives what the rule says, or goes to the right error, for all arguments: `+ - * /` with 60-bit
   overflow and division by zero, comparison, `=` of any two values, the type check, and truth.
 - `Flow.lean`: reading and writing variables; beginning and ending a function; `return` and the check for one that goes astray; a call,
   with what is kept across it; `either`; `loop/while`, `loop/repeat` and `loop/range`. Each is proved for any code inside it that does what it should.
   Each rule for leaving out instructions that do nothing is proved to change nothing.
+- `Cells.lean`: `block-at` gives the value there, or the right error, for any two values; `block-len`; what may go into a variable; a call of a masm word, for
+  any word that keeps to the rules; and the word `put!`, the usual one for changing a block: it changes that value and no other cell but the scratch ones, and
+  `block-at` then gives the new value under every name of the block, and the old one everywhere else.
 - `Fib.lean`: a whole program. The code made of `programs/fib.glon` gives the Fibonacci number for every argument whose result is a Glon integer.
 
-`check-templates.py` then compares the proved code with what `reference.py` writes and with `support.glon`: 158 pieces.
+`check-templates.py` then compares the proved code with what `reference.py` writes and with `support.glon`: 175 pieces.
 `compare.py` is what ties the Glon compiler to `reference.py`.
 
 Preparing the proof of `*` found a mistake that random tests had missed: `* -576460752303423488 -1` gave a number, not an overflow.
 
 Not proved, only tested: that the compiler puts the pieces together rightly for every program (`fib` is the only whole one); which variables
-are kept across a call; which checks are left out; `g2m/enter`, linking, and where a stray `return` ends up; that there is room on the
-stacks; that masm places the instructions as listed; and that the evaluator follows the rules, which were read from the runtime's C.
+are kept across a call; which checks are left out; `g2m/enter`, linking; that the check of masm words is right; and where a stray `return` ends up; that there is room on the
+stacks; that masm places the instructions as listed; that blocks, stacks and named cells do not overlap; and that the evaluator follows the rules, which were read from the runtime's C.
 
 A compiled program can be translated to native code as before: `../s1-aot`, unchanged.
 
 ## Speed, size, memory
 
-`results/measurements.md` has compiled against evaluated, `results/density.md` each step of stage 2.
+`results/measurements.md` has compiled against evaluated and how much really runs compiled, `results/density.md` each step of stage 2.
 
-Compiled code is 27 to 85 times faster than evaluated, and memory is the same within 0.2 MB. Against stage 1 the five programs take 1,300
-cells and not 5,990, frozen S1 runs them 10% to 40% faster, native code runs as before (`primes` slower), and loading takes 2 to 5 ms more.
+**The traffic simulation**, `demo/shop/demos/nasch.glon`, unchanged: 24 of its 27 functions compile, to 2,272 cells (stage 2: 7). The other three draw the page with
+words from other files. 200 steps, with the same state at the end:
 
-Before a program there are 3,408 cells left for compiled code. The traffic simulation `nasch.glon`, which did not fit in stage 1, does:
-7 of its 27 functions compile, to 384 cells. 200 steps end in the same state, in 0.58 s and not 0.70: its inner loops use blocks, so the
-evaluator still does them.
+| | evaluated | compiled | |
+|---|---|---|---|
+| frozen S1 | 681 ms | 16.0 ms | 43 times faster |
+| fast | 435 ms | 10.1 ms | 43 |
+| native | 39.3 ms | 1.18 ms | 33 |
+
+0.1% of the evaluator's work is left. Memory is 0.17 to 0.19 MB more. To compile it takes 1.7 s in Glon on frozen S1, 1.2 s on the fast interpreter, 0.04 s in Python;
+to load it, 47 ms.
+
+The five small programs are 31 to 88 times faster than evaluated, with the same code size as in stage 2. Blocks took 293 cells of support code, so 3,115 are left for a
+program, not 3,408, and the deepest recursion of `deep` is 1,587, not 1,734.
 
 The compiler itself takes a source of up to 40,000 characters. Eight of the repository's files are longer; Python takes them.
 A source may have 250 functions. If the code does not fit, loading stops with an error; nothing runs half compiled.
