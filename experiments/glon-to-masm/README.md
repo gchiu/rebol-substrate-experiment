@@ -82,7 +82,7 @@ this wrong: it stopped where the evaluator gives a wrong answer.
 | `compare.py` | `compile.glon` and `reference.py`, the same compiler in Python: the same file, or the same refusals | no difference in 535 of 544 sources; 9 excluded |
 | `check-mistakes.py` | 46 mistakes put into the compiler or the support code | all noticed: `results/mistakes.txt` |
 | `lean/prove.sh` | below | 43 theorems, 175 pieces of code |
-| `windows.py` | the same tests on native Windows, against what Linux did | WINDOWS |
+| `windows.py` | the same tests on native Windows, against what Linux did | no difference between evaluated and compiled; [results/windows.txt](results/windows.txt) |
 
 What the 3,000 programs do and do not show, counted by call (`cases/`, 3,277 compiled calls, was in each of the three runs of 1,000):
 
@@ -134,6 +134,13 @@ are kept across a call; which checks are left out; `g2m/enter`, linking; that th
 stacks; that masm places the instructions as listed; that blocks, stacks and named cells do not overlap; and that the evaluator follows the rules, which were read from the runtime's C.
 
 A compiled program can be translated to native code as before: `../s1-aot`, unchanged.
+
+### Windows
+
+The same tests on Windows 11 (Ryzen 5 7535U, Python 3.14): the compiler wrote the same files, and evaluated and compiled code agreed in every program that could be
+compared. Eleven programs printed other numbers than on Linux, evaluated and compiled alike. The cause is in the frozen `s1.c`: `HOST_PRINT` gives the cell to
+`printf` as a `long`, which has 32 bits on Windows, so `576460752303423486` is printed as `-2`. The number itself is right, and is printed in full inside a SIN!.
+It is not repaired here, because S1 is frozen. When machines are compared, such numbers are now cut to 32 bits on both.
 
 ## Speed, size, memory
 

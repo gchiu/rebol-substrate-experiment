@@ -155,11 +155,14 @@ def cases():
 
 def run(glon, files, limit):
     """How it ends (end, stop, space, slow), the lines it printed, and more: where the machine stopped and what its RP was"""
-    try: q = subprocess.run([glon, *files], capture_output=True, encoding='latin-1', timeout=limit); out, err = q.stdout, q.stderr
-    except subprocess.TimeoutExpired as e: return 'slow', (e.stdout or b'').decode('latin-1').split('\n')[:-1], ''
+    d = os.path.dirname(files[-1]); files = [f[len(d) + 1:] if d and os.path.dirname(f) == d else os.path.abspath(f) for f in files]      # Windows allows 32,767 characters
+    slow = False
+    try: q = subprocess.run([glon, *files], capture_output=True, encoding='latin-1', timeout=limit, cwd=d or None); out, err = q.stdout, q.stderr
+    except subprocess.TimeoutExpired as e: slow = True; out, err = e.stdout or '', ''; out = out if isinstance(out, str) else out.decode('latin-1')      # text on Windows, bytes elsewhere
     out, err = out.replace('\r\n', '\n'), err.replace('\r\n', '\n')
     out, err = (re.sub(r'(SIN! escape \w+) \d+', r'\1 #', x) for x in (out, err))        # the number of a function's place in all that is loaded
     lines = re.sub(r'#\[word \d+\]|(?<=\[ 1536 )\d+(?= 0 0 0)', '#', out).split('\n')        # the numbers symbols have inside
+    if slow: return 'slow', lines[:-1], ''
     if 'code space exhausted' in err: return 'space', lines, ''
     if 'halted' in err:
         m = re.search(r'IP=(\d+) SP=(\d+) RP=(\d+)', err)
@@ -169,9 +172,14 @@ def run(glon, files, limit):
     return 'end', lines + [str(q.returncode)], re.sub(r'.*?glon: ', '', err, flags=re.S) if q.returncode else ''
 
 
+def low(line):
+    """S1's PRINT gives a C long, which has 32 bits on Windows: there only the low half of a number is printed"""
+    return str((int(line) + 2 ** 31) % 2 ** 32 - 2 ** 31) if re.fullmatch(r'-?\d+', line) else line
+
+
 def keep_sum(name, *runs):
     """For comparing machines: with SUMS=DIR, a file for each program says what both its runs did, as a hash, or that one took too long"""
-    if os.environ.get('SUMS'): open('%s/%s' % (os.environ['SUMS'], name), 'w').write('slow' if any(r[0] == 'slow' for r in runs) else hashlib.sha256(repr([(r[0], r[1], re.sub(r'\S+[/\\](?=\w+\.glon)', '', r[2])) for r in runs]).encode()).hexdigest())
+    if os.environ.get('SUMS'): open('%s/%s' % (os.environ['SUMS'], name), 'w').write('slow' if any(r[0] == 'slow' for r in runs) else hashlib.sha256(repr([(r[0], [low(l) for l in r[1]], re.sub(r'\S+[/\\](?=\w+\.glon)', '', r[2])) for r in runs]).encode()).hexdigest())
 
 
 def judge(a, b):

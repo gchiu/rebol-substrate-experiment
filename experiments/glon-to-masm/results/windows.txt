@@ -1,0 +1,25 @@
+windows.py check, 26 December 2026
+HP ProBook 445 G11, Ryzen 5 7535U, Windows 11 Pro 10.0.22631.6199, Python 3.14.7, Git Bash's sh, mains power.  Programs built with zig cc for x86_64-windows-gnu.
+
+compiler  46 results, 0 not the same as on Linux
+fuzz      fast S1, 400 random programs and the cases: same 425, both stop 49, both out of stack 5, cannot keep a function 3, one too slow 2, neither ends 1,
+          the reader refuses it 1, refused 1, and 1 reported DIFFERENT, a fault of the test (below)
+frozen    frozen S1, 40 random programs and the cases: same 94, both stop 30, cannot keep a function 3, neither ends 1
+glon      fast S1, compiled by the compiler in Glon, 10 random programs and the cases: same 67, both stop 27, cannot keep a function 3, neither ends 1
+tasks     300 random programs, 900 rounds: same and compiled 751, no room 90, evaluated both times 51, both out of stack 5, both stop 3
+
+The traffic simulation, 200 steps, the same answer (625049) everywhere
+          evaluated    compiled
+frozen    1146.8 ms    24.75 ms    46 times faster
+fast       673.6 ms    14.22 ms    47 times faster
+native      52.0 ms     1.68 ms    31 times faster
+
+Not as on Linux: 11 programs (3016, 3232, 3370, 3397, t6049, t6053, t6086, t6103, t6109, t6140, t6172; 3016 also on frozen S1).  Same source, same calls; evaluated and
+compiled alike, except t6086 and t6172, whose compiled version has no room on either machine.  Every number that differs is the low 32 bits of the right one: s1.c prints a cell as a long.  With
+numbers cut to 32 bits on both machines, all 11 have the same hashes.
+
+Reported DIFFERENT: 3011.  The evaluated run took too long, and the test then compared a function's number that it otherwise hides.  Run alone it is the same as on Linux.
+
+The first run of fuzz, frozen and glon stopped in the test scripts: what a program printed before its time was up is text on Windows and not bytes, and command lines were
+longer than Windows allows.  The figures above are from a second run, with both worked around from outside.  fuzz.py has since been repaired for these three faults; the
+repaired script has been run on Linux only.
