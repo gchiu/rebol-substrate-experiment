@@ -50,6 +50,10 @@ MISTAKES = [                                                    # what, in which
     ('a masm word without a result answers none', R, "if not how[1]: self.say('LIT -1')", "if not how[1]: self.say('NONE')"),
     ('a masm word with a new meaning is not noticed', R, "self.u.guard(w); self.push(); self.push(); self.say('LIT {masm:", "self.push(); self.push(); self.say('LIT {masm:"),
     ('the arguments of a masm word change places', R, "how[0]):\n            i = self.value(b, i)\n", "how[0]):\n            i = self.value(b, i)\n            if j == 2: self.say('LIT SCRATCH_A ! LIT SCRATCH_B ! LIT SCRATCH_A @ LIT SCRATCH_B @')\n"),
+    ('the support code overwrites a global of the program', 'link.glon', """    g2m-p: + g2m-a 8
+    g2m-i: 0""", """    p: 0
+    g2m-p: + g2m-a 8
+    g2m-i: 0"""),
     ('in a task, the room of the main stack is taken', 'support.glon', "BRANCH re-floor\n  re-task:\n    LIT 24631 @ LIT 64 ADD LIT SCRATCH_C !", "BRANCH re-floor\n  re-task:", 'tasks.py'),
     ('where the stack ends is not looked up again in each task', 'support.glon', "LIT SCRATCH_C @ LIT 1 SUB LIT 0 !", "LIT 0 @ ZBRANCH re-first BRANCH re-kept re-first: LIT SCRATCH_C @ LIT 1 SUB LIT 0 ! re-kept:", 'tasks.py'),
 ]
@@ -63,7 +67,7 @@ def main():
         what, name, old, new = MISTAKES[k][:4]; test = (MISTAKES[k][4:] or ('fuzz.py',))[0]; d = '%s/%d' % (work, k); shutil.rmtree(d, True); shutil.copytree(H, d, ignore=shutil.ignore_patterns('lean', 'results', '__pycache__')); text = open('%s/%s' % (d, name)).read()
         if text.count(old) != 1: sys.exit('%d times in %s: %s' % (text.count(old), name, old))
         open('%s/%s' % (d, name), 'w').write(text.replace(old, new))
-        p = subprocess.run([sys.executable, d + '/' + test, glon, d + '/work', n, '1'], capture_output=True, text=True)
+        p = subprocess.run([sys.executable, d + '/' + test, glon, d + '/work', n, '1'], capture_output=True, text=True, env=dict(os.environ, GLON_TASK=os.path.abspath(H + '/../../modules/task.glon')))
         m = re.search(r'DIFFERENT (\d+)', p.stdout) if p.stdout else None; shutil.rmtree(d); return what, m, p.stderr[-200:]
     with ThreadPoolExecutor(2) as pool:
         for what, m, error in pool.map(one, which): missed += not m; print('%-55s %s' % (what, '%s programs differ' % m[1] if m else 'NOT NOTICED ' + error), flush=True)

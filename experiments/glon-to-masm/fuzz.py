@@ -133,6 +133,15 @@ class Gen:
             if k % 5 == 4: calls += ['[ %s ]' % g for g in GLOBALS if g != 'total'] + ['[ :total ]'] + ['[ %s ]' % g for g in ('cells', 'grid', 'nest', 'odds', 'made', ':box')]
         return src, calls
 
+    def short_names(self, src, calls):
+        """In one program of three the globals have the short names that everyone uses, the support code and functions too.  Not
+        a block, if functions give that name a number: put! would then write anywhere, and the evaluator itself crash"""
+        r = random.Random(self.r.random())
+        if r.random() < .67: return src, calls
+        old = ['count', 'total', 'mark', 'cells', 'grid', 'nest', 'odds', 'box', 'made']; blocks = 'n p s t ok word unit code slot value'.split()
+        new = dict(zip(old[3:], r.sample(blocks, 6))); new.update(zip(old, r.sample('a b c i j k x y'.split() + [n for n in blocks if n not in new.values()], 3)))
+        f = lambda t: re.sub(r"(?<![^\s\[\]':])(%s)(?![^\s\[\]:])" % '|'.join(old), lambda m: new[m[1]], t); return f(src), [f(c) for c in calls]
+
 
 def cases():
     """What random programs meet too seldom.  Many calls to a run, but one to a run if it may stop the machine"""
@@ -185,13 +194,13 @@ RAN, NOT = 'compiled-code-ran', 'it-did-not'
 def probe(masm):
     """Was a compiled function entered since it last looked?  It must do without +, which may have another meaning"""
     at = [(n, 5 + len(k.split()) + int(size) - 1) for n, size, k in re.findall(r'^(\S+)\.entry: g2m/entry \S+ (\d+) \[(.*?)\]', masm, re.M)]
-    return '[ %s probe: func [ ] [ n: 0 %s either n [ \'%s ] [ \'%s ] ] none ]\n' % (' '.join('probe/%d: + %d g2m/at %s.entry' % (i, k, n) for i, (n, k) in enumerate(at)),
-        ' '.join('either g2m/number-at probe/%d [ n: 1 ] [ none ] g2m/put-number probe/%d 0' % (i, i) for i in range(len(at))), RAN, NOT)
+    return '[ %s probe: func [ ] [ probe-n: 0 %s either probe-n [ \'%s ] [ \'%s ] ] none ]\n' % (' '.join('probe/%d: + %d g2m/at %s.entry' % (i, k, n) for i, (n, k) in enumerate(at)),
+        ' '.join('either g2m/number-at probe/%d [ probe-n: 1 ] [ none ] g2m/put-number probe/%d 0' % (i, i) for i in range(len(at))), RAN, NOT)
 
 
 def one(a):
     """The program's own verdict, and one for each call"""
-    glon, work, seed, compiler, only, k = a; r = random.Random(seed); src, calls = Gen(r).program() if seed else (open(only[0]).read(), only[1]); d = '%s/%d%s' % (work, seed, '' if seed else '-%d' % k); os.makedirs(d, exist_ok=True)
+    glon, work, seed, compiler, only, k = a; r = random.Random(seed); g = Gen(r); src, calls = g.short_names(*g.program()) if seed else (open(only[0]).read(), only[1]); d = '%s/%d%s' % (work, seed, '' if seed else '-%d' % k); os.makedirs(d, exist_ok=True)
     def w(n, t): open(d + '/' + n, 'w', newline='\n').write(t); return d + '/' + n
     texts = calls; s = w('src.glon', src); c = [w('c%02d.glon' % i, x + '\n') for i, x in enumerate(calls)]
     p = subprocess.run([*compiler, s, d + '/masm.glon', '--partial'], capture_output=True, text=True); n = re.search(r'(\d+) of (\d+) functions compiled', p.stdout)
@@ -204,6 +213,7 @@ def one(a):
         ran = [l == RAN for l in y[1] if l in (RAN, NOT)]; y = (y[0], [l for l in y[1] if l not in (RAN, NOT)], *y[2:])
         return (x[0], x[1][1:], *x[2:]), (y[0], y[1][skip:], *y[2:]), ran
     x, y, ran = both(c, 5 if seed else 20); how = judge(x, y); keep_sum('%d-%d' % (seed, k), x, y)
+    if 'parse error' in x[2] and x[2] == y[2]: shutil.rmtree(d); return seed, 'the reader refuses it', {'the reader refuses the program': len(c)}, '', n
     if how == 'DIFFERENT':
         k = next((i for i, (u, v) in enumerate(zip(x[1], y[1])) if u != v), -1)
         return seed, how, {how: 1}, 'line %d: evaluated %s %s, compiled %s %s' % (k, (x[0], *x[2:]), x[1][k:k + 2], (y[0], *y[2:]), y[1][k:k + 2]), n

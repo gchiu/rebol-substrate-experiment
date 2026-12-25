@@ -1,0 +1,6 @@
+;; a masm word gets a new meaning after the function that uses it was compiled
+[
+b: [ 1 2 3 ]
+set!: masm 3 [ LIT SCRATCH_C ! LIT SCRATCH_B ! DUP LIT 16 MOD SUB LIT SCRATCH_A ! LIT SCRATCH_C @ LIT SCRATCH_A @ LIT 2 ADD LIT SCRATCH_B @ LIT 16 DIV ADD ! ARITY 0 EXIT ]
+f: func [i v] [ set! b i v block-at b i ]
+]

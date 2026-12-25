@@ -41,7 +41,7 @@ def main():
     if len(sys.argv) < 4: sys.exit(__doc__)
     glon, work, n = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2]), int(sys.argv[3]); seed = int(sys.argv[4]) if len(sys.argv) > 4 else 1
     jobs = [(glon, work, os.path.relpath(f, H) if f.startswith(H) else f, None) for f in sorted(glob.glob(H + '/programs/*.glon') + glob.glob(H + '/refused/*.glon')) + [os.path.abspath(x) for x in sys.argv[5:]]]
-    for i in range(seed, seed + n): r = random.Random(i); t = Gen(r).program()[0]; jobs.append((glon, work, str(i), damaged(r, t) if i % 2 else t))
+    for i in range(seed, seed + n): r = random.Random(i); g = Gen(r); t = g.short_names(*g.program())[0]; jobs.append((glon, work, str(i), damaged(r, t) if i % 2 else t))
     count = {}
     with ThreadPoolExecutor(os.cpu_count()) as pool:
         for name, how, more in pool.map(one, jobs):

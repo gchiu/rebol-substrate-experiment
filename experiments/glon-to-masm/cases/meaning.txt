@@ -1,0 +1,4 @@
+[ f 0 7 ]
+[ set!: func [x y z] [ none ] none ]
+[ f 0 9 ]
+[ b ]

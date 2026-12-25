@@ -67,6 +67,7 @@ def one(a):
 
 def main():
     if len(sys.argv) not in (4, 5): sys.exit(__doc__)
+    if not os.path.exists(TASK): sys.exit('there is no ' + TASK)
     glon, work, n = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2]), int(sys.argv[3]); seed = int(sys.argv[4]) if len(sys.argv) > 4 else 1; count, programs = {}, {}; shown = 0
     with ThreadPoolExecutor(os.cpu_count()) as pool:
         for s, how, c, why in pool.map(one, [(glon, work, seed + i) for i in range(n)]):

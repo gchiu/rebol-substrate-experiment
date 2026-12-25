@@ -3,14 +3,14 @@
 g2m/fail: func [why what] [ raise create-sin 'g2m why what ]
 g2m/code: func [value] [ g2m/number-at g2m/at :value ]
 g2m/slot: func [word] [
-    a: g2m/find word
-    either a [ a ] [ g2m/fail 'not-defined word ]
+    g2m-a: g2m/find word
+    either g2m-a [ g2m-a ] [ g2m/fail 'not-defined word ]
 ]
 g2m/put: func [code offset number] [ g2m/put-number + g2m/code :code offset number ]
 g2m/address: func [code base cells] [
-    i: 0
-    a: g2m/code :code
-    loop/while [ < i block-len cells ] [ g2m/put-number + a block-at cells i + base block-at cells + i 1  i: + i 2 ]
+    g2m-i: 0
+    g2m-a: g2m/code :code
+    loop/while [ < g2m-i block-len cells ] [ g2m/put-number + g2m-a block-at cells g2m-i + base block-at cells + g2m-i 1  g2m-i: + g2m-i 2 ]
 ]
 g2m/put-block: func [code offset block] [ g2m/put-value + g2m/code :code offset :block ]
 g2m/put-word: func [code offset word] [ g2m/put-value + g2m/code :code offset word ]
@@ -18,9 +18,9 @@ g2m/put-word: func [code offset word] [ g2m/put-value + g2m/code :code offset wo
 ;; ---- support.glon's own addresses ----
 g2m/words: g2m/table 40
 g2m/words-at: + 1 g2m/at g2m/words
-g2m/fill: func [i words] [
-    j: 0
-    loop/while [ < j block-len words ] [ g2m/put-value + g2m/words-at + i j block-at words j  j: + j 1 ]
+g2m/fill: func [g2m-i words] [
+    g2m-j: 0
+    loop/while [ < g2m-j block-len words ] [ g2m/put-value + g2m/words-at + g2m-i g2m-j block-at words g2m-j  g2m-j: + g2m-j 1 ]
 ]
 g2m/fill 0 [ type type math math unbound-word range g2m ]
 g2m/fill 7 [ none none overflow divide-by-zero ]
@@ -30,7 +30,7 @@ g2m/put :g2m/sin-id 38 + g2m/words-at 14
 g2m/put :g2m/sin-id 55 + g2m/words-at 7
 g2m/put-block :g2m/raise 10 [ raise create-sin g2m/sin-type g2m/sin-id g2m/sin-arg ]
 g2m/put-block :g2m/deep 7 [ none ]
-g2m/raises: func [code cells] [ i: 0  loop/while [ < i block-len cells ] [ g2m/put :code block-at cells i g2m/code :g2m/raise  i: + i 1 ] ]
+g2m/raises: func [code cells] [ g2m-i: 0  loop/while [ < g2m-i block-len cells ] [ g2m/put :code block-at cells g2m-i g2m/code :g2m/raise  g2m-i: + g2m-i 1 ] ]
 g2m/raises :g2m/over [ 6 ]
 g2m/raises :g2m/integers [ 54 66 ]
 g2m/raises :g2m/integer [ 35 ]
@@ -46,7 +46,7 @@ g2m/put :g2m/enter 335 + g2m/code :g2m/enter 431
 g2m/put :g2m/enter 457 + g2m/code :g2m/enter 469
 ;; four cells that last: 30 the record of the function entered   31 where the data stack then was   32 where its room ends
 ;; 33 the lowest SP at which a function that may call itself may begin
-g2m/lasts: func [code i cells] [ j: 0  loop/while [ < j block-len cells ] [ g2m/put :code block-at cells j + g2m/words-at i  j: + j 1 ] ]
+g2m/lasts: func [code g2m-i cells] [ g2m-j: 0  loop/while [ < g2m-j block-len cells ] [ g2m/put :code block-at cells g2m-j + g2m/words-at g2m-i  g2m-j: + g2m-j 1 ] ]
 g2m/lasts :g2m/enter 30 [ 1 4 307 514 521 ]
 g2m/lasts :g2m/enter 31 [ 297 ]
 g2m/lasts :g2m/enter 32 [ 270 ]
@@ -61,97 +61,97 @@ g2m/put-block :g2m/astray 20 g2m/astray-block
 ;; ---- a unit ----
 g2m/natives: [ + 0 - 1 * 2 / 3 = 6 < 8 > 9 <= 10 >= 11 print 14 either 101 create-sin 105 raise 110 block-len 112 block-at 113 ]
 g2m/native-of: func [word] [
-    i: 0
-    n: none
-    loop/while [ < i block-len g2m/natives ] [
-        n: either = word block-at g2m/natives i [ block-at g2m/natives + i 1 ] [ n ]
-        i: + i 2
+    g2m-i: 0
+    g2m-n: none
+    loop/while [ < g2m-i block-len g2m/natives ] [
+        g2m-n: either = word block-at g2m/natives g2m-i [ block-at g2m/natives + g2m-i 1 ] [ g2m-n ]
+        g2m-i: + g2m-i 2
     ]
-    n
+    g2m-n
 ]
 g2m/loops: [ loop/while 2 loop/repeat 2 loop/range 4 ]
 ;; the word must mean what the compiler took it to mean
 g2m/check-guard: func [word slot] [
-    n: g2m/native-of word
-    either = n none [
-        i: 0
-        loop/while [ < i block-len g2m/loops ] [
-            either = word block-at g2m/loops i [
+    g2m-n: g2m/native-of word
+    either = g2m-n none [
+        g2m-i: 0
+        loop/while [ < g2m-i block-len g2m/loops ] [
+            either = word block-at g2m/loops g2m-i [
                 either = 10 g2m/tag-at slot [ none ] [ g2m/fail 'not-the-loop-module word ]
             ] [ none ]
-            i: + i 2
+            g2m-i: + g2m-i 2
         ]
-    ] [ either = g2m/number-at slot + * n 16 9 [ none ] [ g2m/fail 'redefined word ] ]
+    ] [ either = g2m/number-at slot + * g2m-n 16 9 [ none ] [ g2m/fail 'redefined word ] ]
 ]
 g2m/unit: func [depth guards plains locals functions] [
-    t: g2m/table + + + + 8 * 2 block-len guards block-len plains block-len locals * 2 block-len functions
-    a: + 1 g2m/at t
-    g2m/put-number + a 3 depth
-    g2m/put-number + a 4 block-len guards
-    g2m/put-number + a 5 block-len plains
-    g2m/put-number + a 6 block-len locals
-    p: + a 8
-    i: 0
-    loop/while [ < i block-len guards ] [
-        s: g2m/slot block-at guards i
-        g2m/check-guard block-at guards i s
-        g2m/put-number p s
-        g2m/copy-cell s + p 1
-        p: + p 2
-        i: + i 1
+    g2m-t: g2m/table + + + + 8 * 2 block-len guards block-len plains block-len locals * 2 block-len functions
+    g2m-a: + 1 g2m/at g2m-t
+    g2m/put-number + g2m-a 3 depth
+    g2m/put-number + g2m-a 4 block-len guards
+    g2m/put-number + g2m-a 5 block-len plains
+    g2m/put-number + g2m-a 6 block-len locals
+    g2m-p: + g2m-a 8
+    g2m-i: 0
+    loop/while [ < g2m-i block-len guards ] [
+        g2m-s: g2m/slot block-at guards g2m-i
+        g2m/check-guard block-at guards g2m-i g2m-s
+        g2m/put-number g2m-p g2m-s
+        g2m/copy-cell g2m-s + g2m-p 1
+        g2m-p: + g2m-p 2
+        g2m-i: + g2m-i 1
     ]
-    i: 0
-    loop/while [ < i block-len plains ] [ g2m/put-number p g2m/slot block-at plains i  p: + p 1  i: + i 1 ]
-    i: 0
-    loop/while [ < i block-len locals ] [ g2m/put-value p block-at locals i  p: + p 1  i: + i 1 ]
-    t
+    g2m-i: 0
+    loop/while [ < g2m-i block-len plains ] [ g2m/put-number g2m-p g2m/slot block-at plains g2m-i  g2m-p: + g2m-p 1  g2m-i: + g2m-i 1 ]
+    g2m-i: 0
+    loop/while [ < g2m-i block-len locals ] [ g2m/put-value g2m-p block-at locals g2m-i  g2m-p: + g2m-p 1  g2m-i: + g2m-i 1 ]
+    g2m-t
 ]
 g2m/entry: func [unit cells kinds code block] [
-    t: g2m/table + + 4 block-len kinds cells
-    a: + 1 g2m/at t
-    g2m/put-number a + 1 g2m/at unit
-    g2m/put-number + a 1 block-len kinds
-    g2m/put-number + a 2 code
-    g2m/put-value + a 3 :block
-    i: 0
-    loop/while [ < i block-len kinds ] [ g2m/put-number + + a 4 i block-at kinds i  i: + i 1 ]
-    t
+    g2m-t: g2m/table + + 4 block-len kinds cells
+    g2m-a: + 1 g2m/at g2m-t
+    g2m/put-number g2m-a + 1 g2m/at unit
+    g2m/put-number + g2m-a 1 block-len kinds
+    g2m/put-number + g2m-a 2 code
+    g2m/put-value + g2m-a 3 :block
+    g2m-i: 0
+    loop/while [ < g2m-i block-len kinds ] [ g2m/put-number + + g2m-a 4 g2m-i block-at kinds g2m-i  g2m-i: + g2m-i 1 ]
+    g2m-t
 ]
 ;; the same parameters, body and place of binding, cell by cell.  g2m/pairs: the addresses of values still to compare; too many are not the same
 g2m/pairs-table: g2m/table 1000
 g2m/pairs: + 1 g2m/at g2m/pairs-table
 g2m/same-function?: func [f copy] [
-    a: g2m/at :f
-    b: g2m/at :copy
-    g2m/put-number g2m/pairs a
-    g2m/put-number + g2m/pairs 1 b
-    g2m/put-number + g2m/pairs 2 + a 1
-    g2m/put-number + g2m/pairs 3 + b 1
-    k: 4  n: 0  i: 0
-    ok: either g2m/same-cell? + a 2 + b 2 [ g2m/same-cell? + a 4 + b 4 ] [ 0 ]
-    loop/while [ either ok [ > k 0 ] [ 0 ] ] [
-        k: - k 2
-        a: g2m/number-at + g2m/pairs k
-        b: g2m/number-at + + g2m/pairs k 1
-        ok: either = 6 g2m/tag-at a [ = 6 g2m/tag-at b ] [ 0 ]
-        either ok [
-            a: - g2m/number-at a 6
-            b: - g2m/number-at b 6
-            n: + 2 g2m/number-at a
-            ok: either g2m/same-cell? a b [ = < g2m/number-at + a 1 0 < g2m/number-at + b 1 0 ] [ 0 ]
-            i: 2
-            loop/while [ either ok [ < i n ] [ 0 ] ] [
-                either g2m/same-cell? + a i + b i [ none ] [
-                    g2m/put-number + g2m/pairs k + a i
-                    g2m/put-number + + g2m/pairs k 1 + b i
-                    k: + k 2
-                    ok: < k 1000
+    g2m-a: g2m/at :f
+    g2m-b: g2m/at :copy
+    g2m/put-number g2m/pairs g2m-a
+    g2m/put-number + g2m/pairs 1 g2m-b
+    g2m/put-number + g2m/pairs 2 + g2m-a 1
+    g2m/put-number + g2m/pairs 3 + g2m-b 1
+    g2m-k: 4  g2m-n: 0  g2m-i: 0
+    g2m-ok: either g2m/same-cell? + g2m-a 2 + g2m-b 2 [ g2m/same-cell? + g2m-a 4 + g2m-b 4 ] [ 0 ]
+    loop/while [ either g2m-ok [ > g2m-k 0 ] [ 0 ] ] [
+        g2m-k: - g2m-k 2
+        g2m-a: g2m/number-at + g2m/pairs g2m-k
+        g2m-b: g2m/number-at + + g2m/pairs g2m-k 1
+        g2m-ok: either = 6 g2m/tag-at g2m-a [ = 6 g2m/tag-at g2m-b ] [ 0 ]
+        either g2m-ok [
+            g2m-a: - g2m/number-at g2m-a 6
+            g2m-b: - g2m/number-at g2m-b 6
+            g2m-n: + 2 g2m/number-at g2m-a
+            g2m-ok: either g2m/same-cell? g2m-a g2m-b [ = < g2m/number-at + g2m-a 1 0 < g2m/number-at + g2m-b 1 0 ] [ 0 ]
+            g2m-i: 2
+            loop/while [ either g2m-ok [ < g2m-i g2m-n ] [ 0 ] ] [
+                either g2m/same-cell? + g2m-a g2m-i + g2m-b g2m-i [ none ] [
+                    g2m/put-number + g2m/pairs g2m-k + g2m-a g2m-i
+                    g2m/put-number + + g2m/pairs g2m-k 1 + g2m-b g2m-i
+                    g2m-k: + g2m-k 2
+                    g2m-ok: < g2m-k 1000
                 ]
-                i: + i 1
+                g2m-i: + g2m-i 1
             ]
         ] [ none ]
     ]
-    ok
+    g2m-ok
 ]
 ;; a masm word of the source: its text was looked at, so it must still be one, of as many arguments
 g2m/check-masm: func [word f arity] [
@@ -166,17 +166,17 @@ g2m/check: func [word f copy] [
 ]
 ;; f gets the body of the stub; the copy gets f's own
 g2m/install: func [unit f copy stub] [
-    a: + 1 g2m/at unit
-    n: g2m/number-at + a 7
-    p: + + a 8 + * 2 n + + * 2 g2m/number-at + a 4 g2m/number-at + a 5 g2m/number-at + a 6
-    g2m/put-number p g2m/at :f
-    g2m/put-number + p 1 g2m/at :copy
-    g2m/put-number + a 7 + n 1
-    i: 0
-    loop/while [ < i 5 ] [
-        g2m/copy-cell + g2m/at :f i + g2m/at :copy i
-        g2m/copy-cell + g2m/at :stub i + g2m/at :f i
-        i: + i 1
+    g2m-a: + 1 g2m/at unit
+    g2m-n: g2m/number-at + g2m-a 7
+    g2m-p: + + g2m-a 8 + * 2 g2m-n + + * 2 g2m/number-at + g2m-a 4 g2m/number-at + g2m-a 5 g2m/number-at + g2m-a 6
+    g2m/put-number g2m-p g2m/at :f
+    g2m/put-number + g2m-p 1 g2m/at :copy
+    g2m/put-number + g2m-a 7 + g2m-n 1
+    g2m-i: 0
+    loop/while [ < g2m-i 5 ] [
+        g2m/copy-cell + g2m/at :f g2m-i + g2m/at :copy g2m-i
+        g2m/copy-cell + g2m/at :stub g2m-i + g2m/at :f g2m-i
+        g2m-i: + g2m-i 1
     ]
 ]
 ]
