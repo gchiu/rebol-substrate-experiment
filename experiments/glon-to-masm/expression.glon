@@ -331,6 +331,7 @@ c/word: func [name i e] [
         either = name n/return [ 3 ] [
         either = t 1 [ c/load c/is  0 ] [
         either = t 2 [ 4 ] [
+        either either = t 3 [ = 2 s/raw-at n/data name ] [ 0 ] [ c/no-name "" name " holds a block or code" ] [ none ]
         either = t 3 [ b/set u/plain name u/pass  say [ LIT ] o/add 6 name say [ @ ] c/push  c/k: 1  0 ] [
         either t [
             t: s/raw-at n/word name

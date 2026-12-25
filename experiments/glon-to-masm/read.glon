@@ -208,7 +208,7 @@ n/texts: b/make 30000
 n/start: b/make n/most
 n/count: 0
 n/function: b/make n/most         ;; 1 + its number, if the source defines it as a function
-n/data: b/make n/most             ;; 1: the source defines it as anything else
+n/data: b/make n/most             ;; the source defines it as 1: anything else, 2: a block or code
 n/word: b/make n/most             ;; what the evaluator makes of it: see n/known
 n/local: b/make n/most            ;; the name local/x, or 0
 n/new: func [] [
@@ -276,6 +276,8 @@ n/none: n/of "none"
 n/set: n/of "set"
 n/func: n/of "func"
 n/do: n/of "do"
+n/masm: n/of "masm"
+n/reduce: n/of "reduce"
 n/vocabulary: n/of "vocabulary"
 n/range: n/of "loop/range"
 n/colon: n/of ":"

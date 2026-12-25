@@ -1,0 +1,13 @@
+[
+items: [ 1 2 3 ]
+made: reduce [ 1 2 ]
+poke: masm 1 [ LIT 1 ADD EXIT ]
+late: func [ ] items
+number: 5
+takes-block: func [n] [ items ]
+takes-made: func [n] [ print n made ]
+runs-masm: func [n] [ poke n ]
+takes-late: func [n] [ late ]
+sets-block: func [n] [ items: n ]
+takes-number: func [n] [ + n number ]
+]

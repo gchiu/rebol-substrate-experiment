@@ -75,7 +75,7 @@ class Source:
     def __init__(self, text):
         b = read(text)
         if len(b) != 1 or not isinstance(b[0], Block): raise No('a source must be one block: [ ... ]')   # outside one, the reader binds no parameters
-        b = b[0]; self.functions, self.data = {}, []; self.top(b)
+        b = b[0]; self.functions, self.data, self.odd = {}, [], []; self.top(b)
 
     def top(self, b):
         i = 0
@@ -89,6 +89,7 @@ class Source:
                 if b[i + 1:i + 2] == ['func'] and i + 3 < len(b) and isinstance(b[i + 2], Block) and isinstance(b[i + 3], Block):
                     self.functions[n] = (b[i + 2], b[i + 3]); i += 4; continue
                 self.data.append(n)
+                if i + 1 < len(b) and (isinstance(b[i + 1], Block) or b[i + 1] in ('masm', 'reduce', 'func')): self.odd.append(n)   # g2m/enter would send every call back
             i += 1
 
 
@@ -288,6 +289,7 @@ class Fn:
             self.say('BRANCH %s' % self.finish); self.k = 0; return i
         t, v = self.what(x)
         if t == 'var': self.load(v); return i
+        if t == 'global' and v in self.u.src.odd: raise No('%s holds a block or code' % x)
         if t == 'global': self.u.plain(v); self.say('LIT {slot:%s} @' % v); self.push(); self.k = 1; return i
         if t == 'function': return self.call(v, b, i)
         if t: self.u.guard(v); return getattr(self, 'do_' + {'+': 'add', '-': 'add', '*': 'multiply', '/': 'divide', '=': 'equal', 'print': 'print', 'either': 'either',

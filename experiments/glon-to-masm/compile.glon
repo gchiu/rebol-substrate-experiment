@@ -20,9 +20,13 @@ u/define: func [name i] [
         b/set u/arity u/count n
         u/count: + u/count 1
         b/set n/function name u/count
-    ] [ b/set n/data name 1 ]
+    ] [ b/set n/data name either u/odd? i [ 2 ] [ 1 ] ]
 ]
 u/end: 0
+;; a block or code, which g2m/enter does not take for the value of a global: every call would go back to the evaluator
+u/odd?: func [i] [
+    either < i u/end [ either = 6 s/raw-at f/kind i [ 1 ] [ either f/is i n/func [ 1 ] [ either f/is i n/masm [ 1 ] [ f/is i n/reduce ] ] ] ] [ 0 ]
+]
 u/function-at?: func [i] [
     either either < i u/end [ f/is i n/func ] [ 0 ] [
         either f/block? + i 1 u/end [ f/block? s/raw-at f/next + i 1 u/end ] [ 0 ]
