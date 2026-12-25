@@ -1,4 +1,4 @@
-# Glon to masm, stage 1
+# Glon to masm, stages 1 and 2
 
 A compiler, written in Glon, from Glon functions to masm. The compiled functions replace their originals in a running Glon and must do
 what the evaluator does: the same values, the same printing, the same SIN!s, the same stops. It is an experiment: S1, the runtime, the AOT
@@ -17,53 +17,71 @@ plain values; `+ - * / < > <= >= =`; `print`; `either`; `return`; `loop/while`, 
 of functions of the same source. Everything else is refused by name: blocks and strings as values, `block-at`, `do`, `reduce`, `judge`,
 functions as values, words from elsewhere. So is a function that calls a refused one. `refused/` has each case and its message.
 
-If a compiled function is given something that it was not compiled for, such as a function or a block, the evaluator does that call.
+A function that reads a global which the source defines as a block, `masm`, `func` or `reduce` is refused too: it could never run compiled.
+
+If a compiled function is given something that it was not compiled for, such as a function or a block, the evaluator does that call. Such a call needs
+more room than an ordinary one: a recursion in which every call goes back to the evaluator reaches 19 deep, not the evaluator's 40.
 If `+`, a loop word, or one of the functions is given a new meaning, the originals come back for good.
 
 What differs from the evaluator: how much room there is (below), and the numbers that symbols have inside.
 
-Of the repository's 416 Glon files, 57 have something that compiles, and in those 204 of 1,742 functions. Most real functions use blocks.
+Of the repository's 416 Glon files, 48 have something that compiles, and in those 140 functions do. Most real functions use blocks.
+(Stage 1 said 204: 64 of those read a block or code from a global, so every call of them went back to the evaluator.)
+
+## What the code looks like
+
+A compiled function has cells of its own for its variables and for where to go back to; the values of an expression are on the data stack.
+A call is 7 cells. A function that may be called again before it is finished keeps on the stack only what is wanted afterwards.
+The evaluator enters every compiled function through one routine, `g2m/enter`, and arithmetic with its checks is shared too.
+What was tried, and what each step gave, is in `results/density.md`.
 
 ## An oddity of the evaluator, kept
 
-`return EXPR` stops the machine if working out EXPR calls another function that uses `return`, or one whose parameters and locals reach
-four: `return g n`, for example. The evaluator keeps the function that returns in one cell, RV_SITE, which such a call overwrites.
-Compiled code stops there too. It looks like a mistake in the runtime; nothing was changed.
+`return EXPR` can stop the machine, or leave the wrong function and give a wrong answer, if working out EXPR calls something that
+uses `return` or has four variables. It looks like a mistake in the runtime. Nothing was changed: `research/evaluator-return` has nine
+examples and the cause. Compiled code does the same, wrong answers included, or the function is refused. Stage 1 got one case of
+this wrong: it stopped where the evaluator gives a wrong answer.
 
 ## How it is tested
 
-| | | result |
-|---|---|---|
-| `fuzz.py` | random programs and `cases/`, evaluated and compiled | no difference in the last 189 on frozen S1; none unexplained in some 7,900 before |
-| `compare.py` | `compile.glon` and `reference.py`, the same compiler in Python: the same file, or the same refusals | no difference in the last 237 sources |
-| `check-mistakes.py` | 22 mistakes put into the compiler | all noticed: `results/mistakes.txt` |
-| `lean/prove.sh` | below | 16 theorems, 137 pieces of code |
-
-Programs that ran out of time (5 of the 189) or code space (2) are not compared to the end. Compiled code inside tasks is not tested.
+@TESTS@
 
 `reference.py` is independent of the Glon compiler, but one author wrote both from one reading of the runtime.
 
 ## What Lean 4 proves
 
-`lean/Templates.lean` has the code for each operation as a list of instructions and proves, for all arguments, that it gives what the
-rule says or goes to the right error: `+ - * /` with 60-bit overflow and division by zero, comparison, `=` of any two values, the type
-check, and truth. The proofs rest on the pinned model of S1's arithmetic and on Lean's three usual axioms. `check-templates.py` then
-compares those lists with what `reference.py` writes and with `support.glon`; `compare.py` is what ties the Glon compiler to that.
+`lean/prove.sh` checks 36 theorems, on the pinned model of S1's arithmetic and Lean's three usual axioms:
 
-Not proved, only tested: calls, variables, loops, `return`, linking, which checks may be left out, that masm places the instructions as
-listed, and that the evaluator follows the rules. The rules were read from the runtime's C.
+- `Templates.lean`: each operation gives what the rule says, or goes to the right error, for all arguments: `+ - * /` with 60-bit
+  overflow and division by zero, comparison, `=` of any two values, the type check, and truth.
+- `Flow.lean`: reading and writing variables; beginning and ending a function; `return` and the check for one that goes astray; a call,
+  with what is kept across it; `either`; `loop/while`, `loop/repeat` and `loop/range`. Each is proved for any code inside it that does what it should.
+  Each rule for leaving out instructions that do nothing is proved to change nothing.
+- `Fib.lean`: a whole program. The code made of `programs/fib.glon` gives the Fibonacci number for every argument whose result is a Glon integer.
 
-A compiled program can be translated to native code as before: `../s1-aot/prove-blocks.sh`, unchanged, accepts every block of `gcd` and `mandelbrot`.
+`check-templates.py` then compares the proved code with what `reference.py` writes and with `support.glon`: 158 pieces.
+`compare.py` is what ties the Glon compiler to `reference.py`.
+
+Preparing the proof of `*` found a mistake that random tests had missed: `* -576460752303423488 -1` gave a number, not an overflow.
+
+Not proved, only tested: that the compiler puts the pieces together rightly for every program (`fib` is the only whole one); which variables
+are kept across a call; which checks are left out; `g2m/enter`, linking, and where a stray `return` ends up; that there is room on the
+stacks; that masm places the instructions as listed; and that the evaluator follows the rules, which were read from the runtime's C.
+
+A compiled program can be translated to native code as before: `../s1-aot`, unchanged.
 
 ## Speed, size, memory
 
-`results/measurements.md`, from `measure.py`. Compiled code is 30 to 68 times faster than evaluated on frozen S1 and on the fast
-interpreter, and 22 to 54 times on the native back end. Memory is the same within 0.2 MB. Recursion goes 968 deep, not 40.
+`results/measurements.md` has compiled against evaluated, `results/density.md` each step of stage 2.
 
-**Code space is the limit.** Before a program there are some 3,400 cells left for compiled code, and `gcd` alone takes 1,275. The traffic
-simulation `nasch.glon` needs 3,609 for the 10 of its 27 functions that compile, so it does not fit.
+@SPEED@
+
+Before a program there are 3,408 cells left for compiled code. The traffic simulation `nasch.glon`, which did not fit in stage 1, does:
+7 of its 27 functions compile, to 384 cells. 200 steps end in the same state, in 0.58 s and not 0.70: its inner loops use blocks, so the
+evaluator still does them.
 
 The compiler itself takes a source of up to 40,000 characters. `modules/json.glon` and `view/glon/intent.glon` are longer; Python takes them.
+A source may have 250 functions. If the code does not fit, loading stops with an error; nothing runs half compiled.
 
 ## Is a compiled file intact, and is it current?
 

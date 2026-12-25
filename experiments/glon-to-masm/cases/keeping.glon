@@ -6,4 +6,8 @@ round: func [n] [ s: * n 10 r: 0 i: 0 loop/while [ < i 2 ] [ r: + r s r: + r eit
 round-range: func [n] [ s: * n 10 r: 0 loop/range 'i 0 3 [ r: + r * s i r: + r either n [ round-range - n 1 ] [ 0 ] ] r ]
 even: func [n] [ m: * n 3 either n [ + m odd either 1 [ m: + m 1 - n 1 ] [ 0 ] ] [ 1 ] ]
 odd: func [n] [ m: * n 7 either n [ k: even - n 1 + k m ] [ 0 ] ]
+early: func [n] [ m: * n 10 either n [ r: early either = n 3 [ return 77 ] [ - n 1 ] + r m ] [ 1 ] ]
+early-deep: func [n] [ m: * n 10 k: + n 5 either n [ + * 100 m + early-deep either = n 2 [ + 1 return k ] [ - n 1 ] * m k ] [ 1 ] ]
+early-around: func [n] [ + 1000 + early n early-deep n ]
+early-argument: func [n p] [ m: * n 10 either n [ + early-argument - n 1 either = n 2 [ return + m p ] [ + p 1 ] * m p ] [ p ] ]
 ]
