@@ -116,16 +116,16 @@ in main unit 2.
 ## 6. Tests
 
 Test tree: a copy of the vocabulary-01 preview with the overlay, build
-`20261225-fsi05-24-vocab-04`, served only on the VPS loopback interface. Production
+`20261225-fsi05-24-vocab-04`, served only on the VPS loopback interface. The browser run was Playwright Chromium on the VPS, one chapter per process (FSI 5-24, 60 runs, 26 Dec 2026, 09:55-15:34 UTC), with no retries needed. Production
 and the shared previews were not changed.
 
 | Check | Result |
 |---|---|
 | Generator `--check` (committed output current) | pass |
 | `test_fsi_lessons.py --static-only`: all 139 lessons in course order | **pass**: 3,730 cards; every card without audio is in the queue |
-| Browser, desktop, every card | BROWSER_DESKTOP |
-| Browser, phone width, every card | BROWSER_MOBILE |
-| Browser, narration order and the English-narration switch | BROWSER_NARRATION |
+| Browser, desktop, every card | **pass**: 139 lessons, 3,730 cards opened, no page or console errors; recall and listen answers hidden until reveal; own recording played on all 604 introduce, recall and listen cards that have one (the other 14 cards with audio are build cards, checked statically) |
+| Browser, phone width, every card | **pass**: the same 3,730 cards at phone width, no sideways scroll, 604/604 recordings played |
+| Browser, narration order and the English-narration switch | **pass**, by sample: in each of the 20 chapters, one introduce card and one recall card with a recording (40), plus 2 listen cards, played with narration on. Introduce and listen cards played English, then the card's own recording, then English; on recall cards the answer's recording came only after reveal; no two clips overlapped. In all 20 chapters, switching English narration off stayed off in another lesson, and that lesson's Play still played its Cantonese recording. The narration texts of all 3,730 cards are checked by the generator, which fails a build if narration contains or plays a recall, build or listen answer. |
 | Whisper check of every English narration clip | 2,692 clips: 2,459 exact, mean 0.989; the 13 below 0.8 are transcription spellings (digits, "Mr.", "alright", "passerby") |
 | `validate-content.py` (course publication gate) | fails, as expected for provisional lessons: 1,539 errors are cards without a recording (the tutor queue); 13 are the shared-lexicon homophone clips (below); 2 are in FSI 25 and already in the base. No other errors. |
 | `validate_jyutping.py --all-lessons` | Compared with the base: 2,403 new errors are cards without a recording; 66 are the homophone clips, by card and narration; 42 are five shared-lexicon words whose per-character readings disagree with the word reading (below); 6 are clips whose text differs from the card only by the full stop (唔該 / 唔該。). No errors in the new lexicon entries. |

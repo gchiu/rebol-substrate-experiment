@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Checks for the vocabulary-first FSI lessons in a built preview tree.
 
-  test_fsi_lessons.py BASE_URL WEB_DIR [--lessons ID,ID] [--mobile] [--static-only] [--narration]
+  test_fsi_lessons.py BASE_URL WEB_DIR [--lessons ID,ID] [--browser-lessons PREFIX,PREFIX]
+                      [--mobile] [--static-only] [--narration]
 
 Static checks (always):
   - each overlay lesson is in the curriculum, its bundle loads within the cell cap,
@@ -226,6 +227,8 @@ def browser_checks(base, web, lessons, resolved, man, mobile, narration, fails):
             for c in cs:
                 n = c["slide"]
                 errors.clear()
+                if os.environ.get("FSI_TEST_TRACE"):
+                    print(f"  .. {lid} card {n} {c['kind']}", flush=True)
                 try:
                     fr = open_card(lid, n)
                 except Exception as e:
@@ -385,8 +388,12 @@ def main() -> int:
         lessons = [l for l in lessons if l in want or any(l.startswith(w) for w in want)]
     fails = []
     resolved, man = static_checks(web, lessons, fails)
+    blessons = lessons
+    if "--browser-lessons" in args:   # browser part only; the static checks still see every lesson in order
+        bw = args[args.index("--browser-lessons") + 1].split(",")
+        blessons = [l for l in lessons if any(l.startswith(w) for w in bw)]
     if "--static-only" not in args:
-        browser_checks(base, web, lessons, resolved, man, "--mobile" in args, "--narration" in args, fails)
+        browser_checks(base, web, blessons, resolved, man, "--mobile" in args, "--narration" in args, fails)
     for f in fails:
         print("FAIL", f)
     print("FSI_VOCAB_LESSONS_OK" if not fails else f"FSI_VOCAB_LESSONS_FAILED ({len(fails)})")
