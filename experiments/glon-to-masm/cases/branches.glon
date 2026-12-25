@@ -1,0 +1,7 @@
+;; variables that have a value, or an integer, only if a branch was taken; branches.txt has the calls
+[
+mark: 'green
+unset: func [n] [ either n [ x: 1 ] [ 0 ]  x ]
+unset-order: func [n] [ either n [ x: 1 ] [ 0 ]  + mark x ]
+from-branch: func [a n] [ y: mark  either n [ y: + a 1 ] [ 0 ]  + y 1 ]
+]
