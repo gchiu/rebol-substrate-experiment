@@ -6,7 +6,9 @@ one to believe).  Each program has 3 functions and 30 calls, some of them after 
 --compiler CMD: compile with CMD FILE OUT --partial instead of reference.py.
 
 A program is run whole first.  If it then does not get to its end, each of its calls is run again alone, so that one call that stops the
-machine does not hide the others.  The last lines count every call: what was compared, and what was not and why."""
+machine does not hide the others.  The last lines count every call: what was compared, and what was not and why.  After each call a
+probe looks if compiled code was entered at all (a function puts where to go back to into a cell of its own): calls that were evaluated both
+times, and lines that call nothing, did the same but say little about compiled code, and are counted apart."""
 import glob, os, random, re, shlex, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 H = os.path.dirname(os.path.abspath(__file__))
@@ -132,27 +134,43 @@ def judge(a, b):
     return 'DIFFERENT'
 
 
+RAN, NOT = 'compiled-code-ran', 'it-did-not'
+
+
+def probe(masm):
+    """Was a compiled function entered since it last looked?  It must do without +, which may have another meaning"""
+    at = [(n, 5 + len(k.split()) + int(size) - 1) for n, size, k in re.findall(r'^(\S+)\.entry: g2m/entry \S+ (\d+) \[(.*?)\]', masm, re.M)]
+    return '[ %s probe: func [ ] [ n: 0 %s either n [ \'%s ] [ \'%s ] ] none ]\n' % (' '.join('probe/%d: + %d g2m/at %s.entry' % (i, k, n) for i, (n, k) in enumerate(at)),
+        ' '.join('either g2m/number-at probe/%d [ n: 1 ] [ none ] g2m/put-number probe/%d 0' % (i, i) for i in range(len(at))), RAN, NOT)
+
+
 def one(a):
     """The program's own verdict, and one for each call"""
     glon, work, seed, compiler, only, k = a; r = random.Random(seed); src, calls = Gen(r).program() if seed else (open(only[0]).read(), only[1]); d = '%s/%d%s' % (work, seed, '' if seed else '-%d' % k); os.makedirs(d, exist_ok=True)
     def w(n, t): open(d + '/' + n, 'w').write(t); return d + '/' + n
-    s = w('src.glon', src); c = [w('c%02d.glon' % i, x + '\n') for i, x in enumerate(calls)]
+    texts = calls; s = w('src.glon', src); c = [w('c%02d.glon' % i, x + '\n') for i, x in enumerate(calls)]
     p = subprocess.run([*compiler, s, d + '/masm.glon', '--partial'], capture_output=True, text=True); n = re.search(r'(\d+) of (\d+) functions compiled', p.stdout)
     if not n: return seed, 'refused' if p.returncode == 1 else 'DIFFERENT', {'refused': len(c)}, p.stdout[-300:] + p.stderr[-300:], (0, 3)
     before = [s, H + '/support.glon', H + '/link.glon', d + '/masm.glon']; n = int(n[1]), int(n[2]); skip = 3
+    before.append(w('probe.glon', probe(open(d + '/masm.glon').read()))); look = w('look.glon', '[ probe ]\n')
 
     def both(cs, limit):
-        x, y = run(glon, [s, *cs], limit), run(glon, [*before, *cs], limit)
-        return (x[0], x[1][1:], *x[2:]), (y[0], y[1][skip:], *y[2:])
-    x, y = both(c, 5); how = judge(x, y)
+        x, y = run(glon, [s, *cs], limit), run(glon, [*before, *(f for c in cs for f in (c, look))], limit)
+        ran = [l == RAN for l in y[1] if l in (RAN, NOT)]; y = (y[0], [l for l in y[1] if l not in (RAN, NOT)], *y[2:])
+        return (x[0], x[1][1:], *x[2:]), (y[0], y[1][skip:], *y[2:]), ran
+    x, y, ran = both(c, 5); how = judge(x, y)
     if how == 'DIFFERENT':
         k = next((i for i, (u, v) in enumerate(zip(x[1], y[1])) if u != v), -1)
         return seed, how, {how: 1}, 'line %d: evaluated %s %s, compiled %s %s' % (k, (x[0], *x[2:]), x[1][k:k + 2], (y[0], *y[2:]), y[1][k:k + 2]), n
-    calls = {how: len(c)}; why = ''
+    why = ''
+
+    def kind(i, v, ran): return v if v != 'same' else 'same, compiled' if ran else 'same, evaluated both times' if re.search(r'(?<![\w/:])f\d+(?!\w)', texts[i]) or not seed else 'same, no call'
+    calls = {}
+    for i in range(len(c)): v = kind(i, how, i < len(ran) and ran[i]); calls[v] = calls.get(v, 0) + 1
     if how not in ('same', 'space') and len(c) > 1:
         calls = {}
         for i, f in enumerate(c):
-            x, y = both([f], 2); v = judge(x, y); calls[v] = calls.get(v, 0) + 1
+            x, y, ran = both([f], 2); v = judge(x, y); z = kind(i, v, ran[:1] == [True]); calls[z] = calls.get(z, 0) + 1
             if v == 'DIFFERENT': how = v; why = 'call %d alone: evaluated %s %s, compiled %s %s' % (i, (x[0], *x[2:]), x[1][-3:], (y[0], *y[2:]), y[1][-3:])
     if how != 'DIFFERENT': subprocess.run(['rm', '-r', d])
     return seed, how, calls, why, n
@@ -170,7 +188,7 @@ def main():
             if how == 'DIFFERENT':
                 shown += 1
                 if shown <= 5: print(s, how, more, flush=True)
-    say = lambda c: ', '.join('%s %d' % x for x in sorted(c.items(), key=lambda x: -x[1]))
+    say = lambda c: '; '.join('%s %d' % x for x in sorted(c.items(), key=lambda x: -x[1]))
     print('functions compiled: %d of %d' % (done, of)); print('calls: ' + say(calls)); print('programs: ' + say(count)); sys.exit('DIFFERENT' in count)
 
 
