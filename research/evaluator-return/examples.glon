@@ -1,0 +1,16 @@
+[
+;; each function's comment says what it should give; run.sh runs each call alone
+identity: func [n] [ return n ]
+plain: func [a b c] [ a ]
+wide: func [a b c d] [ a ]
+direct: func [n] [ return identity n ]            ;; n
+by-name: func [n] [ x: identity n  return x ]     ;; n: the same through a variable
+three: func [n] [ return plain n 1 2 ]            ;; n: three names are not enough
+four: func [n] [ return wide n 1 2 3 ]            ;; n: `wide` does not use return at all
+makes: func [n] [ f: func [x] [ x ]  n ]
+closure: func [n] [ return makes n ]              ;; n: `makes` only defines a function
+even: func [n] [ either = n 0 [ return 1 ] [ return odd - n 1 ] ]
+odd: func [n] [ either = n 0 [ return 0 ] [ return even - n 1 ] ]
+h: func [n] [ either = n 0 [ return 7 ] [ + 1000 g n ] ]        ;; h 1: 1007
+g: func [n] [ return h - n 1 ]
+]

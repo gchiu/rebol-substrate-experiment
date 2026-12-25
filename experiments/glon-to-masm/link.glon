@@ -29,8 +29,9 @@ g2m/put :g2m/multiply 145 g2m/code :g2m/raise
 g2m/put :g2m/divide 70 g2m/code :g2m/raise
 g2m/put :g2m/divide 80 g2m/code :g2m/raise
 g2m/put :g2m/ready 109 g2m/code :g2m/plain
-g2m/put :g2m/stop 1 15
-g2m/put :g2m/stop 2 7
+g2m/astray-block: [ return g2m/held ]
+g2m/put-block :g2m/astray 7 g2m/astray-block
+g2m/put-block :g2m/astray 14 g2m/astray-block
 
 ;; ---- a unit ----
 g2m/natives: [ + 0 - 1 * 2 / 3 = 6 < 8 > 9 <= 10 >= 11 print 14 either 101 create-sin 105 raise 110 ]

@@ -10,8 +10,8 @@ op/words: [ LIT INT ZBRANCH BRANCH CALL EXIT DUP DROP @ ! ADD SUB MUL DIV MOD EQ
 op/names: reduce [ "LIT" "INT" "ZBRANCH" "BRANCH" "CALL" "EXIT" "DUP" "DROP" "@" "!" "ADD" "SUB" "MUL" "DIV" "MOD" "EQ" "NE" "LT" "GT" "LE" "GE" "NONE" "PRINT"
     "REG_RP" "REG_SP" "SCRATCH_A" "SCRATCH_B" "SCRATCH_D" "SCRATCH_F" "run-block" ]
 op/sizes: [ 2 2 2 5 21 17 1 1 1 1 2 2 2 2 2 2 2 2 2 2 2 2 2 ]
-op/fills: [ {deep} {raise} {stop} {plain} {multiply} {divide} {equal} {ready} ]
-op/fill-names: reduce [ "deep" "raise" "stop" "plain" "multiply" "divide" "equal" "ready" ]
+op/fills: [ {deep} {raise} {astray} {plain} {multiply} {divide} {equal} {ready} ]
+op/fill-names: reduce [ "deep" "raise" "astray" "plain" "multiply" "divide" "equal" "ready" ]
 op/labels: [ no one zero ]
 op/teach: func [words type from] [
     i: 0
@@ -38,6 +38,7 @@ u/size: b/make u/most             ;; cells of the return stack
 u/deepest: b/make u/most          ;; and of the data stack
 u/result: b/make u/most           ;; what is known of its result, as v/kind
 u/touch: b/make u/most            ;; 1: changes RV_SITE
+u/returns: b/make u/most          ;; 1: uses return
 u/why: b/make u/most              ;; 0, or 1 + where the reason begins in u/reasons
 u/why-end: b/make u/most
 u/reasons: b/make 20000
@@ -57,6 +58,7 @@ k/most: 10000
 k/count: 0
 k/from: b/make k/most
 k/to: b/make k/most
+k/inside: b/make k/most           ;; 1: to work out what is returned
 ;; errors: 32 * kind + word, or 1000 + a name
 e/most: 1500
 e/count: 0
@@ -94,6 +96,7 @@ c/most-hidden: 0
 c/binds: 0
 c/touched: 0
 c/finish: 0
+c/returning: 0                    ;; how many returns are waiting for their value
 c/label: func [] [ either < u/labels 19990 [ none ] [ c/never "too many labels" ] u/labels: + u/labels 1  u/labels ]
 c/push: func [] [ c/d: + c/d 1  either > c/d c/deepest [ c/deepest: c/d ] [ none ] ]
 c/pop: func [n] [ c/d: - c/d n ]
@@ -170,7 +173,7 @@ c/parameters: func [] [
 
 ;; ---- variables ----
 ;; The value on the stack becomes that of v.  A call's fourth name makes the evaluator build an index, which overwrites RV_SITE,
-;; where `return` keeps its function while its argument is worked out: such a return stops the machine, here too.
+;; where `return` keeps its function while its argument is worked out: such a return goes astray, here too.
 c/site: 24619
 c/bind: func [v] [
     i: 0

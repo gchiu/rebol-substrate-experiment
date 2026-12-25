@@ -3,7 +3,10 @@
 each call answers, which SIN! it raises, and what the globals hold after it.  GLON is a glon with the file and loop modules (frozen S1's is the
 one to believe).  Each program has 3 functions and 30 calls, some of them after a function or + has been given a new meaning.
 
---compiler CMD: compile with CMD FILE OUT instead of reference.py."""
+--compiler CMD: compile with CMD FILE OUT --partial instead of reference.py.
+
+A program is run whole first.  If it then does not get to its end, each of its calls is run again alone, so that one call that stops the
+machine does not hide the others.  The last lines count every call: what was compared, and what was not and why."""
 import glob, os, random, re, shlex, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 H = os.path.dirname(os.path.abspath(__file__))
@@ -41,6 +44,8 @@ class Gen:
 
     def call(self, d):
         r = self.r; own = self.calls < 2 and self.fuel and not self.loops
+        if own and self.others and r.random() < .35:             # one that may call this one back
+            self.calls += 1; n, p = r.choice(self.others); return ' '.join([n, '- fuel 1'] + [self.expr(d - 1) for _ in range(p - 1)])
         if own and r.random() < .5:
             self.calls += 1; n, p = self.name, len(self.params); return ' '.join([n, '- fuel 1'] + [self.expr(d - 1) for _ in range(p - 1)])
         if not self.fns or self.loops: return self.num()
@@ -69,7 +74,8 @@ class Gen:
         return ' '.join(self.expr(d) for _ in range(self.r.randrange(0 if self.r.random() < .1 else 1, n + 1)))
 
     def function(self, i):
-        r = self.r; self.name = 'f%d' % i; self.fuel = r.random() < .4; self.params = (['fuel'] if self.fuel else []) + ['a', 'b', 'c'][:r.randrange(4)]
+        r = self.r; self.name = 'f%d' % i; self.fuel, k = self.heads[i]; self.params = (['fuel'] if self.fuel else []) + ['a', 'b', 'c'][:k]
+        self.others = [('f%d' % j, 1 + k) for j, (fuel, k) in enumerate(self.heads) if fuel and j != i]
         self.free = [p for p in self.params if p != 'fuel']; self.locals = ['x', 'y'][:r.randrange(1, 3)]; self.vars = self.params + self.locals; self.uses = set(); self.loops = self.calls = 0
         start = ' '.join('%s: %s' % (v, self.expr(0)) for v in self.locals if r.random() < .85); b = self.body(3, 4)
         if self.fuel: b = 'either <= fuel 0 [ %s ] [ %s ]' % (self.expr(1), b)
@@ -80,6 +86,7 @@ class Gen:
         self.fns.append((self.name, len(self.params), self.fuel)); return '%s: func [ %s ] [ %s %s ]' % (self.name, ' '.join(self.params), start, b)
 
     def program(self):
+        self.heads = [(self.r.random() < .5, self.r.randrange(4)) for _ in range(3)]
         src = '[\n%s\n%s\n]\n' % ('\n'.join('%s: %s' % (g, "'green" if g == 'mark' else i) for i, g in enumerate(GLOBALS)), '\n'.join(self.function(i) for i in range(3)))
         calls = []; r = self.r
         for k in range(30):
@@ -101,42 +108,70 @@ def cases():
         for i in range(0, len(l), n): yield f[:-4] + '.glon', l[i:i + n]
 
 
+def run(glon, files, limit):
+    """How it ends (end, stop, space, slow), the lines it printed, and more: where the machine stopped and what its RP was"""
+    try: q = subprocess.run([glon, *files], capture_output=True, encoding='latin-1', timeout=limit); out, err = q.stdout, q.stderr
+    except subprocess.TimeoutExpired as e: return 'slow', (e.stdout or b'').decode('latin-1').split('\n')[:-1], ''
+    lines = re.sub(r'#\[word \d+\]', '#[word]', out).split('\n')
+    if 'code space exhausted' in err: return 'space', lines, ''
+    if 'halted' in err:
+        ip, sp, rp = map(int, re.search(r'IP=(\d+) SP=(\d+) RP=(\d+)', err).groups())
+        return 'stop', lines, 'IP=%d %s' % (ip, err.split('glon: ')[-1]), rp
+    return 'end', lines + [str(q.returncode)], err if q.returncode else ''
+
+
+def judge(a, b):
+    """What two runs say together.  How deep endless recursion gets, and how far an endless loop, may differ"""
+    if b[0] == 'space': return 'space'
+    if 'slow' in (a[0], b[0]):
+        n = min(len(a[1]), len(b[1])); short = a[1] if len(a[1]) <= len(b[1]) else b[1]
+        if a[1][:n] != b[1][:n]: return 'DIFFERENT'
+        return 'neither ends' if a[0] == b[0] else 'one too slow'
+    if a[0] == b[0] == 'stop' and a[2] == b[2] and min(a[3], b[3]) < 20600: return 'both out of stack'      # stopped by the same check
+    if a[:3] == b[:3]: return 'same' if a[0] == 'end' else 'both stop'
+    return 'DIFFERENT'
+
+
 def one(a):
+    """The program's own verdict, and one for each call"""
     glon, work, seed, compiler, only, k = a; r = random.Random(seed); src, calls = Gen(r).program() if seed else (open(only[0]).read(), only[1]); d = '%s/%d%s' % (work, seed, '' if seed else '-%d' % k); os.makedirs(d, exist_ok=True)
     def w(n, t): open(d + '/' + n, 'w').write(t); return d + '/' + n
     s = w('src.glon', src); c = [w('c%02d.glon' % i, x + '\n') for i, x in enumerate(calls)]
-    p = subprocess.run([*compiler, s, d + '/masm.glon'], capture_output=True, text=True)
-    if p.returncode: return seed, 'refused', p.stdout[-300:] + p.stderr[-300:]
-    said = []
-    for extra in [], [H + '/support.glon', H + '/link.glon', d + '/masm.glon']:
-        try: q = subprocess.run([glon, s, *extra, *c], capture_output=True, encoding='latin-1', timeout=5)
-        except subprocess.TimeoutExpired: return seed, 'slow', ''
-        said.append((q.returncode, re.sub(r'#\[word \d+\]', '#[word]', q.stdout).split('\n')[3 if extra else 1:], q.stderr if q.returncode else ''))
-    if 'code space exhausted' in said[1][2]: return seed, 'too large', ''
-    if 'halted' in said[0][2]:                              # the machine stops: at the same place, after the same output?
-        at = [x[2].split('glon: ')[-1] for x in said]
-        rp = [int((re.search(r'RP=(\d+)', x[2]) or [0, 0])[1]) for x in said]
-        if all(20480 <= x < 20600 for x in rp): return seed, 'both out of stack', ''       # endless recursion: how deep it gets may differ
-        if at[0] == at[1] and said[0][:2] == said[1][:2]: subprocess.run(['rm', '-r', d]); return seed, 'both stop', ''
-        return seed, 'DIFFERENT', 'stops: %s %s' % tuple(at)
-    if said[0][:2] == said[1][:2]: subprocess.run(['rm', '-r', d]); return seed, 'same', len(said[0][1])
-    k = next((i for i, (x, y) in enumerate(zip(said[0][1], said[1][1])) if x != y), -1)
-    return seed, 'DIFFERENT', 'line %d: evaluated %s, compiled %s %s' % (k, said[0][1][k:k + 2], said[1][1][k:k + 2], said[1][2][-200:])
+    p = subprocess.run([*compiler, s, d + '/masm.glon', '--partial'], capture_output=True, text=True); n = re.search(r'(\d+) of (\d+) functions compiled', p.stdout)
+    if not n: return seed, 'refused' if p.returncode == 1 else 'DIFFERENT', {'refused': len(c)}, p.stdout[-300:] + p.stderr[-300:], (0, 3)
+    before = [s, H + '/support.glon', H + '/link.glon', d + '/masm.glon']; n = int(n[1]), int(n[2]); skip = 3
+
+    def both(cs, limit):
+        x, y = run(glon, [s, *cs], limit), run(glon, [*before, *cs], limit)
+        return (x[0], x[1][1:], *x[2:]), (y[0], y[1][skip:], *y[2:])
+    x, y = both(c, 5); how = judge(x, y)
+    if how == 'DIFFERENT':
+        k = next((i for i, (u, v) in enumerate(zip(x[1], y[1])) if u != v), -1)
+        return seed, how, {how: 1}, 'line %d: evaluated %s %s, compiled %s %s' % (k, (x[0], *x[2:]), x[1][k:k + 2], (y[0], *y[2:]), y[1][k:k + 2]), n
+    calls = {how: len(c)}; why = ''
+    if how not in ('same', 'space') and len(c) > 1:
+        calls = {}
+        for i, f in enumerate(c):
+            x, y = both([f], 2); v = judge(x, y); calls[v] = calls.get(v, 0) + 1
+            if v == 'DIFFERENT': how = v; why = 'call %d alone: evaluated %s %s, compiled %s %s' % (i, (x[0], *x[2:]), x[1][-3:], (y[0], *y[2:]), y[1][-3:])
+    if how != 'DIFFERENT': subprocess.run(['rm', '-r', d])
+    return seed, how, calls, why, n
 
 
 def main():
     a = sys.argv[1:]; compiler = [sys.executable, H + '/reference.py']
     if '--compiler' in a: i = a.index('--compiler'); compiler = shlex.split(a[i + 1]); del a[i:i + 2]
     if len(a) not in (3, 4): sys.exit(__doc__)
-    glon, work, n = os.path.abspath(a[0]), os.path.abspath(a[1]), int(a[2]); seed = int(a[3]) if len(a) > 3 else 1; count = {}; shown = 0
+    glon, work, n = os.path.abspath(a[0]), os.path.abspath(a[1]), int(a[2]); seed = int(a[3]) if len(a) > 3 else 1; count, calls = {}, {}; shown = done = of = 0
     with ThreadPoolExecutor(os.cpu_count()) as pool:
-        for s, how, more in pool.map(one, [(glon, work, 0, compiler, c, k) for k, c in enumerate(cases())] + [(glon, work, seed + i, compiler, None, 0) for i in range(n)]):
-            count[how] = count.get(how, 0) + 1
-            if how == 'same': count['lines'] = count.get('lines', 0) + more
-            elif how not in ("both stop", "both out of stack", "too large", "slow"):
+        for s, how, c, more, (x, y) in pool.map(one, [(glon, work, 0, compiler, c, k) for k, c in enumerate(cases())] + [(glon, work, seed + i, compiler, None, 0) for i in range(n)]):
+            count[how] = count.get(how, 0) + 1; done += x; of += y
+            for k in c: calls[k] = calls.get(k, 0) + c[k]
+            if how == 'DIFFERENT':
                 shown += 1
-                if shown <= 12: print(s or 'a case:', how, more)
-    print(', '.join('%s %d' % x for x in sorted(count.items()))); sys.exit(any(x in count for x in ('DIFFERENT', 'refused')))
+                if shown <= 5: print(s, how, more, flush=True)
+    say = lambda c: ', '.join('%s %d' % x for x in sorted(c.items(), key=lambda x: -x[1]))
+    print('functions compiled: %d of %d' % (done, of)); print('calls: ' + say(calls)); print('programs: ' + say(count)); sys.exit('DIFFERENT' in count)
 
 
 if __name__ == '__main__': main()

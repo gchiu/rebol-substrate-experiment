@@ -234,7 +234,13 @@ g2m/pick: masm 2 [
 ;; g2m/arg ( n -> value ): in a block run for a function of n parameters, the next of them.  Those already given lie above
 ;; the others, so the next one is always as deep
 g2m/arg: masm 1 [ LIT 16 DIV LIT REG_SP @ ADD @ ARITY 1 EXIT ]
-;; g2m/stop: the machine's own stop, HOST DUMP and HALT, where the evaluator has it too.  masm has no word for either, so link.glon
-;; writes the two cells
-g2m/stop: masm 0 [ ADD DUP ARITY 0 EXIT ]
+;; g2m/astray: `return` has its value, but RV_SITE is no longer its own function's.  The evaluator then returns from the nearest call of
+;; the function that RV_SITE names, or stops the machine if there is none.  So it does here: it runs [return g2m/held], with that
+;; function's number put into the block as its own  (a block value less 5 is where that number is)
+g2m/astray: masm 0 [
+    LIT SCRATCH_A ! LIT 24619 @ LIT 0 LIT 5 SUB !
+  again:
+    LIT 0 CALL run-block BRANCH again
+]
+g2m/held: masm 0 [ LIT SCRATCH_A @ LIT -1 EQ ZBRANCH some ARITY 0 EXIT some: LIT SCRATCH_A @ ARITY 1 EXIT ]
 ]

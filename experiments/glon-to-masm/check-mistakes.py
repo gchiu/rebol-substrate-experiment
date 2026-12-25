@@ -19,7 +19,7 @@ MISTAKES = [
     ('a variable set in one branch counts as set', "self.sure &= sure; self.whole &= whole", "self.sure |= sure; self.whole &= whole"),
     ('what is known outlives an assignment', "        if self.binds != binds: one = one[0], None ", "        if False: one = one[0], None "),
     ('return leaves values on the stack', "if self.d > 1: self.say('LIT SCRATCH_A ! LIT", "if False: self.say('LIT SCRATCH_A ! LIT"),
-    ('return does not stop where the evaluator does', "if self.touched: self.say(", "if False: self.say("),
+    ('return does not go astray where the evaluator's does', "if self.touched: self.say(", "if False: self.say("),
     ('the index of four names is forgotten', "self.say('LIT %d LIT %d !' % (HASHED, SITE))\n                if unsure", "self.say('')\n                if unsure"),
     ('a loop trusts what its body changes', "self.may(body); self.whole -= set(self.assigned(body)); sure, whole", "self.may(body); sure, whole"),
     ('loop/range runs once too often', "'@ LT ZBRANCH %s' % out", "'@ LE ZBRANCH %s' % out"),

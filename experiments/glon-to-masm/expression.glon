@@ -300,15 +300,17 @@ c/call-begins: func [name] [
     either < k/count k/most [ none ] [ c/never "too many calls" ]
     b/set k/from k/count c/f
     b/set k/to k/count g
+    b/set k/inside k/count c/returning
     k/count: + k/count 1
     either s/raw-at u/touch g [ c/touch ] [ none ]
     g
 ]
 c/call: func [g] [ say [ CALL ] ref + 22001 g  c/pop s/raw-at u/arity g  c/got s/raw-at u/result g ]
-c/return-begins: func [] [ c/touch  say [ LIT ] o/add 7 c/f say [ LIT 24619 ! ]  c/touched: 0 ]
+c/return-begins: func [] [ b/set u/returns c/f 1  c/returning: + c/returning 1  c/touch  say [ LIT ] o/add 7 c/f say [ LIT 24619 ! ]  c/touched: 0 ]
 c/return: func [] [
+    c/returning: - c/returning 1
     c/raise-to u/result c/f c/k
-    either c/touched [ say [ LIT 24619 @ LIT ] o/add 7 c/f say [ EQ ZBRANCH {stop} ] ] [ none ]
+    either c/touched [ say [ LIT 24619 @ LIT ] o/add 7 c/f say [ EQ ZBRANCH {astray} ] ] [ none ]
     c/touched: 1
     either > c/d 1 [ say [ LIT SCRATCH_A ! LIT REG_SP @ LIT ] num - c/d 1 say [ ADD LIT REG_SP ! LIT SCRATCH_A @ ] ] [ none ]
     say [ BRANCH ] ref c/finish
@@ -426,7 +428,7 @@ c/turn: func [array from middle n] [
 c/function: func [f] [
     c/f: f
     c/serial: + c/serial 1
-    c/vars: 0  c/d: 0  c/deepest: 1  c/hidden: 0  c/most-hidden: 0  c/binds: 0  c/touched: 0  c/whole: 0
+    c/vars: 0  c/d: 0  c/deepest: 1  c/hidden: 0  c/most-hidden: 0  c/binds: 0  c/touched: 0  c/whole: 0  c/returning: 0
     c/parameters
     b: s/raw-at u/body f
     c/find-locals + b 1 s/raw-at f/next b
@@ -473,11 +475,13 @@ u/over-again: func [] [
     b/clear v/unset * 20 u/count
     b/clear u/result u/count
     b/clear u/touch u/count
+    b/clear u/returns u/count
     b/clear u/places u/count
     k/count: 0
     before: u/refused
     u/changed: 1
     loop/while [ either = before u/refused [ u/changed ] [ 0 ] ] [ u/over ]
+    either = before u/refused [ u/astray ] [ none ]
     f: 0
     loop/while [ < f u/count ] [ either s/raw-at u/why f [ none ] [ u/calls-refused f ]  f: + f 1 ]
     either = before u/refused [ none ] [ u/over-again ]
@@ -500,6 +504,44 @@ u/over: func [] [
             b/length! c/why 0
         ]
         f: + f 1
+    ]
+]
+;; A return whose value another function works out, that uses return and is waiting further out: the evaluator returns from that one.
+;; Compiled code cannot leave a compiled function that is not the innermost
+u/astray: func [] [
+    f: 0
+    loop/while [ < f u/count ] [
+        either either s/raw-at u/why f [ 0 ] [ s/raw-at u/returns f ] [ u/astray-one f ] [ none ]
+        f: + f 1
+    ]
+]
+u/inside: b/make u/most           ;; 1: may be called for the value of a return of f
+u/around: b/make u/most           ;; 1: may be waiting while f runs
+u/astray-one: func [f] [
+    b/clear u/inside u/count
+    b/clear u/around u/count
+    b/set u/around f 1
+    i: 0
+    loop/while [ < i k/count ] [ either either = f s/raw-at k/from i [ s/raw-at k/inside i ] [ 0 ] [ b/set u/inside s/raw-at k/to i 1 ] [ none ]  i: + i 1 ]
+    u/spread u/inside k/from k/to
+    u/spread u/around k/to k/from
+    i: 0
+    loop/while [ either < i u/count [ = 0 either = i f [ 0 ] [ either s/raw-at u/returns i [ either s/raw-at u/inside i [ s/raw-at u/around i ] [ 0 ] ] [ 0 ] ] ] [ 0 ] ] [ i: + i 1 ]
+    either < i u/count [
+        c/no "returns a value that " put/name s/raw-at u/name i put/text " may work out: both use return, and each can call the other" to c/line
+        u/refuse f
+        b/length! c/why 0
+    ] [ none ]
+]
+u/spread: func [marks from to] [
+    more: 1
+    loop/while [ more ] [
+        more: 0
+        i: 0
+        loop/while [ < i k/count ] [
+            either either s/raw-at marks s/raw-at from i [ = 0 s/raw-at marks s/raw-at to i ] [ 0 ] [ b/set marks s/raw-at to i 1  more: 1 ] [ none ]
+            i: + i 1
+        ]
     ]
 ]
 u/calls-refused: func [f] [

@@ -1,0 +1,14 @@
+;; functions that call each other and use return: the evaluator returns from the wrong one.  Some stay with it, and call compiled ones
+[
+mark: 'green
+h: func [n] [ either = n 0 [ return 7 ] [ + 1000 g n ] ]
+g: func [n] [ return h - n 1 ]
+even: func [n] [ either = n 0 [ return 1 ] [ return odd - n 1 ] ]
+odd: func [n] [ either = n 0 [ return 0 ] [ return even - n 1 ] ]
+k: func [n] [ either = n 0 [ 7 ] [ + 100 l n ] ]
+l: func [n] [ return k - n 1 ]
+half: func [n] [ return / n 2 ]
+uses: func [n] [ + half n h n ]
+tells: func [n] [ return print n ]
+strays: func [n] [ return either > n 0 [ half n print n ] [ print half n ] ]
+]

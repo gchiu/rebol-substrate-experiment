@@ -100,7 +100,7 @@ class Fn:
             if kind(p) != 'word' or p == ':' or '/' in p or p in KEYWORD: raise No('a parameter that is not a plain word')
         if len(set(self.params)) != len(self.params): raise No('two parameters of one name')
         self.vars = list(self.params); self.local = []; self.find_locals(self.body)
-        self.hidden = self.most_hidden = 0; self.touched = False; self.d = self.binds = 0; self.deepest = 1
+        self.hidden = self.most_hidden = 0; self.touched = False; self.d = self.binds = 0; self.deepest = 1; self.called = []; self.returned = set()
 
     def find_locals(self, b):
         for x in b:
@@ -147,7 +147,7 @@ class Fn:
 
     def bind(self, v):
         """The value on the stack becomes that of v.  A call's fourth name makes the evaluator build an index, which overwrites RV_SITE,
-        the cell where `return` keeps its function while its argument is worked out: such a return stops the machine, here too"""
+        the cell where `return` keeps its function while its argument is worked out: such a return goes astray, here too"""
         self.new_var(v)
         if v not in self.sure:
             others = [x for x in self.vars if x in self.maybe and x != v]; sure = [x for x in others if x in self.sure]; count = len(sure)
@@ -239,8 +239,9 @@ class Fn:
             if w in self.params: raise No('sets %s, a parameter' % w)
             i = self.value(b, i + 1); self.u.plain(w); self.say('DUP LIT {slot:%s} !' % w); return i
         if x == 'return':
-            self.touch(); self.say('LIT {site:%s} LIT %d !' % (self.name, SITE)); self.touched = False; i = self.expr(b, i); self.result(self.k)
-            if self.touched: self.say('LIT %d @ LIT {site:%s} EQ ZBRANCH {stop}' % (SITE, self.name))
+            self.u.returns.add(self.name); self.touch(); self.say('LIT {site:%s} LIT %d !' % (self.name, SITE)); self.touched = False
+            called = len(self.called); i = self.expr(b, i); self.result(self.k); self.returned |= set(self.called[called:])
+            if self.touched: self.say('LIT %d @ LIT {site:%s} EQ ZBRANCH {astray}' % (SITE, self.name))
             self.touched = True
             if self.d > 1: self.say('LIT SCRATCH_A ! LIT REG_SP @ LIT %d ADD LIT REG_SP ! LIT SCRATCH_A @' % (self.d - 1))
             self.say('BRANCH %s' % self.finish); self.k = 0; return i
@@ -261,6 +262,7 @@ class Fn:
 
     def call(self, f, b, i):
         params = self.u.src.functions[f][0]; self.u.calls.setdefault(self.name, set()).add(f)
+        self.called.append(f)
         if f in self.u.touch: self.touch()
         for p in params:
             i = self.value(b, i)
@@ -428,7 +430,7 @@ class Unit:
         self.text, self.src = text, Source(text); self.why = {}
         self.data = self.src.data; every = dict(self.src.functions)
         while True:
-            try_ = [n for n in every if n not in self.why]; self.kind, self.result, self.unset, self.calls, self.places = {}, {}, set(), {}, {}; self.touch = set(); before = len(self.why)
+            try_ = [n for n in every if n not in self.why]; self.kind, self.result, self.unset, self.calls, self.places = {}, {}, set(), {}, {}; self.touch = set(); self.returns = set(); before = len(self.why)
             while True:
                 self.changed = False; self.labels = 0; self.errors = {}; self.guards, self.plains = [], []; self.out = []; self.fns = {}
                 for n in try_:
@@ -438,11 +440,26 @@ class Unit:
                     self.fns[n] = f; self.out += f.out
                     if self.places.get(n) != len(f.vars): self.places[n] = len(f.vars); self.changed = True
                 if not self.changed or len(self.why) > before: break
+            if len(self.why) == before: self.astray(try_)
             for n in try_:
                 for c in sorted(self.calls.get(n, ())):
                     if c in self.why and n not in self.why: self.why[n] = 'calls %s, which is not compiled' % c
             if len(self.why) == before: break
         self.every = every
+
+    def reach(self, names):
+        names = set(names); todo = list(names)
+        while todo: new = self.calls.get(todo.pop(), set()) - names; names |= new; todo += new
+        return names
+
+    def astray(self, names):
+        """A return whose value another function works out, that uses return and is waiting further out: the evaluator returns from that one.
+        Compiled code cannot leave a compiled function that is not the innermost"""
+        for n in names:
+            inside = self.reach(self.fns[n].returned)
+            for h in names:
+                if h != n and h in inside and h in self.returns and n in self.reach([h]):
+                    self.why[n] = 'returns a value that %s may work out: both use return, and each can call the other' % h; break
 
     def label(self): self.labels += 1; return 'L%d' % self.labels
     def entry(self, f): return 'F%d' % (list(self.src.functions).index(f) + 1)

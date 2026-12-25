@@ -1,0 +1,11 @@
+[
+;; two functions that call each other and both use return: only the evaluator can return from the outer one
+h: func [n] [ either = n 0 [ return 7 ] [ + 1000 g n ] ]
+g: func [n] [ return h - n 1 ]
+uses: func [n] [ g n ]
+;; these are compiled: k does not use return, and l's is not of what calls it back
+k: func [n] [ either = n 0 [ 7 ] [ l n ] ]
+l: func [n] [ return k - n 1 ]
+o: func [n] [ either = n 0 [ return 7 ] [ + 1 p n ] ]
+p: func [n] [ either > n 100 [ return n ] [ o - n 1 ] ]
+]
