@@ -47,7 +47,7 @@ They found two ways in which a free slot seemed to be in use. Nothing wrong was 
 **Of loading**
 
 - The main program can call so deeply that it still works but asking for a loading stops it: one level of calls before its own end (depth 36 of 36 in the test). In a task this is an error, not the end. Load from near the top.
-- Being refused takes a garbage collection. The longest step is one: 11.5 ms in fast S1 and 16.4 ms in frozen S1 here, 12.3 and 26.0 on the Windows laptop. It grows with the memory that is in use, and the loader cannot divide it.
+- Being refused takes a garbage collection. The longest step is one: 11.5 ms in fast S1 and 16.4 ms in frozen S1 here, 12.7 and 26.2 on the Windows laptop. It grows with the memory that is in use, and the loader cannot divide it.
 - A function that is kept for ever holds its slot for ever. There must be one more slot than old versions that are kept.
 - When code space is short the new version runs evaluated, which is right and slow.
 - A name that had no meaning before means `none` after a first loading that failed.

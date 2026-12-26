@@ -83,7 +83,7 @@ The step function of the traffic simulation as a module: 34 functions, 7,168 cel
 | longest of the 34 statements | 6.2 | 9.4 |
 | the change itself | 0.5 | 0.7 |
 
-On the Windows laptop, before the checks for shortage were added: the longest step 12.3 ms in fast S1 and 26.0 in frozen S1, again the garbage collection; all 54 steps 78 and 156 ms.
+On the Windows laptop: the longest step 12.7 ms in fast S1 and 26.2 in frozen S1, again the garbage collection; all 54 steps 82 and 164 ms. Each step is the best of five runs, so a pause that Windows itself adds is not in it.
 
 The collector is the runtime's and cannot be divided from outside; it takes as long whenever it runs, loading or not. What made the rest fast: two masm words read the numbers and carry out the swap, where Glon did it cell by cell.
 

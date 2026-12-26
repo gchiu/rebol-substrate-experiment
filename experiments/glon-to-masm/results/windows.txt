@@ -1,3 +1,11 @@
+The loader that refuses when something is short, 26 December 2026, the same laptop, mains power.  Commit 7c3257e1 of branch experiment/glon-to-masm-replacement.
+Only what the change of the loader touches was run again; the compiler, frozen, glon, tasks and fuzz parts are those of the run below.  All exit 0.
+
+replace.py  SESSIONS=1-12: 76 of 76 lines right, on frozen S1, fast S1 and native; the 12 stress sessions are the same on the three
+packed.py   fast 32944 values, 320 of 320 loadings entered; frozen 4949, 48 of 48; native 13152, 128 of 128: 0 differ
+steps       modules/steps.py, run twice, the second in brackets, each step the best of five.  The longest of 54: fast 12.7 ms (12.2), frozen 26.2 ms (26.2), the garbage collection.
+            Is a slot free: 3.7, 6.1.  One statement: 8.0, 16.7.  The change: 0.6, 1.1.  All together 80 (82) and 164 (164) ms
+
 The published version, 26 December 2026, the same laptop, mains power.  Commit 84bdb306 of branch experiment/glon-to-masm-replacement, with windows.py repaired and steps.py from 589089d6.
 All seven parts exit 0 with ALL THE SAME.
 

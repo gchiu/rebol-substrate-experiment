@@ -81,11 +81,11 @@ The simulation’s step function as a module: 34 functions, loaded in 54 steps.
 
 | Milliseconds | Fast S1, Linux | Frozen S1, Linux | Fast S1, Windows | Frozen S1, Windows |
 | --- | --- | --- | --- | --- |
-| Longest step | 11.5 | 16.4 | 12.3 | 26.0 |
-| Making the change | 0.5 | 0.7 | 0.5 | 0.9 |
-| All steps together | 67 | 97 | 78 | 156 |
+| Longest step | 11.5 | 16.4 | 12.7 | 26.2 |
+| Making the change | 0.5 | 0.7 | 0.6 | 1.1 |
+| All steps together | 67 | 97 | 82 | 164 |
 
-The longest step is one garbage collection. The loader cannot divide it, and it grows with the memory in use. The Windows figures are from before the checks for shortage were added.
+The longest step is one garbage collection. The loader cannot divide it, and it grows with the memory in use. Each step is the best of five runs, so pauses that the operating system adds are not in it.
 
 ## Evidence
 
