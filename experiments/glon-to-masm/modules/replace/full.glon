@@ -1,0 +1,61 @@
+;; full.glon -- too little of something: a loading is refused before it has done anything, or gives up as a whole, and the program goes on.  See also
+;; names.glon and stress.glon
+[
+g2m/slots 3 8192
+wrong: 0 loaded: 0 refused: 0 left: 0 now: 1
+right?: func [ yes ] [ either yes [ none ] [ set 'wrong + wrong 1 ] ]
+in-order: func [ ] [ right? = sum 5 either = now 1 [ 165 ] [ 70 ]  right? = odd 0 either = now 1 [ 12 ] [ 63 ] ]
+try: func [ ] [
+    v: - 3 now
+    r: judge [ g2m/load either = v 1 [ v1 ] [ v2 ] 1 ]
+    either sin? r [ set 'refused + refused 1 ] [ set 'loaded + loaded 1 set 'now v ]
+    0
+]
+down-to: func [ n ] [ either n [ + 0 down-to - n 1 ] [ try ] ]
+;; so deep that the program itself could not go on, this ends with the error that the stack is full
+at-depth: func [ n ] [ judge [ down-to n ]  either g2m/phase [ set 'left + left 1 g2m/load-cancel ] [ none ]  in-order ]
+said: func [ ] [ print wrong print left print > loaded 2 print > refused 2  set 'loaded 0 set 'refused 0 ]
+g2m/load v1 in-order
+;; in the main program, and in a task, whose stacks are smaller
+loop/range 'n 15 32 [ at-depth n ] said
+spawn [ loop/range 'n 0 50 [ at-depth n ] ] run-tasks said
+;; in steps: begun at the top, gone on with from deep down
+deep-step: func [ n ] [ either n [ + 0 deep-step - n 1 ] [ g2m/load-step ] ]
+in-steps: func [ n ] [
+    v: - 3 now
+    g2m/load-begin either = v 1 [ v1 ] [ v2 ]
+    r: judge [ loop/while [ deep-step n ] [ in-order ] 1 ]
+    either sin? r [ set 'refused + refused 1 in-order  either g2m/phase [ g2m/load-cancel ] [ none ] ] [ set 'loaded + loaded 1 set 'now v ]
+    right? = 0 g2m/phase in-order
+]
+spawn [ loop/range 'n 0 50 [ in-steps n ] ] run-tasks said
+;; given up from deep down, in every phase; or not, and then once more from the top
+deep-cancel: func [ n ] [ either n [ + 0 deep-cancel - n 1 ] [ g2m/load-cancel 0 ] ]
+give-up: func [ n steps ] [
+    g2m/load-begin either = now 1 [ v2 ] [ v1 ]
+    loop/repeat steps [ g2m/load-step ]
+    r: judge [ deep-cancel n ]
+    either sin? r [ set 'refused + refused 1 in-order right? > g2m/phase 0 g2m/load-cancel ] [ set 'loaded + loaded 1 ]
+    right? = 0 g2m/phase in-order
+]
+spawn [ loop/range 'n 0 50 [ give-up n / n 2 ] ] run-tasks said
+;; when many arguments wait, the data stack is full first
+fifty: func [ n few ] [ either n [ + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 + 0 fifty - n 1 few ] [ either few [ + 0 + 0 + 0 + 0 fifty 0 - few 1 ] [ try ] ] ]
+spawn [ loop/range 'n 40 85 [ judge [ fifty / n 12 - n * 12 / n 12 ]  either g2m/phase [ set 'left + left 1 g2m/load-cancel ] [ none ]  in-order ] ] run-tasks said
+;; with nearly no memory: all of it is kept, but for some cells
+kept: none
+fill: func [ leave ] [
+    g2m/collect
+    size: - - 1605632 g2m/number-at 3 leave
+    ;; after the first time there are only the pieces that it let go
+    rest: either > size 100 [ set 'kept reduce [ kept g2m/table size ] 0 ] [ leave ]
+    at: g2m/number-at 24632
+    loop/while [ < at g2m/number-at 3 ] [
+        size: g2m/number-at at
+        either either g2m/number-at + at 1 [ 0 ] [ > size + rest 1000 ] [ set 'kept reduce [ kept g2m/table - - size 40 rest ]  rest: 0 ] [ none ]
+        at: + at size
+    ]
+]
+loop/range 'n 1 12 [ fill * n 1000 in-order try in-order set 'kept none ] said
+g2m/load v1 set 'now 1 in-order print wrong
+none ]

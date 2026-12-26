@@ -9,6 +9,10 @@ gone      a module that is taken out is gone
 steps     loading in steps: given up, or something fails, at every step; damaged text; what a program may do in between; no room for the code of both
 tasks     a task loads modules in steps while another waits in a call of an old version, and a third calls and makes garbage
 held      a block that only a waiting task runs, or the main program while tasks run, is held; what calls left on the stack is not
+full      with too little stack, in the main program and in tasks, also when it is given up, or too little memory: refused as a whole, and the program goes on
+names     the same when there is no place for a module's new names; with just enough it is loaded
+stress    long random sessions, SESSIONS of them (from the environment, such as 1-4, which is the default, or 0-0 for none): a task does everything above in any
+          order, while two others wait in calls of whatever version they began in
 plain     a compiled file without a module, then packed modules
 reloads   two versions in turn, RELOADS times: the answers, and how much permanent memory that took
 live      the traffic simulation goes on while its rules are read from disk, ROUNDS times, against the evaluator; not with 0"""
@@ -16,7 +20,7 @@ import os, re, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 H = os.path.dirname(os.path.abspath(__file__)); UP = os.path.dirname(H); R = os.path.abspath(UP + '/../..'); sys.path.insert(0, H); import pack
 S, L, M, U = UP + '/support.glon', UP + '/link.glon', H + '/modules.glon', H + '/unpack.glon'
-WANT = {'errors': '0 0 0 1 0 0 0', 'hard': '18 18 9 9 18 9 165 1 165 18 9 18 70 18 18 1 12 165 70 63 1 70', 'once': '12 1001 0 1002 70', 'between': '0 0 0 1 0 1', 'gone': '165 1 1 165', 'steps': '27 0 0 0 0 0', 'tasks': '12 16 0 0 16 0', 'held': '0 1 1 0 1 1 0 0', 'plain': '165 1 70 18 1 165 18 1'}
+WANT = {'errors': '0 0 0 1 0 0 0', 'hard': '18 18 9 9 18 9 165 1 165 18 9 18 70 18 18 1 12 165 70 63 1 70', 'once': '12 1001 0 1002 70', 'between': '1 0 0 0 1 0 0 1', 'gone': '165 1 1 165', 'steps': '27 0 0 0 0 0', 'tasks': '12 16 0 0 16 0', 'held': '0 1 1 0 1 1 0 0', 'full': '0 0 1 1 0 0 1 1 0 0 1 1 0 0 1 1 0 0 1 1 0 0 1 1 0', 'names 33': '1 1 0', 'names 34': '165 70 0', 'plain': '165 1 70 18 1 165 18 1'}
 TURNS = '''[ g2m/slots 3 8192  rounds: 0  wrong: 0
 turn: func [ text want other ] [ g2m/load text  either = want sum 5 [ none ] [ set 'wrong + wrong 1 ]  either = other odd 0 [ none ] [ set 'wrong + wrong 1 ]  set 'rounds + rounds 1 ]
 turn v1 165 12  before: lhp  loop/repeat %d [ turn v2 70 63 turn v1 165 12 ]  print rounds print wrong print - lhp before none ]'''
@@ -28,7 +32,8 @@ def python(*a):
     p = subprocess.run([sys.executable, *a], capture_output=True, text=True)
     if p.returncode: sys.exit('%s\n%s%s' % (a, p.stdout, p.stderr))
 def run(*a):
-    p = subprocess.run(a, capture_output=True, text=True, errors='replace')
+    try: p = subprocess.run(a, capture_output=True, text=True, errors='replace', timeout=600)
+    except subprocess.TimeoutExpired: return ['no end']
     return re.sub(r'^#\[(func|raw)\]$', '', p.stdout, flags=re.M).split() + (['exit %d: %s' % (p.returncode, p.stderr[-400:])] if p.returncode else [])
 def module(glon, name, source):
     write(name + '.glon', source); python(UP + '/reference.py', name + '.glon', name + '.masm'); python(H + '/image.py', glon, name + '.masm', name + '.module')
@@ -43,6 +48,15 @@ def small_tasks():
     t = read(os.environ.get('GLON_TASK') or R + '/modules/task.glon')
     for w in 'task-wait', 'self', 'task-wake', 'task-cancel', 'task-state', 'tasks/pending?', 'task-resp-set', 'task-resp-get', 'task-resp-get-for': t, n = re.subn(r'^%s: raw .*?^\]\n' % re.escape(w), '', t, flags=re.M | re.S); assert n == 1, w
     return write('task-small.glon', t)
+
+
+def many(leave):
+    return write('many%d.glon' % leave, '[ leave: %d many: [ %s ] none ]\n' % (leave, ' '.join('[ %s ]' % ' '.join('many%d' % (100 * i + j) for j in range(100)) for i in range(10))))
+def stress(glon, tasks, seed):
+    said = run(glon, *tasks, write('seed%d.glon' % seed, '[ seed: %d turns: 300 none ]' % seed), H + '/replace/stress.glon')
+    ok = said[:3] == ['555555', '0', '300'] and len(said) == 20; n = said[3:]
+    return ok, ok and '%s loaded, %s refused, %s given up, %s errors; %s waiting calls, %s with a change meanwhile; up to %s old functions kept; %s times too deep; refused for: %s' % (*n[:8], ', '.join(
+        '%s %s' % p for p in zip(n[8:], ('slots', 'code', 'damaged', 'error', 'stack', 'memory', 'stack error', 'other words', 'size')) if p[0] != '0')) or ' '.join(said)[-300:]
 
 
 def staged():
@@ -84,8 +98,10 @@ def main():
     tasks = [small_tasks(), S, L, smaller('modules-tasks.glon', 952)] + base[3:]
     ordinary = [S, L, M, write('gc.glon', '[ gc: masm 0 [ CALL collect ARITY 0 EXIT ] none ]'), 'one.glon', 'one.module', staged()]; n = reloads // 2; turns = write('turns.glon', TURNS % n); jobs = []
     for g in [glon] + others:
-        for name, want, files in ('hard', WANT['hard'], base + [H + '/replace/hard.glon']), ('once', WANT['once'], ordinary + [H + '/replace/once.glon']), ('between', WANT['between'], base + [H + '/replace/between.glon']), ('steps', WANT['steps'], base + [H + '/replace/steps.glon']), ('tasks', WANT['tasks'], tasks + [H + '/replace/tasks.glon']), ('held', WANT['held'], tasks + [H + '/replace/held.glon']), ('errors', WANT['errors'], tasks + [H + '/replace/errors.glon']), ('plain', WANT['plain'], base[:2] + [smaller('modules-plain.glon', 1156)] + base[3:6] + ['one.masm'] + base[6:] + [H + '/replace/plain.glon']), ('gone', WANT['gone'], ordinary + [H + '/replace/gone.glon']), ('reloads', '%d 0 0' % (2 * n + 1), base + [turns]):
+        for name, want, files in ('hard', WANT['hard'], base + [H + '/replace/hard.glon']), ('once', WANT['once'], ordinary + [H + '/replace/once.glon']), ('between', WANT['between'], base + [H + '/replace/between.glon']), ('steps', WANT['steps'], base + [H + '/replace/steps.glon']), ('tasks', WANT['tasks'], tasks + [H + '/replace/tasks.glon']), ('held', WANT['held'], tasks + [H + '/replace/held.glon']), ('errors', WANT['errors'], tasks + [H + '/replace/errors.glon']), ('plain', WANT['plain'], base[:2] + [smaller('modules-plain.glon', 1156)] + base[3:6] + ['one.masm'] + base[6:] + [H + '/replace/plain.glon']), ('full', WANT['full'], tasks + [H + '/replace/full.glon']), ('names 33', WANT['names 33'], tasks + [many(33), H + '/replace/names.glon']), ('names 34', WANT['names 34'], tasks + [many(34), H + '/replace/names.glon']), ('gone', WANT['gone'], ordinary + [H + '/replace/gone.glon']), ('reloads', '%d 0 0' % (2 * n + 1), base + [turns]):
             jobs.append((name + ', ' + os.path.basename(g), lambda g=g, want=want, files=files: (lambda got: (got == want, got))(' '.join(run(g, *files)))))
+        low, high = map(int, os.environ.get('SESSIONS', '1-4').split('-'))
+        for seed in range(low, high + 1) if high else (): jobs.append(('stress %d, %s' % (seed, os.path.basename(g)), lambda g=g, seed=seed: stress(g, tasks, seed)))
     bad = 0; jobs += [('live', lambda: live(build, rounds))] if rounds else []
     with ThreadPoolExecutor(3) as pool:
         for (name, _), (ok, said) in zip(jobs, pool.map(lambda j: j[1](), jobs)): bad += not ok; print('%-18s %s  %s' % (name, 'right' if ok else 'WRONG', said), flush=True)

@@ -1,0 +1,64 @@
+;; stress.glon -- a long random session: one task loads, fails to load, gives up, keeps old functions and lets them go, runs out of slots, stacks and memory;
+;; two others wait in calls of whatever version they began in.  After each thing done the program must be in one version or the other, and every old function
+;; must answer as it did.  `seed` and `turns` come from a file before this one.  See ../stress.py
+[
+g2m/slots 4 8192
+random: func [ n ] [ set 'seed low + * seed 48271 11  - / seed 7 * n / / seed 7 n ]
+low: func [ v ] [ - v * 2147483647 / v 2147483647 ]
+wrong: 0 loads: 0 refused: 0 waited: 0 now: 1 done: 0 errors: 0 given-up: 0 most-held: 0 busy: 0 others-saw: 0
+why-table: g2m/table 64
+right?: func [ yes what ] [ either yes [ none ] [ set 'wrong + wrong 1 print what ] ]
+sum-is: func [ v ] [ either = v 1 [ 165 ] [ 70 ] ]  area-is: func [ v ] [ either = v 1 [ 18 ] [ 9 ] ]  odd-is: func [ v ] [ either = v 1 [ 12 ] [ 63 ] ]
+plain: reduce [ func [ a b ] [ - a b ] ]
+slow: reduce [ func [ a b ] [ loop/repeat + 1 random 25 [ yield ] - a b ] ]
+broken: reduce [ func [ a b ] [ raise create-sin 'test 'planned a ] ]
+in-order: func [ ] [ right? = area-is now area 2 3 1001  right? = sum-is now sum 5 1002  set 'pick-from plain right? = odd-is now odd 0 1003 ]
+;; how a loading ended
+note: func [ r version ] [ either sin? r [ set 'refused + refused 1 count-why sin-id r ] [ set 'now version set 'loads + loads 1 ]  right? = 0 g2m/phase 1004 ]
+reasons: [ every-slot-is-held no-room-for-a-module damaged planned stack-too-full memory-too-full stack-exhausted needs-other-words slot-too-small ]
+count-why: func [ id ] [ i: 0  loop/while [ either < i block-len reasons [ = 0 = id block-at reasons i ] [ 0 ] ] [ i: + i 1 ]  right? < i block-len reasons 1005  at: + + g2m/at why-table 1 i  g2m/put-number at + 1 g2m/number-at at ]
+other: func [ ] [ - 3 now ]
+text-of: func [ v ] [ either = v 1 [ v1 ] [ v2 ] ]
+load-now: func [ ] [ v: other  r: judge [ g2m/load text-of v 1 ]  note r v ]
+load-slowly: func [ ] [ v: other  r: judge [ g2m/load-begin text-of v  loop/while [ g2m/load-step ] [ in-order  either random 3 [ none ] [ yield ] ] 1 ]  either sin? r [ g2m/load-cancel ] [ none ]  note r v ]
+give-up: func [ ] [ v: other  n: random 28  r: judge [ g2m/load-begin text-of v  loop/repeat n [ either g2m/phase [ g2m/load-step ] [ none ] ] 1 ]
+    either either sin? r [ 0 ] [ = 0 g2m/phase ] [ note r v ] [ g2m/load-cancel set 'given-up + given-up 1 ] ]
+planned: [ set 'area 5 raise create-sin 'test 'planned 2 ]
+fail-inside: func [ ] [ v: other  r: judge [ g2m/load-begin text-of v  loop/while [ < g2m/phase 6 ] [ g2m/load-step ]  g2m/set-item g2m/all + 4 random - block-len g2m/all 4 planned  loop/while [ g2m/load-step ] [ none ] 1 ]
+    either sin? r [ g2m/load-cancel ] [ none ]  right? sin? r 1006  note r v ]
+damaged: func [ ] [ t: text-of other  at: + + g2m/at t 1 random g2m/number-at g2m/at t  was: g2m/number-at at  g2m/put-number at either = was 57 [ 48 ] [ either = was 32 [ 49 ] [ + was 1 ] ]
+    r: judge [ g2m/load t 1 ]  g2m/put-number at was  right? sin? r 1007  note r other ]
+;; an error goes past calls that wait
+break-off: func [ ] [ set 'pick-from broken  loop/repeat + 1 random 3 [ right? sin? judge [ odd 0 none ] 1008 set 'errors + errors 1 ]  set 'pick-from plain ]
+;; old functions, kept for a long time: a function and its answer
+held: reduce [ none none none none none none none none none none ] answers: reduce [ 0 0 0 0 0 0 0 0 0 0 ]
+keep: func [ ] [ i: random 10  g2m/set-item held i :area  g2m/set-item answers i area-is now ]
+let-go: func [ ] [ g2m/set-item held random 10 none ]
+let-all-go: func [ ] [ i: 0  loop/while [ < i 10 ] [ g2m/set-item held i none  i: + i 1 ] ]
+ask-held: func [ ] [ i: 0  n: 0  loop/while [ < i 10 ] [ f: block-at held i  either = none :f [ none ] [ n: + n 1  right? = block-at answers i f 2 3 1009 ]  i: + i 1 ]  either > n most-held [ set 'most-held n ] [ none ] ]
+;; from deep down, where there may be too little stack; and with nearly no memory
+from-below: func [ n ] [ either n [ + 0 from-below - n 1 ] [ load-now 0 ] ]
+;; too deep even for a refusal: the program's own calls end with the stack's error, and nothing is left begun
+go-below: func [ ] [ r: judge [ from-below random 50 1 ]  either sin? r [ set 'too-deep + too-deep 1 ] [ none ]  right? = 0 g2m/phase 1015 ]
+too-deep: 0
+filled: none
+fill: func [ leave ] [ g2m/collect  size: - - 1605632 g2m/number-at 3 leave  either > size 100 [ set 'filled reduce [ filled g2m/table size ] ] [ none ]
+    at: g2m/number-at 24632
+    loop/while [ < at g2m/number-at 3 ] [ size: g2m/number-at at  either either g2m/number-at + at 1 [ 0 ] [ > size 1000 ] [ set 'filled reduce [ filled g2m/table - size 40 ] ] [ none ]  at: + at size ] ]
+nearly-full: func [ ] [ fill + 3000 random 7000  load-now  in-order  set 'filled none ]
+things: [ [ load-now ] [ load-slowly ] [ load-now ] [ load-slowly ] [ give-up ] [ fail-inside ] [ damaged ] [ break-off ] [ keep ] [ keep ] [ let-go ] [ let-all-go ] [ g2m/collect ] [ go-below ]
+    [ loop/repeat 3 [ yield ] ] [ either random 6 [ load-now ] [ nearly-full ] ] [ g2m/unload-if ] ]
+g2m/unload-if: func [ ] [ either = none g2m/record 'area [ none ] [ g2m/unload 'area ] ]
+driver: func [ ] [ loop/repeat turns [ do block-at things random block-len things  in-order  ask-held  set 'done + done 1  yield ]  set 'busy 0 ]
+;; a call that began in one version ends in it, whatever has been loaded meanwhile
+waiter: func [ ] [ loop/while [ busy ] [ v: now  set 'pick-from slow  got: odd 0  right? = got odd-is v 1010  set 'waited + waited 1  either = v now [ none ] [ set 'others-saw + others-saw 1 ]  loop/repeat random 4 [ yield ] ] ]
+g2m/load v1 in-order
+busy: 1 spawn [ waiter ] spawn [ driver ] spawn [ waiter ] run-tasks
+;; everything is let go: then nothing may be lost
+let-all-go in-order right? = done turns 1011
+loop/repeat 9 [ load-now ] right? = 0 g2m/leaving 1012 right? = none block-at g2m/modules 0 1013
+g2m/load-begin text-of other loop/while [ < g2m/phase 2 ] [ g2m/load-step ] k: 0 free: 0
+loop/while [ < k 4 ] [ either g2m/held k [ none ] [ set 'free + free 1 ]  k: + k 1 ] right? >= free 3 1014 g2m/load-cancel
+print 555555 print wrong print done print loads print refused print given-up print errors print waited print others-saw print most-held print too-deep
+k: 0 loop/while [ < k 9 ] [ print g2m/number-at + + g2m/at why-table 1 k  k: + k 1 ]
+none ]

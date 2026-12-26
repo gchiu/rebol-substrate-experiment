@@ -1,6 +1,9 @@
 ;; between.glon -- what holds a slot: a block in another slot; a block that runs, and that nothing else knows
 [
+before: g2m/number-at 25035
 g2m/slots 2 512
+;; a block that is being run is known by where it ends too, which may be where the next thing begins
+print >= - g2m/slots-at before 16
 a: g2m/slots-at
 b: + a g2m/slot-size
 g2m/put-number + 1 g2m/at g2m/used-table 512 g2m/put-number + 2 g2m/at g2m/used-table 512          ;; all of both may be in use
@@ -12,6 +15,9 @@ g2m/put-value + a 32 as-block + b 64
 print g2m/held 0 print g2m/held 1
 g2m/put-value + a 32 0
 g2m/collect print g2m/held 1
+text: s/+ "abc" "def"
+g2m/put-number + g2m/at text 7 + b 64                   ;; a cell that the string does not use
+print g2m/held 1
 from: [ g2m/collect print either g2m/held 1 [ 1 ] [ 0 ] ]
 g2m/put-number b block-len from
 g2m/put-number + b 16 0

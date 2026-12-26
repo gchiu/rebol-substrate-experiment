@@ -1,0 +1,12 @@
+;; names.glon -- the global context has places for 1,024 names, and a program that needs one more ends.  `leave` places are left here; the module brings 26
+;; new names, and eight more stay free for the program
+[
+g2m/slots 3 8192
+i: 0 j: 0 r: 0
+global: - g2m/number-at 25034 7
+free-names: func [ ] [ - g2m/number-at + global 2 g2m/number-at + global 1 ]
+loop/while [ > free-names leave ] [ set block-at block-at many i j 0  j: + j 1  either = j block-len block-at many i [ i: + i 1 j: 0 ] [ none ] ]
+r: judge [ g2m/load v1 1 ]
+either sin? r [ print = sin-id r 'too-many-names print = free-names leave ] [ print sum 5 g2m/load v2 print sum 5 ]
+print g2m/phase
+none ]

@@ -85,6 +85,11 @@ MISTAKES = [                                                    # what, in which
     ('two slots share places in the table of functions', U, "g2m/w.* g2m/slot-now g2m/packed-funcs", "0", 'modules/packed.py'),
     ('the function around a function is not written down', U, "g2m/w.either g2m-k [ g2m/w.- g2m/w.+ g2m-s g2m-k 1 ] [ 0 ]", "0", 'modules/packed.py'),
     ('a function is not told its place', U, "    g2m/put-number g2m/w.+ 3 g2m/at :g2m-f place\n", "", 'modules/packed.py'),
+    ('slots: what ends where a slot begins holds it', U, "g2m/w.+ 16 g2m/permanent g2m/w.+ 16", "g2m/permanent g2m/w.+ 16", 'modules/replace.py'),
+    ('slots: the cell after a string holds a slot', U, "    LIT SCRATCH_E @ LIT 6 SUB ZBRANCH po-free\n", "", 'modules/replace.py'),
+    ('it is not looked at how full the stacks are', U, "g2m/stacks-ok: func [] [\n", "g2m/stacks-ok: func [] [\n    return 0\n", 'modules/replace.py'),
+    ('it is not looked at how full the memory is', U, "[ g2m/fail 'memory-too-full cells ]", "[ none ]", 'modules/replace.py'),
+    ('it is not looked at how many names there are', U, "[ g2m/fail 'too-many-names n ]", "[ none ]", 'modules/replace.py'),
 ]
 
 

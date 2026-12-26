@@ -19,9 +19,9 @@ g2m/w.judge: :judge  g2m/w.sin?: :sin?  g2m/w.raise: :raise
 
 ;; ---- slots ----
 ;; 0 collected memory   1 permanent memory   2 its end   3 the tasks' stacks   4 their records   5 the main data stack's end   6 the main return stack's end
-;; 7 a task's cells   8 where its return stack ends
-g2m/memory: [ 32768 1666656 2166656 2166656 2176856 20224 20480 3400 400 ]
-g2m/memory-sum: masm 0 [ LIT R0S1_LOAD_BASE LIT M1_ARENA_BASE ADD LIT M1_TASK_TABLE ADD LIT M1_TASK_CELLS ADD LIT M1_DS_OFF ADD LIT 16 MUL ARITY 1 EXIT ]
+;; 7 a task's cells   8 where its return stack ends   9 the end of the collected memory
+g2m/memory: [ 32768 1666656 2166656 2166656 2176856 20224 20480 3400 400 1605632 ]
+g2m/memory-sum: masm 0 [ LIT R0S1_LOAD_BASE LIT M1_ARENA_BASE ADD LIT M1_TASK_TABLE ADD LIT M1_TASK_CELLS ADD LIT M1_DS_OFF ADD LIT GC_HEAP_LIMIT ADD LIT 16 MUL ARITY 1 EXIT ]
 g2m/place: func [i] [ g2m/w.block-at g2m/memory i ]
 g2m/permanent: func [cells] [                            ;; -> address: from where the reader takes its memory, in the same way
     at: g2m/w.* 16 g2m/w./ g2m/w.+ g2m/number-at 25035 15 16
@@ -59,7 +59,7 @@ g2m/wipe: func [] [
 ;; too, as far as it is in use; to must not be anywhere else below its end.
 ;; An object is its size in cells, flags (0: free; its kind is a quarter of them), 14 more, and what it holds.  Those 14, and cells that it has but does not use, may
 ;; have an address in them from an object that was there before, so they are left out.  Where the used ones end is on the stack.
-;; SCRATCH_B is low - 1: low itself would be found
+;; Strings are passed over: they have bytes.  SCRATCH_B is low - 1: low itself would be found
 g2m/pointers: masm 4 [
     LIT 16 DIV LIT SCRATCH_A !
     LIT 16 DIV LIT 1 SUB LIT SCRATCH_B !
@@ -87,6 +87,7 @@ g2m/pointers: masm 4 [
     LIT SCRATCH_D @ LIT 16 ADD LIT SCRATCH_D !
     LIT SCRATCH_E @ LIT 1 SUB ZBRANCH po-context
     LIT SCRATCH_E @ LIT 2 SUB ZBRANCH po-closure
+    LIT SCRATCH_E @ LIT 6 SUB ZBRANCH po-free
     LIT SCRATCH_E @ LIT 5 GT ZBRANCH po-other
     LIT SCRATCH_D @ DUP @ ADD BRANCH po-two
   po-context:
@@ -127,15 +128,16 @@ g2m/slots: func [count size] [
     g2m-s: g2m/w.block-at g2m/a-func 2
     g2m-n: g2m/site-in g2m/w.block-at g2m-s 2
     ;; the stacks are nearly empty when this is called
-    g2m-ok: g2m/w.either g2m/w.= g2m/memory-sum g2m/w.+ g2m/place 1 g2m/w.+ g2m/place 3 g2m/w.+ g2m/place 4 g2m/w.+ g2m/place 7 g2m/place 8 [ g2m/w.= g2m/number-at g2m/around g2m-n g2m/site-in g2m-s ] [ 0 ]
+    g2m-ok: g2m/w.either g2m/w.= g2m/memory-sum g2m/w.+ g2m/place 1 g2m/w.+ g2m/place 3 g2m/w.+ g2m/place 4 g2m/w.+ g2m/place 7 g2m/w.+ g2m/place 8 g2m/place 9 [ g2m/w.= g2m/number-at g2m/around g2m-n g2m/site-in g2m-s ] [ 0 ]
     g2m-n: g2m/w.- g2m/place 6 g2m/number-at 1
     g2m/w.either g2m/w.either g2m-ok [ g2m/w.either g2m/w.>= g2m-n 0 [ g2m/w.< g2m-n 100 ] [ 0 ] ] [ 0 ] [ none ] [
         g2m/fail 'another-memory-layout 0
     ]
     g2m/w.either g2m/w.<= count 64 [ none ] [ g2m/fail 'too-many-slots count ]
     g2m/w.either g2m/w.<= g2m/w.* 3 g2m/w.* count g2m/packed-funcs g2m/items g2m/site-pool [ none ] [ g2m/fail 'places-for-fewer-slots count ]
-    set 'g2m/slot-size g2m/w.* 16 g2m/w./ g2m/w.+ size 15 16
-    set 'g2m/slots-at g2m/permanent g2m/w.* count g2m/slot-size
+    ;; 16 cells stay free before the first slot and at the end of each: a frame has the address where its block ENDS, which must not be the first of a slot
+    set 'g2m/slot-size g2m/w.* 16 g2m/w./ g2m/w.+ size 31 16
+    set 'g2m/slots-at g2m/w.+ 16 g2m/permanent g2m/w.+ 16 g2m/w.* count g2m/slot-size
     set 'g2m/slot-count count
     none
 ]
@@ -299,6 +301,43 @@ g2m/link: func [word] [
     set 'g2m/chain reduce [ g2m/chain g2m/find word none ]
 ]
 
+;; ---- is there enough of everything? ----
+;; When a stack or the memory is full the runtime stops the whole program, or in a task raises an error wherever it is, also half way through a swap.  So each
+;; step looks first, when nothing has been done yet; and before that, for the return stack, in the function that was called, since looking takes a few calls too.  A step needs at most 621 cells of the return stack and 14 of the data stack (../results/limits.md)
+g2m/stacks-ok: func [] [
+    here: g2m/task-here
+    g2m/w.either g2m/w.either g2m/w.>= g2m/w.- g2m/number-at 1 g2m/w.either here [ g2m/w.+ here 64 ] [ g2m/number-at 24630 ] 48 [
+        g2m/w.>= g2m/w.- g2m/number-at 2 g2m/number-at 24634 900 ] [ 0 ] [ none ] [ g2m/fail 'stack-too-full 0 ]
+]
+;; is so much free in one piece?  From the first free place on
+g2m/free?: func [cells] [
+    at: g2m/number-at 24632
+    top: g2m/number-at 3
+    found: g2m/w.>= g2m/w.- g2m/place 9 top cells
+    g2m/w.loop/while [ g2m/w.either found [ 0 ] [ g2m/w.< at top ] ] [
+        size: g2m/number-at at
+        found: g2m/w.either g2m/number-at g2m/w.+ at 1 [ 0 ] [ g2m/w.>= size cells ]
+        at: g2m/w.+ at size
+    ]
+    found
+]
+g2m/enough: func [] [
+    g2m/stacks-ok
+    cells: g2m/w.+ 4096 g2m/number-at g2m/w.+ g2m/header 1
+    g2m/w.either g2m/free? cells [ none ] [
+        g2m/collect
+        g2m/w.either g2m/free? cells [ none ] [ g2m/fail 'memory-too-full cells ]
+    ]
+]
+;; the names among these that have no meaning yet must fit beside those that have one
+g2m/names-ok: func [names] [
+    at: g2m/w.- g2m/number-at 25034 7
+    n: g2m/w.+ 8 g2m/number-at g2m/w.+ at 1
+    i: 0
+    g2m/w.loop/while [ g2m/w.< i g2m/w.block-len names ] [ n: g2m/w.+ n g2m/w.either g2m/find g2m/w.block-at names i [ 0 ] [ 1 ]  i: g2m/w.+ i 1 ]
+    g2m/w.either g2m/w.<= n g2m/number-at g2m/w.+ at 2 [ none ] [ g2m/fail 'too-many-names n ]
+]
+
 ;; ---- the steps ----
 ;; 0 nothing is being loaded   1 tidy up   2 is the next slot free?   3 read some cells, to see if the sum is right   4 read some cells
 ;; 5 look at what was read   6 do the next statement   7 the change
@@ -423,6 +462,7 @@ g2m/look: func [] [
         g2m/put-number g2m/around g2m/w.+ g2m-s g2m-i g2m/w.either g2m-k [ g2m/w.- g2m/w.+ g2m-s g2m-k 1 ] [ 0 ]
         g2m-i: g2m/w.+ g2m-i 1
     ]
+    g2m/names-ok g2m/w.block-at g2m/all 0
     ;; when there is no room for the code of both, the old one goes on without its code, which changes nothing but its speed
     g2m/sweep
     g2m-n: g2m/w.block-at g2m/all 2
@@ -444,15 +484,18 @@ g2m/do-next: func [] [
 g2m/steps: [ [ g2m/fail 'nothing-to-load 0 ] [ g2m/tidy ] [ g2m/try-slot ] [ g2m/see-some ] [ g2m/w.either g2m/read-some [ none ] [ set 'g2m/phase 5 ] ] [ g2m/look ] [ g2m/do-next ] [ g2m/change ] ]
 
 ;; ---- for programs ----
-g2m/load-cancel: func [] [ g2m/w.either g2m/phase [ g2m/undo ] [ none ]  none ]
-;; -> 1: there is more to do
+g2m/load-cancel: func [] [ g2m/w.either g2m/phase [ g2m/stacks-ok g2m/undo ] [ none ]  none ]
+;; -> 1: there is more to do.  stack-too-full and memory-too-full come before the step: loading then waits where it was, to go on or to be cancelled
 g2m/load-step: func [] [
+    g2m/w.either g2m/w.>= g2m/w.- g2m/number-at 2 g2m/number-at 24634 1000 [ none ] [ g2m/fail 'stack-too-full 0 ]
+    g2m/w.either g2m/phase [ g2m/enough ] [ none ]
     g2m/wipe
     g2m-r: g2m/w.judge [ do g2m/w.block-at g2m/steps g2m/phase none ]
     g2m/wipe
     g2m/w.either g2m/w.sin? g2m-r [ g2m/load-cancel g2m/w.raise g2m-r ] [ g2m/w.> g2m/phase 0 ]
 ]
 g2m/load-begin: func [text] [
+    g2m/w.either g2m/w.>= g2m/w.- g2m/number-at 2 g2m/number-at 24634 1000 [ none ] [ g2m/fail 'stack-too-full 0 ]
     g2m/w.either g2m/phase [ g2m/fail 'loading-already 0 ] [ none ]
     g2m-n: g2m/number-at g2m/at text
     g2m/w.either g2m/w.either g2m-n [ g2m/w.<= g2m/number-at g2m/w.+ g2m/at text g2m-n 32 ] [ 0 ] [ none ] [ g2m/fail 'damaged 0 ]
@@ -460,13 +503,16 @@ g2m/load-begin: func [text] [
     g2m/read-header 0
     g2m/w.either g2m/w.= g2m/number-at g2m/header g2m/packed-words-for [ none ] [ g2m/fail 'needs-other-words 0 ]
     g2m-n: g2m/number-at g2m/w.+ g2m/header 1
-    g2m/w.either g2m/w.either g2m/w.> g2m-n 16 [ g2m/w.<= g2m-n g2m/slot-size ] [ 0 ] [ none ] [ g2m/fail 'slot-too-small g2m-n ]
+    g2m/w.either g2m/w.either g2m/w.> g2m-n 16 [ g2m/w.<= g2m/w.+ g2m-n 16 g2m/slot-size ] [ 0 ] [ none ] [ g2m/fail 'slot-too-small g2m-n ]
+    g2m/enough
     set 'g2m/phase 1
     none
 ]
 g2m/load: func [text] [
+    g2m/w.either g2m/w.>= g2m/w.- g2m/number-at 2 g2m/number-at 24634 1000 [ none ] [ g2m/fail 'stack-too-full 0 ]
     g2m/load-begin text
-    g2m/w.loop/while [ g2m/load-step ] [ none ]
+    g2m-r: g2m/w.judge [ g2m/w.loop/while [ g2m/load-step ] [ none ] none ]
+    g2m/w.either g2m/w.sin? g2m-r [ g2m/load-cancel g2m/w.raise g2m-r ] [ none ]
     none
 ]
 none
