@@ -1,31 +1,36 @@
-;; unpack.glon -- loading a module again and again without using anything up.  Loaded after modules.glon, not inside a task.
+;; unpack.glon -- loading a module again and again without using anything up, in short steps, all or nothing.  Loaded after modules.glon and words.glon.
 ;;
 ;; What the reader reads is never given back: a place in the table of functions for each func, and permanent memory for each block.  pack.py writes a module
-;; as numbers; Glon reads them, from a file for example, and makes the blocks and functions itself.  They cannot be in collected memory: a running function
-;; is held by plain addresses that the collector does not know, so the evaluator refuses to run such a block.  So they are in slots of permanent memory that
-;; are used in turn.  A slot is written to only when NOTHING points into it: after a collection every cell of the stacks, the tasks, the registers, the live
-;; objects and the rest of permanent memory is looked at.  A number that only looks like an address keeps a slot too, which is safe.  When every slot is
-;; held, loading is refused and nothing has changed.
+;; as numbers; Glon reads them, from a file for example, and has the blocks and functions that the reader would have made.  They cannot be in collected
+;; memory: a running function is held by plain addresses that the collector does not know, so the evaluator refuses to run such a block.  So they are in slots
+;; of permanent memory that are used in turn, and each slot has its own places in the table of functions.  A slot is written to only when NOTHING points
+;; into it: after a collection every cell of the stacks, the tasks, the registers, the live objects and the rest of permanent memory is looked at.  A number
+;; that only looks like an address keeps a slot too, which is safe.  When every slot is held, loading is refused and nothing has changed.
+;; A place in the table of functions is only looked up for a block, a function or a call of the same slot, so it is free when the slot is.
 ;;
-;; The numbers: 0 n = a block of n items; 1 n = the number n; 2 + k = item k of g2m/packed-words, which the reader has to have read once (words.glon)
+;; g2m/load does it all at once.  A program that must not stop for that long does
+;;     g2m/load-begin TEXT   loop/while [ g2m/load-step ] [ ... ]
+;; in a task or not; what is between two steps, other tasks for example, sees only the old version.  The last step puts the new one in its place.  When a step
+;; raises something, everything is as it was, and so it is after g2m/load-cancel.
 [
 ;; what a program's functions could see of these has names that no program has
 g2m/func: func [g2m-spec g2m-body] [ func g2m-spec :g2m-body ]
-g2m/packed-words: none
-g2m/packed-words-for: 0
+g2m/w.judge: :judge  g2m/w.sin?: :sin?  g2m/w.raise: :raise
 
 ;; ---- slots ----
 g2m/memory: [ 32768 1666656 2166656 2166656 2176856 48 ]      ;; collected memory, permanent memory and its end, the tasks' stacks and records and those records' size
 g2m/memory-sum: masm 0 [ LIT R0S1_LOAD_BASE LIT M1_ARENA_BASE ADD LIT M1_TASK_TABLE ADD LIT 16 MUL ARITY 1 EXIT ]
+g2m/place: func [i] [ g2m/w.block-at g2m/memory i ]
 g2m/permanent: func [cells] [                            ;; -> address: from where the reader takes its memory, in the same way
     at: g2m/w.* 16 g2m/w./ g2m/w.+ g2m/number-at 25035 15 16
     g2m/w.either g2m/w.<= g2m/w.+ at cells g2m/w.block-at g2m/memory 2 [ none ] [ g2m/fail 'no-room-for-slots cells ]
     g2m/put-number 25035 g2m/w.+ at cells
     at
 ]
+;; the table of functions: for each, the one around it
+g2m/around: func [site] [ g2m/w.+ site g2m/w.- g2m/place 1 1024 ]
+g2m/site-in: func [block] [ g2m/number-at g2m/w.+ 1 g2m/at block ]
 g2m/collect: masm 0 [ CALL collect ARITY 0 EXIT ]
-g2m/as-block: masm 1 [ LIT 16 DIV LIT T_BLOCK ADD ARITY 1 EXIT ]
-g2m/place: func [i] [ g2m/w.block-at g2m/memory i ]
 ;; ( from to low size -> how many ): the cells of from..to that point into low..low+size.  If to is where the collected memory begins, that is looked at
 ;; too, as far as it is in use; to must not be anywhere else below its end.
 ;; An object is its size in cells, flags (0: free; its kind is a quarter of them), 14 more, and what it holds.  Those 14, and cells that it has but does not use, may
@@ -74,26 +79,33 @@ g2m/slot-size: 0
 g2m/slot-count: 0
 g2m/slot-now: 0
 g2m/stack-top: 0                                         ;; the data stack begins just above where it is while this file is loaded
+g2m/a-func: [ func [ ] [ func [ ] [ ] ] ]
 g2m/slots: func [count size] [
-    g2m/w.either g2m/w.= g2m/memory-sum g2m/w.+ g2m/place 1 g2m/w.+ g2m/place 3 g2m/place 4 [ none ] [ g2m/fail 'another-memory-layout 0 ]
+    g2m-s: g2m/w.block-at g2m/a-func 2
+    g2m-n: g2m/site-in g2m/w.block-at g2m-s 2
+    g2m/w.either g2m/w.either g2m/w.= g2m/memory-sum g2m/w.+ g2m/place 1 g2m/w.+ g2m/place 3 g2m/place 4 [ g2m/w.= g2m/number-at g2m/around g2m-n g2m/site-in g2m-s ] [ 0 ] [ none ] [
+        g2m/fail 'another-memory-layout 0
+    ]
+    g2m/w.either g2m/w.<= g2m/w.* 3 g2m/w.* count g2m/packed-funcs g2m/w.block-len g2m/site-pool [ none ] [ g2m/fail 'places-for-fewer-slots count ]
     set 'g2m/slot-size g2m/w.* 16 g2m/w./ g2m/w.+ size 15 16
     set 'g2m/slots-at g2m/permanent g2m/w.* count g2m/slot-size
     set 'g2m/slot-count count
     set 'g2m/stack-top g2m/w.* 16 g2m/w./ g2m/w.+ g2m/number-at 1 31 16
     none
 ]
-;; how many cells point into slot k.  Collect first
+;; how many cells point into slot k.  Collect first.  In a task, where the main stacks are used up to is in the scheduler's record
 g2m/held: func [k] [
     low: g2m/w.+ g2m/slots-at g2m/w.* k g2m/slot-size
     size: g2m/slot-size
+    saved: g2m/w.either g2m/w.< g2m/number-at 1 g2m/place 3 [ 0 ] [ 25012 ]
     ;; the return stack, the registers, and the objects; the tasks; permanent memory, the other slots too: a program's masm
     ;; words may have put something of this one into a block of another
-    n: g2m/pointers g2m/number-at 2 g2m/place 0 low size
+    n: g2m/pointers g2m/number-at g2m/w.+ saved 2 g2m/place 0 low size
     n: g2m/w.+ n g2m/pointers g2m/place 3 g2m/w.+ g2m/place 4 g2m/place 5 low size
     n: g2m/w.+ n g2m/pointers g2m/place 1 low low size
     n: g2m/w.+ n g2m/pointers g2m/w.+ low size g2m/number-at 25035 low size
     ;; the data stack, which is short.  Not the code: what a module puts there are addresses of code, of tables and of variables
-    at: g2m/number-at 1
+    at: g2m/number-at g2m/w.+ saved 1
     g2m/w.loop/while [ g2m/w.< at g2m/stack-top ] [
         v: g2m/number-at at
         n: g2m/w.+ n g2m/w.either g2m/w.< v low [ 0 ] [ g2m/w.< v g2m/w.+ low size ]
@@ -101,78 +113,245 @@ g2m/held: func [k] [
     ]
     n
 ]
-g2m/free-slot: func [] [
-    g2m/collect
-    tried: 0
-    k: g2m/slot-now
-    found: 0
-    g2m/w.loop/while [ g2m/w.either found [ 0 ] [ g2m/w.< tried g2m/slot-count ] ] [
-        k: g2m/w.+ k 1
-        k: g2m/w.either g2m/w.< k g2m/slot-count [ k ] [ 0 ]
-        found: g2m/w.= 0 g2m/held k
-        tried: g2m/w.+ tried 1
-    ]
-    g2m/w.either found [ k ] [ g2m/fail 'every-slot-is-held g2m/slot-count ]
-]
 
 ;; ---- reading ----
+;; ( from to cells to rules -> from ): text to cells, until there is no more of either.  In the text is 7 times a number n and which rule it goes by:
+;;   0 word n of g2m/packed-words   1 the number   2 an address in the slot   3 itself   4 the number, less than 0   5 a function's place in the table
+;;   6 the same, for a block that needs its function's call.  A rule is what n is multiplied by and what is added, two cells.  After the last is a sum of all
+;; the numbers so far
+g2m/unpack: masm 5 [
+    LIT 16 DIV LIT SCRATCH_F !
+    LIT 16 DIV LIT SCRATCH_D !
+    LIT 16 DIV LIT SCRATCH_C !
+    LIT 16 DIV LIT SCRATCH_B !
+    LIT 16 DIV LIT SCRATCH_A !
+  un-cell:
+    LIT SCRATCH_C @ LIT SCRATCH_D @ LT ZBRANCH un-end
+    LIT SCRATCH_A @ LIT SCRATCH_B @ LT ZBRANCH un-end
+    LIT 0
+  un-digit:
+    LIT SCRATCH_A @ @ LIT 32 GT ZBRANCH un-space
+    LIT 10 MUL LIT SCRATCH_A @ @ ADD LIT 48 SUB
+    LIT SCRATCH_A @ LIT 1 ADD LIT SCRATCH_A !
+    BRANCH un-digit
+  un-space:
+    LIT SCRATCH_A @ LIT 1 ADD LIT SCRATCH_A !
+    DUP LIT 4294967296 MOD LIT SCRATCH_F @ LIT 14 ADD @ ADD LIT 31 MUL LIT 4294967296 MOD LIT SCRATCH_F @ LIT 14 ADD !
+    DUP LIT 7 MOD LIT 2 MUL LIT SCRATCH_F @ ADD LIT SCRATCH_E !
+    LIT 7 DIV LIT SCRATCH_E @ @ MUL LIT SCRATCH_E @ LIT 1 ADD @ ADD
+    LIT SCRATCH_E @ LIT SCRATCH_F @ SUB ZBRANCH un-word
+  un-put:
+    LIT SCRATCH_C @ !
+    LIT SCRATCH_C @ LIT 1 ADD LIT SCRATCH_C !
+    BRANCH un-cell
+  un-word:
+    @ BRANCH un-put
+  un-end:
+    LIT SCRATCH_A @ LIT 16 MUL ARITY 1 EXIT
+]
+g2m/rules-table: g2m/table 16                            ;; the collector does not look into it
+g2m/rules: g2m/w.+ 1 g2m/at g2m/rules-table
+g2m/rule: func [i times more] [ g2m/put-number g2m/w.+ g2m/rules g2m/w.* 2 i times  g2m/put-number g2m/w.+ g2m/rules g2m/w.+ 1 g2m/w.* 2 i more ]
+g2m/rule 0 1 g2m/w.+ 2 g2m/at g2m/packed-words
+g2m/rule 1 16 0
+g2m/rule 3 1 0
+g2m/rule 4 -16 0
+g2m/first-place: 0                                       ;; the slot's, in the table of functions
+g2m/rules-for: func [slot place] [
+    g2m/rule 2 1 slot
+    g2m/rule 5 1 place
+    g2m/rule 6 -1 g2m/w.- -1 place
+    set 'g2m/first-place place
+]
+g2m/header-table: g2m/table 4
+g2m/header: g2m/w.+ 1 g2m/at g2m/header-table          ;; which words it needs, how many cells, the sum
 g2m/text: none
-g2m/at-byte: 0
+g2m/text-at: 0
+g2m/slot-at: 0
 g2m/cell-next: 0
 g2m/cell-end: 0
-;; ends in a space after each number; past the end there are none, so a text cut short gives 0s
-g2m/next-byte: func [] [
-    i: g2m/at-byte
-    set 'g2m/at-byte g2m/w.+ i 1
-    g2m/w.either g2m/w.< i g2m/number-at g2m/at g2m/text [ g2m/number-at g2m/w.+ g2m/at g2m/text g2m/w.+ i 1 ] [ 32 ]
+;; the text goes on into the cells from..to
+g2m/read: func [from to] [
+    set 'g2m/text-at g2m/unpack g2m/text-at g2m/w.+ g2m/w.+ g2m/at g2m/text 1 g2m/number-at g2m/at g2m/text from to g2m/rules
 ]
-g2m/next-number: func [] [
-    c: g2m/next-byte
-    minus: g2m/w.= c 45
-    n: g2m/w.either minus [ 0 ] [ g2m/w.either g2m/w.= c 32 [ 0 ] [ g2m/w.- 48 c ] ]             ;; kept negative: there is one more of those
-    more: g2m/w.> c 32
-    g2m/w.loop/while [ more ] [
-        c: g2m/next-byte
-        more: g2m/w.> c 32
-        n: g2m/w.either more [ g2m/w.- g2m/w.* n 10 g2m/w.- c 48 ] [ n ]
+
+;; ---- the two worlds ----
+;; While a module is loaded its names have two values: the program's, and those they will have.  g2m/chain has one block for each name: 0 the next
+;; 1 where its value is   2 the other value.  g2m/swap puts each in the other's place, and nothing can come between
+g2m/swap: masm 1 [
+  sw-loop:
+    DUP LIT 1 SUB ZBRANCH sw-end
+    LIT 2 SUB LIT SCRATCH_A !
+    LIT SCRATCH_A @ LIT 1 SUB @ LIT 16 DIV LIT SCRATCH_B !
+    LIT SCRATCH_B @ @
+    LIT SCRATCH_A @ @ LIT SCRATCH_B @ !
+    LIT SCRATCH_A @ !
+    LIT SCRATCH_A @ LIT 2 SUB @ BRANCH sw-loop
+  sw-end:
+    DROP ARITY 0 EXIT
+]
+g2m/chain: none
+g2m/across: 0                                            ;; 1: the names have their new values
+g2m/cross: func [] [
+    g2m-m: g2m/modules
+    g2m/swap g2m/chain
+    set 'g2m/aside g2m-m
+    set 'g2m/across g2m/w.- 1 g2m/across
+]
+;; a name that had no meaning means none from here on, as if a function with set in it had been read
+g2m/link: func [word] [
+    g2m/w.either g2m/find word [ none ] [ set word none ]
+    set 'g2m/chain reduce [ g2m/chain g2m/find word none ]
+]
+
+;; ---- the steps ----
+;; 0 nothing is being loaded   1 tidy up   2 is the next slot free?   3 read some cells   4 look at what was read   5 do the next statement   6 the change
+g2m/phase: 0
+g2m/tried: 0
+g2m/all: none                                            ;; 0 its names   1 the function around each   2 the module's name   3 its cells   4 ... statements
+g2m/next-statement: 0
+g2m/some: 1000                                           ;; so many cells are read in one step
+;; a function as the reader makes it at the top of a source: made while its body is in no function, then both get their place
+g2m/made: func [spec body place dep] [
+    g2m-f: g2m/func spec body
+    place: g2m/w.+ place g2m/first-place
+    g2m/put-number g2m/w.+ 1 g2m/at body g2m/w.either dep [ g2m/w.- -1 place ] [ place ]
+    g2m/put-number g2m/w.+ 3 g2m/at :g2m-f place
+    :g2m-f
+]
+g2m/join: func [new old] [
+    g2m-n: new
+    g2m/w.either g2m/w.= new none [ old ] [
+        g2m/w.loop/while [ g2m/w.= 0 g2m/w.= none g2m/w.block-at g2m-n 0 ] [ g2m-n: g2m/w.block-at g2m-n 0 ]
+        g2m/set-item g2m-n 0 old
+        new
     ]
-    g2m/w.either minus [ n ] [ g2m/w.- 0 n ]
 ]
-g2m/block: func [n] [
-    a: g2m/cell-next
-    to: g2m/w.+ a g2m/w.* 16 g2m/w./ g2m/w.+ n 17 16
-    g2m/w.either g2m/w.<= to g2m/cell-end [ none ] [ g2m/fail 'slot-too-small g2m/slot-size ]
-    set 'g2m/cell-next to
-    g2m/put-number a n
-    g2m/put-number g2m/w.+ a 1 0
-    g2m/as-block a
-]
-g2m/next-value: func [] [
-    k: g2m/next-number
-    g2m/w.either g2m/w.> k 1 [ g2m/w.block-at g2m/packed-words g2m/w.- k 2 ] [ g2m/w.either k [ g2m/next-number ] [ g2m/next-block ] ]
-]
-g2m/next-block: func [] [
-    n: g2m/next-number
-    b: g2m/block n
-    i: 0
-    g2m/w.loop/while [ g2m/w.< i n ] [ g2m/set-item b i g2m/next-value  i: g2m/w.+ i 1 ]
-    b
-]
-;; text: a string that begins with which words it needs
-g2m/load: func [g2m-text] [
-    set 'g2m/text g2m-text
-    set 'g2m/at-byte 0
-    g2m/w.either g2m/w.= g2m/next-number g2m/packed-words-for [ none ] [ g2m/fail 'needs-other-words 0 ]
+g2m/over-with: func [] [
+    set 'g2m/phase 0  set 'g2m/chain none  set 'g2m/aside none  set 'g2m/all none  set 'g2m/text none
+    ;; addresses of the slot, which would hold it
+    g2m/rule 2 1 0
+    g2m/put-number g2m/w.+ g2m/rules 14 0
     g2m/sweep
-    set 'g2m/slot-now g2m/free-slot
-    set 'g2m/cell-next g2m/w.+ g2m/slots-at g2m/w.* g2m/slot-now g2m/slot-size
-    set 'g2m/cell-end g2m/w.+ g2m/cell-next g2m/slot-size
-    g2m-all: g2m/next-value
-    ;; the last number says that it is the end: a file that was cut short is refused before anything is changed
-    g2m/w.either g2m/w.= g2m/next-number 1000000007 [ none ] [ g2m/fail 'cut-short 0 ]
-    set 'g2m/text none
+]
+;; the new version takes the old one's place.  Here nothing may fail
+g2m/change: func [] [
+    g2m-u: g2m/units
+    g2m-m: g2m/modules
+    g2m/cross
+    g2m-v: g2m/units
+    g2m-w: g2m/modules
+    ;; first the old ones alone: units with a function of the same name are over, and so is the module of the same name
+    set 'g2m/units g2m-u
+    set 'g2m/modules g2m-m
+    g2m-n: g2m-v
+    g2m/w.loop/while [ g2m/w.= 0 g2m/w.= g2m-n none ] [ g2m/close-older g2m/w.block-at g2m-n 3  g2m-n: g2m/w.block-at g2m-n 0 ]
+    g2m-r: g2m/record g2m/w.block-at g2m/all 2
+    g2m/w.either g2m/w.= g2m-r none [ none ] [
+        g2m/w.either g2m/w.= none g2m/w.block-at g2m-r 4 [ none ] [ g2m/close g2m/w.block-at g2m-r 4 ]
+        g2m/set-item g2m-r 1 none
+    ]
+    set 'g2m/units g2m/join g2m-v g2m/units
+    set 'g2m/modules g2m/join g2m-w g2m/modules
+    set 'g2m/across 0
+    g2m/over-with
+]
+;; the old version is all there is
+g2m/undo: func [] [
+    g2m/w.either g2m/across [ g2m/cross ] [ none ]
+    g2m-m: g2m/aside
+    g2m/w.loop/while [ g2m/w.= 0 g2m/w.= g2m-m none ] [
+        g2m/forget g2m/w.block-at g2m-m 2 g2m/w.+ g2m/w.block-at g2m-m 2 g2m/w.block-at g2m-m 3
+        g2m-m: g2m/w.block-at g2m-m 0
+    ]
+    g2m/over-with
+]
+g2m/try-slot: func [] [
+    g2m/w.either g2m/w.< g2m/tried g2m/slot-count [ none ] [ g2m/fail 'every-slot-is-held g2m/slot-count ]
+    set 'g2m/tried g2m/w.+ g2m/tried 1
+    g2m-k: g2m/w.+ g2m/slot-now 1
+    set 'g2m/slot-now g2m/w.either g2m/w.< g2m-k g2m/slot-count [ g2m-k ] [ 0 ]
+    g2m/collect
+    g2m/w.either g2m/held g2m/slot-now [ none ] [
+        set 'g2m/slot-at g2m/w.+ g2m/slots-at g2m/w.* g2m/slot-now g2m/slot-size
+        set 'g2m/cell-next g2m/slot-at
+        set 'g2m/cell-end g2m/w.+ g2m/slot-at g2m/number-at g2m/w.+ 1 g2m/header
+        g2m/rules-for g2m/slot-at g2m/w.+ g2m/site-in g2m/w.block-at g2m/site-pool 2 g2m/w.* g2m/slot-now g2m/packed-funcs
+        set 'g2m/phase 3
+    ]
+]
+g2m/read-some: func [] [
+    g2m-to: g2m/w.+ g2m/cell-next g2m/some
+    g2m-to: g2m/w.either g2m/w.< g2m-to g2m/cell-end [ g2m-to ] [ g2m/cell-end ]
+    g2m/read g2m/cell-next g2m-to
+    set 'g2m/cell-next g2m-to
+    g2m/w.either g2m/w.< g2m-to g2m/cell-end [ none ] [ set 'g2m/phase 4 ]
+]
+g2m/look: func [] [
+    ;; the last number is the sum of the others: a text that was cut short or damaged is refused before anything of it is used
+    g2m-s: g2m/number-at g2m/w.+ g2m/rules 14
+    g2m-h: g2m/w.+ 2 g2m/header
+    g2m/put-number g2m-h -1
+    g2m/read g2m-h g2m/w.+ g2m-h 1
+    g2m/w.either g2m/w.= g2m-s g2m/number-at g2m-h [ none ] [ g2m/fail 'damaged 0 ]
+    g2m/put-number g2m/w.+ g2m/rules 14 g2m/w.+ g2m/slot-at 6                    ;; the cell of a block
+    set 'g2m/all g2m/kept g2m/rules 14
+    g2m-p: g2m/w.block-at g2m/all 1
+    g2m-s: g2m/first-place
+    g2m/w.either g2m/w.<= g2m/w.block-len g2m-p g2m/packed-funcs [ none ] [ g2m/fail 'needs-more-places g2m/w.block-len g2m-p ]
     g2m-i: 0
-    g2m/w.loop/while [ g2m/w.< g2m-i g2m/w.block-len g2m-all ] [ do g2m/w.block-at g2m-all g2m-i  g2m-i: g2m/w.+ g2m-i 1 ]
+    g2m/w.loop/while [ g2m/w.< g2m-i g2m/w.block-len g2m-p ] [
+        g2m-k: g2m/w.block-at g2m-p g2m-i
+        g2m/put-number g2m/around g2m/w.+ g2m-s g2m-i g2m/w.either g2m-k [ g2m/w.- g2m/w.+ g2m-s g2m-k 1 ] [ 0 ]
+        g2m-i: g2m/w.+ g2m-i 1
+    ]
+    ;; when there is no room for the code of both, the old one goes on without its code, which changes nothing but its speed
+    g2m/sweep
+    g2m-n: g2m/w.block-at g2m/all 2
+    g2m/w.either g2m/w.sin? g2m/w.judge [ g2m/room g2m/w.block-at g2m/all 3 ] [ g2m/w.either g2m/w.= none g2m/record g2m-n [ none ] [ g2m/unload g2m-n ] ] [ none ]
+    set 'g2m/chain none
+    g2m-p: g2m/w.block-at g2m/all 0
+    g2m-i: 0
+    g2m/w.loop/while [ g2m/w.< g2m-i g2m/w.block-len g2m-p ] [ g2m/link g2m/w.block-at g2m-p g2m-i  g2m-i: g2m/w.+ g2m-i 1 ]
+    set 'g2m/next-statement 4
+    set 'g2m/phase 5
+]
+g2m/do-next: func [] [
+    g2m/cross
+    do g2m/w.block-at g2m/all g2m/next-statement
+    g2m/cross
+    set 'g2m/next-statement g2m/w.+ g2m/next-statement 1
+    g2m/w.either g2m/w.< g2m/next-statement g2m/w.block-len g2m/all [ none ] [ set 'g2m/phase 6 ]
+]
+g2m/steps: [ [ g2m/fail 'nothing-to-load 0 ] [ g2m/sweep set 'g2m/tried 0 set 'g2m/phase 2 ] [ g2m/try-slot ] [ g2m/read-some ] [ g2m/look ] [ g2m/do-next ] [ g2m/change ] ]
+
+;; ---- for programs ----
+g2m/load-cancel: func [] [ g2m/w.either g2m/phase [ g2m/undo ] [ none ]  none ]
+;; -> 1: there is more to do
+g2m/load-step: func [] [
+    g2m-r: g2m/w.judge [ do g2m/w.block-at g2m/steps g2m/phase none ]
+    g2m/w.either g2m/w.sin? g2m-r [ g2m/load-cancel g2m/w.raise g2m-r ] [ g2m/w.> g2m/phase 0 ]
+]
+g2m/load-begin: func [text] [
+    g2m/w.either g2m/phase [ g2m/fail 'loading-already 0 ] [ none ]
+    g2m-n: g2m/number-at g2m/at text
+    g2m/w.either g2m/w.either g2m-n [ g2m/w.<= g2m/number-at g2m/w.+ g2m/at text g2m-n 32 ] [ 0 ] [ none ] [ g2m/fail 'damaged 0 ]
+    set 'g2m/text text
+    set 'g2m/text-at g2m/w.+ 1 g2m/at text
+    g2m/put-number g2m/w.+ g2m/rules 14 0
+    g2m-h: g2m/header
+    g2m/put-number g2m-h 0
+    g2m/put-number g2m/w.+ g2m-h 1 0
+    g2m/read g2m-h g2m/w.+ g2m-h 2
+    g2m/w.either g2m/w.= g2m/number-at g2m-h g2m/packed-words-for [ none ] [ g2m/fail 'needs-other-words 0 ]
+    g2m-n: g2m/number-at g2m/w.+ g2m-h 1
+    g2m/w.either g2m/w.either g2m/w.> g2m-n 16 [ g2m/w.<= g2m-n g2m/slot-size ] [ 0 ] [ none ] [ g2m/fail 'slot-too-small g2m-n ]
+    set 'g2m/phase 1
+    none
+]
+g2m/load: func [text] [
+    g2m/load-begin text
+    g2m/w.loop/while [ g2m/load-step ] [ none ]
     none
 ]
 none

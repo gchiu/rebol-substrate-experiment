@@ -10,9 +10,9 @@ reloads   two versions in turn, RELOADS times: the answers, and how much permane
 live      the traffic simulation goes on while its rules are read from disk, ROUNDS times, against the evaluator; not with 0"""
 import os, re, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
-H = os.path.dirname(os.path.abspath(__file__)); UP = os.path.dirname(H); R = os.path.abspath(UP + '/../..')
+H = os.path.dirname(os.path.abspath(__file__)); UP = os.path.dirname(H); R = os.path.abspath(UP + '/../..'); sys.path.insert(0, H); import pack
 S, L, M, U = UP + '/support.glon', UP + '/link.glon', H + '/modules.glon', H + '/unpack.glon'
-WANT = {'hard': '18 18 9 9 18 9 165 1 165 18 9 18 70 18 18 1 12 165 70 63 1 70', 'once': '12 1001 0 1002 70', 'between': '0 0 0 1 0 0 0 1', 'gone': '165 1 1 165'}
+WANT = {'hard': '18 18 9 9 18 9 165 1 165 18 9 18 70 18 18 1 12 165 70 63 1 70', 'once': '12 1001 0 1002 70', 'between': '0 0 0 1 0 1', 'gone': '165 1 1 165'}
 TURNS = '''[ g2m/slots 3 8192  rounds: 0  wrong: 0
 turn: func [ text want other ] [ g2m/load text  either = want sum 5 [ none ] [ set 'wrong + wrong 1 ]  either = other odd 0 [ none ] [ set 'wrong + wrong 1 ]  set 'rounds + rounds 1 ]
 turn v1 165 12  before: lhp  loop/repeat %d [ turn v2 70 63 turn v1 165 12 ]  print rounds print wrong print - lhp before none ]'''
@@ -35,24 +35,23 @@ def text(name, packed):
 
 def staged():
     """an ordinary module's statements, to be done inside a function"""
-    src = read(H + '/pack.py'); ns = {}; exec(src[:src.rindex('main()')].replace("else 'g2m/func' if x == 'func' else x", 'else x'), ns)
-    show = lambda x: '[ %s ]' % ' '.join(map(show, x)) if isinstance(x, list) else x
-    return write('staged.glon', '[ staged: [\n%s\n] none ]\n' % '\n'.join(map(show, ns['statements'](read('two.masm'), read('two.module')))))
+    show = lambda x: '[ %s ]' % ' '.join(map(show, x)) if isinstance(x, list) else getattr(x, 'text', x)
+    return write('staged.glon', '[ staged: [\n%s\n] none ]\n' % '\n'.join(map(show, pack.statements('two.glon', 'two.masm', 'two.module'))))
 
 
 def live(build, rounds):
     source = read(R + '/demo/shop/demos/nasch.glon'); steps = source[:source.index('\n]\n', source.index('nasch-step: func')) + 3] + 'none\n]\n'
     other = steps.replace('[ either > v2 0 [ - v2 1 ] [ 0 ] ]', '[ either > v2 1 [ - v2 2 ] [ 0 ] ]'); assert other != steps       # cars that brake at random do so by two
     glon = build + '/run/glon'; module(glon, 'steps-a', steps); module(glon, 'steps-b', other)
-    python(H + '/pack.py', 'steps', 'steps-a.masm', 'steps-a.module', 'steps-b.masm', 'steps-b.module')
+    python(H + '/pack.py', glon, 'steps', 'steps-a.glon', 'steps-a.masm', 'steps-a.module', 'steps-b.glon', 'steps-b.masm', 'steps-b.module')
     for v in 'ab': os.replace('steps/steps-%s.packed' % v, 'steps-%s.packed' % v)
     # beside the file module there is less room for code
-    small = write('modules-small.glon', read(M).replace(' '.join(['EXIT'] * 140), ' '.join(['EXIT'] * 85)).replace('arena-size: 2380', 'arena-size: 1445'))
+    small = write('modules-small.glon', read(M).replace(' '.join(['EXIT'] * 128), ' '.join(['EXIT'] * 85)).replace('arena-size: 2176', 'arena-size: 1445'))
     nasch = write('nasch.glon', source); n = write('rounds.glon', '[ rounds: %d none ]' % rounds); program = H + '/replace/live.glon'
     i = other.index('nasch-rule123: func'); rule = other[i:other.index('\n]\n', i) + 2].replace('nasch-rule123: func', 'rule-b: func', 1)
     ref = write('evaluated.glon', '''[ rule-a: :nasch-rule123 %s nasch-init-seed 1 nasch-init %s
 k: rounds  loop/while [ > k 0 ] [ either = k * 2 / k 2 [ nasch-rule123: :rule-a ] [ nasch-rule123: :rule-b ]  loop/repeat 5 [ nasch-step ]  print look  k: - k 1 ] none ]''' % (rule, re.search(r'^look: .*$', read(program), re.M)[0]))
-    want = run(glon, nasch, n, ref); got = run(build + '/glon', '--io-root', '.', '--allow-file-read', S, L, small, U, R + '/modules/file.glon', nasch, 'steps/words.glon', 'lhp.glon', n, program)
+    want = run(glon, nasch, n, ref); got = run(build + '/glon', '--io-root', '.', '--allow-file-read', S, L, small, R + '/modules/file.glon', nasch, 'steps/words.glon', U, 'lhp.glon', n, program)
     # at the end the expression that called back is still in permanent memory: some cells
     ok = len(want) == rounds and got[1:-1] == want and 0 <= int(got[-1]) - int(got[0]) < 16
     return ok, '%d replacements while it ran; the last state %s, evaluated %s; permanent memory up to %s, then %s' % (len(got) - 2, got[-2], want[-1], got[0], got[-1])
@@ -63,8 +62,8 @@ def main():
     build, work = map(os.path.abspath, sys.argv[1:3]); reloads, rounds = (int(x) for x in (sys.argv[3:5] + ['100', '20'][len(sys.argv[3:5]):])); glon = build + '/run/glon'; others = [os.path.abspath(p) for p in sys.argv[5:]]
     os.makedirs(work, exist_ok=True); os.chdir(work); src = read(H + '/test.py'); ns = {'__file__': H + '/test.py', '__name__': 'test'}; exec(compile(src.replace('\nmain()\n', '\n'), 'test.py', 'exec'), ns)
     one = ns['V1']; module(glon, 'one', one); module(glon, 'two', one.replace('[ * scale * w h ]', '[ + scale * w h ]').replace('[ + n deep - n 1 i ]', '[ * 2 + n deep - n 1 i ]'))
-    python(H + '/pack.py', '.', 'one.masm', 'one.module', 'two.masm', 'two.module'); packed = read('one.packed'); cut = packed[:packed.rindex(' ', 0, 3000) + 1]
-    write('lhp.glon', '[ lhp: func [] [ g2m/number-at 25035 ] none ]'); base = [S, L, M, U, 'words.glon', 'one.glon', text('v1', packed), text('v2', read('two.packed')), text('v3', cut), 'lhp.glon']
+    python(H + '/pack.py', glon, '.', 'one.glon', 'one.masm', 'one.module', 'two.glon', 'two.masm', 'two.module'); packed = read('one.packed'); cut = packed[:packed.rindex(' ', 0, 3000) + 1]
+    write('lhp.glon', '[ lhp: func [] [ g2m/number-at 25035 ] none ]'); base = [S, L, M, 'words.glon', U, 'one.glon', text('v1', packed), text('v2', read('two.packed')), text('v3', cut), 'lhp.glon']
     ordinary = [S, L, M, write('gc.glon', '[ gc: masm 0 [ CALL collect ARITY 0 EXIT ] none ]'), 'one.glon', 'one.module', staged()]; n = reloads // 2; turns = write('turns.glon', TURNS % n); jobs = []
     for g in [glon] + others:
         for name, want, files in ('hard', WANT['hard'], base + [H + '/replace/hard.glon']), ('once', WANT['once'], ordinary + [H + '/replace/once.glon']), ('between', WANT['between'], base + [H + '/replace/between.glon']), ('gone', WANT['gone'], ordinary + [H + '/replace/gone.glon']), ('reloads', '%d 0 0' % (2 * n + 1), base + [turns]):
