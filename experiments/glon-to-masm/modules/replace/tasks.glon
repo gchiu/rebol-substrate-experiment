@@ -30,6 +30,11 @@ judge-load: func [ ] [ r: 0  tries: 0
     loop/while [ either < tries 60 [ = 0 = r none ] [ 0 ] ] [ r: judge [ load-in-steps text-now version-now none ]  tries: + tries 1  either sin? r [ set 'refused + refused 1  loop/repeat 5 [ yield ] ] [ none ] ]
      loop/repeat 5 [ yield ]  set 'loading 0 ]
 loop/repeat 6 [ turn v2 2 turn v1 1 ]
+;; the main program itself waits in a call of the old version, while tasks load others
+inner-call: func [ a b ] [ set 'pick-from again  turn v2 2 turn v1 1  - a b ]
+again: reduce [ block-at pick-from 0 ]
+pick-from: reduce [ :inner-call ]
+print odd 0 pick-from: again turn v2 2 turn v1 1
 print rounds print mixed print late print seen
 print refused
 none ]
