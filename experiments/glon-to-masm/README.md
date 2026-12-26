@@ -1,5 +1,18 @@
 # Glon to masm: stages 1 to 3, corrected and joined with the repaired `return`
 
+> # Notice: this branch loses code space after an error, and is superseded
+>
+> **When:** an error (a SIN!) is raised while a compiled call of a *module* (`modules/`) waits for the evaluator, and is caught further out with `judge`.
+>
+> **What happens:** the waiting call never comes back, but it is counted as waiting for ever. From then on no code space of a module that is replaced or taken out is used again. After some more replacements
+> loading is refused with `SIN! g2m no-room-for-a-module`, until Glon is started anew. No memory is overwritten and no answer is wrong: the version that is
+> loaded, or its source, goes on. Compiled files that are not modules are not affected.
+>
+> **Repaired** on the branch `experiment/glon-to-masm-replacement` (commit cb3510e9) for modules loaded with `unpack.glon`, and **not** on this one. Use that branch.
+>
+> **If you must stay here:** after such an error, when no compiled call waits anywhere, also in no task, do `set 'g2m/leaving 0`. While one waits, this is unsafe.
+> `known-bugs/room-lost.sh OUT/run/glon` shows the fault, and that this repairs it.
+
 A compiler, written in Glon, from Glon functions to masm. The compiled functions replace their originals in a running Glon and must do
 what the evaluator does: the same values, the same printing, the same SIN!s, the same stops. It is an experiment: S1, the runtime, the AOT
 back end and the libraries are as they were, and there is no new primitive and no C in it. The one exception is the evaluator's `return`, repaired on this branch
