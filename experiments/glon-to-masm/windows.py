@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """windows.py keep BIN KEPT | windows.py check BIN KEPT WORK [PART...] -- the tests on another machine, against what this one did.
-BIN has glon (with the file module), run/fast, run/frozen and run/native (../s1-aot's, for the traffic simulation).
+BIN has glon (with the file module), run/fast and the same as run/glon, run/frozen and run/native (../s1-aot's, for the traffic simulation).
 
 keep, after fuzz.py and tasks.py have run with SUMS=KEPT/sums: also keeps what the compiler writes for each source, as hashes.
 check: the compiler in Glon and in Python must write the same files; and the same random programs, evaluated and compiled, must do the same as
 each other, and the same as on the first machine.  Then the simulation's speed.
-modules: ../modules/test.py on all three, where native.exe has blocks for a module of its own (modules/native.py).
+modules: modules/test.py, packed.py and replace.py on all three, where native.exe has blocks for a module of its own (modules/native.py).
 The parts: compiler fuzz frozen glon tasks modules speed; without any, all of them.  Needs sh (Git Bash has it)."""
-import glob, hashlib, json, os, shutil, subprocess, sys, time
+import glob, hashlib, json, os, re, shutil, subprocess, sys, time
 H = os.path.dirname(os.path.abspath(__file__)); R = os.path.abspath(H + '/../..'); NASCH = R + '/demo/shop/demos/nasch.glon'; EXE = '.exe' if os.name == 'nt' else ''
 CALL = "nasch-init-seed 1 nasch-init loop/range 'i 0 200 [ nasch-step ] nasch-seed"
 sources = lambda: [f.replace('\\', '/') for f in sorted(glob.glob(H + '/cases/*.glon') + glob.glob(H + '/programs/*.glon') + glob.glob(H + '/refused/*.glon')) + [NASCH]]
@@ -20,12 +20,17 @@ def compiled(cmd, f, out, glon):
 
 
 def modules(bin_, kept, work, keep):
-    bad = 0
-    for back, n in ('fast', '40'), ('frozen', '4'), ('module-native', '20'):
-        t = time.time(); p = subprocess.run([sys.executable, H + '/modules/test.py', bin_ + '/run/' + back + EXE, work + '/m', n, '3000'], capture_output=True, text=True); said = p.stdout + 'exit %d\n' % p.returncode
-        name = kept + '/modules-%s.txt' % back; print('\nmodules/test.py, on %s, %.0f s\n%s%s' % (back, time.time() - t, said, p.stderr[-2000:]), flush=True)
+    """bin_/run/glon is run/fast once more, where replace.py looks for it.  A machine that is slower chooses other random programs, since those that take too long
+    are left out: so the numbers are not compared, but everything else is"""
+    bad = 0; run = lambda b: bin_ + '/run/' + b + EXE; jobs = []
+    for back, n, k in ('fast', '40', '40'), ('frozen', '4', '4'), ('module-native', '20', '16'): jobs += [(back, 'test.py', [run(back), work + '/m', n, '3000']), (back, 'packed.py', [run(back), work + '/p', k, '3000'])]
+    jobs.append(('all', 'replace.py', [bin_, work + '/r', '100', '20', run('frozen'), run('module-native')]))
+    for back, test, args in jobs:
+        t = time.time(); p = subprocess.run([sys.executable, H + '/modules/' + test, *args], capture_output=True, text=True); said = p.stdout + 'exit %d\n' % p.returncode; bad += p.returncode != 0
+        name = kept + '/modules-%s-%s.txt' % (test[:-3], back); print('\nmodules/%s, on %s, %.0f s\n%s%s' % (test, back, time.time() - t, said, p.stderr[-2000:]), flush=True)
+        shape = lambda x: re.sub(r'\d+', '#', re.sub(r'\d+ differ', lambda m: 'none differ' if m[0] == '0 differ' else m[0], x)).replace(EXE or '.exe', '')
         if keep: open(name, 'w').write(said)
-        elif said != open(name).read(): bad += 1; print('NOT AS ON THE FIRST MACHINE, which said\n' + open(name).read(), flush=True)
+        elif shape(said) != shape(open(name).read()): bad += 1; print('NOT AS ON THE FIRST MACHINE, which said\n' + open(name).read(), flush=True)
     return bad
 
 
