@@ -1,3 +1,15 @@
+Second run, 26 December 2026, the same laptop, with the test scripts repaired and nothing worked around.  The compiler is that of stage 3 (branch experiment/glon-to-masm-blocks),
+not yet with the changes made since: compiled code that is left, the repaired return, modules.  All six parts: the same as on Linux, exit 0.
+
+compiler  46 results, 0 not the same
+fuzz      488 programs and cases: 485 the same as on Linux, 2 too slow to compare (3005, 3003), 1 refused
+frozen    127, 1 too slow
+glon      97, 1 too slow
+tasks     297, 3 too slow; 90 rounds in 30 programs had no room
+speed     200 steps, evaluated and compiled: frozen 1134.8 ms, 24.59 ms (46 times); fast 667.7 ms, 13.87 ms (48); native 51.9 ms, 1.60 ms (32); the same answer (625049)
+
+First run
+---------
 windows.py check, 26 December 2026
 HP ProBook 445 G11, Ryzen 5 7535U, Windows 11 Pro 10.0.22631.6199, Python 3.14.7, Git Bash's sh, mains power.  Programs built with zig cc for x86_64-windows-gnu.
 

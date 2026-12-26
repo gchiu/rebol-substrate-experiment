@@ -3,7 +3,7 @@
 Can compiled functions be loaded into a Glon that is running, replaced by newer ones and taken out again, safely? Yes, on S1, the runtime and the host as
 they are. What limits it is not the code space but the runtime's table of functions, which the reader fills and nothing empties.
 
-    ../glon-to-masm area.glon area.masm.glon          # as always
+    GLON=OUT/glon ../glon-to-masm area.glon area.masm.glon          # as always
     ./image.py OUT/run/glon area.masm.glon area.module.glon
     OUT/run/glon ../support.glon ../link.glon modules.glon area.glon area.module.glon ...
 
@@ -47,11 +47,11 @@ after another in one Glon. Room that is given back is filled with a number that 
 
 | | random programs loaded | compiled code entered | values compared | different |
 |---|---:|---:|---:|---:|
-| fast interpreter | FASTN | FASTC | FASTV | 0 |
-| frozen S1 | FROZN | FROZC | FROZV | 0 |
-| native back end, with native code made for one module (`native.py`) | 600 | 560 | 53,974 | 0 |
+| fast interpreter | 1,500 | 1,400 | 134,661 | 0 |
+| frozen S1 | 200 | 175 | 17,025 | 0 |
+| native back end, with native code made for one module (`native.py`) | 600 | 537 | 54,031 | 0 |
 
-In one sequence of 150 the evaluator alone gives different answers depending on what else is in memory: a call that lacks arguments at the end of a block takes whatever lies
+In a few sequences (one of these 230) the evaluator alone gives different answers depending on what else is in memory: a call that lacks arguments at the end of a block takes whatever lies
 after the block. `[ h: func [ a b c ] [ c ] h 1 ]` answers `0`. The test finds such programs and counts them apart. That is a fault of the runtime, and is not touched here.
 
 ## What it costs

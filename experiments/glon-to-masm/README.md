@@ -41,7 +41,7 @@ The evaluator calls such a variable when it is next read, with arguments that no
 place, and the evaluator does the rest: of this function, then of each that waits for it, from the inside out, each with the values it had. The same happens with a block that belongs to a call.
 The function may do anything there, also yield to other tasks. The compiler writes, for every place where this can happen, what is left to do (`NAME.restN`).
 
-It is exact but slow: 12 to 13 times the evaluator's own time for such a call. No program in the repository does it.
+It is exact but slow: 15 to 16 times the evaluator's own time for such a call. No program in the repository does it.
 
 ### A bug of stages 1 and 2, repaired here
 
@@ -85,32 +85,22 @@ what is on the stack, leave. `link.glon` refuses to load into a runtime that is 
 
 | | | result |
 |---|---|---|
-| `fuzz.py`, fast interpreter | 3,000 random programs, and `cases/` | no difference |
-| `fuzz.py`, frozen S1, compiler in Glon | 60 random programs, and `cases/` | no difference |
-| `tasks.py`, fast interpreter | 3,000 random programs in tasks | no difference |
-| `compare.py` | `compile.glon` and `reference.py`, the same compiler in Python: the same file, or the same refusals | no difference in 535 of 544 sources; 9 excluded |
-| `check-mistakes.py` | 46 mistakes put into the compiler or the support code | all noticed: `results/mistakes.txt` |
-| `lean/prove.sh` | below | 43 theorems, 175 pieces of code |
-| `windows.py` | the same tests on native Windows, against what Linux did | no difference between evaluated and compiled; [results/windows.txt](results/windows.txt) |
+| `fuzz.py`, fast interpreter | 1,000 random programs, every fourth of a kind that leaves compiled code all the time, and `cases/`; 450 more of that kind | no difference |
+| `fuzz.py`, frozen S1, compiler in Glon | 40 random programs, and `cases/` | no difference |
+| `tasks.py`, fast interpreter | 400 random programs in tasks | no difference |
+| `modules/test.py`, three back ends | 2,300 random programs loaded, one over the other | no difference |
+| `compare.py` | `compile.glon` and `reference.py`, the same compiler in Python: the same file, or the same refusals; 400 random programs and `programs/`, `refused/` | no difference |
+| `check-mistakes.py` | 53 mistakes put into the compiler, the support code or the module loader | all noticed: `results/mistakes.txt` |
+| `lean/prove.sh` | below | 46 theorems, 175 pieces of code |
+| `windows.py` | native Windows, against what Linux did; stage 3, not yet this branch | no difference; [results/windows.txt](results/windows.txt) |
 
-What the 3,000 programs do and do not show, counted by call (`cases/`, 3,277 compiled calls, was in each of the three runs of 1,000):
+What the 1,000 programs show, counted by call: 24,534 the same with compiled code; 5,815 the same but evaluated both times (redefined words, arguments of other types, refused
+functions); 53,340 lines that call no function; 57 where both run out of stack, compared only up to there; 1 where both stop the machine; 656 that the reader itself refuses, and 183 in
+programs with nothing to compile. Four programs do not end and are compared as far as they got. **Different: none.**
+On frozen S1: 4,169 compiled, 294 evaluated both times, 25 out of stack. In tasks: 966 rounds of nine calls with compiled code, 86 evaluated, 3 out of stack.
 
-| | calls |
-|---|---|
-| the same, and compiled code ran | 75,507 |
-| the same, but evaluated both times: redefined words, arguments of other types, refused functions | 23,427 |
-| the same, but the line calls no function | 184,539 |
-| both stop the machine at the same place | 246 |
-| both run out of stack: compared only up to there | 198 |
-| a function put in a variable (above): compared only up to there | 36, the same 12 three times |
-| neither ends in the time allowed: not compared to the end | in 6 programs |
-| the reader itself refuses the program: `set` of a name that is also a parameter | 735, in 8 programs |
-| **different** | **0** |
-
-On frozen S1: 4,557 compiled, 498 evaluated both times, 3,659 without a call, 30 stops, 11 out of stack, 12 functions in variables, 94 in a program that the reader refuses, and 2 programs that do not end.
-
-In tasks, 8,999 rounds of nine calls: 7,497 the same with compiled code, 568 the same but evaluated, 95 where both run out of stack (not compared further), 11
-both stop, and 828 excluded because program, tests and task module together do not fit the code space.
+The last fault was found because two mistakes put in on purpose were *not* noticed: the random programs had hardly any recursive call in the arguments of another that then left compiled code,
+and that case was wrong. With the programs made for it, 16 of 60 differed; now none of 550.
 
 `compare.py` excludes 8 sources of more than 40,000 characters and one nested too deeply (`integrity/stack-ok.glon`): the Glon
 compiler stops with an error and writes nothing. Python takes them.
@@ -121,7 +111,7 @@ Not tested: compiled code together with the network, file and window modules. Th
 
 ## What Lean 4 proves
 
-`lean/prove.sh` checks 43 theorems, on the pinned model of S1's arithmetic and Lean's three usual axioms:
+`lean/prove.sh` checks 46 theorems, on the pinned model of S1's arithmetic and Lean's three usual axioms:
 
 - `Templates.lean`: each operation gives what the rule says, or goes to the right error, for all arguments: `+ - * /` with 60-bit
   overflow and division by zero, comparison, `=` of any two values, the type check, and truth.
@@ -133,14 +123,18 @@ Not tested: compiled code together with the network, file and window modules. Th
   `block-at` then gives the new value under every name of the block, and the old one everywhere else.
 - `Fib.lean`: a whole program. The code made of `programs/fib.glon` gives the Fibonacci number for every argument whose result is a Glon integer.
 
-`check-templates.py` then compares the proved code with what `reference.py` writes and with `support.glon`: 175 pieces.
+- `Compose.lean`: **composition**, for every program of a part of the language: integers, `+ - * /`, comparisons, `either`, variables, assignment, `loop/while`, `return`, and calls, also of itself. If
+  the rules give a result, the compiled program gives it and leaves the stack as it was; if they give an error, the compiled program goes to that error. It includes which variables are kept across a call.
+
+`check-compose.py` ties that to the real thing: the proved compiler writes the same code as `reference.py` in 4,500 random programs, before the last tidying (whose rules are proved one by one), and the
+rules give what the evaluator gives in 3,000. `check-templates.py` compares the proved code with what `reference.py` writes and with `support.glon`: 175 pieces.
 `compare.py` is what ties the Glon compiler to `reference.py`.
 
 Preparing the proof of `*` found a mistake that random tests had missed: `* -576460752303423488 -1` gave a number, not an overflow.
 
-Not proved, only tested: that the compiler puts the pieces together rightly for every program (`fib` is the only whole one); which variables
-are kept across a call; which checks are left out; `g2m/enter`, linking; that the check of masm words is right; and where a stray `return` ends up; that there is room on the
-stacks; that masm places the instructions as listed; that blocks, stacks and named cells do not overlap; and that the evaluator follows the rules, which were read from the runtime's C.
+Not proved, only tested: blocks, globals, `loop/repeat`, `loop/range`, values that are not integers and variables without a value *as parts of a whole program*; `g2m/enter`, linking, modules, and
+**leaving compiled code, where the fault above was**; that the check of masm words is right; that there is room on the stacks; that masm places the instructions as listed; that blocks, stacks and named cells do
+not overlap.
 
 A compiled program can be translated to native code as before: `../s1-aot`, unchanged.
 
@@ -157,20 +151,20 @@ It is not repaired here, because S1 is frozen. When machines are compared, such 
 
 `results/measurements.md` has compiled against evaluated and how much really runs compiled, `results/density.md` each step of stage 2.
 
-**The traffic simulation**, `demo/shop/demos/nasch.glon`, unchanged: 24 of its 27 functions compile, to 2,272 cells (stage 2: 7). The other three draw the page with
+**The traffic simulation**, `demo/shop/demos/nasch.glon`, unchanged: 24 of its 27 functions compile, to 2,257 cells (stage 2: 7). The other three draw the page with
 words from other files. 200 steps, with the same state at the end:
 
 | | evaluated | compiled | |
 |---|---|---|---|
-| frozen S1 | 681 ms | 16.0 ms | 43 times faster |
-| fast | 435 ms | 10.1 ms | 43 |
-| native | 39.3 ms | 1.18 ms | 33 |
+| frozen S1 | 664 ms | 15.6 ms | 43 times faster |
+| fast | 424 ms | 9.8 ms | 43 |
+| native | 39.1 ms | 1.16 ms | 34 |
 
-0.1% of the evaluator's work is left. Memory is 0.17 to 0.19 MB more. To compile it takes 1.7 s in Glon on frozen S1, 1.2 s on the fast interpreter, 0.04 s in Python;
+0.1% of the evaluator's work is left. Memory is 0.23 to 0.25 MB more. To compile it takes 1.7 s in Glon on frozen S1, 1.2 s on the fast interpreter, 0.04 s in Python;
 to load it, 47 ms.
 
-The five small programs are 31 to 88 times faster than evaluated, with the same code size as in stage 2. Blocks took 293 cells of support code, so 3,115 are left for a
-program, not 3,408, and the deepest recursion of `deep` is 1,587, not 1,734.
+The five small programs are 31 to 88 times faster than evaluated, with the same code size as in stage 2. 2,862 cells are left for a program without tasks, 586 beside
+the task module.
 
 The compiler itself takes a source of up to 40,000 characters. Eight of the repository's files are longer; Python takes them.
 A source may have 250 functions. If the code does not fit, loading stops with an error; nothing runs half compiled.

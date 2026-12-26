@@ -1,46 +1,55 @@
-an overflow of + is let through                         167 programs differ
-+ k overflows one too late                              3 programs differ
--2^59 * -1 does not overflow                            3 programs differ
-/ 0 stops the machine                                   27 programs differ
-overflow says the wrong argument                        5 programs differ
-< and <= are taken for each other                       9 programs differ
-the type of the second argument is not checked          59 programs differ
-0 is true                                               9 programs differ
-none is true                                            10 programs differ
-words are compared by their cells                       2 programs differ
-a value from a branch is trusted after it               1 programs differ
-a variable set in one branch counts as set              72 programs differ
-what is known outlives an assignment                    1 programs differ
-return leaves values on the stack                       6 programs differ
-return forgets what calls keep under it                 2 programs differ
-return does not go astray where the evaluator's does    10 programs differ
-the index of four names is forgotten                    11 programs differ
-a loop trusts what its body changes                     1 programs differ
-loop/range runs once too often                          4 programs differ
-no result is not none                                   25 programs differ
-a call back does not keep a variable                    2 programs differ
-a loop's jump back is not followed                      1 programs differ
-only calls of itself are calls back                     3 programs differ
-an argument that changes a variable is not noticed      1 programs differ
-values are given back in the wrong order                12 programs differ
-no check that there is room                             7 programs differ
-a value under another is left out                       266 programs differ
-redefined words are not noticed                         6 programs differ
-globals that hold a function are not noticed            8 programs differ
-an argument is taken for an integer                     375 programs differ
-block-at reads one past the end                         8 programs differ
-block-at takes -1                                       10 programs differ
-block-at takes any index                                2 programs differ
-block-at takes any value for a block                    35 programs differ
-block-len is one too many                               23 programs differ
-a function from a block goes into a variable            3 programs differ
-a block of a call goes into a variable                  1 programs differ
-a block of a call is a plain argument                   2 programs differ
-a value from a block is trusted to be an integer        9 programs differ
-what a masm word answers is trusted to be an integer    1 programs differ
-a masm word without a result answers none               1 programs differ
-the arguments of a masm word change places              23 programs differ
-a masm word with a new meaning is not noticed           1 programs differ
-the support code overwrites a global of the program     12 programs differ
-in a task, the room of the main stack is taken          171 programs differ
-where the stack ends is not looked up again in each task 171 programs differ
+How many programs or cases differ, of 300 random programs and the cases (40 for "left code"; for modules/test.py its cases and 3 sequences)
+
+an overflow of + is let through                                  181 differ
++ k overflows one too late                                       2 differ
+-2^59 * -1 does not overflow                                     3 differ
+/ 0 stops the machine                                            20 differ
+overflow says the wrong argument                                 4 differ
+< and <= are taken for each other                                11 differ
+the type of the second argument is not checked                   70 differ
+0 is true                                                        8 differ
+none is true                                                     12 differ
+words are compared by their cells                                2 differ
+a value from a branch is trusted after it                        1 differ
+a variable set in one branch counts as set                       63 differ
+what is known outlives an assignment                             1 differ
+return leaves values on the stack                                8 differ
+return forgets what calls keep under it                          2 differ
+a loop trusts what its body changes                              1 differ
+loop/range runs once too often                                   6 differ
+no result is not none                                            25 differ
+a call back does not keep a variable                             1 differ
+a loop's jump back is not followed                               1 differ
+only calls of itself are calls back                              16 differ
+an argument that changes a variable is not noticed               1 differ
+values are given back in the wrong order                         12 differ
+no check that there is room                                      8 differ
+a value under another is left out                                326 differ
+redefined words are not noticed                                  8 differ
+globals that hold a function are not noticed                     5 differ
+an argument is taken for an integer                              398 differ
+block-at reads one past the end                                  21 differ
+block-at takes -1                                                28 differ
+block-at takes any index                                         5 differ
+block-at takes any value for a block                             99 differ
+block-len is one too many                                        52 differ
+a function from a block goes into a variable                     5 differ
+left code: what a call kept is given back in the wrong order     18 differ
+left code: what a call kept is not given back                    6 differ
+left code: values under a call are not counted                   9 differ
+left code: a function with nothing left to do is not passed over 1 differ
+a block of a call goes into a variable                           1 differ
+a block of a call is a plain argument                            9 differ
+a value from a block is trusted to be an integer                 22 differ
+what a masm word answers is trusted to be an integer             5 differ
+a masm word without a result answers none                        2 differ
+a masm word with a new meaning is not noticed                    2 differ
+the arguments of a masm word change places                       50 differ
+the support code overwrites a global of the program              84 differ
+in a task, the room of the main stack is taken                   832 differ
+where the stack ends is not looked up again in each task         828 differ
+functions that may be given back their bodies are left to the collector 2 differ (modules/test.py)
+an older unit with the same names goes on                        1 differ (modules/test.py)
+room is used again while a task has still to come back to it     2 differ (modules/test.py)
+a module that is taken out keeps its functions                   1 differ (modules/test.py)
+a module is put over the one before it                           2 differ (modules/test.py)
