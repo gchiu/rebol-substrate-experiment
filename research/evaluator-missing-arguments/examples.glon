@@ -1,0 +1,8 @@
+[
+;; run.sh runs each call alone; every one of them lacks an argument
+h: func [a b c] [ c ]
+one: func [a] [ a ]
+k: func [n] [ + n ]
+r: func [n] [ return ]
+told: func [e] [ either sin? e [ sin-id e ] [ e ] ]
+]

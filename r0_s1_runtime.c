@@ -1689,6 +1689,7 @@ static void emit_call_indirect(cell c) {
 /* forward-call patch lists */
 static cell to_subexpr[64];   static int n_subexpr;
 static cell to_arg_eval[64];  static int n_arg_eval;
+static cell to_return_arg;     /* RETURN's call of r_need_subexpr */
 static cell to_block_eval[16]; static int n_block_eval;
 static cell to_invoke[8];      static int n_invoke;
 
@@ -2975,6 +2976,7 @@ static void emit_gc(void) {
 
 static cell r_reduce, r_append, r_mkctx, r_mkclosure;
 static cell r_arg_eval;
+static cell r_need_subexpr;    /* SUBEXPR, for an argument: there must be one */
 static cell r_load_lex, r_hash_insert, r_build_hash;
 #ifndef R0S1_SET_LINEAR
 static cell r_find_addr;   /* INTENT-7: LOOKUP returning the binding's value-cell address */
@@ -4751,7 +4753,7 @@ static void emit_return(void) {
     asm_host(HOST_DUMP); asm_halt();                 /* return outside function */
     asm_patch_here(j_ok);
     /* evaluate the return argument (one sub-expression) -> [r.., N] */
-    to_subexpr[n_subexpr++] = emit_call_fwd();
+    to_return_arg = emit_call_fwd();
     /* preserve result set into RV_RES_BUF */
     e_pop_to(RV_T6);                                 /* RV_T6 = tagged N */
     e_cell(RV_T6); asm_lit(16); asm_host(HOST_DIV); e_setc(RV_N); /* RV_N = count */
@@ -4848,6 +4850,12 @@ static void emit_invoke_raw(void) {
 
 /* SUBEXPR: evaluate one sub-expression at RV_CUR, advancing it */
 static void emit_subexpr(void) {
+    /* An argument: raise when the block has ended.  Without this, a call with too
+     * few arguments took what lies behind the block in memory.  A statement needs
+     * no check: whoever runs a block looks for its end before each one. */
+    r_need_subexpr = asm_here();
+    e_cell(RV_CUR); e_cell(RV_END); asm_host(HOST_LT);
+    cell j_missing = asm_zbranch_fwd();
     r_subexpr = asm_here();
     cell fw_disp_word, fw_disp_bound;   /* forward branches to the shared value dispatch */
     emit_ds_guard();                    /* fail-stop before the data stack reaches code */
@@ -4973,20 +4981,20 @@ static void emit_subexpr(void) {
     cell j4 = asm_zbranch_fwd();
     asm_drop(); asm_lit(2); asm_host(HOST_SUB);
     asm_call(r_lookup);                          /* value mode raises on a miss */
-    asm_lit(16);
-    asm_exit();
+    cell j_get_done = asm_branch_fwd();
     asm_patch_here(j4);
 
     /* LIT (tag 5) */
     asm_dup(); asm_lit(T_LIT); asm_host(HOST_EQ);
     cell j5 = asm_zbranch_fwd();
     asm_drop(); asm_lit(3); asm_host(HOST_SUB);
-    asm_lit(16);
-    asm_exit();
+    cell j_lit_done = asm_branch_fwd();
     asm_patch_here(j5);
 
     /* self-evaluating literals */
     asm_drop();
+    asm_patch_here(j_get_done);
+    asm_patch_here(j_lit_done);
     asm_lit(16);
     asm_exit();
 
@@ -5015,6 +5023,10 @@ static void emit_subexpr(void) {
     asm_drop();
     asm_lit(16);
     asm_exit();
+
+    asm_patch_here(j_missing);
+    emit_word_lit("call"); emit_word_lit("missing-argument"); asm_lit(R0_NONE);
+    asm_branch(r_raise3);
 }
 
 /* BLOCK-EVAL: evaluate block at RV_CUR..RV_END, leaving [r..,N] (subroutine) */
@@ -5102,7 +5114,7 @@ cell r0_s1_init(void) {
          * call SUBEXPR, then tail-jump to REDUCE so its EXIT returns directly
          * to the call site.  Saves an inline CALL to REDUCE at each site. */
         r_arg_eval = asm_here();
-        asm_call(r_subexpr);
+        asm_call(r_need_subexpr);
         asm_branch(r_reduce);
     }
     GCPROF_EMIT("block_eval", emit_block_eval());
@@ -5121,6 +5133,7 @@ cell r0_s1_init(void) {
 
     for (int i = 0; i < n_subexpr; i++) s1_set_mem(to_subexpr[i], r_subexpr);
     for (int i = 0; i < n_arg_eval; i++) s1_set_mem(to_arg_eval[i], r_arg_eval);
+    s1_set_mem(to_return_arg, r_need_subexpr);
     for (int i = 0; i < n_block_eval; i++) s1_set_mem(to_block_eval[i], r_block_eval);
     for (int i = 0; i < n_invoke; i++) s1_set_mem(to_invoke[i], r_invoke_closure);
 
