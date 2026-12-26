@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
-"""check-stale.py -- is a translation that no longer fits noticed, by aot.py and by the program, and is
-making it again reproducible?  Works in copies of the repository; about a minute."""
+"""check-stale.py [aot.sh | aot.py] -- is a translation that no longer fits noticed, by aot.sh (the default) or aot.py and by the program,
+and is making it again reproducible?  Works in copies of the repository; about a minute, and for aot.sh longer without $GLON (translator.sh)."""
 import filecmp, os, shutil, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 H = os.path.dirname(os.path.abspath(__file__)); R = os.path.abspath(H + '/../..')
 T = tempfile.mkdtemp(prefix='aot-stale-'); A, B = T + '/a', T + '/somewhere/else/b'
+TOOL = (sys.argv[1:] or ['aot.sh'])[0]; RUN = ['sh'] if TOOL == 'aot.sh' else [sys.executable]
 files = subprocess.run(['git', 'ls-files', '-co', '--exclude-standard'], cwd=R, capture_output=True, text=True).stdout.splitlines()
 for root in A, B:
     for f in files:
-        if f.startswith(('demo/', 'experiments/glon-deflate/', 'experiments/s1-', 'profiles/', 'scripts/', 'glon-lib/', 'jupyter/')) or '/' not in f:
+        if f.startswith(('demo/', 'modules/', 'experiments/glon-deflate/', 'experiments/s1-', 'profiles/', 'scripts/', 'glon-lib/', 'jupyter/')) or '/' not in f:
             os.makedirs(os.path.dirname(root + '/' + f), exist_ok=True); shutil.copy(R + '/' + f, root + '/' + f)
 RECIPE = 'experiments/s1-aot/recipes/stale.aot'
 ONE = '[ first: masm 0 [ LIT %d ARITY 1 EXIT ] s/print s/from-int first ]\n'
@@ -25,7 +26,7 @@ def say(what, ok, *detail):
 
 
 def aot(root, *a):
-    p = subprocess.run([sys.executable, root + '/experiments/s1-aot/aot.py', a[0], root + '/' + RECIPE, root + '/out', *a[1:]], capture_output=True, text=True)
+    p = subprocess.run([*RUN, root + '/experiments/s1-aot/' + TOOL, a[0], root + '/' + RECIPE, root + '/out', *a[1:]], capture_output=True, text=True)
     return p.returncode, p.stdout + p.stderr
 
 
@@ -67,8 +68,10 @@ subprocess.run(['cc', '-std=gnu17', '-fwrapv', '-O1', '-w', '-I.', *S, '-DS1_FRO
                 'experiments/s1-aot/s1_aot.c', '-o', A + '/out/glon'], cwd=A, check=True)
 o, e = run('one.glon'); say('a program made with the old translation: STALE, right answer', o == '8\n' and "STALE: Glon's evaluator" in e, o, e)
 r, t = aot(A, 'build'); say('built: made again, current', r == 0 and 'made again' in t, t)
-edit('experiments/s1-aot/translate.py', 'import hashlib, sys', 'import hashlib, sys  # edited')
+if TOOL == 'aot.sh': edit('experiments/s1-aot-glon/write.glon', ';; write.glon', ';; edited.  write.glon')
+else: edit('experiments/s1-aot/translate.py', 'import hashlib, sys', 'import hashlib, sys  # edited')
 r, t = aot(A, 'check'); say('a comment in the translator edited, the same text comes out: current', r == 0 and 'current:' in t, t)
-edit('experiments/s1-aot/translate.py', "w('#endif')", "w('/* edited */'); w('#endif')")
+if TOOL == 'aot.sh': edit('experiments/s1-aot-glon/write.glon', 'line "#endif"', 'line "/* edited */" line "#endif"')
+else: edit('experiments/s1-aot/translate.py', "w('#endif')", "w('/* edited */'); w('#endif')")
 r, t = aot(A, 'check'); say('the translator edited, another text comes out: check says STALE', r == 1 and 'STALE' in t, t)
 shutil.rmtree(T); sys.exit(bad != 0)

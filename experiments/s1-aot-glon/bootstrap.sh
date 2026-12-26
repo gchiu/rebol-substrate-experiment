@@ -6,7 +6,7 @@
 #   3. the C compiler makes a native translator of it                 OUT/translate-glon
 #   4. the native translator translates the same image                 OUT/second.h, must equal first.h
 #   5. a native translator of that                                    must equal the first one
-# Then, if there is a python3 (or $PYTHON), that translate.py gives the same file, but for the name (reference.py).
+# Only when asked, REFERENCE=python3: that translate.py gives the same file (reference.py).  Nothing else here looks for Python.
 set -eu
 [ $# = 1 ] || { sed -n '2,9s/^# //p' "$0" >&2; exit 2; }
 full() { cd "$1" && { pwd -W 2> /dev/null || pwd; }; }         # -W: D:/... in Git Bash, as Windows programs need it
@@ -45,8 +45,7 @@ echo "the native translator made itself again, byte for byte${X:+, but for the t
 name=$(sed -n 's/^#define S1_AOT_ID "\(.*\)"$/\1/p' "$OUT/first.h")
 [ "$(sed 's/^\(#define S1_AOT_ID "\).*"$/\1"/' "$OUT/first.h" | sha256sum | cut -c1-16)" = "$name" ] || { echo "$name is not its content's name"; exit 1; }
 echo "sha256sum gives the same name"
-PY=${PYTHON:-python3}
-if "$PY" -c "" 2> /dev/null; then
-    "$PY" "$H/reference.py" "$OUT/python.h" --evaluator "$OUT/evaluator.txt" "translator=$OUT/translator.txt" > /dev/null
+if [ -n "${REFERENCE:-}" ]; then
+    $REFERENCE "$H/reference.py" "$OUT/python.h" --evaluator "$OUT/evaluator.txt" "translator=$OUT/translator.txt" > /dev/null
     cmp "$OUT/first.h" "$OUT/python.h"; echo "translate.py gives the same file"
 fi

@@ -16,9 +16,10 @@ proof)
     proof
     L=$W/lean/research/formal-verification/lean
     (cd "$L" && LEAN_PATH=$W/lean/blocks:$L/.lake/build/lib/lean leanchecker S1.Model Wrap Blocks BlocksProof Inside Runtime RuntimeProof)
+    R=$(cd ../.. && pwd); CC1=cc; . ./translator.sh; need_translator "$W"          # the translator in Glon, on frozen S1, once for all
     rm -rf "$W/evaluators"; ./evaluators.sh "$W/evaluators"
     ./prove-blocks.sh "$W/lean" "$W"/evaluators/*.h
-    for r in recipes/*.aot; do ./aot.py build "$r" "$W/$(basename "$r" .aot)" --lean "$W/lean"; done
+    for r in recipes/*.aot; do ./aot.sh build "$r" "$W/$(basename "$r" .aot)" --lean "$W/lean"; done
     ./check-header.py "$W/lean" "$W/evaluators/default.h"
     ./check-rules.py "$W/lean" ;;
 tests)
@@ -31,7 +32,8 @@ tests)
     ./lean_diff.py "$W/lean" 48 300 64 -O2
     ./lean_diff.py "$W/lean" 49 300 32 -O1 ;;
 changes)
-    ./check-stale.py
+    ./check-stale.py aot.sh
+    ./check-stale.py aot.py
     ./check-mistakes.py ;;
 apps)
     proof

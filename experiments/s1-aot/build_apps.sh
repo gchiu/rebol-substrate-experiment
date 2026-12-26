@@ -12,10 +12,11 @@ mkdir -p "$OUT/recipes"
 for r in $H/recipes/*.aot; do grep -v '^app' $r > "$OUT/recipes/$(basename $r)"; done
 one() {  # KIND RECIPE
     d=$OUT/work/$1-$(basename "$2" .aot)
-    python3 $H/aot.py build "$2" "$d" --cc "$CC" --flags "$F" --suffix "$X" > "$d.log" 2>&1 || { cat "$d.log"; return 1; }
+    sh $H/aot.sh build "$2" "$d" --cc "$CC" --flags "$F" --suffix "$X" > "$d.log" 2>&1 || { cat "$d.log"; return 1; }
     mkdir -p "$OUT/$1"; cp -r "$d"/* "$OUT/$1/"; rm -f "$OUT/$1/blocks.h"
 }
 mkdir -p "$OUT/work"; bad=0
+R=$PWD; CC1=${HOSTCC:-cc}; . $H/translator.sh; need_translator "$OUT/work"                  # once, for all
 for r in $H/recipes/*.aot; do
     one evaluator "$OUT/recipes/$(basename $r)" & a=$!
     one package $r & b=$!
