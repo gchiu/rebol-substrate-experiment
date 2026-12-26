@@ -1,0 +1,85 @@
+;; steps.glon -- v2 is loaded in steps while v1 is used.  At every step loading is given up, or something fails: then all is as it was.  See ../replace.py
+[
+g2m/slots 3 8192
+wrong: 0
+right?: func [ yes ] [ either yes [ none ] [ set 'wrong + wrong 1 ] ]
+old?: func [ ] [ right? = 165 sum 5 right? = 12 odd 0 right? = 18 area 2 3 ]
+new?: func [ ] [ right? = 70 sum 5 right? = 63 odd 0 right? = 9 area 2 3 ]
+low: func [ v ] [ - v * 1000003 / v 1000003 ]
+length: func [ list ] [ count: 0  loop/while [ = 0 = list none ] [ count: + count 1 list: block-at list 0 ]  count ]
+g2m/load v1
+code: g2m/w.block-at g2m/modules 2
+size: g2m/w.block-at g2m/modules 3
+;; the names of the module, kept where they do not hold its slot
+to-statements: func [ text ] [ g2m/load-begin text  loop/while [ < g2m/phase 6 ] [ g2m/load-step ] ]
+to-statements v1
+copied: g2m/table 100
+name-count: block-len block-at g2m/all 0
+keep: func [ i ] [ loop/while [ < i name-count ] [ g2m/put-value + g2m/at copied + i 1 g2m/w.block-at g2m/w.block-at g2m/all 0 i  i: + i 1 ] ]
+keep 0
+statements: - block-len g2m/all 4
+g2m/load-cancel
+;; what each name means, the code of v1, the lists of modules, units and places, permanent memory, and what the loader is left with: as one number
+mix: func [ sum v ] [ low + * sum 31 low v ]
+state: func [ ] [
+    i: 0  t: 0
+    loop/while [ < i size ] [ t: mix t g2m/number-at + code i  i: + i 1 ]
+    i: 0
+    loop/while [ < i name-count ] [ t: mix t g2m/number-at g2m/find g2m/kept g2m/at copied + i 1  i: + i 1 ]
+    t: mix mix mix mix t length g2m/sites length g2m/modules length g2m/units g2m/number-at 25035
+    mix mix mix t g2m/phase either = none g2m/aside [ 0 ] [ 1 ] either = none g2m/chain [ 0 ] [ 1 ]
+]
+before: state
+as-before: func [ ] [ right? = before state old? ]
+;; given up after 0, 1, 2 ... steps
+steps: func [ n ] [ g2m/load-begin v2  k: 0  loop/while [ < k n ] [ old? right? g2m/load-step  k: + k 1 ]  old? ]
+give-up: func [ n ] [ steps n g2m/load-cancel as-before ]
+all-steps: 0
+g2m/load-begin v2 loop/while [ g2m/load-step ] [ all-steps: + all-steps 1 ]
+new? g2m/load v1 old? code: g2m/w.block-at g2m/modules 2 before: state
+loop/range 'at-step 0 + all-steps 1 [ give-up at-step ]
+print all-steps print wrong
+;; a statement fails, before or after it has done something
+bad: [ raise create-sin 'test 'planned 1 ]
+worse: [ set 'area 5 set 'g2m/units none set 'g2m/next 7 raise create-sin 'test 'planned 2 ]
+fail-at: func [ n instead ] [
+    to-statements v2  g2m/set-item g2m/all + n 4 instead
+    more: 1
+    loop/while [ more ] [ old? r: judge [ g2m/load-step ] more: either sin? r [ 0 ] [ right? = 1 r 1 ] ]
+    right? sin? r as-before
+]
+loop/range 'at-step 0 statements [ fail-at at-step bad fail-at at-step worse ]
+print wrong
+;; the text is damaged in one place, or cut short
+damage: func [ i ] [
+    where: + g2m/at v2 i  was: g2m/number-at where
+    g2m/put-number where either = was 57 [ 48 ] [ either = was 32 [ 49 ] [ + was 1 ] ]
+    r: judge [ g2m/load v2 none ]  right? sin? r
+    g2m/put-number where was  as-before
+]
+at-byte: 1
+loop/while [ < at-byte g2m/number-at g2m/at v2 ] [ damage at-byte at-byte: + at-byte 211 ]
+print wrong
+;; what a program does between two steps.  Another module is refused, and the first goes on
+g2m/load-begin v2 g2m/load-step g2m/load-step
+right? sin? judge [ g2m/load v1 none ] right? sin? judge [ g2m/load-begin v1 none ] old?
+loop/while [ g2m/load-step ] [ old? ] new?
+right? sin? judge [ g2m/load-step ]
+;; it takes the old one out
+g2m/load v1 g2m/load-begin v2 loop/while [ < g2m/phase 7 ] [ g2m/load-step ] g2m/unload 'area old? g2m/load-step new?
+;; it gives a function a new meaning, which the new version then replaces; and a global, which stays
+g2m/load v1 g2m/load-begin v2 loop/while [ < g2m/phase 6 ] [ g2m/load-step ] area: func [ w h ] [ 1000 ] scale: 4 right? = 1000 area 2 3
+loop/while [ g2m/load-step ] [ none ] right? = 10 area 2 3 scale: 3 new?
+g2m/load v1 old? print wrong
+;; there is no room for the code of both: until the change the old one is evaluated
+set 'g2m/arena-size + size 100
+g2m/load-begin v2 loop/while [ g2m/load-step ] [ old? ] new? right? = 1 length g2m/modules
+to-statements v1 g2m/set-item g2m/all + statements 3 bad right? sin? judge [ loop/while [ g2m/load-step ] [ new? ] none ] new? right? = 0 length g2m/modules
+g2m/load v1 old? right? = 1 length g2m/modules
+;; nor for one
+set 'g2m/arena-size 100
+right? sin? judge [ g2m/load v2 none ] old? right? = 0 length g2m/modules
+set 'g2m/arena-size 2040
+g2m/load v2 new? right? = 1 length g2m/modules
+print wrong
+none ]

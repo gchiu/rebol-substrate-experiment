@@ -46,7 +46,7 @@ def live(build, rounds):
     python(H + '/pack.py', glon, 'steps', 'steps-a.glon', 'steps-a.masm', 'steps-a.module', 'steps-b.glon', 'steps-b.masm', 'steps-b.module')
     for v in 'ab': os.replace('steps/steps-%s.packed' % v, 'steps-%s.packed' % v)
     # beside the file module there is less room for code
-    small = write('modules-small.glon', read(M).replace(' '.join(['EXIT'] * 128), ' '.join(['EXIT'] * 85)).replace('arena-size: 2176', 'arena-size: 1445'))
+    small = write('modules-small.glon', read(M).replace(' '.join(['EXIT'] * 120), ' '.join(['EXIT'] * 85)).replace('arena-size: 2040', 'arena-size: 1445'))
     nasch = write('nasch.glon', source); n = write('rounds.glon', '[ rounds: %d none ]' % rounds); program = H + '/replace/live.glon'
     i = other.index('nasch-rule123: func'); rule = other[i:other.index('\n]\n', i) + 2].replace('nasch-rule123: func', 'rule-b: func', 1)
     ref = write('evaluated.glon', '''[ rule-a: :nasch-rule123 %s nasch-init-seed 1 nasch-init %s

@@ -87,7 +87,7 @@ PADS = ['[ pad: func [ q ] [ q q ] none ]', '[ pad: reduce [ 1 2 3 4 5 6 7 ] non
 def tasks(glon, work):
     """Three tasks wait in the middle of leaving compiled code, while their module is taken out and another is loaded.  Beside the task module there is little
     room for code, so the arena is small"""
-    k = Maker(glon, work + '/tasks'); small = open(H + '/modules.glon').read(); small = k.file(small.replace(' '.join(['EXIT'] * 128), ' '.join(['EXIT'] * 26)).replace('arena-size: 2176', 'arena-size: 442'))
+    k = Maker(glon, work + '/tasks'); small = open(H + '/modules.glon').read(); small = k.file(small.replace(' '.join(['EXIT'] * 120), ' '.join(['EXIT'] * 26)).replace('arena-size: 2040', 'arena-size: 442'))
     v1 = k.file("[ slow: func [ a ] [ yield * a 10 ] from: reduce [ :slow ] ask: func [ n ] [ + 1 inner n ] inner: func [ n ] [ x: block-at from 0 + n x n ] ]")
     v2 = k.file("[ ask: func [ n ] [ + 2 inner n ] inner: func [ n ] [ x: block-at from 0 - x n n ] ]"); m1 = k.module(v1)[0]; all2 = k.file(open(v1).read()[:open(v1).read().index('ask:')] + open(v2).read()[2:]); m2 = k.module(all2)[0]
     keep = k.file("[ keep!: masm 3 [ LIT SCRATCH_C ! LIT SCRATCH_B ! DUP LIT 16 MOD SUB LIT SCRATCH_A ! LIT SCRATCH_C @ LIT SCRATCH_A @ LIT 2 ADD LIT SCRATCH_B @ LIT 16 DIV ADD ! ARITY 0 EXIT ] answers: [ 0 0 0 0 0 0 ] ]")
