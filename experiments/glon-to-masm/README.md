@@ -1,5 +1,17 @@
 # Glon to masm: stages 1 to 3, corrected and joined with the repaired `return`
 
+> # ⚠ Warning: this branch can corrupt memory, and is superseded
+>
+> **When:** a compiled *module* (`modules/`) is taken out or replaced in the middle of one of its own calls, or while a task waits in one; garbage is then collected; and a module is loaded or taken out, or `g2m/sweep` runs.
+>
+> **What happens:** the module's functions are given their own bodies back a second time, after the collector has freed them. That writes over whatever is
+> in their place by then: your blocks, functions or strings. There is no message. Wrong values or a stop may follow much later, somewhere else. Compiled files that are not modules are not affected.
+>
+> **Repaired** on the branch `experiment/glon-to-masm-reliability` (commit e3ba4e25), and **not** on this one. Use that branch.
+>
+> **If you must stay here:** do not take out or replace a module from inside its own calls. If it has happened, call `g2m/sweep` directly after that call has ended, before anything else runs.
+> `known-bugs/closed-twice.sh OUT/run/glon` shows the damage, and that this avoids it.
+
 A compiler, written in Glon, from Glon functions to masm. The compiled functions replace their originals in a running Glon and must do
 what the evaluator does: the same values, the same printing, the same SIN!s, the same stops. It is an experiment: S1, the runtime, the AOT
 back end and the libraries are as they were, and there is no new primitive and no C in it. The one exception is the evaluator's `return`, repaired on this branch
