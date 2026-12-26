@@ -534,7 +534,7 @@ theorem unload_places {n w m} (h : m ∈ (unload n w).mods) : ∃ k ∈ w.mods, 
   have := sweep_places h; obtain ⟨k, hk, rfl⟩ := List.mem_map.mp this; exact ⟨k, hk, (takeOut_lo n k).1.symm, (takeOut_lo n k).2.symm⟩
 theorem apart_same {m k j : Mod} (h : Mod.apart m k) (a : k.lo = j.lo) (b : k.size = j.size) : Mod.apart m j := by unfold Mod.apart at *; omega
 
-theorem step_places {w o m} {aside : List Mod} (h : m ∈ (step lo hi w o aside).mods) (i : ∀ k ∈ aside, lo ≤ k.lo) :
+theorem step_places {w o m} {aside : List Mod} (h : m ∈ (step lo hi w o aside).mods) :
     (∃ k ∈ w.mods, k.lo = m.lo ∧ k.size = m.size) ∨ ∀ k ∈ aside, Mod.apart k m := by
   have two : ∀ {n c full}, m ∈ (add lo hi n c full w aside).mods → (∃ k ∈ w.mods, k.lo = m.lo ∧ k.size = m.size) ∨ ∀ k ∈ aside, Mod.apart k m := by
     intro n c full h; unfold add at h; simp only at h; split at h
@@ -585,7 +585,7 @@ theorem step2_good {t} (o : Op2) (h : Good2 lo hi t) : Good2 lo hi (step2 lo hi 
   | old o =>
     have ins : ∀ k ∈ t.aside, lo ≤ k.lo := by intro k hk; exact (h.new k (by simpa [Two.aside] using hk)).1.1
     refine ⟨step_good lo hi o h.w ins, fun m hm => ⟨(h.new m hm).1, fun k hk => ?_⟩⟩
-    rcases step_places lo hi hk ins with ⟨j, hj, a, b⟩ | n
+    rcases step_places lo hi hk with ⟨j, hj, a, b⟩ | n
     · exact apart_same ((h.new m hm).2 j hj) a b
     · exact n m (by have : t.new = some m := hm; simp [Two.aside, this])
   | make n c =>
