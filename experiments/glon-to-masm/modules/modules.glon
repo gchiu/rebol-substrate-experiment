@@ -1,0 +1,125 @@
+;; modules.glon -- compiled code that can be loaded into a running Glon, replaced and taken out, in code space that is used again.
+;; An experiment.  Loaded after support.glon and link.glon.  image.py makes a file that compile.glon or reference.py wrote into one for this.
+;;
+;; masm code is put in place by the reader, one block after another, and never given back.  So here one block is set aside once, the arena, and a
+;; module's code is written into it as numbers, by Glon.  That is safe because compiled code never waits for the evaluator: whenever this runs,
+;; no compiled function is under way.  The one thing that can still hold addresses of code is leaving compiled code (g2m/up): while that is
+;; under way anywhere, in any task, no room is used again.
+[
+g2m/arena-code: masm 0 [ EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT ]
+g2m/arena-size: 2380
+g2m/arena: g2m/code :g2m/arena-code
+;; the modules, the last loaded first: 0 the next   1 its name   2 where its code is   3 how many cells   4 its unit's table, or none until all of it
+;; is loaded   5 what its masm words need kept
+g2m/modules: none
+g2m/next: 0
+g2m/leaving: 0
+g2m/first: func [value other] [ :value ]
+g2m/up-inner: :g2m/up
+g2m/up: func [top] [
+    set 'g2m/leaving g2m/w.+ g2m/leaving 1
+    g2m/first g2m/up-inner top set 'g2m/leaving g2m/w.- g2m/leaving 1
+]
+g2m/record: func [name] [
+    m: g2m/modules
+    g2m/w.loop/while [ g2m/w.either g2m/w.= m none [ 0 ] [ g2m/w.= 0 g2m/w.= name g2m/w.block-at m 1 ] ] [ m: g2m/w.block-at m 0 ]
+    m
+]
+
+;; ---- taking out ----
+g2m/failed?: func [table] [ g2m/number-at g2m/w.+ 2 g2m/at table ]
+;; the places where its code could be left are forgotten
+g2m/forget: func [from to] [
+    before: none
+    s: g2m/sites
+    g2m/w.loop/while [ g2m/w.= 0 g2m/w.= s none ] [
+        at: g2m/w.block-at s 1
+        g2m/w.either g2m/w.either g2m/w.>= at from [ g2m/w.< at to ] [ 0 ] [
+            g2m/w.either g2m/w.= before none [ set 'g2m/sites g2m/w.block-at s 0 ] [ g2m/set-item before 0 g2m/w.block-at s 0 ]
+        ] [ before: s ]
+        s: g2m/w.block-at s 0
+    ]
+]
+;; modules that a guard has stopped, that were taken out, or that were never loaded to the end, give their room back
+g2m/sweep: func [] [
+    before: none
+    m: g2m/w.either g2m/leaving [ none ] [ g2m/modules ]
+    g2m/w.loop/while [ g2m/w.= 0 g2m/w.= m none ] [
+        t: g2m/w.block-at m 4
+        g2m/w.either g2m/w.either g2m/w.= t none [ 1 ] [ g2m/failed? t ] [
+            g2m/w.either g2m/w.= t none [ none ] [ g2m/close t ]
+            g2m/forget g2m/w.block-at m 2 g2m/w.+ g2m/w.block-at m 2 g2m/w.block-at m 3
+            g2m/w.either g2m/w.= before none [ set 'g2m/modules g2m/w.block-at m 0 ] [ g2m/set-item before 0 g2m/w.block-at m 0 ]
+        ] [ before: m ]
+        m: g2m/w.block-at m 0
+    ]
+]
+g2m/unload: func [name] [
+    m: g2m/record name
+    g2m/w.either g2m/w.= m none [ g2m/fail 'no-such-module name ] [
+        g2m/w.either g2m/w.= none g2m/w.block-at m 4 [ none ] [ g2m/close g2m/w.block-at m 4 ]
+        g2m/set-item m 1 none
+        g2m/sweep
+    ]
+    none
+]
+
+;; ---- loading ----
+;; the first place with room for so many cells
+g2m/room: func [cells] [
+    at: g2m/arena
+    again: 1
+    g2m/w.loop/while [ again ] [
+        again: 0
+        m: g2m/modules
+        g2m/w.loop/while [ g2m/w.= 0 g2m/w.= m none ] [
+            from: g2m/w.block-at m 2
+            to: g2m/w.+ from g2m/w.block-at m 3
+            g2m/w.either g2m/w.either g2m/w.< at to [ g2m/w.< from g2m/w.+ at cells ] [ 0 ] [ at: to  again: 1 ] [ none ]
+            m: g2m/w.block-at m 0
+        ]
+    ]
+    g2m/w.either g2m/w.<= g2m/w.+ at cells g2m/w.+ g2m/arena g2m/arena-size [ at ] [ g2m/fail 'no-room-for-a-module cells ]
+]
+;; the numbers in a module are right only for the Glon it was made with: made-for has the cells of two words of support.glon that show it
+g2m/made-for?: func [code cells] [
+    i: 0
+    same: 1
+    g2m/w.loop/while [ g2m/w.either same [ g2m/w.< i g2m/w.block-len cells ] [ 0 ] ] [
+        same: g2m/w.= g2m/w.block-at cells i g2m/number-at g2m/w.+ i g2m/code :code
+        i: g2m/w.+ i 1
+    ]
+    g2m/w.either same [ none ] [ g2m/fail 'made-for-another-glon i ]
+]
+;; a module of the same name goes first: its functions call their masm words by name
+g2m/module: func [name cells] [
+    g2m/w.either g2m/w.= none g2m/record name [ none ] [ g2m/unload name ]
+    g2m/sweep
+    set 'g2m/next g2m/room cells
+    set 'g2m/modules reduce [ g2m/modules name g2m/next cells none none ]
+    none
+]
+;; word becomes a masm word whose code is the next so many cells
+g2m/piece: func [word arity cells] [
+    t: g2m/table 20
+    a: g2m/w.+ 16 g2m/at t
+    g2m/put-number a g2m/next
+    g2m/put-number g2m/w.+ a 1 arity
+    g2m/put-number g2m/slot word g2m/w.+ a 10
+    g2m/set-item g2m/modules 5 reduce [ g2m/w.block-at g2m/modules 5 t ]
+    set 'g2m/next g2m/w.+ g2m/next cells
+]
+g2m/cells: func [code offset cells] [
+    a: g2m/w.+ offset g2m/code :code
+    i: 0
+    g2m/w.loop/while [ g2m/w.< i g2m/w.block-len cells ] [ g2m/put-number g2m/w.+ a i g2m/w.block-at cells i  i: g2m/w.+ i 1 ]
+]
+;; numbers that are values: too large to be written as cells
+g2m/values: func [code cells] [
+    a: g2m/code :code
+    i: 0
+    g2m/w.loop/while [ g2m/w.< i g2m/w.block-len cells ] [ g2m/put-value g2m/w.+ a g2m/w.block-at cells i g2m/w.block-at cells g2m/w.+ i 1  i: g2m/w.+ i 2 ]
+]
+g2m/ready: func [table] [ g2m/set-item g2m/modules 4 table ]
+none
+]
