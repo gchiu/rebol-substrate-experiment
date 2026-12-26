@@ -147,6 +147,48 @@ g2m/up: func [top] [
 g2m/end: + g2m/code :g2m/enter 469
 
 ;; ---- a unit ----
+;; the units in use, the last loaded first: 0 the next   1 its table   2 its functions and their copies   3 their names.
+;; A unit's table has addresses only, which the collector does not follow.  pick writes to all functions of a unit, also to one that nobody else can
+;; reach any more since its word got a new meaning; so they are kept here.  Were they not, that would write over whatever came to lie there
+g2m/units: none
+g2m/set-item: func [block g2m-i value] [ g2m/put-value g2m/w.+ g2m/at block g2m/w.+ g2m-i 2 :value ]
+;; every function of a unit gets its own body back, and no entry of it lets anything in again: it seems to need more stack than there is
+g2m/close: func [table] [
+    g2m-a: g2m/w.+ 1 g2m/at table
+    g2m/put-number g2m/w.+ g2m-a 1 1
+    g2m/put-number g2m/w.+ g2m-a 3 1000000
+    g2m/pick table none
+    g2m-b: none
+    g2m-u: g2m/units
+    g2m/w.loop/while [ g2m/w.= 0 g2m/w.= g2m-u none ] [
+        g2m/w.either g2m/w.= g2m/at table g2m/at g2m/w.block-at g2m-u 1 [
+            g2m/w.either g2m/w.= g2m-b none [ set 'g2m/units g2m/w.block-at g2m-u 0 ] [ g2m/set-item g2m-b 0 g2m/w.block-at g2m-u 0 ]
+        ] [ g2m-b: g2m-u ]
+        g2m-u: g2m/w.block-at g2m-u 0
+    ]
+    none
+]
+g2m/share?: func [names others] [
+    g2m-i: 0
+    g2m-ok: 0
+    g2m/w.loop/while [ g2m/w.< g2m-i g2m/w.block-len names ] [
+        g2m-n: 0
+        g2m/w.loop/while [ g2m/w.< g2m-n g2m/w.block-len others ] [
+            g2m-ok: g2m/w.either g2m/w.= g2m/w.block-at names g2m-i g2m/w.block-at others g2m-n [ 1 ] [ g2m-ok ]
+            g2m-n: g2m/w.+ g2m-n 1
+        ]
+        g2m-i: g2m/w.+ g2m-i 1
+    ]
+    g2m-ok
+]
+;; what a file defines for a function (its masm word, its copy) goes by the function's name, so an older unit with one of the same names is over
+g2m/close-older: func [names] [
+    g2m-m: g2m/units
+    g2m/w.loop/while [ g2m/w.= 0 g2m/w.= g2m-m none ] [
+        g2m/w.either g2m/share? names g2m/w.block-at g2m-m 3 [ g2m/close g2m/w.block-at g2m-m 1 ] [ none ]
+        g2m-m: g2m/w.block-at g2m-m 0
+    ]
+]
 g2m/natives: [ + 0 - 1 * 2 / 3 = 6 < 8 > 9 <= 10 >= 11 print 14 either 101 create-sin 105 raise 110 block-len 112 block-at 113 ]
 g2m/native-of: func [word] [
     g2m-i: 0
@@ -172,6 +214,7 @@ g2m/check-guard: func [word slot] [
     ] [ either = g2m/number-at slot + * g2m-n 16 9 [ none ] [ g2m/fail 'redefined word ] ]
 ]
 g2m/unit: func [depth guards plains locals functions] [
+    g2m/close-older functions
     g2m-t: g2m/table + + + + 8 * 2 block-len guards block-len plains block-len locals * 2 block-len functions
     g2m-a: + 1 g2m/at g2m-t
     g2m/put-number + g2m-a 3 depth
@@ -192,6 +235,7 @@ g2m/unit: func [depth guards plains locals functions] [
     loop/while [ < g2m-i block-len plains ] [ g2m/put-number g2m-p g2m/slot block-at plains g2m-i  g2m-p: + g2m-p 1  g2m-i: + g2m-i 1 ]
     g2m-i: 0
     loop/while [ < g2m-i block-len locals ] [ g2m/put-value g2m-p block-at locals g2m-i  g2m-p: + g2m-p 1  g2m-i: + g2m-i 1 ]
+    set 'g2m/units reduce [ g2m/units g2m-t none functions ]
     g2m-t
 ]
 g2m/entry: func [unit cells kinds code block] [
@@ -260,6 +304,7 @@ g2m/install: func [unit f copy stub] [
     g2m/put-number g2m-p g2m/at :f
     g2m/put-number + g2m-p 1 g2m/at :copy
     g2m/put-number + g2m-a 7 + g2m-n 1
+    g2m/set-item g2m/units 2 reduce [ g2m/w.block-at g2m/units 2 :f :copy ]
     g2m-i: 0
     loop/while [ < g2m-i 5 ] [
         g2m/copy-cell + g2m/at :f g2m-i + g2m/at :copy g2m-i
