@@ -28,7 +28,7 @@ def modules(bin_, kept, work, keep):
     for back, test, args in jobs:
         t = time.time(); p = subprocess.run([sys.executable, H + '/modules/' + test, *args], capture_output=True, text=True); said = p.stdout + 'exit %d\n' % p.returncode; bad += p.returncode != 0
         name = kept + '/modules-%s-%s.txt' % (test[:-3], back); print('\nmodules/%s, on %s, %.0f s\n%s%s' % (test, back, time.time() - t, said, p.stderr[-2000:]), flush=True)
-        shape = lambda x: re.sub(r'\d+', '#', re.sub(r'\d+ differ', lambda m: 'none differ' if m[0] == '0 differ' else m[0], x)).replace(EXE or '.exe', '')
+        shape = lambda x: re.sub(r' +', ' ', re.sub(r'\d+', '#', re.sub(r'\d+ differ', lambda m: 'none differ' if m[0] == '0 differ' else m[0], x)).replace('.exe', ''))
         if keep: open(name, 'w').write(said)
         elif shape(said) != shape(open(name).read()): bad += 1; print('NOT AS ON THE FIRST MACHINE, which said\n' + open(name).read(), flush=True)
     return bad
