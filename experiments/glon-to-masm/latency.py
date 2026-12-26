@@ -32,16 +32,18 @@ CASES = [                                                      # program, what i
     ('nested 20, not left', 'leave', 'nested 20 1', 50, 'the same function with a number in the block')]
 
 
-def build(b, work):
+def build(b, work, cc=('cc',), exe=''):
+    """the three, or those that windows-kit.sh has made in b/timing"""
+    if os.path.isdir(b + '/timing'): return {name: '%s/timing/%s/glon' % (b, name) for name in ('count', 'frozen', 'fast')}
     s = open(b + '/profile/s1_profile.c').read(); a = '    case HOST_PRINT:   { '; op = '        cell op = M[IP++];'; assert s.count(a) == 1 and s.count(op) == 1
-    note = '#include <stdio.h>\n#include <time.h>\nstatic unsigned long long s1_n; static void s1_tick(void) { struct timespec t; clock_gettime(CLOCK_MONOTONIC, &t); fprintf(stderr, "tick %llu %llu\\n", s1_n, t.tv_sec * 1000000000ULL + t.tv_nsec); }\n'
+    note = '#include <stdio.h>\n#include <time.h>\nstatic unsigned long long s1_n; \n#ifdef _WIN32\n__declspec(dllimport) int __stdcall QueryPerformanceCounter(long long *); __declspec(dllimport) int __stdcall QueryPerformanceFrequency(long long *);\nstatic unsigned long long s1_ns(void) { long long t, f; QueryPerformanceCounter(&t); QueryPerformanceFrequency(&f); return t / f * 1000000000ULL + t % f * 1000000000ULL / f; }\n#else\nstatic unsigned long long s1_ns(void) { struct timespec t; clock_gettime(CLOCK_MONOTONIC, &t); return t.tv_sec * 1000000000ULL + t.tv_nsec; }\n#endif\nstatic void s1_tick(void) { fprintf(stderr, "tick %llu %llu\\n", s1_n, s1_ns()); }\n'
     i = s.index('static void push' if 'static void push' in s else '#include "'); s = s[:i] + note + s[i:]; s = s.replace(a, a + 'if (M[SP] == %d) { s1_tick(); pop(); break; } ' % TICK)
     out = {}
     for name in 'count', 'frozen', 'fast':
         d = '%s/%s' % (work, name); os.makedirs(d + '/glon-lib', exist_ok=True); subprocess.run('cp %s/run/glon-lib/* %s/glon-lib' % (b, d), shell=True, check=True)
         c = d + '/s1.c'; open(c, 'w').write(s.replace(op, op + ' s1_n++;') if name == 'count' else s)
-        s1 = ['-DS1_FROZEN_SOURCE="%s"' % c, 'experiments/s1-fast/s1_fast.c'] if name == 'fast' else [c]; out[name] = d + '/glon'
-        subprocess.run(['cc', '-std=gnu17', '-fwrapv', '-w', '-I.', '-I' + b + '/profile', '-O2', '-DGLON_MODULE_LOOP', '-include', b + '/profile/glon_profile.h', 'glon.c', 'r0_s1_runtime.c', 'r0_s1_session.c', 'r0_s1_show.c', *s1, '-o', d + '/glon'], cwd=R, check=True)
+        s1 = ['-DS1_FROZEN_SOURCE="%s"' % c, 'experiments/s1-fast/s1_fast.c'] if name == 'fast' else [c]; out[name] = d + '/glon' + exe
+        subprocess.run([*cc, '-std=gnu17', '-fwrapv', '-w', '-I.', '-I' + b + '/profile', '-O2', '-DGLON_MODULE_LOOP', '-include', b + '/profile/glon_profile.h', 'glon.c', 'r0_s1_runtime.c', 'r0_s1_session.c', 'r0_s1_show.c', *s1, '-o', out[name]], cwd=R, check=True)
     return out
 
 
@@ -63,4 +65,4 @@ def main():
         print('| %s: %s | %s | %s | %s | %.3g | %s |' % ('`%s`' % name, what, format(n[0][0], ','), format(n[1][0], ','), format(n[1][1], ','), n[1][0] / n[0][0], ' | '.join('%.3g ms' % x for x in t)), flush=True)
 
 
-main()
+if __name__ == '__main__': main()

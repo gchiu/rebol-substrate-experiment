@@ -10,7 +10,7 @@ PHASES = ['', 'tidy up; collect garbage', 'is a slot free?', 'read numbers, to s
 def main():
     if len(sys.argv) < 3: sys.exit(__doc__)
     b, w = map(os.path.abspath, sys.argv[1:3]); os.makedirs(w, exist_ok=True); os.chdir(w); sys.path[:0] = [UP, H]
-    src = open(UP + '/latency.py').read(); ns = {'__file__': UP + '/latency.py', '__name__': 'l'}; exec(src[:src.rindex('main()')], ns); G = ns['build'](b, w)
+    src = open(UP + '/latency.py').read(); ns = {'__file__': UP + '/latency.py', '__name__': 'l'}; exec(src, ns); G = ns['build'](b, w)
     # the two versions, made as replace.py does
     src = open(H + '/replace.py').read(); rp = {'__file__': H + '/replace.py', '__name__': 'r'}; exec(src[:src.rindex('main()')], rp); rp['versions'](b + '/run/glon')
     files = [UP + '/support.glon', UP + '/link.glon', H + '/modules.glon', 'steps/words.glon', H + '/unpack.glon', 'nasch.glon'] + [rp['text'](v, open('steps-%s.packed' % v[-1]).read()) for v in ('va', 'vb')]

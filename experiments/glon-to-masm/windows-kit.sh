@@ -19,5 +19,7 @@ make_all() { # bin, extension, files of the file module, options, compiler
 }
 make_all "$O/linux" "" "glon_io_file.c glon_io_file_posix.c glon_io_file_cli.c" -pthread ${CC:-cc}
 make_all "$O/kit/bin" .exe "glon_io_file.c glon_io_file_windows.c glon_io_file_cli_windows.c" "-lshell32" $ZIG
+python3 -c "import sys; sys.path.insert(0, '$H'); import latency; latency.build('$F', '$O/kit/bin/timing.new', ('$ZIG',), '.exe')"    # and three that can tell the time, for modules/steps.py
+mv "$O/kit/bin/timing.new" "$O/kit/bin/timing"; rm -f "$O"/kit/bin/timing/*/*.pdb
 K=$O/kit/repo; mkdir -p "$K/experiments" "$K/demo/shop/demos" "$K/modules" "$O/kit/kept/sums"
 git archive HEAD experiments/glon-to-masm experiments/s1-aot-glon/cells.glon demo/shop/demos/nasch.glon modules | tar x -C "$K"; rm -rf "$K/experiments/glon-to-masm/lean"
