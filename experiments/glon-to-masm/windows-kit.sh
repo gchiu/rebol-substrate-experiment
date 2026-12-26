@@ -14,9 +14,10 @@ make_all() { # bin, extension, files of the file module, options, compiler
     $C $SRC "$P/s1_profile.c" $MORE -o "$B/run/frozen$E" & wait
     $C $SRC $FROZEN "-DS1_AOT_BLOCKS=\"$O/native/nasch.h\"" $A/s1_aot.c $MORE -o "$B/run/native$E" &
     $C $SRC $FROZEN "-DS1_AOT_BLOCKS=\"$O/module/native.h\"" $A/s1_aot.c $MORE -o "$B/run/module-native$E" & wait
-    cp "$B/run/fast$E" "$B/run/glon$E"
+    cp "$B/run/fast$E" "$B/run/glon$E"; rm -f "$B"/*.pdb "$B"/run/*.pdb
+    for f in glon run/fast run/frozen run/native run/module-native; do [ -s "$B/$f$E" ] || { echo "$f$E was not made"; exit 1; }; done
 }
 make_all "$O/linux" "" "glon_io_file.c glon_io_file_posix.c glon_io_file_cli.c" -pthread ${CC:-cc}
-make_all "$O/kit/bin" .exe "glon_io_file.c glon_io_file_windows.c glon_io_file_cli.c glon_io_file_cli_windows.c" "-lshell32" $ZIG
+make_all "$O/kit/bin" .exe "glon_io_file.c glon_io_file_windows.c glon_io_file_cli_windows.c" "-lshell32" $ZIG
 K=$O/kit/repo; mkdir -p "$K/experiments" "$K/demo/shop/demos" "$K/modules" "$O/kit/kept/sums"
 git archive HEAD experiments/glon-to-masm experiments/s1-aot-glon/cells.glon demo/shop/demos/nasch.glon modules | tar x -C "$K"; rm -rf "$K/experiments/glon-to-masm/lean"
