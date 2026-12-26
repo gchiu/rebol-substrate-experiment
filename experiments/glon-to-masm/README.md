@@ -4,6 +4,14 @@ A compiler, written in Glon, from Glon functions to masm. The compiled functions
 what the evaluator does: the same values, the same printing, the same SIN!s, the same stops. It is an experiment: S1, the runtime, the AOT
 back end and the libraries are as they were, and there is no new primitive and no C in it. The plan is in `research/glon-to-masm`.
 
+> **Known bug: loading a compiled file overwrites globals of your program.** `link.glon` uses the names `a b i j k n p s t ok` as if they were its own
+> variables. In Glon, a function that assigns `i:` writes to the global `i` if the program has one. So a program with a global of one of these names has another value in
+> it after `link.glon` and the compiled file are loaded, without any message, or stops later because of it. The compiled functions' own parameters and locals are not affected.
+>
+> Until you have the repair, do not use these ten names for globals. It is repaired on the branch `experiment/glon-to-masm-blocks` (commit 0a8fa859), where the support
+> code has names of its own (`g2m-i`). It is **not** repaired on this branch. The random tests here did not find it, because their programs had no such globals.
+> `known-bugs/globals.sh OUT/run/glon` shows it.
+
     ./build.sh OUT                                                    # on frozen S1; FAST=1 for ../s1-fast
     GLON=OUT/glon ./glon-to-masm programs/gcd.glon gcd.masm.glon      # exits 1, and says why, if a function cannot be compiled
     OUT/run/glon programs/gcd.glon support.glon link.glon gcd.masm.glon YOURS.glon

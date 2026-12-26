@@ -1,0 +1,5 @@
+;; globals that link.glon overwrites when it is loaded: see the README
+[
+a: 101 b: 102 i: 103 j: 104 k: 105 n: 106 p: 107 s: 108 t: 109 ok: 110
+double: func [ x ] [ + x x ]
+]
