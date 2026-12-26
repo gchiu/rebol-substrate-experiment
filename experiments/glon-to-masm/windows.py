@@ -5,7 +5,8 @@ BIN has glon (with the file module), run/fast, run/frozen and run/native (../s1-
 keep, after fuzz.py and tasks.py have run with SUMS=KEPT/sums: also keeps what the compiler writes for each source, as hashes.
 check: the compiler in Glon and in Python must write the same files; and the same random programs, evaluated and compiled, must do the same as
 each other, and the same as on the first machine.  Then the simulation's speed.
-The parts: compiler fuzz frozen glon tasks speed; without any, all of them.  Needs sh (Git Bash has it)."""
+modules: ../modules/test.py on all three, where native.exe has blocks for a module of its own (modules/native.py).
+The parts: compiler fuzz frozen glon tasks modules speed; without any, all of them.  Needs sh (Git Bash has it)."""
 import glob, hashlib, json, os, shutil, subprocess, sys, time
 H = os.path.dirname(os.path.abspath(__file__)); R = os.path.abspath(H + '/../..'); NASCH = R + '/demo/shop/demos/nasch.glon'; EXE = '.exe' if os.name == 'nt' else ''
 CALL = "nasch-init-seed 1 nasch-init loop/range 'i 0 200 [ nasch-step ] nasch-seed"
@@ -18,10 +19,20 @@ def compiled(cmd, f, out, glon):
     return [hashlib.sha256(open(out, 'rb').read()).hexdigest() if os.path.exists(out) else None, p.stdout.replace('nothing to compile\n', ''), p.returncode]      # Python says that elsewhere
 
 
+def modules(bin_, kept, work, keep):
+    bad = 0
+    for back, n in ('fast', '40'), ('frozen', '4'), ('module-native', '20'):
+        t = time.time(); p = subprocess.run([sys.executable, H + '/modules/test.py', bin_ + '/run/' + back + EXE, work + '/m', n, '3000'], capture_output=True, text=True); said = p.stdout + 'exit %d\n' % p.returncode
+        name = kept + '/modules-%s.txt' % back; print('\nmodules/test.py, on %s, %.0f s\n%s%s' % (back, time.time() - t, said, p.stderr[-2000:]), flush=True)
+        if keep: open(name, 'w').write(said)
+        elif said != open(name).read(): bad += 1; print('NOT AS ON THE FIRST MACHINE, which said\n' + open(name).read(), flush=True)
+    return bad
+
+
 def main():
     what, bin_, kept = sys.argv[1], os.path.abspath(sys.argv[2]).replace('\\', '/'), os.path.abspath(sys.argv[3]); work = os.path.abspath(sys.argv[4]).replace('\\', '/') if sys.argv[4:] else kept
-    os.makedirs(work + '/sums', exist_ok=True); python, glon = [sys.executable, H + '/reference.py'], [shutil.which('sh'), H + '/glon-to-masm']; out = work + '/out.glon'; bad = 0; parts = sys.argv[5:] or ['compiler', 'fuzz', 'frozen', 'glon', 'tasks', 'speed']
-    if what == 'keep': json.dump({os.path.basename(f): compiled(python, f, out, '') for f in sources()}, open(kept + '/compiled.json', 'w'), indent=1); os.remove(out); return
+    os.makedirs(work + '/sums', exist_ok=True); python, glon = [sys.executable, H + '/reference.py'], [shutil.which('sh'), H + '/glon-to-masm']; out = work + '/out.glon'; bad = 0; parts = sys.argv[5:] or ['compiler', 'fuzz', 'frozen', 'glon', 'tasks', 'modules', 'speed']
+    if what == 'keep': json.dump({os.path.basename(f): compiled(python, f, out, '') for f in sources()}, open(kept + '/compiled.json', 'w'), indent=1); os.remove(out); modules(bin_, kept, work, True); return
     want = json.load(open(kept + '/compiled.json')); n = 0
     for f in sources() if 'compiler' in parts else []:
         for who, cmd in ('Glon', glon), ('Python', python):
@@ -40,6 +51,7 @@ def main():
             elif a == b: same += 1
             else: bad += 1; print('not as on the first machine: ' + os.path.basename(f))
         print('as on the first machine: %d programs; too slow to compare: %d' % (same, slow), flush=True)
+    if 'modules' in parts: bad += modules(bin_, kept, work, False)
     masm = work + '/nasch.masm.glon'; compiled(python, NASCH, masm, ''); w = lambda n, t: (open(work + '/' + n, 'w').write(t), work + '/' + n)[1]
     files = {'evaluated': [NASCH], 'compiled': [NASCH, H + '/support.glon', H + '/link.glon', masm]}; print('\nthe traffic simulation, 200 steps' if 'speed' in parts else '')
     for back in ('frozen', 'fast', 'native') if 'speed' in parts else ():

@@ -1,0 +1,28 @@
+;; hard.glon -- packed modules v1 and v2 in turn, in three slots.  See ../replace.py
+[
+g2m/slots 3 8192
+;; old functions that are kept
+g2m/load v1  old1: :area  print old1 2 3
+g2m/load v2  old2: :area  print old1 2 3 print old2 2 3 print area 2 3
+;; third slot
+g2m/load v1  print old1 2 3 print old2 2 3 print sum 5
+;; all three held: refused, and nothing changed
+old3: :area
+print sin? judge [ g2m/load v2 1 ]
+print sum 5 print old1 2 3 print old2 2 3 print old3 2 3
+;; one is let go
+old2: none
+g2m/load v2 print sum 5 print old1 2 3 print old3 2 3
+old1: none old3: none
+;; replaced while its own functions run
+g2m/load v1
+pick-from: reduce [ func [ a b ] [ g2m/load v2 g2m/load v1 print sin? judge [ g2m/load v2 1 ] - a b ] ]
+print odd 0 print sum 5
+g2m/load v2 g2m/load v1 g2m/load v2 print sum 5
+pick-from: reduce [ :- 5 ]
+print odd 0
+;; cut short
+print sin? judge [ g2m/load v3 1 ]
+print sum 5
+none
+]

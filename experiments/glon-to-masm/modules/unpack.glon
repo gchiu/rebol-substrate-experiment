@@ -1,0 +1,178 @@
+;; unpack.glon -- loading a module again and again without using anything up.  Loaded after modules.glon, not inside a task.
+;;
+;; What the reader reads is never given back: a place in the table of functions for each func, and permanent memory for each block.  pack.py writes a module
+;; as numbers; Glon reads them, from a file for example, and makes the blocks and functions itself.  They cannot be in collected memory: a running function
+;; is held by plain addresses that the collector does not know, so the evaluator refuses to run such a block.  So they are in slots of permanent memory that
+;; are used in turn.  A slot is written to only when NOTHING points into it: after a collection every cell of the stacks, the tasks, the registers, the live
+;; objects and the rest of permanent memory is looked at.  A number that only looks like an address keeps a slot too, which is safe.  When every slot is
+;; held, loading is refused and nothing has changed.
+;;
+;; The numbers: 0 n = a block of n items; 1 n = the number n; 2 + k = item k of g2m/packed-words, which the reader has to have read once (words.glon)
+[
+;; what a program's functions could see of these has names that no program has
+g2m/func: func [g2m-spec g2m-body] [ func g2m-spec :g2m-body ]
+g2m/packed-words: none
+g2m/packed-words-for: 0
+
+;; ---- slots ----
+g2m/memory: [ 32768 1666656 2166656 2166656 2176856 48 ]      ;; collected memory, permanent memory and its end, the tasks' stacks and records and those records' size
+g2m/memory-sum: masm 0 [ LIT R0S1_LOAD_BASE LIT M1_ARENA_BASE ADD LIT M1_TASK_TABLE ADD LIT 16 MUL ARITY 1 EXIT ]
+g2m/permanent: func [cells] [                            ;; -> address: from where the reader takes its memory, in the same way
+    at: g2m/w.* 16 g2m/w./ g2m/w.+ g2m/number-at 25035 15 16
+    g2m/w.either g2m/w.<= g2m/w.+ at cells g2m/w.block-at g2m/memory 2 [ none ] [ g2m/fail 'no-room-for-slots cells ]
+    g2m/put-number 25035 g2m/w.+ at cells
+    at
+]
+g2m/collect: masm 0 [ CALL collect ARITY 0 EXIT ]
+g2m/as-block: masm 1 [ LIT 16 DIV LIT T_BLOCK ADD ARITY 1 EXIT ]
+g2m/place: func [i] [ g2m/w.block-at g2m/memory i ]
+;; ( from to low size -> how many ): the cells of from..to that point into low..low+size.  If to is where the collected memory begins, that is looked at
+;; too, as far as it is in use; to must not be anywhere else below its end.
+;; An object is its size in cells, flags (0: free; its kind is a quarter of them), 14 more, and what it holds.  Those 14, and cells that it has but does not use, may
+;; have an address in them from an object that was there before, so they are left out.  Where the used ones end is on the stack.
+;; SCRATCH_B is low - 1: low itself would be found
+g2m/pointers: masm 4 [
+    LIT 16 DIV LIT SCRATCH_A !
+    LIT 16 DIV LIT 1 SUB LIT SCRATCH_B !
+    LIT 16 DIV LIT SCRATCH_C !
+    LIT 16 DIV LIT SCRATCH_D !
+    LIT 0 LIT SCRATCH_F !
+  po-other:
+    LIT SCRATCH_C @
+  po-loop:
+    DUP LIT SCRATCH_D @ GT ZBRANCH po-object
+    LIT SCRATCH_D @ @ LIT SCRATCH_B @ SUB LIT SCRATCH_E !
+    LIT SCRATCH_D @ LIT 1 ADD LIT SCRATCH_D !
+    LIT SCRATCH_E @ LIT 0 GT ZBRANCH po-loop
+    LIT SCRATCH_E @ LIT SCRATCH_A @ LE ZBRANCH po-loop
+    LIT SCRATCH_F @ LIT 1 ADD LIT SCRATCH_F !
+    BRANCH po-loop
+  po-object:
+    DROP
+  po-free:
+    LIT SCRATCH_C @ LIT SCRATCH_D !
+    LIT SCRATCH_D @ LIT REG_HP @ LT ZBRANCH po-done
+    LIT SCRATCH_D @ DUP @ ADD LIT SCRATCH_C !
+    LIT SCRATCH_D @ LIT 1 ADD @ LIT 4 DIV LIT SCRATCH_E !
+    LIT SCRATCH_E @ ZBRANCH po-free
+    LIT SCRATCH_D @ LIT 16 ADD LIT SCRATCH_D !
+    LIT SCRATCH_E @ LIT 1 SUB ZBRANCH po-context
+    LIT SCRATCH_E @ LIT 2 SUB ZBRANCH po-closure
+    LIT SCRATCH_E @ LIT 5 GT ZBRANCH po-other
+    LIT SCRATCH_D @ DUP @ ADD BRANCH po-two
+  po-context:
+    LIT SCRATCH_D @ LIT 1 ADD DUP @ LIT 2 MUL ADD
+  po-two:
+    LIT 2 ADD BRANCH po-loop
+  po-closure:
+    LIT SCRATCH_D @ LIT 5 ADD BRANCH po-loop
+  po-done:
+    LIT SCRATCH_F @ LIT 16 MUL ARITY 1 EXIT
+]
+g2m/slots-at: 0
+g2m/slot-size: 0
+g2m/slot-count: 0
+g2m/slot-now: 0
+g2m/stack-top: 0                                         ;; the data stack begins just above where it is while this file is loaded
+g2m/slots: func [count size] [
+    g2m/w.either g2m/w.= g2m/memory-sum g2m/w.+ g2m/place 1 g2m/w.+ g2m/place 3 g2m/place 4 [ none ] [ g2m/fail 'another-memory-layout 0 ]
+    set 'g2m/slot-size g2m/w.* 16 g2m/w./ g2m/w.+ size 15 16
+    set 'g2m/slots-at g2m/permanent g2m/w.* count g2m/slot-size
+    set 'g2m/slot-count count
+    set 'g2m/stack-top g2m/w.* 16 g2m/w./ g2m/w.+ g2m/number-at 1 31 16
+    none
+]
+;; how many cells point into slot k.  Collect first
+g2m/held: func [k] [
+    low: g2m/w.+ g2m/slots-at g2m/w.* k g2m/slot-size
+    size: g2m/slot-size
+    ;; the return stack, the registers, and the objects; the tasks; permanent memory, but not the slots
+    n: g2m/pointers g2m/number-at 2 g2m/place 0 low size
+    n: g2m/w.+ n g2m/pointers g2m/place 3 g2m/w.+ g2m/place 4 g2m/place 5 low size
+    n: g2m/w.+ n g2m/pointers g2m/place 1 g2m/slots-at low size
+    n: g2m/w.+ n g2m/pointers g2m/w.+ g2m/slots-at g2m/w.* g2m/slot-count size g2m/number-at 25035 low size
+    ;; the data stack, which is short.  Not the code: what a module puts there are addresses of code, of tables and of variables
+    at: g2m/number-at 1
+    g2m/w.loop/while [ g2m/w.< at g2m/stack-top ] [
+        v: g2m/number-at at
+        n: g2m/w.+ n g2m/w.either g2m/w.< v low [ 0 ] [ g2m/w.< v g2m/w.+ low size ]
+        at: g2m/w.+ at 1
+    ]
+    n
+]
+g2m/free-slot: func [] [
+    g2m/collect
+    tried: 0
+    k: g2m/slot-now
+    found: 0
+    g2m/w.loop/while [ g2m/w.either found [ 0 ] [ g2m/w.< tried g2m/slot-count ] ] [
+        k: g2m/w.+ k 1
+        k: g2m/w.either g2m/w.< k g2m/slot-count [ k ] [ 0 ]
+        found: g2m/w.= 0 g2m/held k
+        tried: g2m/w.+ tried 1
+    ]
+    g2m/w.either found [ k ] [ g2m/fail 'every-slot-is-held g2m/slot-count ]
+]
+
+;; ---- reading ----
+g2m/text: none
+g2m/at-byte: 0
+g2m/cell-next: 0
+g2m/cell-end: 0
+;; ends in a space after each number; past the end there are none, so a text cut short gives 0s
+g2m/next-byte: func [] [
+    i: g2m/at-byte
+    set 'g2m/at-byte g2m/w.+ i 1
+    g2m/w.either g2m/w.< i g2m/number-at g2m/at g2m/text [ g2m/number-at g2m/w.+ g2m/at g2m/text g2m/w.+ i 1 ] [ 32 ]
+]
+g2m/next-number: func [] [
+    c: g2m/next-byte
+    minus: g2m/w.= c 45
+    n: g2m/w.either minus [ 0 ] [ g2m/w.either g2m/w.= c 32 [ 0 ] [ g2m/w.- 48 c ] ]             ;; kept negative: there is one more of those
+    more: g2m/w.> c 32
+    g2m/w.loop/while [ more ] [
+        c: g2m/next-byte
+        more: g2m/w.> c 32
+        n: g2m/w.either more [ g2m/w.- g2m/w.* n 10 g2m/w.- c 48 ] [ n ]
+    ]
+    g2m/w.either minus [ n ] [ g2m/w.- 0 n ]
+]
+g2m/block: func [n] [
+    a: g2m/cell-next
+    to: g2m/w.+ a g2m/w.* 16 g2m/w./ g2m/w.+ n 17 16
+    g2m/w.either g2m/w.<= to g2m/cell-end [ none ] [ g2m/fail 'slot-too-small g2m/slot-size ]
+    set 'g2m/cell-next to
+    g2m/put-number a n
+    g2m/put-number g2m/w.+ a 1 0
+    g2m/as-block a
+]
+g2m/next-value: func [] [
+    k: g2m/next-number
+    g2m/w.either g2m/w.> k 1 [ g2m/w.block-at g2m/packed-words g2m/w.- k 2 ] [ g2m/w.either k [ g2m/next-number ] [ g2m/next-block ] ]
+]
+g2m/next-block: func [] [
+    n: g2m/next-number
+    b: g2m/block n
+    i: 0
+    g2m/w.loop/while [ g2m/w.< i n ] [ g2m/set-item b i g2m/next-value  i: g2m/w.+ i 1 ]
+    b
+]
+;; text: a string that begins with which words it needs
+g2m/load: func [g2m-text] [
+    set 'g2m/text g2m-text
+    set 'g2m/at-byte 0
+    g2m/w.either g2m/w.= g2m/next-number g2m/packed-words-for [ none ] [ g2m/fail 'needs-other-words 0 ]
+    g2m/sweep
+    set 'g2m/slot-now g2m/free-slot
+    set 'g2m/cell-next g2m/w.+ g2m/slots-at g2m/w.* g2m/slot-now g2m/slot-size
+    set 'g2m/cell-end g2m/w.+ g2m/cell-next g2m/slot-size
+    g2m-all: g2m/next-value
+    ;; the last number says that it is the end: a file that was cut short is refused before anything is changed
+    g2m/w.either g2m/w.= g2m/next-number 1000000007 [ none ] [ g2m/fail 'cut-short 0 ]
+    set 'g2m/text none
+    g2m-i: 0
+    g2m/w.loop/while [ g2m/w.< g2m-i g2m/w.block-len g2m-all ] [ do g2m/w.block-at g2m-all g2m-i  g2m-i: g2m/w.+ g2m-i 1 ]
+    none
+]
+none
+]

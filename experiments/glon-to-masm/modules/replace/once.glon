@@ -1,0 +1,19 @@
+;; once.glon -- an ordinary module is replaced while it runs; then new functions get the memory of the old ones, before the modules are tidied
+[
+all: func [ g2m-b ] [ g2m-i: 0 loop/while [ < g2m-i block-len g2m-b ] [ do block-at g2m-b g2m-i g2m-i: + g2m-i 1 ] ]
+make: func [ n ] [ either n [ reduce [ func [ q ] [ q ] make - n 1 ] ] [ none ] ]
+pick-from: reduce [ func [ a b ] [ all staged - a b ] ]
+print odd 0
+gc
+kept: none
+loop/repeat 40 [ set 'kept reduce [ kept make 20 ] ]
+print 1001
+g2m/sweep
+wrong: 0
+see: func [ j ] [ loop/while [ = 0 = j none ] [ f: block-at j 0 either = 7 f 7 [ none ] [ set 'wrong + wrong 1 ] j: block-at j 1 ] ]
+loop/while [ = 0 = kept none ] [ see block-at kept 1 kept: block-at kept 0 ]
+print wrong
+gc
+print 1002
+print sum 5
+none ]

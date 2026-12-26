@@ -1,0 +1,18 @@
+[
+;; live.glon -- the traffic simulation runs on while its rules are read from a file and replaced, again and again.  replace.py makes the files and runs it
+set 'file/max-bytes 65536
+g2m/slots 3 40000
+nasch-init-seed 1 nasch-init
+;; what the road looks like: every car's place and speed go into one number
+look: func [] [ h: nasch-seed  i: 0  loop/while [ < i nasch-nveh ] [ h: nasch-mod + * h 31 + * 7 block-at nasch-pos i block-at nasch-vel i 1000003  i: + i 1 ]  h ]
+live: func [ k ] [
+    either = k 0 [ print lhp ] [
+        file/read either = k * 2 / k 2 [ "steps-a.packed" ] [ "steps-b.packed" ]
+            func [ text ] [ g2m/load text  loop/repeat 5 [ nasch-step ]  print look  live - k 1 ]
+            func [ e ] [ print -1 ]
+    ]
+]
+print lhp
+live rounds
+none
+]

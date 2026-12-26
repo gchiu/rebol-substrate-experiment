@@ -5,7 +5,7 @@ GLON: run/glon of build.sh.
 First the cases below, each written out.  Then N times: ten random programs of ../fuzz.py, one after another in the same Glon, all with the same names, so that
 each module takes the place of the one before; after each, its calls.  Some give one of its functions, or a global, a new meaning, which stops a module.
 After each program a probe looks if compiled code was entered at all."""
-import os, random, re, subprocess, sys
+import os, random, re, shutil, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 H = os.path.dirname(os.path.abspath(__file__)); UP = os.path.dirname(H); sys.path.insert(0, UP)
 from fuzz import Gen, probe, RAN, NOT, BLOCKS
@@ -39,12 +39,14 @@ CASES = [                                                        # name, and wha
     ('the source is not the one compiled', [V2, 'WRONG', '[ sum 5 ]', '[ odd 0 ]', 'M', '[ sum 5 ]'])]
 
 
-def run(glon, files, most=600): return subprocess.run([glon, *files], capture_output=True, text=True, errors='replace', timeout=most)
+def run(glon, files, most=600):
+    d = os.path.dirname(files[-1]); files = [os.path.basename(f) if os.path.dirname(f) == d else f for f in files]      # Windows allows only so long a command
+    return subprocess.run([glon, *files], cwd=d, capture_output=True, text=True, errors='replace', timeout=most)
 
 
 class Maker:
-    def __init__(self, glon, d): self.glon, self.d, self.n = glon, d, 0; subprocess.run(['rm', '-rf', d]); os.makedirs(d)
-    def file(self, text): self.n += 1; f = '%s/%03d.glon' % (self.d, self.n); open(f, 'w').write(text + '\n'); return f
+    def __init__(self, glon, d): self.glon, self.d, self.n = glon, d, 0; shutil.rmtree(d, True); os.makedirs(d)
+    def file(self, text): self.n += 1; f = '%s/%03d.glon' % (self.d, self.n); open(f, 'w', newline='\n').write(text + '\n'); return f
     def module(self, src):
         """The module of a source file, and its probe; None if nothing in it is compiled"""
         m = src[:-5] + '.masm'; p = subprocess.run([sys.executable, UP + '/reference.py', src, m, '--partial'], capture_output=True, text=True)
@@ -119,7 +121,7 @@ def sequence(a):
     u, v = ([l for l in p.stdout.splitlines() if not re.match(drop, l)] for p in (x, y)); same = (x.returncode, u) == (y.returncode, v); why = ''
     if not same and any(tidy(run(glon, evaluated[:1] + [k.file(p)] + evaluated[1:])) != tidy(x) for p in PADS): return seed, True, 0, ran, 'stray'
     if not same: i = next((i for i, (p, q) in enumerate(zip(u, v)) if p != q), min(len(u), len(v))); why = '%s: line %d\n  %s\n  %s\n  %s' % (k.d, i, u[i:i + 3], v[i:i + 3], y.stderr[-300:])
-    if same: subprocess.run(['rm', '-r', k.d])
+    if same: shutil.rmtree(k.d)
     return seed, same, len(u), ran, why
 
 

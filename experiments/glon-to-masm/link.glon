@@ -168,15 +168,16 @@ g2m/end: + g2m/code :g2m/enter 469
 g2m/units: none
 g2m/set-item: func [block g2m-i value] [ g2m/put-value g2m/w.+ g2m/at block g2m/w.+ g2m-i 2 :value ]
 ;; every function of a unit gets its own body back, and no entry of it lets anything in again: it seems to need more stack than there is
+;; Once only: after that the collector may have given their memory to something else
 g2m/close: func [table] [
     g2m-a: g2m/w.+ 1 g2m/at table
     g2m/put-number g2m/w.+ g2m-a 1 1
     g2m/put-number g2m/w.+ g2m-a 3 1000000
-    g2m/pick table none
     g2m-b: none
     g2m-u: g2m/units
     g2m/w.loop/while [ g2m/w.= 0 g2m/w.= g2m-u none ] [
         g2m/w.either g2m/w.= g2m/at table g2m/at g2m/w.block-at g2m-u 1 [
+            g2m/pick table none
             g2m/w.either g2m/w.= g2m-b none [ set 'g2m/units g2m/w.block-at g2m-u 0 ] [ g2m/set-item g2m-b 0 g2m/w.block-at g2m-u 0 ]
         ] [ g2m-b: g2m-u ]
         g2m-u: g2m/w.block-at g2m-u 0

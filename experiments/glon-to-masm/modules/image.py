@@ -6,7 +6,8 @@ Nothing here knows how masm is assembled.  GLON itself reads the masm words twic
 printed: those that are 1,000 more the second time are addresses in the code."""
 import os, re, subprocess, sys, tempfile
 H = os.path.dirname(os.path.abspath(__file__)); UP = os.path.dirname(H); MOVE = 1003                    # 59 times EXIT
-SHOW = 'g2m-show: masm 1 [ LIT 16 DIV @ PRINT ARITY 0 EXIT ]'
+# a cell, in three parts of 30 bits: on Windows S1 prints only the low 32 bits of a number
+SHOW = 'g2m-show: masm 1 [ LIT 16 DIV @ DUP LIT 1073741824 DIV LIT 1073741824 DIV PRINT DUP LIT 1073741824 DIV LIT 1073741824 MOD PRINT LIT 1073741824 MOD PRINT ARITY 0 EXIT ]'
 WORD = re.compile(r'^(\S+): masm (\d) \[(.*?)\]$', re.M | re.S)
 PROBES = [('g2m/put-number', 25), ('g2m/run', 10)]                                                       # scratch cells and EXIT; registers
 
@@ -20,7 +21,7 @@ def cells(glon, words, sizes, move):
         for n, a, code in words: add('%s: masm %s [%s]' % (n, a, code))
         for n, size in [(n, sizes[n]) for n, _, _ in words] + PROBES: add("g2m-a: g2m/code :%s g2m-i: 0 loop/while [ < g2m-i %d ] [ g2m-show + g2m-a g2m-i g2m-i: + g2m-i 1 ]" % (n, size))
         p = subprocess.run([glon, UP + '/support.glon', UP + '/link.glon', *f], capture_output=True, text=True); assert p.returncode == 0, p.stderr
-        out = [int(x) for x in p.stdout.splitlines() if re.fullmatch(r'-?\d+', x)]; at = 0; got = {}
+        out = [int(x) for x in p.stdout.splitlines() if re.fullmatch(r'-?\d+', x)]; out = [((a << 30) + b << 30) + c for a, b, c in zip(*[iter(out)] * 3)]; at = 0; got = {}
         for n, size in [(n, sizes[n]) for n, _, _ in words] + PROBES: got[n] = out[at:at + size]; at += size
         assert at == len(out), (at, len(out)); return got
 
