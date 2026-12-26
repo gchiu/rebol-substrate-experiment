@@ -83,7 +83,8 @@ g2m/address-at: func [address n] [
 ]
 ;; every place where compiled code may be left, the last made first: 0 the next   1 its address   2 where the cells of its function begin among
 ;; all that are kept   3 how many are kept   4 values on the stack   5 the cells that a call here kept there, the last on top   6 arguments under them
-;; 7 the cell with the address to go back to   8 a function for what is left of the work, or none if there is nothing
+;; 7 the cell with the address to go back to   8 a function for what is left of the work, or none if there is nothing   9 cells that calls whose arguments
+;; were being worked out had kept already, each with its place among the values on the stack
 g2m/sites: none
 ;; which cells to keep: a table with how many functions, then where the cells of each begin and how many it has.  The unit has its address
 g2m/keeps-at: func [unit keeps] [ g2m/put-number + 3 g2m/at unit + 1 g2m/at keeps ]
@@ -102,8 +103,15 @@ g2m/site-of: func [address] [
 ]
 ;; cells is where all of them are kept; stack is where the values of the function at this site begin, and those its call kept
 g2m/goes-back: func [site stack cells] [
-    g2m/w.either g2m/w.block-len g2m/w.block-at site 5 [ g2m/address-at stack 0 ] [
-        g2m/address-at cells g2m/w.+ g2m/w.block-at site 2 g2m/w.block-at site 7
+    g2m-r: g2m/w.block-at site 5
+    g2m-n: g2m/w.block-len g2m-r
+    g2m/w.either g2m/w.either g2m-n [ g2m/w.= g2m/w.block-at site 7 g2m/w.block-at g2m-r g2m/w.- g2m-n 1 ] [ 0 ] [ g2m/address-at stack 0 ] [
+        g2m-r: g2m/w.block-at site 9
+        g2m-n: 0
+        g2m/w.loop/while [ g2m/w.either g2m/w.< g2m-n g2m/w.block-len g2m-r [ g2m/w.= 0 g2m/w.= g2m/w.block-at site 7 g2m/w.block-at g2m-r g2m-n ] [ 0 ] ] [ g2m-n: g2m/w.+ g2m-n 2 ]
+        g2m/w.either g2m/w.< g2m-n g2m/w.block-len g2m-r [ g2m/address-at g2m/under-kept site stack g2m/w.block-at g2m-r g2m/w.+ g2m-n 1 ] [
+            g2m/address-at cells g2m/w.+ g2m/w.block-at site 2 g2m/w.block-at site 7
+        ]
     ]
 ]
 g2m/under-kept: func [site stack] [ g2m/w.+ stack g2m/w.+ g2m/w.block-len g2m/w.block-at site 5 g2m/w.block-at site 6 ]
@@ -115,6 +123,12 @@ g2m/put-back: func [site stack cells] [
         g2m/put-value g2m/w.+ cells g2m/w.+ g2m/w.block-at site 2 g2m/w.block-at g2m-r g2m-n g2m/kept stack 0
         stack: g2m/w.+ stack 1
     ]
+    stack: g2m/w.+ stack g2m/w.block-at site 6
+    g2m-r: g2m/w.block-at site 9
+    g2m/w.loop/while [ g2m/w.< g2m-n g2m/w.block-len g2m-r ] [
+        g2m/put-value g2m/w.+ cells g2m/w.+ g2m/w.block-at site 2 g2m/w.block-at g2m-r g2m-n g2m/kept stack g2m/w.block-at g2m-r g2m/w.+ g2m-n 1
+        g2m-n: g2m/w.+ g2m-n 2
+    ]
 ]
 ;; the innermost function first; its result is the value that the one waiting for it goes on with
 g2m/up: func [top] [
@@ -122,6 +136,7 @@ g2m/up: func [top] [
     g2m-c: g2m/w.+ top 2
     g2m-v: g2m/w.+ g2m-c g2m/w.block-at g2m-s 3
     g2m-p: g2m/w.+ g2m-v 1
+    g2m/put-back g2m-s g2m-p g2m-c
     g2m-r: g2m/goes-back g2m-s g2m-p g2m-c
     g2m-more: 1
     g2m/w.loop/while [ g2m-more ] [

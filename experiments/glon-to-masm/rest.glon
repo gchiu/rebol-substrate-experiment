@@ -146,6 +146,26 @@ w/rest: func [site number] [
     w/resting: 0
     line "]"
 ]
+;; what the calls whose arguments are being worked out have kept already: each cell, and where its value is on the stack
+w/under-way: func [site size] [
+    call: s/raw-at place/under site
+    inner: 0
+    loop/while [ >= call 0 ] [
+        either s/raw-at k/late call [ none ] [
+            saved: s/raw-at k/wanted call
+            i: c/back
+            loop/while [ >= i 0 ] [
+                either bit/has saved i [
+                    w/gap put/int either = i c/back [ - size 1 ] [ i ]
+                    put/byte 32 put/int + inner - s/raw-at place/depth site s/raw-at k/depth call
+                    inner: + inner 1
+                ] [ none ]
+                i: - i 1
+            ]
+        ]
+        call: s/raw-at k/outer call
+    ]
+]
 w/site: func [site number base] [
     call: s/raw-at place/call site
     saved: either < call 0 [ 0 ] [ s/raw-at k/wanted call ]
@@ -162,7 +182,10 @@ w/site: func [site number base] [
     put/text "] " put/int either saved [ either s/raw-at k/late call [ s/raw-at u/arity s/raw-at k/to call ] [ 0 ] ] [ 0 ]
     put/byte 32 put/int - size 1 put/byte 32
     either done [ put/text "none" ] [ put/byte 58 w/rest-name site number ]
-    line " ]"
+    put/text " ["
+    w/first: 1
+    w/under-way site size
+    line "] ]"
     line "]"
 ]
 w/sites: func [f base] [

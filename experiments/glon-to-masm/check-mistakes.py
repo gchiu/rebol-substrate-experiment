@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""check-mistakes.py GLON WORK [N] -- does fuzz.py, or tasks.py where it says so, notice?  Puts one mistake at a time in a copy of reference.py or
+"""check-mistakes.py GLON WORK [N] -- does fuzz.py, or the test it names, notice?  Puts one mistake at a time in a copy of reference.py or
 support.glon and runs N random programs (300).
 Given more numbers, only those mistakes, from 0."""
 import os, re, shutil, subprocess, sys
@@ -22,8 +22,6 @@ MISTAKES = [                                                    # what, in which
     ('what is known outlives an assignment', R, "        if self.binds != binds: one = one[0], None ", "        if False: one = one[0], None "),
     ('return leaves values on the stack', R, "self.say('DROPS:%d:%s' % (self.d - 1, ','.join(self.under)))", "self.say('DROPS:0:%s' % ','.join(self.under))"),
     ('return forgets what calls keep under it', R, "self.say('DROPS:%d:%s' % (self.d - 1, ','.join(self.under)))", "self.say('DROPS:%d:' % (self.d - 1))"),
-    ('return does not go astray where the evaluator\'s does', R, "if self.touched: self.say(", "if False: self.say("),
-    ('the index of four names is forgotten', R, "self.say('LIT %d LIT %d !' % (HASHED, SITE))\n                if unsure", "self.say('')\n                if unsure"),
     ('a loop trusts what its body changes', R, "self.may(body); self.whole -= set(self.assigned(body)); sure, whole", "self.may(body); sure, whole"),
     ('loop/range runs once too often', R, "'@ LT ZBRANCH %s' % out", "'@ LE ZBRANCH %s' % out"),
     ('no result is not none', R, "l = self.label(); self.say('DUP LIT -1 EQ ZBRANCH %s DROP NONE %s:' % (l, l)); self.k -= 2", "self.k -= 2"),
@@ -42,20 +40,29 @@ MISTAKES = [                                                    # what, in which
     ('block-at takes any index', 'support.glon', "LIT 16 MOD LIT 0 EQ ZBRANCH ba-index", "LIT 0 EQ LIT 2 LT ZBRANCH ba-index"),
     ('block-at takes any value for a block', 'support.glon', "LIT 16 MOD LIT 6 EQ ZBRANCH ba-block", "LIT 6 EQ LIT 2 LT ZBRANCH ba-block"),
     ('block-len is one too many', 'support.glon', "LIT 6 SUB @ LIT 16 MUL LIT SCRATCH_C", "LIT 6 SUB @ LIT 1 ADD LIT 16 MUL LIT SCRATCH_C"),
-    ('a function from a block goes into a variable', R, "if self.k & 4: self.say('JSR {hold}'); self.k = 1", "if self.k & 4: self.k = 1"),
+    ('a function from a block goes into a variable', R, "if self.k & 4: self.say('JSR {hold}'); self.site(b, i, self.d - 1, None); self.k = 1", "if self.k & 4: self.k = 1"),
+    ('left code: what a call kept is given back in the wrong order', R, "for v in saved), call[1]", "for v in reversed(saved)), call[1]"),
+    ('left code: what a call kept is not given back', 'link.glon', "            g2m/put-back g2m-n g2m-q g2m-c\n", ""),
+    ('left code: values under a call are not counted', R, "cells, depth + f.counted(under),", "cells, depth,"),
+    ('left code: a function with nothing left to do is not passed over', 'link.glon', "g2m-r: g2m/goes-back g2m-n g2m-q g2m-c\n            g2m-q:", "g2m-r: g2m/goes-back g2m-n g2m-p g2m-c\n            g2m-q:"),
     ('a block of a call goes into a variable', 'support.glon', "LIT 5 SUB @ LIT 0 LT ZBRANCH ho-yes", "LIT 5 SUB @ LIT -99999 LT ZBRANCH ho-yes"),
     ('a block of a call is a plain argument', 'support.glon', "LIT 5 SUB @ LIT 0 LT ZBRANCH en-go", "LIT 5 SUB @ LIT -99999 LT ZBRANCH en-go"),
     ('a value from a block is trusted to be an integer', R, "self.say('JSR {block-at}'); self.got(5)", "self.say('JSR {block-at}'); self.got(0)"),
     ('what a masm word answers is trusted to be an integer', R, "self.got(5 if how[1] else 3)", "self.got(0 if how[1] else 3)"),
     ('a masm word without a result answers none', R, "if not how[1]: self.say('LIT -1')", "if not how[1]: self.say('NONE')"),
     ('a masm word with a new meaning is not noticed', R, "self.u.guard(w); self.push(); self.push(); self.say('LIT {masm:", "self.push(); self.push(); self.say('LIT {masm:"),
-    ('the arguments of a masm word change places', R, "how[0]):\n            i = self.value(b, i)\n", "how[0]):\n            i = self.value(b, i)\n            if j == 2: self.say('LIT SCRATCH_A ! LIT SCRATCH_B ! LIT SCRATCH_A @ LIT SCRATCH_B @')\n"),
+    ('the arguments of a masm word change places', R, "how[0]):\n            i = self.value(b, i); self.old()\n", "how[0]):\n            i = self.value(b, i); self.old()\n            if j == 2: self.say('LIT SCRATCH_A ! LIT SCRATCH_B ! LIT SCRATCH_A @ LIT SCRATCH_B @')\n"),
     ('the support code overwrites a global of the program', 'link.glon', """    g2m-p: + g2m-a 8
     g2m-i: 0""", """    p: 0
     g2m-p: + g2m-a 8
     g2m-i: 0"""),
     ('in a task, the room of the main stack is taken', 'support.glon', "BRANCH re-floor\n  re-task:\n    LIT 24631 @ LIT 64 ADD LIT SCRATCH_C !", "BRANCH re-floor\n  re-task:", 'tasks.py'),
     ('where the stack ends is not looked up again in each task', 'support.glon', "LIT SCRATCH_C @ LIT 1 SUB LIT 0 !", "LIT 0 @ ZBRANCH re-first BRANCH re-kept re-first: LIT SCRATCH_C @ LIT 1 SUB LIT 0 ! re-kept:", 'tasks.py'),
+    ('functions that may be given back their bodies are left to the collector', 'link.glon', "    g2m/set-item g2m/units 2 reduce [ g2m/w.block-at g2m/units 2 :f :copy ]\n", "", 'modules/test.py'),
+    ('an older unit with the same names goes on', 'link.glon', "    g2m/close-older functions\n", "", 'modules/test.py'),
+    ('room is used again while a task has still to come back to it', 'modules/modules.glon', "g2m/w.either g2m/leaving [ none ] [ g2m/modules ]", "g2m/modules", 'modules/test.py'),
+    ('a module that is taken out keeps its functions', 'modules/modules.glon', "g2m/w.block-at m 4 [ none ] [ g2m/close g2m/w.block-at m 4 ]\n        g2m/set-item", "g2m/w.block-at m 4 [ none ] [ none ]\n        g2m/set-item", 'modules/test.py'),
+    ('a module is put over the one before it', 'modules/modules.glon', "[ at: to  again: 1 ]", "[ none ]", 'modules/test.py'),
 ]
 
 
@@ -67,8 +74,8 @@ def main():
         what, name, old, new = MISTAKES[k][:4]; test = (MISTAKES[k][4:] or ('fuzz.py',))[0]; d = '%s/%d' % (work, k); shutil.rmtree(d, True); shutil.copytree(H, d, ignore=shutil.ignore_patterns('lean', 'results', '__pycache__')); text = open('%s/%s' % (d, name)).read()
         if text.count(old) != 1: sys.exit('%d times in %s: %s' % (text.count(old), name, old))
         open('%s/%s' % (d, name), 'w').write(text.replace(old, new))
-        p = subprocess.run([sys.executable, d + '/' + test, glon, d + '/work', n, '1'], capture_output=True, text=True, env=dict(os.environ, GLON_TASK=os.path.abspath(H + '/../../modules/task.glon')))
-        m = re.search(r'DIFFERENT (\d+)', p.stdout) if p.stdout else None; shutil.rmtree(d); return what, m, p.stderr[-200:]
+        p = subprocess.run([sys.executable, d + '/' + test, glon, d + '/work', n if test != 'modules/test.py' else '3', '1'], capture_output=True, text=True, env=dict(os.environ, GLON_TASK=os.path.abspath(H + '/../../modules/task.glon')))
+        m = re.search(r'DIFFERENT (\d+)', p.stdout) or (re.search(r'(\d+) differ', p.stdout) if test == 'modules/test.py' and p.returncode else None); shutil.rmtree(d); return what, m, p.stderr[-200:]
     with ThreadPoolExecutor(2) as pool:
         for what, m, error in pool.map(one, which): missed += not m; print('%-55s %s' % (what, '%s programs differ' % m[1] if m else 'NOT NOTICED ' + error), flush=True)
     sys.exit(missed > 0)

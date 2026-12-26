@@ -160,6 +160,30 @@ do-word: func [ ] [ 'green ]''' % (call(r.choice(self.fns)), call(r.choice(self.
         f = lambda t: re.sub(r"(?<![^\s\[\]':])(%s)(?![^\s\[\]:])" % '|'.join(old), lambda m: new[m[1]], t); return f(src), [f(c) for c in calls]
 
 
+class Leaver(Gen):
+    """Programs in which compiled code is left all the time: functions that call themselves and each other, also in the arguments of such calls, and at the
+    end take a function from a block and put it into a variable.  Whatever waits then must go on with its own values"""
+    def expr(self, d):
+        r = self.r; x = r.random()
+        if d <= 0 or x < .2: return r.choice(self.vars) if r.random() < .75 else str(r.randrange(-3, 8))
+        if x < .5 and self.calls < 5:
+            self.calls += 1; n, p, _ = r.choice(self.fns) if r.random() < .4 else (self.name, len(self.params), 1); return ' '.join([n, '- fuel 1'] + [self.expr(d - 1) for _ in range(p - 1)])
+        if x < .56: return 'take %d' % r.randrange(3)
+        if x < .8: return '%s %s %s' % (r.choice('+-+-*<='), self.expr(d - 1), self.expr(d - 1))
+        if x < .88: return 'either %s [ %s ] [ %s ]' % (self.expr(d - 1), self.expr(d - 1), self.expr(d - 1))
+        if x < .95: return '%s: %s' % (r.choice(self.vars[1:]), self.expr(d - 1))
+        return r.choice(['print ', "set 'count ", 'return ']) + self.expr(d - 1)
+
+    def program(self):
+        r = self.r; heads = [('f%d' % i, r.randrange(1, 5), 1) for i in range(3)]; self.fns = heads; out = []
+        for self.name, p, _ in heads:
+            self.params = ['fuel'] + ['a', 'b', 'c'][:p - 1]; self.vars = self.params + ['y']; self.calls = 0
+            out.append('%s: func [ %s ] [ y: %d either <= fuel 0 [ %s take %d ] [ %s ] ]' % (self.name, ' '.join(self.params), r.randrange(9), r.choice(['+ y', '- fuel', '', "set 'count + count"]), r.choice([0, 0, 1, 2]), ' '.join(self.expr(4) for _ in range(r.randrange(1, 3)))))
+        src = "[\ncount: 0\nadd: func [ p q ] [ set 'count + count 1 + p q ]\nfs: reduce [ :- 5 :add ]\ntake: func [ i ] [ x: block-at fs i x 9 4 ]\n%s\n]\n" % '\n'.join(out); calls = []
+        for i in range(20): n, p, _ = r.choice(heads); calls += ['[ judge [ %s ] ]' % ' '.join([n, str(r.randrange(4))] + [str(r.randrange(-3, 12)) for _ in range(p - 1)]), '[ count ]']
+        return src, calls
+
+
 def cases():
     """What random programs meet too seldom.  Many calls to a run, but one to a run if it may stop the machine"""
     for f in sorted(glob.glob(H + '/cases/*.txt')):
@@ -226,7 +250,7 @@ def probe(masm):
 
 def one(a):
     """The program's own verdict, and one for each call"""
-    glon, work, seed, compiler, only, k = a; r = random.Random(seed); g = Gen(r); src, calls = g.short_names(*g.program()) if seed else (open(only[0]).read(), only[1]); d = '%s/%d%s' % (work, seed, '' if seed else '-%d' % k); os.makedirs(d, exist_ok=True)
+    glon, work, seed, compiler, only, k = a; r = random.Random(seed); g = (Leaver if seed % 4 == 3 else Gen)(r); src, calls = g.short_names(*g.program()) if seed else (open(only[0]).read(), only[1]); d = '%s/%d%s' % (work, seed, '' if seed else '-%d' % k); os.makedirs(d, exist_ok=True)
     def w(n, t): open(d + '/' + n, 'w', newline='\n').write(t); return d + '/' + n
     texts = calls; s = w('src.glon', src); c = [w('c%02d.glon' % i, x + '\n') for i, x in enumerate(calls)]
     p = subprocess.run([*compiler, s, d + '/masm.glon', '--partial'], capture_output=True, text=True); n = re.search(r'(\d+) of (\d+) functions compiled', p.stdout)

@@ -1,8 +1,9 @@
-# Glon to masm, stages 1 to 3
+# Glon to masm: stages 1 to 3, corrected and joined with the repaired `return`
 
 A compiler, written in Glon, from Glon functions to masm. The compiled functions replace their originals in a running Glon and must do
 what the evaluator does: the same values, the same printing, the same SIN!s, the same stops. It is an experiment: S1, the runtime, the AOT
-back end and the libraries are as they were, and there is no new primitive and no C in it. The plan is in `research/glon-to-masm`.
+back end and the libraries are as they were, and there is no new primitive and no C in it. The one exception is the evaluator's `return`, repaired on this branch
+(`research/evaluator-return`). The plan is in `research/glon-to-masm`.
 
     ./build.sh OUT                                                    # on frozen S1; FAST=1 for ../s1-fast
     GLON=OUT/glon ./glon-to-masm programs/gcd.glon gcd.masm.glon      # exits 1, and says why, if a function cannot be compiled
@@ -34,11 +35,13 @@ reason against one is a word from another file; then `reduce` and strings.
 - **Masm words.** One is called only if its text shows that it uses its arguments, the scratch cells and memory, and leaves by `EXIT` with none or one
   result on every way through. So it cannot allocate, collect, raise, switch tasks or call Glon. Any other is refused, with the reason.
 
-### The one difference from the evaluator
+### A function from a block goes into a variable
 
-A variable that is given a *function* from a block: the evaluator would call it when the variable is next read, with arguments that no compiler can know.
-Compiled code raises `[g2m not-compiled <value>]` at the assignment, and does the same for a block that belongs to a call. Reading such a value from a block,
-comparing it, or giving it back is as before. No program in the repository does this; twelve lines of `cases/blocks.txt` do, to show it.
+The evaluator calls such a variable when it is next read, with arguments that no compiler can know. Stage 3 raised a SIN! there. Now compiled code is left for good at that
+place, and the evaluator does the rest: of this function, then of each that waits for it, from the inside out, each with the values it had. The same happens with a block that belongs to a call.
+The function may do anything there, also yield to other tasks. The compiler writes, for every place where this can happen, what is left to do (`NAME.restN`).
+
+It is exact but slow: 12 to 13 times the evaluator's own time for such a call. No program in the repository does it.
 
 ### A bug of stages 1 and 2, repaired here
 
@@ -46,11 +49,15 @@ In Glon a function that assigns `i:` writes to the global `i`, if the program ha
 changed a program's globals with these names, without a word, or crashed. They have names of their own now (`g2m-i`). The random tests had no such names, and have them in one program
 of three now: with the old support code 22 of 60 programs differ.
 
+### A bug of stages 1 to 3, repaired here
+
+If a compiled function was redefined and garbage was then collected, the next call of another function of the same file could write over live memory. `modules/README.md` has the cause.
+
 ## Tasks
 
-Tasks (`modules/task.glon`) are cooperative: one runs until it says `yield`, `task-wait` or ends. Compiled code can say none of these, since such words use the
+Tasks (`../../modules/task.glon`) are cooperative: one runs until it says `yield`, `task-wait` or ends. Compiled code can say none of these, since such words use the
 machine's registers and are refused as masm words, and it calls only compiled functions. So a compiled call that has begun ends before another task
-runs, and it is safe that a function has only one set of cells for its variables. A `yield` *between* compiled calls, or while the arguments of one
+runs (`results/latency.md`: how long that may be), or is left for good, and it is safe that a function has only one set of cells for its variables. A `yield` *between* compiled calls, or while the arguments of one
 are worked out by the evaluator, comes before the cells are set. A SIN! or a stop leaves nothing in them that is read later: each call sets its own.
 The room on the stack is looked up again at each entry, because each task has its own small stack.
 
@@ -65,12 +72,14 @@ A call is 7 cells. A function that may be called again before it is finished kee
 The evaluator enters every compiled function through one routine, `g2m/enter`, and arithmetic with its checks is shared too.
 What was tried, and what each step gave, is in `results/density.md`.
 
-## An oddity of the evaluator, kept
+## `return`
 
-`return EXPR` can stop the machine, or leave the wrong function and give a wrong answer, if working out EXPR calls something that
-uses `return` or has four variables. It looks like a mistake in the runtime. Nothing was changed: `research/evaluator-return` has nine
-examples and the cause. Compiled code does the same, wrong answers included, or the function is refused. Stage 1 got one case of
-this wrong: it stopped where the evaluator gives a wrong answer.
+In the runtime of stages 1 to 3 `return EXPR` could stop the machine or leave the wrong function. On this branch it is repaired, and compiled code follows: work out EXPR, drop
+what is on the stack, leave. `link.glon` refuses to load into a runtime that is not repaired (`[g2m evaluator-not-repaired return]`), since the two would differ.
+
+## Loading, replacing, taking out
+
+`modules/` is an experiment with compiled code that comes and goes in a running Glon: it works, in code space that is used again.
 
 ## How it is tested
 
@@ -138,7 +147,9 @@ A compiled program can be translated to native code as before: `../s1-aot`, unch
 ### Windows
 
 The same tests on Windows 11 (Ryzen 5 7535U, Python 3.14): the compiler wrote the same files, and evaluated and compiled code agreed in every program that could be
-compared. Eleven programs printed other numbers than on Linux, evaluated and compiled alike. The cause is in the frozen `s1.c`: `HOST_PRINT` gives the cell to
+compared. That was stage 3; this branch has not been run on Windows.
+
+Eleven programs printed other numbers than on Linux, evaluated and compiled alike. The cause is in the frozen `s1.c`: `HOST_PRINT` gives the cell to
 `printf` as a `long`, which has 32 bits on Windows, so `576460752303423486` is printed as `-2`. The number itself is right, and is printed in full inside a SIN!.
 It is not repaired here, because S1 is frozen. When machines are compared, such numbers are now cut to 32 bits on both.
 

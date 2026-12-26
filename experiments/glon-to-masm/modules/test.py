@@ -39,7 +39,7 @@ CASES = [                                                        # name, and wha
     ('the source is not the one compiled', [V2, 'WRONG', '[ sum 5 ]', '[ odd 0 ]', 'M', '[ sum 5 ]'])]
 
 
-def run(glon, files): p = subprocess.run([glon, *files], capture_output=True, text=True, timeout=600); return p
+def run(glon, files, most=600): return subprocess.run([glon, *files], capture_output=True, text=True, errors='replace', timeout=most)
 
 
 class Maker:
@@ -107,7 +107,7 @@ def sequence(a):
     words = k.file('[ %s none ]' % '\n'.join(MASM.findall(BLOCKS))); evaluated, compiled, n = [words], NEEDS + [k.file(POISON), words], 0
     while n < 10:
         seed += 1000003; g = Gen(random.Random(seed)); src, calls = g.program(); calls = [c for c in calls if '+: func' not in c and (r0 or not re.match(r'\[ (x|y): ', c))]; whole = k.file(src); s = k.file(MASM.sub('', src)); fs = [k.file(c) for c in calls]
-        try: p = run(glon, [words, s, *fs])
+        try: p = run(glon, [words, s, *fs], 10)
         except subprocess.TimeoutExpired: continue
         if p.returncode: continue                                # it stops the machine, or never ends
         m = k.module(whole)

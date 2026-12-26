@@ -12,7 +12,7 @@ A task has little stack, and running out of it is a SIN! that says which of the 
 it may be the other one, or later, or never.  What such a round leaves behind can then differ, and it is counted by which version ran out."""
 import os, random, re, shutil, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
-from fuzz import Gen, run, judge, probe, keep_sum, RAN, NOT, H
+from fuzz import Gen, Leaver, GLOBALS, BLOCKS, run, judge, probe, keep_sum, RAN, NOT, H
 TASK = os.path.abspath(os.environ.get('GLON_TASK') or H + '/../../modules/task.glon')
 PUT = "[ keep!: masm 3 [ LIT SCRATCH_C ! LIT SCRATCH_B ! DUP LIT 16 MOD SUB LIT SCRATCH_A ! LIT SCRATCH_C @ LIT SCRATCH_A @ LIT 2 ADD LIT SCRATCH_B @ LIT 16 DIV ADD ! ARITY 0 EXIT ] ]\n"
 
@@ -44,6 +44,7 @@ def verdict(x, y):
 
 def yielding(r, src):
     """Some of the functions that are put into blocks give way to the other tasks: compiled code that takes one from there is left, and the evaluator may yield"""
+    src = src.replace('count: 0\nadd: func [ p q ] [ ', '%s\n%s\nadd: func [ p q ] [ yield ' % (BLOCKS, '\n'.join('%s: 0' % g for g in GLOBALS)))
     return re.sub(r'(?m)^(do-[\w-]+: func \[[^\]]*\] \[ )', lambda m: m[1] + ('yield ' if r.random() < .5 else ''), src)
 
 
@@ -61,7 +62,7 @@ def one(a):
 
 
 def with_less(glon, work, seed, less):
-    r = random.Random(seed); src, calls = Gen(r).program(); src = yielding(r, src); d = '%s/%d' % (work, seed); os.makedirs(d, exist_ok=True)
+    r = random.Random(seed); src, calls = (Leaver if seed % 4 == 3 else Gen)(r).program(); src = yielding(r, src); d = '%s/%d' % (work, seed); os.makedirs(d, exist_ok=True)
     def w(n, t): open(d + '/' + n, 'w', newline='\n').write(t); return d + '/' + n
     t = rounds(r, calls)
     for n in less: src = evaluated(src, n)

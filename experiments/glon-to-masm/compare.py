@@ -5,7 +5,7 @@ fuzz.py makes them, half of those then damaged (a word or bracket lost, doubled 
 The last line counts all of them.  GLON runs the compiler in Glon: OUT/glon of build.sh.  Every source is compiled with --partial and without."""
 import glob, os, random, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
-from fuzz import Gen
+from fuzz import Gen, Leaver
 H = os.path.dirname(os.path.abspath(__file__))
 ODD = ['[', ']', '"', '"text"', "'red", ':a', ':f1', 'f0', 'f2', 'func', 'return', 'none', 'judge', 'do', 'set', "'x", "set 'count", 'fuel:', 'count:', 'print', 'either', '=', '-', '576460752303423488',
        '-576460752303423488', '00012', '-0', 'vocabulary', 'local/x', 'global/y', 'a/b', 'no-such', ':', "'", '+:', 'loop/range', "loop/range 'i", 'loop/while', 'x' * 61, ';; comment\n', 'f1:', 'raw', '[ ]', ':x:']
@@ -41,7 +41,7 @@ def main():
     if len(sys.argv) < 4: sys.exit(__doc__)
     glon, work, n = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2]), int(sys.argv[3]); seed = int(sys.argv[4]) if len(sys.argv) > 4 else 1
     jobs = [(glon, work, os.path.relpath(f, H) if f.startswith(H) else f, None) for f in sorted(glob.glob(H + '/programs/*.glon') + glob.glob(H + '/refused/*.glon')) + [os.path.abspath(x) for x in sys.argv[5:]]]
-    for i in range(seed, seed + n): r = random.Random(i); g = Gen(r); t = g.short_names(*g.program())[0]; jobs.append((glon, work, str(i), damaged(r, t) if i % 2 else t))
+    for i in range(seed, seed + n): r = random.Random(i); g = (Leaver if i % 4 == 2 else Gen)(r); t = g.short_names(*g.program())[0]; jobs.append((glon, work, str(i), damaged(r, t) if i % 2 else t))
     count = {}
     with ThreadPoolExecutor(os.cpu_count()) as pool:
         for name, how, more in pool.map(one, jobs):

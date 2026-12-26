@@ -315,6 +315,14 @@ class Fn:
 
     def counted(self, k): return sum(len(self.wanted.get(j, ())) for j in k if j not in self.late)
 
+    def under_way(self, n):
+        """What the calls whose arguments are being worked out at site n have kept already: each cell, and where its value is on the stack"""
+        depth, under = self.sites[n][4], self.sites[n][6]; out = []; inner = 0
+        for k in reversed(under):
+            if k in self.late: continue
+            for v in reversed(self.order(self.wanted.get(k, ()))): out += [self.size - 1 if v == 'r' else int(v), depth - self.depth_at[k] + inner]; inner += 1
+        return ' '.join(map(str, out))
+
     def rest(self, n):
         """The text for site n, or none if the value found there is the function's own result"""
         level, before, b, i, depth, call, under, sure = self.sites[n]; text = [('hole',)]
@@ -783,8 +791,8 @@ class Writer:
                 if '%s:%d' % (n, i) not in self.at_site: continue                 # in code that is never reached, and was left out
                 p, at = self.at_site['%s:%d' % (n, i)]; rest = f.rest(i); saved = f.order(f.wanted.get(call[0], ())) if call else []; self.lines.append('do [')
                 if rest: self.lines.append('%s.rest%d: func [g2m-v g2m-s g2m-c] %s' % (n, i + 1, self.source(f, rest)))
-                self.lines.append('g2m/sites: reduce [ g2m/sites + g2m/code :%s %d %d %d %d [%s] %d %d %s ]' % (self.piece(p), at, base, cells, depth + f.counted(under),
-                    ' '.join(str(f.size - 1 if v == 'r' else int(v)) for v in saved), call[1] if call and saved and call[0] in f.late else 0, f.size - 1, ':%s.rest%d' % (n, i + 1) if rest else 'none')); self.lines.append(']')
+                self.lines.append('g2m/sites: reduce [ g2m/sites + g2m/code :%s %d %d %d %d [%s] %d %d %s [%s] ]' % (self.piece(p), at, base, cells, depth + f.counted(under),
+                    ' '.join(str(f.size - 1 if v == 'r' else int(v)) for v in saved), call[1] if call and saved and call[0] in f.late else 0, f.size - 1, ':%s.rest%d' % (n, i + 1) if rest else 'none', f.under_way(i))); self.lines.append(']')
             base += f.size
 
     def does(self, lines):
