@@ -42,7 +42,7 @@ comparing it, or giving it back is as before. No program in the repository does 
 
 ### A bug of stages 1 and 2, repaired here
 
-In Glon a function that assigns `i:` writes to the global `i`, if the program has one. The support code had ten such variables: `a b i j k n p s t ok`. Loading a compiled file
+In Glon a function that assigns `i:` writes to the global `i`, if the program has one. The support code had ten such variables: `a b i j k n p s t ok` (stage 1 had seven of them: `a i j n p s t`). Loading a compiled file
 changed a program's globals with these names, without a word, or crashed. They have names of their own now (`g2m-i`). The random tests had no such names, and have them in one program
 of three now: with the old support code 22 of 60 programs differ.
 
