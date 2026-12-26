@@ -242,17 +242,8 @@ g2m/leave: masm 0 [
     LIT -1 BRANCH 0
 ]
 g2m/left: masm 0 [ LIT SCRATCH_D @ LIT 16 MUL ARITY 1 EXIT ]
-;; g2m/kept ( address n -> value ), and g2m/after: one more; g2m/set?: does the variable there have a value?  g2m/address-at: a code address kept as above
-g2m/kept: masm 2 [ LIT 16 DIV LIT SCRATCH_A ! LIT 16 DIV LIT SCRATCH_A @ ADD @ ARITY 1 EXIT ]
-g2m/after: masm 2 [ LIT 16 DIV LIT SCRATCH_A ! LIT 16 DIV LIT SCRATCH_A @ ADD @ LIT 16 ADD ARITY 1 EXIT ]
-g2m/set?: masm 2 [ LIT 16 DIV LIT SCRATCH_A ! LIT 16 DIV LIT SCRATCH_A @ ADD @ LIT 0 NE LIT 16 MUL ARITY 1 EXIT ]
-g2m/address-at: masm 2 [
-    LIT 16 DIV LIT SCRATCH_A ! LIT 16 DIV LIT SCRATCH_A @ ADD @
-    DUP LIT 0 LT ZBRANCH aa-as-is
-    LIT -16 DIV
-  aa-as-is:
-    LIT 16 MUL ARITY 1 EXIT
-]
+;; g2m/kept ( address n -> value )
+g2m/kept: masm 2 [ ADD LIT 16 DIV @ ARITY 1 EXIT ]
 ;; g2m/run ( arguments code -> results count ): a masm word of the source, which goes back to the caller by its own EXIT
 g2m/run: masm 0 [
     LIT REG_RP @ LIT 1 SUB LIT REG_RP !

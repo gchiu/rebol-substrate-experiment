@@ -3,6 +3,8 @@
 which give way to each other between calls and while the arguments of a call are worked out.  Evaluated and compiled must do the same: every
 answer, every SIN!, and the globals after each round.  GLON is as for fuzz.py.
 
+A function that a compiled one takes from a block may yield too: compiled code was left for good by then.
+
 Each round has three tasks of three calls.  If a program does not get to its end, each round is run again alone.  The last lines count rounds; those in
 which no compiled function was entered are counted apart.
 
@@ -40,10 +42,30 @@ def verdict(x, y):
     return judge(x, y)
 
 
+def yielding(r, src):
+    """Some of the functions that are put into blocks give way to the other tasks: compiled code that takes one from there is left, and the evaluator may yield"""
+    return re.sub(r'(?m)^(do-[\w-]+: func \[[^\]]*\] \[ )', lambda m: m[1] + ('yield ' if r.random() < .5 else ''), src)
+
+
+def evaluated(src, name):
+    """The same program, with one function that is not compiled"""
+    return re.sub(r'(?m)^(%s: func \[[^\]]*\] \[ )' % name, r'\1judge [ none ] ', src)
+
+
 def one(a):
-    glon, work, seed = a; r = random.Random(seed); src, calls = Gen(r).program(); d = '%s/%d' % (work, seed); os.makedirs(d, exist_ok=True)
+    """There is little room for code beside the task module: a program that has too much of it leaves one of its functions, or two, to the evaluator"""
+    for less in (), ('f0',), ('f1',), ('f2',), ('f0', 'f1'), ('f0', 'f2'), ('f1', 'f2'):
+        x = with_less(*a, less)
+        if x[1] != 'space': break
+    return x
+
+
+def with_less(glon, work, seed, less):
+    r = random.Random(seed); src, calls = Gen(r).program(); src = yielding(r, src); d = '%s/%d' % (work, seed); os.makedirs(d, exist_ok=True)
     def w(n, t): open(d + '/' + n, 'w', newline='\n').write(t); return d + '/' + n
-    s = w('src.glon', src); t = rounds(r, calls); c = [w('r%02d.glon' % i, x + '\n') for i, x in enumerate(t)]; keep = w('keep.glon', PUT)
+    t = rounds(r, calls)
+    for n in less: src = evaluated(src, n)
+    s = w('src.glon', src); c = [w('r%02d.glon' % i, x + '\n') for i, x in enumerate(t)]; keep = w('keep.glon', PUT)
     p = subprocess.run([sys.executable, H + '/reference.py', s, d + '/masm.glon', '--partial'], capture_output=True, text=True)
     if not os.path.exists(d + '/masm.glon'): return seed, 'refused', {'refused': len(c)}, ''
     before = [H + '/support.glon', H + '/link.glon', d + '/masm.glon', w('probe.glon', probe(open(d + '/masm.glon').read()))]; look = w('look.glon', '[ probe ]\n')

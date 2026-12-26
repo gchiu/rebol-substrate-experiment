@@ -64,7 +64,7 @@ g2m/put :g2m/hold 71 g2m/code :g2m/leave
 g2m/lasts :g2m/leave 30 [ 4 122 ]
 g2m/lasts :g2m/leave 31 [ 119 ]
 g2m/put-word :g2m/leave 178 'g2m-unset
-g2m/put-word :g2m/set? 18 'g2m-unset
+g2m/put-value + 34 g2m/words-at 'g2m-unset
 g2m/put :g2m/leave 196 g2m/code :g2m/at
 g2m/put :g2m/leave 290 + g2m/code :g2m/enter 469
 g2m/put :g2m/leave 297 + g2m/code :g2m/enter 469
@@ -73,6 +73,14 @@ g2m/put-block :g2m/leave 241 [ g2m/up g2m/left ]
 g2m/w.+: :+  g2m/w.-: :-  g2m/w.*: :*  g2m/w./: :/  g2m/w.=: :=  g2m/w.<: :<  g2m/w.>: :>  g2m/w.<=: :<=  g2m/w.>=: :>=
 g2m/w.print: :print  g2m/w.either: :either  g2m/w.block-at: :block-at  g2m/w.block-len: :block-len  g2m/w.invoke: :invoke
 g2m/w.loop/while: :loop/while  g2m/w.loop/repeat: :loop/repeat  g2m/w.loop/range: :loop/range
+;; g2m/after: one more than what is kept there; g2m/set?: does the variable there have a value?; g2m/address-at: a code address kept there
+g2m/after: func [address n] [ g2m/w.+ 1 g2m/kept address n ]
+g2m/set?: func [address n] [ g2m/w.= 0 g2m/same-cell? g2m/w.+ address n g2m/unset-at ]
+g2m/unset-at: + 34 g2m/words-at
+g2m/address-at: func [address n] [
+    g2m-a: g2m/number-at g2m/w.+ address n
+    g2m/w.either g2m/w.< g2m-a 0 [ g2m/w./ g2m-a -16 ] [ g2m-a ]
+]
 ;; every place where compiled code may be left, the last made first: 0 the next   1 its address   2 where the cells of its function begin among
 ;; all that are kept   3 how many are kept   4 values on the stack   5 the cells that a call here kept there, the last on top   6 arguments under them
 ;; 7 the cell with the address to go back to   8 a function for what is left of the work, or none if there is nothing
