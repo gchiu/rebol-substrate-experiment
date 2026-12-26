@@ -34,9 +34,9 @@ def sequence(a):
         m = k.module(whole) if not p.returncode else None
         if m and int(re.search(r"g2m/module '\S+ (\d+)", open(m[0]).read())[1]) <= 17 * ROWS: made.append((s, m, fs))
     # packed with what a program has read before each: the source of the one before
-    pk = k.d + '/packed'; q = subprocess.run([sys.executable, H + '/pack.py', glon, pk, '--before', words, '--before', start] + [f for s, m, _ in made for f in (s, m[2], m[0])], capture_output=True, text=True, env=dict(os.environ, SLOTS='6'))
+    pk = k.d + '/packed'; q = subprocess.run([sys.executable, H + '/pack.py', glon, pk, '--before', words, '--before', start] + [f for s, m, _ in made for f in (s, m[2], m[0])], capture_output=True, text=True, env=dict(os.environ, SLOTS='9'))
     if q.returncode: return seed, False, 0, 0, 'not packed: ' + q.stderr[-600:]
-    evaluated = [words, start, k.file(CHECK)]; compiled = NEEDS[:2] + [k.file(open(NEEDS[2]).read().replace(' '.join(['EXIT'] * 120), ' '.join(['EXIT'] * ROWS)).replace('arena-size: 2040', 'arena-size: %d' % (17 * ROWS)))] + [k.file(test.POISON), pk + '/words.glon', H + '/unpack.glon', *evaluated, k.file('[ g2m/slots 6 12288 ]')]; most = 0
+    evaluated = [words, start, k.file(CHECK)]; compiled = NEEDS[:2] + [k.file(open(NEEDS[2]).read().replace(' '.join(['EXIT'] * 120), ' '.join(['EXIT'] * ROWS)).replace('arena-size: 2040', 'arena-size: %d' % (17 * ROWS)))] + [k.file(test.POISON), pk + '/words.glon', H + '/unpack.glon', *evaluated, k.file('[ g2m/slots 9 12288 ]')]; most = 0
     for i, (s, m, fs) in enumerate(made):
         t = open('%s/%s.packed' % (pk, os.path.basename(m[0])[:-7])).read().replace('\n', ' '); text = k.file('[\nnew: ""\n%s\nnone\n]' % '\n'.join('set \'new s/+ new "%s"' % t[j:j + 200] for j in range(0, len(t), 200)))
         # the other globals are the program's; here they begin anew each time, before the module that needs them
