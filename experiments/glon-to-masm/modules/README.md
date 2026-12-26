@@ -83,6 +83,8 @@ The step function of the traffic simulation as a module: 34 functions, 7,168 cel
 | longest of the 34 statements | 6.1 | 9.2 |
 | the change itself | 0.4 | 0.6 |
 
+On the Windows laptop a whole loading takes 82 ms in fast S1 and 153 in frozen S1 (`loadtime.py`), one garbage collection 12 and 23.
+
 The collector is the runtime's and cannot be divided from outside; it takes as long whenever it runs, loading or not. What made the rest fast: two masm words read the numbers and carry out the swap, where Glon did it cell by cell.
 
 ### What it does not do
@@ -97,7 +99,7 @@ The collector is the runtime's and cannot be divided from outside; it takes as l
 
 ### Tests of replacement
 
-`replace.py`, eleven cases on three back ends: old functions that are kept, all slots held, a version replaced while it runs, each kind of damage to a file, giving up after each step, an error in each statement, other work between the steps,
+`replace.py`, ten cases on three back ends: old functions that are kept, all slots held, a version replaced while it runs, each kind of damage to a file, giving up after each step, an error in each statement, other work between the steps,
 tasks waiting in an old version, errors that go past a waiting call, a block in one slot that points into another, many replacements in a row; and **a traffic simulation that goes on while its rules are read from disk**, in every state the same as evaluated.
 
 `packed.py`: random programs with `return`, functions inside functions, functions and blocks that are kept from older versions, eight versions one after another.

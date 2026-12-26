@@ -98,7 +98,7 @@ what is on the stack, leave. `link.glon` refuses to load into a runtime that is 
 | `lean/prove.sh` | below | 64 theorems, 175 pieces of code; `modules.glon` against its model, 1,000 random sequences |
 | `modules/replace.py`, three back ends | the same module replaced again and again, also while a program runs; in steps, given up or failing at each step; with tasks waiting in it | no difference |
 | `modules/packed.py`, three back ends | 1,440 random programs with `return` and functions in functions, replaced in turn | no difference |
-| `windows.py` | native Windows, against what Linux did; stage 3, not yet this branch | no difference; [results/windows.txt](results/windows.txt) |
+| `windows.py` | native Windows, against what Linux did | no difference; [results/windows.txt](results/windows.txt) |
 
 What the 1,000 programs show, counted by call: 24,534 the same with compiled code; 5,815 the same but evaluated both times (redefined words, arguments of other types, refused
 functions); 53,340 lines that call no function; 57 where both run out of stack, compared only up to there; 1 where both stop the machine; 656 that the reader itself refuses, and 183 in
@@ -156,7 +156,7 @@ A compiled program can be translated to native code as before: `../s1-aot`, unch
 ### Windows
 
 The same tests on Windows 11 (Ryzen 5 7535U, Python 3.14): the compiler wrote the same files, and evaluated and compiled code agreed in every program that could be
-compared. That was stage 3; this branch has not been run on Windows.
+compared. So they did for this branch, with all tests of modules and their replacement on three back ends.
 
 Eleven programs printed other numbers than on Linux, evaluated and compiled alike. The cause is in the frozen `s1.c`: `HOST_PRINT` gives the cell to
 `printf` as a `long`, which has 32 bits on Windows, so `576460752303423486` is printed as `-2`. The number itself is right, and is printed in full inside a SIN!.

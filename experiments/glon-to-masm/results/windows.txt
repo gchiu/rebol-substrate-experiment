@@ -1,3 +1,23 @@
+The repaired version, 26 December 2026, the same laptop, mains power.  Commit b7d7142d of branch experiment/glon-to-masm-replacement: both repairs of the evaluator, modules replaced in steps,
+all or nothing.  No result differs from Linux.
+
+modules   test.py    fast 36037 values, frozen 3618, native 18078: 0 differ; the 14 cases the same on each
+          packed.py  fast 33121, frozen 3306, native 13257: 0 differ
+          replace.py ten cases on each of the three, and the running traffic simulation with 20 replacements from disk: all right
+          run twice.  Both ended with "1 DIFFER": windows.py compared the padding of a table, in which .exe takes four places.  Repaired in windows.py since
+compiler  48 results, 0 not the same
+fuzz      483 as on Linux, 17 too slow to compare
+frozen    130, 11 too slow
+glon      110, 1 too slow
+tasks     299, 1 too slow
+speed     200 steps, evaluated and compiled: frozen 1148.5 ms, 24.95 ms (46 times); fast 660.4 ms, 13.30 ms (50); native 54.8 ms, 1.54 ms (36); the same answer (625049)
+loading   modules/loadtime.py, the step of the traffic simulation, in 54 steps: fast 82 ms, frozen 153 ms; one garbage collection 12 and 23 ms, which was the longest step on Linux.
+          The longest step itself was not measured here
+
+Before it, the integration branch at its first published commit b5d639bc, which has the memory fault in replacement: no difference found there either, so these tests do not show that fault.
+compiler 48 results; fuzz 492, 8 too slow; frozen 140, 1; glon 110, 1; tasks 299, 1; modules/test.py fast 36028 values, frozen 3618, native 18082, 0 differ
+speed     frozen 1096.0 ms, 24.41 ms; fast 643.7 ms, 13.20 ms; native 50.5 ms, 1.49 ms
+
 Second run, 26 December 2026, the same laptop, with the test scripts repaired and nothing worked around.  The compiler is that of stage 3 (branch experiment/glon-to-masm-blocks),
 not yet with the changes made since: compiled code that is left, the repaired return, modules.  All six parts: the same as on Linux, exit 0.
 
