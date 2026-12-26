@@ -1,0 +1,35 @@
+;; tasks.glon -- a task loads modules in steps.  Another waits in the middle of calls of the old version, which leave compiled code; a third calls between the
+;; steps.  See ../replace.py
+[
+g2m/slots 5 8192
+rounds: 0  mixed: 0  late: 0  now: 1  junk: 0  loading: 0  seen: 0  refused: 0
+pick-from: reduce [ func [ a b ] [ loop/repeat 9 [ yield ] - a b ] ]
+answer: func [ version ] [ either = version 1 [ 165 ] [ 70 ] ]
+deep-answer: func [ version ] [ either = version 1 [ 12 ] [ 63 ] ]
+g2m/load v1
+;; a call that began in one version ends in it, whatever has been loaded meanwhile
+waits: func [ ] [ loop/while [ loading ] [ version: now  got: odd 0  either = got deep-answer version [ none ] [ set 'late + late 1 ]  either = version now [ none ] [ set 'seen + seen 1 ]  yield ] ]
+asks: func [ ] [ loop/while [ loading ] [ g2m/collect  set 'junk reduce [ 1 reduce [ 2 func [ q ] [ q ] ] ]  either = sum 5 answer now [ none ] [ set 'mixed + mixed 1 ]  yield ] ]
+load-in-steps: func [ text version ] [
+    g2m/load-begin text
+    more: 1
+    loop/while [ more ] [ yield more: g2m/load-step ]
+    set 'now version
+    set 'rounds + rounds 1
+]
+turn: func [ text version ] [
+    set 'loading 1
+    spawn [ waits ] spawn [ asks ]
+    set 'text-now text set 'version-now version
+    spawn [ judge-load ]
+    run-tasks
+]
+text-now: none version-now: 0
+judge-load: func [ ] [ r: 0  tries: 0
+    ;; while calls wait in old versions there may be no room, or no slot; that is refused, and later it goes
+    loop/while [ either < tries 60 [ = 0 = r none ] [ 0 ] ] [ r: judge [ load-in-steps text-now version-now none ]  tries: + tries 1  either sin? r [ set 'refused + refused 1  loop/repeat 5 [ yield ] ] [ none ] ]
+     loop/repeat 5 [ yield ]  set 'loading 0 ]
+loop/repeat 6 [ turn v2 2 turn v1 1 ]
+print rounds print mixed print late print seen
+print refused
+none ]

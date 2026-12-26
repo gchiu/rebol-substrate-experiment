@@ -16,9 +16,15 @@ g2m/next: 0
 g2m/leaving: 0
 g2m/first: func [value other] [ :value ]
 g2m/up-inner: :g2m/up
+g2m/across: 0                                            ;; 1: a module is just being made (unpack.glon)
 g2m/up: func [top] [
     set 'g2m/leaving g2m/w.+ g2m/leaving 1
-    g2m/first g2m/up-inner top set 'g2m/leaving g2m/w.- g2m/leaving 1
+    g2m/first g2m/up-inner top g2m/one-has-left
+]
+;; the last to leave tidies up: where calls wait all the time, there may be no other moment
+g2m/one-has-left: func [] [
+    set 'g2m/leaving g2m/w.- g2m/leaving 1
+    g2m/w.either g2m/w.either g2m/leaving [ 1 ] [ g2m/across ] [ none ] [ g2m/sweep ]
 ]
 g2m/record: func [name] [
     g2m-m: g2m/modules

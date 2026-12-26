@@ -7,13 +7,14 @@ once      an ordinary module replaced while it runs is closed once only: by then
 between   what a block in another slot points to, or only a running block has, is held
 gone      a module that is taken out is gone
 steps     loading in steps: given up, or something fails, at every step; damaged text; what a program may do in between; no room for the code of both
+tasks     a task loads modules in steps while another waits in a call of an old version, and a third calls and makes garbage
 reloads   two versions in turn, RELOADS times: the answers, and how much permanent memory that took
 live      the traffic simulation goes on while its rules are read from disk, ROUNDS times, against the evaluator; not with 0"""
 import os, re, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 H = os.path.dirname(os.path.abspath(__file__)); UP = os.path.dirname(H); R = os.path.abspath(UP + '/../..'); sys.path.insert(0, H); import pack
 S, L, M, U = UP + '/support.glon', UP + '/link.glon', H + '/modules.glon', H + '/unpack.glon'
-WANT = {'hard': '18 18 9 9 18 9 165 1 165 18 9 18 70 18 18 1 12 165 70 63 1 70', 'once': '12 1001 0 1002 70', 'between': '0 0 0 1 0 1', 'gone': '165 1 1 165', 'steps': '27 0 0 0 0 0'}
+WANT = {'hard': '18 18 9 9 18 9 165 1 165 18 9 18 70 18 18 1 12 165 70 63 1 70', 'once': '12 1001 0 1002 70', 'between': '0 0 0 1 0 1', 'gone': '165 1 1 165', 'steps': '27 0 0 0 0 0', 'tasks': '12 0 0 12 0'}
 TURNS = '''[ g2m/slots 3 8192  rounds: 0  wrong: 0
 turn: func [ text want other ] [ g2m/load text  either = want sum 5 [ none ] [ set 'wrong + wrong 1 ]  either = other odd 0 [ none ] [ set 'wrong + wrong 1 ]  set 'rounds + rounds 1 ]
 turn v1 165 12  before: lhp  loop/repeat %d [ turn v2 70 63 turn v1 165 12 ]  print rounds print wrong print - lhp before none ]'''
@@ -34,6 +35,14 @@ def text(name, packed):
     return write(name + '.glon', '[\n%s: ""\n' % name + ''.join("set '%s s/+ %s \"%s\"\n" % (name, name, packed[i:i + 480].replace('\n', ' ')) for i in range(0, len(packed), 480)) + 'none\n]\n')
 
 
+def smaller(name, cells): return write(name, read(M).replace(' '.join(['EXIT'] * 120), ' '.join(['EXIT'] * (cells // 17))).replace('arena-size: 2040', 'arena-size: %d' % cells))
+def small_tasks():
+    """the task module without the words that this does not use: with all of them there is no room for the loader's own code"""
+    t = read(R + '/modules/task.glon')
+    for w in 'task-wait', 'self', 'task-wake', 'task-cancel', 'task-state', 'tasks/pending?', 'task-resp-set', 'task-resp-get', 'task-resp-get-for': t, n = re.subn(r'^%s: raw .*?^\]\n' % re.escape(w), '', t, flags=re.M | re.S); assert n == 1, w
+    return write('task-small.glon', t)
+
+
 def staged():
     """an ordinary module's statements, to be done inside a function"""
     show = lambda x: '[ %s ]' % ' '.join(map(show, x)) if isinstance(x, list) else getattr(x, 'text', x)
@@ -52,7 +61,7 @@ def versions(glon):
 def live(build, rounds):
     glon = build + '/run/glon'; source, other = versions(glon)
     # beside the file module there is less room for code
-    small = write('modules-small.glon', read(M).replace(' '.join(['EXIT'] * 120), ' '.join(['EXIT'] * 85)).replace('arena-size: 2040', 'arena-size: 1445'))
+    small = smaller('modules-small.glon', 1445)
     nasch = 'nasch.glon'; n = write('rounds.glon', '[ rounds: %d none ]' % rounds); program = H + '/replace/live.glon'
     i = other.index('nasch-rule123: func'); rule = other[i:other.index('\n]\n', i) + 2].replace('nasch-rule123: func', 'rule-b: func', 1)
     ref = write('evaluated.glon', '''[ rule-a: :nasch-rule123 %s nasch-init-seed 1 nasch-init %s
@@ -68,11 +77,12 @@ def main():
     build, work = map(os.path.abspath, sys.argv[1:3]); reloads, rounds = (int(x) for x in (sys.argv[3:5] + ['100', '20'][len(sys.argv[3:5]):])); glon = build + '/run/glon'; others = [os.path.abspath(p) for p in sys.argv[5:]]
     os.makedirs(work, exist_ok=True); os.chdir(work); src = read(H + '/test.py'); ns = {'__file__': H + '/test.py', '__name__': 'test'}; exec(compile(src.replace('\nmain()\n', '\n'), 'test.py', 'exec'), ns)
     one = ns['V1']; module(glon, 'one', one); module(glon, 'two', one.replace('[ * scale * w h ]', '[ + scale * w h ]').replace('[ + n deep - n 1 i ]', '[ * 2 + n deep - n 1 i ]'))
-    python(H + '/pack.py', glon, '.', 'one.glon', 'one.masm', 'one.module', 'two.glon', 'two.masm', 'two.module'); packed = read('one.packed'); cut = packed[:packed.rindex(' ', 0, 3000) + 1]
+    os.environ['SLOTS'] = '5'; python(H + '/pack.py', glon, '.', 'one.glon', 'one.masm', 'one.module', 'two.glon', 'two.masm', 'two.module'); packed = read('one.packed'); cut = packed[:packed.rindex(' ', 0, 3000) + 1]
     write('lhp.glon', '[ lhp: func [] [ g2m/number-at 25035 ] none ]'); base = [S, L, M, 'words.glon', U, 'one.glon', text('v1', packed), text('v2', read('two.packed')), text('v3', cut), 'lhp.glon']
+    tasks = [small_tasks(), S, L, smaller('modules-tasks.glon', 646)] + base[3:]
     ordinary = [S, L, M, write('gc.glon', '[ gc: masm 0 [ CALL collect ARITY 0 EXIT ] none ]'), 'one.glon', 'one.module', staged()]; n = reloads // 2; turns = write('turns.glon', TURNS % n); jobs = []
     for g in [glon] + others:
-        for name, want, files in ('hard', WANT['hard'], base + [H + '/replace/hard.glon']), ('once', WANT['once'], ordinary + [H + '/replace/once.glon']), ('between', WANT['between'], base + [H + '/replace/between.glon']), ('steps', WANT['steps'], base + [H + '/replace/steps.glon']), ('gone', WANT['gone'], ordinary + [H + '/replace/gone.glon']), ('reloads', '%d 0 0' % (2 * n + 1), base + [turns]):
+        for name, want, files in ('hard', WANT['hard'], base + [H + '/replace/hard.glon']), ('once', WANT['once'], ordinary + [H + '/replace/once.glon']), ('between', WANT['between'], base + [H + '/replace/between.glon']), ('steps', WANT['steps'], base + [H + '/replace/steps.glon']), ('tasks', WANT['tasks'], tasks + [H + '/replace/tasks.glon']), ('gone', WANT['gone'], ordinary + [H + '/replace/gone.glon']), ('reloads', '%d 0 0' % (2 * n + 1), base + [turns]):
             jobs.append((name + ', ' + os.path.basename(g), lambda g=g, want=want, files=files: (lambda got: (got == want, got))(' '.join(run(g, *files)))))
     bad = 0; jobs += [('live', lambda: live(build, rounds))] if rounds else []
     with ThreadPoolExecutor(3) as pool:

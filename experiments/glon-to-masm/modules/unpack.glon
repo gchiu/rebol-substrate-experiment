@@ -265,7 +265,7 @@ g2m/swap: masm 1 [
     DROP ARITY 0 EXIT
 ]
 g2m/chain: none
-g2m/across: 0                                            ;; 1: the names have their new values
+;; g2m/across: 1 when the names have their new values
 g2m/cross: func [] [
     g2m-m: g2m/modules
     g2m/swap g2m/chain
