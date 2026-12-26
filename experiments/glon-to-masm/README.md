@@ -3,7 +3,7 @@
 A compiler, written in Glon, from Glon functions to masm. The compiled functions replace their originals in a running Glon and must do
 what the evaluator does: the same values, the same printing, the same SIN!s, the same stops. It is an experiment: S1, the runtime, the AOT
 back end and the libraries are as they were, and there is no new primitive and no C in it. The one exception is the evaluator's `return`, repaired on this branch
-(`research/evaluator-return`). The plan is in `research/glon-to-masm`.
+(`research/evaluator-return`). The plan is in `research/glon-to-masm`, and an overview of the whole in `research/glon-to-masm/ARCHITECTURE.md`.
 
     ./build.sh OUT                                                    # on frozen S1; FAST=1 for ../s1-fast
     GLON=OUT/glon ./glon-to-masm programs/gcd.glon gcd.masm.glon      # exits 1, and says why, if a function cannot be compiled

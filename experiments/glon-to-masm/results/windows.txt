@@ -1,3 +1,18 @@
+The published version, 26 December 2026, the same laptop, mains power.  Commit 84bdb306 of branch experiment/glon-to-masm-replacement, with windows.py repaired and steps.py from 589089d6.
+All seven parts exit 0 with ALL THE SAME.
+
+modules   test.py    fast 36037 values, frozen 3618, native 18078: 0 differ
+          packed.py  fast 33121, frozen 3306, native 13257: 0 differ
+          replace.py 30 cases and the running traffic simulation: all right
+compiler  48 results, 0 not the same
+fuzz      481 as on Linux, 19 too slow to compare
+frozen    134, 7 too slow
+glon      110, 1 too slow
+tasks     299, 1 too slow
+speed     200 steps, evaluated and compiled: frozen 1145.9 ms, 25.51 ms (45 times); fast 661.2 ms, 13.51 ms (49); native 54.6 ms, 1.56 ms (35); the same answer (625049)
+steps     modules/steps.py, run twice, the second in brackets.  The longest of 54 steps: fast 12.3 ms (11.9), frozen 26.0 ms (25.7), the garbage collection.
+          Is a slot free: 5.1, 8.0.  One statement: 8.2, 16.7.  The change: 0.5, 0.9.  All together 78 and 156 ms
+
 The repaired version, 26 December 2026, the same laptop, mains power.  Commit b7d7142d of branch experiment/glon-to-masm-replacement: both repairs of the evaluator, modules replaced in steps,
 all or nothing.  No result differs from Linux.
 
