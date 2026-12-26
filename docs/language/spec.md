@@ -360,9 +360,11 @@ executable form; it remains valid after its creator returns.
 - `+ 1 * 2 3` groups as `+ 1 (* 2 3)` and yields 7.
 - `double double 5` groups as `double (double 5)`.
 - Arguments are evaluated **eagerly, left-to-right**, before the call body.
-- A call with too few following expressions is unchecked; it may read past the
-  block or consume unrelated forms. A call with extra arguments leaves them
-  for the surrounding expression stream. **UNRESOLVED**; do not rely on it.
+- A call never takes an argument from outside its own block. When the block
+  ends first, it raises `SIN! [call missing-argument none]`, before the call
+  body runs. This also holds for `x:`, `return` and the evaluator's own words.
+  A call with extra arguments leaves them for the surrounding expression
+  stream. (Experimental: `research/evaluator-missing-arguments`.)
 
 ### 3.2 Program and result sets
 
@@ -1171,7 +1173,7 @@ forced a reader into the interpreter source:
 | P0 | Result-set collapse to first value in argument/reduce position | incorrect arithmetic and data construction |
 | P0 | `values` exactly-one-result rule | silent `** halted` on nested/multi-result forms |
 | P0 | String literal → `mk-string` library dependency | string programs fail on a bare runtime |
-| P0 | Unchecked non-block `do`/`either`, missing args | memory-unsafe or nonsensical results |
+| P0 | Unchecked non-block `do`/`either` | memory-unsafe or nonsensical results |
 | P1 | Non-integer arithmetic/print and division-by-zero contract | portability, native vs WASM divergence |
 | P1 | Host comment stripping, including inside strings | source corruption and parse errors |
 | P1 | Token truncation at 63 bytes and symbol capacity | surprising collisions |
