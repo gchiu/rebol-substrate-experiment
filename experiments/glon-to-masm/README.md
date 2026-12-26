@@ -1,5 +1,17 @@
 # Glon to masm, stages 1 and 2
 
+> # ⚠ Warning: this branch can corrupt memory
+>
+> **When:** a compiled function is given a new meaning, garbage is then collected, and another function of the same compiled file is called.
+>
+> **What happens:** the support code gives all functions of the file their own bodies back, also the old one that the collector has already freed. It writes over whatever is
+> in that place by then: your blocks, functions or strings. There is no message. Wrong values or a stop may follow much later, somewhere else.
+>
+> **Repaired** on the branch `experiment/glon-to-masm-integration` (commit 134bccb8), and **not** on this one. Use that branch.
+>
+> **If you must stay here:** do not redefine a compiled function in a running program, or first keep the old one under another name, `keep-area: :area`, before
+> `area: func ...`. The collector then leaves it alone. `known-bugs/collected.sh OUT/run/glon` shows the damage, and that keeping it avoids it.
+
 A compiler, written in Glon, from Glon functions to masm. The compiled functions replace their originals in a running Glon and must do
 what the evaluator does: the same values, the same printing, the same SIN!s, the same stops. It is an experiment: S1, the runtime, the AOT
 back end and the libraries are as they were, and there is no new primitive and no C in it. The plan is in `research/glon-to-masm`.
