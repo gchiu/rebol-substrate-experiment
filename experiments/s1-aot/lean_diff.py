@@ -116,4 +116,5 @@ for s in SETS:
     rest = collections.Counter(m[1][k].split()[2].replace('fault:', '') for k in img if k not in set(use))
     print('%-9s %9d | %8d %8d | %8d %8d | %s' % (s, len(img), n[0], d[0], n[1], d[1], ', '.join('%s %d' % x for x in sorted(rest.items()))))
     bad += sum(d)
+    if not n[0] or not n[1]: bad += 1; print('NOTHING COMPARED: ' + s)
 print('lean_diff:', 'FAIL' if bad else 'PASS'); sys.exit(bad != 0)

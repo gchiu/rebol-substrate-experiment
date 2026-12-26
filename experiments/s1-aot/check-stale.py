@@ -68,5 +68,7 @@ subprocess.run(['cc', '-std=gnu17', '-fwrapv', '-O1', '-w', '-I.', *S, '-DS1_FRO
 o, e = run('one.glon'); say('a program made with the old translation: STALE, right answer', o == '8\n' and "STALE: Glon's evaluator" in e, o, e)
 r, t = aot(A, 'build'); say('built: made again, current', r == 0 and 'made again' in t, t)
 edit('experiments/s1-aot/translate.py', 'import hashlib, sys', 'import hashlib, sys  # edited')
-r, t = aot(A, 'check'); say('the translator edited: check says STALE', r == 1 and 'STALE' in t, t)
+r, t = aot(A, 'check'); say('a comment in the translator edited, the same text comes out: current', r == 0 and 'current:' in t, t)
+edit('experiments/s1-aot/translate.py', "w('#endif')", "w('/* edited */'); w('#endif')")
+r, t = aot(A, 'check'); say('the translator edited, another text comes out: check says STALE', r == 1 and 'STALE' in t, t)
 shutil.rmtree(T); sys.exit(bad != 0)

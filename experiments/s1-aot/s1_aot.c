@@ -28,7 +28,7 @@
  *   block[n]   where it starts, its length, where its cells are in was[], and in which
  *              images it was found, as bits
  *   image[]    IMAGES of them: the evaluator, which ends at EVALUATOR_END, then the applications
- *   S1_AOT_ID  a hash of all that the file was made from */
+ *   S1_AOT_ID  a hash of the file's own text, without this hash */
 struct s1_block { int at, cells, was; unsigned images; };
 #define S1_AOT_TABLES
 #include S1_AOT_BLOCKS

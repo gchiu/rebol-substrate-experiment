@@ -129,7 +129,7 @@ def main():
     if len(sys.argv) < 4: sys.exit(__doc__)
     glon, work, n = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2]), int(sys.argv[3]); seed = int(sys.argv[4]) if len(sys.argv) > 4 else 1; bad = 0
     with ThreadPoolExecutor(os.cpu_count()) as pool:
-        for name, same, x, y in pool.map(lambda i: case(glon, work, i), range(len(CASES))): bad += not same; print('%s: %s' % (name, 'the same %s' % x[1:] if same else 'DIFFERENT\n  evaluated %s\n  compiled  %s' % (x, y)))
+        for name, same, x, y in pool.map(lambda i: case(glon, work, i), range(len(CASES))): same = same and len(x) > 1; bad += not same; print('%s: %s' % (name, 'the same %s' % x[1:] if same else 'DIFFERENT\n  evaluated %s\n  compiled  %s' % (x, y)))
         x, y = tasks(glon, work); want = r'\[ 2 (\d+) 0 (?!\1 )\d+ 0 1 \]'         # two were leaving; the old one kept its room; the new one got other room; later it was given back
         a, b = x.stdout.split('\n')[-2], y.stdout.split('\n')[-3:-1]; same = x.returncode == y.returncode == 0 and b[0] == a and bool(re.fullmatch(want, b[1])); bad += not same
         print('replaced while two tasks wait in the middle of leaving it: %s' % ('the same %s' % a if same else 'DIFFERENT %s %s %s' % (a, b, y.stderr[-300:])))
@@ -137,7 +137,9 @@ def main():
         for s, same, u, c, why in pool.map(sequence, [(glon, work, seed + i) for i in range(n)]):
             lines += u; ran += c; stray += why == 'stray'
             if not same: bad += 1; print(s, 'DIFFERENT', why)
-    print('%d times ten programs in one Glon: %d values compared, compiled code was entered after %d of %d loadings; %d differ; in %d the evaluator read stray memory' % (n, lines, ran, 10 * n, bad, stray)); sys.exit(bad > 0)
+    print('%d times ten programs in one Glon: %d values compared, compiled code was entered after %d of %d loadings; %d differ; in %d the evaluator read stray memory' % (n, lines, ran, 10 * n, bad, stray))
+    if n and not (lines and ran): sys.exit('nothing was compared: no value, or no compiled code was entered')        # two programs that both do nothing are the same too
+    sys.exit(bad > 0)
 
 
 if __name__ == '__main__': main()

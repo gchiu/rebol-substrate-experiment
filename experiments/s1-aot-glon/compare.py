@@ -1,17 +1,20 @@
 #!/usr/bin/env python3
-"""compare.py GLON WORK [PART ...] -- the translator in Glon against translate.py: the same bytes, the same line said,
-once translate.py's file has the name its content gives (reference.py).
+"""compare.py GLON WORK [PART ...] -- the translator in Glon against translate.py: the same bytes and the same line said,
+and by itself each file must be whole (reference.py).
 GLON is a program for translate-glon to use.  PARTS (all if none is given):
   recipes     every recipe of ../s1-aot and the translator itself
   profiles    Glon's evaluator for every profile
   programs    the test harness's random programs, 40 batches of 16
   strange     600 images of random cells, many of them no code at all, with constants of every size, 1 to 4 to a file
   refused     what translate.py refuses, and that nothing is written then
+Only in the part "refused" may a file be missing: everywhere else both must make one, whole, with the name its content gives, and each part
+must have as many things in it as it says beforehand.
 KEEP=DIR in the environment keeps every input there, with the SHA-256 of what must come out, for replay.py.
 SEED in the environment gives other random ones, and FEW a tenth as many."""
 import concurrent.futures as cf, hashlib, json, os, random, shutil, subprocess, sys
 H = os.path.dirname(os.path.abspath(__file__)); A = H + '/../s1-aot'; R = os.path.abspath(H + '/../..')
 sys.path.insert(0, A); import aot
+from reference import fault
 glon, W, parts = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2]), sys.argv[3:]
 seed = int(os.environ.get('SEED', '1')); few = 10 if os.environ.get('FEW') else 1; os.makedirs(W, exist_ok=True)
 
@@ -25,8 +28,8 @@ def keep(name, args, text, said):
     with open('%s/%s.json' % (d, name), 'w') as o: json.dump([put, hashlib.sha256(text).hexdigest() if text else None, said], o)
 
 
-def both(name, args):
-    """The two results for one command line: '' if they are the same"""
+def both(name, args, may_refuse=False, may_be_empty=False):
+    """The two results for one command line: '' if they are the same, and right by themselves"""
     p, g = '%s/%s.py.h' % (W, name), '%s/%s.glon.h' % (W, name)
     for f in p, g:
         if os.path.exists(f): os.remove(f)
@@ -34,9 +37,12 @@ def both(name, args):
     b = subprocess.run([H + '/translate-glon', g, *args], capture_output=True, text=True, env=dict(os.environ, GLON=glon))
     pt, gt = (open(f, 'rb').read() if os.path.exists(f) else None for f in (p, g))
     if os.environ.get('KEEP'): keep(name, args, pt, a.stdout)
+    if a.returncode and not may_refuse: return 'translate.py makes no file: ' + (a.stdout + a.stderr)[-300:]
     if a.returncode:
+        if 'Traceback' in b.stderr or not b.stderr.strip() + b.stdout.strip(): return 'the Glon one gives no reason'
         return '' if b.returncode and gt is None and pt is None else 'translate.py refuses it, the other does not'
     if b.returncode: return 'the Glon one stopped: ' + b.stderr[-300:]
+    if pt == gt and fault(pt, may_be_empty): return '%s: %s' % (p, fault(pt, may_be_empty))
     if pt != gt: return 'files differ: %s %s' % (p, g)
     if a.stdout != b.stdout: return 'they say different things: %r %r' % (a.stdout, b.stdout)
     os.remove(p); os.remove(g)
@@ -100,7 +106,7 @@ def strange():
         args = ['--evaluator', image('s%d-0' % i, first)]
         for k in range(r.randint(0, 3)):
             args.append('n-%d_%d=%s' % (i, k, image('s%d-%d' % (i, k + 1), first + cells(r, r.randint(0, 80), how))))
-        e = both('s%d' % i, args)
+        e = both('s%d' % i, args, may_be_empty=True)
         if not e:
             for k in range(len(args) - 1): os.remove('%s/s%d-%d.txt' % (W, i, k))
         return e
@@ -123,15 +129,21 @@ def refused():
              'a name with a dot': ['--evaluator', ok, 'a.b=' + more], 'no name': ['--evaluator', ok, '=' + more], 'no =': ['--evaluator', ok, more],
              'a name of dashes only': ['--evaluator', ok, '--=' + more], '32 images': ['--evaluator', ok, *('a%d=%s' % (i, more) for i in range(31))],
              '33 images': ['--evaluator', ok, *('a%d=%s' % (i, more) for i in range(32))], 'a file that is not there': ['--evaluator', W + '/none.txt']}
-    return [(k, lambda k=k, i=i: both('r%d' % i, cases[k])) for i, k in enumerate(cases)]
+    return [(k, lambda k=k, i=i: both('r%d' % i, cases[k], i > 0)) for i, k in enumerate(cases)]
 
 
+WANT = {'recipes': len([f for f in os.listdir(A + '/recipes') if f.endswith('.aot')]) + 1, 'profiles': len([f for f in os.listdir(R + '/profiles') if f.endswith('.profile')]) + 1, 'programs': 40 // few,
+        'strange': 60 // few, 'refused': 14}
 bad = 0
+if os.environ.get('KEEP'): os.makedirs(os.environ['KEEP'], exist_ok=True)
 for part in parts or ['recipes', 'profiles', 'programs', 'strange', 'refused']:
     todo = globals()[part]()
     with cf.ThreadPoolExecutor(int(os.environ.get('JOBS', os.cpu_count()))) as ex:
         said = [(n, f.result()) for n, f in [(n, ex.submit(f)) for n, f in todo]]
     for n, e in said:
         if e: bad += 1; print('%s, %s: %s' % (part, n, e))
+    if len(said) != WANT[part] or len(said) < 2: bad += 1; print('%s: %d things to compare, not %d' % (part, len(said), WANT[part]))
     print('%-9s %d compared, %d different' % (part, len(said), sum(1 for _, e in said if e)), flush=True)
+if os.environ.get('KEEP'):                              # how many there must be, for replay.py
+    names = sorted(f for f in os.listdir(os.environ['KEEP']) if f.endswith('.json')); open(os.environ['KEEP'] + '/all.txt', 'w').write('\n'.join(names) + '\n')
 sys.exit(bad != 0)

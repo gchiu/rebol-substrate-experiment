@@ -103,4 +103,5 @@ with cf.ThreadPoolExecutor(os.cpu_count()) as ex:
 for l in bad[:8]: print('DIFFERENT ' + l)
 print('%d runs, %d turns (at enter %d, jump %d, GO %d, in the interpreter %d); the live blocks changed inside a run %d times; %d DIFFERENT'
       % (runs, sum(turns[k] for k in 'EJGN'), turns['E'], turns['J'], turns['G'], turns['N'], changes, len(bad)))
+if not runs or not turns['E']: sys.exit('nothing was compared: no run entered a block')
 sys.exit(bool(bad))

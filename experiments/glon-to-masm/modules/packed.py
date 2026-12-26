@@ -63,7 +63,9 @@ def main():
         for s, same, u, c, why in pool.map(sequence, [(glon, work, seed + i) for i in range(n)]):
             lines += u; ran += c; stray += why == 'stray'
             if not same: bad += 1; print(s, 'DIFFERENT', why)
-    print('%d times %d versions in one Glon: %d values compared, compiled code was entered after %d of %d loadings; %d differ; in %d the evaluator read stray memory' % (n, EACH, lines, ran, EACH * n, bad, stray)); sys.exit(bad > 0)
+    print('%d times %d versions in one Glon: %d values compared, compiled code was entered after %d of %d loadings; %d differ; in %d the evaluator read stray memory' % (n, EACH, lines, ran, EACH * n, bad, stray))
+    if not (lines and ran): sys.exit('nothing was compared: no value, or no compiled code was entered')        # two programs that both do nothing are the same too
+    sys.exit(bad > 0)
 
 
 main()

@@ -3,7 +3,7 @@
 notice?  WORK is the directory compare.py made (recipes).  With LEAN, a directory of ../s1-aot/lean-setup.sh, also what
 prove-blocks.sh says of the file each one makes of the recipe glon.aot.  Lean knows nothing of the hash, and a
 leader too few costs speed only, so it may accept some; compare.py must notice all."""
-import concurrent.futures as cf, os, shutil, subprocess, sys, tempfile
+import concurrent.futures as cf, os, re, shutil, subprocess, sys, tempfile
 H = os.path.dirname(os.path.abspath(__file__)); A = os.path.abspath(H + '/../s1-aot'); R = os.path.abspath(H + '/../..')
 glon, work = (os.path.abspath(a) for a in sys.argv[1:3]); lean = os.path.abspath(sys.argv[3]) if len(sys.argv) > 3 else None
 MISTAKES = [
@@ -37,7 +37,7 @@ def one(m):
         if s.count(old) != 1: sys.exit('no longer in %s once: %s' % (file, old))
         open(E + '/' + file, 'w').write(s.replace(old, new))
         p = subprocess.run([E + '/compare.py', glon, d + '/w', 'refused', 'strange', 'programs'], capture_output=True, text=True, env=dict(os.environ, FEW='1', JOBS='1'))
-        noticed = 'different' in p.stdout and p.returncode == 1
+        noticed = bool(re.search(r', [1-9]\d* different', p.stdout)) and p.returncode == 1
         said = ''
         if lean:
             g, w = d + '/m.h', work + '/glon/'

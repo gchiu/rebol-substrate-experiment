@@ -44,5 +44,7 @@ with cf.ThreadPoolExecutor(os.cpu_count()) as ex:
             shown += 1
             if shown <= 8: print('batch %d (%s/%d): %s' % (i, T, i, l))
 print('%d runs compared (%d more do not end); %d programs died of a signal, %d of them outside M with only IP one apart; %d blocks of native code ran; %d DIFFERENT' % tuple(tot))
+all_ = 3 * batch * -(-count // batch)
+if tot[0] + tot[1] != all_ or not tot[0] or not tot[4]: sys.exit('of %d runs %d are missing, or no native code ran: %s is kept' % (all_, all_ - tot[0] - tot[1], T))
 if not tot[5]: shutil.rmtree(T)
 sys.exit(tot[5] != 0)

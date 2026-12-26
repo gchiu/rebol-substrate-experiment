@@ -31,22 +31,21 @@ keeps no text. It also recognises a block that an earlier image already gave bef
 
 ### The name of a translation
 
-Line 3 of a translation names it: `#define S1_AOT_ID "..."`. `translate.py` hashes the images and its own text. The first
-version here had to read `translate.py` for that. Now a translation is named by its content: the first 16 digits of the SHA-256
-of the file with those 16 digits left out. So
+Line 3 of a translation names it: `#define S1_AOT_ID "..."`. There is one rule, for this translator and for `translate.py`: the first
+16 digits of the SHA-256 of the file, as its bytes are written, with those 16 digits left out. So
 
-- the Glon translator reads nothing but the images,
+- neither translator reads anything but the images,
 - the name can be checked from the file alone: `sed '3s/"[0-9a-f]*"/""/' FILE.h | sha256sum`,
 - the same C has the same name, whoever made it, and any change of a digit changes the name,
 - Lean's check is unchanged. It asks for 16 hex digits there and never said more of them.
 
-It costs a second pass over the text, 0.2 to 0.3 s in native code.
+The name says that a file is intact. It does not say that the file fits its sources: for that it has to be made again, which
+`aot.sh check` and `aot.py check` do. It costs a second pass over the text, 0.2 to 0.3 s in native code.
 
-`reference.py` runs `translate.py`, unmodified, and gives its file the name of its content. Everything else in the file is
-`translate.py`'s own, so Python stays an independent reference. `reference.py --check` checks names.
+Until December 2026 `translate.py` hashed the images and its own text instead. Files it made then have to be made again.
 
-**`aot.py check` still has the old rule** and calls a file with the new name stale. Taking the new rule into the toolchain would
-be a small change of `translate.py` and new names for the files made with it. That has not been done.
+`reference.py` runs `translate.py` and looks at the file by itself: whole, the right name, as many blocks as it says. `reference.py --check`
+does that for any translation.
 
 ## Results
 

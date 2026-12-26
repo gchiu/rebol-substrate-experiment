@@ -7,15 +7,15 @@ check.py current --recipe RECIPE OUT [--suffix .exe]    is OUT, made by aot.py o
 FILE is a translation (blocks.h) or a file made by glon-to-masm.  Two questions, never mixed:
   INTACT   the hash that the file carries fits its text.  It says nothing about the sources.
   CURRENT  making the file again gives the same text.  The hash is left out of that comparison.
-A file can be either without the other.  A translation named by translate.py carries a hash of translate.py and the images, not of
-its own text, so alone it is neither intact nor damaged: UNCONFIRMED.  Making it again settles it.
+A file can be either without the other.  A translation made before December 2026 by translate.py carries another hash, of translate.py
+and the images: it is NOT INTACT here, and has to be made again.
 
-Exits 0 if every answer is yes, 1 if one is no, 3 if none is no but one is unconfirmed, 2 if it could not ask."""
+Exits 0 if every answer is yes, 1 if one is no, 2 if it could not ask."""
 import hashlib, importlib.util, os, re, subprocess, sys, tempfile
 H = os.path.dirname(os.path.abspath(__file__)); A = H + '/../s1-aot'
 NAME = re.compile(rb'(?m)^(#define S1_AOT_ID ")([0-9a-f]{16})(")$'); CONTENT = re.compile(rb'(?m)^;; content ([0-9a-f]{64})\n')
 SOURCE = re.compile(rb'(?m)^;; source ([0-9a-f]{64})$')
-YES, NO, UNCONFIRMED = 0, 1, 3
+YES, NO = 0, 1
 
 
 class Cannot(Exception): pass
@@ -31,8 +31,7 @@ class File:
 
     def intact(self):
         if self.has == self.should: return YES, 'INTACT       %s: %s is the hash of its text' % (self.name, self.has[:16])
-        if self.overlay: return NO, 'NOT INTACT   %s: it carries %s, its text gives %s' % (self.name, self.has[:16], self.should[:16])
-        return UNCONFIRMED, 'UNCONFIRMED  %s: %s is not the hash of its text: it was changed, or named by translate.py' % (self.name, self.has)
+        return NO, 'NOT INTACT   %s: it carries %s, its text gives %s' % (self.name, self.has[:16], self.should[:16])
 
 
 def load(name):
@@ -49,9 +48,6 @@ def compare(old, new):
     """The answers about `old`; `new` is what the sources give now, made by a translator in Python"""
     if old.overlay != new.overlay: raise Cannot(old.name + ' is of the other kind')
     how, said = old.intact(); same = old.body == new.body
-    if how == UNCONFIRMED and same:
-        if old.has == new.has: how, said = YES, 'INTACT       %s: the same as made now; %s is the name translate.py gives' % (old.name, old.has)
-        else: said = 'UNCONFIRMED  %s: its text is as made now, but %s is neither its hash nor the name translate.py gives now' % (old.name, old.has)
     print(said)
     if same: print('CURRENT      %s: made again, its text is the same' % old.name); return [how, YES]
     why = 'made again, its text is different'
@@ -89,7 +85,7 @@ def main():
             else: python(A + '/translate.py', work + '/now', '--evaluator', *a[2:])
             answers = compare(old, File(open(work + '/now', 'rb').read(), 'now'))
     else: print(__doc__, file=sys.stderr); return 2
-    return NO if NO in answers else max(answers)
+    return max(answers)
 
 
 if __name__ == '__main__':

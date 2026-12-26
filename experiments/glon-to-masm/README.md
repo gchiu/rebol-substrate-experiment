@@ -94,6 +94,7 @@ what is on the stack, leave. `link.glon` refuses to load into a runtime that is 
 | `tasks.py`, fast interpreter | 400 random programs in tasks | no difference |
 | `modules/test.py`, three back ends | 2,300 random programs loaded, one over the other | no difference |
 | `compare.py` | `compile.glon` and `reference.py`, the same compiler in Python: the same file, or the same refusals; 400 random programs and `programs/`, `refused/` | no difference |
+| `check-compare.py` | 22 faults planted in the compilers' results: missing, empty, cut, a function too few, by one of them and by both | all noticed by `compare.py` |
 | `check-mistakes.py` | 79 mistakes put into the compiler, the support code or the module loader | all noticed: `results/mistakes.txt` |
 | `lean/prove.sh` | below | 67 theorems, 175 pieces of code; `modules.glon` and the search for references against their models |
 | `modules/replace.py`, three back ends | the same module replaced again and again, also while a program runs; in steps, given up or failing at each step; with tasks waiting in it | no difference |
@@ -109,8 +110,12 @@ On frozen S1: 4,169 compiled, 294 evaluated both times, 25 out of stack. In task
 The last fault was found because two mistakes put in on purpose were *not* noticed: the random programs had hardly any recursive call in the arguments of another that then left compiled code,
 and that case was wrong. With the programs made for it, 16 of 60 differed; now none of 550.
 
-`compare.py` excludes 8 sources of more than 40,000 characters and one nested too deeply (`integrity/stack-ok.glon`): the Glon
-compiler stops with an error and writes nothing. Python takes them.
+The Glon compiler has less room than Python: with 8 sources of more than 40,000 characters and one nested too deeply (`integrity/stack-ok.glon`) it
+stops with an error and writes nothing. Nothing is compared then, so `compare.py` fails, unless told how many such sources there are (`--stops 9`).
+
+Until December 2026 `compare.py` could end well when nothing had been compared: it counted a compiler that stopped on every source as "too deep", and two empty
+files as the same. Now each result must be right by itself, and all sources must have been compared. `check-compare.py` plants 22 such faults, in one compiler and
+in both.
 
 Not tested: compiled code together with the network, file and window modules. The native back end ran the six programs only.
 

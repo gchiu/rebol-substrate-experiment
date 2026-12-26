@@ -55,6 +55,7 @@ def main():
             if 'slow' in (a, b): slow += 1
             elif a == b: same += 1
             else: bad += 1; print('not as on the first machine: ' + os.path.basename(f))
+        if not same: bad += 1; print('nothing was compared: no program was as on the first machine')
         print('as on the first machine: %d programs; too slow to compare: %d' % (same, slow), flush=True)
     if 'modules' in parts: bad += modules(bin_, kept, work, False)
     masm = work + '/nasch.masm.glon'; compiled(python, NASCH, masm, ''); w = lambda n, t: (open(work + '/' + n, 'w').write(t), work + '/' + n)[1]

@@ -12,8 +12,9 @@ M[0] or M[1], HALT, or a HOST id above 11.  Within it IP is known, SP moves once
 value both written and used again need not be read again.  Every cell S1 writes is written.
 A block says nothing about when it may run: s1_aot.c compares its cells with M.
 
-The same images give the same file, byte for byte: nothing else goes into it but this
-program's own text, by its hash."""
+The same images give the same file, byte for byte.  Line 3 names it by its content: the first 16
+digits of the SHA-256 of the file as it is written, without those 16 digits.  The translator in
+Glon (../s1-aot-glon) has the same rule, and there is no other."""
 import hashlib, sys
 
 BASE = 256
@@ -183,32 +184,31 @@ def main():
                 blocks.append(b); known[key] = b; b.n = len(blocks); b.images = 0; at.setdefault(a, []).append(b)
             if base: known[key].images |= 1 << number
     if len(blocks) > 65535: sys.exit('too many blocks')
-    h = hashlib.sha256(open(__file__, 'rb').read().replace(b'\r\n', b'\n'))
-    for name, code, end in images: h.update(('\0%s %d ' % (name, end) + ' '.join(str(code[i]) for i in range(BASE, end))).encode())
 
     def jump(a):
         there = at.get(a, [])
         return 'GO(%d, %d);' % (there[0].n, a) if len(there) == 1 else 'GO_ANY(%s);' % c(a)
     was = []
-    with open(out, 'w', newline='\n') as f:
-        w = lambda s: f.write(s + '\n')
-        w('/* made by translate.py; do not edit */')
-        w('#ifdef S1_AOT_TABLES')
-        w('#define S1_AOT_ID "%s"' % h.hexdigest()[:16])
-        w('enum { CODE_END = %d, EVALUATOR_END = %d, BLOCKS = %d, IMAGES = %d };' % (top, base, len(blocks), len(images) if base else 0))
-        if any(not -2 ** 31 <= x < 2 ** 31 for b in blocks for x in b.cells): w('_Static_assert(sizeof(cell) == 8, "these numbers need cells of 64 bits");')
-        w('static const struct { const char *name; int end; } image[] = { %s };' % ', '.join('{"%s", %d}' % (n, e) for n, _, e in images[:32]))
-        w('static const struct s1_block block[BLOCKS + 1] = { {0, 0, 0, 0},')
-        for b in blocks:
-            w('  {%d, %d, %d, %#x},' % (b.start, len(b.cells), len(was), b.images)); was += b.cells
-        w('};\nstatic const cell was[] = {')
-        for i in range(0, len(was), 16): w('  ' + ', '.join(c(x) for x in was[i:i + 16]) + ',')
-        w('};\n#else')
-        for b in blocks:
-            for i in b.jumps: b.text[i] = jump(b.text[i])
-            w('case %d: BEGIN(%d, %d, %d, %d) {\n  %s }' % (b.n, b.n, b.start, b.up, b.down, '\n  '.join(b.text)))
-        w('#endif')
-    print('%s: %d cells of code, %d blocks, %s' % (h.hexdigest()[:16], top - BASE, len(blocks),
+    lines = []; w = lines.append
+    w('/* made by translate.py; do not edit */')
+    w('#ifdef S1_AOT_TABLES')
+    w('#define S1_AOT_ID ""')
+    w('enum { CODE_END = %d, EVALUATOR_END = %d, BLOCKS = %d, IMAGES = %d };' % (top, base, len(blocks), len(images) if base else 0))
+    if any(not -2 ** 31 <= x < 2 ** 31 for b in blocks for x in b.cells): w('_Static_assert(sizeof(cell) == 8, "these numbers need cells of 64 bits");')
+    w('static const struct { const char *name; int end; } image[] = { %s };' % ', '.join('{"%s", %d}' % (n, e) for n, _, e in images[:32]))
+    w('static const struct s1_block block[BLOCKS + 1] = { {0, 0, 0, 0},')
+    for b in blocks:
+        w('  {%d, %d, %d, %#x},' % (b.start, len(b.cells), len(was), b.images)); was += b.cells
+    w('};\nstatic const cell was[] = {')
+    for i in range(0, len(was), 16): w('  ' + ', '.join(c(x) for x in was[i:i + 16]) + ',')
+    w('};\n#else')
+    for b in blocks:
+        for i in b.jumps: b.text[i] = jump(b.text[i])
+        w('case %d: BEGIN(%d, %d, %d, %d) {\n  %s }' % (b.n, b.n, b.start, b.up, b.down, '\n  '.join(b.text)))
+    w('#endif')
+    text = '\n'.join(lines) + '\n'; name = hashlib.sha256(text.encode()).hexdigest()[:16]
+    with open(out, 'w', newline='\n') as f: f.write(text.replace('S1_AOT_ID ""', 'S1_AOT_ID "%s"' % name, 1))
+    print('%s: %d cells of code, %d blocks, %s' % (name, top - BASE, len(blocks),
           'evaluator' + ''.join(', ' + n for n, _, _ in images[1:]) if base else '%d programs' % len(images)))
 
 

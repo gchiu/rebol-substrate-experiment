@@ -98,6 +98,7 @@ def main():
             for k in c: count[k] = count.get(k, 0) + c[k]
             if how == 'DIFFERENT' and shown < 5: shown += 1; print(s, why, flush=True)
     for name, c in ('rounds', count), ('programs', programs): print(name + ': ' + '; '.join('%s %d' % x for x in sorted(c.items(), key=lambda x: -x[1])))
+    if not count.get('same, compiled'): sys.exit('nothing was compared: no compiled function was called in a task')        # two programs that both do nothing are the same too
     sys.exit('DIFFERENT' in programs)
 
 
