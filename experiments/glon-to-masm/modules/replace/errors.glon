@@ -1,0 +1,34 @@
+;; errors.glon -- an error goes past calls that wait in compiled code that was left.  They never come back, and their room must not be lost; that of a call
+;; that does wait must not be given away.  See ../replace.py
+[
+g2m/slots 5 8192
+wrong: 0  refused: 0  late: 0
+right?: func [ yes ] [ either yes [ none ] [ set 'wrong + wrong 1 ] ]
+fine: reduce [ func [ a b ] [ - a b ] ]
+slow: reduce [ func [ a b ] [ loop/repeat 30 [ yield ] - a b ] ]
+broken: reduce [ func [ a b ] [ raise create-sin 'test 'planned a ] ]
+load: func [ text ] [ either sin? judge [ g2m/load text none ] [ set 'refused + refused 1 ] [ none ] ]
+fail: func [ ] [ set 'pick-from broken  right? sin? judge [ odd 0 none ]  set 'pick-from fine ]
+g2m/load v1
+;; many errors, each in a version that is then replaced
+loop/repeat 20 [ fail right? > g2m/leaving 0 load v2 right? = 0 g2m/leaving right? = 63 odd 0  fail fail load v1 right? = 12 odd 0 right? = 165 sum 5 ]
+print wrong print refused
+;; a call waits in one task while errors go past others in another task; then only that one is counted
+length: func [ list ] [ count: 0  loop/while [ = 0 = list none ] [ count: + count 1 list: block-at list 0 ]  count ]
+waits: func [ ] [ set 'pick-from slow  right? = 12 odd 0  set 'late + late 1 ]
+others: func [ ] [
+    yield fail fail right? = 3 g2m/leaving
+    load v2 right? = 1 g2m/leaving right? = 0 late right? = 63 odd 0
+    fail load v1 right? = 1 g2m/leaving right? = 0 late right? = 12 odd 0
+    right? > 2 refused  set 'refused 0
+]
+spawn [ waits ] spawn [ others ] run-tasks
+print wrong print late print g2m/leaving
+load v2 right? = 63 odd 0 right? = 70 sum 5 right? = 1 length g2m/modules
+;; and in the main program, with a task that fails while the main program's call waits
+in-tasks: func [ a b ] [ set 'pick-from fine  spawn [ again ] run-tasks  - a b ]
+again: func [ ] [ fail fail right? = 3 g2m/leaving  load v1 right? = 1 g2m/leaving right? = 12 odd 0 ]
+set 'pick-from reduce [ :in-tasks ] right? = 63 odd 0
+right? = 0 g2m/leaving load v2 right? = 63 odd 0 load v1 right? = 12 odd 0
+print wrong print refused
+none ]

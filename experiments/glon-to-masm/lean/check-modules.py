@@ -8,6 +8,7 @@ SIZE = int(re.search(r'^g2m/arena-size: (\d+)', open(UP + '/modules/modules.glon
 STUB = '[ g2m/packed-words: [ [ none func [ ] [ ] ] ] g2m/packed-words-for: 0 g2m/packed-funcs: 1 g2m/site-pool: [ [ func [ ] [ ] ] ] none ]'
 WORDS = '''[
 closings: 0
+waits: 0                                                 ;; the calls that really wait
 g2m/pick-only: :g2m/pick
 g2m/pick: func [ table f ] [ either = none :f [ set 'closings + closings 1 ] [ none ]  g2m/pick-only table :f ]
 do-load: func [ name cells ] [ g2m/module name cells  g2m/ready g2m/unit 1 [ ] [ ] [ ] [ ] ]
@@ -30,12 +31,13 @@ tell: func [ ] [ tell-mods either making [ g2m/aside ] [ none ] tell-mods g2m/mo
 tell-mods: func [ m ] [ loop/while [ = 0 = m none ] [ print - block-at m 2 g2m/arena print block-at m 3 m: block-at m 0 ] ]
 none
 ]'''
-DO = ["do-load 'm%d %d", "g2m/module 'm%d %d", "do-unload 'm%d ;;%d", 'g2m/sweep ;;%d %d', "do-fail 'm%d ;;%d", "set 'g2m/leaving + g2m/leaving 1 ;;%d %d", "either g2m/leaving [ g2m/one-has-left ] [ none ] ;;%d %d",
-      "do-make 'm%d %d", 'do-change ;;%d %d', 'do-undo ;;%d %d']
+DO = ["do-load 'm%d %d", "g2m/module 'm%d %d", "do-unload 'm%d ;;%d", 'g2m/sweep ;;%d %d', "do-fail 'm%d ;;%d", "set 'waits + waits 1 set 'g2m/leaving + g2m/leaving 1 ;;%d %d", "either waits [ set 'waits - waits 1 g2m/one-has-left ] [ none ] ;;%d %d",
+      "do-make 'm%d %d", 'do-change ;;%d %d', 'do-undo ;;%d %d',
+      "either waits [ set 'waits - waits 1 ] [ none ] ;;%d %d", "set 'g2m/leaving waits g2m/sweep ;;%d %d"]
 runs = []
 for _ in range(count):
     ops = []
-    for _ in range(r.randint(5, 25)): ops.append((r.choices(range(10), (6, 1, 4, 2, 2, 3, 4, 9, 6, 2))[0], r.randint(1, 5), r.choice([17, 100, 312, 500, 900, 1148, SIZE, SIZE + 1])))
+    for _ in range(r.randint(5, 25)): ops.append((r.choices(range(12), (6, 1, 4, 2, 2, 3, 3, 9, 6, 2, 1, 2))[0], r.randint(1, 5), r.choice([17, 100, 312, 500, 900, 1148, SIZE, SIZE + 1])))
     runs.append(ops)
 model = subprocess.run(['lean', '--run', H + '/RunModules.lean', str(SIZE)], input=''.join(' '.join('%d %d %d' % o for o in ops) + '\n' for ops in runs), capture_output=True, text=True); assert model.returncode == 0, model.stderr + model.stdout[-300:]
 model = [m.strip('\n').split('\n') for m in model.stdout.split('.\n')[:-1]]; assert len(model) == count; bad = steps = closings = 0

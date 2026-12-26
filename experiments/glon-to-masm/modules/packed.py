@@ -42,7 +42,7 @@ def sequence(a):
     if q.returncode: return seed, False, 0, 0, 'not packed: ' + q.stderr[-600:]
     evaluated = [words, start, k.file(CHECK)]; compiled = NEEDS[:2] + [k.file(open(NEEDS[2]).read().replace(' '.join(['EXIT'] * 120), ' '.join(['EXIT'] * ROWS)).replace('arena-size: 2040', 'arena-size: %d' % (17 * ROWS)))] + [k.file(test.POISON), pk + '/words.glon', H + '/unpack.glon', *evaluated, k.file('[ g2m/slots 9 12288 ]')]; most = 0
     for i, (s, m, fs) in enumerate(made):
-        t = open('%s/%s.packed' % (pk, os.path.basename(m[0])[:-7])).read().replace('\n', ' '); text = k.file('[\nnew: ""\n%s\nnone\n]' % '\n'.join('set \'new s/+ new "%s"' % t[j:j + 200] for j in range(0, len(t), 200)))
+        t = open('%s/%s.packed' % (pk, os.path.basename(m[0])[:-7])).read().replace('\n', ' '); text = k.file('[\nnew: ""\n%s\nnone\n]' % '\n'.join('set \'new s/+ new "%s"' % t[j:j + 480] for j in range(0, len(t), 480)))
         # the other globals are the program's; here they begin anew each time, before the module that needs them
         state = k.file(re.sub(r'^\S+: func \[.*\]$', '', open(s).read(), flags=re.M).rstrip()[:-1] + 'none\n]'); evaluated += [s, *fs]
         if i % 2: how = "[ was: asked  g2m/load-begin new  loop/while [ g2m/load-step ] [ either same was asked [ none ] [ print 'mixed ] ] none ]"
@@ -51,7 +51,7 @@ def sequence(a):
     x, y = test.run(glon, evaluated), test.run(glon, compiled); drop = r'(%s|%s|#\[(func|raw)\]|none)$' % (RAN, NOT); ran = y.stdout.split('\n').count(RAN)
     x.stdout, y.stdout = test.tidy(x), test.tidy(y); u, v = ([l for l in p.stdout.splitlines() if not re.match(drop, l)] for p in (x, y)); same = (x.returncode, u) == (y.returncode, v); why = ''
     if not same and any(test.tidy(test.run(glon, evaluated[:1] + [k.file(p)] + evaluated[1:])) != test.tidy(x) for p in test.PADS): return seed, True, 0, ran, 'stray'
-    if not same: i = next((i for i, (p, q) in enumerate(zip(u, v)) if p != q), min(len(u), len(v))); why = '%s: line %d\n  %s\n  %s\n  %s' % (k.d, i, u[i:i + 3], v[i:i + 3], y.stderr[-300:])
+    if not same: i = next((i for i, (p, q) in enumerate(zip(u, v)) if p != q), min(len(u), len(v))); why = '%s: line %d\n  %s\n  %s\n  %s' % (k.d, i, u[i:i + 3], v[i:i + 3], ' '.join(l for l in y.stderr.splitlines() if not l.startswith('s1-aot'))[-300:])
     if same: shutil.rmtree(k.d)
     return seed, same, len(u), ran, why
 

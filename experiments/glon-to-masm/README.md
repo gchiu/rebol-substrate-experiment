@@ -95,7 +95,7 @@ what is on the stack, leave. `link.glon` refuses to load into a runtime that is 
 | `modules/test.py`, three back ends | 2,300 random programs loaded, one over the other | no difference |
 | `compare.py` | `compile.glon` and `reference.py`, the same compiler in Python: the same file, or the same refusals; 400 random programs and `programs/`, `refused/` | no difference |
 | `check-mistakes.py` | 58 mistakes put into the compiler, the support code or the module loader | all noticed: `results/mistakes.txt` |
-| `lean/prove.sh` | below | 53 theorems, 175 pieces of code; `modules.glon` against its model, 1,000 random sequences |
+| `lean/prove.sh` | below | 62 theorems, 175 pieces of code; `modules.glon` against its model, 1,000 random sequences |
 | `modules/replace.py`, three back ends | the same module replaced again and again, also while a program runs | no difference |
 | `windows.py` | native Windows, against what Linux did; stage 3, not yet this branch | no difference; [results/windows.txt](results/windows.txt) |
 
@@ -116,7 +116,7 @@ Not tested: compiled code together with the network, file and window modules. Th
 
 ## What Lean 4 proves
 
-`lean/prove.sh` checks 53 theorems, on the pinned model of S1's arithmetic and Lean's three usual axioms:
+`lean/prove.sh` checks 62 theorems, on the pinned model of S1's arithmetic and Lean's three usual axioms:
 
 - `Templates.lean`: each operation gives what the rule says, or goes to the right error, for all arguments: `+ - * /` with 60-bit
   overflow and division by zero, comparison, `=` of any two values, the type check, and truth.
@@ -133,6 +133,8 @@ Not tested: compiled code together with the network, file and window modules. Th
 
 - `Modules.lean`: **modules**, as a model. After any sequence of loading, failing, taking out, leaving and coming back, no module's code lies over another's or outside the arena, code that is still gone back to is still
   there, and a unit is closed at most once and only while its functions are kept. And a slot that nothing in use points into can be written to: the program reaches the same cells, with the same contents.
+  **Replacement**: at every step of loading, the program finds under every name what it would have found without it (`unseen`, `goes_on`); after the last step all names have their new meanings, and
+  otherwise, whatever fails and wherever, all have their old ones (`all_or_nothing`); and all that is said above stays true with loading in steps, failing and giving up in the sequence (`always2`).
 
 `check-modules.py` compares that model with `modules.glon`: 15,169 steps, the same modules at the same places, as many open units and closings. With `g2m/close` as first published, 56 of 100 sequences differ.
 Not proved for modules: that the list of places looked at is complete, the masm of the search, `g2m/up`, and that the model of the collector is the collector.

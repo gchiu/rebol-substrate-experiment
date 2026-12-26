@@ -16,7 +16,7 @@ import os, re, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 H = os.path.dirname(os.path.abspath(__file__)); UP = os.path.dirname(H); R = os.path.abspath(UP + '/../..'); sys.path.insert(0, H); import pack
 S, L, M, U = UP + '/support.glon', UP + '/link.glon', H + '/modules.glon', H + '/unpack.glon'
-WANT = {'hard': '18 18 9 9 18 9 165 1 165 18 9 18 70 18 18 1 12 165 70 63 1 70', 'once': '12 1001 0 1002 70', 'between': '0 0 0 1 0 1', 'gone': '165 1 1 165', 'steps': '27 0 0 0 0 0', 'tasks': '12 16 0 0 16 0', 'held': '0 1 1 0 1 1 0 0', 'plain': '165 1 70 18 1 165 18 1'}
+WANT = {'errors': '0 0 0 1 0 0 0', 'hard': '18 18 9 9 18 9 165 1 165 18 9 18 70 18 18 1 12 165 70 63 1 70', 'once': '12 1001 0 1002 70', 'between': '0 0 0 1 0 1', 'gone': '165 1 1 165', 'steps': '27 0 0 0 0 0', 'tasks': '12 16 0 0 16 0', 'held': '0 1 1 0 1 1 0 0', 'plain': '165 1 70 18 1 165 18 1'}
 TURNS = '''[ g2m/slots 3 8192  rounds: 0  wrong: 0
 turn: func [ text want other ] [ g2m/load text  either = want sum 5 [ none ] [ set 'wrong + wrong 1 ]  either = other odd 0 [ none ] [ set 'wrong + wrong 1 ]  set 'rounds + rounds 1 ]
 turn v1 165 12  before: lhp  loop/repeat %d [ turn v2 70 63 turn v1 165 12 ]  print rounds print wrong print - lhp before none ]'''
@@ -84,7 +84,7 @@ def main():
     tasks = [small_tasks(), S, L, smaller('modules-tasks.glon', 952)] + base[3:]
     ordinary = [S, L, M, write('gc.glon', '[ gc: masm 0 [ CALL collect ARITY 0 EXIT ] none ]'), 'one.glon', 'one.module', staged()]; n = reloads // 2; turns = write('turns.glon', TURNS % n); jobs = []
     for g in [glon] + others:
-        for name, want, files in ('hard', WANT['hard'], base + [H + '/replace/hard.glon']), ('once', WANT['once'], ordinary + [H + '/replace/once.glon']), ('between', WANT['between'], base + [H + '/replace/between.glon']), ('steps', WANT['steps'], base + [H + '/replace/steps.glon']), ('tasks', WANT['tasks'], tasks + [H + '/replace/tasks.glon']), ('held', WANT['held'], tasks + [H + '/replace/held.glon']), ('plain', WANT['plain'], base[:2] + [smaller('modules-plain.glon', 1156)] + base[3:6] + ['one.masm'] + base[6:] + [H + '/replace/plain.glon']), ('gone', WANT['gone'], ordinary + [H + '/replace/gone.glon']), ('reloads', '%d 0 0' % (2 * n + 1), base + [turns]):
+        for name, want, files in ('hard', WANT['hard'], base + [H + '/replace/hard.glon']), ('once', WANT['once'], ordinary + [H + '/replace/once.glon']), ('between', WANT['between'], base + [H + '/replace/between.glon']), ('steps', WANT['steps'], base + [H + '/replace/steps.glon']), ('tasks', WANT['tasks'], tasks + [H + '/replace/tasks.glon']), ('held', WANT['held'], tasks + [H + '/replace/held.glon']), ('errors', WANT['errors'], tasks + [H + '/replace/errors.glon']), ('plain', WANT['plain'], base[:2] + [smaller('modules-plain.glon', 1156)] + base[3:6] + ['one.masm'] + base[6:] + [H + '/replace/plain.glon']), ('gone', WANT['gone'], ordinary + [H + '/replace/gone.glon']), ('reloads', '%d 0 0' % (2 * n + 1), base + [turns]):
             jobs.append((name + ', ' + os.path.basename(g), lambda g=g, want=want, files=files: (lambda got: (got == want, got))(' '.join(run(g, *files)))))
     bad = 0; jobs += [('live', lambda: live(build, rounds))] if rounds else []
     with ThreadPoolExecutor(3) as pool:

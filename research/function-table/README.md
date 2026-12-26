@@ -74,14 +74,16 @@ This is what `unpack.glon` does for modules.
   points into the slot, the slot is left alone. A number that only looks like an address keeps a slot too, which is safe.
 - When all slots are held, loading is refused, and the program goes on with what it has.
 
-What it does not do: the functions of such a module have no site, so `return` and a `func` inside a function are refused when the module is packed. It is only for what is packed, not for ordinary source.
+*Since the first version of this proposal:* each slot has places of its own in the table, taken once, when the slots are made. They are used again together with the slot. No
+separate search is made for them: a site is only looked up for a block, a function or a call of the same slot, and each of those has an address in the slot, which the search finds. So `return` and a `func` inside a function now work in such modules. Loading can go in steps, and a loading that fails changes nothing.
+
+What it does not do: it is only for what is packed, not for ordinary source.
 
 | measured | |
 |---|---|
 | replacements in a row, native / fast / frozen S1 | 3,000 / 400 / 400, no wrong answer |
 | permanent memory and places in the table taken | 0 |
-| one replacement, small module: native / fast / frozen S1 | 15 / 130 / 210 ms |
-| the step of the traffic simulation, fast S1 | about 0.6 s, during which nothing else runs |
+| the step of the traffic simulation, 34 functions, fast / frozen S1 | 64 / 92 ms (before: about 600 on fast), in steps of at most 11 / 15 ms |
 
 Lean 4 proves that such a slot is safe to write to: if nothing that is in use outside the slot points into it, the program reaches the same cells with the same contents afterwards (`experiments/glon-to-masm/lean/Modules.lean`, `reuse_safe`).
 What it takes for granted is that the list of places to look is complete; that was worked out by hand and tested, not proved. Writing the proof down showed that one was missing: the other slots.
@@ -98,7 +100,7 @@ it away underneath. Lifting that is most of option B.
 | ends the limit | no | yes, for everything | yes, for packed modules | |
 | change to the runtime | a setting | large | none | large |
 | if a stale reference is overlooked | cannot happen | an error | wrong memory is written to; the search is meant to rule it out | |
-| `return` and inner functions | yes | yes | no | |
+| `return` and inner functions | yes | yes | yes | |
 | done | exists | no | works as an experiment | not possible as it is |
 
 ## If B is wanted

@@ -139,6 +139,27 @@ g2m/slots: func [count size] [
     set 'g2m/slot-count count
     none
 ]
+;; how many calls really wait in compiled code that was left.  A SIN! that went past one has not been counted, and then no room would ever be used again.
+;; Such a call is inside g2m/up, so what it called will go back to that function's block.  Here every call is followed from the last one down, since this
+;; must be right: too few, and code that is still needed is written over; too many, and room is lost
+g2m/calls-in: func [frame body] [
+    n: 0
+    g2m/w.loop/while [ frame ] [ n: g2m/w.+ n g2m/w.= body g2m/number-at g2m/w.+ frame 8  frame: g2m/number-at frame ]
+    n
+]
+g2m/waiting: func [] [
+    here: g2m/task-here
+    body: g2m/w.* 16 g2m/w./ g2m/number-at g2m/w.+ 1 g2m/at :g2m/up 16
+    ;; what runs now, and in a task also the main program
+    n: g2m/w.+ g2m/calls-in g2m/number-at 24618 body g2m/w.either here [ g2m/calls-in g2m/number-at 25019 body ] [ 0 ]
+    task: 0
+    g2m/w.loop/while [ g2m/w.< task 3 ] [
+        record: g2m/w.+ g2m/place 4 g2m/w.* 16 task
+        n: g2m/w.either g2m/w.either g2m/number-at g2m/w.+ record 8 [ 1 ] [ g2m/w.= here g2m/w.+ g2m/place 3 g2m/w.* g2m/place 7 task ] [ n ] [ g2m/w.+ n g2m/calls-in g2m/number-at g2m/w.+ record 7 body ]
+        task: g2m/w.+ task 1
+    ]
+    n
+]
 ;; how many cells point into slot k.  Collect first
 g2m/held: func [k] [
     low: g2m/w.+ g2m/slots-at g2m/w.* k g2m/slot-size
@@ -342,6 +363,7 @@ g2m/undo: func [] [
     g2m/over-with
 ]
 g2m/tidy: func [] [
+    set 'g2m/leaving g2m/w.either g2m/leaving [ g2m/waiting ] [ 0 ]
     g2m/sweep
     ;; where link.glon compares functions, their addresses are left
     g2m/put-number g2m/w.+ g2m/rules 15 g2m/w.+ g2m/at g2m/pairs-table g2m/number-at g2m/at g2m/pairs-table

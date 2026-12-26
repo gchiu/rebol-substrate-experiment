@@ -34,13 +34,14 @@ def Mod.has (m : Mod) (a : Nat) : Prop := m.lo ≤ a ∧ a < m.lo + m.size
 def Mod.apart (m n : Mod) : Prop := m.lo + m.size ≤ n.lo ∨ n.lo + n.size ≤ m.lo
 
 /-- `units`: g2m/units, which keeps their functions from the collector.  `closed`: every time that a unit's functions were written to, to give them their own
-bodies back.  `back`: the places in code that calls which are being left go back to.  `next`: units made so far. -/
+bodies back.  `back`: for each call that is being left, the places in code that it goes back to.  `leaving`: how many there are, as the program counts them; an error that goes past
+such a call is not counted.  `next`: units made so far. -/
 structure World where
   mods : List Mod
   units : List Nat
   closed : List Nat
   leaving : Nat
-  back : List Nat
+  back : List (List Nat)
   next : Nat
   deriving DecidableEq, Repr
 
@@ -73,7 +74,9 @@ inductive Op
   | sweep
   | fail (name : Nat)                  -- a guard stops its unit
   | leave (back : List Nat)            -- calls are left, which go back to these places
-  | came                               -- the evaluator has done what was left of them
+  | came (i : Nat)                     -- the evaluator has done what was left of one of them
+  | lost (i : Nat)                     -- an error went past one of them: it will not come back, and nothing notices
+  | recount                            -- g2m/waiting, when loading begins: how many there really are
   deriving Repr
 
 variable (lo hi : Nat)
@@ -92,16 +95,18 @@ def step (w : World) (o : Op) (aside : List Mod := []) : World := match o with
   | .unload n => unload n w
   | .sweep => sweep w
   | .fail n => { w with mods := w.mods.map (Mod.stop n) }
-  | .leave b => if b.all (fun a => w.mods.any (fun m => decide (m.lo ≤ a ∧ a < m.lo + m.size))) then { w with leaving := w.leaving + 1, back := b ++ w.back } else w
-  | .came => match w.leaving with | 0 => w | 1 => sweep { w with leaving := 0, back := [] } | n + 2 => { w with leaving := n + 1 }
+  | .leave b => if b.all (fun a => w.mods.any (fun m => decide (m.lo ≤ a ∧ a < m.lo + m.size))) then { w with leaving := w.leaving + 1, back := b :: w.back } else w
+  | .came i => if i < w.back.length then sweep { w with leaving := w.leaving - 1, back := w.back.eraseIdx i } else w
+  | .lost i => { w with back := w.back.eraseIdx i }
+  | .recount => sweep { w with leaving := w.back.length }
 def start : World := ⟨[], [], [], 0, [], 0⟩
 
 /-- What always holds. -/
 structure Good (w : World) : Prop where
   apart : w.mods.Pairwise Mod.apart                                     -- no code of one module over another's
   inside : ∀ m ∈ w.mods, lo ≤ m.lo ∧ m.lo + m.size ≤ hi                 -- nor outside the arena
-  there : ∀ a ∈ w.back, ∃ m ∈ w.mods, m.has a                           -- what is gone back to is still the code it was
-  home : w.leaving = 0 → w.back = []
+  there : ∀ b ∈ w.back, ∀ a ∈ b, ∃ m ∈ w.mods, m.has a                           -- what is gone back to is still the code it was
+  home : w.back.length ≤ w.leaving                                      -- counted too high perhaps, never too low
   once : w.closed.Nodup                                                 -- closed once only
   kept : ∀ u ∈ w.closed, u ∉ w.units
   units : w.units.Nodup
@@ -179,8 +184,9 @@ theorem sweep_good {w} (h : Good lo hi w) : Good lo hi (sweep w) := by
     have b := closeAll_books (us := (w.mods.filter (!·.st.stays)).filterMap (·.st.unit?)) h.books
     have s := closeAll_same ((w.mods.filter (!·.st.stays)).filterMap (·.st.unit?)) w
     refine ⟨h.apart.filter _, fun m hm => h.inside m (List.mem_filter.mp hm).1, ?_, ?_, b.once, b.kept, b.units, b.known, ?_, h.own.filter _, ?_⟩
-    · intro a ha; simp only [s.2.1, h.home h0] at ha; cases ha
-    · intro _; simp only [s.2.1, h.home h0]
+    · have e : w.back = [] := List.length_eq_zero_iff.mp (Nat.le_zero.mp (h0 ▸ h.home))
+      intro b hb; simp only [s.2.1, e] at hb; cases hb
+    · simp only [s.2.1, s.2.2.1]; exact h.home
     · intro m hm u hu
       have hm' := (List.mem_filter.mp hm).1
       refine mem_closeAll (h.use m hm' u hu) ?_
@@ -219,9 +225,9 @@ theorem unload_good {n w} (h : Good lo hi w) : Good lo hi (unload n w) := by
   refine ⟨?_, ?_, ?_, ?_, b.once, b.kept, b.units, b.known, ?_, ?_, ?_⟩
   · refine List.pairwise_map.mpr (h.apart.imp ?_); intro a c hac; simpa [Mod.apart, takeOut_lo] using hac
   · intro m hm; obtain ⟨k, hk, rfl⟩ := List.mem_map.mp hm; simpa [takeOut_lo] using h.inside k hk
-  · intro a ha; simp only [s.2.1] at ha; obtain ⟨m, hm, hh⟩ := h.there a ha
+  · intro b hb a ha; simp only [s.2.1] at hb; obtain ⟨m, hm, hh⟩ := h.there b hb a ha
     exact ⟨_, List.mem_map.mpr ⟨m, hm, rfl⟩, by simpa [Mod.has, takeOut_lo] using hh⟩
-  · intro h0; simp only [s.2.2.1] at h0; simp only [s.2.1]; exact h.home h0
+  · simp only [s.2.1, s.2.2.1]; exact h.home
   · intro m hm u hu; obtain ⟨k, hk, rfl⟩ := List.mem_map.mp hm
     obtain ⟨ku, kn⟩ := takeOut_use hu
     refine mem_closeAll (h.use k hk u ku) ?_
@@ -268,7 +274,7 @@ theorem add_good {n c full w} {aside : List Mod} (h : Good lo hi w) (ins : ∀ m
     · refine ⟨List.pairwise_cons.mpr ⟨fun m hm => ?_, g.apart⟩, ?_, ?_, g.home, g.once, ?_, List.nodup_cons.mpr ⟨fun x => Nat.lt_irrefl _ (g.known.1 _ x), g.units⟩, ⟨?_, ?_⟩, ?_, List.pairwise_cons.mpr ⟨?_, g.own⟩, ?_⟩
       · have := hfree m (List.mem_append_left _ hm); unfold Mod.apart; simp only; omega
       · intro m hm; rcases List.mem_cons.mp hm with rfl | hm; exact ⟨hlo', hhi⟩; exact g.inside m hm
-      · intro x hx; obtain ⟨m, hm, hh⟩ := g.there x hx; exact ⟨m, List.mem_cons_of_mem _ hm, hh⟩
+      · intro b hb x hx; obtain ⟨m, hm, hh⟩ := g.there b hb x hx; exact ⟨m, List.mem_cons_of_mem _ hm, hh⟩
       · intro u hu hu'; rcases List.mem_cons.mp hu' with rfl | hu'; exact Nat.lt_irrefl _ (g.known.2 _ hu); exact g.kept u hu hu'
       · intro u hu; rcases List.mem_cons.mp hu with rfl | hu; exact Nat.lt_succ_self _; exact Nat.lt_succ_of_lt (g.known.1 u hu)
       · intro u hu; exact Nat.lt_succ_of_lt (g.known.2 u hu)
@@ -282,7 +288,7 @@ theorem add_good {n c full w} {aside : List Mod} (h : Good lo hi w) (ins : ∀ m
     · refine ⟨List.pairwise_cons.mpr ⟨fun m hm => ?_, g.apart⟩, ?_, ?_, g.home, g.once, g.kept, g.units, g.known, ?_, List.pairwise_cons.mpr ⟨?_, g.own⟩, ?_⟩
       · have := hfree m (List.mem_append_left _ hm); unfold Mod.apart; simp only; omega
       · intro m hm; rcases List.mem_cons.mp hm with rfl | hm; exact ⟨hlo', hhi⟩; exact g.inside m hm
-      · intro x hx; obtain ⟨m, hm, hh⟩ := g.there x hx; exact ⟨m, List.mem_cons_of_mem _ hm, hh⟩
+      · intro b hb x hx; obtain ⟨m, hm, hh⟩ := g.there b hb x hx; exact ⟨m, List.mem_cons_of_mem _ hm, hh⟩
       · intro m hm u hu; rcases List.mem_cons.mp hm with rfl | hm; cases hu; exact g.use m hm u hu
       · intro m _ u hu; simp [St.unit?] at hu
       · intro m hm u hu; rcases List.mem_cons.mp hm with rfl | hm; simp [St.unit?] at hu; exact g.made m hm u hu
@@ -297,23 +303,28 @@ theorem step_good {w} {aside : List Mod} (o : Op) (h : Good lo hi w) (ins : ∀ 
     refine ⟨List.pairwise_map.mpr (h.apart.imp ?_), ?_, ?_, h.home, h.once, h.kept, h.units, h.known, ?_, List.pairwise_map.mpr (h.own.imp ?_), ?_⟩
     · intro a c hac; simpa [Mod.apart, stop_lo] using hac
     · intro m hm; obtain ⟨k, hk, rfl⟩ := List.mem_map.mp hm; simpa [stop_lo] using h.inside k hk
-    · intro a ha; obtain ⟨m, hm, hh⟩ := h.there a ha; exact ⟨_, List.mem_map.mpr ⟨m, hm, rfl⟩, by simpa [Mod.has, stop_lo] using hh⟩
+    · intro b hb a ha; obtain ⟨m, hm, hh⟩ := h.there b hb a ha; exact ⟨_, List.mem_map.mpr ⟨m, hm, rfl⟩, by simpa [Mod.has, stop_lo] using hh⟩
     · intro m hm u hu; obtain ⟨k, hk, rfl⟩ := List.mem_map.mp hm; exact h.use k hk u (stop_use hu)
     · intro a c hac u; simpa [stop_unit] using hac u
     · intro m hm u hu; obtain ⟨k, hk, rfl⟩ := List.mem_map.mp hm; exact h.made k hk u (by simpa [stop_unit] using hu)
   | leave b =>
     unfold step; simp only; split
     · next hb =>
-      refine ⟨h.apart, h.inside, ?_, fun h0 => absurd h0 (Nat.succ_ne_zero _), h.once, h.kept, h.units, h.known, h.use, h.own, h.made⟩
-      intro a ha; rcases List.mem_append.mp ha with ha | ha
+      refine ⟨h.apart, h.inside, ?_, by simpa using h.home, h.once, h.kept, h.units, h.known, h.use, h.own, h.made⟩
+      intro c hc a ha; rcases List.mem_cons.mp hc with rfl | hc
       · have := List.all_eq_true.mp hb a ha; obtain ⟨m, hm, hh⟩ := List.any_eq_true.mp this; exact ⟨m, hm, by simpa [Mod.has] using hh⟩
-      · exact h.there a ha
+      · exact h.there c hc a ha
     · exact h
-  | came =>
+  | came i =>
     unfold step; simp only; split
+    · next hlt =>
+      refine sweep_good lo hi ⟨h.apart, h.inside, fun b hb => h.there b (List.mem_of_mem_eraseIdx hb), ?_, h.once, h.kept, h.units, h.known, h.use, h.own, h.made⟩
+      have := h.home; simp only [List.length_eraseIdx, hlt, if_true]; omega
     · exact h
-    · exact sweep_good lo hi ⟨h.apart, h.inside, fun a ha => absurd ha (List.not_mem_nil), fun _ => rfl, h.once, h.kept, h.units, h.known, h.use, h.own, h.made⟩
-    · exact ⟨h.apart, h.inside, h.there, fun h0 => absurd h0 (Nat.succ_ne_zero _), h.once, h.kept, h.units, h.known, h.use, h.own, h.made⟩
+  | lost i =>
+    refine ⟨h.apart, h.inside, fun b hb => h.there b (List.mem_of_mem_eraseIdx hb), ?_, h.once, h.kept, h.units, h.known, h.use, h.own, h.made⟩
+    exact Nat.le_trans (List.length_eraseIdx_le _ _) h.home
+  | recount => exact sweep_good lo hi ⟨h.apart, h.inside, h.there, Nat.le_refl _, h.once, h.kept, h.units, h.known, h.use, h.own, h.made⟩
 
 theorem start_good : Good lo hi start := by
   constructor <;> simp [start]
@@ -339,7 +350,14 @@ def cameOld (w : World) : World := { w with leaving := 0, back := [] }
 /-- Loaded, left in the middle of a call, taken out there, and tidied after the call: unit 0 was written to twice, the second time when nothing kept its functions. -/
 theorem twice : (sweepOld (cameOld (unloadOld 7 (step 0 100 (step 0 100 start (.load 7 10)) (.leave [3]))))).closed = [0, 0] := by decide
 /-- The same, as it is now. -/
-theorem once_now : ([.load 7 10, .leave [3], .unload 7, .came, .sweep].foldl (fun w o => step 0 100 w o) start).closed = [0] := by decide
+theorem once_now : ([.load 7 10, .leave [3], .unload 7, .came 0, .sweep].foldl (fun w o => step 0 100 w o) start).closed = [0] := by decide
+
+/-- Counting anew gives all room back that nothing in use has, when no call really waits, whatever went past the others. -/
+theorem recounted (w : World) (h : w.back = []) : ∀ m ∈ (step lo hi w .recount).mods, m.st.stays = true := by
+  intro m hm; simp only [step, sweep, h, List.length_nil, if_true] at hm; exact (List.mem_filter.mp hm).2
+/-- Without it the room was gone for good: an error past one call, and the module that was taken out stays where it is. -/
+theorem stuck : ([.load 7 10, .leave [3], .lost 0, .unload 7, .sweep].foldl (fun w o => step 0 100 w o) start).mods.length = 1
+    ∧ ([.load 7 10, .leave [3], .lost 0, .unload 7, .recount].foldl (fun w o => step 0 100 w o) start).mods = [] := by decide
 
 /-! ## 2. Slots -/
 
@@ -554,11 +572,12 @@ theorem step_places {w o m} {aside : List Mod} (h : m ∈ (step lo hi w o aside)
   | sweep => exact .inl ⟨m, sweep_places h, rfl, rfl⟩
   | fail n => obtain ⟨k, hk, rfl⟩ := List.mem_map.mp h; exact .inl ⟨k, hk, (stop_lo n k).1.symm, (stop_lo n k).2.symm⟩
   | leave b => unfold step at h; simp only at h; split at h <;> exact .inl ⟨m, h, rfl, rfl⟩
-  | came =>
+  | came i =>
     unfold step at h; simp only at h; split at h
-    · exact .inl ⟨m, h, rfl, rfl⟩
     · have h' := sweep_places h; exact .inl ⟨m, h', rfl, rfl⟩
     · exact .inl ⟨m, h, rfl, rfl⟩
+  | lost i => exact .inl ⟨m, h, rfl, rfl⟩
+  | recount => have h' := sweep_places h; exact .inl ⟨m, h', rfl, rfl⟩
 
 theorem change_good {m w} (h : Good lo hi w) (i : lo ≤ m.lo ∧ m.lo + m.size ≤ hi) (ap : ∀ k ∈ w.mods, Mod.apart m k) : Good lo hi (change m w) := by
   unfold change
@@ -568,7 +587,7 @@ theorem change_good {m w} (h : Good lo hi w) (i : lo ≤ m.lo ∧ m.lo + m.size 
   apply sweep_good
   refine ⟨List.pairwise_cons.mpr ⟨ap', g.apart⟩, ?_, ?_, g.home, g.once, ?_, List.nodup_cons.mpr ⟨fun x => Nat.lt_irrefl _ (g.known.1 _ x), g.units⟩, ⟨?_, ?_⟩, ?_, List.pairwise_cons.mpr ⟨?_, g.own⟩, ?_⟩
   · intro k hk; rcases List.mem_cons.mp hk with rfl | hk; exact i; exact g.inside k hk
-  · intro x hx; obtain ⟨k, hk, hh⟩ := g.there x hx; exact ⟨k, List.mem_cons_of_mem _ hk, hh⟩
+  · intro b hb x hx; obtain ⟨k, hk, hh⟩ := g.there b hb x hx; exact ⟨k, List.mem_cons_of_mem _ hk, hh⟩
   · intro u hu hu'; rcases List.mem_cons.mp hu' with rfl | hu'; exact Nat.lt_irrefl _ (g.known.2 _ hu); exact g.kept u hu hu'
   · intro u hu; rcases List.mem_cons.mp hu with rfl | hu; exact Nat.lt_succ_self _; exact Nat.lt_succ_of_lt (g.known.1 u hu)
   · intro u hu; exact Nat.lt_succ_of_lt (g.known.2 u hu)
@@ -628,6 +647,8 @@ end Glon.Modules
 #print axioms Glon.Modules.always
 #print axioms Glon.Modules.twice
 #print axioms Glon.Modules.once_now
+#print axioms Glon.Modules.recounted
+#print axioms Glon.Modules.stuck
 #print axioms Glon.Modules.room_free
 #print axioms Glon.Modules.pointers_zero
 #print axioms Glon.Modules.tagged_inside

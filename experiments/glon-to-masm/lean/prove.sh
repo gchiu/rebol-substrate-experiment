@@ -10,8 +10,8 @@ cd "$L"                                                        # there for lean-
 for f in Templates Flow Cells Fib Compose Modules; do lean -R "$H" -o "$T/$f.olean" "$H/$f.lean" > "$T/said" || { cat "$T/said"; exit 1; }; cat "$T/said" >> "$T/all"; done
 cat "$T/all"
 # nothing but the axioms of Lean itself, and no proof left out: that would say sorryAx
-[ "$(grep -cE "^'Glon\.[A-Za-z0-9_.]+' (does not depend on any axioms|depends on axioms: \[(propext|Classical\.choice|Quot\.sound)(, (Classical\.choice|Quot\.sound))*\])$" "$T/all")" = 62 ] \
-    && [ "$(wc -l < "$T/all")" = 62 ] || { echo "not the proofs expected"; exit 1; }
+[ "$(grep -cE "^'Glon\.[A-Za-z0-9_.]+' (does not depend on any axioms|depends on axioms: \[(propext|Classical\.choice|Quot\.sound)(, (Classical\.choice|Quot\.sound))*\])$" "$T/all")" = 64 ] \
+    && [ "$(wc -l < "$T/all")" = 64 ] || { echo "not the proofs expected"; exit 1; }
 lean --run "$H/ShowTemplates.lean" > "$T/text"
 python3 "$H/check-templates.py" < "$T/text"
 python3 "$H/check-compose.py" lean "${N:-1000}" 1 ${GLON:+"$GLON" "$T/rules"}

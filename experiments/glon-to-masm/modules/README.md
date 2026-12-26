@@ -14,7 +14,7 @@ they are. What limits it is not the code space but the runtime's table of functi
 `masm` is assembled by the reader, one block after another, and the reader never goes back. A compiled file can be loaded at any time in a session, but its room is
 gone for good, also after its functions have been replaced: a module of 284 cells can be loaded 9 times and then the code space is full.
 
-So here one masm block is set aside once, the *arena* (2,380 cells; its size is one line in `modules.glon`). A module is a compiled file in which the code is
+So here one masm block is set aside once, the *arena* (2,040 cells; its size is one line in `modules.glon`). A module is a compiled file in which the code is
 written as numbers, and Glon writes them into the arena. `image.py` makes it: the program that will load it reads the code at two places, and what
 differs is an address. The rest of the compiled file is the same text. A module checks that it is loaded into the Glon it was made with.
 
@@ -47,22 +47,65 @@ and that it was not before (`../lean/Modules.lean`: `always`, `twice`).
 
 ## Replacing without end: `unpack.glon`
 
-What the reader reads is never given back, so an ordinary module can be loaded 64 times. `pack.py` writes a module as numbers, and `unpack.glon` makes its blocks and functions from them, in slots of permanent memory that are used in turn.
-A slot is written to only when no cell in use anywhere points into it. How, and why not otherwise, is in `../../../research/function-table/README.md`.
+What the reader reads is never given back, so an ordinary module can be loaded 64 times. `pack.py` writes a module as numbers, and `unpack.glon` makes its blocks and functions from them, in slots of permanent memory
+that are used in turn. A slot has its own places in the table of functions too, so `return` and a `func` inside a function work as they do in source that was read.
 
-    ./pack.py OUT-DIR a.masm a.module b.masm b.module      ; a.packed, b.packed, words.glon
-    g2m/slots 3 8192                                       ; once: how many, and how many cells each
-    g2m/load TEXT                                          ; again and again; TEXT is what a .packed file has, from a file for example
+    ./pack.py GLON OUT-DIR a.glon a.masm.glon a.module.glon ...   ; a.packed, and words.glon.  Glon's own reader says what each function is
+    g2m/slots 3 8192                                              ; once: how many, and how many cells each
 
-`replace.py` tests it: old functions that are kept, all slots held, a version replaced while it runs, a file cut short, a block in one slot that points into another; 3,000 replacements in a row
-(native; 400 in each interpreter); and **a traffic simulation that goes on while its rules are read from disk 60 times**, in every state the same as evaluated. No permanent memory and no place in the table of functions was used up.
+    g2m/load TEXT                                                 ; all at once.  TEXT is what a .packed file has, from a file for example
+    g2m/load-begin TEXT   loop/while [ 0 < g2m/load-step ] [ ... ] ; or a step at a time, with other work between the steps
+    g2m/load-cancel                                               ; and nothing has happened
 
-- A replacement takes 15 ms in native Glon, 130 in the fast interpreter, 210 in frozen S1 for the small test module; the traffic step takes about 0.6 s in the fast one. Nothing else runs meanwhile.
-- Functions made this way have no place in the table, so `return` and a `func` inside a function do not work in them. `pack.py` refuses such a module; it can still be loaded in the ordinary way.
-- When every slot is held, loading is refused (`SIN! g2m every-slot-is-held`), and all goes on as it was.
-- It must not be used inside a task.
+**All or nothing.** The new version is made beside the old one. While it is made, the program between the steps sees the old one: each statement of the new module is carried out with the new meanings of its names, and the
+old ones are put back before the step ends. The last step gives all names their new meanings and opens the new code. That is one step, in which nothing else runs. Whatever goes wrong before it, a damaged or shortened text,
+no room, an error in a statement, or giving up, leaves the old version as it was. The one thing that is not put back is what a statement does to things that are not its own names.
+
+**What is still in use is left alone.**
+
+- A call that is under way in the old version, also in a waiting task, goes on in the old version to its end. A function that somebody kept stays the old one, and still works.
+- A slot is written to only if garbage has been collected and no cell in use anywhere points into it. How, and why not otherwise, is in `../../../research/function-table/README.md`.
+- Code that is gone back to when compiled code has been left stays where it is until the last such call is through; that call then clears up.
+- If every slot is held, loading is refused (`SIN! g2m every-slot-is-held`) and all goes on as it was.
+
+### How long the program waits
+
+The step function of the traffic simulation as a module: 34 functions, 7,168 cells. `steps.py`, one machine, milliseconds:
+
+| | fast interpreter | frozen S1 |
+|---|---:|---:|
+| before: all of it, in one piece | about 600 | |
+| now: all of it | 64 | 92 |
+| **longest step** | **11** | **15** |
+| what that is | one garbage collection | the same |
+| looking if a slot is free | 4.4 | 6.3 |
+| longest of the 34 statements | 6.1 | 9.2 |
+| the change itself | 0.4 | 0.6 |
+
+The collector is the runtime's and cannot be divided from outside; it takes as long whenever it runs, loading or not. What made the rest fast: two masm words read the numbers and carry out the swap, where Glon did it cell by cell.
+
+### What it does not do
+
+- `masm`, `raw` and `vocabulary` inside a function are refused when the module is packed.
+- Room in the arena is not given to others while a call waits in compiled code that was left. Loading may then be refused, or the new version goes on evaluated.
+- A name that had no meaning before means `none` after a first loading that failed.
+- If the program gives one of the module's names a new meaning while loading is under way, the last step replaces it.
+- With the whole of `modules/task.glon` there is not enough code space for all this in the compiler's profile. The tests with tasks leave out nine of its words that they do not use.
 - Newly loaded code is executed by S1, also in a native Glon: `../results/where.md`.
 - Nothing checks that a compiled file or module was made by the compiler that belongs to this `link.glon`. An older one is taken, and may do wrong.
+
+### Tests of replacement
+
+`replace.py`, ten cases on three back ends: old functions that are kept, all slots held, a version replaced while it runs, each kind of damage to a file, giving up after each step, an error in each statement, other work between the steps,
+tasks waiting in an old version, a block in one slot that points into another, many replacements in a row; and **a traffic simulation that goes on while its rules are read from disk**, in every state the same as evaluated.
+
+`packed.py`: random programs with `return`, functions inside functions, functions and blocks that are kept from older versions, eight versions one after another.
+
+| | loadings | values compared | different |
+|---|---:|---:|---:|
+@PACKED@
+
+`../check-mistakes.py` puts 20 mistakes into the loader, one at a time, such as not looking at a stack, not looking at waiting tasks, or opening the new code too soon. All are noticed.
 
 ## Tests
 
@@ -100,7 +143,7 @@ Beside `modules/task.glon` about 580 cells are free for the arena.
 - In a function, `x: 1` means the global `x` if there is one when the function is read. So a source that is read again in a session may not mean what it did when it was compiled. The module notices
   and refuses, and the evaluator does the work.
 - Compiled code that is left again and again is slower than none (`../results/latency.md`), and nothing takes such a module out by itself. `g2m/unload` now could.
-- Loading is itself one long piece of work that does not yield.
+- Loading with `image.py`'s modules is one long piece of work that does not yield; `unpack.glon` goes in steps.
 
 ## If it is to go on
 
