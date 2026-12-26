@@ -1,6 +1,12 @@
 ;; link.glon -- the rest of what a compiled source needs: run once, when it is loaded.
 [
+;; g2m/fail: a file cannot be used here
 g2m/fail: func [why what] [ raise create-sin 'g2m why what ]
+;; `return` leaves the function it is written in, whatever its argument does: compiled code relies on it.  An evaluator without that repair
+;; (research/evaluator-return) gives 7 here and not 1007
+g2m/return-inner: func [n] [ either = n 0 [ return 7 ] [ + 1000 g2m/return-outer n ] ]
+g2m/return-outer: func [n] [ return g2m/return-inner - n 1 ]
+either = 1007 g2m/return-inner 1 [ none ] [ g2m/fail 'evaluator-not-repaired 'return ]
 g2m/code: func [value] [ g2m/number-at g2m/at :value ]
 g2m/slot: func [word] [
     g2m-a: g2m/find word
@@ -53,10 +59,6 @@ g2m/lasts :g2m/enter 32 [ 270 ]
 g2m/lasts :g2m/enter 33 [ 290 300 ]
 g2m/lasts :g2m/raise 31 [ 4 ]
 g2m/lasts :g2m/deep 32 [ 1 ]
-g2m/lasts :g2m/astray 31 [ 4 ]
-g2m/astray-block: [ return g2m/held ]
-g2m/put-block :g2m/astray 13 g2m/astray-block
-g2m/put-block :g2m/astray 20 g2m/astray-block
 
 ;; ---- a unit ----
 g2m/natives: [ + 0 - 1 * 2 / 3 = 6 < 8 > 9 <= 10 >= 11 print 14 either 101 create-sin 105 raise 110 block-len 112 block-at 113 ]

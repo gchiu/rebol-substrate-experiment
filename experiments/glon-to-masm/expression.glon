@@ -121,8 +121,7 @@ c/each-assigned: func [i e do-it] [
 ]
 c/may-one: func [name] [
     either either = c/serial s/raw-at v/param name [ 1 ] [ either n/local? name [ 1 ] [ c/ranged? name ] ] [
-        v: c/new-variable name
-        c/maybe: bit/with c/maybe v
+        c/new-variable name
     ] [ none ]
 ]
 c/not-whole: func [name] [ v: c/variable name  either < v 0 [ none ] [ c/whole: bit/less c/whole v ] ]
@@ -281,14 +280,12 @@ c/call-begins: func [name] [
     either < k/count k/most [ none ] [ c/never "too many calls" ]
     b/set k/from k/count c/f
     b/set k/to k/count g
-    b/set k/inside k/count c/returning
     b/set k/outer k/count c/under
     b/set k/late k/count 0
     b/set k/wanted k/count 0
     o/add 12 k/count
     c/under: k/count
     k/count: + k/count 1
-    either s/raw-at u/touch g [ c/touch ] [ none ]
     g
 ]
 c/call: func [g call binds] [
@@ -298,12 +295,8 @@ c/call: func [g call binds] [
     say [ JSR ] ref + 22001 g o/add 13 call
     c/pop s/raw-at u/arity g  c/got s/raw-at u/result g
 ]
-c/return-begins: func [] [ b/set u/returns c/f 1  c/returning: + c/returning 1  c/touch  say [ LIT ] o/add 7 c/f say [ LIT 24619 ! ]  c/touched: 0 ]
 c/return: func [] [
-    c/returning: - c/returning 1
     c/raise-to u/result c/f c/k
-    either c/touched [ say [ LIT 24619 @ LIT ] o/add 7 c/f say [ EQ ZBRANCH {astray} ] ] [ none ]
-    c/touched: 1
     o/add 15 + * 1024 + c/under 1 - c/d 1
     say [ BRANCH ] ref c/finish
     c/k: 0
@@ -420,7 +413,6 @@ c/expression: func [i e] [
         ]
         c/block-op name k
     ] [ either how [
-        either = how 3 [ c/return-begins ] [ none ]
         either = how 2 [ name: s/raw-at f/value i  i: + i 1 ] [ none ]
         i: c/expression i e
         either = how 3 [ c/return ] [ c/plainly  either = how 1 [ c/hold c/assign name ] [ either = how 2 [ c/hold c/slot-store name ] [ c/print ] ] ]
@@ -449,13 +441,12 @@ c/turn: func [array from middle n] [
 c/function: func [f] [
     c/f: f
     c/serial: + c/serial 1
-    c/vars: 0  c/d: 0  c/deepest: 1  c/hidden: 0  c/most-hidden: 0  c/binds: 0  c/touched: 0  c/whole: 0  c/returning: 0  c/under: -1
+    c/vars: 0  c/d: 0  c/deepest: 1  c/hidden: 0  c/most-hidden: 0  c/binds: 0  c/whole: 0  c/under: -1
     c/parameters
     b: s/raw-at u/body f
     c/find-locals + b 1 s/raw-at f/next b
     n: c/vars
     c/sure: - s/raw-at bit/of n 1
-    c/maybe: c/sure
     c/finish: c/label
     from: o/n
     c/block b
@@ -478,7 +469,6 @@ c/enter: func [params] [
         either s/raw-at v/unset c/var j [ say [ LIT -2 ] at j say [ ! ] ] [ none ]
         j: + j 1
     ]
-    either >= params 4 [ c/touch say [ LIT 4 LIT 24619 ! ] ] [ none ]
 ]
 u/refuse: func [f] [
     ;; c/why is why this function is not compiled
@@ -493,14 +483,11 @@ u/over-again: func [] [
     b/clear v/unset * 20 u/count
     b/clear v/block * 20 u/count
     b/clear u/result u/count
-    b/clear u/touch u/count
-    b/clear u/returns u/count
     b/clear u/places u/count
     k/count: 0
     before: u/refused
     u/changed: 1
     loop/while [ either = before u/refused [ u/changed ] [ 0 ] ] [ u/over ]
-    either = before u/refused [ u/astray ] [ none ]
     f: 0
     loop/while [ < f u/count ] [ either s/raw-at u/why f [ none ] [ u/calls-refused f ]  f: + f 1 ]
     either = before u/refused [ none ] [ u/over-again ]
@@ -525,33 +512,7 @@ u/over: func [] [
         f: + f 1
     ]
 ]
-;; A return whose value another function works out, that uses return and is waiting further out: the evaluator returns from that one.
-;; Compiled code cannot leave a compiled function that is not the innermost
-u/astray: func [] [
-    f: 0
-    loop/while [ < f u/count ] [
-        either either s/raw-at u/why f [ 0 ] [ s/raw-at u/returns f ] [ u/astray-one f ] [ none ]
-        f: + f 1
-    ]
-]
-u/inside: b/make u/most           ;; 1: may be called for the value of a return of f
-u/around: b/make u/most           ;; 1: may be waiting while f runs
-u/astray-one: func [f] [
-    b/clear u/inside u/count
-    b/clear u/around u/count
-    b/set u/around f 1
-    i: 0
-    loop/while [ < i k/count ] [ either either = f s/raw-at k/from i [ s/raw-at k/inside i ] [ 0 ] [ b/set u/inside s/raw-at k/to i 1 ] [ none ]  i: + i 1 ]
-    u/spread u/inside k/from k/to
-    u/spread u/around k/to k/from
-    i: 0
-    loop/while [ either < i u/count [ = 0 either = i f [ 0 ] [ either s/raw-at u/returns i [ either s/raw-at u/inside i [ s/raw-at u/around i ] [ 0 ] ] [ 0 ] ] ] [ 0 ] ] [ i: + i 1 ]
-    either < i u/count [
-        c/no "returns a value that " put/name s/raw-at u/name i put/text " may work out: both use return, and each can call the other" to c/line
-        u/refuse f
-        b/length! c/why 0
-    ] [ none ]
-]
+u/around: b/make u/most           ;; 1: may be waiting while f runs: see settle.glon
 u/spread: func [marks from to] [
     more: 1
     loop/while [ more ] [

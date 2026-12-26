@@ -58,7 +58,7 @@ t/drop: func [] [
         ;; a value given to a variable and not used further
         n: 0
         either either t/is 1 9 [ t/cell? 2 ] [ 0 ] [
-            n: either either t/is 3 9 [ either t/is 4 0 [ either = 1 s/raw-at t/type - t/count 4 [ = c/site s/raw-at t/value - t/count 4 ] [ 0 ] ] [ 0 ] ] [ 0 ] [ 6 ] [ 3 ]
+            n: 3
         ] [ none ]
         either either n [ t/is n 6 ] [ 0 ] [ t/remove n ] [ t/put 7 0 0 ]
     ] ]

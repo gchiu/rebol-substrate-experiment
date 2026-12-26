@@ -259,12 +259,11 @@ w/base: func [j] [
     type: s/raw-at x/type j
     value: s/raw-at x/value j
     either = type 3 [ put/text "g2m/code :" put/piece - s/raw-at l/piece value 1 ] [
-    either = type 5 [ either = value 15 [ put/text "+ 33 g2m/words-at" ] [ put/text "g2m/code :g2m/" put/text block-at op/fill-names value ] ] [
+    either = type 5 [ either = value 14 [ put/text "+ 33 g2m/words-at" ] [ put/text "g2m/code :g2m/" put/text block-at op/fill-names value ] ] [
     either = type 10 [ put/text "g2m/code :" put/name value ] [
     either = type 6 [ put/text "g2m/slot '" put/name value ] [
-    either = type 7 [ put/text "g2m/number-at + 3 g2m/at :" put/function value ] [
     either = type 9 [ put/text "g2m/code :" put/piece s/raw-at x/code j ] [ put/text "+ 1 g2m/at " put/function / value 64 put/text ".entry" ]
-    ] ] ] ] ]
+    ] ] ] ]
 ]
 w/word: func [j] [
     either = 8 s/raw-at x/type j [

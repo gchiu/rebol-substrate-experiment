@@ -8,7 +8,6 @@ return stack, below the return address.  Checks that cannot fail are left out: `
 and is worked out for every parameter, variable and function by going over the source until nothing changes."""
 import hashlib, re, sys
 HIGH = 2 ** 59 - 1; NOTHING = -1; UNSET = -2
-SITE = 24619; HASHED = 4         # RV_SITE and HASH_MIN of the evaluator: see Fn.bind
 ARITH = ['+', '-', '*', '/']; COMPARE = {'<': 'LT', '>': 'GT', '<=': 'LE', '>=': 'GE'}
 WORDS = ['+', '-', '*', '/', '<', '>', '<=', '>=', 'print', 'loop/repeat', 'loop/range', 'block-at', 'block-len']      # as in link.glon
 NATIVE = ARITH + list(COMPARE) + ['=', 'print', 'either', 'block-at', 'block-len']; LOOP = ['loop/while', 'loop/repeat', 'loop/range']
@@ -156,7 +155,7 @@ class Fn:
             if kind(p) != 'word' or p == ':' or '/' in p or p in KEYWORD: raise No('a parameter that is not a plain word')
         if len(set(self.params)) != len(self.params): raise No('two parameters of one name')
         self.vars = list(self.params); self.local = []; self.find_locals(self.body)
-        self.hidden = self.most_hidden = 0; self.touched = False; self.d = self.binds = 0; self.deepest = 1; self.called = []; self.returned = set(); self.under = []; self.late = set(); self.saves = 0
+        self.hidden = self.most_hidden = 0; self.d = self.binds = 0; self.deepest = 1; self.under = []; self.late = set(); self.saves = 0
 
     def find_locals(self, b):
         for x in b:
@@ -196,27 +195,9 @@ class Fn:
         if w in LOOP: return 'loop', w
         return '', w
 
-    def touch(self):
-        """RV_SITE changes here"""
-        self.touched = True
-        if self.name not in self.u.touch: self.u.touch.add(self.name); self.u.changed = True
-
     def bind(self, v):
-        """The value on the stack becomes that of v.  A call's fourth name makes the evaluator build an index, which overwrites RV_SITE,
-        the cell where `return` keeps its function while its argument is worked out: such a return goes astray, here too"""
-        self.new_var(v)
-        if v not in self.sure:
-            others = [x for x in self.vars if x in self.maybe and x != v]; sure = [x for x in others if x in self.sure]; count = len(sure)
-            if count < HASHED <= len(others) + 1:
-                self.touch(); l = self.label(); unsure = [x for x in others if x not in self.sure] + ([v] if v in self.maybe else [])
-                if unsure:
-                    self.say('LIT %d' % count)
-                    for x in unsure:
-                        self.need_unset(x); self.at(self.slot(x)); self.say('@ LIT -2 NE'); self.say('LIT 16 MUL ADD' if x == v else 'ADD')
-                    self.say('LIT %d EQ ZBRANCH %s' % (HASHED - 1, l))
-                self.say('LIT %d LIT %d !' % (HASHED, SITE))
-                if unsure: self.say('%s:' % l)
-        self.binds += 1; self.at(self.slot(v)); self.say('!'); self.sure.add(v); self.maybe.add(v)
+        """The value on the stack becomes that of v"""
+        self.new_var(v); self.binds += 1; self.at(self.slot(v)); self.say('!'); self.sure.add(v)
 
     def need_unset(self, v):
         if (self.name, v) not in self.u.unset: self.u.unset.add((self.name, v)); self.u.changed = True
@@ -234,14 +215,13 @@ class Fn:
 
     # ---- a function ----
     def go(self):
-        self.ranged = set(self.find_ranged(self.body)); self.sure = set(self.params); self.maybe = set(self.params); self.whole = set(); self.finish = self.label()
+        self.ranged = set(self.find_ranged(self.body)); self.sure = set(self.params); self.whole = set(); self.finish = self.label()
         self.d = 0; k = self.block(self.body); self.result(k); body = self.out; self.out = []
         self.size = len(self.vars) + self.most_hidden + 1
         self.say('%s:' % self.u.entry(self.name)); self.at('r'); self.say('! ROOM')
         for j in reversed(range(len(self.params))): self.at(j); self.say('!')
         for v in self.vars:
             if (self.name, v) in self.u.unset: self.say('LIT %d' % UNSET); self.at(self.slot(v)); self.say('!')
-        if len(self.params) >= HASHED: self.touch(); self.say('LIT %d LIT %d !' % (HASHED, SITE))
         self.out += body; self.say(self.finish + ':'); self.at('r'); self.say('@ GO')
 
     # ---- what a call must not lose ----
@@ -344,11 +324,7 @@ class Fn:
             if w in self.params: raise No('sets %s, a parameter' % w)
             i = self.value(b, i + 1); self.hold(); self.u.plain(w); self.say('DUP LIT {slot:%s} !' % w); return i
         if x == 'return':
-            self.u.returns.add(self.name); self.touch(); self.say('LIT {site:%s} LIT %d !' % (self.name, SITE)); self.touched = False
-            called = len(self.called); i = self.expr(b, i); self.result(self.k); self.returned |= set(self.called[called:])
-            if self.touched: self.say('LIT %d @ LIT {site:%s} EQ ZBRANCH {astray}' % (SITE, self.name))
-            self.touched = True
-            self.say('DROPS:%d:%s' % (self.d - 1, ','.join(self.under)))
+            i = self.expr(b, i); self.result(self.k); self.say('DROPS:%d:%s' % (self.d - 1, ','.join(self.under)))
             self.say('BRANCH %s' % self.finish); self.k = 0; return i
         t, v = self.what(x)
         if t == 'var': self.load(v); return i
@@ -370,8 +346,6 @@ class Fn:
 
     def call(self, f, b, i):
         params = self.u.src.functions[f][0]; self.u.calls.setdefault(self.name, set()).add(f)
-        self.called.append(f)
-        if f in self.u.touch: self.touch()
         self.saves += 1; k = str(self.saves); mark = 'SAVE:%s:%s' % (f, k); self.say(mark); self.under.append(k); binds = self.binds; more = ''
         for p in params:
             i = self.value(b, i); self.hold()
@@ -478,7 +452,7 @@ class Fn:
     def may(self, b):
         """What a loop's block assigns may have its value from the round before"""
         for v in self.assigned(b):
-            if v in self.params or v[:6] == 'local/' or v in self.ranged and v not in self.u.src.data and v not in self.u.src.functions: self.new_var(v); self.maybe.add(v)
+            if v in self.params or v[:6] == 'local/' or v in self.ranged and v not in self.u.src.data and v not in self.u.src.functions: self.new_var(v)
 
     def loop(self, body, inside):
         """The state after a loop is that before it, less what the body may change"""
@@ -552,7 +526,7 @@ class Unit:
         self.text, self.src = text, Source(text); self.why = {}
         self.data = self.src.data; every = dict(self.src.functions)
         while True:
-            try_ = [n for n in every if n not in self.why]; self.kind, self.result, self.unset, self.calls, self.places = {}, {}, set(), {}, {}; self.blocks = set(); self.touch = set(); self.returns = set(); before = len(self.why)
+            try_ = [n for n in every if n not in self.why]; self.kind, self.result, self.unset, self.calls, self.places = {}, {}, set(), {}, {}; self.blocks = set(); before = len(self.why)
             while True:
                 self.changed = False; self.labels = 0; self.errors = {}; self.guards, self.plains = [], []; self.out = []; self.fns = {}
                 for n in try_:
@@ -562,7 +536,6 @@ class Unit:
                     self.fns[n] = f; self.out += f.out
                     if self.places.get(n) != len(f.vars): self.places[n] = len(f.vars); self.changed = True
                 if not self.changed or len(self.why) > before: break
-            if len(self.why) == before: self.astray(try_)
             for n in try_:
                 for c in sorted(self.calls.get(n, ())):
                     if c in self.why and n not in self.why: self.why[n] = 'calls %s, which is not compiled' % c
@@ -574,15 +547,6 @@ class Unit:
         names = set(names); todo = list(names)
         while todo: new = self.calls.get(todo.pop(), set()) - names; names |= new; todo += new
         return names
-
-    def astray(self, names):
-        """A return whose value another function works out, that uses return and is waiting further out: the evaluator returns from that one.
-        Compiled code cannot leave a compiled function that is not the innermost"""
-        for n in names:
-            inside = self.reach(self.fns[n].returned)
-            for h in names:
-                if h != n and h in inside and h in self.returns and n in self.reach([h]):
-                    self.why[n] = 'returns a value that %s may work out: both use return, and each can call the other' % h; break
 
     def label(self): self.labels += 1; return 'L%d' % self.labels
     def entry(self, f): return 'F%d' % (list(self.src.functions).index(f) + 1)
@@ -627,8 +591,7 @@ def shorter(ops):
             if back(1)[0] in ('INT', 'NONE', 'DUP') or back(1) == ('LIT', '-1'): out.pop(); continue
             if back(1) == get and cell(back(2)): del out[-2:]; continue
             if back(1) == put and cell(back(2)):                         # a value given to a variable and not used further
-                n = 6 if back(3) == put and back(4) == ('LIT', '%d' % SITE) else 3
-                if back(n) == ('DUP', ''): del out[-n]; continue
+                if back(3) == ('DUP', ''): del out[-3]; continue
         elif op == get and cell(back(1)):
             v = back(1)
             if back(2) == put and back(3) == v: out[-3:] = [('DUP', ''), v, put]; continue
@@ -728,7 +691,6 @@ class Writer:
             elif what[0] == '.': base = 'g2m/code :' + code; off = int(what[1:])
             elif what[:2] == 'v:': f, v = what[2:].split(':'); f = u.fns[f]; base = '+ 1 g2m/at %s.entry' % f.name; off = 4 + len(f.params) + (f.size - 1 if v == 'r' else int(v))
             elif what[:5] == 'slot:': base = "g2m/slot '" + what[5:]; off = 0
-            elif what[:5] == 'site:': base = 'g2m/number-at + 3 g2m/at :' + what[5:]; off = 0
             elif what[:5] == 'masm:': base = 'g2m/code :' + what[5:]; off = 0
             elif what[:5] == 'word:': single.append("g2m/put-word :%s %d '%s" % (code, at, what[5:])); continue
             elif what == 'floor': base = '+ 33 g2m/words-at'; off = 0

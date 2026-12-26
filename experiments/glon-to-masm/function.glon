@@ -3,7 +3,7 @@
 ;; ---- what is said ----
 ;; o/type and o/value hold one item for each token of the masm to be written:
 ;;   1 a number   2 a label, here   3 a label, gone to   4 a word of op/names   5 an address of support.glon, of op/fills
-;;   6 the place of a global   7 where a function was made   8 a word as a value   9 a place in the same piece, in write.glon alone
+;;   6 the place of a global   8 a word as a value   9 a place in the same piece, in write.glon alone
 ;;   10 the code of a masm word
 ;;   11 a cell of a function's own: 64 * function + its number, which is c/back for the address to go back to
 ;; and what settle.glon puts code in the place of, with the number of a call in k/from:
@@ -15,8 +15,8 @@ op/names: reduce [ "LIT" "INT" "ZBRANCH" "BRANCH" "" "" "DUP" "DROP" "@" "!" "AD
     "REG_SP" "SCRATCH_A" ]
 ;; JSR is LIT and where to go on, BRANCH; GO is LIT REG_IP !
 op/sizes: [ 2 2 2 5 7 3 1 1 1 1 2 2 2 2 2 2 2 2 2 2 2 2 2 ]
-op/fills: [ {deep} {raise} {astray} {over} {integers} {integer} {add} {subtract} {multiply} {divide} {equal} {hold} {block-at} {block-len} {run} {floor} ]
-op/fill-names: reduce [ "deep" "raise" "astray" "over" "integers" "integer" "add" "subtract" "multiply" "divide" "equal" "hold" "block-at" "block-len" "run" "floor" ]
+op/fills: [ {deep} {raise} {over} {integers} {integer} {add} {subtract} {multiply} {divide} {equal} {hold} {block-at} {block-len} {run} {floor} ]
+op/fill-names: reduce [ "deep" "raise" "over" "integers" "integer" "add" "subtract" "multiply" "divide" "equal" "hold" "block-at" "block-len" "run" "floor" ]
 op/teach: func [words type from] [
     i: 0
     loop/while [ < i block-len words ] [ b/set o/words o/symbol block-at words i + type * 16 + from i  i: + i 1 ]
@@ -172,8 +172,6 @@ u/saved: b/make u/most            ;; and those that calls keep there
 u/from: b/make u/most             ;; its code in o/type
 u/to: b/make u/most
 u/result: b/make u/most           ;; what is known of its result, as v/kind
-u/touch: b/make u/most            ;; 1: changes RV_SITE
-u/returns: b/make u/most          ;; 1: uses return
 u/why: b/make u/most              ;; 0, or 1 + where the reason begins in u/reasons
 u/why-end: b/make u/most
 u/reasons: b/make 20000
@@ -195,7 +193,6 @@ k/most: 10000
 k/count: 0
 k/from: b/make k/most
 k/to: b/make k/most
-k/inside: b/make k/most           ;; 1: to work out what is returned
 k/outer: b/make k/most            ;; the call whose arguments it is in, or -1
 k/late: b/make k/most             ;; 1: an argument gives a variable a value
 k/wanted: b/make k/most           ;; the variables wanted after it, if it may come back to the function
@@ -225,7 +222,6 @@ v/ranged: b/make n/most           ;; the word of a loop/range
 v/index: b/make n/most            ;; 32 * serial + the variable's number
 c/vars: 0
 c/sure: 0                         ;; variables that have a value here
-c/maybe: 0                        ;; and those that may
 c/whole: 0                        ;; and those that hold an integer
 c/k: 0                            ;; what is known of the value just said: as v/kind
 c/known: 0                        ;; 1 + the variable it came from, or 0
@@ -234,10 +230,8 @@ c/deepest: 0
 c/hidden: 0                       ;; counters of loops
 c/most-hidden: 0
 c/binds: 0
-c/touched: 0
 c/finish: 0
 c/under: -1                       ;; the innermost call whose arguments are being said
-c/returning: 0                    ;; how many returns are waiting for their value
 c/label: func [] [ either < u/labels 19990 [ none ] [ c/never "too many labels" ] u/labels: + u/labels 1  u/labels ]
 c/push: func [] [ c/d: + c/d 1  either > c/d c/deepest [ c/deepest: c/d ] [ none ] ]
 c/pop: func [n] [ c/d: - c/d n ]
@@ -284,7 +278,6 @@ c/block-in: func [known] [
 ;; before a value goes into a variable
 c/hold: func [] [ either > c/k 3 [ say [ JSR {hold} ]  c/k: 1 ] [ none ] ]
 c/need-unset: func [v] [ c/raise-to v/unset c/var v 1 ]
-c/touch: func [] [ c/touched: 1  c/raise-to u/touch c/f 1 ]
 
 ;; ---- before the code: which names are local ----
 c/set-name?: func [i] [ either = 4 s/raw-at f/kind i [ = 0 n/slash? s/raw-at f/value i ] [ 0 ] ]
@@ -322,38 +315,12 @@ c/parameters: func [] [
 ]
 
 ;; ---- variables ----
-;; The value on the stack becomes that of v.  A call's fourth name makes the evaluator build an index, which overwrites RV_SITE,
-;; where `return` keeps its function while its argument is worked out: such a return goes astray, here too.
-c/site: 24619
+;; the value on the stack becomes that of v
 c/bind: func [v] [
-    i: 0
-    others: 0
-    count: 0
-    loop/while [ < i c/vars ] [
-        either either = i v [ 0 ] [ bit/has c/maybe i ] [ others: + others 1  count: + count bit/has c/sure i ] [ none ]
-        i: + i 1
-    ]
-    either either bit/has c/sure v [ 0 ] [ either < count 4 [ >= others 3 ] [ 0 ] ] [
-        c/touch
-        l: c/label
-        either + - others count bit/has c/maybe v [
-            say [ LIT ] num count
-            i: 0
-            loop/while [ < i c/vars ] [
-                either either either = i v [ 0 ] [ bit/has c/maybe i ] [ = 0 bit/has c/sure i ] [ 0 ] [ c/count-unset i say [ ADD ] ] [ none ]
-                i: + i 1
-            ]
-            either bit/has c/maybe v [ c/count-unset v say [ LIT 16 MUL ADD ] ] [ none ]
-            say [ LIT 3 EQ ZBRANCH ] ref l
-            say [ LIT 4 LIT 24619 ! ] def l
-        ] [ say [ LIT 4 LIT 24619 ! ] ]
-    ] [ none ]
     c/binds: + c/binds 1
     at v say [ ! ]
     c/sure: bit/with c/sure v
-    c/maybe: bit/with c/maybe v
 ]
-c/count-unset: func [v] [ c/need-unset v at v say [ @ LIT -2 NE ] ]
 c/slot-store: func [name] [ b/set u/plain name u/pass  say [ DUP LIT ] o/add 6 name say [ ! ] ]
 c/no-name: func [before name after] [ c/no before put/name name put/text after c/refuse ]
 put/name: func [name] [ put/some n/texts s/raw-at n/start name n/length name ]
