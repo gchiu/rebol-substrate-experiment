@@ -39,3 +39,25 @@ Absolute times on another machine differ, the instructions do not.
 
 **Room.** With the task module loaded 3,139 cells of code are free; `support.glon` takes 2,553 of them, so 586 are left for a compiled program.
 The traffic simulation (2,257 cells) does not fit beside the task module.
+
+# Putting a bound on it
+
+`../../../research/glon-to-masm/latency/pause.py`, `primes 1500`, one other task that ticks. The first way needs nothing new. The second is compiled code changed by hand, to see what it would give.
+
+| | longest wait, instructions | all of it, instructions | longest wait, fast S1 |
+|---|---:|---:|---:|
+| evaluated, one call | 71,962,173 | 71,962,173 | 95 ms |
+| compiled, one call | 1,312,984 | 1,312,984 | 1.6 ms |
+| **1.** an evaluated loop that yields; each compiled call does 1 number | 34,960 | 21,289,209 | 0.11 ms |
+| each does 10 | 37,162 | 3,309,585 | 0.11 ms |
+| each does 50 | 73,157 | 1,709,025 | 0.15 ms |
+| **2.** the compiled loop itself yields, every round | 24,721 | 4,518,814 | 0.06 ms |
+| every 10 rounds | 27,022 | 1,646,793 | 0.04 ms |
+| every 50 | 63,597 | 1,391,313 | 0.11 ms |
+| counts, but never yields | 1,329,572 | 1,329,572 | 1.5 ms |
+
+- **What can be done today**: give the work to compiled code in pieces, and yield between them in evaluated code. Pieces of 50 cost 30% more work and make the longest wait 18 times shorter. It needs nothing new, and the program says where it gives way.
+- **What could be compiled**: a `yield` that the source has. It costs 6% where the first way costs 30%, and works in the middle of nested loops. The code must keep the variables of all functions that wait, must hide its plain
+  addresses from the collector (they are kept as numbers), and must look whether it is in a task at all. Two tasks in the same compiled function, with collections in between, gave the right answers (125 and 184).
+- **Not advised**: compiled code that gives way by itself. Tasks here are cooperative. What a program does between two `yield`s is not interrupted, and programs may rely on that; compiling one would then change what it does.
+- In all of them the bound holds only for work that ends in small steps. One collection of garbage, or the loading of a module (some 0.6 s for the traffic step in fast S1), is still one piece.

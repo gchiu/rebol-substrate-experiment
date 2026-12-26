@@ -49,6 +49,10 @@ In Glon a function that assigns `i:` writes to the global `i`, if the program ha
 changed a program's globals with these names, without a word, or crashed. They have names of their own now (`g2m-i`). The random tests had no such names, and have them in one program
 of three now: with the old support code 22 of 60 programs differ.
 
+### A bug of the published integration branch, repaired here
+
+A module that was replaced while its code was being left could later write over live memory. `modules/README.md` has the cause.
+
 ### A bug of stages 1 to 3, repaired here
 
 If a compiled function was redefined and garbage was then collected, the next call of another function of the same file could write over live memory. `modules/README.md` has the cause.
@@ -79,7 +83,7 @@ what is on the stack, leave. `link.glon` refuses to load into a runtime that is 
 
 ## Loading, replacing, taking out
 
-`modules/` is an experiment with compiled code that comes and goes in a running Glon: it works, in code space that is used again.
+`modules/` is an experiment with compiled code that comes and goes in a running Glon: it works, in code space that is used again, and with `unpack.glon` without using anything up.
 
 ## How it is tested
 
@@ -90,8 +94,9 @@ what is on the stack, leave. `link.glon` refuses to load into a runtime that is 
 | `tasks.py`, fast interpreter | 400 random programs in tasks | no difference |
 | `modules/test.py`, three back ends | 2,300 random programs loaded, one over the other | no difference |
 | `compare.py` | `compile.glon` and `reference.py`, the same compiler in Python: the same file, or the same refusals; 400 random programs and `programs/`, `refused/` | no difference |
-| `check-mistakes.py` | 53 mistakes put into the compiler, the support code or the module loader | all noticed: `results/mistakes.txt` |
-| `lean/prove.sh` | below | 46 theorems, 175 pieces of code |
+| `check-mistakes.py` | 58 mistakes put into the compiler, the support code or the module loader | all noticed: `results/mistakes.txt` |
+| `lean/prove.sh` | below | 53 theorems, 175 pieces of code; `modules.glon` against its model, 1,000 random sequences |
+| `modules/replace.py`, three back ends | the same module replaced again and again, also while a program runs | no difference |
 | `windows.py` | native Windows, against what Linux did; stage 3, not yet this branch | no difference; [results/windows.txt](results/windows.txt) |
 
 What the 1,000 programs show, counted by call: 24,534 the same with compiled code; 5,815 the same but evaluated both times (redefined words, arguments of other types, refused
@@ -111,7 +116,7 @@ Not tested: compiled code together with the network, file and window modules. Th
 
 ## What Lean 4 proves
 
-`lean/prove.sh` checks 46 theorems, on the pinned model of S1's arithmetic and Lean's three usual axioms:
+`lean/prove.sh` checks 53 theorems, on the pinned model of S1's arithmetic and Lean's three usual axioms:
 
 - `Templates.lean`: each operation gives what the rule says, or goes to the right error, for all arguments: `+ - * /` with 60-bit
   overflow and division by zero, comparison, `=` of any two values, the type check, and truth.
@@ -126,13 +131,19 @@ Not tested: compiled code together with the network, file and window modules. Th
 - `Compose.lean`: **composition**, for every program of a part of the language: integers, `+ - * /`, comparisons, `either`, variables, assignment, `loop/while`, `return`, and calls, also of itself. If
   the rules give a result, the compiled program gives it and leaves the stack as it was; if they give an error, the compiled program goes to that error. It includes which variables are kept across a call.
 
+- `Modules.lean`: **modules**, as a model. After any sequence of loading, failing, taking out, leaving and coming back, no module's code lies over another's or outside the arena, code that is still gone back to is still
+  there, and a unit is closed at most once and only while its functions are kept. And a slot that nothing in use points into can be written to: the program reaches the same cells, with the same contents.
+
+`check-modules.py` compares that model with `modules.glon`: 15,169 steps, the same modules at the same places, as many open units and closings. With `g2m/close` as first published, 56 of 100 sequences differ.
+Not proved for modules: that the list of places looked at is complete, the masm of the search, `g2m/up`, and that the model of the collector is the collector.
+
 `check-compose.py` ties that to the real thing: the proved compiler writes the same code as `reference.py` in 4,500 random programs, before the last tidying (whose rules are proved one by one), and the
 rules give what the evaluator gives in 3,000. `check-templates.py` compares the proved code with what `reference.py` writes and with `support.glon`: 175 pieces.
 `compare.py` is what ties the Glon compiler to `reference.py`.
 
 Preparing the proof of `*` found a mistake that random tests had missed: `* -576460752303423488 -1` gave a number, not an overflow.
 
-Not proved, only tested: blocks, globals, `loop/repeat`, `loop/range`, values that are not integers and variables without a value *as parts of a whole program*; `g2m/enter`, linking, modules, and
+Not proved, only tested: blocks, globals, `loop/repeat`, `loop/range`, values that are not integers and variables without a value *as parts of a whole program*; `g2m/enter`, linking, and
 **leaving compiled code, where the fault above was**; that the check of masm words is right; that there is room on the stacks; that masm places the instructions as listed; that blocks, stacks and named cells do
 not overlap.
 

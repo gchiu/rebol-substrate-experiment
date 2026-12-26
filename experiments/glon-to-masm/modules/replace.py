@@ -4,13 +4,15 @@ BUILD/run/glon runs programs and BUILD/glon also has the file module; BACKEND: o
 
 hard      functions of old versions that are kept, all slots held, a version replaced while it runs, a file that was cut short
 once      an ordinary module replaced while it runs is closed once only: by then the collector may have given its functions' memory to something else
+between   what a block in another slot points to, or only a running block has, is held
+gone      a module that is taken out is gone
 reloads   two versions in turn, RELOADS times: the answers, and how much permanent memory that took
-live      the traffic simulation goes on while its rules are read from disk, ROUNDS times, against the evaluator"""
+live      the traffic simulation goes on while its rules are read from disk, ROUNDS times, against the evaluator; not with 0"""
 import os, re, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 H = os.path.dirname(os.path.abspath(__file__)); UP = os.path.dirname(H); R = os.path.abspath(UP + '/../..')
 S, L, M, U = UP + '/support.glon', UP + '/link.glon', H + '/modules.glon', H + '/unpack.glon'
-WANT = {'hard': '18 18 9 9 18 9 165 1 165 18 9 18 70 18 18 1 12 165 70 63 1 70', 'once': '12 1001 0 1002 70'}
+WANT = {'hard': '18 18 9 9 18 9 165 1 165 18 9 18 70 18 18 1 12 165 70 63 1 70', 'once': '12 1001 0 1002 70', 'between': '0 0 0 1 0 0 0 1', 'gone': '165 1 1 165'}
 TURNS = '''[ g2m/slots 3 8192  rounds: 0  wrong: 0
 turn: func [ text want other ] [ g2m/load text  either = want sum 5 [ none ] [ set 'wrong + wrong 1 ]  either = other odd 0 [ none ] [ set 'wrong + wrong 1 ]  set 'rounds + rounds 1 ]
 turn v1 165 12  before: lhp  loop/repeat %d [ turn v2 70 63 turn v1 165 12 ]  print rounds print wrong print - lhp before none ]'''
@@ -65,9 +67,9 @@ def main():
     write('lhp.glon', '[ lhp: func [] [ g2m/number-at 25035 ] none ]'); base = [S, L, M, U, 'words.glon', 'one.glon', text('v1', packed), text('v2', read('two.packed')), text('v3', cut), 'lhp.glon']
     ordinary = [S, L, M, write('gc.glon', '[ gc: masm 0 [ CALL collect ARITY 0 EXIT ] none ]'), 'one.glon', 'one.module', staged()]; n = reloads // 2; turns = write('turns.glon', TURNS % n); jobs = []
     for g in [glon] + others:
-        for name, want, files in ('hard', WANT['hard'], base + [H + '/replace/hard.glon']), ('once', WANT['once'], ordinary + [H + '/replace/once.glon']), ('reloads', '%d 0 0' % (2 * n + 1), base + [turns]):
+        for name, want, files in ('hard', WANT['hard'], base + [H + '/replace/hard.glon']), ('once', WANT['once'], ordinary + [H + '/replace/once.glon']), ('between', WANT['between'], base + [H + '/replace/between.glon']), ('gone', WANT['gone'], ordinary + [H + '/replace/gone.glon']), ('reloads', '%d 0 0' % (2 * n + 1), base + [turns]):
             jobs.append((name + ', ' + os.path.basename(g), lambda g=g, want=want, files=files: (lambda got: (got == want, got))(' '.join(run(g, *files)))))
-    bad = 0; jobs.append(('live', lambda: live(build, rounds)))
+    bad = 0; jobs += [('live', lambda: live(build, rounds))] if rounds else []
     with ThreadPoolExecutor(3) as pool:
         for (name, _), (ok, said) in zip(jobs, pool.map(lambda j: j[1](), jobs)): bad += not ok; print('%-18s %s  %s' % (name, 'right' if ok else 'WRONG', said), flush=True)
     sys.exit(bad > 0)

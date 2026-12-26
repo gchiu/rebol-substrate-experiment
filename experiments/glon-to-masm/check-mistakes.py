@@ -61,8 +61,13 @@ MISTAKES = [                                                    # what, in which
     ('functions that may be given back their bodies are left to the collector', 'link.glon', "    g2m/set-item g2m/units 2 reduce [ g2m/w.block-at g2m/units 2 :f :copy ]\n", "", 'modules/test.py'),
     ('an older unit with the same names goes on', 'link.glon', "    g2m/close-older functions\n", "", 'modules/test.py'),
     ('room is used again while a task has still to come back to it', 'modules/modules.glon', "g2m/w.either g2m/leaving [ none ] [ g2m/modules ]", "g2m/modules", 'modules/test.py'),
-    ('a module that is taken out keeps its functions', 'modules/modules.glon', "g2m/w.block-at m 4 [ none ] [ g2m/close g2m/w.block-at m 4 ]\n        g2m/set-item", "g2m/w.block-at m 4 [ none ] [ none ]\n        g2m/set-item", 'modules/test.py'),
+    ('a module that is taken out keeps its functions', 'modules/modules.glon', "g2m/w.block-at m 4 [ none ] [ g2m/close g2m/w.block-at m 4 ]\n        g2m/set-item", "g2m/w.block-at m 4 [ none ] [ none ]\n        g2m/set-item", 'modules/replace.py'),
     ('a module is put over the one before it', 'modules/modules.glon', "[ at: to  again: 1 ]", "[ none ]", 'modules/test.py'),
+    ('a unit is closed a second time', 'link.glon', "    g2m-b: none\n    g2m-u: g2m/units\n", "    g2m/pick table none\n    g2m-b: none\n    g2m-u: g2m/units\n", 'modules/replace.py'),
+    ('slots: it is not looked at what running functions hold', 'modules/unpack.glon', "g2m/number-at 2 g2m/place 0 low size", "g2m/place 0 g2m/place 0 low size", 'modules/replace.py'),
+    ('slots: objects are not looked at', 'modules/unpack.glon', "LIT SCRATCH_D @ LIT REG_HP @ LT ZBRANCH po-done", "BRANCH po-done", 'modules/replace.py'),
+    ('slots: the other slots are not looked at', 'modules/unpack.glon', "g2m/place 1 low low size", "g2m/place 1 g2m/slots-at low size", 'modules/replace.py'),
+    ('slots: a file that is cut short is taken', 'modules/unpack.glon', "g2m/w.= g2m/next-number 1000000007 [ none ]", "1 [ none ]", 'modules/replace.py'),
 ]
 
 
@@ -74,8 +79,8 @@ def main():
         what, name, old, new = MISTAKES[k][:4]; test = (MISTAKES[k][4:] or ('fuzz.py',))[0]; d = '%s/%d' % (work, k); shutil.rmtree(d, True); shutil.copytree(H, d, ignore=shutil.ignore_patterns('lean', 'results', '__pycache__')); text = open('%s/%s' % (d, name)).read()
         if text.count(old) != 1: sys.exit('%d times in %s: %s' % (text.count(old), name, old))
         open('%s/%s' % (d, name), 'w').write(text.replace(old, new))
-        p = subprocess.run([sys.executable, d + '/' + test, glon, d + '/work', n if test != 'modules/test.py' else '3', '1'], capture_output=True, text=True, env=dict(os.environ, GLON_TASK=os.path.abspath(H + '/../../modules/task.glon')))
-        m = re.search(r'DIFFERENT (\d+)', p.stdout) or (re.search(r'(\d+) differ', p.stdout) if test == 'modules/test.py' and p.returncode else None); shutil.rmtree(d); return what, m, p.stderr[-200:]
+        p = subprocess.run([sys.executable, d + '/' + test] + ([os.path.dirname(os.path.dirname(glon)), d + '/work', '6', '0'] if test == 'modules/replace.py' else [glon, d + '/work', n if test != 'modules/test.py' else '3', '1']), capture_output=True, text=True, env=dict(os.environ, GLON_TASK=os.path.abspath(H + '/../../modules/task.glon')))
+        m = re.search(r'DIFFERENT (\d+)', p.stdout) or (re.search(r'(\d+) differ', p.stdout) if test == 'modules/test.py' and p.returncode else None) or (re.search(r'([1-9]\d*)', str(p.stdout.count(' WRONG '))) if test == 'modules/replace.py' else None); shutil.rmtree(d); return what, m, p.stderr[-200:]
     with ThreadPoolExecutor(2) as pool:
         for what, m, error in pool.map(one, which): missed += not m; print('%-55s %s' % (what, '%s programs differ' % m[1] if m else 'NOT NOTICED ' + error), flush=True)
     sys.exit(missed > 0)

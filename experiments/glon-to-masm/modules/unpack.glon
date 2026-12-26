@@ -86,11 +86,12 @@ g2m/slots: func [count size] [
 g2m/held: func [k] [
     low: g2m/w.+ g2m/slots-at g2m/w.* k g2m/slot-size
     size: g2m/slot-size
-    ;; the return stack, the registers, and the objects; the tasks; permanent memory, but not the slots
+    ;; the return stack, the registers, and the objects; the tasks; permanent memory, the other slots too: a program's masm
+    ;; words may have put something of this one into a block of another
     n: g2m/pointers g2m/number-at 2 g2m/place 0 low size
     n: g2m/w.+ n g2m/pointers g2m/place 3 g2m/w.+ g2m/place 4 g2m/place 5 low size
-    n: g2m/w.+ n g2m/pointers g2m/place 1 g2m/slots-at low size
-    n: g2m/w.+ n g2m/pointers g2m/w.+ g2m/slots-at g2m/w.* g2m/slot-count size g2m/number-at 25035 low size
+    n: g2m/w.+ n g2m/pointers g2m/place 1 low low size
+    n: g2m/w.+ n g2m/pointers g2m/w.+ low size g2m/number-at 25035 low size
     ;; the data stack, which is short.  Not the code: what a module puts there are addresses of code, of tables and of variables
     at: g2m/number-at 1
     g2m/w.loop/while [ g2m/w.< at g2m/stack-top ] [

@@ -1,0 +1,19 @@
+;; between.glon -- what holds a slot: a block in another slot; a block that runs, and that nothing else knows.  And a module that is taken out is gone
+[
+g2m/slots 2 512
+a: g2m/slots-at
+b: + a g2m/slot-size
+g2m/collect
+print g2m/held 0 print g2m/held 1
+g2m/put-value + a 32 g2m/as-block + b 64
+print g2m/held 0 print g2m/held 1
+print g2m/free-slot
+g2m/put-value + a 32 0
+g2m/collect print g2m/held 1
+set 'g2m/cell-next b set 'g2m/cell-end + b g2m/slot-size
+from: [ g2m/collect print either g2m/held 1 [ 1 ] [ 0 ] ]
+fill: func [ to i ] [ loop/while [ < i block-len from ] [ g2m/set-item to i g2m/w.block-at from i i: + i 1 ] ]
+fill g2m/block block-len from 0
+g2m/collect print g2m/held 1
+do g2m/as-block b
+none ]

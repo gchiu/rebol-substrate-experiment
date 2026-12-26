@@ -1,7 +1,7 @@
 # Loading compiled code into a running Glon
 
 Can compiled functions be loaded into a Glon that is running, replaced by newer ones and taken out again, safely? Yes, on S1, the runtime and the host as
-they are. What limits it is not the code space but the runtime's table of functions, which the reader fills and nothing empties.
+they are. What limits it is not the code space but the runtime's table of functions, which the reader fills and nothing empties; `unpack.glon` does without the reader, and then nothing does.
 
     GLON=OUT/glon ../glon-to-masm area.glon area.masm.glon          # as always
     ./image.py OUT/run/glon area.masm.glon area.module.glon
@@ -38,6 +38,31 @@ A unit's table has the addresses of its functions, and the collector does not fo
 the next call of another function of the unit then gave all of them their bodies back, the collected one too, and wrote over whatever was there by then.
 Stages 1, 2 and 3 have this. It takes a redefinition, then a collection, then a call; the three lines are in `test.py`
 ("a compiled file without a module"). It is repaired in `../link.glon`: units keep their functions. An older unit with a function of the same name is now closed too, when a compiled file is loaded.
+
+## A second fault, repaired after the integration branch was published
+
+A module that is taken out while its code is being left was closed at once, and closed again when its room was given back. By then the collector may have given the memory of its functions
+to something else, and the second closing wrote over it. `replace/once.glon` shows it. Now a unit is closed only while its functions are still kept. Lean proves that this is so after any sequence of loading, taking out and leaving,
+and that it was not before (`../lean/Modules.lean`: `always`, `twice`).
+
+## Replacing without end: `unpack.glon`
+
+What the reader reads is never given back, so an ordinary module can be loaded 64 times. `pack.py` writes a module as numbers, and `unpack.glon` makes its blocks and functions from them, in slots of permanent memory that are used in turn.
+A slot is written to only when no cell in use anywhere points into it. How, and why not otherwise, is in `../../../research/function-table/README.md`.
+
+    ./pack.py OUT-DIR a.masm a.module b.masm b.module      ; a.packed, b.packed, words.glon
+    g2m/slots 3 8192                                       ; once: how many, and how many cells each
+    g2m/load TEXT                                          ; again and again; TEXT is what a .packed file has, from a file for example
+
+`replace.py` tests it: old functions that are kept, all slots held, a version replaced while it runs, a file cut short, a block in one slot that points into another; 3,000 replacements in a row
+(native; 400 in each interpreter); and **a traffic simulation that goes on while its rules are read from disk 60 times**, in every state the same as evaluated. No permanent memory and no place in the table of functions was used up.
+
+- A replacement takes 15 ms in native Glon, 130 in the fast interpreter, 210 in frozen S1 for the small test module; the traffic step takes about 0.6 s in the fast one. Nothing else runs meanwhile.
+- Functions made this way have no place in the table, so `return` and a `func` inside a function do not work in them. `pack.py` refuses such a module; it can still be loaded in the ordinary way.
+- When every slot is held, loading is refused (`SIN! g2m every-slot-is-held`), and all goes on as it was.
+- It must not be used inside a task.
+- Newly loaded code is executed by S1, also in a native Glon: `../results/where.md`.
+- Nothing checks that a compiled file or module was made by the compiler that belongs to this `link.glon`. An older one is taken, and may do wrong.
 
 ## Tests
 
@@ -79,4 +104,4 @@ Beside `modules/task.glon` about 580 cells are free for the arena.
 
 ## If it is to go on
 
-Worth doing: let the compiler write modules, and unload one that keeps being left. Not possible without changing the runtime: giving back places in the table of functions, or room of `masm` words.
+Worth doing: let the compiler write modules, unload one that keeps being left, and let a compiled file say which compiler made it. Not possible without changing the runtime: giving back places in the table of functions to ordinary source, or room of `masm` words.
