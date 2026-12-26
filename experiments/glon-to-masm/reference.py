@@ -780,6 +780,7 @@ class Writer:
         for n in leaves:
             f = u.fns[n]
             for i, (level, before, b, j, depth, call, under, sure) in enumerate(f.sites):
+                if '%s:%d' % (n, i) not in self.at_site: continue                 # in code that is never reached, and was left out
                 p, at = self.at_site['%s:%d' % (n, i)]; rest = f.rest(i); saved = f.order(f.wanted.get(call[0], ())) if call else []; self.lines.append('do [')
                 if rest: self.lines.append('%s.rest%d: func [g2m-v g2m-s g2m-c] %s' % (n, i + 1, self.source(f, rest)))
                 self.lines.append('g2m/sites: reduce [ g2m/sites + g2m/code :%s %d %d %d %d [%s] %d %d %s ]' % (self.piece(p), at, base, cells, depth + f.counted(under),

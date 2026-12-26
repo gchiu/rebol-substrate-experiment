@@ -2,4 +2,5 @@
 ;; a parameter that is not a plain word: the function is refused, and so is the one that calls it
 odd: func [ a [ ] b ] [ + a b ]
 uses: func [ n ] [ odd n 2 n ]
+numbered: func [a -576460752303423488 7] [ a ]          ;; a number is not to be taken for a name
 ]

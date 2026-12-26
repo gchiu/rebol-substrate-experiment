@@ -1,4 +1,4 @@
-;; expression.glon -- the Glon-to-masm compiler, part 3 of 6: the code of each expression, and going over all functions until nothing
+;; expression.glon -- the Glon-to-masm compiler, part 4 of 8: the code of each expression, and going over all functions until nothing
 ;; changes.  A word that takes i and e takes the form where something begins and the end of its block, and answers where it ends.
 ;;
 ;; A call of a Glon function takes some 90 of the return stack's 4,096 cells, so c/expression does all that has expressions in it
@@ -83,6 +83,7 @@ c/print: func [] [
 ;; ---- control ----
 c/truth?: 0                       ;; 1: the next expression is wanted as 0 or not 0
 c/either: func [name i e] [
+    op: c/before
     c/truth?: 1
     i: c/expression i e
     other: c/label
@@ -93,13 +94,17 @@ c/either: func [name i e] [
     d: c/d
     sure: c/sure
     whole: c/whole
+    c/within 1 s/raw-at f/next no e 0 0 0 0
     c/block yes
+    c/without op
     k: c/k
     say [ BRANCH ] ref end def other
     c/d: d
     yes: c/sure   c/sure: sure     sure: yes
     yes: c/whole  c/whole: whole   whole: yes
+    c/within 1 s/raw-at f/next no e 0 0 0 0
     c/block no
+    c/without op
     def end
     c/sure: bit/and c/sure sure
     c/whole: bit/and c/whole whole
@@ -131,6 +136,7 @@ c/look: func [name] [ either = name c/looked [ c/found: 1 ] [ none ] ]
 c/in-block: func [b do-it] [ c/each-assigned + b 1 s/raw-at f/next b :do-it ]
 c/may: func [b] [ c/in-block b :c/may-one ]
 c/while: func [name i e] [
+    op: c/before
     cond: c/literal i e name
     body: c/literal + 0 s/raw-at f/next i e name
     top: c/label
@@ -140,16 +146,22 @@ c/while: func [name i e] [
     c/in-block cond :c/not-whole
     c/in-block body :c/not-whole
     def top
+    after: s/raw-at f/next body
+    c/within 3 after e cond body 0 0
     i: + cond 1
+    end: e
     e: s/raw-at f/next cond
     either < i e [ none ] [ say [ LIT 0 ] c/push ]
     loop/while [ < i e ] [
         either < c/skip i e e [ i: c/expression i e  say [ DROP ] c/pop 1 ] [ c/truth?: 1  i: c/expression i e ]
     ]
+    c/without op
     say [ ZBRANCH ] ref out c/pop 1
     sure: c/sure
     whole: c/whole
+    c/within 2 after end cond body 0 0
     c/body body
+    c/without op
     say [ BRANCH ] ref top def out say [ NONE ]
     c/sure: sure
     c/whole: whole
@@ -184,6 +196,7 @@ c/hide: func [] [
     either < n c/back [ n ] [ c/never "too many loops in loops" ]
 ]
 c/repeat: func [name i e] [
+    op: c/before
     i: c/value i e
     body: c/literal i e name
     c/pop 1
@@ -198,7 +211,9 @@ c/repeat: func [name i e] [
     whole: c/whole
     def top at n say [ @ LIT 0 GT ZBRANCH ] ref out
     at n say [ @ LIT 16 SUB ] at n say [ ! ]
+    c/within 4 s/raw-at f/next body e 0 body n 0
     c/body body
+    c/without op
     say [ BRANCH ] ref top
     c/sure: sure
     c/whole: whole
@@ -219,6 +234,7 @@ c/range-word: func [i e] [
 c/bounds: func [i e] [
     ;; the two bounds, and what they are checked for
     i: c/value i e
+    c/old
     k: c/k
     i: c/value i e
     k2: c/k
@@ -238,6 +254,9 @@ c/range-give: func [w global] [
     ]
 ]
 c/range: func [name i e] [
+    op: c/before
+    word: i
+    c/comes 7 i
     w: c/range-word i e
     body: c/bounds + i 1 e
     n: c/hide
@@ -250,7 +269,10 @@ c/range: func [name i e] [
     before: either < v 0 [ 0 ] [ bit/has c/whole v ]
     c/may body
     c/in-block body :c/not-whole
+    c/before: op
+    c/within 5 s/raw-at f/next body e word body n m
     c/range-around w global top n m out body
+    c/without op
     c/looked: w
     c/found: 0
     c/in-block body :c/look
@@ -283,17 +305,22 @@ c/call-begins: func [name] [
     b/set k/outer k/count c/under
     b/set k/late k/count 0
     b/set k/wanted k/count 0
+    b/set k/depth k/count c/d
     o/add 12 k/count
     c/under: k/count
     k/count: + k/count 1
     g
 ]
-c/call: func [g call binds] [
+c/call: func [g call binds i e before] [
     c/under: s/raw-at k/outer call
     ;; an argument gives a variable a value: what is wanted after the call is kept after the arguments, and they are said again
     either = binds c/binds [ none ] [ b/set k/late call 1  o/add 14 call ]
-    say [ JSR ] ref + 22001 g o/add 13 call
-    c/pop s/raw-at u/arity g  c/got s/raw-at u/result g
+    say [ JSR ] ref + 22001 g
+    c/pop s/raw-at u/arity g
+    c/before: before
+    either s/raw-at u/leaves g [ place/add i e c/d call ] [ none ]
+    o/add 13 call
+    c/got s/raw-at u/result g
 ]
 c/return: func [] [
     c/raise-to u/result c/f c/k
@@ -353,6 +380,7 @@ c/simple: func [i] [
     ] ] ] ]
     s/raw-at f/next i
 ]
+c/masm?: func [name] [ either = name n/block-at [ 0 ] [ - 1 = name n/block-len ] ]
 c/block-args: func [name] [ either = name n/block-at [ 2 ] [ either = name n/block-len [ 1 ] [ s/raw-at m/args name ] ] ]
 c/block-op: func [name n] [
     either = name n/block-at [ c/pop n say [ JSR {block-at} ] c/got 5 ] [
@@ -363,10 +391,11 @@ c/block-op: func [name n] [
         either s/raw-at m/results name [ c/got 5 ] [ say [ LIT -1 ] c/got 3 ]
     ] ]
 ]
-c/argument: func [g j] [
+c/argument: func [g j i e] [
     ;; the value of a function's parameter j
     c/plainly
-    c/hold
+    c/hold i e
+    c/old
     j: + * 20 g j
     either s/raw-at v/block j [ c/block-in c/known ] [ none ]
     c/raise-to v/kind j c/k
@@ -374,6 +403,7 @@ c/argument: func [g j] [
 c/expression: func [i e] [
     either < i e [ none ] [ c/never c/missing ]
     truth: c/truth?
+    before: c/before
     c/truth?: 0
     c/known: 0
     kind: s/raw-at f/kind i
@@ -381,8 +411,10 @@ c/expression: func [i e] [
     how: either = kind 5 [ c/word name + i 1 e ] [ either = kind 4 [ 1 ] [ c/simple i  0 ] ]
     i: s/raw-at f/next i
     either = how 5 [
+        c/comes 2 name
         i: c/expression i e
         c/plainly
+        c/old
         k: c/k
         known: c/known
         binds: c/binds
@@ -391,36 +423,41 @@ c/expression: func [i e] [
         either number [ i: + i 1 ] [ i: c/expression i e  c/plainly ]
         c/number?: number
         c/finish-two s/raw-at n/word name k known binds s/raw-at f/value j - 1 truth
-    ] [ either = how 7 [ i: c/control s/raw-at n/word name name i e ] [ either = how 4 [
+    ] [ either = how 7 [ c/comes 2 name  i: c/control s/raw-at n/word name name i e ] [ either = how 4 [
         k: c/call-begins name
         number: c/under
         binds: c/binds
+        c/comes 3 k
         j: 0
         loop/while [ < j s/raw-at u/arity k ] [
             i: c/expression i e
-            c/argument k j
+            c/argument k j i e
             j: + j 1
         ]
-        c/call k number binds
+        c/call k number binds i e before
     ] [ either = how 8 [
         k: c/block-args name
+        c/comes either c/masm? name [ 4 ] [ 2 ] name
         j: 0
         loop/while [ < j k ] [
             i: c/expression i e
             c/plainly
+            c/old
             either j [ none ] [ c/block-in c/known ]                   ;; the first is a block, or usually one
             j: + j 1
         ]
         c/block-op name k
     ] [ either how [
-        either = how 2 [ name: s/raw-at f/value i  i: + i 1 ] [ none ]
+        either = how 2 [ c/comes 8 i  name: s/raw-at f/value i  i: + i 1 ] [
+            either = how 1 [ c/comes 1 - i 1 ] [ either = how 3 [ c/comes 6 c/skip i e ] [ c/comes 2 name ] ] ]
         i: c/expression i e
-        either = how 3 [ c/return ] [ c/plainly  either = how 1 [ c/hold c/assign name ] [ either = how 2 [ c/hold c/slot-store name ] [ c/print ] ] ]
+        either = how 3 [ c/return ] [ c/plainly  either = how 1 [ c/hold i e c/assign name ] [ either = how 2 [ c/hold i e c/slot-store name ] [ c/print ] ] ]
     ] [ none ] ] ] ] ]
     either truth [
         c/plainly
         either c/k [ say [ LIT 2 DIV ] ] [ none ]
     ] [ none ]
+    c/before: before
     i
 ]
 
@@ -438,13 +475,24 @@ c/turn: func [array from middle n] [
     b/copy array + from n array from - middle from
     b/copy array from c/temp 0 n
 ]
+c/no-ranged-parameter: func [i e] [
+    either s/raw-at u/leaves c/f [
+        loop/while [ < i e ] [
+            either = c/serial s/raw-at v/ranged s/raw-at f/value i [
+                c/no-name "gives a loop its parameter " s/raw-at f/value i ", and may have to be left for the evaluator"
+            ] [ none ]
+            i: + i 1
+        ]
+    ] [ none ]
+]
 c/function: func [f] [
     c/f: f
     c/serial: + c/serial 1
-    c/vars: 0  c/d: 0  c/deepest: 1  c/hidden: 0  c/most-hidden: 0  c/binds: 0  c/whole: 0  c/under: -1
+    c/vars: 0  c/d: 0  c/deepest: 1  c/hidden: 0  c/most-hidden: 0  c/binds: 0  c/whole: 0  c/under: -1  c/before: -1  c/level: -1
     c/parameters
     b: s/raw-at u/body f
     c/find-locals + b 1 s/raw-at f/next b
+    c/no-ranged-parameter + 1 s/raw-at u/params f s/raw-at f/next s/raw-at u/params f
     n: c/vars
     c/sure: - s/raw-at bit/of n 1
     c/finish: c/label
@@ -484,6 +532,7 @@ u/over-again: func [] [
     b/clear v/block * 20 u/count
     b/clear u/result u/count
     b/clear u/places u/count
+    b/clear u/leaves u/count
     k/count: 0
     before: u/refused
     u/changed: 1
@@ -493,7 +542,7 @@ u/over-again: func [] [
     either = before u/refused [ none ] [ u/over-again ]
 ]
 u/over: func [] [
-    u/changed: 0  u/labels: 0  e/count: 0  k/count: 0
+    u/changed: 0  u/labels: 0  e/count: 0  k/count: 0  z/count: 0  g/count: 0  place/count: 0
     u/pass: + u/pass 1
     o/n! 0
     f: 0

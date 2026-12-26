@@ -1,4 +1,4 @@
-;; settle.glon -- the Glon-to-masm compiler, part 4 of 6: what a call must not lose, and what does nothing.
+;; settle.glon -- the Glon-to-masm compiler, part 5 of 8: what a call must not lose, and what does nothing.
 ;;
 ;; The variables of a function are cells of its own, so a call that may come back to it must keep, on the data stack, those that are
 ;; still wanted after it.  Which ones can be said only when the whole function has been.  Then its code goes from o/type and o/value to
@@ -9,6 +9,7 @@ t/count: 8                        ;; the first 8 are no operation, so that one c
 t/op: b/make t/most               ;; a word of op/names, or -1: a label
 t/type: b/make t/most             ;; of its operand, as o/type; 0 none
 t/value: b/make t/most
+t/site: b/make t/most             ;; 1 + a number for place/f and the others: compiled code may be left at this JSR
 b/set t/op 0 99  b/set t/op 1 99  b/set t/op 2 99  b/set t/op 3 99  b/set t/op 4 99  b/set t/op 5 99  b/set t/op 6 99  b/set t/op 7 99
 
 ;; ---- what does nothing is left out ----
@@ -33,6 +34,7 @@ t/put: func [op type value] [
     either < t/count t/most [ none ] [ c/never "too much code" ]
     t/count: + t/count 1
     t/set 1 op type value
+    b/set t/site - t/count 1 0
 ]
 t/less: func [n] [ t/count: - t/count n ]
 t/remove: func [back] [
@@ -120,13 +122,13 @@ y/pass: func [i e] [
         i: + i 1
         either = type 4 [
             either < value 5 [ t/add value s/raw-at o/type i s/raw-at o/value i  i: + i 1 ] [ t/add value 0 0 ]
-        ] [ either = type 2 [ t/add -1 0 value ] [
+        ] [ either = type 2 [ t/add -1 0 value ] [ either = type 17 [ b/set t/site - t/count 1 + value 1 ] [
             ;; it is said after all the others, and goes over from there
             end: o/n
             y/instead type value
             y/pass end o/n
             o/n! end
-        ] ]
+        ] ] ]
     ]
 ]
 y/instead: func [type value] [

@@ -1,4 +1,4 @@
-;; function.glon -- the Glon-to-masm compiler, part 2 of 6: goes over the body of each function and says its code.
+;; function.glon -- the Glon-to-masm compiler, part 2 of 8: goes over the body of each function and says its code.
 [
 ;; ---- what is said ----
 ;; o/type and o/value hold one item for each token of the masm to be written:
@@ -9,6 +9,7 @@
 ;; and what settle.glon puts code in the place of, with the number of a call in k/from:
 ;;   12 before its arguments   13 after it   14 after its arguments, if one gives a variable a value
 ;;   15 before a return's jump: 1024 * (1 + the innermost call whose arguments it is in) + values under the one returned   16 where a function begins
+;;   17 the JSR before it is where compiled code may be left: a number for place/f and the others
 ;; labels: L1.. are 1.., E1.. are 20001.., F1.. are 22001.., P1.. are 24001..
 op/words: [ LIT INT ZBRANCH BRANCH JSR GO DUP DROP @ ! ADD SUB MUL DIV MOD EQ NE LT GT LE GE NONE PRINT REG_SP SCRATCH_A ]
 op/names: reduce [ "LIT" "INT" "ZBRANCH" "BRANCH" "" "" "DUP" "DROP" "@" "!" "ADD" "SUB" "MUL" "DIV" "MOD" "EQ" "NE" "LT" "GT" "LE" "GE" "NONE" "PRINT"
@@ -172,6 +173,7 @@ u/saved: b/make u/most            ;; and those that calls keep there
 u/from: b/make u/most             ;; its code in o/type
 u/to: b/make u/most
 u/result: b/make u/most           ;; what is known of its result, as v/kind
+u/leaves: b/make u/most           ;; 1: may have to be left for the evaluator
 u/why: b/make u/most              ;; 0, or 1 + where the reason begins in u/reasons
 u/why-end: b/make u/most
 u/reasons: b/make 20000
@@ -195,6 +197,7 @@ k/from: b/make k/most
 k/to: b/make k/most
 k/outer: b/make k/most            ;; the call whose arguments it is in, or -1
 k/late: b/make k/most             ;; 1: an argument gives a variable a value
+k/depth: b/make k/most            ;; values on the stack before it
 k/wanted: b/make k/most           ;; the variables wanted after it, if it may come back to the function
 ;; names used before they have a value
 e/most: 1500
@@ -275,9 +278,8 @@ c/block-in: func [known] [
     ;; the variable known - 1 is used as a block, or a word: so it is not to be taken for an integer, nor is what gives it its value
     either known [ c/raise-to v/block c/var - known 1 1  c/join - known 1 1 ] [ none ]
 ]
-;; before a value goes into a variable
-c/hold: func [] [ either > c/k 3 [ say [ JSR {hold} ]  c/k: 1 ] [ none ] ]
-c/need-unset: func [v] [ c/raise-to v/unset c/var v 1 ]
+;; before a value goes into a variable; what follows it is from i to e
+c/hold: func [i e] [ either > c/k 3 [ say [ JSR {hold} ]  place/add i e - c/d 1 -1  c/k: 1 ] [ none ] ]
 
 ;; ---- before the code: which names are local ----
 c/set-name?: func [i] [ either = 4 s/raw-at f/kind i [ = 0 n/slash? s/raw-at f/value i ] [ 0 ] ]
@@ -301,9 +303,10 @@ c/parameters: func [] [
     i: + b 1
     twice: 0
     loop/while [ < i s/raw-at f/next b ] [
-        n: s/raw-at f/value i
+        plain: = 5 s/raw-at f/kind i
+        n: either plain [ s/raw-at f/value i ] [ 0 ]       ;; only a word's value is a name
         w: s/raw-at n/word n
-        either either = 5 s/raw-at f/kind i [ either = n n/colon [ 0 ] [ either n/slash? n [ 0 ] [ = 0 either > w 15 [ < w 23 ] [ 0 ] ] ] ] [ 0 ] [ none ] [
+        either either plain [ either = n n/colon [ 0 ] [ either n/slash? n [ 0 ] [ = 0 either > w 15 [ < w 23 ] [ 0 ] ] ] ] [ 0 ] [ none ] [
             c/never "a parameter that is not a plain word" ]
         either = c/serial s/raw-at v/param n [ twice: 1 ] [ none ]
         b/set v/param n c/serial

@@ -1,4 +1,4 @@
-;; write.glon -- the Glon-to-masm compiler, part 5 of 6: the file it makes.
+;; write.glon -- the Glon-to-masm compiler, part 6 of 8: the file it makes.
 [
 ;; ---- pieces that masm takes ----
 i/most: 20000
@@ -6,6 +6,7 @@ i/count: 0
 i/op: b/make i/most               ;; a word of op/names, or -1: a label
 i/type: b/make i/most             ;; of its operand, as o/type; 0 none
 i/value: b/make i/most
+i/site: b/make i/most             ;; as t/site
 q/most: 1500
 q/count: 0
 q/from: b/make q/most             ;; where a piece begins; q/count + 1 of them
@@ -26,6 +27,7 @@ i/add: func [op type value] [
     b/set i/op i/count op
     b/set i/type i/count type
     b/set i/value i/count value
+    b/set i/site i/count 0
     i/count: + i/count 1
 ]
 q/begin: func [] [ either < q/count - q/most 1 [ none ] [ c/never "too much code" ] b/set q/from q/count i/count  q/count: + q/count 1 ]
@@ -46,6 +48,7 @@ q/make: func [] [
         n: + n < 0 s/raw-at t/type i
         either either > + tokens n 500 [ 1 ] [ either > labels 60 [ 1 ] [ > refs 120 ] ] [ q/next  tokens: 0  labels: 0  refs: 0 ] [ none ]
         i/add op s/raw-at t/type i s/raw-at t/value i
+        b/set i/site - i/count 1 s/raw-at t/site i
         either < op 0 [ labels: + labels 1 ] [ either either > op 1 [ < op 5 ] [ 0 ] [ refs: + refs 1 ] [ none ] ]
         tokens: + tokens n
         i: + i 1
@@ -103,6 +106,7 @@ w/operand: func [at i p] [
         put/byte 48
     ] [ either = type 1 [ put/int value ] [ either = type 3 [ put/label value ] [ put/op value ] ] ]
 ]
+w/place-site: func [n p at] [ either n [ b/set place/piece - n 1 p  b/set place/at - n 1 at ] [ none ] ]
 w/masm: func [p] [
     i: s/raw-at q/from p
     at: 0
@@ -115,7 +119,7 @@ w/masm: func [p] [
             put/label s/raw-at i/value i  put/byte 58  row: 1
         ] [
             either row [ put/byte 32 ] [ none ]
-            either = op 4 [ x/add p + at 1 9 + at 7  put/text "LIT 0 BRANCH"  w/operand + at 3 i p ] [
+            either = op 4 [ w/place-site s/raw-at i/site i p + at 7  x/add p + at 1 9 + at 7  put/text "LIT 0 BRANCH"  w/operand + at 3 i p ] [
                 either = op 5 [ put/text "LIT REG_IP !" ] [ put/op op  either s/raw-at i/type i [ w/operand + at 1 i p ] [ none ] ]
             ]
             at: + at i/size i
@@ -130,21 +134,22 @@ w/piece: func [p] [ line "do ["  put/piece p line ": masm 0 ["  w/masm p  line "
 
 ;; ---- the words of a function ----
 ;; a body again, with each name written so that it means what it was taken to mean
-w/source: func [b] [
-    i: + b 1
-    e: s/raw-at f/next b
+w/source: func [b] [ put/byte 91  w/first: 1  w/forms + b 1 s/raw-at f/next b  put/byte 93  w/first: 0 ]
+w/first: 1                        ;; 1: what is said next is the first in its block
+w/gap: func [] [ either w/first [ w/first: 0 ] [ put/byte 32 ] ]
+w/forms: func [i e] [
     kind: 0
     n: 0
-    put/byte 91
     loop/while [ < i e ] [
         kind: s/raw-at f/kind i
         n: s/raw-at f/value i
-        either = i + b 1 [ none ] [ put/byte 32 ]
+        w/gap
         either = kind 6 [ w/source i ] [ either = kind 0 [ put/int n ] [
             either either < kind 3 [ 1 ] [ either = kind 5 [ either = n n/none [ 1 ] [ = n n/return ] ] [ 0 ] ] [ put/form i ] [
                 either either f/is i n/set [ f/lit? + i 1 e ] [ 0 ] [ put/form i put/byte 32 i: + i 1 put/form i ] [
                     n: c/what n
                     either = kind 3 [ put/byte 58 ] [ either either = kind 4 [ = n 3 ] [ 0 ] [ put/text "set '" ] [ none ] ]
+                    either = n 1 [ w/variable ] [ none ]
                     put/name c/is
                     either either = kind 4 [ - n 3 ] [ 0 ] [ put/byte 58 ] [ none ]
                 ]
@@ -152,19 +157,37 @@ w/source: func [b] [
         ] ]
         i: s/raw-at f/next i
     ]
-    put/byte 93
+]
+;; in the text for a place where compiled code is left (w/resting 1) a parameter is a local too, and which variables are named is noted
+w/resting: 0
+w/named: 0
+w/variable: func [] [
+    either w/resting [
+        i: w/index c/is
+        either < i 0 [ none ] [ w/named: bit/with w/named i ]
+        either = c/serial s/raw-at v/param c/is [ put/text "local/" ] [ none ]
+    ] [ none ]
+]
+w/index: func [name] [
+    i: 0
+    n: s/raw-at u/vars c/f
+    loop/while [ either < i n [ - name s/raw-at v/name + * 20 c/f i ] [ 0 ] ] [ i: + i 1 ]
+    either < i n [ i ] [ -1 ]
 ]
 w/times: func [n do-it] [ j: 0  loop/while [ < j n ] [ do-it j  j: + j 1 ] ]
+;; which names are the function's own, again
+w/know: func [f] [
+    c/f: f  c/serial: + c/serial 1  c/vars: 0
+    c/parameters
+    c/find-locals + 1 s/raw-at u/body f s/raw-at f/next s/raw-at u/body f
+]
 w/function: func [f] [
     n: s/raw-at u/arity f
     p: s/raw-at u/params f
     line "do ["
     put/function f put/text ".in: masm " put/int n line " [ LIT 0 BRANCH 0 ]"
     w/cells: + w/cells 7
-    ;; which names are the function's own, again
-    c/f: f  c/serial: + c/serial 1  c/vars: 0
-    c/parameters
-    c/find-locals + 1 s/raw-at u/body f s/raw-at f/next s/raw-at u/body f
+    w/know f
     put/function f put/text ".copy: func ["
     w/times n func [j] [ either j [ put/byte 32 ] [ none ] put/name s/raw-at f/value + + p 1 j ]
     put/text "] " w/source s/raw-at u/body f nl
@@ -202,8 +225,10 @@ w/depth: func [] [
 ]
 w/masm-words: func [] [ i: 0  loop/while [ < i n/count ] [ either = u/pass s/raw-at u/run i [ w/sort-in i ] [ none ]  i: + i 1 ] ]
 w/table: func [] [
+    w/kept: 0
+    w/times w/count func [j] [ f: s/raw-at w/names j  either s/raw-at u/leaves f [ w/kept: + w/kept s/raw-at u/size f ] [ none ] ]
     line "do ["
-    put/base put/text ".table: g2m/unit " put/int w/depth put/text " ["
+    put/base put/text ".table: g2m/unit " put/int + w/depth either w/kept [ + 5 w/kept ] [ 0 ] put/text " ["
     i: 0
     loop/while [ < i 15 ] [ either = u/pass s/raw-at u/guard + i 1 [ w/sort-in n/of block-at n/known i ] [ none ]  i: + i 1 ]
     either = u/pass s/raw-at u/guard 24 [ w/sort-in n/block-at ] [ none ]
@@ -297,6 +322,7 @@ w/link: func [] [
     w/times x/count :w/word
     w/times x/count func [j] [ either s/raw-at x/said j [ none ] [ w/group j ] ]
     w/end
+    either w/kept [ w/leaving ] [ none ]
     w/masm-words
     w/times w/many func [j] [
         f: s/raw-at w/sorted j

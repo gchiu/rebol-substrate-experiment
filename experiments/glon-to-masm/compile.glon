@@ -1,10 +1,10 @@
-;; compile.glon -- the Glon-to-masm compiler, part 6 of 6.
+;; compile.glon -- the Glon-to-masm compiler, part 8 of 8.
 ;;
 ;;   c/compile SOURCE OUT REPORT PARTIAL      three file names; PARTIAL 1: compile the functions that can be, 0: all or none
 ;;
 ;; OUT is made only if something is compiled.  REPORT says what was, and why the rest was not.
 ;; glon-to-masm is its command line.  Needs the file and loop modules, a profile with a large managed heap (compiler.profile), and
-;; ../s1-aot-glon/cells.glon and the five other parts before it.
+;; ../s1-aot-glon/cells.glon and the seven other parts before it.
 [
 ;; ---- the top level of the source ----
 u/define: func [name i] [

@@ -1,0 +1,202 @@
+;; rest.glon -- the Glon-to-masm compiler, part 7 of 8: what is left to do where compiled code is left, as a text.
+[
+;; leaving compiled code: what link.glon needs for it, and what is then left to do ----
+w/kept: 0                         ;; cells of the functions that may have to be left
+w/others: b/make 100              ;; the levels of a place, the innermost first; then the chain before a value, the last first
+w/list: b/make 5000
+w/listed: 0
+w/token: func [s] [ w/gap put/text s ]
+w/cell: func [name of n] [ w/token name put/text of put/int n ]
+w/open: func [] [ w/token "["  w/first: 1 ]
+w/close: func [] [ put/byte 93  w/first: 0 ]
+w/under: func [call above] [
+    ;; how many cells the calls whose arguments are being worked out have kept, over the value `above`
+    n: 0
+    loop/while [ >= call 0 ] [
+        either either s/raw-at k/late call [ 0 ] [ > s/raw-at k/depth call above ] [ n: + n y/count s/raw-at k/wanted call ] [ none ]
+        call: s/raw-at k/outer call
+    ]
+    n
+]
+w/item: func [node site] [
+    kind: s/raw-at z/kind node
+    value: s/raw-at z/value node
+    either = kind 1 [ w/forms value + value 1 ] [
+    either = kind 2 [ w/token "g2m/w." put/name value ] [
+    either = kind 3 [ w/gap put/function value put/text ".copy" ] [
+    either = kind 4 [ w/gap put/name value put/text ".was" ] [
+    either = kind 5 [ w/cell "g2m/kept g2m-s " "" + - s/raw-at place/depth site + value 1 w/under s/raw-at place/under site value ] [
+    either = kind 6 [ w/token "return" ] [
+    either = kind 7 [ w/gap put/form value ] [ w/gap put/form - value 1 put/byte 32 put/form value ]
+    ] ] ] ] ] ]
+]
+w/chain: func [node site] [
+    w/listed: 0
+    loop/while [ >= node 0 ] [ b/set w/list w/listed node  w/listed: + w/listed 1  node: s/raw-at z/up node ]
+    i: w/listed
+    loop/while [ > i 0 ] [ i: - i 1  w/item s/raw-at w/list i site ]
+]
+;; where the value of the last return in a chain ends, or -1
+w/return-end: func [node] [
+    loop/while [ either >= node 0 [ - 6 s/raw-at z/kind node ] [ 0 ] ] [ node: s/raw-at z/up node ]
+    either < node 0 [ -1 ] [ s/raw-at z/value node ]
+]
+w/levels: 0
+w/find-levels: func [site] [
+    ;; none matter outside a return
+    n: 0
+    level: s/raw-at place/level site
+    end: w/return-end s/raw-at place/before site
+    loop/while [ either >= level 0 [ < end 0 ] [ 0 ] ] [
+        b/set w/others n level
+        n: + n 1
+        end: w/return-end s/raw-at g/before level
+        level: s/raw-at g/up level
+    ]
+    w/levels: n
+]
+w/follows: func [before i e] [ end: w/return-end before  w/forms i either < end 0 [ e ] [ end ] ]
+;; is the value there the function's own result?
+w/done?: func [site] [
+    before: s/raw-at place/before site
+    end: w/return-end before
+    done: either >= end 0 [ either = -1 s/raw-at z/up before [ = end s/raw-at place/from site ] [ 0 ] ] [
+        either = -1 before [ = s/raw-at place/from site s/raw-at place/end site ] [ 0 ] ]
+    i: 0
+    loop/while [ either done [ < i w/levels ] [ 0 ] ] [
+        level: s/raw-at w/others i
+        done: either = 1 s/raw-at g/kind level [ either = -1 s/raw-at g/before level [ = s/raw-at g/from level s/raw-at g/end level ] [ 0 ] ] [ 0 ]
+        i: + i 1
+    ]
+    done
+]
+w/open-level: func [level site] [
+    before: s/raw-at g/before level
+    w/chain before site
+    either = 3 s/raw-at g/kind level [ w/token "g2m/w.either g2m/w.either 1" w/open ] [
+        either = -1 before [ none ] [ w/token "g2m/w.either 1" w/open ] ]
+]
+w/loop-again: func [level kind] [
+    body: s/raw-at g/body level
+    either = kind 4 [ w/cell "g2m/w.loop/repeat g2m/kept g2m-c " "" s/raw-at g/n level ] [
+    either = kind 5 [
+        w/token "g2m/w.loop/range " put/form s/raw-at g/first level
+        w/cell "g2m/kept g2m-c " "" s/raw-at g/n level
+        w/cell "g2m/kept g2m-c " "" s/raw-at g/m level
+    ] [ w/token "g2m/w.loop/while" w/gap w/source s/raw-at g/first level ] ]
+    w/gap w/source body
+]
+w/close-level: func [level] [
+    before: s/raw-at g/before level
+    kind: s/raw-at g/kind level
+    either = kind 3 [
+        w/close w/token "[]" w/open
+        w/forms + 1 s/raw-at g/body level s/raw-at f/next s/raw-at g/body level
+        w/loop-again level 2
+        w/close w/token "[none]"
+    ] [
+        either = kind 1 [ none ] [ w/loop-again level kind ]
+        either = -1 before [ none ] [ w/close w/token "[]" ]
+    ]
+    w/follows before s/raw-at g/from level s/raw-at g/end level
+]
+w/left: func [site] [
+    i: w/levels
+    loop/while [ > i 0 ] [ i: - i 1  w/open-level s/raw-at w/others i site ]
+    w/chain s/raw-at place/before site site
+    w/token "g2m/kept g2m-v 0"
+    w/follows s/raw-at place/before site s/raw-at place/from site s/raw-at place/end site
+    loop/while [ < i w/levels ] [ w/close-level s/raw-at w/others i  i: + i 1 ]
+]
+;; the variables it names get their values first
+w/given: func [i sure] [
+    name: s/raw-at v/name + * 20 c/f i
+    own: either = c/serial s/raw-at v/param name [ 1 ] [ n/local? name ]
+    either sure [ none ] [ w/cell "g2m/w.either g2m/set? g2m-c " "" i w/open ]
+    either own [
+        w/gap
+        either n/local? name [ none ] [ put/text "local/" ]
+        put/name name put/byte 58
+        w/cell "g2m/kept g2m-c " "" i
+    ] [
+        w/token "g2m/w.loop/range '" put/name name
+        w/cell "g2m/kept g2m-c " "" i
+        w/cell "g2m/after g2m-c " "" i
+        w/token "[]"
+    ]
+    either sure [ none ] [ w/close w/token "[none]" ]
+]
+w/rest-name: func [site number] [ put/function c/f put/text ".rest" put/int number ]
+w/rest: func [site number] [
+    w/rest-name site number put/text ": func [g2m-v g2m-s g2m-c] ["
+    ;; said once to see which variables it names
+    n: s/raw-length c/line
+    w/resting: 1
+    w/named: 0
+    w/first: 1
+    w/left site
+    b/length! c/line n
+    w/first: 1
+    i: 0
+    loop/while [ < i s/raw-at u/vars c/f ] [
+        either bit/has w/named i [ w/given i bit/has s/raw-at place/sure site i ] [ none ]
+        i: + i 1
+    ]
+    w/left site
+    w/resting: 0
+    line "]"
+]
+w/site: func [site number base] [
+    call: s/raw-at place/call site
+    saved: either < call 0 [ 0 ] [ s/raw-at k/wanted call ]
+    size: s/raw-at u/size c/f
+    w/find-levels site
+    done: w/done? site
+    line "do ["
+    either done [ none ] [ w/rest site number ]
+    put/text "g2m/sites: reduce [ g2m/sites + g2m/code :" put/piece s/raw-at place/piece site put/byte 32 put/int s/raw-at place/at site
+    put/byte 32 put/int base put/byte 32 put/int w/kept put/byte 32 put/int + s/raw-at place/depth site w/under s/raw-at place/under site -1 put/text " ["
+    w/first: 1
+    i: 0
+    loop/while [ <= i c/back ] [ either bit/has saved i [ w/gap put/int either = i c/back [ - size 1 ] [ i ] ] [ none ]  i: + i 1 ]
+    put/text "] " put/int either saved [ either s/raw-at k/late call [ s/raw-at u/arity s/raw-at k/to call ] [ 0 ] ] [ 0 ]
+    put/byte 32 put/int - size 1 put/byte 32
+    either done [ put/text "none" ] [ put/byte 58 w/rest-name site number ]
+    line " ]"
+    line "]"
+]
+w/sites: func [f base] [
+    i: 0
+    number: 0
+    w/know f
+    loop/while [ < i place/count ] [ either = f s/raw-at place/f i [
+        number: + number 1
+        either s/raw-at place/at i [ w/site i number base ] [ none ]          ;; 0: in code that is never reached, and was left out
+    ] [ none ]  i: + i 1 ]
+]
+w/leaving: func [] [
+    n: 0
+    w/times w/count func [j] [ w/listed: either j [ + w/listed s/raw-at u/leaves s/raw-at w/names j ] [ s/raw-at u/leaves s/raw-at w/names j ] ]
+    n: w/listed
+    w/begin put/base put/text ".keeps: g2m/table " put/int + 1 * 2 n nl
+    w/begin put/text "g2m/keeps-at " put/base put/text ".table " put/base line ".keeps"
+    w/times w/count func [j] [
+        f: s/raw-at w/names j
+        either s/raw-at u/leaves f [
+            w/begin put/text "g2m/keep-cells " put/base put/text ".keeps " put/function f put/text ".entry " put/int s/raw-at u/size f nl
+        ] [ none ]
+    ]
+    w/masm-words
+    w/times w/many func [j] [ w/begin put/name s/raw-at w/sorted j put/text ".was: :" put/name s/raw-at w/sorted j nl ]
+    w/many: 0
+    w/end
+    i: 0
+    base: 0
+    loop/while [ < i w/count ] [
+        f: s/raw-at w/names i
+        either s/raw-at u/leaves f [ w/sites f base  base: + base s/raw-at u/size f ] [ none ]
+        i: + i 1
+    ]
+]
+none
+]

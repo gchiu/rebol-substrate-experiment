@@ -1,0 +1,81 @@
+;; leave.glon -- the Glon-to-masm compiler, part 3 of 8: the places where compiled code may be left for the evaluator.
+[
+;; Compiled code may be left, for good, at a value from a block that is a function, or while a call waits for its result.  What is left of
+;; the function's work is then done by the evaluator, from a text made for this place: see w/rest in write.glon.
+;; What of an expression comes before a value is a chain, the last first:
+z/most: 40000
+z/count: 0
+z/up: b/make z/most               ;; the one before it, or -1
+z/kind: b/make z/most             ;; 1 a form, x:   2 a native or loop   3 a function   4 a masm word   5 a value on the stack
+z/value: b/make z/most            ;;   6 return, whose value ends there   7 a form as it is   8 set and the form after it
+c/before: -1                      ;; the last in this block
+c/comes: func [kind value] [
+    either < z/count z/most [ none ] [ c/never "too many places to leave" ]
+    b/set z/up z/count c/before
+    b/set z/kind z/count kind
+    b/set z/value z/count value
+    c/before: z/count
+    z/count: + z/count 1
+]
+c/old: func [] [ c/comes 5 - c/d 1 ]
+;; and the blocks around it:
+g/most: 6000
+g/count: 0
+g/up: b/make g/most               ;; the block around this one, or -1
+g/kind: b/make g/most             ;; 1 either's   2 the body of loop/while   3 its condition   4 the body of loop/repeat   5 of loop/range
+g/before: b/make g/most           ;; what comes before the either or loop
+g/from: b/make g/most             ;; what follows it, and its end
+g/end: b/make g/most
+g/first: b/make g/most            ;; the first block of loop/while, or the word of loop/range
+g/body: b/make g/most
+g/n: b/make g/most                ;; the cell of a counter, and of the end of loop/range
+g/m: b/make g/most
+c/level: -1
+;; the word of the either or loop is the last thing said to come before
+c/within: func [kind i e first body n m] [
+    either < g/count g/most [ none ] [ c/never "too many places to leave" ]
+    b/set g/up g/count c/level
+    b/set g/kind g/count kind
+    b/set g/before g/count s/raw-at z/up c/before
+    b/set g/from g/count i
+    b/set g/end g/count e
+    b/set g/first g/count first
+    b/set g/body g/count body
+    b/set g/n g/count n
+    b/set g/m g/count m
+    c/level: g/count
+    c/before: -1
+    g/count: + g/count 1
+]
+c/without: func [before] [ c/level: s/raw-at g/up c/level  c/before: before ]
+place/most: 4000
+place/count: 0
+place/f: b/make place/most                ;; its function
+place/level: b/make place/most
+place/before: b/make place/most
+place/from: b/make place/most
+place/end: b/make place/most
+place/depth: b/make place/most            ;; values on the stack
+place/call: b/make place/most             ;; the call that waits, or -1
+place/under: b/make place/most            ;; the innermost call whose arguments are being worked out, or -1
+place/sure: b/make place/most             ;; the variables that have a value
+place/piece: b/make place/most            ;; where compiled code would go on
+place/at: b/make place/most
+place/add: func [i e depth call] [
+    either < place/count place/most [ none ] [ c/never "too many places to leave" ]
+    c/raise-to u/leaves c/f 1
+    b/set place/f place/count c/f
+    b/set place/level place/count c/level
+    b/set place/before place/count c/before
+    b/set place/from place/count i
+    b/set place/end place/count e
+    b/set place/depth place/count depth
+    b/set place/call place/count call
+    b/set place/under place/count c/under
+    b/set place/sure place/count c/sure
+    o/add 17 place/count
+    place/count: + place/count 1
+]
+c/need-unset: func [v] [ c/raise-to v/unset c/var v 1 ]
+none
+]
