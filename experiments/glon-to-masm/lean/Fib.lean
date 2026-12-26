@@ -88,6 +88,7 @@ termination_by n
 def opNames : List String := ["ADD", "SUB", "MUL", "DIV", "MOD", "NEG", "EQ", "NE", "LT", "GT", "LE", "GE"]
 def R.show : R → String
   | .A => "LIT SCRATCH_A" | .B => "LIT SCRATCH_B" | .C => "LIT SCRATCH_C" | .D => "LIT SCRATCH_D"
+  | .loc f i => s!"LIT {"{"}v:f{f}:{i}{"}"}" | .home f => s!"LIT {"{"}v:f{f}:r{"}"}"
   | .v i => "LIT {v:f:" ++ toString i ++ "}" | .ret => "LIT {v:f:r}" | .site => "LIT 24619" | .rp => "LIT REG_RP" | .mem a => s!"LIT {a}"
 def I.show : I → String
   | .lit n => s!"LIT {n}" | .int n => s!"INT {n}" | .none => "NONE" | .get r => s!"{r.show} @" | .set r => s!"{r.show} !"
@@ -119,7 +120,6 @@ end Glon
 #print axioms Glon.enter_correct
 #print axioms Glon.function_correct
 #print axioms Glon.under_correct
-#print axioms Glon.stray_correct
 #print axioms Glon.restore_correct
 #print axioms Glon.call_correct
 #print axioms Glon.callLate_correct
@@ -128,7 +128,7 @@ end Glon
 #print axioms Glon.repeat_correct
 #print axioms Glon.range_correct
 #print axioms Glon.while_correct
-#print axioms Glon.drop_kept_site
+#print axioms Glon.drop_kept
 #print axioms Glon.set_get
 #print axioms Glon.get_get
 #print axioms Glon.get_set

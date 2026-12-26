@@ -34,10 +34,10 @@ def main : IO Unit := do
   line "[f: func [a] [x: a x]]" (fn 1 (text (load 0 ++ assign 1 ++ [drop] ++ load 1)))
   line "[f: func [a] [either a [x: 1] [2] x]]"
     (fn 1 s!"{text ([lit (-2), I.set (v 1)] ++ load 0)} {branch ([int 1] ++ assign 1) [int 2]} {text ([drop] ++ loadUnsure 1 "x")}")
-  line "[f: func [a] [+ 1 return a]]" (fn 1 (text ([int 1, lit 77777, I.set R.site] ++ load 0 ++ under 1 ++ [go "fin", jsr "add"])))
-  line "[f: func [a] [return g a] g: func [b] [return b]]" (fn 1 (text ([lit 77777, I.set R.site] ++ load 0 ++ [jsr "G"] ++ stray 77777 ++ under 0 ++ [go "fin"])))
+  line "[f: func [a] [+ 1 return a]]" (fn 1 (text ([int 1] ++ load 0 ++ under 1 ++ [go "fin", jsr "add"])))
+  line "[f: func [a] [return g a] g: func [b] [return b]]" (fn 1 (text (load 0 ++ [jsr "G"] ++ under 0 ++ [go "fin"])))
   line "[f: func [a] [* 1 * 1 * 1 * 1 * 1 * 1 * 1 * 1 * 1 * 1 * 1 return a]]"
-    (fn 1 (text (List.replicate 11 (int 1) ++ [lit 77777, I.set R.site] ++ load 0 ++ under 11 ++ [go "fin"] ++ List.replicate 11 (jsr "multiply"))))
+    (fn 1 (text (List.replicate 11 (int 1) ++ load 0 ++ under 11 ++ [go "fin"] ++ List.replicate 11 (jsr "multiply"))))
   line "[f: func [a b] [either a [+ f - a 1 b b] [0]]]"
     (fn 2 s!"{text (load 0)} {branch (callCode [v 1, ret] (load 0 ++ addK (-1) ++ load 1) "F" ++ load 1 ++ [jsr "add"]) [int 0]}" true)
   line "[f: func [a b] [either a [+ f - a 1 b: 3 b] [0]]]"

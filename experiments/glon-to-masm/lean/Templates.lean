@@ -20,7 +20,9 @@ set_option linter.unusedVariables false
 
 /-! ## The machine -/
 
-inductive R where | A | B | C | D | v (i : Nat) | ret | site | rp | mem (a : Int) deriving DecidableEq, Repr
+inductive R where | A | B | C | D | v (i : Nat) | ret | site | rp | mem (a : Int)
+  | loc (f i : Nat) | home (f : Nat)    -- in Compose.lean, where there are many functions: v and ret of the function f
+  deriving DecidableEq, Repr
 
 inductive I where
   | lit (n : Int)          -- LIT n
@@ -194,7 +196,7 @@ def blockLen : List I := [set C, set A, get A, lit 16, op 4, lit 6, op 6, zb "bl
 def hold : List I := [set C, set A, get A, lit 16, op 4, dup, lit 6, op 8, zb "ho-more", drop, get A, get C, back]
 def hoYes : List I := [get A, get C, back]
 def hoMore : List I := [dup, lit 6, op 6, zb "ho-other", drop, get A, lit 5, op 1, fetch, lit 0, op 8, zb "ho-yes", go "ho-no"]
-def hoOther : List I := [lit 12, op 1, dup, lit 2, op 1, op 2, zb "ho-yes", lit 205, go "raise"]
+def hoOther : List I := [lit 12, op 1, dup, lit 2, op 1, op 2, zb "ho-yes", go "leave"]
 def runWord : List I := [get rp, lit 1, op 1, set rp, get rp, store, back]
 /-- What follows each label in support.glon's words. -/
 def words : List (String × List I) := [("ad-both", both), ("ad-over", [lit 64, go "raise"]), ("mu-end", [get C, back]), ("mu-zero", [lit 0, go "mu-end"]),
@@ -202,7 +204,7 @@ def words : List (String × List I) := [("ad-both", both), ("ad-over", [lit 64, 
   ("in-first", [get D, go "raise"]), ("in-second", [get D, lit 32, op 0, go "raise"]), ("in-not", [get D, go "raise"]),
   ("eq-words", eqWords), ("eq-no", drop :: eqNot), ("eq-not", eqNot),
   ("ba-block", [lit 11, go "raise"]), ("ba-index", [lit 43, go "raise"]), ("ba-range", [lit 171, go "raise"]), ("bl-block", [lit 12, go "raise"]),
-  ("ho-yes", hoYes), ("ho-more", hoMore), ("ho-other", hoOther), ("ho-no", [lit 205, go "raise"])]
+  ("ho-yes", hoYes), ("ho-more", hoMore), ("ho-other", hoOther), ("ho-no", [go "leave"])]
 def prog (l : String) : Option (List I) := words.lookup l
 
 /-! ## Cells -/

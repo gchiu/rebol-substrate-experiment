@@ -68,11 +68,11 @@ def Plain (m : M) (v : Int) : Prop := v.tmod 16 < 6 ∨ v.tmod 16 = 12 ∨ v.tmo
 
 theorem hold_correct (v : Int) (hv : v.tmod 16 = 6 → Near v) :
     (Plain m v → ∃ m', runs prog 4 hold ⟨g :: v :: st, m⟩ = .backs g ⟨v :: st, m'⟩ ∧ Same m m') ∧
-    (¬ Plain m v → ∃ st' m', runs prog 4 hold ⟨g :: v :: st, m⟩ = .goes "raise" ⟨205 :: st', m'⟩ ∧ m' A = v) := by
+    (¬ Plain m v → ∃ st' m', runs prog 4 hold ⟨g :: v :: st, m⟩ = .goes "leave" ⟨st', m'⟩ ∧ st' = st ∧ m' A = v ∧ m' R.C = g) := by
   have lo : -16 < v.tmod 16 := by have := Int.lt_tmod_of_pos v (show (0 : Int) < 16 by decide); omega
   have hi : v.tmod 16 < 16 := Int.tmod_lt_of_pos v (by decide)
   have w5 : v.tmod 16 = 6 → wrap c64 (v - 5) = v - 5 := fun t => by have := hv t; exact wrap_eq (by omega)
-  refine ⟨fun h => ⟨(m.put .C g).put .A v, ?_, by same⟩, fun h => ⟨st, (m.put .C g).put .A v, ?_, by simp [put_eq]⟩⟩
+  refine ⟨fun h => ⟨(m.put .C g).put .A v, ?_, by same⟩, fun h => ⟨st, (m.put .C g).put .A v, ?_, rfl, by simp [put_eq], by simp [put_eq]⟩⟩
   · rcases h with h | h | h | ⟨h, k⟩
     · simp [runs, hold, run, put_eq, arith, flag_eq, h]
     · simp [runs, hold, hoYes, hoMore, hoOther, run, put_eq, arith, flag_eq, h, w0, w16, prog, words, List.lookup, show wrap c64 (-2) = -2 by decide]

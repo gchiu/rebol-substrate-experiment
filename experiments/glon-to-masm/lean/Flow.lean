@@ -131,12 +131,6 @@ theorem under_correct (k : Nat) (x : Int) (junk st : List Int) (h : junk.length 
     simp only [List.append_assoc, List.cons_append, List.nil_append, run]
     rw [run_drops k junk st h]; simp [run, M.put]
 
-/-- What `return` does before its value is worked out, and after: it goes on only if RV_SITE is still this function's (what it does if
-not is g2m/astray, which is not proved). -/
-def stray (site : Int) : List I := [get R.site, lit site, op 6, zb "astray"]
-theorem stray_correct (n : Int) (st : List Int) (m : M) : run (stray n) ⟨st, m⟩ = if m R.site = n then .done ⟨st, m⟩ else .goes "astray" ⟨st, m⟩ := by
-  by_cases h : m R.site = n <;> simp [stray, run, arith, flag_eq, h]
-
 /-! ## A call -/
 
 /-- `rs` is what the function still wants after the call, if the call may come back to it. -/
@@ -331,8 +325,6 @@ theorem drop_none (c : List I) (s : S) : run (I.none :: drop :: c) s = run c s :
 theorem drop_dup (c : List I) (x : Int) (st : List Int) (m : M) : run (dup :: drop :: c) ⟨x :: st, m⟩ = run c ⟨x :: st, m⟩ := rfl
 theorem drop_get (r : R) (c : List I) (s : S) : run (get r :: drop :: c) s = run c s := rfl
 theorem drop_kept (r : R) (c : List I) (s : S) : run (dup :: set r :: drop :: c) s = run (set r :: c) s := by obtain ⟨_ | _, _⟩ := s <;> rfl
-theorem drop_kept_site (n : Int) (r : R) (c : List I) (s : S) :
-    run (dup :: lit n :: set site :: set r :: drop :: c) s = run (lit n :: set site :: set r :: c) s := by obtain ⟨_ | _, _⟩ := s <;> rfl
 theorem set_get (r : R) (c : List I) (s : S) : run (set r :: get r :: c) s = run (dup :: set r :: c) s := by
   obtain ⟨_ | _, _⟩ := s <;> simp [run, M.put]
 theorem get_get (r : R) (c : List I) (s : S) : run (get r :: get r :: c) s = run (get r :: dup :: c) s := rfl
