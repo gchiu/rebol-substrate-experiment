@@ -58,4 +58,10 @@ fill: func [ leave ] [
 ]
 loop/range 'n 1 12 [ fill * n 1000 in-order try in-order set 'kept none ] said
 g2m/load v1 set 'now 1 in-order print wrong
+;; the first step clears where functions were compared, or the old versions there would be held
+g2m/load v2 g2m/load-begin v1 g2m/load-step
+i: 0 found: 0
+loop/while [ < i 1000 ] [ v: g2m/number-at + g2m/pairs i  either >= v g2m/slots-at [ either < v 1000000000 [ set 'found + found 1 ] [ none ] ] [ none ]  i: + i 1 ]
+print found
+g2m/load-cancel
 none ]

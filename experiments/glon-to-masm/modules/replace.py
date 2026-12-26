@@ -20,7 +20,7 @@ import os, re, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 H = os.path.dirname(os.path.abspath(__file__)); UP = os.path.dirname(H); R = os.path.abspath(UP + '/../..'); sys.path.insert(0, H); import pack
 S, L, M, U = UP + '/support.glon', UP + '/link.glon', H + '/modules.glon', H + '/unpack.glon'
-WANT = {'errors': '0 0 0 1 0 0 0', 'hard': '18 18 9 9 18 9 165 1 165 18 9 18 70 18 18 1 12 165 70 63 1 70', 'once': '12 1001 0 1002 70', 'between': '1 0 0 0 1 0 0 1', 'gone': '165 1 1 165', 'steps': '27 0 0 0 0 0', 'tasks': '12 16 0 0 16 0', 'held': '0 1 1 0 1 1 0 0', 'full': '0 0 1 1 0 0 1 1 0 0 1 1 0 0 1 1 0 0 1 1 0 0 1 1 0', 'names 33': '1 1 0', 'names 34': '165 70 0', 'plain': '165 1 70 18 1 165 18 1'}
+WANT = {'errors': '0 0 0 1 0 0 0', 'hard': '18 18 9 9 18 9 165 1 165 18 9 18 70 18 18 1 12 165 70 63 1 70', 'once': '12 1001 0 1002 70', 'between': '1 0 0 0 1 0 0 1', 'gone': '165 1 1 165', 'steps': '27 0 0 0 0 0', 'tasks': '12 16 0 0 16 0', 'held': '0 1 1 0 1 1 0 0', 'full': '0 0 1 1 0 0 1 1 0 0 1 1 0 0 1 1 0 0 1 1 0 0 1 1 0 0', 'names 33': '1 1 0', 'names 34': '165 70 0', 'plain': '165 1 70 18 1 165 18 1'}
 TURNS = '''[ g2m/slots 3 8192  rounds: 0  wrong: 0
 turn: func [ text want other ] [ g2m/load text  either = want sum 5 [ none ] [ set 'wrong + wrong 1 ]  either = other odd 0 [ none ] [ set 'wrong + wrong 1 ]  set 'rounds + rounds 1 ]
 turn v1 165 12  before: lhp  loop/repeat %d [ turn v2 70 63 turn v1 165 12 ]  print rounds print wrong print - lhp before none ]'''
