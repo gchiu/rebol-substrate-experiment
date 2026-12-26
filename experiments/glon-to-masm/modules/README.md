@@ -26,7 +26,8 @@ matters, because no file is read while `run-tasks` is under way.
 1. **No compiled function is ever under way when Glon runs.** Compiled code calls only compiled code; when it needs the evaluator it is left for good, with its state in
    ordinary values. So code can be changed whenever a line of Glon can run, and no address of it is on a stack.
 2. **One exception**: while compiled code is being left (`g2m/up`), what waits is known by addresses of code. A task may be suspended there. As long as that is so
-   anywhere, no room is used again. A SIN! that ends it leaves the count too high: then room is never used again, which is safe, and loading says so when it is full.
+   anywhere, no room is used again. A SIN! that goes past such a call leaves the count too high. `unpack.glon` therefore counts them anew when a loading begins, by following every call that is under way;
+   without `unpack.glon` room is then never used again, which is safe, and loading says so when it is full.
 3. **A function that is replaced is noticed**, as before: every entry looks if the names still mean what they did, and if not, all functions of the unit get their own bodies back.
 4. **Taking out** gives all functions of the unit their own bodies first, also those that somebody still holds under another name, and closes every entry. Only then is the room free.
 5. **A new module of the same name** takes the old one out before anything of it is written. If loading stops half way, for whatever reason, its functions are the
@@ -96,16 +97,21 @@ The collector is the runtime's and cannot be divided from outside; it takes as l
 
 ### Tests of replacement
 
-`replace.py`, ten cases on three back ends: old functions that are kept, all slots held, a version replaced while it runs, each kind of damage to a file, giving up after each step, an error in each statement, other work between the steps,
-tasks waiting in an old version, a block in one slot that points into another, many replacements in a row; and **a traffic simulation that goes on while its rules are read from disk**, in every state the same as evaluated.
+`replace.py`, eleven cases on three back ends: old functions that are kept, all slots held, a version replaced while it runs, each kind of damage to a file, giving up after each step, an error in each statement, other work between the steps,
+tasks waiting in an old version, errors that go past a waiting call, a block in one slot that points into another, many replacements in a row; and **a traffic simulation that goes on while its rules are read from disk**, in every state the same as evaluated.
 
 `packed.py`: random programs with `return`, functions inside functions, functions and blocks that are kept from older versions, eight versions one after another.
 
 | | loadings | values compared | different |
 |---|---:|---:|---:|
-@PACKED@
+| fast interpreter | 800 | 82,558 | 0 |
+| frozen S1 | 160 | 16,430 | 0 |
+| native back end | 480 | 49,282 | 0 |
 
-`../check-mistakes.py` puts 20 mistakes into the loader, one at a time, such as not looking at a stack, not looking at waiting tasks, or opening the new code too soon. All are noticed.
+`../check-mistakes.py` puts 23 mistakes into the loader, one at a time, such as not looking at a stack, not looking at waiting tasks, or opening the new code too soon. All are noticed.
+
+**The last fault these tests found:** one of 220 sequences was refused a loading for lack of room. A program had raised an error in the middle of a compiled call that had been left, twice; both calls were waited for
+for ever, and no code room was given back after that. Nothing wrong was computed, but in a long-running program one such error would have ended all further replacement. Repaired as said above; `replace/errors.glon`.
 
 ## Tests
 
@@ -119,7 +125,7 @@ after another in one Glon. Room that is given back is filled with a number that 
 | frozen S1 | 200 | 175 | 17,025 | 0 |
 | native back end, with native code made for one module (`native.py`) | 600 | 537 | 54,031 | 0 |
 
-In a few sequences (one of these 230) the evaluator alone gives different answers depending on what else is in memory: a call that lacks arguments at the end of a block takes whatever lies
+In a few sequences the evaluator alone gives different answers depending on what else is in memory: a call that lacks arguments at the end of a block takes whatever lies
 after the block. `[ h: func [ a b c ] [ c ] h 1 ]` answers `0`. The test finds such programs and counts them apart. That is a fault of the runtime, and is not touched here.
 
 ## What it costs

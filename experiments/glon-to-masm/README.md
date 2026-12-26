@@ -94,9 +94,10 @@ what is on the stack, leave. `link.glon` refuses to load into a runtime that is 
 | `tasks.py`, fast interpreter | 400 random programs in tasks | no difference |
 | `modules/test.py`, three back ends | 2,300 random programs loaded, one over the other | no difference |
 | `compare.py` | `compile.glon` and `reference.py`, the same compiler in Python: the same file, or the same refusals; 400 random programs and `programs/`, `refused/` | no difference |
-| `check-mistakes.py` | 58 mistakes put into the compiler, the support code or the module loader | all noticed: `results/mistakes.txt` |
-| `lean/prove.sh` | below | 62 theorems, 175 pieces of code; `modules.glon` against its model, 1,000 random sequences |
-| `modules/replace.py`, three back ends | the same module replaced again and again, also while a program runs | no difference |
+| `check-mistakes.py` | 74 mistakes put into the compiler, the support code or the module loader | all noticed: `results/mistakes.txt` |
+| `lean/prove.sh` | below | 64 theorems, 175 pieces of code; `modules.glon` against its model, 1,000 random sequences |
+| `modules/replace.py`, three back ends | the same module replaced again and again, also while a program runs; in steps, given up or failing at each step; with tasks waiting in it | no difference |
+| `modules/packed.py`, three back ends | 1,440 random programs with `return` and functions in functions, replaced in turn | no difference |
 | `windows.py` | native Windows, against what Linux did; stage 3, not yet this branch | no difference; [results/windows.txt](results/windows.txt) |
 
 What the 1,000 programs show, counted by call: 24,534 the same with compiled code; 5,815 the same but evaluated both times (redefined words, arguments of other types, refused
@@ -116,7 +117,7 @@ Not tested: compiled code together with the network, file and window modules. Th
 
 ## What Lean 4 proves
 
-`lean/prove.sh` checks 62 theorems, on the pinned model of S1's arithmetic and Lean's three usual axioms:
+`lean/prove.sh` checks 64 theorems, on the pinned model of S1's arithmetic and Lean's three usual axioms:
 
 - `Templates.lean`: each operation gives what the rule says, or goes to the right error, for all arguments: `+ - * /` with 60-bit
   overflow and division by zero, comparison, `=` of any two values, the type check, and truth.
@@ -135,8 +136,9 @@ Not tested: compiled code together with the network, file and window modules. Th
   there, and a unit is closed at most once and only while its functions are kept. And a slot that nothing in use points into can be written to: the program reaches the same cells, with the same contents.
   **Replacement**: at every step of loading, the program finds under every name what it would have found without it (`unseen`, `goes_on`); after the last step all names have their new meanings, and
   otherwise, whatever fails and wherever, all have their old ones (`all_or_nothing`); and all that is said above stays true with loading in steps, failing and giving up in the sequence (`always2`).
+  **Errors**: one that goes past a waiting call is in the sequences too. The count of such calls is never too low, so nothing that is needed is given away (`always`), and counting anew gives all room back that nothing uses (`recounted`; before, it was lost: `stuck`).
 
-`check-modules.py` compares that model with `modules.glon`: 15,169 steps, the same modules at the same places, as many open units and closings. With `g2m/close` as first published, 56 of 100 sequences differ.
+`check-modules.py` compares that model with `modules.glon`: 15,169 steps, the same modules at the same places, as many open units and closings. With `g2m/close` as first published, 56 of 100 sequences differed. How the real calls are counted is not in the model.
 Not proved for modules: that the list of places looked at is complete, the masm of the search, `g2m/up`, and that the model of the collector is the collector.
 
 `check-compose.py` ties that to the real thing: the proved compiler writes the same code as `reference.py` in 4,500 random programs, before the last tidying (whose rules are proved one by one), and the

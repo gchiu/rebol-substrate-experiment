@@ -60,4 +60,4 @@ The traffic simulation (2,257 cells) does not fit beside the task module.
 - **What could be compiled**: a `yield` that the source has. It costs 6% where the first way costs 30%, and works in the middle of nested loops. The code must keep the variables of all functions that wait, must hide its plain
   addresses from the collector (they are kept as numbers), and must look whether it is in a task at all. Two tasks in the same compiled function, with collections in between, gave the right answers (125 and 184).
 - **Not advised**: compiled code that gives way by itself. Tasks here are cooperative. What a program does between two `yield`s is not interrupted, and programs may rely on that; compiling one would then change what it does.
-- In all of them the bound holds only for work that ends in small steps. One collection of garbage, or the loading of a module (some 0.6 s for the traffic step in fast S1), is still one piece.
+- In all of them the bound holds only for work that ends in small steps. One collection of garbage (some 11 ms in fast S1) is still one piece. Loading a module no longer is: `../modules/README.md`.
