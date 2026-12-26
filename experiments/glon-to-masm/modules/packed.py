@@ -15,12 +15,16 @@ def nested(r):
     return '''adder: func [ a ] [ func [ b ] [ %s + a b %d ] ]
 early: func [ n ] [ loop/while [ 1 ] [ either > n %d [ return * n %d ] [ n: + n 1 ] ] 77 ]
 inner: func [ a b ] [ x: func [ c ] [ either > c a [ return + %d c ] [ c: + c b ] %s c a ] y: x 1 + y x 9 ]
-counter: func [ a ] [ do-it: func [ ] [ a: + a %d  a ] reduce [ :do-it func [ q ] [ either q [ return a ] [ none ] func [ ] [ + a %d ] ] ] ]''' % (op, a, b, c, a, op, c or 1, b)
+counter: func [ a ] [ do-it: func [ ] [ a: + a %d  a ] reduce [ :do-it func [ q ] [ either q [ return a ] [ none ] func [ ] [ + a %d ] ] ] ]
+takes: func [ q ] [ either go [ set 'go 0 target [ + q 1 ] ] [ 5 ] ]
+outer: func [ a ] [ b: [ + a 1 ] in: func [ ] [ b ] in 6 ]''' % (op, a, b, c, a, op, c or 1, b)
 
 
-SHOW = ['[ kept-3 5 ]', '[ block-at pair-3 0 ]', '[ kept-1 4 ]', '[ kept-2 4 ]', '[ early 0 ]', '[ inner 3 2 ]', '[ invoke block-at pair-1 0 ]', '[ invoke block-at pair-2 1 1 ]', '[ last: invoke block-at pair-1 1 0 last ]', '[ early 50 ]']
-KEEP = '[ kept-3: :kept-2 pair-3: pair-2 kept-2: :kept-1 pair-2: pair-1 kept-1: adder 10 pair-1: counter 20 none ]'
-START = '[ kept-1: kept-2: kept-3: func [ q ] [ q ] pair-1: pair-2: pair-3: reduce [ func [ ] [ 0 ] func [ q ] [ 0 ] ] none ]'.replace('kept-1: kept-2: kept-3: func [ q ] [ q ]', ' '.join('kept-%d: func [ q ] [ q ]' % i for i in (1, 2, 3))).replace('pair-1: pair-2: pair-3: reduce [ func [ ] [ 0 ] func [ q ] [ 0 ] ]', ' '.join('pair-%d: reduce [ func [ ] [ 0 ] func [ q ] [ :last ] ]' % i for i in (1, 2, 3)) + ' last: func [ ] [ 0 ]')
+SHOW = ['[ kept-3 5 ]', '[ block-at pair-3 0 ]', '[ kept-1 4 ]', '[ kept-2 4 ]', '[ early 0 ]', '[ inner 3 2 ]', '[ invoke block-at pair-1 0 ]', '[ invoke block-at pair-2 1 1 ]', '[ last: invoke block-at pair-1 1 0 last ]', '[ early 50 ]',
+        # a block that belongs to a call may go to a function of another version, but not to the same function; and not out through a function in it
+        '[ go: 1 target: :takes judge [ takes-2 3 ] ]', '[ go: 1 target: :takes judge [ takes 3 ] ]', '[ go: 1 target: :takes-2 judge [ takes 3 ] ]', '[ judge [ outer 4 ] ]']
+KEEP = '[ kept-3: :kept-2 pair-3: pair-2 kept-2: :kept-1 pair-2: pair-1 kept-1: adder 10 pair-1: counter 20 takes-2: :takes-1 takes-1: :takes none ]'
+START = '[ kept-1: kept-2: kept-3: func [ q ] [ q ] pair-1: pair-2: pair-3: reduce [ func [ ] [ 0 ] func [ q ] [ 0 ] ] none ]'.replace('kept-1: kept-2: kept-3: func [ q ] [ q ]', ' '.join('kept-%d: func [ q ] [ q ]' % i for i in (1, 2, 3))).replace('pair-1: pair-2: pair-3: reduce [ func [ ] [ 0 ] func [ q ] [ 0 ] ]', ' '.join('pair-%d: reduce [ func [ ] [ 0 ] func [ q ] [ :last ] ]' % i for i in (1, 2, 3)) + ' last: func [ ] [ 0 ] go: 0 target: 0 takes-1: func [ q ] [ 5 ] takes-2: func [ q ] [ 5 ]')
 CHECK = '[ asked: func [ ] [ reduce [ early 0 inner 3 2 ] ]  same: func [ p q ] [ = + * 31 block-at p 0 block-at p 1 + * 31 block-at q 0 block-at q 1 ] none ]'
 
 

@@ -1,0 +1,9 @@
+;; plain.glon -- a compiled file without a module, and then packed modules with the same functions: its unit is over
+[
+length: func [ list ] [ count: 0  loop/while [ = 0 = list none ] [ count: + count 1 list: block-at list 0 ]  count ]
+print sum 5 print length g2m/units
+old: :area
+g2m/slots 3 8192
+g2m/load v2 print sum 5 print old 2 3 print length g2m/units
+g2m/load v1 print sum 5 print old 2 3 print length g2m/units
+none ]
