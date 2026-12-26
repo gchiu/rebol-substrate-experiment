@@ -119,9 +119,11 @@ class Gen:
 
     def program(self):
         self.blocks = self.r.random() < .75; self.heads = [(self.r.random() < .5, self.r.randrange(4)) for _ in range(3)]
-        src = '[\n%s\n%s\n%s\n]\n' % (BLOCKS, '\n'.join('%s: %s' % (g, "'green" if g == 'mark' else i) for i, g in enumerate(GLOBALS)), '\n'.join(self.function(i) for i in range(3)))
+        self.doers = self.blocks and self.r.random() < .5
+        src = '[\n%s\n%s\n%s%s\n]\n' % (BLOCKS, '\n'.join('%s: %s' % (g, "'green" if g == 'mark' else i) for i, g in enumerate(GLOBALS)), '\n'.join(self.function(i) for i in range(3)), self.for_blocks() if self.doers else '')
         calls = []; r = self.r
         for k in range(30):
+            if self.doers and r.random() < .3: calls.append('[ put! %s %s :%s none ]' % (r.choice(['cells', 'cells', 'odds', 'block-at nest 0', 'made']), r.randrange(4), r.choice(DOERS + ['f0', 'f1', 'f2', '+', '=', 'put!', 'first-of'])))
             n, p, fuel = r.choice(self.fns); a = [r.choice(OTHER) if r.random() < .2 else str(r.choice(NUMBERS if r.random() < .4 else SMALL)) for _ in range(p)]
             if fuel: a[0] = str(r.randrange(4))
             c = ' '.join([n] + a); x = r.random()
@@ -132,6 +134,21 @@ class Gen:
                                                 "[ total: :f0 none ]", '[ none ]', '[ put! cells %d :f0 none ]' % r.randrange(5), '[ put! odds %d :+ none ]' % r.randrange(5), '[ box: cells none ]', '[ cells: 5 none ]']))
             if k % 5 == 4: calls += ['[ %s ]' % g for g in GLOBALS if g != 'total'] + ['[ :total ]'] + ['[ %s ]' % g for g in ('cells', 'grid', 'nest', 'odds', 'made', ':box')]
         return src, calls
+
+    def for_blocks(self):
+        """Functions to be put into blocks: compiled code that takes one from there is left for the evaluator, which calls it, whatever it does"""
+        call = lambda f: ' '.join([f[0]] + (['2'] if f[2] else []) + ['a'] * (f[1] - f[2])); r = self.r
+        return '''
+do-none: func [ ] [ set 'count + count 1 count ]
+do-one: func [ a ] [ print a * 2 a ]
+do-three: func [ a b c ] [ + a - b c ]
+do-again: func [ a ] [ judge [ %s ] ]
+do-within: func [ a ] [ %s ]
+do-raise: func [ a ] [ raise create-sin 'do 'raise a ]
+do-change: func [ a ] [ %s a ]
+do-put: func [ a ] [ put! cells %d %s none ]
+do-word: func [ ] [ 'green ]''' % (call(r.choice(self.fns)), call(r.choice(self.fns)), r.choice(["set '+ func [ a b ] [ - a b ]", "set 'f1 func [%s] [ 5 ]" % ' '.join('abcd'[:self.fns[1][1]]), "set 'either func [ a b c ] [ 7 ]", "set 'count :do-one", "set 'loop/repeat func [ a b ] [ 8 ]"]),
+            r.randrange(5), r.choice(['a', ':do-one', ':do-none']))
 
     def short_names(self, src, calls):
         """In one program of three the globals have the short names that everyone uses, the support code and functions too.  Not
@@ -162,7 +179,9 @@ def run(glon, files, limit):
     out, err = out.replace('\r\n', '\n'), err.replace('\r\n', '\n')
     out, err = (re.sub(r'(SIN! escape \w+) \d+', r'\1 #', x) for x in (out, err))        # the number of a function's place in all that is loaded
     lines = re.sub(r'#\[word \d+\]|(?<=\[ 1536 )\d+(?= 0 0 0)', '#', out).split('\n')        # the numbers symbols have inside
+    if 'bad opcode' in err and 'return-stack overflow' in err: err = 'glon: a masm word ran without its arguments: ** halted IP=0 SP=0 RP=0'      # and wrote anywhere
     if slow: return 'slow', lines[:-1], ''
+    if q.returncode < 0 or q.returncode > 255: return 'crash', [], '', 0                # the program itself crashed: a function took more arguments than its block has
     if 'code space exhausted' in err: return 'space', lines, ''
     if 'halted' in err:
         m = re.search(r'IP=(\d+) SP=(\d+) RP=(\d+)', err)
@@ -185,17 +204,16 @@ def keep_sum(name, *runs):
 def judge(a, b):
     """What two runs say together.  How deep endless recursion gets, and how far an endless loop, may differ"""
     if b[0] == 'space': return 'space'
-    k = next((i for i, l in enumerate(b[1]) if 'g2m not-compiled' in l), -1)
-    if k >= 0: return 'cannot keep a function' if a[1][:k] == b[1][:k] and re.search(r'not-compiled (#\[|\[)', b[1][k]) else 'DIFFERENT'
     if 'slow' in (a[0], b[0]):
         n = min(len(a[1]), len(b[1])); short = a[1] if len(a[1]) <= len(b[1]) else b[1]
         if a[1][:n] != b[1][:n]: return 'DIFFERENT'
         return 'neither ends' if a[0] == b[0] else 'one too slow'
     if a[0] == b[0] == 'stop' and a[2] == b[2] and min(a[3], b[3]) < 20600: return 'both out of stack'      # stopped by the same check
-    if a[:3] == b[:3]: return 'same' if a[0] == 'end' else 'both stop'
+    if a[:3] == b[:3]: return 'same' if a[0] == 'end' else 'both crash' if a[0] == 'crash' else 'both stop'
     return 'DIFFERENT'
 
 
+DOERS = ['do-none', 'do-one', 'do-three', 'do-again', 'do-within', 'do-raise', 'do-change', 'do-put', 'do-word']
 RAN, NOT = 'compiled-code-ran', 'it-did-not'
 
 

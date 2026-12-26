@@ -156,6 +156,7 @@ class Fn:
         if len(set(self.params)) != len(self.params): raise No('two parameters of one name')
         self.vars = list(self.params); self.local = []; self.find_locals(self.body)
         self.hidden = self.most_hidden = 0; self.d = self.binds = 0; self.deepest = 1; self.under = []; self.late = set(); self.saves = 0
+        self.sites = []; self.before = []; self.level = None; self.depth_at = {}; self.call_of = {}
 
     def find_locals(self, b):
         for x in b:
@@ -216,6 +217,8 @@ class Fn:
     # ---- a function ----
     def go(self):
         self.ranged = set(self.find_ranged(self.body)); self.sure = set(self.params); self.whole = set(); self.finish = self.label()
+        for v in self.params:
+            if v in self.ranged and self.name in self.u.leaves: raise No('gives a loop its parameter %s, and may have to be left for the evaluator' % v)
         self.d = 0; k = self.block(self.body); self.result(k); body = self.out; self.out = []
         self.size = len(self.vars) + self.most_hidden + 1
         self.say('%s:' % self.u.entry(self.name)); self.at('r'); self.say('! ROOM')
@@ -234,7 +237,7 @@ class Fn:
             if w[-1] == ':': at[w[:-1]] = i
             elif w[:3] == '{v:' and code[i - 1] == 'LIT': (use if code[i + 1] == '@' else give)[i] = w[3:-1].split(':')[1]
             elif w in ('BRANCH', 'ZBRANCH'): to[i] = code[i + 1]
-        live = [frozenset()] * (n + 1); again = True
+        live = [frozenset()] * (n + 1); again = True; self.wanted = wanted
         while again:
             again = False
             for i in range(n - 1, -1, -1):
@@ -247,7 +250,7 @@ class Fn:
                     if g in recursive: wanted[k] = x; x = frozenset()
                 elif w[:5] == 'SAVE:' and w.split(':')[2] in wanted: x = x | wanted[w.split(':')[2]]
                 if x != live[i]: live[i] = x; again = True
-        order = lambda x: sorted(x, key=lambda v: 999 if v == 'r' else int(v)); self.out = []; self.saved = 0
+        order = self.order; self.out = []; self.saved = 0
         for w in code:
             if w == 'ROOM':
                 if recursive: self.say('LIT REG_SP @ LIT {floor} @ GE ZBRANCH {deep}')
@@ -267,6 +270,8 @@ class Fn:
                 k, under = w[6:].split(':'); k = int(k) + sum(len(wanted.get(j, ())) for j in under.split(',') if j and j not in self.late)
                 if k: self.say('LIT SCRATCH_A ! ' + ('DROP ' * k if k <= 10 else 'LIT REG_SP @ LIT %d ADD LIT REG_SP ! ' % k) + 'LIT SCRATCH_A @')
             else: self.out.append(w)
+
+    def order(self, x): return sorted(x, key=lambda v: 999 if v == 'r' else int(v))
 
     def find_ranged(self, b):
         for i, x in enumerate(b):
@@ -292,15 +297,72 @@ class Fn:
         if self.k & 2: l = self.label(); self.say('DUP LIT -1 EQ ZBRANCH %s DROP NONE %s:' % (l, l)); self.k -= 2
         return i
 
-    def hold(self):
+    def hold(self, b, i):
         """Before a value goes into a variable"""
-        if self.k & 4: self.say('JSR {hold}'); self.k = 1
+        if self.k & 4: self.say('JSR {hold}'); self.site(b, i, self.d - 1, None); self.k = 1
+
+    # ---- leaving compiled code ----
+    def site(self, b, i, depth, call):
+        """Compiled code may be left here, for good: at a value from a block that is a function (`call` None), or while a call waits for its result.
+        Then what is left of the function's work is done by the evaluator, from a text made for this place (see rest).  `before`: what of the
+        expression comes before the value; `level`: the blocks around it; b, i: what follows"""
+        if self.name not in self.u.leaves: self.u.leaves.add(self.name); self.u.changed = True
+        self.sites.append((self.level, list(self.before), b, i, depth, call, list(self.under), set(self.sure))); self.out.append('SITE:%s:%d' % (self.name, len(self.sites) - 1))
+
+    def within(self, how, b, i, own, say, *more):
+        """Goes over a block written out, which is part of the expression whose word is before[own]; the next of b after that is at i"""
+        old = self.level, self.before; self.level = (self.level, self.before[:own], how, b, i, more); self.before = []; k = say(); self.level, self.before = old; return k
+
+    def counted(self, k): return sum(len(self.wanted.get(j, ())) for j in k if j not in self.late)
+
+    def rest(self, n):
+        """The text for site n, or none if the value found there is the function's own result"""
+        level, before, b, i, depth, call, under, sure = self.sites[n]; text = [('hole',)]
+        def place(x):
+            if not isinstance(x, tuple): return [x]
+            if x[0] == 'old': return ['g2m/kept', 'g2m-s', str(depth - 1 - x[1] + self.counted([k for k in under if self.depth_at[k] > x[1]]))]
+            return ['g2m/kept', 'g2m-c', str(x[1])] if x[0] == 'cell' else [x]
+        def around(before, text, b, i, one):
+            """What comes before, the value or the rest of a block in its place, and what follows"""
+            back = max([k for k, x in enumerate(before) if isinstance(x, tuple) and x[0] == 'return'], default=None); end = len(b)
+            if back is not None: end = before[back][1]
+            out = [y for x in before for y in (['return'] if isinstance(x, tuple) and x[0] == 'return' else place(x))]
+            return out + (text if one or not before else ['g2m/w.either', '1', Block(text), Block()]) + list(b[i:end]), back is not None
+        text, done = around(before, text, b, i, True)
+        while level and not done:
+            level, before, how, b, i, more = level
+            if how == 'body': text = text + ['g2m/w.loop/while', *more]
+            if how == 'repeat': text = text + ['g2m/w.loop/repeat', *place(('cell', more[0])), more[1]]
+            if how == 'range': text = text + ['g2m/w.loop/range', more[0], *place(('cell', more[1])), *place(('cell', more[2])), more[3]]
+            if how == 'condition': text = ['g2m/w.either', 'g2m/w.either', '1', Block(text), Block(), Block(list(more[1]) + ['g2m/w.loop/while', *more]), Block(['none'])]
+            text, done = around(before, text, b, i, how == 'condition')
+        if text in ([('hole',)], ['return', ('hole',)]): return None
+        names = []
+        def used(b):
+            for x in b:
+                if isinstance(x, Block): used(x)
+                elif not isinstance(x, tuple) and kind(x) in ('word', 'get', 'set'):
+                    t, v = self.what(bare(x))
+                    if t == 'var' and v not in names and v in self.vars: names.append(v)
+        used(text); first = []
+        for v in sorted(names, key=self.vars.index):
+            at = str(self.vars.index(v))
+            if v in self.params or v[:6] == 'local/': say = ['local/' + bare(v).split('/')[-1] + ':', 'g2m/kept', 'g2m-c', at]
+            else: say = ['g2m/w.loop/range', "'" + v, 'g2m/kept', 'g2m-c', at, 'g2m/after', 'g2m-c', at, Block()]
+            first += say if v in sure else ['g2m/w.either', 'g2m/set?', 'g2m-c', at, Block(say), Block(['none'])]
+        def filled(b): return Block(y for x in b for y in ([filled(x)] if isinstance(x, Block) else ['g2m/kept', 'g2m-v', '0'] if isinstance(x, tuple) else ['local/' + x if x in self.params else ':local/' + x[1:] if kind(x) == 'get' and x[1:] in self.params else 'local/' + x if kind(x) == 'set' and x[:-1] in self.params else x]))
+        return filled(first + text)
 
     def literal(self, b, i, what):
         if i >= len(b) or not isinstance(b[i], Block): raise No('%s needs a block written out' % what)
         return b[i]
 
     def expr(self, b, i):
+        n = len(self.before); i = self.expression(b, i); del self.before[n:]; return i
+
+    def old(self): self.before.append(('old', self.d - 1))                 # the value on the stack comes before what follows
+
+    def expression(self, b, i):
         if i >= len(b): raise No('an argument is missing')
         x = b[i]; i += 1; self.known = None; t = kind(x)
         if t == 'block': raise No('a block as a value')
@@ -317,14 +379,14 @@ class Fn:
             t, v = self.what(x[1:])
             if t != 'var': raise No('takes the value of %s without using it' % x[1:])
             self.load(v); return i
-        if t == 'set': i = self.value(b, i); self.hold(); self.assign(bare(x)); return i
+        if t == 'set': self.before.append(x); i = self.value(b, i); self.hold(b, i); self.assign(bare(x)); return i
         if x == 'set' and is_lit(b, i) and self.what(x)[0] == '':
             w = bare(b[i])
             if w not in self.u.src.data: raise No('sets %s, which is not a variable of this source' % w)
             if w in self.params: raise No('sets %s, a parameter' % w)
-            i = self.value(b, i + 1); self.hold(); self.u.plain(w); self.say('DUP LIT {slot:%s} !' % w); return i
+            self.before += [x, b[i]]; i = self.value(b, i + 1); self.hold(b, i); self.u.plain(w); self.say('DUP LIT {slot:%s} !' % w); return i
         if x == 'return':
-            i = self.expr(b, i); self.result(self.k); self.say('DROPS:%d:%s' % (self.d - 1, ','.join(self.under)))
+            self.before.append(('return', self.skip(b, i))); i = self.expr(b, i); self.result(self.k); self.say('DROPS:%d:%s' % (self.d - 1, ','.join(self.under)))
             self.say('BRANCH %s' % self.finish); self.k = 0; return i
         t, v = self.what(x)
         if t == 'var': self.load(v); return i
@@ -332,7 +394,7 @@ class Fn:
         if t == 'global' and v in self.u.src.odd: raise No('%s holds code' % x)
         if t == 'global': self.u.plain(v); self.say('LIT {slot:%s} @' % v); self.push(); self.k = 1; return i
         if t == 'function': return self.call(v, b, i)
-        if t: self.u.guard(v); return getattr(self, 'do_' + {'+': 'add', '-': 'add', '*': 'multiply', '/': 'divide', '=': 'equal', 'print': 'print', 'either': 'either',
+        if t: self.u.guard(v); self.before.append('g2m/w.' + v); return getattr(self, 'do_' + {'+': 'add', '-': 'add', '*': 'multiply', '/': 'divide', '=': 'equal', 'print': 'print', 'either': 'either',
                                                              'loop/while': 'while', 'loop/repeat': 'repeat', 'loop/range': 'range',
                                                              'block-at': 'block_at', 'block-len': 'block_len'}.get(v, 'compare'))(v, b, i)
         if x in OTHERS or x in KEYWORD: raise No('%s is not supported' % x)
@@ -346,14 +408,16 @@ class Fn:
 
     def call(self, f, b, i):
         params = self.u.src.functions[f][0]; self.u.calls.setdefault(self.name, set()).add(f)
-        self.saves += 1; k = str(self.saves); mark = 'SAVE:%s:%s' % (f, k); self.say(mark); self.under.append(k); binds = self.binds; more = ''
+        self.saves += 1; k = str(self.saves); self.depth_at[k] = self.d; self.before.append(f + '.copy'); mark = 'SAVE:%s:%s' % (f, k); self.say(mark); self.under.append(k); binds = self.binds; more = ''
         for p in params:
-            i = self.value(b, i); self.hold()
+            i = self.value(b, i); self.hold(b, i); self.old()
             if not isinstance(p, Block) and (f, p) in self.u.blocks: self.block_in(self.known)
             if not isinstance(p, Block) and self.k & ~self.u.kind.get((f, p), 0): self.u.kind[f, p] = self.k | self.u.kind.get((f, p), 0); self.u.changed = True
         if self.binds != binds:                                          # an argument gives a variable a value: it is kept after them, and they are said again
             self.out.remove(mark); self.late.add(k); self.say('%s COPY:%s:%d' % (mark, k, len(params))); more = ':%d' % len(params)
-        self.under.pop(); self.say('JSR %s RESTORE:%s:%s%s' % (self.u.entry(f), f, k, more)); self.d -= len(params); self.push(); self.k = self.u.result.get(f, 0); self.known = None; return i
+        self.under.pop(); self.d -= len(params); self.say('JSR %s' % self.u.entry(f)); del self.before[len(self.before) - len(params) - 1:]
+        if f in self.u.leaves: self.site(b, i, self.d, (k, len(params)))
+        self.say('RESTORE:%s:%s%s' % (f, k, more)); self.push(); self.k = self.u.result.get(f, 0); self.known = None; return i
 
     # ---- arithmetic: the operands stay on the stack, or the second is a number k ----
     def check(self, op, one, two=None):
@@ -363,7 +427,7 @@ class Fn:
             if k and v: self.whole.add(v)
 
     def two(self, op, b, i, check=True):
-        i = self.value(b, i); one = self.k, self.known; k = two = None; binds = self.binds
+        i = self.value(b, i); self.old(); one = self.k, self.known; k = two = None; binds = self.binds
         if i < len(b) and kind(b[i]) == 'number' and -HIGH - 1 <= int(b[i]) <= HIGH: k = int(b[i]); i += 1; self.d -= 1
         else: i = self.value(b, i); two = self.k, self.known; self.d -= 2
         if self.binds != binds: one = one[0], None                       # the second argument gave a variable another value
@@ -412,15 +476,16 @@ class Fn:
         if v and (self.name, v) not in self.u.blocks: self.u.blocks.add((self.name, v)); self.u.changed = True
         if v: self.join(v, 1)
 
-    def do_block_at(self, op, b, i): i = self.value(b, i); self.block_in(self.known); i = self.value(b, i); self.d -= 2; self.say('JSR {block-at}'); self.got(5); return i
+    def do_block_at(self, op, b, i): i = self.value(b, i); self.old(); self.block_in(self.known); i = self.value(b, i); self.d -= 2; self.say('JSR {block-at}'); self.got(5); return i
     def do_block_len(self, op, b, i): i = self.value(b, i); self.block_in(self.known); self.d -= 1; self.say('JSR {block-len}'); self.got(0); return i
 
     def run(self, w, b, i):
         """A masm word of the source"""
         how = self.u.src.masm[w]
         if isinstance(how, str): raise No('%s %s' % (w, how))
+        self.before.append(w + '.was')
         for j in range(how[0]):
-            i = self.value(b, i)
+            i = self.value(b, i); self.old()
             if not j: self.block_in(self.known)                          # the first is usually a block
         self.u.guard(w); self.push(); self.push(); self.say('LIT {masm:%s} JSR {run} DROP' % w); self.d -= how[0] + 2
         if not how[1]: self.say('LIT -1')
@@ -431,16 +496,16 @@ class Fn:
         """A value as 0 or not 0"""
         x = b[i] if i < len(b) else None
         if x is not None and kind(x) == 'word' and self.what(x)[0] == 'native' and (x in COMPARE or x == '='):
-            self.u.guard(x); return (self.do_equal if x == '=' else self.do_compare)(x, b, i + 1, False)
+            self.u.guard(x); self.before.append('g2m/w.' + x); return (self.do_equal if x == '=' else self.do_compare)(x, b, i + 1, False)
         i = self.value(b, i)
         if self.k: self.say('LIT 2 DIV')                                # 0 and none, which is 1, become 0
         return i
 
     def do_either(self, op, b, i):
-        i = self.truth(b, i); other, end = self.label(), self.label(); yes, no = self.literal(b, i, op), self.literal(b, i + 1, op)
+        own = len(self.before) - 1; i = self.truth(b, i); other, end = self.label(), self.label(); yes, no = self.literal(b, i, op), self.literal(b, i + 1, op)
         self.say('ZBRANCH %s' % other); self.d -= 1; d = self.d; sure, whole = set(self.sure), set(self.whole)
-        k = self.block(yes); self.say('BRANCH %s %s:' % (end, other)); self.d = d; sure, self.sure = self.sure, sure; whole, self.whole = self.whole, whole
-        k |= self.block(no); self.say('%s:' % end); self.sure &= sure; self.whole &= whole; self.k = k; self.known = None; return i + 2
+        k = self.within('either', b, i + 2, own, lambda: self.block(yes)); self.say('BRANCH %s %s:' % (end, other)); self.d = d; sure, self.sure = self.sure, sure; whole, self.whole = self.whole, whole
+        k |= self.within('either', b, i + 2, own, lambda: self.block(no)); self.say('%s:' % end); self.sure &= sure; self.whole &= whole; self.k = k; self.known = None; return i + 2
 
     def assigned(self, b):
         """The variables a loop may give another value"""
@@ -461,16 +526,19 @@ class Fn:
     def body_of(self, b): self.block(b); self.say('DROP'); self.d -= 1
 
     def do_while(self, op, b, i):
-        cond, body = self.literal(b, i, op), self.literal(b, i + 1, op); top, out = self.label(), self.label()
+        own = len(self.before) - 1; cond, body = self.literal(b, i, op), self.literal(b, i + 1, op); top, out = self.label(), self.label()
         self.may(cond); self.may(body); self.whole -= set(self.assigned(cond)) | set(self.assigned(body)); self.say('%s:' % top)
         if not cond: self.say('LIT 0'); self.push()
-        j = 0
-        while j < len(cond):
-            last = self.last(cond, j)
-            if last: j = self.truth(cond, j)
-            else: j = self.expr(cond, j); self.say('DROP'); self.d -= 1
+
+        def condition():
+            j = 0
+            while j < len(cond):
+                last = self.last(cond, j)
+                if last: n = len(self.before); j = self.truth(cond, j); del self.before[n:]
+                else: j = self.expr(cond, j); self.say('DROP'); self.d -= 1
+        self.within('condition', b, i + 2, own, condition, cond, body)
         self.say('ZBRANCH %s' % out); self.d -= 1; sure, whole = set(self.sure), set(self.whole)
-        self.body_of(body); self.say('BRANCH %s %s: NONE' % (top, out)); self.sure, self.whole = sure, whole; self.got(1); return i + 2
+        self.within('body', b, i + 2, own, lambda: self.body_of(body), cond, body); self.say('BRANCH %s %s: NONE' % (top, out)); self.sure, self.whole = sure, whole; self.got(1); return i + 2
 
     def last(self, b, i): return self.skip(b, i) >= len(b)
 
@@ -491,22 +559,22 @@ class Fn:
     def hide(self): self.hidden += 1; self.most_hidden = max(self.most_hidden, self.hidden); return self.u.places.get(self.name, 0) + self.hidden - 1
 
     def do_repeat(self, op, b, i):
-        i = self.value(b, i); body = self.literal(b, i, op); self.d -= 1; self.check(op, (self.k, self.known))
+        own = len(self.before) - 1; i = self.value(b, i); body = self.literal(b, i, op); self.d -= 1; self.check(op, (self.k, self.known))
         n = self.hide(); top, out = self.label(), self.label(); self.at(n); self.say('!')
 
         def inside():
             self.say('%s:' % top); self.at(n); self.say('@ LIT 0 GT ZBRANCH %s' % out)
-            self.at(n); self.say('@ LIT 16 SUB'); self.at(n); self.say('!'); self.body_of(body); self.say('BRANCH %s' % top)
+            self.at(n); self.say('@ LIT 16 SUB'); self.at(n); self.say('!'); self.within('repeat', b, i + 1, own, lambda: self.body_of(body), n, body); self.say('BRANCH %s' % top)
         self.loop(body, inside); self.say('%s: NONE' % out); self.hidden -= 1; self.got(1); return i + 1
 
     def do_range(self, op, b, i):
         if not is_lit(b, i) or len(b[i]) < 2: raise No('loop/range needs a word written out')
-        w = b[i][1:]
+        own = len(self.before) - 1; word = b[i]; self.before.append(word); w = word[1:]
         if '/' in w or w[-1] == ':': raise No('loop/range with ' + w)
         if w in self.params: v = w
         elif w in self.u.src.functions or w in NATIVE + LOOP + KEYWORD + OTHERS: raise No('assigns %s' % w)
         else: v = w
-        i = self.value(b, i + 1); one = self.k; i = self.value(b, i); two = self.k; body = self.literal(b, i, op); self.d -= 2; self.check(op, (one, None), (two, None))
+        i = self.value(b, i + 1); self.old(); one = self.k; i = self.value(b, i); two = self.k; body = self.literal(b, i, op); self.d -= 2; self.check(op, (one, None), (two, None))
         n = self.hide(); m = self.hide(); top, out = self.label(), self.label()
         self.at(m); self.say('!'); self.at(n); self.say('!'); t = w in self.u.src.data and w not in self.params
 
@@ -515,7 +583,7 @@ class Fn:
             self.say('%s:' % top); self.at(n); self.say('@'); self.at(m); self.say('@ LT ZBRANCH %s' % out); self.at(n); self.say('@')
             if t: self.u.plain(w); self.say('LIT {slot:%s} !' % w)
             else: self.new_var(v); self.join(v, 0); self.bind(v); self.whole.add(v)
-            self.at(n); self.say('@ LIT 16 ADD'); self.at(n); self.say('!'); self.body_of(body); self.say('BRANCH %s' % top)
+            self.at(n); self.say('@ LIT 16 ADD'); self.at(n); self.say('!'); self.within('range', b, i + 1, own, lambda: self.body_of(body), word, n, m, body); self.say('BRANCH %s' % top)
         before = v in self.whole; self.loop(body, inside)
         if before and not t and v not in self.assigned(body): self.whole.add(v)                 # an integer before, and only integers given to it
         self.say('%s: NONE' % out); self.hidden -= 2; self.got(1); return i + 1
@@ -524,9 +592,9 @@ class Fn:
 class Unit:
     def __init__(self, text, partial):
         self.text, self.src = text, Source(text); self.why = {}
-        self.data = self.src.data; every = dict(self.src.functions)
+        self.leaves = set(); self.data = self.src.data; every = dict(self.src.functions)
         while True:
-            try_ = [n for n in every if n not in self.why]; self.kind, self.result, self.unset, self.calls, self.places = {}, {}, set(), {}, {}; self.blocks = set(); before = len(self.why)
+            try_ = [n for n in every if n not in self.why]; self.kind, self.result, self.unset, self.calls, self.places = {}, {}, set(), {}, {}; self.blocks = set(); self.leaves = set(); before = len(self.why)
             while True:
                 self.changed = False; self.labels = 0; self.errors = {}; self.guards, self.plains = [], []; self.out = []; self.fns = {}
                 for n in try_:
@@ -569,6 +637,7 @@ def operations(words):
     while i < len(words):
         w = words[i]
         if w[-1] == ':': out.append((w[:-1], None)); i += 1
+        elif w[:5] == 'SITE:': out[-1] += w[5:],; i += 1               # a third part: where compiled code may be left
         elif w in OPERAND or w in ('INT', 'ARITY'): out.append((w, words[i + 1])); i += 2
         else: out.append((w, '')); i += 1
     return out
@@ -581,7 +650,7 @@ def shorter(ops):
     """What does nothing is left out.  Each operation is looked at once, with those kept just before it"""
     out = []; get, put = ('@', ''), ('!', '')
     for op in ops:
-        w, a = op; back = lambda n: out[-n] if len(out) >= n else ('', '')
+        w, a = op[:2]; back = lambda n: out[-n] if len(out) >= n else ('', '')
         if a is None:                                                    # a jump to where it goes anyway
             n = 1
             while back(n)[1] is None: n += 1
@@ -618,7 +687,7 @@ def size(op): return 0 if op[1] is None else SIZE.get(op[0], 2)
 class Writer:
     """The file: masm in pieces, then the addresses to fill in, then the functions"""
     def __init__(self, u):
-        self.u = u; self.lines = []; names = list(u.fns); self.base = names[0]; words = u.out + u.stubs(); pieces = chunks(words); self.place = {}
+        self.u = u; self.lines = []; names = list(u.fns); self.base = names[0]; words = u.out + u.stubs(); pieces = chunks(words); self.place = {}; self.at_site = {}
         for p, piece in enumerate(pieces):                     # a piece must not run past its end
             if p + 1 < len(pieces):
                 l = 'P%d' % (p + 2); pieces[p + 1].insert(0, (l, None))
@@ -646,6 +715,7 @@ class Writer:
             else:
                 k = at + OPERAND.get(op[0], 0); far = a and (a[0] == '{' or op[0] in ('ZBRANCH', 'BRANCH', 'JSR') and self.place[a][0] != p)
                 if op[0] == 'JSR': self.fill.append((self.piece(p), at + 1, '.%d' % (at + 7)))
+                if op[2:]: self.at_site[op[2]] = p, at + 7
                 if far: self.fill.append((self.piece(p), k, a[1:-1] if a[0] == '{' else '@' + a)); a = '0'
                 row.append(('LIT 0 BRANCH' if op[0] == 'JSR' else op[0]) + (' ' + a if a else ''))
             at += size(op)
@@ -676,7 +746,8 @@ class Writer:
     def link(self, names):
         u, say = self.u, self.lines.append; params = set()
         locals_ = sorted({v for f in u.fns.values() for v in f.vars if v not in f.params})
-        depth = sum(f.deepest + f.saved + 3 for f in u.fns.values())
+        leaves = [n for n in names if n in u.leaves]; kept = sum(u.fns[n].size for n in leaves)
+        depth = sum(f.deepest + f.saved + 3 for f in u.fns.values()) + (kept + 5 if leaves else 0)
         say('do ['); say('%s.table: g2m/unit %d [%s] [%s] [%s] [%s]' % (self.base, depth, ' '.join(sorted(u.guards) + ['create-sin', 'raise'] + names),
                                                                              ' '.join(sorted(u.plains)), ' '.join(locals_), ' '.join(names))); say(']')
         entries = []
@@ -699,7 +770,21 @@ class Writer:
         for (code, base), cells in many.items():
             for i in range(0, len(cells), 200): single.append('g2m/address :%s %s [ %s ]' % (code, base, ' '.join(cells[i:i + 200])))
         self.does(single)
+        if leaves: self.leaving(leaves, kept)
         self.does(["g2m/check-masm '%s :%s %d" % (w, w, u.src.masm[w][0]) for w in sorted(u.guards) if w in u.src.masm] + ["g2m/check '%s :%s :%s.copy" % (n, n, n) for n in names] + ['g2m/install %s.table :%s :%s.copy :%s.stub' % (self.base, n, n, n) for n in names] + ['none'])
+
+    def leaving(self, leaves, cells):
+        """What link.glon needs to leave compiled code: the cells of each function, and each place"""
+        u, t = self.u, self.base; base = 0; lines = ['%s.keeps: g2m/table %d' % (t, 2 * len(leaves) + 1), 'g2m/keeps-at %s.table %s.keeps' % (t, t)] + ['g2m/keep-cells %s.keeps %s.entry %d' % (t, n, u.fns[n].size) for n in leaves]
+        self.does(lines + ['%s.was: :%s' % (w, w) for w in sorted(u.guards) if w in u.src.masm])
+        for n in leaves:
+            f = u.fns[n]
+            for i, (level, before, b, j, depth, call, under, sure) in enumerate(f.sites):
+                p, at = self.at_site['%s:%d' % (n, i)]; rest = f.rest(i); saved = f.order(f.wanted.get(call[0], ())) if call else []; self.lines.append('do [')
+                if rest: self.lines.append('%s.rest%d: func [g2m-v g2m-s g2m-c] %s' % (n, i + 1, self.source(f, rest)))
+                self.lines.append('g2m/sites: reduce [ g2m/sites + g2m/code :%s %d %d %d %d [%s] %d %d %s ]' % (self.piece(p), at, base, cells, depth + f.counted(under),
+                    ' '.join(str(f.size - 1 if v == 'r' else int(v)) for v in saved), call[1] if call and saved and call[0] in f.late else 0, f.size - 1, ':%s.rest%d' % (n, i + 1) if rest else 'none')); self.lines.append(']')
+            base += f.size
 
     def does(self, lines):
         """The reader takes at most 512 values in a block: none of these lines has more than 10, and the entry of a function 22 in three"""

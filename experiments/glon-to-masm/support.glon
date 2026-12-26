@@ -173,7 +173,8 @@ g2m/block-len: masm 0 [
     LIT 12 BRANCH 0
 ]
 ;; g2m/hold ( value -> value ): before a value from a block goes into a variable.  A function there would be called when the variable is
-;; read, with arguments that no compiler can know, so it is a SIN! instead: [ g2m not-compiled value ].  So is a block that belongs to a call
+;; read, with arguments that no compiler can know, and the evaluator has rules of its own for a block that belongs to a call: so compiled
+;; code is left, for good
 g2m/hold: masm 0 [
     LIT SCRATCH_C ! LIT SCRATCH_A !
     LIT SCRATCH_A @ LIT 16 MOD DUP LIT 6 LT ZBRANCH ho-more
@@ -187,7 +188,70 @@ g2m/hold: masm 0 [
   ho-other:
     LIT 12 SUB DUP LIT 2 SUB MUL ZBRANCH ho-yes
   ho-no:
-    LIT 205 BRANCH 0
+    BRANCH 0
+]
+;; g2m/leave: SCRATCH_A has the value, SCRATCH_C where compiled code would have gone on.  Every function that waits becomes work for the
+;; evaluator: g2m/up, in link.glon, does it from what is put on the stack here.  From its top:
+;;   where the stack ends when the word for the compiled function has its result   where the value was found   the cells of all functions that can wait
+;;   the value   and what compiled code had there
+;; The collector may see it, so a code address (from that of the first word here on) that looks like a block or the like is made a number
+;; below 0, and -2 a word
+g2m/leave: masm 0 [
+    LIT SCRATCH_A @
+    LIT 0 @ @ LIT 2 ADD @ LIT SCRATCH_B !
+    LIT SCRATCH_B @ DUP @ LIT 2 MUL ADD LIT SCRATCH_E !
+  le-function:
+    LIT SCRATCH_B @ LIT SCRATCH_E @ LT ZBRANCH le-cells
+    LIT SCRATCH_E @ @ LIT SCRATCH_D !
+    LIT SCRATCH_E @ LIT 1 SUB @ LIT SCRATCH_D @ ADD LIT SCRATCH_F !
+  le-cell:
+    LIT SCRATCH_D @ ZBRANCH le-next
+    LIT SCRATCH_F @ LIT 1 SUB LIT SCRATCH_F ! LIT SCRATCH_F @ @
+    LIT SCRATCH_D @ LIT 1 SUB LIT SCRATCH_D !
+    BRANCH le-cell
+  le-next:
+    LIT SCRATCH_E @ LIT 2 SUB LIT SCRATCH_E !
+    BRANCH le-function
+  le-cells:
+    LIT SCRATCH_C @ LIT 16 MUL
+    LIT 0 @ LIT 0 @ LIT 1 ADD @ ADD LIT SCRATCH_F !
+    LIT SCRATCH_F @ LIT 16 MUL
+    LIT REG_SP @ DUP LIT SCRATCH_D ! LIT SCRATCH_E !
+  le-each:
+    LIT SCRATCH_E @ LIT SCRATCH_F @ LT ZBRANCH le-run
+    LIT SCRATCH_E @ @ LIT SCRATCH_B !
+    LIT SCRATCH_B @ LIT -2 EQ ZBRANCH le-address
+    LIT 0 LIT SCRATCH_E @ !
+  le-address:
+    LIT SCRATCH_B @ LIT 20480 LT ZBRANCH le-fine
+    LIT SCRATCH_B @ LIT 0 GE ZBRANCH le-fine
+    LIT SCRATCH_B @ LIT 16 MOD LIT 5 GT ZBRANCH le-fine
+    LIT SCRATCH_B @ LIT -16 MUL LIT SCRATCH_E @ !
+  le-fine:
+    LIT SCRATCH_E @ LIT 1 ADD LIT SCRATCH_E !
+    BRANCH le-each
+  le-run:
+    LIT 0 CALL run-block
+    LIT SCRATCH_A ! LIT SCRATCH_A @ ZBRANCH le-none
+    LIT SCRATCH_B !
+  le-none:
+    LIT 16 DIV LIT REG_SP !
+    LIT SCRATCH_A @ ZBRANCH le-nothing
+    LIT SCRATCH_B @ BRANCH 0
+  le-nothing:
+    LIT -1 BRANCH 0
+]
+g2m/left: masm 0 [ LIT SCRATCH_D @ LIT 16 MUL ARITY 1 EXIT ]
+;; g2m/kept ( address n -> value ), and g2m/after: one more; g2m/set?: does the variable there have a value?  g2m/address-at: a code address kept as above
+g2m/kept: masm 2 [ LIT 16 DIV LIT SCRATCH_A ! LIT 16 DIV LIT SCRATCH_A @ ADD @ ARITY 1 EXIT ]
+g2m/after: masm 2 [ LIT 16 DIV LIT SCRATCH_A ! LIT 16 DIV LIT SCRATCH_A @ ADD @ LIT 16 ADD ARITY 1 EXIT ]
+g2m/set?: masm 2 [ LIT 16 DIV LIT SCRATCH_A ! LIT 16 DIV LIT SCRATCH_A @ ADD @ LIT 0 NE LIT 16 MUL ARITY 1 EXIT ]
+g2m/address-at: masm 2 [
+    LIT 16 DIV LIT SCRATCH_A ! LIT 16 DIV LIT SCRATCH_A @ ADD @
+    DUP LIT 0 LT ZBRANCH aa-as-is
+    LIT -16 DIV
+  aa-as-is:
+    LIT 16 MUL ARITY 1 EXIT
 ]
 ;; g2m/run ( arguments code -> results count ): a masm word of the source, which goes back to the caller by its own EXIT
 g2m/run: masm 0 [

@@ -28,9 +28,9 @@ g2m/fill: func [g2m-i words] [
     g2m-j: 0
     loop/while [ < g2m-j block-len words ] [ g2m/put-value + g2m/words-at + g2m-i g2m-j block-at words g2m-j  g2m-j: + g2m-j 1 ]
 ]
-g2m/fill 0 [ type type math math unbound-word range g2m ]
+g2m/fill 0 [ type type math math unbound-word range ]
 g2m/fill 7 [ none none overflow divide-by-zero ]
-g2m/fill 14 [ + - * / < > <= >= print loop/repeat loop/range block-at block-len not-compiled ]
+g2m/fill 14 [ + - * / < > <= >= print loop/repeat loop/range block-at block-len ]
 g2m/put :g2m/sin-type 8 g2m/words-at
 g2m/put :g2m/sin-id 38 + g2m/words-at 14
 g2m/put :g2m/sin-id 55 + g2m/words-at 7
@@ -45,7 +45,6 @@ g2m/raises :g2m/multiply [ 59 ]
 g2m/raises :g2m/divide [ 32 44 ]
 g2m/raises :g2m/block-at [ 89 96 103 ]
 g2m/raises :g2m/block-len [ 40 ]
-g2m/raises :g2m/hold [ 73 ]
 g2m/put :g2m/subtract 8 + g2m/code :g2m/add 7
 g2m/put :g2m/enter 95 + g2m/code :g2m/enter 106
 g2m/put :g2m/enter 335 + g2m/code :g2m/enter 431
@@ -59,6 +58,85 @@ g2m/lasts :g2m/enter 32 [ 270 ]
 g2m/lasts :g2m/enter 33 [ 290 300 ]
 g2m/lasts :g2m/raise 31 [ 4 ]
 g2m/lasts :g2m/deep 32 [ 1 ]
+
+;; ---- leaving compiled code: see g2m/leave in support.glon ----
+g2m/put :g2m/hold 71 g2m/code :g2m/leave
+g2m/lasts :g2m/leave 30 [ 4 122 ]
+g2m/lasts :g2m/leave 31 [ 119 ]
+g2m/put-word :g2m/leave 178 'g2m-unset
+g2m/put-word :g2m/set? 18 'g2m-unset
+g2m/put :g2m/leave 196 g2m/code :g2m/at
+g2m/put :g2m/leave 290 + g2m/code :g2m/enter 469
+g2m/put :g2m/leave 297 + g2m/code :g2m/enter 469
+g2m/put-block :g2m/leave 241 [ g2m/up g2m/left ]
+;; what the evaluator then does may change the meaning of any word, so what is used from there on has names of its own
+g2m/w.+: :+  g2m/w.-: :-  g2m/w.*: :*  g2m/w./: :/  g2m/w.=: :=  g2m/w.<: :<  g2m/w.>: :>  g2m/w.<=: :<=  g2m/w.>=: :>=
+g2m/w.print: :print  g2m/w.either: :either  g2m/w.block-at: :block-at  g2m/w.block-len: :block-len  g2m/w.invoke: :invoke
+g2m/w.loop/while: :loop/while  g2m/w.loop/repeat: :loop/repeat  g2m/w.loop/range: :loop/range
+;; every place where compiled code may be left, the last made first: 0 the next   1 its address   2 where the cells of its function begin among
+;; all that are kept   3 how many are kept   4 values on the stack   5 the cells that a call here kept there, the last on top   6 arguments under them
+;; 7 the cell with the address to go back to   8 a function for what is left of the work, or none if there is nothing
+g2m/sites: none
+;; which cells to keep: a table with how many functions, then where the cells of each begin and how many it has.  The unit has its address
+g2m/keeps-at: func [unit keeps] [ g2m/put-number + 3 g2m/at unit + 1 g2m/at keeps ]
+g2m/keep-cells: func [keeps entry cells] [
+    g2m-a: + 1 g2m/at keeps
+    g2m-n: g2m/number-at g2m-a
+    g2m-e: + 1 g2m/at entry
+    g2m/put-number + g2m-a + 1 * 2 g2m-n + + g2m-e 4 g2m/number-at + g2m-e 1
+    g2m/put-number + g2m-a + 2 * 2 g2m-n cells
+    g2m/put-number g2m-a + g2m-n 1
+]
+g2m/site-of: func [address] [
+    g2m-n: g2m/sites
+    g2m/w.loop/while [ g2m/w.either g2m/w.= g2m-n none [ 0 ] [ g2m/w.= 0 g2m/w.= address g2m/w.block-at g2m-n 1 ] ] [ g2m-n: g2m/w.block-at g2m-n 0 ]
+    g2m-n
+]
+;; cells is where all of them are kept; stack is where the values of the function at this site begin, and those its call kept
+g2m/goes-back: func [site stack cells] [
+    g2m/w.either g2m/w.block-len g2m/w.block-at site 5 [ g2m/address-at stack 0 ] [
+        g2m/address-at cells g2m/w.+ g2m/w.block-at site 2 g2m/w.block-at site 7
+    ]
+]
+g2m/under-kept: func [site stack] [ g2m/w.+ stack g2m/w.+ g2m/w.block-len g2m/w.block-at site 5 g2m/w.block-at site 6 ]
+g2m/put-back: func [site stack cells] [
+    g2m-r: g2m/w.block-at site 5
+    g2m-n: g2m/w.block-len g2m-r
+    g2m/w.loop/while [ g2m-n ] [
+        g2m-n: g2m/w.- g2m-n 1
+        g2m/put-value g2m/w.+ cells g2m/w.+ g2m/w.block-at site 2 g2m/w.block-at g2m-r g2m-n g2m/kept stack 0
+        stack: g2m/w.+ stack 1
+    ]
+]
+;; the innermost function first; its result is the value that the one waiting for it goes on with
+g2m/up: func [top] [
+    g2m-s: g2m/site-of g2m/kept top 1
+    g2m-c: g2m/w.+ top 2
+    g2m-v: g2m/w.+ g2m-c g2m/w.block-at g2m-s 3
+    g2m-p: g2m/w.+ g2m-v 1
+    g2m-r: g2m/goes-back g2m-s g2m-p g2m-c
+    g2m-more: 1
+    g2m/w.loop/while [ g2m-more ] [
+        ;; the next that has work left
+        g2m-n: g2m/site-of g2m-r
+        g2m-q: g2m/w.+ g2m-p g2m/w.block-at g2m-s 4
+        g2m/w.loop/while [ g2m/w.either g2m/w.= g2m-n none [ 0 ] [ g2m/w.= none g2m/w.block-at g2m-n 8 ] ] [
+            g2m-r: g2m/goes-back g2m-n g2m-q g2m-c
+            g2m-q: g2m/w.+ g2m/under-kept g2m-n g2m-q g2m/w.block-at g2m-n 4
+            g2m-n: g2m/site-of g2m-r
+        ]
+        g2m/w.either g2m/w.= g2m-n none [ g2m-more: 0 ] [
+            g2m/put-value g2m-v g2m/w.invoke g2m/w.block-at g2m-s 8 g2m-v g2m-p g2m/w.+ g2m-c g2m/w.block-at g2m-s 2
+            g2m-r: g2m/goes-back g2m-n g2m-q g2m-c
+            g2m/put-back g2m-n g2m-q g2m-c
+            g2m-p: g2m/under-kept g2m-n g2m-q
+            g2m-s: g2m-n
+        ]
+    ]
+    g2m/w.either g2m/w.= g2m-r g2m/end [ none ] [ g2m/fail 'lost g2m-r ]
+    g2m/w.invoke g2m/w.block-at g2m-s 8 g2m-v g2m-p g2m/w.+ g2m-c g2m/w.block-at g2m-s 2
+]
+g2m/end: + g2m/code :g2m/enter 469
 
 ;; ---- a unit ----
 g2m/natives: [ + 0 - 1 * 2 / 3 = 6 < 8 > 9 <= 10 >= 11 print 14 either 101 create-sin 105 raise 110 block-len 112 block-at 113 ]
