@@ -72,7 +72,7 @@ MISTAKES = [                                                    # what, in which
     ('slots: it is not looked at what running functions hold', U, "g2m/number-at g2m/w.+ saved 2 g2m/place 0 low size", "g2m/place 0 g2m/place 0 low size", 'modules/replace.py'),
     ('slots: objects are not looked at', U, "LIT SCRATCH_D @ LIT REG_HP @ LT ZBRANCH po-done", "BRANCH po-done", 'modules/replace.py'),
     ('slots: the other slots are not looked at', U, "[ g2m/pointers at g2m/w.+ at g2m/used other low size ]", "[ 0 ]", 'modules/replace.py'),
-    ('slots: tasks are not looked at', U, "[ g2m/w.< task 3 ]", "[ 0 ]", 'modules/replace.py'),
+    ('slots: tasks are not looked at', U, '    g2m/w.loop/while [ g2m/w.< task 3 ] [\n        record: g2m/w.+ g2m/place 4 g2m/w.* 16 task\n        stacks: g2m/w.+ g2m/place 3 g2m/w.* g2m/place 7 task', '    g2m/w.loop/while [ 0 ] [\n        record: g2m/w.+ g2m/place 4 g2m/w.* 16 task\n        stacks: g2m/w.+ g2m/place 3 g2m/w.* g2m/place 7 task', 'modules/replace.py'),
     ('slots: a task does not look at the main stacks', U, "g2m/w.either here [ 25012 ] [ 0 ]", "0", 'modules/replace.py'),
     ('slots: addresses stay where functions are compared', U, "    g2m/wipe-to g2m/pairs g2m/w.+ g2m/rules 15\n", "", 'modules/replace.py'),
     ('a damaged text is taken', U, "g2m/w.= g2m-s g2m/number-at g2m-h [ none ]", "1 [ none ]", 'modules/replace.py'),

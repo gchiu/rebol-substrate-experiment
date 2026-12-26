@@ -58,3 +58,32 @@ slots: it is not looked at what running functions hold           1 differ (modul
 slots: objects are not looked at                                 1 differ (modules/replace.py)
 slots: the other slots are not looked at                         1 differ (modules/replace.py)
 slots: a file that is cut short is taken                         1 differ (modules/replace.py)
+
+The modules and their loader, 26 December 2026: how many of the cases of modules/replace.py, or of the random sequences of modules/packed.py and test.py, differ
+
+functions that may be given back their bodies are left to the collector 2 programs differ
+an older unit with the same names goes on               1 programs differ
+room is used again while a task has still to come back to it 2 programs differ
+a module that is taken out keeps its functions          2 programs differ
+a module is put over the one before it                  2 programs differ
+a unit is closed a second time                          3 programs differ
+slots: it is not looked at what running functions hold  2 programs differ
+slots: objects are not looked at                        2 programs differ
+calls that an error went past are waited for            1 programs differ
+no call of another task is waited for                   2 programs differ
+the main program is not waited for in a task            2 programs differ
+the last call to leave does not tidy up                 1 programs differ
+slots: the other slots are not looked at                1 programs differ
+slots: tasks are not looked at                          1 programs differ
+slots: a task does not look at the main stacks          1 programs differ
+slots: addresses stay where functions are compared      1 programs differ
+a damaged text is taken                                 1 programs differ
+a number from a damaged text is looked up               1 programs differ
+a program sees the new values between two steps         6 programs differ
+a statement fails and the new values stay               1 programs differ
+a module that was given up leaves its places            1 programs differ
+the old version is not closed                           1 programs differ
+the old version keeps its room when both do not fit     1 programs differ
+two slots share places in the table of functions        6 programs differ
+the function around a function is not written down      6 programs differ
+a function is not told its place                        6 programs differ
