@@ -71,7 +71,6 @@ MISTAKES = [                                                    # what, in which
     ('slots: the other slots are not looked at', U, "[ g2m/pointers at g2m/w.+ at g2m/used other low size ]", "[ 0 ]", 'modules/replace.py'),
     ('slots: tasks are not looked at', U, "[ g2m/w.< task 3 ]", "[ 0 ]", 'modules/replace.py'),
     ('slots: a task does not look at the main stacks', U, "g2m/w.either here [ 25012 ] [ 0 ]", "0", 'modules/replace.py'),
-    ('slots: what earlier calls left on the stacks seems to be in use', U, "g2m/wipe: func [] [\n", "g2m/wipe: func [] [ ] g2m/wipe-not: func [] [\n", 'modules/replace.py'),
     ('slots: addresses stay where functions are compared', U, "    g2m/wipe-to g2m/pairs g2m/w.+ g2m/rules 15\n", "", 'modules/replace.py'),
     ('a damaged text is taken', U, "g2m/w.= g2m-s g2m/number-at g2m-h [ none ]", "1 [ none ]", 'modules/replace.py'),
     ('a number from a damaged text is looked up', U, "    g2m/read-header 0\n", "    g2m/read-header 1\n", 'modules/replace.py'),

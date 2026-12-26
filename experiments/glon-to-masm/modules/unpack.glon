@@ -34,7 +34,7 @@ g2m/around: func [site] [ g2m/w.+ site g2m/w.- g2m/place 1 1024 ]
 g2m/site-in: func [block] [ g2m/number-at g2m/w.+ 1 g2m/at block ]
 g2m/collect: masm 0 [ CALL collect ARITY 0 EXIT ]
 ;; ( from register ): zeros from there to what is in use of a stack.  A call does not clear all that it reserves, so what was left there by an earlier one
-;; would seem to be in use, for the collector too
+;; would seem to be in use, for the collector too.  Without this a slot is only free later
 g2m/wipe-to: masm 2 [
     LIT 16 DIV LIT SCRATCH_B ! LIT 16 DIV LIT SCRATCH_A !
   wi-loop:

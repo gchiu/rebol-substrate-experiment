@@ -1,5 +1,5 @@
 /-
-Modules.lean - modules that are loaded, replaced and taken out while the program runs (../modules).  Two models and what holds of them:
+Modules.lean - modules that are loaded, replaced and taken out while the program runs (../modules).  Three models and what holds of them:
 
 1. The bookkeeping of modules.glon: where each module's code is, which units are open, and the calls that are being left.  After ANY sequence of loading,
    taking out, failing guards, leaving and coming back: the code of two modules never overlaps, code that somebody still goes back to is still there,
@@ -7,6 +7,11 @@ Modules.lean - modules that are loaded, replaced and taken out while the program
    false: `twice`.
 2. The slots of unpack.glon: if the scan finds nothing that points into a slot, then whatever is written there, all that the program can reach is
    the same cells with the same contents (`reuse_safe`).
+
+3. Loading in steps.  A statement of a module is done between two swaps of its names' values.  Whatever it does to those names and to the module's own cells,
+   also when it stops half way, no other cell is changed afterwards (`unseen`, `all_or_nothing`); the change gives all names their new values at once
+   (`swap_all`).  The first model with one module in the making, and everything a program does meanwhile: `always2`.
+What a statement writes to, and that the scan looks at every cell that is in use, are assumptions here, which ../modules/replace.py tests.
 
 These are proofs about models, by hand after the Glon text.  check-modules.py runs random sequences on the first and on modules.glon itself.
 -/
@@ -73,21 +78,22 @@ inductive Op
 
 variable (lo hi : Nat)
 
-def add (name cells : Nat) (full : Bool) (w : World) : World :=
+/-- `aside`: a module that is being made in steps meanwhile (part 3); its room is taken too. -/
+def add (name cells : Nat) (full : Bool) (w : World) (aside : List Mod := []) : World :=
   let w := sweep (unload name w)
-  match room w.mods hi cells (w.mods.length + 1) lo with
+  match room (w.mods ++ aside) hi cells ((w.mods ++ aside).length + 1) lo with
   | none => w
   | some a => if full then { w with mods := ⟨name, a, cells, .inUse w.next⟩ :: w.mods, units := w.next :: w.units, next := w.next + 1 }
               else { w with mods := ⟨name, a, cells, .loading⟩ :: w.mods }
 def Mod.stop (n : Nat) (m : Mod) : Mod := if m.name = n then { m with st := match m.st with | .inUse u => .failed u | s => s } else m
-def step (w : World) : Op → World
-  | .load n c => add lo hi n c true w
-  | .part n c => add lo hi n c false w
+def step (w : World) (o : Op) (aside : List Mod := []) : World := match o with
+  | .load n c => add lo hi n c true w aside
+  | .part n c => add lo hi n c false w aside
   | .unload n => unload n w
   | .sweep => sweep w
   | .fail n => { w with mods := w.mods.map (Mod.stop n) }
   | .leave b => if b.all (fun a => w.mods.any (fun m => decide (m.lo ≤ a ∧ a < m.lo + m.size))) then { w with leaving := w.leaving + 1, back := b ++ w.back } else w
-  | .came => match w.leaving with | 0 => w | 1 => { w with leaving := 0, back := [] } | n + 2 => { w with leaving := n + 1 }
+  | .came => match w.leaving with | 0 => w | 1 => sweep { w with leaving := 0, back := [] } | n + 2 => { w with leaving := n + 1 }
 def start : World := ⟨[], [], [], 0, [], 0⟩
 
 /-- What always holds. -/
@@ -243,7 +249,7 @@ theorem room_free {ms : List Mod} {hi cells fuel a b} (h : room ms hi cells fuel
         simp only [decide_eq_true_eq] at this; omega
       · cases h
 
-theorem add_good {n c full w} (h : Good lo hi w) : Good lo hi (add lo hi n c full w) := by
+theorem add_good {n c full w} {aside : List Mod} (h : Good lo hi w) (ins : ∀ m ∈ aside, lo ≤ m.lo) : Good lo hi (add lo hi n c full w aside) := by
   unfold add
   have g := sweep_good lo hi (unload_good lo hi (n := n) h)
   generalize sweep (unload n w) = v at g ⊢
@@ -252,10 +258,15 @@ theorem add_good {n c full w} (h : Good lo hi w) : Good lo hi (add lo hi n c ful
   · exact g
   · next a hr =>
     obtain ⟨hlo, hhi, hfree⟩ := room_free lo hr (Nat.le_refl _)
-    have hlo' : lo ≤ a := by rcases hlo with h | ⟨m, hm, rfl⟩; exact h; exact Nat.le_trans (g.inside m hm).1 (Nat.le_add_right _ _)
+    have hlo' : lo ≤ a := by
+      rcases hlo with h | ⟨m, hm, rfl⟩
+      · exact h
+      · rcases List.mem_append.mp hm with hm | hm
+        · exact Nat.le_trans (g.inside m hm).1 (Nat.le_add_right _ _)
+        · exact Nat.le_trans (ins m hm) (Nat.le_add_right _ _)
     split
     · refine ⟨List.pairwise_cons.mpr ⟨fun m hm => ?_, g.apart⟩, ?_, ?_, g.home, g.once, ?_, List.nodup_cons.mpr ⟨fun x => Nat.lt_irrefl _ (g.known.1 _ x), g.units⟩, ⟨?_, ?_⟩, ?_, List.pairwise_cons.mpr ⟨?_, g.own⟩, ?_⟩
-      · have := hfree m hm; unfold Mod.apart; simp only; omega
+      · have := hfree m (List.mem_append_left _ hm); unfold Mod.apart; simp only; omega
       · intro m hm; rcases List.mem_cons.mp hm with rfl | hm; exact ⟨hlo', hhi⟩; exact g.inside m hm
       · intro x hx; obtain ⟨m, hm, hh⟩ := g.there x hx; exact ⟨m, List.mem_cons_of_mem _ hm, hh⟩
       · intro u hu hu'; rcases List.mem_cons.mp hu' with rfl | hu'; exact Nat.lt_irrefl _ (g.known.2 _ hu); exact g.kept u hu hu'
@@ -269,17 +280,17 @@ theorem add_good {n c full w} (h : Good lo hi w) : Good lo hi (add lo hi n c ful
         · simp only [St.unit?, Option.some.injEq] at hu; subst hu; exact Nat.lt_succ_self _
         · exact Nat.lt_succ_of_lt (g.made m hm u hu)
     · refine ⟨List.pairwise_cons.mpr ⟨fun m hm => ?_, g.apart⟩, ?_, ?_, g.home, g.once, g.kept, g.units, g.known, ?_, List.pairwise_cons.mpr ⟨?_, g.own⟩, ?_⟩
-      · have := hfree m hm; unfold Mod.apart; simp only; omega
+      · have := hfree m (List.mem_append_left _ hm); unfold Mod.apart; simp only; omega
       · intro m hm; rcases List.mem_cons.mp hm with rfl | hm; exact ⟨hlo', hhi⟩; exact g.inside m hm
       · intro x hx; obtain ⟨m, hm, hh⟩ := g.there x hx; exact ⟨m, List.mem_cons_of_mem _ hm, hh⟩
       · intro m hm u hu; rcases List.mem_cons.mp hm with rfl | hm; cases hu; exact g.use m hm u hu
       · intro m _ u hu; simp [St.unit?] at hu
       · intro m hm u hu; rcases List.mem_cons.mp hm with rfl | hm; simp [St.unit?] at hu; exact g.made m hm u hu
 
-theorem step_good {w} (o : Op) (h : Good lo hi w) : Good lo hi (step lo hi w o) := by
+theorem step_good {w} {aside : List Mod} (o : Op) (h : Good lo hi w) (ins : ∀ m ∈ aside, lo ≤ m.lo) : Good lo hi (step lo hi w o aside) := by
   cases o with
-  | load n c => exact add_good lo hi h
-  | part n c => exact add_good lo hi h
+  | load n c => exact add_good lo hi h ins
+  | part n c => exact add_good lo hi h ins
   | unload n => exact unload_good lo hi h
   | sweep => exact sweep_good lo hi h
   | fail n =>
@@ -301,18 +312,18 @@ theorem step_good {w} (o : Op) (h : Good lo hi w) : Good lo hi (step lo hi w o) 
   | came =>
     unfold step; simp only; split
     · exact h
-    · exact ⟨h.apart, h.inside, fun a ha => absurd ha (List.not_mem_nil), fun _ => rfl, h.once, h.kept, h.units, h.known, h.use, h.own, h.made⟩
+    · exact sweep_good lo hi ⟨h.apart, h.inside, fun a ha => absurd ha (List.not_mem_nil), fun _ => rfl, h.once, h.kept, h.units, h.known, h.use, h.own, h.made⟩
     · exact ⟨h.apart, h.inside, h.there, fun h0 => absurd h0 (Nat.succ_ne_zero _), h.once, h.kept, h.units, h.known, h.use, h.own, h.made⟩
 
 theorem start_good : Good lo hi start := by
   constructor <;> simp [start]
 
 /-- Whatever is done, in whatever order. -/
-theorem always (ops : List Op) : Good lo hi (ops.foldl (step lo hi) start) := by
-  suffices H : ∀ (ops : List Op) w, Good lo hi w → Good lo hi (ops.foldl (step lo hi) w) from H ops _ (start_good lo hi)
+theorem always (ops : List Op) : Good lo hi (ops.foldl (fun w o => step lo hi w o) start) := by
+  suffices H : ∀ (ops : List Op) w, Good lo hi w → Good lo hi (ops.foldl (fun w o => step lo hi w o) w) from H ops _ (start_good lo hi)
   intro ops; induction ops with
   | nil => intro w h; exact h
-  | cons o os ih => intro w h; exact ih _ (step_good lo hi o h)
+  | cons o os ih => intro w h; exact ih _ (step_good lo hi o h (by simp))
 
 /-! ### before the repair -/
 
@@ -324,10 +335,11 @@ def sweepOld (w : World) : World :=
 def unloadOld (n : Nat) (w : World) : World :=
   sweepOld { closeAllOld ((w.mods.filter (·.name = n)).filterMap (·.st.unit?)) w with mods := w.mods.map (Mod.takeOut n) }
 
+def cameOld (w : World) : World := { w with leaving := 0, back := [] }
 /-- Loaded, left in the middle of a call, taken out there, and tidied after the call: unit 0 was written to twice, the second time when nothing kept its functions. -/
-theorem twice : (sweepOld (step 0 100 (unloadOld 7 (step 0 100 (step 0 100 start (.load 7 10)) (.leave [3]))) .came)).closed = [0, 0] := by decide
+theorem twice : (sweepOld (cameOld (unloadOld 7 (step 0 100 (step 0 100 start (.load 7 10)) (.leave [3]))))).closed = [0, 0] := by decide
 /-- The same, as it is now. -/
-theorem once_now : ([.load 7 10, .leave [3], .unload 7, .came, .sweep].foldl (step 0 100) start).closed = [0] := by decide
+theorem once_now : ([.load 7 10, .leave [3], .unload 7, .came, .sweep].foldl (fun w o => step 0 100 w o) start).closed = [0] := by decide
 
 /-! ## 2. Slots -/
 
@@ -383,6 +395,235 @@ theorem reuse_safe {M M' : Mem} {root seen : Nat → Prop} {leads : Int → Nat 
     | root r => exact .root r
     | step r l ih => rw [← other _ (o _ r)] at l; exact .step ih l
 
+/-- Between the scan and the use of the slot the program runs on.  It writes only what it has: values from cells that are looked at, new addresses, results; none
+of them is in the slot.  So the slot stays free. -/
+theorem stays_free {P : Int → Prop} {seen : Nat → Prop} : ∀ (ws : List (Nat × Int)) (M : Mem), (∀ a, seen a → ¬ P (M a)) → (∀ w ∈ ws, ¬ P w.2) →
+    ∀ a, seen a → ¬ P ((ws.foldl (fun M w => fun a => if a = w.1 then w.2 else M a) M) a)
+  | [], _, h, _ => h
+  | w :: ws, M, h, n => by
+    refine stays_free ws _ (fun a ha => ?_) (fun v hv => n v (List.mem_cons_of_mem _ hv))
+    show ¬ P (if a = w.1 then w.2 else M a)
+    split
+    · exact n w List.mem_cons_self
+    · exact h a ha
+
+/-- The slot's places in the table of functions.  A number of a place is only in blocks, functions and records of calls of the slot's own functions, and each
+of those that is outside the slot has an address in it (`mentions`).  So when nothing points into the slot, nobody looks at its places. -/
+theorem places_free {M : Mem} {seen : Nat → Prop} {place : Nat → Nat → Prop} {low size : Int}
+    (mentions : ∀ a p, seen a → place a p → ∃ b, seen b ∧ low ≤ M b ∧ M b < low + size)
+    (none : ∀ a, seen a → ¬ (low ≤ M a ∧ M a < low + size)) : ∀ a p, seen a → ¬ place a p :=
+  fun a p ha hp => let ⟨b, hb, h⟩ := mentions a p ha hp; none b hb h
+
+/-! ## 3. Loading in steps
+
+A module is made while the program runs on.  Its names have two values, of which the program sees the old one; `swap` is g2m/swap. -/
+
+/-- One block of g2m/chain: where the value of a name is, and its other value. -/
+abbrev Chain := List (Nat × Int)
+def put (M : Mem) (a : Nat) (v : Int) : Mem := fun b => if b = a then v else M b
+def swap : Mem → Chain → Mem × Chain
+  | M, [] => (M, [])
+  | M, (a, v) :: c => let r := swap (put M a v) c; (r.1, (a, M a) :: r.2)
+def Chain.names (c : Chain) : List Nat := c.map Prod.fst
+
+theorem swap_names : ∀ (c : Chain) (M : Mem), (swap M c).2.names = c.names
+  | [], _ => rfl
+  | (a, v) :: c, M => by simp [swap, Chain.names]; simpa [Chain.names] using swap_names c (put M a v)
+/-- Other cells stay. -/
+theorem swap_other : ∀ (c : Chain) (M : Mem) (b : Nat), b ∉ c.names → (swap M c).1 b = M b
+  | [], _, _, _ => rfl
+  | (a, v) :: c, M, b, h => by
+    simp only [Chain.names, List.map_cons, List.mem_cons, not_or] at h
+    show (swap (put M a v) c).1 b = M b
+    rw [swap_other c (put M a v) b h.2]; simp [put, h.1]
+/-- Every name has its other value, all at once. -/
+theorem swap_all : ∀ (c : Chain) (M : Mem), c.names.Nodup → ∀ p ∈ c, (swap M c).1 p.1 = p.2
+  | [], _, _, _, hp => absurd hp List.not_mem_nil
+  | (a, v) :: c, M, n, p, hp => by
+    simp only [Chain.names, List.map_cons, List.nodup_cons] at n
+    show (swap (put M a v) c).1 p.1 = p.2
+    rcases List.mem_cons.mp hp with rfl | hp
+    · rw [swap_other c _ _ n.1]; simp [put]
+    · exact swap_all c _ n.2 p hp
+/-- And what each had is kept. -/
+theorem swap_kept : ∀ (c : Chain) (M : Mem), c.names.Nodup → ∀ p ∈ (swap M c).2, p.2 = M p.1
+  | [], _, _, _, hp => absurd hp List.not_mem_nil
+  | (a, v) :: c, M, n, p, hp => by
+    simp only [Chain.names, List.map_cons, List.nodup_cons] at n
+    rcases List.mem_cons.mp hp with rfl | hp
+    · rfl
+    · have hn : p.1 ∈ Chain.names c := by rw [← swap_names c (put M a v)]; exact List.mem_map.mpr ⟨p, hp, rfl⟩
+      rw [swap_kept c _ n.2 p hp]; simp only [put]; rw [if_neg]; intro h; exact n.1 (h ▸ hn)
+
+/-- **What a statement does between the two swaps is not seen.**  It may be anything, also half of what it should be, when it fails: `N` is the memory it leaves.  `own`
+are the cells that are the new module's: its slot, its room in the arena, objects it has made.  As long as it writes only to names of the chain and to those, then
+after the swap back every other cell is what it was before.  So it is for each step, and for giving up at any moment. -/
+theorem unseen {M N : Mem} {c : Chain} {own : Nat → Prop} (n : c.names.Nodup)
+    (only : ∀ a, a ∉ c.names → ¬ own a → N a = (swap M c).1 a) : ∀ a, ¬ own a ∨ a ∈ c.names → (swap N (swap M c).2).1 a = M a := by
+  intro a ha
+  by_cases h : a ∈ c.names
+  · have h' : a ∈ (swap M c).2.names := by rw [swap_names]; exact h
+    obtain ⟨p, hp, rfl⟩ := List.mem_map.mp h'
+    rw [swap_all _ N (by rw [swap_names]; exact n) p hp, swap_kept c M n p hp]
+  · rcases ha with ha | ha
+    · rw [swap_other _ N a (by rw [swap_names]; exact h), only a h ha, swap_other c M a h]
+    · exact absurd ha h
+/-- The new values that a statement has given are there again when the next one begins. -/
+theorem goes_on {N : Mem} {c : Chain} (n : c.names.Nodup) : ∀ a, (swap (swap N c).1 (swap N c).2).1 a = N a := by
+  intro a
+  by_cases h : a ∈ c.names
+  · have h' : a ∈ (swap N c).2.names := by rw [swap_names]; exact h
+    obtain ⟨p, hp, rfl⟩ := List.mem_map.mp h'
+    rw [swap_all _ _ (by rw [swap_names]; exact n) p hp, swap_kept c N n p hp]
+  · rw [swap_other _ _ a (by rw [swap_names]; exact h), swap_other c N a h]
+
+/-- Any number of statements, each between two swaps, while the program itself writes nothing. -/
+def statements : List (Mem → Mem) → Mem → Chain → Mem × Chain
+  | [], M, c => (M, c)
+  | f :: fs, M, c => let r := swap M c; let q := swap (f r.1) r.2; statements fs q.1 q.2
+/-- **All or nothing.**  After any number of statements the program sees what it saw before the first: every cell that is not the new module's own. -/
+theorem all_or_nothing {own : Nat → Prop} : ∀ (fs : List (Mem → Mem)) (M : Mem) (c : Chain), c.names.Nodup → (∀ a ∈ c.names, ¬ own a) →
+    (∀ f ∈ fs, ∀ (N : Mem) a, a ∉ c.names → ¬ own a → f N a = N a) → (statements fs M c).2.names = c.names ∧ ∀ a, ¬ own a → (statements fs M c).1 a = M a
+  | [], _, _, _, _, _ => ⟨rfl, fun _ _ => rfl⟩
+  | f :: fs, M, c, n, o, w => by
+    have e : (swap (f (swap M c).1) (swap M c).2).2.names = c.names := by rw [swap_names, swap_names]
+    have h := all_or_nothing fs (swap (f (swap M c).1) (swap M c).2).1 (swap (f (swap M c).1) (swap M c).2).2 (by rw [e]; exact n) (by rw [e]; exact o)
+      (by rw [e]; exact fun g hg => w g (List.mem_cons_of_mem _ hg))
+    refine ⟨h.1.trans e, fun a ha => (h.2 a ha).trans ?_⟩
+    exact unseen n (fun a hn ho => w f List.mem_cons_self _ a hn ho) a (.inl ha)
+
+/-! ### the books meanwhile -/
+
+/-- The program's world, and the module that is being made, if there is one. -/
+structure Two where
+  w : World
+  new : Option Mod
+def Two.aside (t : Two) : List Mod := t.new.toList
+inductive Op2
+  | old (o : Op)                       -- whatever the program does meanwhile
+  | make (name cells : Nat)            -- g2m/look and the statement g2m/module
+  | change
+  | undo
+  deriving Repr
+/-- g2m/look: when both do not fit, the old one goes on without its code. -/
+def spare (n c : Nat) (w : World) : World :=
+  let w := sweep w
+  match room w.mods hi c (w.mods.length + 1) lo with | some _ => w | none => unload n w
+/-- g2m/change -/
+def change (m : Mod) (w : World) : World :=
+  let v := unload m.name w
+  sweep { v with mods := { m with st := .inUse v.next } :: v.mods, units := v.next :: v.units, next := v.next + 1 }
+def step2 (t : Two) : Op2 → Two
+  | .old o => { t with w := step lo hi t.w o t.aside }
+  | .make n c => match t.new with
+    | some _ => t
+    | none => let w := spare lo hi n c t.w; match room w.mods hi c (w.mods.length + 1) lo with | some a => ⟨w, some ⟨n, a, c, .loading⟩⟩ | none => ⟨w, none⟩
+  | .change => match t.new with | none => t | some m => ⟨change m t.w, none⟩
+  | .undo => ⟨sweep t.w, none⟩
+
+structure Good2 (t : Two) : Prop where
+  w : Good lo hi t.w
+  new : ∀ m, t.new = some m → (lo ≤ m.lo ∧ m.lo + m.size ≤ hi) ∧ ∀ k ∈ t.w.mods, Mod.apart m k             -- its code is over nobody's, nor anybody's over its
+
+/-- Closing, sweeping and taking out leave every module that stays where it is. -/
+theorem sweep_places {w m} (h : m ∈ (sweep w).mods) : m ∈ w.mods := by
+  unfold sweep at h; split at h
+  · exact (List.mem_filter.mp h).1
+  · exact h
+theorem unload_places {n w m} (h : m ∈ (unload n w).mods) : ∃ k ∈ w.mods, k.lo = m.lo ∧ k.size = m.size := by
+  have := sweep_places h; obtain ⟨k, hk, rfl⟩ := List.mem_map.mp this; exact ⟨k, hk, (takeOut_lo n k).1.symm, (takeOut_lo n k).2.symm⟩
+theorem apart_same {m k j : Mod} (h : Mod.apart m k) (a : k.lo = j.lo) (b : k.size = j.size) : Mod.apart m j := by unfold Mod.apart at *; omega
+
+theorem step_places {w o m} {aside : List Mod} (h : m ∈ (step lo hi w o aside).mods) (i : ∀ k ∈ aside, lo ≤ k.lo) :
+    (∃ k ∈ w.mods, k.lo = m.lo ∧ k.size = m.size) ∨ ∀ k ∈ aside, Mod.apart k m := by
+  have two : ∀ {n c full}, m ∈ (add lo hi n c full w aside).mods → (∃ k ∈ w.mods, k.lo = m.lo ∧ k.size = m.size) ∨ ∀ k ∈ aside, Mod.apart k m := by
+    intro n c full h; unfold add at h; simp only at h; split at h
+    · exact .inl (unload_places (sweep_places h))
+    · next a hr =>
+      obtain ⟨_, _, hfree⟩ := room_free lo hr (Nat.le_refl _)
+      have new : ∀ s, ∀ k ∈ aside, Mod.apart k ⟨n, a, c, s⟩ := by intro s k hk; have := hfree k (List.mem_append_right _ hk); unfold Mod.apart; simp only; omega
+      split at h <;> rcases List.mem_cons.mp h with rfl | h
+      · exact .inr (new _)
+      · exact .inl (unload_places (sweep_places h))
+      · exact .inr (new _)
+      · exact .inl (unload_places (sweep_places h))
+  cases o with
+  | load n c => exact two h
+  | part n c => exact two h
+  | unload n => exact .inl (unload_places h)
+  | sweep => exact .inl ⟨m, sweep_places h, rfl, rfl⟩
+  | fail n => obtain ⟨k, hk, rfl⟩ := List.mem_map.mp h; exact .inl ⟨k, hk, (stop_lo n k).1.symm, (stop_lo n k).2.symm⟩
+  | leave b => unfold step at h; simp only at h; split at h <;> exact .inl ⟨m, h, rfl, rfl⟩
+  | came =>
+    unfold step at h; simp only at h; split at h
+    · exact .inl ⟨m, h, rfl, rfl⟩
+    · have h' := sweep_places h; exact .inl ⟨m, h', rfl, rfl⟩
+    · exact .inl ⟨m, h, rfl, rfl⟩
+
+theorem change_good {m w} (h : Good lo hi w) (i : lo ≤ m.lo ∧ m.lo + m.size ≤ hi) (ap : ∀ k ∈ w.mods, Mod.apart m k) : Good lo hi (change m w) := by
+  unfold change
+  have g := unload_good lo hi (n := m.name) h
+  have ap' : ∀ k ∈ (unload m.name w).mods, Mod.apart m k := fun k hk => let ⟨j, hj, a, b⟩ := unload_places hk; apart_same (ap j hj) a b
+  generalize unload m.name w = v at g ap' ⊢
+  apply sweep_good
+  refine ⟨List.pairwise_cons.mpr ⟨ap', g.apart⟩, ?_, ?_, g.home, g.once, ?_, List.nodup_cons.mpr ⟨fun x => Nat.lt_irrefl _ (g.known.1 _ x), g.units⟩, ⟨?_, ?_⟩, ?_, List.pairwise_cons.mpr ⟨?_, g.own⟩, ?_⟩
+  · intro k hk; rcases List.mem_cons.mp hk with rfl | hk; exact i; exact g.inside k hk
+  · intro x hx; obtain ⟨k, hk, hh⟩ := g.there x hx; exact ⟨k, List.mem_cons_of_mem _ hk, hh⟩
+  · intro u hu hu'; rcases List.mem_cons.mp hu' with rfl | hu'; exact Nat.lt_irrefl _ (g.known.2 _ hu); exact g.kept u hu hu'
+  · intro u hu; rcases List.mem_cons.mp hu with rfl | hu; exact Nat.lt_succ_self _; exact Nat.lt_succ_of_lt (g.known.1 u hu)
+  · intro u hu; exact Nat.lt_succ_of_lt (g.known.2 u hu)
+  · intro k hk u hu; rcases List.mem_cons.mp hk with rfl | hk
+    · simp only [St.inUse.injEq] at hu; subst hu; exact List.mem_cons_self
+    · exact List.mem_cons_of_mem _ (g.use k hk u hu)
+  · intro k hk u hu hku; simp only [St.unit?, Option.some.injEq] at hu; subst hu; exact Nat.lt_irrefl _ (g.made k hk _ hku)
+  · intro k hk u hu; rcases List.mem_cons.mp hk with rfl | hk
+    · simp only [St.unit?, Option.some.injEq] at hu; subst hu; exact Nat.lt_succ_self _
+    · exact Nat.lt_succ_of_lt (g.made k hk u hu)
+
+theorem step2_good {t} (o : Op2) (h : Good2 lo hi t) : Good2 lo hi (step2 lo hi t o) := by
+  cases o with
+  | old o =>
+    have ins : ∀ k ∈ t.aside, lo ≤ k.lo := by intro k hk; exact (h.new k (by simpa [Two.aside] using hk)).1.1
+    refine ⟨step_good lo hi o h.w ins, fun m hm => ⟨(h.new m hm).1, fun k hk => ?_⟩⟩
+    rcases step_places lo hi hk ins with ⟨j, hj, a, b⟩ | n
+    · exact apart_same ((h.new m hm).2 j hj) a b
+    · exact n m (by have : t.new = some m := hm; simp [Two.aside, this])
+  | make n c =>
+    unfold step2; simp only; split
+    · exact h
+    · have g : Good lo hi (spare lo hi n c t.w) := by
+        unfold spare; simp only; split
+        · exact sweep_good lo hi h.w
+        · exact unload_good lo hi (sweep_good lo hi h.w)
+      generalize spare lo hi n c t.w = v at g ⊢
+      split
+      · next a hr =>
+        obtain ⟨hlo, hhi, hfree⟩ := room_free lo hr (Nat.le_refl _)
+        refine ⟨g, fun m hm => ?_⟩
+        simp only [Option.some.injEq] at hm; subst hm
+        refine ⟨⟨?_, hhi⟩, fun k hk => by have := hfree k hk; unfold Mod.apart; simp only; omega⟩
+        rcases hlo with h | ⟨k, hk, rfl⟩
+        · exact h
+        · exact Nat.le_trans (g.inside k hk).1 (Nat.le_add_right _ _)
+      · exact ⟨g, fun m hm => by cases hm⟩
+  | change =>
+    unfold step2; simp only; split
+    · exact h
+    · next m hm => exact ⟨change_good lo hi h.w (h.new m hm).1 (h.new m hm).2, fun k hk => by cases hk⟩
+  | undo => exact ⟨sweep_good lo hi h.w, fun m hm => by cases hm⟩
+
+/-- **The whole life of modules**, with whatever the program does between the steps of a loading: no code over other code, nothing taken away that is still gone back to,
+every unit closed once at most, and what is being made in nobody's way. -/
+theorem always2 (ops : List Op2) : Good2 lo hi (ops.foldl (step2 lo hi) ⟨start, none⟩) := by
+  suffices H : ∀ (ops : List Op2) t, Good2 lo hi t → Good2 lo hi (ops.foldl (step2 lo hi) t) from H ops _ ⟨start_good lo hi, fun m hm => by cases hm⟩
+  intro ops; induction ops with
+  | nil => intro t h; exact h
+  | cons o os ih => intro t h; exact ih _ (step2_good lo hi o h)
+/-- Giving up after making leaves the program's world as it was, tidied, if there was room for both. -/
+theorem undo_make {w : World} {n c a : Nat} (r : room (sweep w).mods hi c ((sweep w).mods.length + 1) lo = some a) :
+    step2 lo hi (step2 lo hi ⟨w, none⟩ (.make n c)) .undo = ⟨sweep (sweep w), none⟩ := by
+  simp [step2, spare, r]
+
 end Glon.Modules
 #print axioms Glon.Modules.always
 #print axioms Glon.Modules.twice
@@ -391,3 +632,12 @@ end Glon.Modules
 #print axioms Glon.Modules.pointers_zero
 #print axioms Glon.Modules.tagged_inside
 #print axioms Glon.Modules.reuse_safe
+#print axioms Glon.Modules.stays_free
+#print axioms Glon.Modules.places_free
+#print axioms Glon.Modules.swap_all
+#print axioms Glon.Modules.unseen
+#print axioms Glon.Modules.goes_on
+#print axioms Glon.Modules.all_or_nothing
+#print axioms Glon.Modules.change_good
+#print axioms Glon.Modules.always2
+#print axioms Glon.Modules.undo_make
