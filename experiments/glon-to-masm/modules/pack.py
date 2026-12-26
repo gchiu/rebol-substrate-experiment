@@ -93,6 +93,10 @@ def read(glon, before, files):
         for x in [x for _, fs in files for x in fs]:
             for a, b in zip(x.words, x.words[1:]):                          # set 'name in a function is one cell, that of name:
                 if a == 'set' and b[0] == "'" and Atom(b[1:] + ':') not in words: words.append(Atom(b[1:] + ':'))
+            for w in sorted({w[:-1] for w in x.words if w[-1] == ":"} | {w[1:] for w in x.words if w[0] == "'"}):      # a variable of the function's is local/name in its cells
+                if '/' not in w:
+                    for v in ('local/' + w, 'local/' + w + ':', "'local/" + w, ':local/' + w):
+                        if v not in words: words.append(Atom(v))
         add('[ g2m-shown: [ %s func [ ] [ ] ] none ]' % ' '.join(words)); add('[ print -7 g2m-tree g2m/at g2m-shown none ]')
         p = subprocess.run([glon, UP + '/support.glon', UP + '/link.glon', *f], capture_output=True, text=True); assert p.returncode == 0, p.stderr
     out = []
@@ -169,11 +173,14 @@ def spread(x): return [z for y in x for z in ([spread(y)] if type(y) is list and
 def sites(b): return [s for s in [-b[0] - 1 if b[0] < 0 else b[0]] if s] + [s for x in b[1] if isinstance(x, list) for s in sites(x)]
 
 
+def rows(x): return '\n'.join('    [ %s ]' % ' '.join(x[i:i + 100]) for i in range(0, len(x), 100))         # the reader takes only so much in a block
+
+
 def main():
     glon, out, *a = sys.argv[1:]; at = {}; given = None; pool = 0; before = []
     while a[0] in ('--words', '--before'):
         if a[0] == '--before': before.append(a[1])                              # a source that the program has read before this one
-        else: given = open(a[1]).read(); at = {w: i for i, w in enumerate(re.findall(r"\[ invoke .*? \]|\S+", re.search(r'^g2m/packed-words: \[ (.*) func \[ \] \[ \] \]$', given, re.M)[1]))}; at['func'] = len(at); pool = int(re.search(r'g2m/packed-funcs: (\d+)', given)[1])
+        else: given = open(a[1]).read(); at = {w: i for i, w in enumerate(re.findall(r"\[ invoke .*? \]|\S+", ' '.join(re.findall(r'^    \[ (.*?)(?: func \[ \] \[ \])? \]$', given.split('g2m/packed-words-for')[0], re.M))))}; at['func'] = len(at); pool = int(re.search(r'g2m/packed-funcs: (\d+)', given)[1])
         a = a[2:]
     os.makedirs(out, exist_ok=True); kept = dict(at); files = [(s, statements(s, m, d), os.path.basename(d).split('.')[0]) for s, m, d in zip(*[iter(a)] * 3)]
     def funcs(x): return [x] if isinstance(x, Func) else [z for y in x for z in funcs(y)] if isinstance(x, list) else []
@@ -189,14 +196,18 @@ def main():
         for c in ' '.join(words): h = (h ^ ord(c)) * 16777619 % 2 ** 32
         open(out + '/words.glon', 'w', newline='\n').write(''';; made by pack.py
 [
-g2m/packed-words: [ %s func [ ] [ ] ]
+g2m/packed-words: [
+%s
+]
 g2m/packed-words-for: %d
 ;; places in the table of functions, for each slot as many as the module with the most functions needs
 g2m/packed-funcs: %d
-g2m/site-pool: [ %s ]
+g2m/site-pool: [
+%s
+]
 none
 ]
-''' % (' '.join(words), h, pool, ' '.join(['func [ ] [ ]'] * pool * int(os.environ.get('SLOTS', 3))))); print('%d words, %d functions a slot' % (len(words), pool))
+''' % (rows(words + ['func [ ] [ ]']), h, pool, rows(['func [ ] [ ]'] * pool * int(os.environ.get('SLOTS', 3))))); print('%d words, %d functions a slot' % (len(words), pool))
     else: h = int(re.search(r'g2m/packed-words-for: (\d+)', given)[1])
     for name, cells, n in done:
         ns = [7 * v + k for k, v in [(RAW, h), (RAW, len(cells))] + cells]; s = 0

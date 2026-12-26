@@ -140,4 +140,4 @@ def main():
     print('%d times ten programs in one Glon: %d values compared, compiled code was entered after %d of %d loadings; %d differ; in %d the evaluator read stray memory' % (n, lines, ran, 10 * n, bad, stray)); sys.exit(bad > 0)
 
 
-main()
+if __name__ == '__main__': main()

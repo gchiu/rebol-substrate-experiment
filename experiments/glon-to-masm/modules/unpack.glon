@@ -103,6 +103,24 @@ g2m/slot-size: 0
 g2m/slot-count: 0
 g2m/slot-now: 0
 g2m/a-func: [ func [ ] [ func [ ] [ ] ] ]
+g2m/items: func [rows] [
+    g2m-n: 0
+    g2m-k: 0
+    g2m/w.loop/while [ g2m/w.< g2m-k g2m/w.block-len rows ] [ g2m-n: g2m/w.+ g2m-n g2m/w.block-len g2m/w.block-at rows g2m-k  g2m-k: g2m/w.+ g2m-k 1 ]
+    g2m-n
+]
+;; the words of all rows, one after another.  A word is no address; what the blocks among them have in them the reader has made, for good
+g2m/all-words: g2m/table g2m/items g2m/packed-words
+g2m/put-words: func [to] [
+    g2m-k: 0
+    g2m/w.loop/while [ g2m/w.< g2m-k g2m/w.block-len g2m/packed-words ] [
+        g2m-r: g2m/w.block-at g2m/packed-words g2m-k
+        g2m-i: 0
+        g2m/w.loop/while [ g2m/w.< g2m-i g2m/w.block-len g2m-r ] [ g2m/copy-cell g2m/w.+ g2m/at g2m-r g2m/w.+ g2m-i 2 to  to: g2m/w.+ to 1  g2m-i: g2m/w.+ g2m-i 1 ]
+        g2m-k: g2m/w.+ g2m-k 1
+    ]
+]
+g2m/put-words g2m/w.+ 1 g2m/at g2m/all-words
 g2m/slots: func [count size] [
     g2m-s: g2m/w.block-at g2m/a-func 2
     g2m-n: g2m/site-in g2m/w.block-at g2m-s 2
@@ -112,7 +130,7 @@ g2m/slots: func [count size] [
     g2m/w.either g2m/w.either g2m-ok [ g2m/w.either g2m/w.>= g2m-n 0 [ g2m/w.< g2m-n 100 ] [ 0 ] ] [ 0 ] [ none ] [
         g2m/fail 'another-memory-layout 0
     ]
-    g2m/w.either g2m/w.<= g2m/w.* 3 g2m/w.* count g2m/packed-funcs g2m/w.block-len g2m/site-pool [ none ] [ g2m/fail 'places-for-fewer-slots count ]
+    g2m/w.either g2m/w.<= g2m/w.* 3 g2m/w.* count g2m/packed-funcs g2m/items g2m/site-pool [ none ] [ g2m/fail 'places-for-fewer-slots count ]
     set 'g2m/slot-size g2m/w.* 16 g2m/w./ g2m/w.+ size 15 16
     set 'g2m/slots-at g2m/permanent g2m/w.* count g2m/slot-size
     set 'g2m/slot-count count
@@ -210,7 +228,7 @@ g2m/cell-next: 0
 g2m/cell-end: 0
 ;; times: 1, or 0 if every word is to be the first
 g2m/read-header: func [times] [
-    g2m/rule 0 times g2m/w.+ 2 g2m/at g2m/packed-words
+    g2m/rule 0 times g2m/w.+ 1 g2m/at g2m/all-words
     set 'g2m/text-at g2m/w.+ 1 g2m/at g2m/text
     g2m/put-number g2m/w.+ g2m/rules 14 0
     g2m/put-number g2m/header 0
@@ -330,7 +348,7 @@ g2m/try-slot: func [] [
     g2m/collect
     g2m/w.either g2m/held g2m/slot-now [ none ] [
         set 'g2m/slot-at g2m/w.+ g2m/slots-at g2m/w.* g2m/slot-now g2m/slot-size
-        g2m/rules-for g2m/slot-at g2m/w.+ g2m/site-in g2m/w.block-at g2m/site-pool 2 g2m/w.* g2m/slot-now g2m/packed-funcs
+        g2m/rules-for g2m/slot-at g2m/w.+ g2m/site-in g2m/w.block-at g2m/w.block-at g2m/site-pool 0 2 g2m/w.* g2m/slot-now g2m/packed-funcs
         g2m/read-from 3
     ]
 ]
