@@ -67,7 +67,7 @@ no room, an error in a statement, or giving up, leaves the old version as it was
 - A call that is under way in the old version, also in a waiting task, goes on in the old version to its end. A function that somebody kept stays the old one, and still works.
 - A slot is written to only if garbage has been collected and no cell in use anywhere points into it. How, and why not otherwise, is in `../../../research/function-table/README.md`.
 - Code that is gone back to when compiled code has been left stays where it is until the last such call is through; that call then clears up.
-- If every slot is held, loading is refused (`SIN! g2m every-slot-is-held`) and all goes on as it was.
+- If every slot is held, loading is refused (`SIN! g2m every-slot-is-held`) and all goes on as it was. The same when there is too little stack, memory, code space or room for names: `../results/limits.md`.
 
 ### How long the program waits
 
@@ -76,14 +76,14 @@ The step function of the traffic simulation as a module: 34 functions, 7,168 cel
 | | fast interpreter | frozen S1 |
 |---|---:|---:|
 | before: all of it, in one piece | about 600 | |
-| now: all of it | 64 | 92 |
-| **longest step** | **11** | **15** |
+| now: all of it | 67 | 97 |
+| **longest step** | **11.5** | **16.4** |
 | what that is | one garbage collection | the same |
-| looking if a slot is free | 4.4 | 6.3 |
-| longest of the 34 statements | 6.1 | 9.2 |
-| the change itself | 0.4 | 0.6 |
+| looking if a slot is free | 3.3 | 4.7 |
+| longest of the 34 statements | 6.2 | 9.4 |
+| the change itself | 0.5 | 0.7 |
 
-On the Windows laptop a whole loading takes 82 ms in fast S1 and 153 in frozen S1 (`loadtime.py`), one garbage collection 12 and 23.
+On the Windows laptop, before the checks for shortage were added: the longest step 12.3 ms in fast S1 and 26.0 in frozen S1, again the garbage collection; all 54 steps 78 and 156 ms.
 
 The collector is the runtime's and cannot be divided from outside; it takes as long whenever it runs, loading or not. What made the rest fast: two masm words read the numbers and carry out the swap, where Glon did it cell by cell.
 
@@ -99,8 +99,8 @@ The collector is the runtime's and cannot be divided from outside; it takes as l
 
 ### Tests of replacement
 
-`replace.py`, ten cases on three back ends: old functions that are kept, all slots held, a version replaced while it runs, each kind of damage to a file, giving up after each step, an error in each statement, other work between the steps,
-tasks waiting in an old version, errors that go past a waiting call, a block in one slot that points into another, many replacements in a row; and **a traffic simulation that goes on while its rules are read from disk**, in every state the same as evaluated.
+`replace.py`, thirteen cases on three back ends: old functions that are kept, all slots held, a version replaced while it runs, each kind of damage to a file, giving up after each step, an error in each statement, other work between the steps,
+tasks waiting in an old version, errors that go past a waiting call, a block in one slot that points into another, many replacements in a row, too little of everything; long random sessions; and **a traffic simulation that goes on while its rules are read from disk**, in every state the same as evaluated.
 
 `packed.py`: random programs with `return`, functions inside functions, functions and blocks that are kept from older versions, eight versions one after another.
 
@@ -110,9 +110,9 @@ tasks waiting in an old version, errors that go past a waiting call, a block in 
 | frozen S1 | 160 | 16,430 | 0 |
 | native back end | 480 | 49,282 | 0 |
 
-`../check-mistakes.py` puts 23 mistakes into the loader, one at a time, such as not looking at a stack, not looking at waiting tasks, or opening the new code too soon. All are noticed.
+`../check-mistakes.py` puts 31 mistakes into the loader, one at a time, such as not looking at a stack, not looking at waiting tasks, or opening the new code too soon. All are noticed.
 
-**The last fault these tests found:** one of 220 sequences was refused a loading for lack of room. A program had raised an error in the middle of a compiled call that had been left, twice; both calls were waited for
+**A fault these tests found before:** one of 220 sequences was refused a loading for lack of room. A program had raised an error in the middle of a compiled call that had been left, twice; both calls were waited for
 for ever, and no code room was given back after that. Nothing wrong was computed, but in a long-running program one such error would have ended all further replacement. Repaired as said above; `replace/errors.glon`.
 
 ## Tests
@@ -145,6 +145,8 @@ enough stops, compiled or not. A module takes three times what its source does o
 Beside `modules/task.glon` about 580 cells are free for the arena.
 
 ## Limits
+
+All that is known is in `../results/limits.md`. Of this directory:
 
 - `image.py` is Python and starts Glon twice. It is a tool for the experiment; the compiler could write numbers itself.
 - A module is right for one build of Glon and one place of the support code. It is refused anywhere else.

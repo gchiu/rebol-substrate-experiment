@@ -94,9 +94,10 @@ what is on the stack, leave. `link.glon` refuses to load into a runtime that is 
 | `tasks.py`, fast interpreter | 400 random programs in tasks | no difference |
 | `modules/test.py`, three back ends | 2,300 random programs loaded, one over the other | no difference |
 | `compare.py` | `compile.glon` and `reference.py`, the same compiler in Python: the same file, or the same refusals; 400 random programs and `programs/`, `refused/` | no difference |
-| `check-mistakes.py` | 74 mistakes put into the compiler, the support code or the module loader | all noticed: `results/mistakes.txt` |
-| `lean/prove.sh` | below | 64 theorems, 175 pieces of code; `modules.glon` against its model, 1,000 random sequences |
+| `check-mistakes.py` | 79 mistakes put into the compiler, the support code or the module loader | all noticed: `results/mistakes.txt` |
+| `lean/prove.sh` | below | 67 theorems, 175 pieces of code; `modules.glon` and the search for references against their models |
 | `modules/replace.py`, three back ends | the same module replaced again and again, also while a program runs; in steps, given up or failing at each step; with tasks waiting in it | no difference |
+| the same, `SESSIONS` | 60 random sessions of 300 things: loading, failing, giving up, old functions, waiting tasks, too little stack, memory or slots | no difference |
 | `modules/packed.py`, three back ends | 1,440 random programs with `return` and functions in functions, replaced in turn | no difference |
 | `windows.py` | native Windows, against what Linux did | no difference; [results/windows.txt](results/windows.txt) |
 
@@ -117,7 +118,7 @@ Not tested: compiled code together with the network, file and window modules. Th
 
 ## What Lean 4 proves
 
-`lean/prove.sh` checks 64 theorems, on the pinned model of S1's arithmetic and Lean's three usual axioms:
+`lean/prove.sh` checks 67 theorems, on the pinned model of S1's arithmetic and Lean's three usual axioms:
 
 - `Templates.lean`: each operation gives what the rule says, or goes to the right error, for all arguments: `+ - * /` with 60-bit
   overflow and division by zero, comparison, `=` of any two values, the type check, and truth.
@@ -139,7 +140,11 @@ Not tested: compiled code together with the network, file and window modules. Th
   **Errors**: one that goes past a waiting call is in the sequences too. The count of such calls is never too low, so nothing that is needed is given away (`always`), and counting anew gives all room back that nothing uses (`recounted`; before, it was lost: `stuck`).
 
 `check-modules.py` compares that model with `modules.glon`: 15,169 steps, the same modules at the same places, as many open units and closings. With `g2m/close` as first published, 56 of 100 sequences differed. How the real calls are counted is not in the model.
-Not proved for modules: that the list of places looked at is complete, the masm of the search, `g2m/up`, and that the model of the collector is the collector.
+
+- `Search.lean`: **the search for references is complete**, for a model of the whole memory. When it finds nothing, every cell that is still used either has no address in the slot or is in the slot itself. The cells that are left out are of 14 sorts;
+  why each does not matter is an assumption, written down one by one (`Sound`). `check-search.py` puts an address in cells all over the memory and asks the search in a running Glon: 1,350 cells on three back ends, as the model says.
+
+Not proved for modules: the masm of the search, how waiting calls are counted, `g2m/up`, and that the model of the collector is the collector. What limits remain: [results/limits.md](results/limits.md).
 
 `check-compose.py` ties that to the real thing: the proved compiler writes the same code as `reference.py` in 4,500 random programs, before the last tidying (whose rules are proved one by one), and the
 rules give what the evaluator gives in 3,000. `check-templates.py` compares the proved code with what `reference.py` writes and with `support.glon`: 175 pieces.

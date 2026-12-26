@@ -1,6 +1,6 @@
 # Giving back places in the function table: a design proposal
 
-For decision. Nothing here is done in the runtime; the part that needs no change to it (option C) exists as an experiment for compiled modules,
+Decided: options A and C stay, B is deferred (last section). Nothing here is done in the runtime; the part that needs no change to it (option C) exists as an experiment for compiled modules,
 `experiments/glon-to-masm/modules/unpack.glon`.
 
 ## Summary
@@ -86,7 +86,7 @@ What it does not do: it is only for what is packed, not for ordinary source.
 | the step of the traffic simulation, 34 functions, fast / frozen S1 | 64 / 92 ms (before: about 600 on fast), in steps of at most 11 / 15 ms |
 
 Lean 4 proves that such a slot is safe to write to: if nothing that is in use outside the slot points into it, the program reaches the same cells with the same contents afterwards (`experiments/glon-to-masm/lean/Modules.lean`, `reuse_safe`).
-What it takes for granted is that the list of places to look is complete; that was worked out by hand and tested, not proved. Writing the proof down showed that one was missing: the other slots.
+That every place is looked at is proved too, for a model of the whole memory: each cell is looked at, or in the slot, or of one of 14 sorts, for which the assumption is written down (`lean/Search.lean`). Writing the first proof down showed that one place was missing: the other slots.
 
 ### D. Blocks in collected memory
 
@@ -103,7 +103,7 @@ it away underneath. Lifting that is most of option B.
 | `return` and inner functions | yes | yes | yes | |
 | done | exists | no | works as an experiment | not possible as it is |
 
-## If B is wanted
+## If B is taken up later
 
 In this order, each step a branch of its own, to be looked at before the next:
 
@@ -111,6 +111,6 @@ In this order, each step a branch of its own, to be looked at before the next:
 2. The collector marks regions, and only reports what it *would* give back. Compare with option C's search, which is independent of it, in random programs.
 3. Give back sites; then memory.
 
-## Decision needed
+## Decision
 
-Whether to stay with A and C (recommended), or to begin step 1 of B.
+26 December 2026: A and C stay. B is deferred until a demonstrated application requires it.
