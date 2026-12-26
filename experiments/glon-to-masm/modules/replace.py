@@ -31,7 +31,7 @@ def module(glon, name, source):
     write(name + '.glon', source); python(UP + '/reference.py', name + '.glon', name + '.masm'); python(H + '/image.py', glon, name + '.masm', name + '.module')
 def text(name, packed):
     """as a source; a string there has at most 512 bytes"""
-    return write(name + '.glon', '[\n%s: ""\n' % name + ''.join("set '%s s/+ %s \"%s\"\n" % (name, name, packed[i:i + 200].replace('\n', ' ')) for i in range(0, len(packed), 200)) + 'none\n]\n')
+    return write(name + '.glon', '[\n%s: ""\n' % name + ''.join("set '%s s/+ %s \"%s\"\n" % (name, name, packed[i:i + 480].replace('\n', ' ')) for i in range(0, len(packed), 480)) + 'none\n]\n')
 
 
 def staged():
@@ -40,15 +40,20 @@ def staged():
     return write('staged.glon', '[ staged: [\n%s\n] none ]\n' % '\n'.join(map(show, pack.statements('two.glon', 'two.masm', 'two.module'))))
 
 
-def live(build, rounds):
+def versions(glon):
     source = read(R + '/demo/shop/demos/nasch.glon'); steps = source[:source.index('\n]\n', source.index('nasch-step: func')) + 3] + 'none\n]\n'
     other = steps.replace('[ either > v2 0 [ - v2 1 ] [ 0 ] ]', '[ either > v2 1 [ - v2 2 ] [ 0 ] ]'); assert other != steps       # cars that brake at random do so by two
-    glon = build + '/run/glon'; module(glon, 'steps-a', steps); module(glon, 'steps-b', other)
+    module(glon, 'steps-a', steps); module(glon, 'steps-b', other)
     python(H + '/pack.py', glon, 'steps', 'steps-a.glon', 'steps-a.masm', 'steps-a.module', 'steps-b.glon', 'steps-b.masm', 'steps-b.module')
     for v in 'ab': os.replace('steps/steps-%s.packed' % v, 'steps-%s.packed' % v)
+    write('nasch.glon', source); return source, other
+
+
+def live(build, rounds):
+    glon = build + '/run/glon'; source, other = versions(glon)
     # beside the file module there is less room for code
     small = write('modules-small.glon', read(M).replace(' '.join(['EXIT'] * 120), ' '.join(['EXIT'] * 85)).replace('arena-size: 2040', 'arena-size: 1445'))
-    nasch = write('nasch.glon', source); n = write('rounds.glon', '[ rounds: %d none ]' % rounds); program = H + '/replace/live.glon'
+    nasch = 'nasch.glon'; n = write('rounds.glon', '[ rounds: %d none ]' % rounds); program = H + '/replace/live.glon'
     i = other.index('nasch-rule123: func'); rule = other[i:other.index('\n]\n', i) + 2].replace('nasch-rule123: func', 'rule-b: func', 1)
     ref = write('evaluated.glon', '''[ rule-a: :nasch-rule123 %s nasch-init-seed 1 nasch-init %s
 k: rounds  loop/while [ > k 0 ] [ either = k * 2 / k 2 [ nasch-rule123: :rule-a ] [ nasch-rule123: :rule-b ]  loop/repeat 5 [ nasch-step ]  print look  k: - k 1 ] none ]''' % (rule, re.search(r'^look: .*$', read(program), re.M)[0]))

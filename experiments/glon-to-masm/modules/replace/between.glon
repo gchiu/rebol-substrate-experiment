@@ -3,6 +3,7 @@
 g2m/slots 2 512
 a: g2m/slots-at
 b: + a g2m/slot-size
+g2m/put-number + 1 g2m/at g2m/used-table 512 g2m/put-number + 2 g2m/at g2m/used-table 512          ;; all of both may be in use
 as-block: func [ address ] [ g2m/put-number + g2m/rules 14 + address 6  first g2m/kept g2m/rules 14 g2m/put-number + g2m/rules 14 0 ]
 first: func [ value other ] [ :value ]
 g2m/collect

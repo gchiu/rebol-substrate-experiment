@@ -102,6 +102,8 @@ g2m/slots-at: 0
 g2m/slot-size: 0
 g2m/slot-count: 0
 g2m/slot-now: 0
+g2m/used-table: g2m/table 64                             ;; for each slot, how many of its cells may have something in them
+g2m/used: func [k] [ g2m/number-at g2m/w.+ 1 g2m/w.+ k g2m/at g2m/used-table ]
 g2m/a-func: [ func [ ] [ func [ ] [ ] ] ]
 g2m/items: func [rows] [
     g2m-n: 0
@@ -130,6 +132,7 @@ g2m/slots: func [count size] [
     g2m/w.either g2m/w.either g2m-ok [ g2m/w.either g2m/w.>= g2m-n 0 [ g2m/w.< g2m-n 100 ] [ 0 ] ] [ 0 ] [ none ] [
         g2m/fail 'another-memory-layout 0
     ]
+    g2m/w.either g2m/w.<= count 64 [ none ] [ g2m/fail 'too-many-slots count ]
     g2m/w.either g2m/w.<= g2m/w.* 3 g2m/w.* count g2m/packed-funcs g2m/items g2m/site-pool [ none ] [ g2m/fail 'places-for-fewer-slots count ]
     set 'g2m/slot-size g2m/w.* 16 g2m/w./ g2m/w.+ size 15 16
     set 'g2m/slots-at g2m/permanent g2m/w.* count g2m/slot-size
@@ -146,8 +149,14 @@ g2m/held: func [k] [
     ;; the return stack, the registers, and the objects; permanent memory, the other slots too: a program's masm words may have put something of this one
     ;; into a block of another
     n: g2m/pointers g2m/number-at g2m/w.+ saved 2 g2m/place 0 low size
-    n: g2m/w.+ n g2m/pointers g2m/place 1 low low size
-    n: g2m/w.+ n g2m/pointers g2m/w.+ low size g2m/number-at 25035 low size
+    n: g2m/w.+ n g2m/pointers g2m/place 1 g2m/slots-at low size
+    n: g2m/w.+ n g2m/pointers g2m/w.+ g2m/slots-at g2m/w.* g2m/slot-count g2m/slot-size g2m/number-at 25035 low size
+    other: 0
+    g2m/w.loop/while [ g2m/w.< other g2m/slot-count ] [
+        at: g2m/w.+ g2m/slots-at g2m/w.* other g2m/slot-size
+        n: g2m/w.+ n g2m/w.either g2m/w.= other k [ 0 ] [ g2m/pointers at g2m/w.+ at g2m/used other low size ]
+        other: g2m/w.+ other 1
+    ]
     ;; the data stack, which is short.  Not the code: what a module puts there are addresses of code, of tables and of variables
     at: g2m/number-at g2m/w.+ saved 1
     g2m/w.loop/while [ g2m/w.< at g2m/place 6 ] [
@@ -337,6 +346,8 @@ g2m/tidy: func [] [
     ;; where link.glon compares functions, their addresses are left
     g2m/put-number g2m/w.+ g2m/rules 15 g2m/w.+ g2m/at g2m/pairs-table g2m/number-at g2m/at g2m/pairs-table
     g2m/wipe-to g2m/pairs g2m/w.+ g2m/rules 15
+    ;; what becomes garbage between this step and the next may hold a slot, which is safe
+    g2m/collect
     set 'g2m/tried 0
     set 'g2m/phase 2
 ]
@@ -345,10 +356,10 @@ g2m/try-slot: func [] [
     set 'g2m/tried g2m/w.+ g2m/tried 1
     g2m-k: g2m/w.+ g2m/slot-now 1
     set 'g2m/slot-now g2m/w.either g2m/w.< g2m-k g2m/slot-count [ g2m-k ] [ 0 ]
-    g2m/collect
     g2m/w.either g2m/held g2m/slot-now [ none ] [
         set 'g2m/slot-at g2m/w.+ g2m/slots-at g2m/w.* g2m/slot-now g2m/slot-size
         g2m/rules-for g2m/slot-at g2m/w.+ g2m/site-in g2m/w.block-at g2m/w.block-at g2m/site-pool 0 2 g2m/w.* g2m/slot-now g2m/packed-funcs
+        g2m/put-number g2m/w.+ 1 g2m/w.+ g2m/slot-now g2m/at g2m/used-table g2m/number-at g2m/w.+ 1 g2m/header
         g2m/read-from 3
     ]
 ]
