@@ -190,7 +190,7 @@ Loading it replaces those functions whatever they were; only a fixed block is ta
 | `check-compare.py` | 22 faults planted in the compilers' results: missing, empty, cut, a function too few, by one of them and by both | all noticed by `compare.py` |
 | `sealed.py` | 180 random programs, sealed, each call by itself; and with less and less stack | the same, or the error `g2m sealed` |
 | `check-mistakes.py` | 103 mistakes put into the compiler, the support code or the module loader | all noticed: `results/mistakes.txt` |
-| `lean/prove.sh` | below | 69 theorems, 175 pieces of code; `modules.glon` and the search for references against their models |
+| `lean/prove.sh` | below | 73 theorems, 175 pieces of code; `modules.glon` and the search for references against their models |
 | `modules/replace.py`, three back ends | the same module replaced again and again, also while a program runs; in steps, given up or failing at each step; with tasks waiting in it | no difference |
 | the same, `SESSIONS` | 60 random sessions of 300 things: loading, failing, giving up, old functions, waiting tasks, too little stack, memory or slots | no difference |
 | `modules/packed.py`, three back ends | 1,440 random programs with `return` and functions in functions, replaced in turn | no difference |
@@ -220,7 +220,7 @@ Not tested: compiled code together with the network, file and window modules. Th
 
 ## What Lean 4 proves
 
-`lean/prove.sh` checks 69 theorems, on the pinned model of S1's arithmetic and Lean's three usual axioms:
+`lean/prove.sh` checks 73 theorems, on the pinned model of S1's arithmetic and Lean's three usual axioms:
 
 - `Templates.lean`: each operation gives what the rule says, or goes to the right error, for all arguments: `+ - * /` with 60-bit
   overflow and division by zero, comparison, `=` of any two values, the type check, and truth.
@@ -236,6 +236,9 @@ Not tested: compiled code together with the network, file and window modules. Th
 - `Compose.lean`: **composition**, for every program of a part of the language: integers, `+ - * /`, comparisons, `either`, variables, assignment, `loop/while`, `return`, and calls, also of itself. If
   the rules give a result, the compiled program gives it and leaves the stack as it was; if they give an error, the compiled program goes to that error. It includes which variables are kept across a call.
 
+- `Self.lean`: what the compiler relies on **to compile itself**, as models. Seven characters packed into a cell come out as they went in, and stay below 2 to the 56th;
+  before an error is made, exactly the cells of the compiled call become 0; and no chain of calls takes more stack than its unit asks for. Not proved: that the output of the
+  compiler means what its source means. That is tested.
 - `Modules.lean`: **modules**, as a model. After any sequence of loading, failing, taking out, leaving and coming back, no module's code lies over another's or outside the arena, code that is still gone back to is still
   there, and a unit is closed at most once and only while its functions are kept. And a slot that nothing in use points into can be written to: the program reaches the same cells, with the same contents.
   **Replacement**: at every step of loading, the program finds under every name what it would have found without it (`unseen`, `goes_on`); after the last step all names have their new meanings, and
