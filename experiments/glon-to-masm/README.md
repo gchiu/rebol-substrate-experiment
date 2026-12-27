@@ -201,6 +201,11 @@ compiled, then ends with an error and writes nothing (or refuses that one functi
 
 They are larger where the compiler itself needs it, and smaller where it left most of it unused, since all have to fit in the normal memory profile. The compiler uses 96% of the instructions.
 
+**Every source of this repository** that has functions, 380 of them, was compiled with `--partial` by the compiler before these changes, and by this one, evaluated and compiled, and by
+`reference.py`. The compiled compiler makes the same file as `reference.py`, or the same refusal, for 377; the other three, `examples/glon-worlds-g3b/server.glon`, `view/glon/intent.glon` and `view/glon/widget_gallery_full.glon`, are too large for it, as they were before. None of the
+smaller tables refuses a source that compiled before. But the *evaluated* compiler now ends with `source-too-deep` for three sources that it compiled before, `demos/kaka/kaka-draw.glon`,
+`view/glon/vid_look.glon` and `demo/shop/demos/linda.glon`: its functions are more and smaller, so it needs more of the return stack for each level. The compiled one takes all three.
+
 **Until 27 December 2026 five of these had no check**: letters in names, a reason why a function is refused, all reasons together, the report, and the instructions said. A source with more than
 30,000 letters in names, or with one word of a few thousand letters, stopped the machine, or never ended. No wrong file was ever seen, but nothing excluded it. All published branches have this fault.
 
@@ -226,7 +231,7 @@ They are larger where the compiler itself needs it, and smaller where it left mo
 | `fuzz.py`, frozen S1, compiler in Glon | 40 random programs, and `cases/` | no difference |
 | `tasks.py`, fast interpreter | 400 random programs in tasks | no difference |
 | `modules/test.py`, three back ends | 2,300 random programs loaded, one over the other | no difference |
-| `compare.py` | `compile.glon` and `reference.py`, the same compiler in Python: the same file, or the same refusals; 400 random programs and `programs/`, `refused/` | no difference |
+| `compare.py` | `compile.glon` and `reference.py`, the same compiler in Python: the same file, or the same refusals; 400 random programs and `programs/`, `refused/`, `cases/` | no difference |
 | `check-compare.py` | 22 faults planted in the compilers' results: missing, empty, cut, a function too few, by one of them and by both | all noticed by `compare.py` |
 | `full.py` | 20 tables, each with sources that need little of it and too much; the compiler evaluated and compiled | the same file or refusal as `reference.py`, or the error of that limit |
 | `sealed.py` | 180 random programs, sealed, each call by itself; and with less and less stack | the same, or the error `g2m sealed` |

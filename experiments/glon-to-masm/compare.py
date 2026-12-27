@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """compare.py GLON WORK N [SEED] [FILE.glon ...] [--stops K] -- compile.glon and reference.py must do the same with a source: the same file, or
-the same reasons not to make one.  The sources are the files named, those in programs/ and refused/, and N random ones: half as
+the same reasons not to make one.  The sources are the files named, those in programs/, refused/ and cases/, and N random ones: half as
 fuzz.py makes them, half of those then damaged (a word or bracket lost, doubled or changed), so that refusals are compared too.
 The last lines count all of them.  GLON runs the compiler in Glon: OUT/glon of build.sh.  Every source is compiled with --partial and without, and
 the random ones also --sealed-for a text that names some of their functions.  And base.glon must have its words as they are in cells.glon.
@@ -80,9 +80,9 @@ def main():
     if '--stops' in a: i = a.index('--stops'); stops = int(a[i + 1]); del a[i:i + 2]
     if len(a) < 3: sys.exit(__doc__)
     glon, work, n = os.path.abspath(a[0]), os.path.abspath(a[1]), int(a[2]); seed = int(a[3]) if len(a) > 3 else 1
-    own = {d: sorted(glob.glob('%s/%s/*.glon' % (H, d))) for d in ('programs', 'refused')}
-    own['refused'] = [f for f in own['refused'] if not f.endswith('-library.glon')]
-    jobs = [(glon, work, os.path.relpath(f, H) if f.startswith(H) else f, None) for f in own['programs'] + own['refused'] + [os.path.abspath(x) for x in a[4:]]]
+    own = {d: sorted(glob.glob('%s/%s/*.glon' % (H, d))) for d in ('programs', 'refused', 'cases')}
+    for d in own: own[d] = [f for f in own[d] if not f.endswith('library.glon')]
+    jobs = [(glon, work, os.path.relpath(f, H) if f.startswith(H) else f, None) for f in own['programs'] + own['refused'] + own['cases'] + [os.path.abspath(x) for x in a[4:]]]
     for i in range(seed, seed + n):
         r = random.Random(i); g = (Leaver if i % 4 == 2 else Gen)(r); t = g.short_names(*g.program()); spoil = lambda t: damaged(r, t) if i % 2 else t
         if i % 5: jobs.append((glon, work, str(i), spoil(t[0])))

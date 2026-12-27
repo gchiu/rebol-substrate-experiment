@@ -1,0 +1,4 @@
+[ size 3 ]
+[ judge [ size none ] ]
+[ twice 5 ]
+[ judge [ twice 'red ] ]

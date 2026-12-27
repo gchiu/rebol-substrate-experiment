@@ -592,7 +592,7 @@ class Fn:
         """A masm word of the source"""
         how = self.u.src.masm[w]
         if isinstance(how, str): raise No('%s %s' % (w, how))
-        self.before.append('g2m/was.' + w)
+        self.u.runs.add(w); self.before.append('g2m/was.' + w)
         for j in range(how[0]):
             self.to = w, j; i = self.value(b, i); self.old()
             if not j: self.block_in(self.known)                          # the first is usually a block
@@ -706,7 +706,7 @@ class Unit:
         while True:
             try_ = [n for n in every if n not in self.why]; self.kind, self.result, self.unset, self.calls, self.places = {}, {}, set(), {}, {}; self.blocks = set(); self.keeps = set(); self.leaves = set(); before = len(self.why)
             while True:
-                self.changed = False; self.labels = 0; self.errors = {}; self.guards, self.plains = [], []; self.texts = []; self.fixed = {}; self.out = []; self.fns = {}
+                self.changed = False; self.labels = 0; self.errors = {}; self.guards, self.plains, self.runs = [], [], set(); self.texts = []; self.fixed = {}; self.out = []; self.fns = {}
                 for n in try_:
                     if n in self.why: continue
                     try: f = Fn(self, n); f.go()
@@ -914,13 +914,14 @@ class Writer:
             for i in range(0, len(cells), 200): single.append('g2m/address :%s %s [ %s ]' % (code, base, ' '.join(cells[i:i + 200])))
         self.does(single)
         if leaves: self.leaving(leaves, kept)
-        self.does(["g2m/check-masm '%s :%s %d" % (w, w, u.src.masm[w][0]) for w in sorted(u.guards) if w in u.src.masm] + ([] if self.sealed else ["g2m/check '%s :%s :%s.copy" % (n, n, n) for n in names])
+        # not mk-string because of a string: a source may define it, and it is looked at as a loop is
+        self.does(["g2m/check-masm '%s :%s %d" % (w, w, u.src.masm[w][0]) for w in sorted(u.runs)] + ([] if self.sealed else ["g2m/check '%s :%s :%s.copy" % (n, n, n) for n in names])
                   + ['g2m/seal %s.table :%s :%s' % (self.base, n, n + '.stub' if n in self.open else 'g2m/sealed') if self.sealed else 'g2m/install %s.table :%s :%s.copy :%s.stub' % (self.base, n, n, n) for n in names] + ['none'])
 
     def leaving(self, leaves, cells):
         """What link.glon needs to leave compiled code: the cells of each function, and each place"""
         u, t = self.u, self.base; base = 0; lines = ['%s.keeps: g2m/table %d' % (t, 2 * len(leaves) + 1), 'g2m/keeps-at %s.table %s.keeps' % (t, t)] + ['g2m/keep-cells %s.keeps %s.entry %d' % (t, n, u.fns[n].size) for n in leaves]
-        self.does(lines + ['g2m/was.%s: :%s' % (w, w) for w in sorted(u.guards) if w in u.src.masm])
+        self.does(lines + ['g2m/was.%s: :%s' % (w, w) for w in sorted(u.runs)])
         for n in leaves:
             f = u.fns[n]
             for i, (level, before, b, j, depth, call, under, sure) in enumerate(f.sites):
