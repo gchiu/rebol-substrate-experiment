@@ -2,6 +2,7 @@
 ;;
 ;;   c/compile SOURCE OUT REPORT PARTIAL      three file names; PARTIAL 1: compile the functions that can be, 0: all or none
 ;;
+;; c/with has the names of libraries, files whose masm words the source uses: before c/compile, or none.
 ;; OUT is made only if something is compiled.  REPORT says what was, and why the rest was not.
 ;; glon-to-masm is its command line.  Needs the file and loop modules, a profile with a large managed heap (compiler.profile), and
 ;; ../s1-aot-glon/cells.glon and the seven other parts before it.
@@ -50,14 +51,88 @@ u/top: func [i e] [
         ]
     ]
 ]
+;; c/text becomes forms, after what was read before; answers the first.  `hashes` gets the hash of the text
+c/hash: b/make 100                ;; the line about the source
+c/hashes: b/make 4000             ;; and those about the libraries
+b/length! c/hash 0
+b/length! c/hashes 0
+u/forms: func [hashes what] [
+    c/comment put/text what h/of c/text s/raw-length c/line nl
+    to hashes put/some c/line 0 s/raw-length c/line to c/line
+    b/length! c/line 0
+    c/strip c/text
+    from: s/raw-length c/src
+    either > + from s/raw-length c/text c/most [ raise create-sin 'compile 'source-too-large c/most ] [ none ]
+    b/copy c/src from c/text 0 s/raw-length c/text
+    b/length! c/src + from s/raw-length c/text
+    first: f/count
+    f/read from
+    first
+]
 u/read: func [] [
-    b/copy c/src 0 c/text 0 s/raw-length c/text
-    b/length! c/src s/raw-length c/text
-    c/strip c/src
-    f/read
-    either either f/count [ either = 6 s/raw-at f/kind 0 [ = f/count s/raw-at f/next 0 ] [ 0 ] ] [ 0 ] [ none ] [
+    i: u/forms c/hash " source "
+    either either < i f/count [ either = 6 s/raw-at f/kind i [ = f/count s/raw-at f/next i ] [ 0 ] ] [ 0 ] [ none ] [
         c/never "a source must be one block: [ ... ]" ]
-    u/top 1 f/count
+    u/top + i 1 f/count
+    l/known
+]
+
+;; ---- libraries ----
+;; Of a library only its masm words are known: those at its top, in a block that is alone or done there, and in `vocabulary v [ ... ]`, where NAME: is v/NAME
+l/most: 500
+l/count: 0
+l/name: b/make l/most
+l/form: b/make l/most             ;; after the word masm; 0: something else has this name
+l/end: b/make l/most
+l/add: func [name i e] [
+    either < l/count l/most [ none ] [ c/never "too many words in the libraries" ]
+    b/set l/name l/count name
+    b/set l/form l/count i
+    b/set l/end l/count e
+    l/count: + l/count 1
+]
+;; the text of `before` and of name are one name
+l/join: func [before name] [
+    either before [
+        to n/texts put/some n/texts s/raw-at n/start before n/length before put/byte 47 put/some n/texts s/raw-at n/start name n/length name to c/line
+        n/new
+    ] [ name ]
+]
+l/masm?: func [i e] [ either < i e [ either f/is i n/masm [ 1 ] [ f/is i n/raw ] ] [ 0 ] ]
+l/vocabulary?: func [i e] [ either f/is i n/vocabulary [ either < + i 1 e [ either = 5 s/raw-at f/kind + i 1 [ f/block? + i 2 e ] [ 0 ] ] [ 0 ] ] [ 0 ] ]
+l/top: func [i e before] [
+    first: i
+    last: -1
+    loop/while [ < i e ] [
+        either f/block? i e [
+            either either = i first [ = e s/raw-at f/next i ] [ either >= last 0 [ f/is last n/do ] [ 0 ] ] [ l/top + i 1 s/raw-at f/next i before ] [ none ]
+        ] [
+            either l/vocabulary? i e [
+                l/top + i 3 s/raw-at f/next + i 2 s/raw-at f/value + i 1
+                i: + i 2
+            ] [
+                either = 4 s/raw-at f/kind i [
+                    l/add l/join before s/raw-at f/value i either l/masm? + i 1 e [ + i 2 ] [ 0 ] e
+                ] [ none ]
+            ]
+        ]
+        last: i
+        i: s/raw-at f/next i
+    ]
+]
+;; what the source defines itself is its own; of two in libraries with one name the later counts
+l/seen: b/make n/most
+l/known: func [] [
+    i: l/count
+    name: 0
+    loop/while [ > i 0 ] [
+        i: - i 1
+        name: s/raw-at l/name i
+        either + + s/raw-at n/function name s/raw-at n/data name s/raw-at l/seen name [ none ] [
+            b/set l/seen name 1
+            either s/raw-at l/form i [ m/define name s/raw-at l/form i s/raw-at l/end i  b/set n/data name 3 ] [ none ]
+        ]
+    ]
 ]
 
 ;; ---- the whole of it ----
@@ -75,8 +150,9 @@ c/make: func [] [
     q/make
     q/place
     c/comment line c/head
-    c/comment put/text " source " h/of c/text s/raw-length c/line nl
+    put/some c/hash 0 s/raw-length c/hash
     c/head-end: s/raw-length c/line
+    put/some c/hashes 0 s/raw-length c/hashes
     w/times q/count :w/piece
     w/times w/count func [j] [ w/function s/raw-at w/names j ]
     w/link
@@ -150,18 +226,40 @@ c/read-more: func [h then] [
     ] :c/fail
 ]
 c/used: 0
-c/compile: func [source out report partial] [
-    either c/used [ raise create-sin 'compile 'once-in-a-session none ] [ c/used: 1 ]
-    r/partial: partial
-    io/open source 'read func [h] [ c/read-more h func [] [ c/then out report ] ] :c/fail
+c/with: [ ]
+c/said: none                      ;; the name of the report
+l/read: func [] [
+    either > s/raw-length c/hashes 3900 [ c/never "too many libraries" ] [ none ]
+    i: u/forms c/hashes " with "
+    l/top i f/count 0
 ]
-c/then: func [out report] [
-    e: judge [ c/work none ]
+;; what came of it: a refusal goes into the report, any other error goes on
+c/judged: func [e] [
     either sin? e [
         either s/raw-length c/why [ none ] [ raise e ]
         b/length! c/line 0
         to r/report put/some c/why 0 s/raw-length c/why line ""
+        to c/line
     ] [ none ]
+]
+c/file: func [name then] [ b/length! c/text 0  io/open name 'read func [h] [ c/read-more h :then ] :c/fail ]
+;; reads the libraries from number j on, then does `then`
+c/libraries: func [j then] [
+    either < j block-len c/with [
+        c/file block-at c/with j func [] [
+            c/judged judge [ l/read none ]
+            either s/raw-length r/report [ c/write-all c/said r/report func [] [ none ] ] [ c/libraries + j 1 :then ]
+        ]
+    ] [ then ]
+]
+c/compile: func [source out report partial] [
+    either c/used [ raise create-sin 'compile 'once-in-a-session none ] [ c/used: 1 ]
+    r/partial: partial
+    c/said: report
+    c/libraries 0 func [] [ c/file source func [] [ c/then out report ] ]
+]
+c/then: func [out report] [
+    c/judged judge [ c/work none ]
     either s/raw-length c/line [ c/write-all out c/line func [] [ c/write-all report r/report func [] [ none ] ] ] [
         c/write-all report r/report func [] [ none ] ]
 ]

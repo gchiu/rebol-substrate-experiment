@@ -71,7 +71,8 @@ class Gen:
         if x < .82: return 'either %s [ %s ] [ %s ]' % (self.expr(d - 1), self.body(d - 1, 2), self.body(d - 1, 2))
         if x < .87: return self.assign(d)
         if x < .885: return 'print ' + self.expr(d - 1)
-        if x < .90: return 'return ' + self.expr(d - 1)
+        if x < .893: return 'return ' + self.expr(d - 1)
+        if x < .90: return 'raise ' + (self.expr(d - 1) if r.random() < .4 else 'create-sin %s %s %s' % (r.choice(["'mine", "'mine", self.expr(d - 1)]), r.choice(["'made", self.expr(0)]), self.expr(d - 1)))
         if x < .93 and self.loops < 2: return self.loop(d)
         return self.call(d)
 
@@ -214,6 +215,22 @@ class Leaver(Gen):
         return src, calls
 
 
+MASM = re.compile(r'^(\S+): (masm \d \[.*?\])$', re.M | re.S)
+
+
+def with_library(r, src, calls):
+    """The program with its masm words in another file, some of them in a vocabulary: that file, the program without them, and its calls"""
+    words = MASM.findall(src); inside = {n for n, _ in words if r.random() < .5}; plain = ['%s: %s' % w for w in words if w[0] not in inside]
+    src = MASM.sub('', src); again = '%s: masm 0 [ INT 1 ARITY 1 EXIT ]\n' % words[0][0] if words and words[0][0] not in inside and r.random() < .5 else ''       # of two the later counts
+    if inside: f = lambda t: re.sub(r"(?<![^\s\[\]':])(%s)(?![^\s\[\]:])" % '|'.join(map(re.escape, inside)), lambda m: 'lib/' + m[1], t); src, calls = f(src), [f(c) for c in calls]
+    return ';; masm words\n[\n%s%s\nvocabulary lib [ %s helper: func [ a ] [ a ] ]\nnone ]\n' % (again, '\n'.join(plain), '\n'.join('%s: %s' % w for w in words if w[0] in inside)), src, calls
+
+
+def libraries(f):
+    """The libraries that a case names in its first line: `;; with NAME.glon ...`, beside it"""
+    l = open(f).readline().split(); return [os.path.dirname(f) + '/' + n for n in l[2:]] if l[:2] == [';;', 'with'] else []
+
+
 def cases():
     """What random programs meet too seldom.  Many calls to a run, but one to a run if it may stop the machine"""
     for f in sorted(glob.glob(H + '/cases/*.txt')):
@@ -282,16 +299,18 @@ def one(a):
     """The program's own verdict, and one for each call"""
     glon, work, seed, compiler, only, k = a; r = random.Random(seed); g = (Leaver if seed % 4 == 3 else Gen)(r); src, calls = g.short_names(*g.program()) if seed else (open(only[0]).read(), only[1]); d = '%s/%d%s' % (work, seed, '' if seed else '-%d' % k); os.makedirs(d, exist_ok=True)
     def w(n, t): open(d + '/' + n, 'w', newline='\n').write(t); return d + '/' + n
+    libs = [] if seed else libraries(only[0])
+    if seed and seed % 5 == 0: t, src, calls = with_library(r, src, calls); libs = [w('lib.glon', t)]
     texts = calls; s = w('src.glon', src); c = [w('c%02d.glon' % i, x + '\n') for i, x in enumerate(calls)]
-    p = subprocess.run([*compiler, s, d + '/masm.glon', '--partial'], capture_output=True, text=True); n = re.search(r'(\d+) of (\d+) functions compiled', p.stdout)
+    p = subprocess.run([*compiler, s, d + '/masm.glon', '--partial', *(x for l in libs for x in ('--with', l))], capture_output=True, text=True); n = re.search(r'(\d+) of (\d+) functions compiled', p.stdout)
     if not n: return seed, 'refused' if p.returncode == 1 else 'DIFFERENT', {'refused': len(c)}, p.stdout[-300:] + p.stderr[-300:], (0, 3)
-    before = [s, H + '/support.glon', H + '/link.glon', d + '/masm.glon']; n = int(n[1]), int(n[2]); skip = 3
+    before = [*libs, s, H + '/support.glon', H + '/link.glon', d + '/masm.glon']; n = int(n[1]), int(n[2]); own = 1 + len(libs); skip = own + 2
     before.append(w('probe.glon', probe(open(d + '/masm.glon').read()))); look = w('look.glon', '[ probe ]\n')
 
     def both(cs, limit):
-        x, y = run(glon, [s, *cs], limit), run(glon, [*before, *(f for c in cs for f in (c, look))], limit)
+        x, y = run(glon, [*libs, s, *cs], limit), run(glon, [*before, *(f for c in cs for f in (c, look))], limit)
         ran = [l == RAN for l in y[1] if l in (RAN, NOT)]; y = (y[0], [l for l in y[1] if l not in (RAN, NOT)], *y[2:])
-        return (x[0], x[1][1:], *x[2:]), (y[0], y[1][skip:], *y[2:]), ran
+        return (x[0], x[1][own:], *x[2:]), (y[0], y[1][skip:], *y[2:]), ran
     x, y, ran = both(c, 5 if seed else 20); how = judge(x, y); keep_sum('%d-%d' % (seed, k), x, y)
     if 'parse error' in x[2] and x[2] == y[2]: shutil.rmtree(d); return seed, 'the reader refuses it', {'the reader refuses the program': len(c)}, '', n
     if how == 'DIFFERENT':

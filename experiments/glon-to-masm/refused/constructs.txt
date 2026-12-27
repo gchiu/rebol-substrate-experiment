@@ -6,7 +6,7 @@ a-large-number: not compiled: a number too large: 576460752303423488
 does-invoke: not compiled: invoke is not supported
 does-do: not compiled: do is not supported
 does-judge: not compiled: judge is not supported
-does-raise: not compiled: raise is not supported
+makes-sin: not compiled: create-sin is not supported
 inner-function: not compiled: func is not supported
 block-not-written-out: not compiled: either needs a block written out
 loop-body-in-a-variable: not compiled: loop/repeat needs a block written out

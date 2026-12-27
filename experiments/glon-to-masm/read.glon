@@ -191,9 +191,10 @@ say: masm 1 [
 ;; ---- the text ----
 c/most: 40000
 c/text: b/make c/most             ;; the file as it is
-c/src: b/make c/most              ;; and without its comments
+c/src: b/make c/most              ;; the libraries and the file, without comments
 c/line: b/make 150000             ;; what is written
 b/length! c/text 0
+b/length! c/src 0
 b/length! c/line 0
 c/why: b/make 1000                ;; why something is refused
 put/on: c/line                    ;; the array that text is added to
@@ -285,6 +286,8 @@ b/set n/word n/block-at 24
 b/set n/word n/block-len 25
 n/return: n/of "return"
 n/none: n/of "none"
+n/raise: n/of "raise"
+n/create-sin: n/of "create-sin"
 n/set: n/of "set"
 n/func: n/of "func"
 n/do: n/of "do"
@@ -354,8 +357,8 @@ f/form: func [i] [
 ]
 f/open: b/make 1000               ;; the blocks not yet closed
 f/depth: 0
-f/read: func [] [
-    i: 0
+;; reads the text from i on
+f/read: func [i] [
     size: s/raw-length c/src
     c: 0
     loop/while [ i: c/span c/src i size 0  < i size ] [

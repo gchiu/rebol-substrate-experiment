@@ -1,0 +1,21 @@
+;; the masm words that library.glon uses, as a library has them
+[
+vocabulary w [
+    len: masm 1 [ LIT T_STRING SUB @ LIT 16 MUL ARITY 1 EXIT ]
+    at: masm 2 [ LIT 16 DIV LIT SCRATCH_A ! LIT T_STRING SUB LIT 1 ADD LIT SCRATCH_A @ ADD @ LIT 16 MUL ARITY 1 EXIT ]
+    help: func [ x ] [ + x 1 ]
+]
+do [ inside-do: masm 1 [ LIT 16 ADD ARITY 1 EXIT ] ]
+[ not-seen: masm 1 [ ARITY 1 EXIT ] ]
+twice: masm 2 [ DROP ARITY 1 EXIT ]
+twice: masm 1 [ LIT 2 MUL ARITY 1 EXIT ]
+gone: masm 1 [ ARITY 1 EXIT ]
+gone: func [ x ] [ * x 3 ]
+own: masm 1 [ ARITY 1 EXIT ]
+;; cells of the visual buffer keep something from one call to the next: the first and the last that count as such
+pen: masm 1 [ LIT 29458 ! ARITY 0 EXIT ]
+pen-up: masm 0 [ LIT 29458 @ LIT 16 ADD LIT 29458 ! ARITY 0 EXIT ]
+pen?: masm 0 [ LIT 29458 @ ARITY 1 EXIT ]
+far: masm 1 [ LIT 32017 ! LIT 32017 @ LIT 16 ADD ARITY 1 EXIT ]
+none
+]

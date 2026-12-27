@@ -9,7 +9,7 @@ every source must have been compared.  STOPS: the compiler in Glon has less room
 is not compared, so it is a failure, unless exactly K of them are expected.  check-compare.py tries all this."""
 import glob, hashlib, os, random, re, shutil, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
-from fuzz import Gen, Leaver
+from fuzz import Gen, Leaver, libraries, with_library
 H = os.path.dirname(os.path.abspath(__file__)); CONTENT = re.compile(rb'(?m)^;; content ([0-9a-f]{64})\n')
 ODD = ['[', ']', '"', '"text"', "'red", ':a', ':f1', 'f0', 'f2', 'func', 'return', 'none', 'judge', 'do', 'set', "'x", "set 'count", 'fuel:', 'count:', 'print', 'either', '=', '-', '576460752303423488',
        '-576460752303423488', '00012', '-0', 'vocabulary', 'local/x', 'global/y', 'a/b', 'no-such', ':', "'", '+:', 'loop/range', "loop/range 'i", 'loop/while', 'x' * 61, ';; comment\n', 'f1:', 'raw', '[ ]', ':x:']
@@ -45,11 +45,14 @@ def result(p, o):
 def one(a):
     """A source, compiled whole and with --partial by both: what came of it, and how many files each of them made"""
     glon, work, name, text = a; out = []; d = '%s/%s' % (work, name); shutil.rmtree(d, True); os.makedirs(d); s = d + '/in.glon'      # nothing left from an earlier run is looked at
+    libs = [] if text else libraries(name if os.path.isabs(name) else H + '/' + name)
+    if isinstance(text, tuple): libs = [d + '/lib.glon']; open(libs[0], 'w').write(text[0]); text = text[1]
+    with_ = [x for l in libs for x in ('--with', l)]
     if text is not None: open(s, 'w').write(text)
     else: open(s, 'wb').write(open(name if os.path.isabs(name) else H + '/' + name, 'rb').read())
     for partial in [], ['--partial']:
         for who in [H + '/glon-to-masm'], [sys.executable, H + '/reference.py']:
-            o = d + '/out%d' % len(out); p = subprocess.run([*who, s, o, *partial], capture_output=True, text=True, env={**os.environ, 'GLON': glon})
+            o = d + '/out%d' % len(out); p = subprocess.run([*who, s, o, *partial, *with_], capture_output=True, text=True, env={**os.environ, 'GLON': glon})
             p.stdout = p.stdout.replace(s + ': ', ''); p.stderr = p.stderr.replace(s + ': ', ''); out.append(result(p, o))
     files = [sum(x[2] is not None for x in out[i::2]) for i in (0, 1)]
     # the compiler in Glon has less room than Python: it then stops with an error, and must write nothing.  That is no comparison: see STOPS
@@ -67,8 +70,12 @@ def main():
     if len(a) < 3: sys.exit(__doc__)
     glon, work, n = os.path.abspath(a[0]), os.path.abspath(a[1]), int(a[2]); seed = int(a[3]) if len(a) > 3 else 1
     own = {d: sorted(glob.glob('%s/%s/*.glon' % (H, d))) for d in ('programs', 'refused')}
+    own['refused'] = [f for f in own['refused'] if not f.endswith('-library.glon')]
     jobs = [(glon, work, os.path.relpath(f, H) if f.startswith(H) else f, None) for f in own['programs'] + own['refused'] + [os.path.abspath(x) for x in a[4:]]]
-    for i in range(seed, seed + n): r = random.Random(i); g = (Leaver if i % 4 == 2 else Gen)(r); t = g.short_names(*g.program())[0]; jobs.append((glon, work, str(i), damaged(r, t) if i % 2 else t))
+    for i in range(seed, seed + n):
+        r = random.Random(i); g = (Leaver if i % 4 == 2 else Gen)(r); t = g.short_names(*g.program()); spoil = lambda t: damaged(r, t) if i % 2 else t
+        if i % 5: jobs.append((glon, work, str(i), spoil(t[0])))
+        else: lib, t, _ = with_library(r, *t); jobs.append((glon, work, str(i), (lib, spoil(t)) if i % 4 == 1 else (spoil(lib), t)))
     count, bad, made, done = {}, [], [0, 0], 0
     with ThreadPoolExecutor(os.cpu_count()) as pool:
         for name, how, more, files in pool.map(one, jobs):

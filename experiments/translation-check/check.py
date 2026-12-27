@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """check.py intact FILE...                                 is each file as it was made?  Needs nothing but the file.
 check.py current FILE.h EVALUATOR [NAME=IMAGE ...]      is it what these code images give now?
-check.py current FILE.glon SOURCE.glon                  is it what this source gives now?
+check.py current FILE.glon SOURCE.glon [--with LIBRARY.glon]...    is it what this source gives now?
 check.py current --recipe RECIPE OUT [--suffix .exe]    is OUT, made by aot.py or a translator in Glon, what the sources give now?
 
 FILE is a translation (blocks.h) or a file made by glon-to-masm.  Two questions, never mixed:
@@ -80,8 +80,8 @@ def main():
         old = load(a[1])
         with tempfile.TemporaryDirectory() as work:
             if old.overlay:
-                if len(a) != 3: sys.exit(__doc__)
-                python(H + '/../glon-to-masm/reference.py', a[2], work + '/now', '--partial')
+                if len(a) % 2 != 1 or set(a[3::2]) - {'--with'}: sys.exit(__doc__)
+                python(H + '/../glon-to-masm/reference.py', a[2], work + '/now', '--partial', *a[3:])
             else: python(A + '/translate.py', work + '/now', '--evaluator', *a[2:])
             answers = compare(old, File(open(work + '/now', 'rb').read(), 'now'))
     else: print(__doc__, file=sys.stderr); return 2

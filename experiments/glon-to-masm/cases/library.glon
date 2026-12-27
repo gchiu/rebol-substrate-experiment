@@ -1,0 +1,19 @@
+;; with words-library.glon
+[
+own: func [ x ] [ + x 100 ]
+sum: func [ s ] [ n: 0 loop/range 'i 0 w/len s [ n: + n w/at s i ] n ]
+text: func [ ] [ + sum "abc" w/len "defg" ]
+in-do: func [ x ] [ inside-do x ]
+later: func [ x ] [ twice x ]
+mine: func [ x ] [ own x ]
+draw: func [ x ] [ pen x pen-up pen-up pen? ]
+drawn: func [ ] [ pen-up pen? ]
+last-cell: func [ x ] [ far x ]
+keeps: func [ ] [ pen "abc" 1 ]
+kept-twice: func [ ] [ x: 0 loop/repeat 2 [ y: x pen "abc" x: pen? ] = x y ]
+helped: func [ x ] [ w/help x ]
+tripled: func [ x ] [ gone x ]
+unseen: func [ x ] [ not-seen x ]
+local-name: func [ ] [ far: 3 far ]
+none
+]

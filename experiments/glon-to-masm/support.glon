@@ -79,6 +79,16 @@ g2m/sin-arg: masm 0 [
   sa-end:
     ARITY 1 EXIT
 ]
+;; g2m/throw ( a b c 1 | a none none 0 ): raise create-sin a b c, or raise a, in the evaluator, which is where compiled code was entered
+g2m/throw: masm 0 [
+    LIT SCRATCH_D ! LIT SCRATCH_C ! LIT SCRATCH_B ! LIT SCRATCH_A ! LIT 0 @ LIT REG_SP !
+    LIT SCRATCH_A @ LIT SCRATCH_B @ LIT SCRATCH_C @
+    LIT SCRATCH_D @ ZBRANCH th-value LIT 0 BRANCH th-do
+  th-value:
+    LIT 0
+  th-do:
+    CALL run-block BRANCH th-do
+]
 ;; g2m/deep: there is no room for another call.  The evaluator's own check stops the machine, or raises in a task
 g2m/deep: masm 0 [ LIT 0 @ LIT REG_SP ! again: LIT 0 CALL run-block BRANCH again ]
 ;; ---- arithmetic ----

@@ -1,0 +1,22 @@
+;; raise: of a SIN! made at once, of one that was handed in, of what is no SIN!, from deep down, and with work waiting
+[
+g: 0
+fs: reduce [ :- 5 func [ ] [ 7 ] ]
+low: func [ a ] [ either < a 3 [ raise create-sin 'demo 'low a ] [ a ] ]
+again: func [ e ] [ + 1 raise e ]
+down: func [ a ] [ + a low - a 1 ]
+types: func [ a b ] [ raise create-sin a 'k b ]
+deepest: func [ n ] [ either n [ + n deepest - n 1 ] [ raise create-sin 'deep 'est n ] ]
+three: func [ n ] [ set 'g + g 1 raise create-sin [ 1 ] + n 1 raise n ]
+from-block: func [ i ] [ raise create-sin 'from 'block block-at fs i ]
+whole: func [ i ] [ raise block-at fs i ]
+after: func [ i ] [ x: i loop/while [ x ] [ x: - x 1 either = x 2 [ raise create-sin 'in 'loop x ] [ none ] ] x ]
+argument: func [ i ] [ low raise i ]
+nothing: func [ ] [ raise print 3 ]
+unset: func [ i ] [ either i [ y: 1 ] [ none ] raise create-sin 'a 'b y ]
+held: func [ i ] [ x: block-at fs i raise create-sin 'a x + i 1 ]
+tail: func [ i ] [ either i [ return low i ] [ raise create-sin 'no 'i i ] 5 ]
+places: func [ i ] [ n: 0 either = i 0 [ raise 100 ] [ n: + n 0 ] either = i 1 [ raise 101 ] [ n: + n 1 ] either = i 2 [ raise 102 ] [ n: + n 2 ] either = i 3 [ raise 103 ] [ n: + n 3 ] either = i 4 [ raise 104 ] [ n: + n 4 ] either = i 5 [ raise 105 ] [ n: + n 5 ] either = i 6 [ raise 106 ] [ n: + n 6 ] either = i 7 [ raise 107 ] [ n: + n 7 ] either = i 8 [ raise 108 ] [ n: + n 8 ] either = i 9 [ raise 109 ] [ n: + n 9 ] either = i 10 [ raise 110 ] [ n: + n 10 ] either = i 11 [ raise 111 ] [ n: + n 11 ] either = i 12 [ raise 112 ] [ n: + n 12 ] either = i 13 [ raise 113 ] [ n: + n 13 ] n ]
+again?: func [ i ] [ + i raise i ]
+none
+]

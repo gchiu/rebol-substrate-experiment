@@ -9,14 +9,14 @@ back end and the libraries are as they were, and there is no new primitive and n
     GLON=OUT/glon ./glon-to-masm programs/gcd.glon gcd.masm.glon      # exits 1, and says why, if a function cannot be compiled
     OUT/run/glon programs/gcd.glon support.glon link.glon gcd.masm.glon YOURS.glon
 
-`--partial` compiles what can be, and leaves the rest to the evaluator.
+`--partial` compiles what can be, and leaves the rest to the evaluator. `--with LIBRARY.glon` names a file whose masm words the source uses, see "Libraries".
 
 ## What is compiled
 
 A source is one block `[ ... ]`. In its functions: integers, `none` and words such as `'red`; parameters, locals, and globals of the same source that
 hold values; `+ - * / < > <= >= =`; `print`; `either`; `return`; `loop/while`, `loop/repeat`, `loop/range`; `set 'global`; calls of functions of the
 same source; **`block-at` and `block-len`; and the source's own small `masm` words**, which is how Glon programs change a block (there is no word for
-it in the language); strings and blocks that are written out, see "Constants". Everything else is refused by name: blocks that name something of the function around them, `do`, `reduce`, `judge`, functions as values,
+it in the language); strings and blocks that are written out, see "Constants"; `raise`, of any value or of `create-sin a b c`. Everything else is refused by name: blocks that name something of the function around them, `do`, `reduce`, `judge`, functions as values,
 words from elsewhere. So is a function that calls a refused one. `refused/` has each case and its message.
 
 If a compiled function is given something that it was not compiled for, such as a function, the evaluator does that call. Such a call needs
@@ -69,6 +69,22 @@ If a compiled function was redefined and garbage was then collected, the next ca
 - `lean/Constant.lean` proves for a small language that one string for all gives what new ones give, if functions can only read it. That the compiler's analysis lets nothing else through is
   tested: `cases/written.glon` has each way to keep or change one, and `check-mistakes.py` breaks the analysis in seven ways.
 
+## Libraries
+
+`--with` may be given more than once. Of a library the compiler knows only the masm words: those at its top, and those in `vocabulary v [ ... ]` as `v/NAME`. They are called like the source's own,
+under the same rules. The file that the compiler makes has the hash of each library in its head. Loading checks that a word is a masm word with as many arguments, not that it is the same one:
+the library that is loaded must be the one that was named.
+
+A masm word may also keep something in the cells of the visual buffer, 29458 to 32017, by their numbers. The `G1_` names for the same buffer were allowed before.
+
+## `raise`
+
+Compiled code makes no SIN!. It hands the values to the evaluator where compiled code was entered, and the evaluator raises. The caller's `judge` gets what it would have got. `create-sin` anywhere
+else is refused, and so are `judge` and `sin?`.
+
+A mistake found on the way: the compiler in Glon took such a jump for a needless one when a label happened to have the same number, and left it out. The comparison with the Python reference showed
+it; `cases/raising.glon` has it now.
+
 ## Tasks
 
 Tasks (`../../modules/task.glon`) are cooperative: one runs until it says `yield`, `task-wait` or ends. Compiled code can say none of these, since such words use the
@@ -107,7 +123,7 @@ what is on the stack, leave. `link.glon` refuses to load into a runtime that is 
 | `modules/test.py`, three back ends | 2,300 random programs loaded, one over the other | no difference |
 | `compare.py` | `compile.glon` and `reference.py`, the same compiler in Python: the same file, or the same refusals; 400 random programs and `programs/`, `refused/` | no difference |
 | `check-compare.py` | 22 faults planted in the compilers' results: missing, empty, cut, a function too few, by one of them and by both | all noticed by `compare.py` |
-| `check-mistakes.py` | 86 mistakes put into the compiler, the support code or the module loader | all noticed: `results/mistakes.txt` |
+| `check-mistakes.py` | 92 mistakes put into the compiler, the support code or the module loader | all noticed: `results/mistakes.txt` |
 | `lean/prove.sh` | below | 69 theorems, 175 pieces of code; `modules.glon` and the search for references against their models |
 | `modules/replace.py`, three back ends | the same module replaced again and again, also while a program runs; in steps, given up or failing at each step; with tasks waiting in it | no difference |
 | the same, `SESSIONS` | 60 random sessions of 300 things: loading, failing, giving up, old functions, waiting tasks, too little stack, memory or slots | no difference |

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""reference.py FILE.glon OUT.glon [--partial] -- the Glon-to-masm compiler in Python.  compile.glon is the same compiler in Glon;
+"""reference.py FILE.glon OUT.glon [--partial] [--with LIBRARY.glon]... -- the Glon-to-masm compiler in Python.  compile.glon is the same compiler in Glon;
 both must write the same file (compare.py).  README.md says what is compiled and what stays with the evaluator.
 
 A function is compiled to masm.  A value takes one cell of the data stack; parameters, locals and the counters of loops are on the
@@ -72,10 +72,14 @@ def is_lit(b, i): return i < len(b) and kind(b[i]) == 'lit'
 
 class Source:
     """The top level: the functions, and the other names it defines"""
-    def __init__(self, text):
+    def __init__(self, text, libraries=()):
+        known = {}
+        for t in libraries: library(read(t), '', known)
         b = read(text)
         if len(b) != 1 or not isinstance(b[0], Block): raise No('a source must be one block: [ ... ]')   # outside one, the reader binds no parameters
         b = b[0]; self.functions, self.data, self.odd, self.masm, self.code = {}, [], [], {}, {}; self.top(b)
+        for n, (how, code) in known.items():                             # what the source defines itself is its own
+            if n not in self.functions and n not in self.data: self.data.append(n); self.masm[n], self.code[n] = how, code
 
     def top(self, b):
         i = 0
@@ -93,6 +97,22 @@ class Source:
                 if b[i + 1:i + 2] in (['masm'], ['raw']):                # one word, new and old
                     self.masm[n] = masm_word(b, i + 2); self.code[n] = next((x for x in b[i + 2:i + 4] if isinstance(x, Block)), None)
             i += 1
+
+
+def library(b, before, known):
+    """The masm words that a library defines: at its top, in a block that is alone or done there, and in `vocabulary v [ ... ]`, where NAME: is v/NAME.  Of two with
+    one name the later counts.  Nothing else of a library is known"""
+    i = 0
+    while i < len(b):
+        x = b[i]
+        if isinstance(x, Block): library(x, before, known) if len(b) == 1 or i and b[i - 1] == 'do' else None
+        elif x == 'vocabulary' and i + 2 < len(b) and not isinstance(b[i + 1], Block) and kind(b[i + 1]) == 'word' and isinstance(b[i + 2], Block): library(b[i + 2], b[i + 1] + '/', known); i += 2
+        elif kind(x) == 'set' and b[i + 1:i + 2] in (['masm'], ['raw']): known[before + x[:-1]] = masm_word(b, i + 2), next((x for x in b[i + 2:i + 4] if isinstance(x, Block)), None)
+        elif kind(x) == 'set': known.pop(before + x[:-1], None)
+        i += 1
+
+
+VISUAL = range(29458, 32018)                                             # the numbers of G1_VIS_DATA's cells: masm words may keep things there, as in the other G1_ buffers
 
 
 def masm_word(b, i):
@@ -125,7 +145,7 @@ def masm_word(b, i):
                 if at.setdefault(a, depth) != depth: return 'has a stack that is not clear'
                 if w == 'BRANCH': depth = None
             else:
-                scratch = kind(a) == 'word' and (a in SCRATCH or a[:3] == 'G1_')
+                scratch = kind(a) == 'word' and (a in SCRATCH or a[:3] == 'G1_') or w == 'LIT' and kind(a) == 'number' and int(a) in VISUAL
                 if kind(a) != 'number' and not (w == 'LIT' and (scratch or kind(a) == 'word' and a[:2] == 'T_')): return 'uses ' + a
                 depth += 1; now = 'results %d' % int(a) if w == 'ARITY' and kind(a) == 'number' else '' if scratch else 'number'
         elif w == 'NONE': depth += 1
@@ -464,9 +484,18 @@ class Fn:
         if t: self.u.guard(v); self.before.append('g2m/w.' + v); return getattr(self, 'do_' + {'+': 'add', '-': 'add', '*': 'multiply', '/': 'divide', '=': 'equal', 'print': 'print', 'either': 'either',
                                                              'loop/while': 'while', 'loop/repeat': 'repeat', 'loop/range': 'range',
                                                              'block-at': 'block_at', 'block-len': 'block_len'}.get(v, 'compare'))(v, b, i)
+        if x == 'raise': return self.throw(b, i)
         if x in OTHERS or x in KEYWORD: raise No('%s is not supported' % x)
         if '/' in x and x.split('/')[0] in ('local', 'global'): raise No('%s: names with local/ and global/ are not supported' % x)
         raise No('%s is not defined in this source' % x)
+
+    def throw(self, b, i):
+        """raise, of a SIN! made at once or of any value.  Compiled code makes nothing: the evaluator gets the values, and does it.  Nothing comes back"""
+        d = self.d; self.before.append('g2m/w.raise'); made = i < len(b) and b[i] == 'create-sin' and not self.what('create-sin')[0]
+        if made: self.before.append('g2m/w.create-sin'); i += 1
+        for _ in range(3 if made else 1): i = self.value(b, i); self.old()
+        if not made: self.say('NONE NONE'); self.push(); self.push()
+        self.push(); self.say('LIT %d BRANCH {throw}' % made); self.d = d; self.got(0); return i
 
     def keep(self, v):
         """The parameter v may be kept, changed or answered"""
@@ -554,7 +583,7 @@ class Fn:
         """A masm word of the source"""
         how = self.u.src.masm[w]
         if isinstance(how, str): raise No('%s %s' % (w, how))
-        self.before.append(w + '.was')
+        self.before.append('g2m/was.' + w)
         for j in range(how[0]):
             self.to = w, j; i = self.value(b, i); self.old()
             if not j: self.block_in(self.known)                          # the first is usually a block
@@ -620,7 +649,7 @@ class Fn:
         if kind(x) not in ('set', 'word') or x == 'none': return i
         if kind(x) == 'set' or x == 'return': return self.skip(b, i)
         if x == 'set' and is_lit(b, i): return self.skip(b, i + 1)
-        t, v = self.what(x); n = 0
+        t, v = self.what(x); n = {'raise': 1, 'create-sin': 3}.get(x, 0) if not t else 0
         if t == 'function': n = len(self.u.src.functions[v][0])
         if t in ('native', 'loop'): n = {'print': 1, 'either': 3, 'loop/range': 4, 'block-len': 1}.get(v, 2)
         if t == 'global' and v in self.u.src.masm and not isinstance(self.u.src.masm[v], str): n = self.u.src.masm[v][0]
@@ -661,8 +690,8 @@ class Fn:
 
 
 class Unit:
-    def __init__(self, text, partial):
-        self.text, self.src = text, Source(text); self.why = {}
+    def __init__(self, text, partial, libraries=()):
+        self.text, self.libraries, self.src = text, libraries, Source(text, libraries); self.why = {}
         self.leaves = set(); self.blocks_by_id = {}; self.data = self.src.data; every = dict(self.src.functions)
         while True:
             try_ = [n for n in every if n not in self.why]; self.kind, self.result, self.unset, self.calls, self.places = {}, {}, set(), {}, {}; self.blocks = set(); self.keeps = set(); self.leaves = set(); before = len(self.why)
@@ -782,6 +811,7 @@ class Writer:
         say = self.lines.append
         say(';; made by glon-to-masm; do not edit.  Load it after its source.')
         say(';; source %s' % hashlib.sha256(u.text.encode('latin-1')).hexdigest())
+        for t in u.libraries: say(';; with %s' % hashlib.sha256(t.encode('latin-1')).hexdigest())
         for p, piece in enumerate(pieces): say('do ['); say('%s: masm 0 [' % self.piece(p)); self.masm(p, piece); say(']'); say(']')
         for n in names: say('do ['); self.function(n); say(']')
         self.link(names)
@@ -860,7 +890,7 @@ class Writer:
     def leaving(self, leaves, cells):
         """What link.glon needs to leave compiled code: the cells of each function, and each place"""
         u, t = self.u, self.base; base = 0; lines = ['%s.keeps: g2m/table %d' % (t, 2 * len(leaves) + 1), 'g2m/keeps-at %s.table %s.keeps' % (t, t)] + ['g2m/keep-cells %s.keeps %s.entry %d' % (t, n, u.fns[n].size) for n in leaves]
-        self.does(lines + ['%s.was: :%s' % (w, w) for w in sorted(u.guards) if w in u.src.masm])
+        self.does(lines + ['g2m/was.%s: :%s' % (w, w) for w in sorted(u.guards) if w in u.src.masm])
         for n in leaves:
             f = u.fns[n]
             for i, (level, before, b, j, depth, call, under, sure) in enumerate(f.sites):
@@ -877,9 +907,10 @@ class Writer:
 
 
 def main():
-    a = [x for x in sys.argv[1:] if x != '--partial']; partial = '--partial' in sys.argv
+    a = sys.argv[1:]; libraries = []; partial = '--partial' in a; a = [x for x in a if x != '--partial']; text = lambda f: open(f, 'rb').read().decode('latin-1')
+    while '--with' in a[:-1]: i = a.index('--with'); libraries.append(text(a[i + 1])); del a[i:i + 2]
     if len(a) != 2: sys.exit(__doc__)
-    try: u = Unit(open(a[0], 'rb').read().decode('latin-1'), partial)
+    try: u = Unit(text(a[0]), partial, libraries)
     except No as e: sys.exit('%s: %s' % (a[0], e))
     for n in u.every:
         if n in u.why: print('%s: not compiled: %s' % (n, u.why[n]))

@@ -31,7 +31,7 @@ CHECK = '[ asked: func [ ] [ reduce [ early 0 inner 3 2 ] ]  same: func [ p q ] 
 def sequence(a):
     glon, work, seed = a; k = test.Maker(glon, '%s/%d' % (work, seed)); texts = seed % 3 == 0; words = k.file('[ %s none ]' % '\n'.join(test.MASM.findall(test.WORDS if texts else test.BLOCKS)))
     made = []; at = seed; start = k.file(START)
-    ROWS, most = (86, 560) if texts else (108, 1836)                # beside the programs' masm words there is room for so many rows of 17 cells; with those for strings two modules must fit
+    ROWS = 83 if texts else 106; most = 17 * ROWS // 3          # rows of 17 cells that there is room for beside the programs' masm words; one version stays while the next is loaded, and wherever it lies there must be room for a third
     while len(made) < EACH:
         if at > seed + test.TRIES * 1000003: return seed, False, 0, 0, '%s: %d programs in a row cannot be used: each stops, never ends or is refused' % (k.d, test.TRIES)
         at += 1000003; r = random.Random(at); g = Gen(r); src, calls = g.program(); calls = [c for c in calls if '+: func' not in c and not re.match(r'\[ (x|y): ', c)]

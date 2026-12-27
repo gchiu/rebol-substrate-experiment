@@ -16,8 +16,8 @@ op/names: reduce [ "LIT" "INT" "ZBRANCH" "BRANCH" "" "" "DUP" "DROP" "@" "!" "AD
     "REG_SP" "SCRATCH_A" ]
 ;; JSR is LIT and where to go on, BRANCH; GO is LIT REG_IP !
 op/sizes: [ 2 2 2 5 7 3 1 1 1 1 2 2 2 2 2 2 2 2 2 2 2 2 2 ]
-op/fills: [ {deep} {raise} {over} {integers} {integer} {add} {subtract} {multiply} {divide} {equal} {hold} {block-at} {block-len} {run} {floor} ]
-op/fill-names: reduce [ "deep" "raise" "over" "integers" "integer" "add" "subtract" "multiply" "divide" "equal" "hold" "block-at" "block-len" "run" "floor" ]
+op/fills: [ {deep} {raise} {over} {integers} {integer} {add} {subtract} {multiply} {divide} {equal} {hold} {block-at} {block-len} {run} {floor} {throw} ]
+op/fill-names: reduce [ "deep" "raise" "over" "integers" "integer" "add" "subtract" "multiply" "divide" "equal" "hold" "block-at" "block-len" "run" "floor" "throw" ]
 op/teach: func [words type from] [
     i: 0
     loop/while [ < i block-len words ] [ b/set o/words o/symbol block-at words i + type * 16 + from i  i: + i 1 ]
@@ -80,6 +80,8 @@ m/at: func [n] [
         either = m/serial / s/raw-at m/depth n 100 [ m/stack: - s/raw-at m/depth n * 100 m/serial ] [ m/no "has a stack that is not clear" ]
     ] [ m/label n ]
 ]
+;; answers 0 for the number of a cell of G1_VIS_DATA, where masm words may keep things, as in the other G1_ buffers; 1 for any other
+m/visual?: func [i] [ n: s/raw-at f/value i  either s/raw-at f/big i [ 1 ] [ either < n 29458 [ 1 ] [ >= n 32018 ] ] ]
 m/operand: func [op i e] [
     either < i e [ none ] [ m/no "ends too early" ]
     kind: s/raw-at f/kind i
@@ -97,7 +99,7 @@ m/operand: func [op i e] [
     ] [
         m/stack: + m/stack 1
         cell: either = kind 5 [ either = 11 s/raw-at m/op n [ 1 ] [ n/begins? n "G1_" ] ] [ 0 ]
-        either = kind 0 [ either = op 3 [ either = n 0 [ 2 ] [ either = n 1 [ 3 ] [ 0 ] ] ] [ 1 ] ] [
+        either = kind 0 [ either = op 3 [ either = n 0 [ 2 ] [ either = n 1 [ 3 ] [ 0 ] ] ] [ either = op 1 [ m/visual? i ] [ 1 ] ] ] [
             either either = op 1 [ either cell [ 1 ] [ either = kind 5 [ n/begins? n "T_" ] [ 0 ] ] ] [ 0 ] [ - 1 cell ] [ m/uses i ]
         ]
     ]

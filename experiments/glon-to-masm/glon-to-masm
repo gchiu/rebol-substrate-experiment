@@ -1,16 +1,23 @@
 #!/bin/sh
-# glon-to-masm FILE.glon OUT.glon [--partial]
+# glon-to-masm FILE.glon OUT.glon [--partial] [--with LIBRARY.glon]...
 # The compiler in Glon.  $GLON is the program that runs it: OUT/glon of build.sh, or a faster one of the same profile.
 # Exits 1, and writes no OUT, if a function cannot be compiled; --partial leaves such functions, and those that call them, to the evaluator.
+# --with: a file whose masm words FILE uses; it must have been loaded, the same one, where OUT is.
 set -eu
-usage() { sed -n '2,4s/^# //p' "$0" >&2; exit 2; }
+usage() { sed -n '2,5s/^# //p' "$0" >&2; exit 2; }
 [ -n "${GLON:-}" ] || usage
-partial=0; case ${3-} in --partial) partial=1 ;; '') ;; *) usage ;; esac
-[ $# -ge 2 ] && [ $# -le 3 ] || usage
-H=$(cd "$(dirname "$0")" && pwd); W=$(mktemp -d); trap 'rm -rf "$W"' EXIT          # Glon may read and write only in here
-cp "$1" "$W/in.glon"; echo "c/compile \"in.glon\" \"out.glon\" \"report.txt\" $partial" > "$W/job.glon"
+[ $# -ge 2 ] || usage
+W=$(mktemp -d); trap 'rm -rf "$W"' EXIT          # Glon may read and write only in here
+in=$1; out=$2; shift 2; partial=0; n=0; with=
+while [ $# -gt 0 ]; do case $1 in
+    --partial) partial=1; shift ;;
+    --with) [ $# -ge 2 ] || usage; n=$((n + 1)); cp "$2" "$W/with-$n.glon"; with="$with \"with-$n.glon\""; shift 2 ;;
+    *) usage ;;
+esac; done
+H=$(cd "$(dirname "$0")" && pwd)
+cp "$in" "$W/in.glon"; echo "c/with: reduce [$with ] c/compile \"in.glon\" \"out.glon\" \"report.txt\" $partial" > "$W/job.glon"
 "$GLON" --io-root "$W" --allow-file-read --allow-file-write "$H/../s1-aot-glon/cells.glon" \
     "$H/read.glon" "$H/function.glon" "$H/constant.glon" "$H/leave.glon" "$H/expression.glon" "$H/settle.glon" "$H/write.glon" "$H/rest.glon" "$H/compile.glon" "$W/job.glon" > "$W/said" || { cat "$W/said" >&2; exit 3; }
 cat "$W/report.txt"
 [ -f "$W/out.glon" ] || exit 1
-cp "$W/out.glon" "$2"
+cp "$W/out.glon" "$out"

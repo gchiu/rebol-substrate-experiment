@@ -24,7 +24,7 @@ w/item: func [node site] [
     either = kind 1 [ w/forms value + value 1 ] [
     either = kind 2 [ w/token "g2m/w." put/name value ] [
     either = kind 3 [ w/gap put/function value put/text ".copy" ] [
-    either = kind 4 [ w/gap put/name value put/text ".was" ] [
+    either = kind 4 [ w/gap put/text "g2m/was." put/name value ] [
     either = kind 5 [ w/cell "g2m/kept g2m-s " "" + - s/raw-at place/depth site + value 1 w/under s/raw-at place/under site value ] [
     either = kind 6 [ w/token "return" ] [
     either = kind 7 [ w/gap put/form value ] [ w/gap put/form - value 1 put/byte 32 put/form value ]
@@ -210,7 +210,7 @@ w/leaving: func [] [
         ] [ none ]
     ]
     w/masm-words
-    w/times w/many func [j] [ w/begin put/name s/raw-at w/sorted j put/text ".was: :" put/name s/raw-at w/sorted j nl ]
+    w/times w/many func [j] [ w/begin put/text "g2m/was." put/name s/raw-at w/sorted j put/text ": :" put/name s/raw-at w/sorted j nl ]
     w/many: 0
     w/end
     i: 0

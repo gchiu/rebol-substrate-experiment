@@ -50,7 +50,7 @@ t/label: func [label] [
     ;; a jump to where it goes anyway is left out
     n: 1
     loop/while [ t/is n -1 ] [ n: + n 1 ]
-    either either t/is n 3 [ = label s/raw-at t/value - t/count n ] [ 0 ] [ t/remove n ] [ none ]
+    either either either t/is n 3 [ = 3 s/raw-at t/type - t/count n ] [ 0 ] [ = label s/raw-at t/value - t/count n ] [ 0 ] [ t/remove n ] [ none ]
     t/put -1 0 label
 ]
 t/none?: func [i] [ either s/raw-at t/op i [ 0 ] [ either = 1 s/raw-at t/type i [ = -1 s/raw-at t/value i ] [ 0 ] ] ]     ;; LIT -1
@@ -105,9 +105,10 @@ y/scan: func [from i] [
                 type: s/raw-at o/value - i 1
                 either = type 3 [ x: s/raw-at y/live value ] [ either = type 2 [ x: bit/or x s/raw-at y/live value ] [ none ] ]
             ] [
+            either = type 5 [ either = 3 s/raw-at o/value - i 1 [ x: 0 ] [ none ] ] [      ;; a jump out: nothing is wanted there
             either = type 13 [ either s/raw-at u/around s/raw-at k/to value [ y/more k/wanted value x  x: 0 ] [ none ] ] [
             either either = type 12 [ = 0 s/raw-at k/late value ] [ = type 14 ] [ x: y/kept value x ] [ none ]
-            ] ] ] ]
+            ] ] ] ] ]
         ]
     ]
 ]

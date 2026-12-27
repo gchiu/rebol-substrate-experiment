@@ -52,7 +52,7 @@ MISTAKES = [                                                    # what, in which
     ('what a masm word answers is trusted to be an integer', R, "self.got(5 if how[1] else 3)", "self.got(0 if how[1] else 3)"),
     ('a masm word without a result answers none', R, "if not how[1]: self.say('LIT -1')", "if not how[1]: self.say('NONE')"),
     ('a masm word with a new meaning is not noticed', R, "self.u.guard(w); self.push(); self.push(); self.say('LIT {masm:", "self.push(); self.push(); self.say('LIT {masm:"),
-    ('the arguments of a masm word change places', R, "how[0]):\n            i = self.value(b, i); self.old()\n", "how[0]):\n            i = self.value(b, i); self.old()\n            if j == 2: self.say('LIT SCRATCH_A ! LIT SCRATCH_B ! LIT SCRATCH_A @ LIT SCRATCH_B @')\n"),
+    ('the arguments of a masm word change places', R, "how[0]):\n            self.to = w, j; i = self.value(b, i); self.old()\n", "how[0]):\n            self.to = w, j; i = self.value(b, i); self.old()\n            if j == 2: self.say('LIT SCRATCH_A ! LIT SCRATCH_B ! LIT SCRATCH_A @ LIT SCRATCH_B @')\n"),
     ('the support code overwrites a global of the program', 'link.glon', """    g2m-p: + g2m-a 8
     g2m-i: 0""", """    p: 0
     g2m-p: + g2m-a 8
@@ -97,12 +97,21 @@ MISTAKES = [                                                    # what, in which
     ('it is not looked at how full the stacks are', U, "g2m/stacks-ok: func [] [\n", "g2m/stacks-ok: func [] [\n    return 0\n", 'modules/replace.py'),
     ('it is not looked at how full the memory is', U, "[ g2m/fail 'memory-too-full cells ]", "[ none ]", 'modules/replace.py'),
     ('it is not looked at how many names there are', U, "[ g2m/fail 'too-many-names n ]", "[ none ]", 'modules/replace.py'),
+    ('a word of a library counts, also if the source has its own', R, "            if n not in self.functions and n not in self.data: self.data.append(n);", "            if 1: self.functions.pop(n, None); self.data.append(n);"),
+    ('a string may go into a cell of the visual buffer', R, "if a == ARG or x == ARG and a not in SCRATCH: return False", "if a == ARG or x == ARG and a not in SCRATCH and a not in VISUAL: return False"),
+    ('raise loses one argument', 'support.glon', "LIT SCRATCH_A @ LIT SCRATCH_B @ LIT SCRATCH_C @\n    LIT SCRATCH_D @ ZBRANCH th", "LIT SCRATCH_A @ LIT SCRATCH_A @ LIT SCRATCH_C @\n    LIT SCRATCH_D @ ZBRANCH th"),
+    ('raise leaves what was on the stack', 'support.glon', "LIT SCRATCH_A ! LIT 0 @ LIT REG_SP !\n    LIT SCRATCH_A @ LIT SCRATCH_B", "LIT SCRATCH_A ! LIT 0 @ DROP LIT 0 DROP\n    LIT SCRATCH_A @ LIT SCRATCH_B"),
+    ('raise of any value makes a SIN!', R, "LIT %d BRANCH {throw}' % made", "LIT %d BRANCH {throw}' % 1"),
+    ('raise as a needless jump', R, "if back(n) == ('BRANCH', w): del out[-n]", "if back(n) == ('BRANCH', w) or back(n) == ('BRANCH', '{throw}') and w == 'L16': del out[-n]"),
 ]
 
 
 def main():
     if len(sys.argv) < 3: sys.exit(__doc__)
     glon, work, n = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2]), sys.argv[3] if len(sys.argv) > 3 else '300'; which = [int(x) for x in sys.argv[4:]] or range(len(MISTAKES)); missed = 0
+
+    for what, name, old, _, *_ in MISTAKES:                      # a mistake that cannot be made any more shows nothing: said before the long work
+        if open(H + '/' + name).read().count(old) != 1: sys.exit('%s: not once in %s: %s' % (what, name, old))
 
     def one(k):
         what, name, old, new = MISTAKES[k][:4]; test = (MISTAKES[k][4:] or ('fuzz.py',))[0]; d = '%s/%d' % (work, k); shutil.rmtree(d, True); shutil.copytree(H, d, ignore=shutil.ignore_patterns('lean', 'results', '__pycache__')); text = open('%s/%s' % (d, name)).read()
