@@ -23,7 +23,7 @@ else:
         elif how == 'cut': put(b[:len(b) // 2])
         elif how == 'last line': put(b[:-2])
         elif how == 'cut, named again': put(named(b[:b.rindex(b'do [')]))
-        elif how == 'one function less': put(named(re.sub(rb'(?m)^\\S+\\.entry: g2m/entry .*\\n', b'', b, count=1)))
+        elif how == 'one function less': put(named(re.sub(rb'(?m)^(?:\\S+\\.entry: g2m/entry|g2m/sealed-entry) .*\\n', b'', b, count=1)))
         elif how == 'exit 1': code = 1
         if how != 'exit 1' and os.path.exists(out) and open(out, 'rb').read() == b: open(%r, 'w').write('x')      # nothing was spoiled
     sys.stdout.write(said); sys.stderr.write(err); sys.exit(code)
