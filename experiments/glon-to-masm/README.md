@@ -100,6 +100,13 @@ The cells of the stack that had held the arguments of the compiled function then
 could stop, instead of raising the error. Now they are cleared first (`g2m/bare` in `support.glon`), also where a call finds no more room (`g2m/deep`).
 `fuzz.py` now collects memory at every such moment in a third of its programs and in all of `cases/`; without the repair that shows the fault.
 
+**A full table in the compiler (fault B).** Six tables of the compiler in Glon had no check of their size: the letters of all names, one reason for a refusal, all
+reasons, the report, the instructions of the code, and the text written. A source that filled one, for example with very long names, wrote over other memory: the compiler
+stopped the machine, or never ended. No case is known where it wrote a wrong file. Now it ends with an error, or refuses the function and says why; a reason quotes at most
+200 characters of the source. `full.py` fills each table, and compares what fits with `reference.py`.
+
+> **Not repaired here:** a source nested too deep stops the machine that runs the compiler: the 7th `either`, the 5th `loop/repeat` or the 27th `+` inside one another.
+
 ## How it is tested
 
 | | | result |
