@@ -1,0 +1,47 @@
+#!/bin/sh
+# pack TARGET OUT-DIR [--words F] [--before F]... NAME.glon NAME.masm.glon NAME.module.glon [...]
+# Modules as numbers, for unpack.glon: NAME.packed for each, and words.glon with the words that any of them needs and places for its
+# functions, which the reader reads once.  Give all versions that a running program will load; a later one that needs no new word can be
+# packed with --words OUT-DIR/words.glon.  --before: a source that the program has read before these.
+# All functions of the source are in it: those that were compiled as the compiled file has them, the others as the source has them.  Its
+# other globals are not: a program that runs on keeps its state.
+# TARGET is the program that will load them.  $GLON runs pack.glon, as for image.  SLOTS is how many versions can be loaded at a time: 3.
+set -eu
+usage() { sed -n '2,9s/^# //p' "$0" >&2; exit 2; }
+[ -n "${GLON:-}" ] && [ $# -ge 5 ] || usage
+H=$(cd "$(dirname "$0")" && pwd); W=$(mktemp -d); trap 'rm -rf "$W"' EXIT          # Glon may read and write only in here
+glon() {
+    "$GLON" --io-root "$W" --allow-file-read --allow-file-write "$H/../../s1-aot-glon/cells.glon" "$H/tokens.glon" "$H/pack.glon" "$W/job.glon" > "$W/said" 2>&1 ||
+        { cat "$W/said" >&2; exit 3; }
+}
+TARGET=$1; OUT=$2; shift 2; given=0; before=0
+while :; do case $1 in
+    --words) cp "$2" "$W/words.old"; given=1 ;;
+    --before) before=$((before + 1)); cp "$2" "$W/before-$before.glon" ;;
+    *) break ;;
+esac; shift 2; [ $# -ge 3 ] || usage; done
+[ $(($# % 3)) = 0 ] || usage
+n=0; : > "$W/names"
+while [ $# -gt 0 ]; do
+    cp "$1" "$W/$n.glon"; cp "$2" "$W/$n.masm"; cp "$3" "$W/$n.module"; name=$(basename "$3"); echo "${name%%.*}" >> "$W/names"; n=$((n + 1)); shift 3
+done
+echo "p/ask $n" > "$W/job.glon"; glon; [ -s "$W/words.ask" ] || { cat "$W/said" >&2; exit 3; }
+# a cell in three parts, as in image.glon; -7 three times before each block
+cat > "$W/show" <<'SHOW'
+[ g2m-show: masm 1 [ LIT 16 DIV @ DUP LIT 1073741824 DIV LIT 1073741824 DIV PRINT DUP LIT 1073741824 DIV LIT 1073741824 MOD PRINT LIT 1073741824 MOD PRINT ARITY 0 EXIT ]
+g2m-tree: func [ g2m-b ] [ g2m-show g2m-b g2m-show + 1 g2m-b g2m-cells + 2 g2m-b g2m/number-at g2m-b ]
+g2m-cells: func [ g2m-b g2m-n ] [ loop/while [ > g2m-n 0 ] [ g2m-show g2m-b either = 6 g2m/tag-at g2m-b [ g2m-tree * 16 / g2m/number-at g2m-b 16 ] [ none ] g2m-b: + g2m-b 1 g2m-n: - g2m-n 1 ] ]
+none ]
+SHOW
+echo '[ print -7 print -7 print -7 g2m-tree g2m/at g2m-shown none ]' > "$W/tree"
+set -- "$H/../support.glon" "$H/../link.glon" "$W/show"
+i=1; while [ $i -le $before ]; do set -- "$@" "$W/before-$i.glon"; i=$((i + 1)); done
+i=0; while [ $i -lt $n ]; do set -- "$@" "$W/$i.glon" "$W/$i.ask" "$W/tree"; i=$((i + 1)); done
+"$TARGET" "$@" "$W/words.ask" "$W/tree" > "$W/out" 2> "$W/error" || { cat "$W/error" >&2; exit 3; }
+grep -E '^-?[0-9]+$' "$W/out" > "$W/printed" || { echo "pack: $TARGET printed nothing" >&2; exit 3; }
+echo "p/make $n $given ${SLOTS:-3}" > "$W/job.glon"; glon
+[ -s "$W/report.txt" ] || { cat "$W/said" >&2; exit 3; }
+mkdir -p "$OUT"; [ $given = 1 ] || { cp "$W/words.glon" "$OUT/words.glon"; head -1 "$W/report.txt"; }
+i=0; while read -r name; do
+    cp "$W/$i.packed" "$OUT/$name.packed"; sed -n "s/^$i: /$name: /p" "$W/report.txt"; i=$((i + 1))
+done < "$W/names"

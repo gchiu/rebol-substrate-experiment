@@ -1,28 +1,28 @@
 # Building and checking it again
 
-Everything runs from a clone of this repository, on Linux. Used here: GCC 13.3.0, Python 3.13 (standard library
-only), Lean 4.33.1, Zig 0.13.0.
+Everything runs from a clone of this repository, on Linux. Used here: GCC 13.3.0, Lean 4.33.1, Zig 0.13.0.
+Building needs a C compiler, `sh` and `make`; the tests and the timings also Python 3.13 (standard library only).
 
 ## A program
 
     cd experiments/s1-aot
-    ./aot.py build recipes/json.aot OUT          # translate, compile, run; fails unless "current"
-    ./aot.py check recipes/json.aot OUT          # later: is OUT still what the sources give?
+    ./aot.sh build recipes/json.aot OUT          # translate, compile, run; fails unless "current"
+    ./aot.sh check recipes/json.aot OUT          # later: is OUT still what the sources give?
 
-The first line of the output names the translation: a hash of the code images and of `translate.py`. With
+The first line of the output names the translation: the first 16 digits of the SHA-256 of `blocks.h` without its name. With
 this commit's sources, on 64-bit Linux:
 
 | Recipe | Translation | Blocks |
 |---|---|---|
-| `fib.aot` | `9f67fd5b48d20b88` | 930 |
-| `traffic.aot` | `3b086376605f290c` | 968 |
-| `glon.aot` | `462d109905328aae` | 1006 |
-| `json.aot` | `911dad14b21e360d` | 1091 |
-| `patrol.aot` | `5975a282b4cee3da` | 979 |
-| `kaka.aot` | `1caa3acdbf79c78d` | 1017 |
+| `fib.aot` | `51b36ad8c3173231` | 932 |
+| `traffic.aot` | `52ca7482f83a865d` | 970 |
+| `glon.aot` | `dbcc18fdf93c7b09` | 1008 |
+| `json.aot` | `efb501d2be0ffcc4` | 1093 |
+| `patrol.aot` | `c8eabf9877b8f764` | 981 |
+| `kaka.aot` | `845cfc57eff4cc0d` | 1019 |
 
 `check-stale.py` builds in two directories and wants the same translation and the same program, byte for
-byte. Another C compiler gives another program from the same `blocks.h`.
+byte. `compare-aot.py WORK` wants the same from `aot.py`, and `compare-aot.py WORK faults` plants mistakes. Another C compiler gives another program from the same `blocks.h`.
 
 ## The proof
 
@@ -41,7 +41,8 @@ each file. `results/proof.txt` has the output for the evaluator in every profile
     ./random_diff.py 911 12000 16 -O0            # seed, programs, programs at a time, compiler flags
     CC="cc -m32" ./random_diff.py 914 6000 16    # 32-bit cells; needs gcc-multilib
     ./check-mistakes.py
-    ./check-stale.py
+    ./check-stale.py                             # aot.sh; also check-stale.py aot.py
+    ./compare-aot.py WORK
     ./runtime_diff.py WORK 1000 700              # the proved rules against s1_aot.c; after prove-blocks.sh
     ./runtime_apps.py WORK OUT 16 10000          # the same inside real programs
     ./check-rules.py WORK                        # wrong rules must have no proof

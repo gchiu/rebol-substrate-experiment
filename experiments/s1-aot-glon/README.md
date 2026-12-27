@@ -2,7 +2,7 @@
 
 `../s1-aot/translate.py` turns S1 code into C for the ahead-of-time backend. This is the same translator written in
 Glon. It gives the same C, byte for byte, but for the 16 digits that name a translation (see below). It does not need
-`translate.py`. Nothing uses it by default; `translate.py`, `aot.py` and S1 are unchanged.
+`translate.py`. `../s1-aot/aot.sh` and `evaluators.sh` use it; `translate.py` and `aot.py` remain as the reference. S1 is unchanged.
 
 ## Running it
 

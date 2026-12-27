@@ -10,17 +10,19 @@ Three backends, side by side. A program is linked with one of them:
 |---|---|---|
 | Frozen S1 | `s1.c` | the authority; unchanged |
 | Fast interpreter | `../s1-fast/s1_fast.c` | `s1_run_fast` inside this one |
-| Ahead of time | `s1_aot.c` with a file made by `translate.py` | contains the other two |
+| Ahead of time | `s1_aot.c` with a file made by the translator | contains the other two |
 
 Nothing uses it by default. How to build and check everything again: `BUILD.md`.
 
 ## Building a program
 
-    ./aot.py build recipes/json.aot OUT     translate, compile, run, and require "current"
-    ./aot.py check recipes/json.aot OUT     is OUT still what the sources give?  exits 1 if not
+    ./aot.sh build recipes/json.aot OUT     translate, compile, run, and require "current"
+    ./aot.sh check recipes/json.aot OUT     is OUT still what the sources give?  exits 1 if not
 
 A recipe names the C sources, the memory profile, and how the program loads each of its
-applications. `aot.py` never keeps a translation: each build makes it again from the sources.
+applications. `aot.sh` never keeps a translation: each build makes it again from the sources. It needs a C compiler, `sh` and `make`, and no
+Python: the translator is the one in Glon (`../s1-aot-glon`), run by `$GLON`, or on frozen S1 if there is none yet (`translator.sh`).
+`aot.py` with `translate.py` is the reference: `compare-aot.py` wants the same translation and the same program from both.
 
 Other ways: `./evaluators.sh OUT` translates Glon's evaluator alone, for each profile, and
 `S1_AOT_BLOCKS=OUT CC=$PWD/cc-aot make ...` puts it into any makefile.
@@ -29,7 +31,7 @@ Other ways: `./evaluators.sh OUT` translates Glon's evaluator alone, for each pr
 
 1. `code_dump.c`, a build with the fast interpreter, writes down the code region when a program ends:
    Glon's evaluator, and behind it the masm of whatever was loaded.
-2. `translate.py` cuts that into blocks and writes C. Within a block IP is a constant, SP moves
+2. The translator, `translate-glon` or `translate.py`, cuts that into blocks and writes C. Within a block IP is a constant, SP moves
    once, and a value just pushed is not read back.
 3. `s1_aot.c` runs a block **only while the cells it was made from still hold the same**. Everything else
    runs in an interpreter in the same file: the fast one's text with more checks.
@@ -47,9 +49,9 @@ Division by 0 or -1, addresses outside M, the registers' own cells, unknown opco
 
 A translation that no longer fits is never wrong, only slow. It is noticed in two places.
 
-**When building.** `translate.py` puts a hash of everything the translation comes from (each code
-image, and its own text) into the file and the program. The same sources give the same file and
-the same program, byte for byte, in any directory. `aot.py check` makes the translation again and compares.
+**When building.** The translator puts the hash of the translation's own text into the file and the program. It says that the file is whole,
+not that it is current. The same sources give the same file and
+the same program, byte for byte, in any directory. `aot.sh check` makes the translation again and compares.
 
 **When running.** At its end the program compares M with its translation, and writes to standard error
 if they do not fit:
@@ -132,7 +134,7 @@ checks that mistakes are noticed.
 
 ## Files
 
-The backend: `s1_aot.c`, `s1_aot.h`. Making blocks: `aot.py`, `recipes/`, `translate.py`, `code_dump.c`,
-`evaluator.c`, `evaluators.sh`, `cc-aot`. The proofs: `lean/`, `prove-blocks.sh`, `FORMAL.md`; what is still trusted: `TRUST.md`. Tests:
+The backend: `s1_aot.c`, `s1_aot.h`. Making blocks: `aot.sh`, `translator.sh`, `recipes/`, `code_dump.c`,
+`evaluator.c`, `evaluators.sh`, `cc-aot`. The reference in Python: `aot.py`, `translate.py`, `compare-aot.py`. The proofs: `lean/`, `prove-blocks.sh`, `FORMAL.md`; what is still trusted: `TRUST.md`. Tests:
 `random_diff.py` and `diff_driver.c`, `check-mistakes.py`, `check-stale.py`; against the model `lean_diff.py`,
 `lean-setup.sh`, `runtime_diff.py`, `runtime_apps.py`, `said.py`, `check-rules.py`, `check-header.py`, `run_images.c`, `ExtRunner.lean`, `MODEL-PIN`, `MODEL-COVERAGE.md`. Timings: `build_apps.sh`, `bench_apps.py`, `results/`. Continuous checks: `ci.sh`, `lean-install.sh`.

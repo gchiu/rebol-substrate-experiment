@@ -1,0 +1,5 @@
+fib fib 15 = 610
+collatz longest 100 = 118
+gcd sum-gcd 100 = 420
+primes primes 100 = 25
+mandelbrot mandelbrot 12 8 30 = 1188

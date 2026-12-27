@@ -4,7 +4,7 @@ Can compiled functions be loaded into a Glon that is running, replaced by newer 
 they are. What limits it is not the code space but the runtime's table of functions, which the reader fills and nothing empties; `unpack.glon` does without the reader, and then nothing does.
 
     GLON=OUT/glon ../glon-to-masm area.glon area.masm.glon          # as always
-    ./image.py OUT/run/glon area.masm.glon area.module.glon
+    GLON=OUT/glon ./image OUT/run/glon area.masm.glon area.module.glon
     OUT/run/glon ../support.glon ../link.glon modules.glon area.glon area.module.glon ...
 
     g2m/unload 'area          ; its functions are the evaluator's again, and its room is free
@@ -15,8 +15,8 @@ they are. What limits it is not the code space but the runtime's table of functi
 gone for good, also after its functions have been replaced: a module of 284 cells can be loaded 9 times and then the code space is full.
 
 So here one masm block is set aside once, the *arena* (2,040 cells; its size is one line in `modules.glon`). A module is a compiled file in which the code is
-written as numbers, and Glon writes them into the arena. `image.py` makes it: the program that will load it reads the code at two places, and what
-differs is an address. The rest of the compiled file is the same text. A module checks that it is loaded into the Glon it was made with.
+written as numbers, and Glon writes them into the arena. `image` makes it: the program that will load it reads the code at two places, and what
+differs is an address. It also says where each word begins, and so how long it is: nothing else has to know what masm becomes. The rest of the compiled file is the same text. A module checks that it is loaded into the Glon it was made with.
 
 A module has no masm in it, so it is ordinary Glon: its text can be read now and done later, `staged: [ ... ]` and then `do staged`, also inside a task. That
 matters, because no file is read while `run-tasks` is under way.
@@ -48,10 +48,10 @@ and that it was not before (`../lean/Modules.lean`: `always`, `twice`).
 
 ## Replacing without end: `unpack.glon`
 
-What the reader reads is never given back, so an ordinary module can be loaded 64 times. `pack.py` writes a module as numbers, and `unpack.glon` makes its blocks and functions from them, in slots of permanent memory
+What the reader reads is never given back, so an ordinary module can be loaded 64 times. `pack` writes a module as numbers, and `unpack.glon` makes its blocks and functions from them, in slots of permanent memory
 that are used in turn. A slot has its own places in the table of functions too, so `return` and a `func` inside a function work as they do in source that was read.
 
-    ./pack.py GLON OUT-DIR a.glon a.masm.glon a.module.glon ...   ; a.packed, and words.glon.  Glon's own reader says what each function is
+    GLON=OUT/glon ./pack OUT/run/glon OUT-DIR a.glon a.masm.glon a.module.glon ...   ; a.packed, and words.glon.  Glon's own reader says what each function is
     g2m/slots 3 8192                                              ; once: how many, and how many cells each
 
     g2m/load TEXT                                                 ; all at once.  TEXT is what a .packed file has, from a file for example
@@ -144,16 +144,27 @@ The table (`SITE_CAP`) has 1,024 places in this profile and 8,192 in `desktop-4m
 enough stops, compiled or not. A module takes three times what its source does on top of it: for each function a copy, a stub, and what is left to do when compiled code is left.
 Beside `modules/task.glon` about 580 cells are free for the arena.
 
+## The tools
+
+`image` and `pack` are shell scripts that run `image.glon` and `pack.glon`, which share `tokens.glon`, in the program that runs the compiler. They need no Python. `image.py` and `pack.py`
+do the same and are kept to compare with:
+
+    ./compare.py OUT/glon OUT/run/glon WORK N       ; the same bytes from both, for programs/, special sources, N random programs, and groups of modules
+    ./check-compare.py OUT/glon OUT/run/glon WORK   ; 26 planted faults must be noticed
+
+`pack` takes up to 63 modules at a time, and as much as fits in its arrays: 200,000 bytes of each file, 80,000 words and numbers in all, 180,000 printed numbers,
+120,000 cells. Blocks inside each other use up the return stack, as in the compiler. Beyond a limit both stop with an error and write no file.
+
 ## Limits
 
 All that is known is in `../results/limits.md`. Of this directory:
 
-- `image.py` is Python and starts Glon twice. It is a tool for the experiment; the compiler could write numbers itself.
+- `image` starts Glon four times. The compiler could write numbers itself.
 - A module is right for one build of Glon and one place of the support code. It is refused anywhere else.
 - In a function, `x: 1` means the global `x` if there is one when the function is read. So a source that is read again in a session may not mean what it did when it was compiled. The module notices
   and refuses, and the evaluator does the work.
 - Compiled code that is left again and again is slower than none (`../results/latency.md`), and nothing takes such a module out by itself. `g2m/unload` now could.
-- Loading with `image.py`'s modules is one long piece of work that does not yield; `unpack.glon` goes in steps.
+- Loading `image`'s modules is one long piece of work that does not yield; `unpack.glon` goes in steps.
 
 ## If it is to go on
 

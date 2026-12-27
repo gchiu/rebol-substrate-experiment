@@ -51,7 +51,7 @@ def main():
         out = ["%s: none" % n, "g2m/piece '%s %s %d" % (n, arity, len(x))] + ['g2m/cells :%s %d %s' % (n, i, block(plain[i:i + 200])) for i in range(0, len(x), 200)]
         out += ['g2m/values :%s %s' % (n, block(sum(wide[i:i + 100], ()))) for i in range(0, len(wide), 100)]; pairs = [(i, x[i] - begins[n]) for i in moved]
         return '\n'.join(out + ['g2m/address :%s g2m/code :%s %s' % (n, n, block(sum(pairs[i:i + 100], ()))) for i in range(0, len(pairs), 100)])
-    text = re.sub(r'\A(.*?)(?=^do \[)', lambda m: m[1].replace('do not edit.', 'do not edit.  Then image.py made it a module.') + parts[0] + '\n', text, count=1, flags=re.M | re.S)
+    text = re.sub(r'\A(.*?)(?=^do \[)', lambda m: m[1].replace('do not edit.', 'do not edit.  Then image made it a module.') + parts[0] + '\n', text, count=1, flags=re.M | re.S)
     head, rest = text.split(parts[0]); text = head + parts[0] + WORD.sub(piece, rest); assert text.rstrip().endswith('none\n]'); text = text.rstrip()[:-len('none\n]')] + 'g2m/ready %s.table\nnone\n]\n' % name
     open(made, 'w').write(text); print('%d masm words, %d cells of code' % (len(words), total))
 

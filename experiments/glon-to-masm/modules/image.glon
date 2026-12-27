@@ -1,0 +1,246 @@
+;; image.glon -- makes a compiled file into a module, for modules.glon: its masm words become numbers.  image is its command line.
+;;
+;; Nothing here knows how masm is assembled or how long a word is.  The program that will load the module reads the masm words twice, the second time
+;; after 1,003 cells of other code, and says where each is and what is in it.  A cell that is 1,003 more the second time is an address in the code.
+;;
+;;   i/ask IN ASK          ASK is for that program: the masm words of IN, and then what prints them
+;;   i/make IN A B OUT     A and B: the numbers it printed
+[
+i/move: 1003                      ;; 59 times EXIT: image has them in a file
+i/words: 0
+i/most: 3000
+i/line: b/make i/most             ;; where its line begins
+i/name: b/make i/most             ;; the length of its name
+i/end: b/make i/most              ;; where the line after it begins
+i/at: 0
+;; NAME: masm N [ ... ], up to the first ] that ends a line
+i/masm?: func [at end] [
+    sp: b/find t/text at end 32
+    either < + at 1 sp [ either = 58 s/raw-at t/text - sp 1 [ t/here? t/text sp " masm " ] [ 0 ] ] [ 0 ]
+]
+i/find-words: func [] [
+    n: s/raw-length t/text
+    at: 0
+    end: 0
+    loop/while [ < at n ] [
+        end: b/find t/text at n 10
+        either i/masm? at end [
+            t/sure < i/words i/most 'words
+            b/set i/line i/words at
+            b/set i/name i/words - - b/find t/text at end 32 at 1
+            loop/while [ - 93 s/raw-at t/text - end 1 ] [ t/sure < end n 'end  end: b/find t/text + end 1 n 10 ]
+            b/set i/end i/words + end 1
+            i/words: + i/words 1
+        ] [ none ]
+        at: + end 1
+    ]
+    t/sure i/words 'no-masm-words
+]
+put/word-name: func [w] [ put/some t/text s/raw-at i/line w s/raw-at i/name w ]
+
+;; a cell is printed in three parts of 30 bits: on Windows S1 prints only the low 32 bits of a number
+i/show: func [] [
+    line "do ["
+    put/text "g2m-show: masm 1 [ LIT 16 DIV @ DUP LIT 1073741824 DIV LIT 1073741824 DIV PRINT"
+    line " DUP LIT 1073741824 DIV LIT 1073741824 MOD PRINT LIT 1073741824 MOD PRINT ARITY 0 EXIT ]"
+    line "g2m-some: func [g2m-a g2m-n] [ print g2m-a print g2m-n  loop/while [ > g2m-n 0 ] [ g2m-show g2m-a  g2m-a: + g2m-a 1  g2m-n: - g2m-n 1 ] ]"
+    line "g2m-word: func [g2m-f g2m-g] [ g2m-some g2m/code :g2m-f - g2m/code :g2m-g g2m/code :g2m-f ]"
+    line "]"
+]
+i/ask: func [in ask] [ t/get-text in func [] [ i/find-words i/ask-line t/put ask func [] [ none ] ] ]
+i/ask-line: func [] [
+    line "["
+    i/show
+    w: 0
+    loop/while [ < w i/words ] [
+        line "do ["
+        put/some t/text s/raw-at i/line w - s/raw-at i/end w s/raw-at i/line w
+        line "]"
+        w: + w 1
+    ]
+    line "do [ g2m-end: masm 0 [ EXIT ] ]"
+    ;; what a module must be loaded beside: scratch cells and EXIT; registers
+    line "do [ g2m-some g2m/code :g2m/put-number 25  g2m-some g2m/code :g2m/run 10 ]"
+    w: 0
+    loop/while [ < w i/words ] [
+        put/text "do [ g2m-word :" put/word-name w put/text " :"
+        either < + w 1 i/words [ put/word-name + w 1 ] [ put/text "g2m-end" ]
+        line " ]"
+        w: + w 1
+    ]
+    line "none"
+    line "]"
+]
+
+;; ---- what was printed ----
+i/room: 100000
+i/a: b/make i/room
+i/b: b/make i/room
+i/kind: b/make 25000
+i/p: 0                            ;; where the next word is in both
+i/from: 0
+i/size: 0
+i/total: 0
+;; i/join ( array i j n -> ): n cells from their three parts, from j on, to i and on
+i/join: masm 4 [
+    LIT 16 DIV LIT SCRATCH_F !
+    LIT 16 DIV LIT SCRATCH_B ! LIT 16 DIV LIT SCRATCH_A !
+    LIT T_STRING SUB LIT 1 ADD DUP LIT SCRATCH_A @ ADD LIT SCRATCH_A ! LIT SCRATCH_B @ ADD LIT SCRATCH_B !
+  jo-loop:
+    LIT SCRATCH_F @ ZBRANCH jo-done
+    LIT SCRATCH_B @ @ LIT 1073741824 MUL LIT SCRATCH_B @ LIT 1 ADD @ ADD LIT 1073741824 MUL LIT SCRATCH_B @ LIT 2 ADD @ ADD LIT SCRATCH_A @ !
+    LIT SCRATCH_A @ LIT 1 ADD LIT SCRATCH_A ! LIT SCRATCH_B @ LIT 3 ADD LIT SCRATCH_B !
+    LIT SCRATCH_F @ LIT 1 SUB LIT SCRATCH_F !
+    BRANCH jo-loop
+  jo-done:
+    ARITY 0 EXIT
+]
+;; i/kind-of ( a b i -> kind ): 0 a number   1 an address   2 a number above 2^59, 16 times another, which it becomes   3 neither
+i/kind-of: masm 3 [
+    LIT 16 DIV LIT SCRATCH_C !
+    LIT SCRATCH_C @ ADD LIT T_STRING SUB LIT 1 ADD LIT SCRATCH_B !
+    LIT SCRATCH_C @ ADD LIT T_STRING SUB LIT 1 ADD LIT SCRATCH_A !
+    LIT SCRATCH_A @ @ LIT -576460752303423487 GE LIT SCRATCH_A @ @ LIT 576460752303423487 LE MUL LIT SCRATCH_D !
+    LIT SCRATCH_A @ @ LIT SCRATCH_B @ @ NE ZBRANCH ki-same
+    LIT SCRATCH_B @ @ LIT SCRATCH_A @ @ SUB LIT 1003 EQ LIT SCRATCH_D @ MUL ZBRANCH ki-wrong
+    INT 1 ARITY 1 EXIT
+  ki-same:
+    LIT SCRATCH_D @ ZBRANCH ki-wide
+    INT 0 ARITY 1 EXIT
+  ki-wide:
+    LIT SCRATCH_A @ @ LIT 16 MOD LIT 0 EQ ZBRANCH ki-wrong
+    LIT SCRATCH_A @ @ LIT 16 DIV LIT SCRATCH_A @ !
+    INT 2 ARITY 1 EXIT
+  ki-wrong:
+    INT 3 ARITY 1 EXIT
+]
+;; the next word of both, whose code the second time is `moved` further on
+i/next: func [moved] [
+    p: i/p
+    t/sure < + p 1 s/raw-length i/a 'printed
+    i/from: s/raw-at i/a p
+    i/size: s/raw-at i/a + p 1
+    t/sure = i/size s/raw-at i/b + p 1 'size
+    t/sure = + i/from moved s/raw-at i/b p 'place
+    t/sure either > i/size 0 [ < i/size 25000 ] [ 0 ] 'size
+    i/at: + p 2
+    i/p: + i/at * 3 i/size
+    t/sure <= i/p s/raw-length i/a 'printed
+    i/join i/a i/at i/at i/size
+    i/join i/b i/at i/at i/size
+]
+i/sort: func [] [
+    k: 0
+    kind: 0
+    loop/while [ < k i/size ] [
+        kind: i/kind-of i/a i/b + i/at k
+        t/sure < kind 3 'cell
+        b/set i/kind k kind
+        k: + k 1
+    ]
+]
+;; pairs of an offset and a number for each cell of a kind, 100 in a block
+i/pairs: func [kind w] [
+    k: 0
+    n: 0
+    loop/while [ < k i/size ] [
+        either = kind s/raw-at i/kind k [
+            either = n * 100 / n 100 [
+                either n [ line " ]" ] [ none ]
+                either = kind 1 [ put/text "g2m/address :" put/word-name w put/text " g2m/code :" ] [ put/text "g2m/values :" ]
+                put/word-name w
+                put/text " ["
+            ] [ none ]
+            put/byte 32 put/int k put/byte 32
+            either = kind 1 [ put/int - b/clip i/a + i/at k i/from ] [ put/one i/a + i/at k ]
+            n: + n 1
+        ] [ none ]
+        k: + k 1
+    ]
+    either n [ line " ]" ] [ none ]
+]
+i/piece: func [w] [
+    i/next i/move
+    i/sort
+    i/total: + i/total i/size
+    put/word-name w line ": none"
+    put/text "g2m/piece '" put/word-name w put/byte 32
+    put/byte s/raw-at t/text + + s/raw-at i/line w s/raw-at i/name w 7
+    put/byte 32 put/int i/size nl
+    k: 0
+    loop/while [ < k i/size ] [
+        either = k * 200 / k 200 [
+            either k [ line " ]" ] [ none ]
+            put/text "g2m/cells :" put/word-name w put/byte 32 put/int k put/text " ["
+        ] [ none ]
+        either s/raw-at i/kind k [ put/text " 0" ] [ put/numbers i/a + i/at k 1 0 ]
+        k: + k 1
+    ]
+    line " ]"
+    i/pairs 2 w
+    i/pairs 1 w
+]
+i/made-for: func [name] [
+    i/next 0
+    put/text "g2m/made-for? :" put/text name put/text " [" put/numbers i/a i/at i/size 0 line " ]"
+]
+
+;; ---- the module ----
+i/make: func [in a b out report] [
+    t/get-text in func [] [ t/get-numbers a i/a i/room func [] [ t/get-numbers b i/b i/room func [] [
+        i/find-words
+        i/module
+        t/put out func [] [ put/int i/words put/text " masm words, " put/int i/total line " cells of code"  t/put report func [] [ none ] ]
+    ] ] ]
+]
+i/module: func [] [
+    n: s/raw-length t/text
+    ;; the lines before the first do, and the name before .table:
+    first: 0
+    loop/while [ - 1 t/here? t/text first "do [" ] [ first: + 1 b/find t/text first n 10  t/sure < first n 'no-do ]
+    at: first
+    dot: 0
+    loop/while [ = dot 0 ] [
+        t/sure < at n 'no-table
+        end: b/find t/text at n 10
+        sp: b/find t/text at end 32
+        either either > - sp at 7 [ t/here? t/text - sp 7 ".table: g2m/unit" ] [ 0 ] [ dot: - sp 7 ] [ at: + end 1 ]
+    ]
+    k: 0
+    loop/while [ < k first ] [
+        either t/here? t/text k "do not edit." [
+            put/text "do not edit.  Then image made it a module." k: + k 12
+        ] [ put/byte s/raw-at t/text k  k: + k 1 ]
+    ]
+    line "do ["
+    i/made-for "g2m/put-number"
+    i/made-for "g2m/run"
+    put/text "g2m/module '" put/some t/text at - dot at put/byte 32 put/int i/rest nl
+    line "]"
+    w: 0
+    k: first
+    loop/while [ < w i/words ] [
+        put/some t/text k - s/raw-at i/line w k
+        i/piece w
+        k: s/raw-at i/end w
+        w: + w 1
+    ]
+    t/sure = i/p s/raw-length i/a 'printed
+    ;; the end is `none` and a bracket; the module is ready just before it
+    loop/while [ <= s/raw-at t/text - n 1 32 ] [ n: - n 1 ]
+    n: - n 6
+    t/sure either <= k n [ either t/here? t/text n "none" [ = 93 s/raw-at t/text + n 5 ] [ 0 ] ] [ 0 ] 'end
+    put/some t/text k - n k
+    put/text "g2m/ready " put/some t/text at - dot at line ".table"
+    line "none"
+    line "]"
+]
+;; the cells of all the words still to come
+i/rest: func [] [
+    p: i/p
+    total: 0
+    loop/while [ < p s/raw-length i/a ] [ total: + total s/raw-at i/a + p 1  p: + + p 2 * 3 s/raw-at i/a + p 1 ]
+    total
+]
+none
+]

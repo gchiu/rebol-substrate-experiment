@@ -1,0 +1,281 @@
+;; tokens.glon -- what image.glon and pack.glon share: a text's tokens as a list of forms, names as numbers, and files.
+;; Loaded after ../../s1-aot-glon/cells.glon (arrays and text), in the program that runs the compiler.
+;;
+;; UNCHECKED, like cells.glon.  Cells 29600 to 29609 of the visual buffer are used between two calls.
+[
+;; ---- the text that was read ----
+t/most: 200000
+t/text: b/make t/most
+c/line: b/make t/most             ;; what is written
+c/most: t/most
+b/length! t/text 0
+b/length! c/line 0
+put/on: c/line                    ;; the array that text is added to
+to: func [array] [ put/on: array put/to array ]
+to c/line
+put/some: func [array i n] [ b/copy put/on s/raw-length put/on array i n b/length! put/on + s/raw-length put/on n ]
+put/one: func [array i] [ put/numbers array i 1 3 ]
+put/int: func [n] [ put/numbers put/on n 1 2 ]
+nl: func [] [ put/byte 10 ]
+line: func [s] [ put/text s nl ]
+t/no: func [why what] [ raise create-sin 'refused why what ]
+t/sure: func [yes why] [ either yes [ none ] [ t/no why none ] ]
+
+;; t/here? ( text i string -> 1|0 ): the string stands at i
+t/here?: masm 3 [
+    LIT T_STRING SUB DUP LIT SCRATCH_B ! @ LIT SCRATCH_F !
+    LIT 16 DIV LIT SCRATCH_A !
+    LIT T_STRING SUB DUP @ LIT SCRATCH_A @ LIT SCRATCH_F @ ADD GE ZBRANCH he-no
+    LIT SCRATCH_A @ ADD LIT SCRATCH_A !
+  he-loop:
+    LIT SCRATCH_F @ ZBRANCH he-yes
+    LIT SCRATCH_A @ LIT SCRATCH_F @ ADD @ LIT SCRATCH_B @ LIT SCRATCH_F @ ADD @ EQ ZBRANCH he-not
+    LIT SCRATCH_F @ LIT 1 SUB LIT SCRATCH_F !
+    BRANCH he-loop
+  he-yes:
+    INT 1 ARITY 1 EXIT
+  he-no:
+    DROP
+  he-not:
+    INT 0 ARITY 1 EXIT
+]
+
+;; t/token ( text i end -> kind ): the first token from i on.  0 none   1 [   2 ]   3 "..."   4 a number   5 a word
+;; It is from t/from to t/to.  A comment is a ; where a token could begin, and the rest of its line
+t/token: masm 3 [
+    LIT 16 DIV LIT SCRATCH_B !
+    LIT 16 DIV LIT SCRATCH_A !
+    LIT T_STRING SUB LIT 1 ADD LIT SCRATCH_F !
+  tk-skip:
+    LIT SCRATCH_A @ LIT SCRATCH_B @ LT ZBRANCH tk-none
+    LIT SCRATCH_F @ LIT SCRATCH_A @ ADD @ LIT SCRATCH_C !
+    LIT SCRATCH_C @ LIT 59 NE ZBRANCH tk-comment
+    LIT SCRATCH_C @ LIT 32 EQ LIT SCRATCH_C @ LIT 9 GE LIT SCRATCH_C @ LIT 13 LE MUL ADD ZBRANCH tk-is
+    LIT SCRATCH_A @ LIT 1 ADD LIT SCRATCH_A !
+    BRANCH tk-skip
+  tk-comment:
+    LIT SCRATCH_A @ LIT SCRATCH_B @ LT ZBRANCH tk-none
+    LIT SCRATCH_F @ LIT SCRATCH_A @ ADD @ LIT 10 NE ZBRANCH tk-skip
+    LIT SCRATCH_A @ LIT 1 ADD LIT SCRATCH_A !
+    BRANCH tk-comment
+  tk-none:
+    INT 0 ARITY 1 EXIT
+  tk-is:
+    LIT SCRATCH_A @ LIT 29600 !
+    LIT SCRATCH_A @ LIT 1 ADD LIT 29601 !
+    LIT SCRATCH_C @ LIT 91 NE ZBRANCH tk-open
+    LIT SCRATCH_C @ LIT 93 NE ZBRANCH tk-close
+    LIT SCRATCH_C @ LIT 34 EQ ZBRANCH tk-word
+  tk-string:
+    LIT 29601 @ LIT SCRATCH_B @ LT ZBRANCH tk-word
+    LIT SCRATCH_F @ LIT 29601 @ ADD @ LIT 34 NE
+    LIT 29601 @ LIT 1 ADD LIT 29601 !
+    ZBRANCH tk-quoted
+    BRANCH tk-string
+  tk-quoted:
+    INT 3 ARITY 1 EXIT
+  tk-open:
+    INT 1 ARITY 1 EXIT
+  tk-close:
+    INT 2 ARITY 1 EXIT
+  tk-word:
+    LIT SCRATCH_A @ LIT 1 ADD LIT 29601 !
+  tk-more:
+    LIT 29601 @ LIT SCRATCH_B @ LT ZBRANCH tk-ended
+    LIT SCRATCH_F @ LIT 29601 @ ADD @ LIT SCRATCH_D !
+    LIT SCRATCH_D @ LIT 32 EQ LIT SCRATCH_D @ LIT 9 GE LIT SCRATCH_D @ LIT 13 LE MUL ADD
+    LIT SCRATCH_D @ LIT 91 EQ ADD LIT SCRATCH_D @ LIT 93 EQ ADD LIT 0 EQ ZBRANCH tk-ended
+    LIT 29601 @ LIT 1 ADD LIT 29601 !
+    BRANCH tk-more
+  tk-ended:
+    LIT SCRATCH_A @ LIT SCRATCH_C @ LIT 45 EQ ADD LIT SCRATCH_A !
+    LIT SCRATCH_A @ LIT 29601 @ LT ZBRANCH tk-name
+  tk-digit:
+    LIT SCRATCH_A @ LIT 29601 @ LT ZBRANCH tk-number
+    LIT SCRATCH_F @ LIT SCRATCH_A @ ADD @ LIT SCRATCH_D !
+    LIT SCRATCH_D @ LIT 48 GE LIT SCRATCH_D @ LIT 57 LE MUL ZBRANCH tk-name
+    LIT SCRATCH_A @ LIT 1 ADD LIT SCRATCH_A !
+    BRANCH tk-digit
+  tk-number:
+    INT 4 ARITY 1 EXIT
+  tk-name:
+    INT 5 ARITY 1 EXIT
+]
+t/from: masm 0 [ LIT 29600 @ LIT 16 MUL ARITY 1 EXIT ]
+t/to: masm 0 [ LIT 29601 @ LIT 16 MUL ARITY 1 EXIT ]
+;; t/number! ( array j text -> ): the token, a number of up to 18 digits, as a whole cell
+t/number!: masm 3 [
+    LIT T_STRING SUB LIT 1 ADD LIT SCRATCH_F !
+    LIT 16 DIV ADD LIT T_STRING SUB LIT 1 ADD LIT SCRATCH_B !
+    LIT 29600 @ LIT SCRATCH_A !
+    LIT 0 LIT SCRATCH_C !
+    LIT SCRATCH_F @ LIT SCRATCH_A @ ADD @ LIT 45 EQ LIT SCRATCH_D !
+    LIT SCRATCH_A @ LIT SCRATCH_D @ ADD LIT SCRATCH_A !
+  nm-loop:
+    LIT SCRATCH_A @ LIT 29601 @ LT ZBRANCH nm-done
+    LIT SCRATCH_C @ LIT 10 MUL LIT SCRATCH_F @ LIT SCRATCH_A @ ADD @ ADD LIT 48 SUB LIT SCRATCH_C !
+    LIT SCRATCH_A @ LIT 1 ADD LIT SCRATCH_A !
+    BRANCH nm-loop
+  nm-done:
+    LIT SCRATCH_D @ ZBRANCH nm-plus
+    LIT 0 LIT SCRATCH_C @ SUB LIT SCRATCH_C !
+  nm-plus:
+    LIT SCRATCH_C @ LIT SCRATCH_B @ ! ARITY 0 EXIT
+]
+
+;; ---- names: a text has one number, given when it is first seen ----
+n/most: 6000
+n/slots: 16384
+n/texts: b/make 150000
+n/start: b/make n/most
+n/table: b/make n/slots
+n/count: 0
+b/length! n/texts 0
+;; t/intern ( texts starts table count -> id ): the name with the text of name `count`, or count, which then is in the table of 16,384
+t/intern: masm 4 [
+    LIT 16 DIV LIT SCRATCH_C !
+    LIT T_STRING SUB LIT 1 ADD LIT 29604 !
+    LIT T_STRING SUB LIT 1 ADD LIT SCRATCH_B !
+    LIT T_STRING SUB LIT 1 ADD LIT SCRATCH_A !
+    LIT SCRATCH_B @ LIT SCRATCH_C @ ADD @ LIT 29605 !
+    LIT SCRATCH_B @ LIT SCRATCH_C @ ADD LIT 1 ADD @ LIT 29605 @ SUB LIT 29606 !
+    LIT 0 LIT SCRATCH_D ! LIT 0 LIT SCRATCH_F !
+  in-hash:
+    LIT SCRATCH_F @ LIT 29606 @ LT ZBRANCH in-probe
+    LIT SCRATCH_D @ LIT 31 MUL LIT SCRATCH_A @ LIT 29605 @ ADD LIT SCRATCH_F @ ADD @ ADD LIT 4294967296 MOD LIT SCRATCH_D !
+    LIT SCRATCH_F @ LIT 1 ADD LIT SCRATCH_F !
+    BRANCH in-hash
+  in-probe:
+    LIT 29604 @ LIT SCRATCH_D @ LIT 16384 MOD ADD LIT 29607 !
+    LIT 29607 @ @ ZBRANCH in-new
+    LIT SCRATCH_B @ LIT 29607 @ @ ADD LIT 1 SUB LIT 29608 !
+    LIT 29608 @ LIT 1 ADD @ LIT 29608 @ @ SUB LIT 29606 @ EQ ZBRANCH in-next
+    LIT 29606 @ LIT SCRATCH_F !
+  in-same:
+    LIT SCRATCH_F @ ZBRANCH in-found
+    LIT SCRATCH_F @ LIT 1 SUB LIT SCRATCH_F !
+    LIT SCRATCH_A @ LIT 29608 @ @ ADD LIT SCRATCH_F @ ADD @
+    LIT SCRATCH_A @ LIT 29605 @ ADD LIT SCRATCH_F @ ADD @ EQ ZBRANCH in-next
+    BRANCH in-same
+  in-next:
+    LIT SCRATCH_D @ LIT 1 ADD LIT SCRATCH_D !
+    BRANCH in-probe
+  in-new:
+    LIT SCRATCH_C @ LIT 1 ADD LIT 29607 @ !
+    LIT SCRATCH_C @ LIT 16 MUL ARITY 1 EXIT
+  in-found:
+    LIT 29607 @ @ LIT 1 SUB LIT 16 MUL ARITY 1 EXIT
+]
+;; what was added to n/texts is a name: its number
+n/new: func [] [
+    t/sure < s/raw-length n/texts 149000 'names
+    b/set n/start + n/count 1 s/raw-length n/texts
+    id: t/intern n/texts n/start n/table n/count
+    either = id n/count [ n/count: + n/count 1  t/sure < n/count - n/most 2 'names ] [ b/length! n/texts s/raw-at n/start n/count ]
+    id
+]
+n/of: func [string] [ n/before: put/on to n/texts put/text string to n/before n/new ]
+n/before: c/line
+n/length: func [name] [ - s/raw-at n/start + name 1 s/raw-at n/start name ]
+n/char: func [name i] [ s/raw-at n/texts + s/raw-at n/start name i ]
+n/last: func [name] [ s/raw-at n/texts - s/raw-at n/start + name 1 1 ]
+put/name: func [name] [ put/some n/texts s/raw-at n/start name n/length name ]
+;; the name `before`, then the text of a name without its first `skip` and last `less` letters, then `after`
+n/made: func [before name skip less after] [
+    n/before: put/on
+    to n/texts
+    put/text before
+    put/some n/texts + s/raw-at n/start name skip - n/length name + skip less
+    put/text after
+    to n/before
+    n/new
+]
+n/slash?: func [name] [ < b/find n/texts s/raw-at n/start name s/raw-at n/start + name 1 47 s/raw-at n/start + name 1 ]
+
+;; ---- forms ----
+f/most: 80000
+f/kind: b/make f/most             ;; 3 "..."   4 a number   5 a word   6 a block, whose forms are the ones after it
+f/value: b/make f/most            ;; the name, or the number as a whole cell
+f/next: b/make f/most             ;; the form after it in its block
+f/count: 0
+f/open: b/make 1000
+f/depth: 0
+f/add: func [kind value] [
+    t/sure < f/count f/most 'forms
+    b/set f/kind f/count kind
+    b/set f/value f/count value
+    f/count: + f/count 1
+    b/set f/next - f/count 1 f/count
+]
+;; the tokens of the text from i to end; answers the first form
+f/read: func [i end] [
+    first: f/count
+    kind: t/token t/text i end
+    loop/while [ kind ] [
+        either > kind 2 [
+            either = kind 4 [
+                t/sure < - t/to t/from 20 'number
+                f/add 4 0
+                t/number! f/value - f/count 1 t/text
+            ] [
+                put/some-name
+                f/add kind n/new
+            ]
+        ] [
+            either = kind 1 [
+                t/sure < f/depth 900 'depth
+                b/set f/open f/depth f/count  f/depth: + f/depth 1  f/add 6 0
+            ] [
+                t/sure f/depth 'bracket
+                f/depth: - f/depth 1  b/set f/next s/raw-at f/open f/depth f/count
+            ]
+        ]
+        kind: t/token t/text t/to end
+    ]
+    t/sure = f/depth 0 'bracket
+    first
+]
+put/some-name: func [] [ n/before: put/on to n/texts put/some t/text t/from - t/to t/from to n/before ]
+f/is: func [i name] [ either = 5 s/raw-at f/kind i [ = name s/raw-at f/value i ] [ 0 ] ]
+f/block?: func [i] [ = 6 s/raw-at f/kind i ]
+;; a form as text; one space between two tokens
+put/form: func [i] [
+    kind: s/raw-at f/kind i
+    either = kind 6 [
+        e: s/raw-at f/next i
+        put/byte 91
+        i: + i 1
+        loop/while [ < i e ] [ put/byte 32 put/form i  i: s/raw-at f/next i ]
+        put/text " ]"
+    ] [ either = kind 4 [ put/one f/value i ] [ put/name s/raw-at f/value i ] ]
+]
+
+;; ---- files ----
+t/fail: func [e] [ raise e ]
+;; t/get: reads a file, and then does `then`.  take says what is done with each piece
+t/get: func [name take then] [ io/open name 'read func [h] [ t/more h :take :then ] :t/fail ]
+t/more: func [h take then] [
+    io/read h 4096 func [piece] [
+        either s/length piece [ take piece  t/more h :take :then ] [ io/close h func [x] [ then ] :t/fail ]
+    ] :t/fail
+]
+t/take-text: func [piece] [
+    t/sure < + s/raw-length t/text s/length piece t/most 'size
+    to t/text put/text piece to c/line
+]
+t/get-text: func [name then] [ b/length! t/text 0 t/get name :t/take-text :then ]
+;; the numbers of a file, one on each line, into an array with room for `most`
+t/numbers: t/text
+t/room: 0
+t/take-numbers: func [piece] [ read/numbers t/numbers piece  t/sure < + s/raw-length t/numbers 5000 t/room 'size ]
+t/get-numbers: func [name array most then] [ t/numbers: array t/room: most  b/length! array 0  read/begin  t/get name :t/take-numbers :then ]
+;; t/put: writes the line to a file and begins it anew
+t/put: func [name then] [ t/sure < s/raw-length c/line - c/most 3000 'size  io/open name 'write func [h] [ t/put-more h 0 :then ] :t/fail ]
+t/put-more: func [h from then] [
+    n: - s/raw-length c/line from
+    either n [
+        io/write h s/slice c/line from either > n 4096 [ 4096 ] [ n ] func [n] [ t/put-more h + from n :then ] :t/fail
+    ] [ b/length! c/line 0  io/close h func [x] [ then ] :t/fail ]
+]
+none
+]

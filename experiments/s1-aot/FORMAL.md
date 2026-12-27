@@ -3,7 +3,7 @@
 **Result.** Two things are proved in Lean 4, against the pinned model of frozen S1, for any cell width and any
 size of memory:
 
-1. **A block**: what `translate.py` writes for a block of S1 code does what S1 does, and touches nothing outside M.
+1. **A block**: what the translator writes for a block of S1 code does what S1 does, and touches nothing outside M.
 2. **A run**: `s1_run`'s rules for choosing blocks, dropping them when code changes, and interpreting the rest do
    what S1 does, whatever a program does to its own code and whatever C does to memory between runs.
 
@@ -17,7 +17,7 @@ second proof is **tested, not proved**. `TRUST.md` lists everything that is stil
     ./runtime_apps.py WORK OUT 16 10000       the same inside real programs
     ./check-rules.py WORK                     12 wrong rules, none of which may have a proof (1 min)
     ./check-header.py WORK OUT/default.h      18 changed files, all of which must be refused
-    ./aot.py build RECIPE OUT --lean WORK     the second as part of a build
+    ./aot.sh build RECIPE OUT --lean WORK     the second as part of a build
 
 # 1. A block
 
@@ -30,7 +30,7 @@ second proof is **tested, not proved**. `TRUST.md` lists everything that is stil
 | 3. The comparison: takes the table and the cells from a generated file, makes the whole file again with step 1, and wants the same text, character by character, tables and all | `lean/Header.lean`, `lean/CheckBlocks.lean` | about 1 s for a file |
 
 Verifying the Python would need a model of Python. Checking each output against a proved
-translation gives the same assurance for the files that are used, and a mistake in `translate.py` stops
+translation gives the same assurance for the files that are used, and a mistake in the translator stops
 the build instead.
 
 ## What is proved

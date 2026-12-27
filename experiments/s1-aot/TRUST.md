@@ -19,7 +19,7 @@ proved, what would go wrong if it were false, and what speaks for it. "Tested" i
 | **The C text of a block means what `Blocks.lean` says**: 11 statements, 6 ends, and the macros `BEGIN`, `HAND_OVER`, `GO`, `GO_ANY`, `PLAIN`, `FREE`, `W_ADD` ... | Any block could be wrong | Reading; `random_diff.py` |
 | **The interpreter touches no cell outside M** | Undefined in C | Reading: `STACKED`, and IP below MEM_CELLS - 1. For blocks this is proved (`Inside.lean`). `random_diff.py` has nothing mapped around M |
 | **The C compiler and the processor** | Anything | Three compilers, -O0 to -O2, 32 and 64 bits |
-| **`-fwrapv` is given** | Undefined overflow in `step_frozen`: ALLOC, DROP, and arithmetic that is handed over. Blocks and the interpreter do not need it | Glon's Makefile, `aot.py` and `evaluators.sh` give it. `cc-aot` passes on what it is given. Nothing in the C can check it |
+| **`-fwrapv` is given** | Undefined overflow in `step_frozen`: ALLOC, DROP, and arithmetic that is handed over. Blocks and the interpreter do not need it | Glon's Makefile, `aot.sh`, `aot.py` and `evaluators.sh` give it. `cc-aot` passes on what it is given. Nothing in the C can check it |
 | **Only `s1_run` and C between its calls write to M** | A block could change under way | True of Glon: one thread at a time runs S1. A signal handler or a second thread that stored into the code region would break it |
 
 ## The tools
@@ -28,14 +28,14 @@ proved, what would go wrong if it were false, and what speaks for it. "Tested" i
 |---|---|---|
 | **Lean's kernel**, version 4.33.1, and its three axioms | The proofs could be false | Pinned by hash (`MODEL-PIN`). `leanchecker` replays every proof in an empty environment, but it is the same kernel. No independent checker, such as nanoda, was run |
 | **`Header.lean` runs as written** (Lean's interpreter; its string functions) | A false file could pass | It makes the whole file again from what it read and wants it equal, so a mistake in reading cannot pass; `check-header.py` |
-| **The file that is compiled is the file that was checked** | The check says nothing | `aot.py build --lean` does both on one file. **Without `--lean`, and with `evaluators.sh` or `cc-aot`, nothing is checked** |
+| **The file that is compiled is the file that was checked** | The check says nothing | `aot.sh build --lean` does both on one file. **Without `--lean`, and with `evaluators.sh` or `cc-aot`, nothing is checked** |
 | **The tests' own programs** | A difference could be missed | `check-mistakes.py`, `check-rules.py`, `check-header.py` put mistakes in and want them noticed |
 
 ## Not trusted
 
-- `translate.py`: each file is compared. A file that Lean refuses may still be right, and one it accepts is.
+- The translator, in Glon or in Python: each file is compared. A file that Lean refuses may still be right, and one it accepts is.
 - `code_dump.c` and the choice of images: a block runs only while its cells are in M, whatever they were made from.
-- `aot.py`'s verdict "current" and `s1_aot_status()`: they say how fast it is, never whether it is right.
+- `aot.sh`'s verdict "current" and `s1_aot_status()`: they say how fast it is, never whether it is right.
 
 ## Not covered at all
 

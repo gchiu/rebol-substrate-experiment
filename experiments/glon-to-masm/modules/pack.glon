@@ -1,0 +1,760 @@
+;; pack.glon -- modules as numbers, for unpack.glon.  pack is its command line, and says what goes in and comes out.
+;;
+;; Nothing here knows how a function's text becomes cells.  The program that will load the modules reads the functions, and its cells are printed: what
+;; a name in a function means, which functions are inside which, and which blocks belong to a call are the reader's own answers.
+;;
+;;   p/ask  N                    reads source, compiled file and module of N modules, 0.glon 0.masm 0.module 1.glon ..., and writes for each the
+;;                               functions that the program is to read, 0.ask ..., and words.ask with all their words
+;;   p/make N GIVEN SLOTS        the same again, and then `printed`, the numbers of what was printed: writes 0.packed ..., words.glon and report.txt.
+;;                               GIVEN 1: words.old is a words.glon from before, which is to do for these too
+[
+;; ---- the modules, as forms ----
+m/source: b/make 64               ;; where the forms of each begin; m/copies are the lines NAME.copy: func [...] [...] of the compiled file
+m/copies: b/make 64
+m/parts: b/make 64
+m/end: b/make 64
+c/copies: b/make 4000             ;; for each such line, its name and its forms, for each module from m/first on
+c/form: b/make 4000
+c/count: 0
+m/first: b/make 65
+c/used: 0
+p/n: 0                            ;; how many modules
+p/m: 0                            ;; the one that is being worked on
+
+n/func: n/of "func"
+n/do: n/of "do"
+n/set: n/of "set"
+n/quoted-set: n/of "'set"
+n/piece: n/of "g2m/piece"
+n/module: n/of "g2m/module"
+n/made-for: n/of "g2m/made-for?"
+n/sites: n/of "g2m/sites"        ;; the running program's own list, to which a module adds
+n/invoke: n/of "invoke"
+n/pick: n/of "g2m/pick"
+n/string: n/of "mk-string"
+n/made-word: n/of "g2m/made"
+
+p/name: func [what] [ s/+ s/from-int p/m what ]
+p/next-module: func [each then] [
+    ;; does `each` for every module in turn: it gets what to do after it
+    either < p/m p/n [ each func [] [ p/m: + p/m 1  p/next-module :each :then ] ] [ then ]
+]
+p/each: func [each then] [ p/m: 0  p/next-module :each :then ]
+p/read: func [then] [
+    p/each func [then] [
+        t/get-text p/name ".glon" func [] [
+            b/set m/source p/m f/read 0 s/raw-length t/text
+            t/get-text p/name ".masm" func [] [
+                b/set m/copies p/m f/count
+                b/set m/first p/m c/count
+                p/find-copies
+                b/set m/first + p/m 1 c/count
+                t/get-text p/name ".module" func [] [
+                    b/set m/parts p/m f/read 0 s/raw-length t/text
+                    b/set m/end p/m f/count
+                    then
+                ]
+            ]
+        ]
+    ] :then
+]
+p/find-copies: func [] [
+    n: s/raw-length t/text
+    at: 0
+    end: 0
+    sp: 0
+    loop/while [ < at n ] [
+        end: b/find t/text at n 10
+        sp: b/find t/text at end 32
+        either either > - sp at 6 [ either t/here? t/text - sp 6 ".copy:" [ t/here? t/text sp " func [" ] [ 0 ] ] [ 0 ] [
+            t/sure < c/count 3999 'copies
+            to n/texts put/some t/text at - - sp at 6 to c/line
+            b/set c/copies c/count n/new
+            b/set c/form c/count f/read sp end
+            c/count: + c/count 1
+        ] [ none ]
+        at: + end 1
+    ]
+]
+
+;; ---- the statements of a module ----
+;; first what it is made for, then its functions, those that were compiled as the compiled file has them, then the rest of the module
+f/colon?: func [i] [ either = 5 s/raw-at f/kind i [ = 58 n/last s/raw-at f/value i ] [ 0 ] ]
+f/func?: func [i e] [
+    either f/is i n/func [
+        i: + i 1
+        either either < i e [ f/block? i ] [ 0 ] [ i: s/raw-at f/next i  either < i e [ f/block? i ] [ 0 ] ] [ 0 ]
+    ] [ 0 ]
+]
+f/after-func: func [i] [ s/raw-at f/next s/raw-at f/next + i 1 ]
+;; the one block that a text is, or all of it: p/i to p/e
+p/i: 0
+p/e: 0
+p/inside: func [i e] [
+    k: i
+    n: 0
+    only: 0
+    loop/while [ < k e ] [ either f/is k n/do [ none ] [ n: + n 1 only: k ]  k: s/raw-at f/next k ]
+    either either = n 1 [ f/block? only ] [ 0 ] [ p/i: + only 1  p/e: s/raw-at f/next only ] [ p/i: i  p/e: e ]
+]
+z/most: 3000
+z/name: b/make z/most             ;; of a function: its name; of others -1
+z/form: b/make z/most             ;; from here
+z/end: b/make z/most              ;; to here
+z/count: 0
+z/add: func [name i e] [
+    t/sure < z/count z/most 'statements
+    b/set z/name z/count name
+    b/set z/form z/count i
+    b/set z/end z/count e
+    z/count: + z/count 1
+]
+p/statements: func [] [
+    z/count: 0
+    ;; the first block of the module
+    p/inside s/raw-at m/parts p/m s/raw-at m/end p/m
+    i: p/i
+    e: p/e
+    loop/while [ either < i e [ - 1 f/block? i ] [ 0 ] ] [ i: s/raw-at f/next i ]
+    t/sure either < i e [ f/is + i 1 n/made-for ] [ 0 ] 'not-a-module
+    z/add -1 + i 1 s/raw-at f/next i
+    i: s/raw-at f/next i
+    p/own
+    loop/while [ < i e ] [
+        either f/block? i [ z/add -1 + i 1 s/raw-at f/next i ] [ none ]
+        i: s/raw-at f/next i
+    ]
+]
+p/own: func [] [
+    c/used: 0
+    from: s/raw-at m/source p/m
+    to-form: s/raw-at m/copies p/m
+    ;; a source is one block, whose `do`s are not looked into
+    p/i: from
+    p/e: to-form
+    either either < from to-form [ either f/block? from [ = to-form s/raw-at f/next from ] [ 0 ] ] [ 0 ] [ p/i: + from 1 ] [ none ]
+    i: p/i
+    e: p/e
+    name: 0
+    copy: 0
+    loop/while [ < i e ] [
+        either either f/colon? i [ either < + i 1 e [ f/func? + i 1 e ] [ 0 ] ] [ 0 ] [
+            name: n/made "" s/raw-at f/value i 0 1 ""
+            p/refused name + i 1
+            copy: p/copy-of name
+            either < copy 0 [ z/add name + i 1 f/after-func + i 1 ] [ z/add name copy f/after-func copy ]
+            i: f/after-func + i 1
+        ] [ i: s/raw-at f/next i ]
+    ]
+    t/sure = c/used - s/raw-at m/first + p/m 1 s/raw-at m/first p/m 'copies
+]
+p/copy-of: func [name] [
+    k: s/raw-at m/first p/m
+    n: s/raw-at m/first + p/m 1
+    loop/while [ either < k n [ - name s/raw-at c/copies k ] [ 0 ] ] [ k: + k 1 ]
+    either < k n [ c/used: + c/used 1  s/raw-at c/form k ] [ -1 ]
+]
+n/never: reduce [ n/of "masm" n/of "raw" n/of "vocabulary" ]
+p/refused: func [name i] [
+    e: f/after-func i
+    loop/while [ < i e ] [
+        either = 5 s/raw-at f/kind i [
+            k: 0
+            loop/while [ < k 3 ] [
+                either = s/raw-at f/value i block-at n/never k [ p/say-refused name s/raw-at f/value i ] [ none ]
+                k: + k 1
+            ]
+        ] [ none ]
+        i: + i 1
+    ]
+]
+p/why: b/make 20000
+b/length! p/why 0
+p/say-refused: func [name word] [
+    to p/why put/int p/m put/text ": " put/name word put/text " in a function, " put/name name put/text ": load this module as source" p/refuse
+]
+p/refuse: func [] [ to c/line  print s/slice p/why 0 s/raw-length p/why  raise create-sin 'refused 'why none ]
+;; does each for every func in the forms i to e that is not within another
+p/funcs: func [i e each] [
+    loop/while [ < i e ] [
+        either f/func? i e [ each i  i: f/after-func i ] [
+            either f/block? i [ p/funcs + i 1 s/raw-at f/next i :each ] [ none ]
+            i: s/raw-at f/next i
+        ]
+    ]
+]
+p/all-funcs: func [each] [ i: 0  loop/while [ < i z/count ] [ p/funcs s/raw-at z/form i s/raw-at z/end i :each  i: + i 1 ] ]
+
+;; ---- the words of the functions ----
+w/most: 4000
+w/list: b/make w/most
+w/count: 0
+w/in: b/make n/most
+w/add: func [name] [
+    either s/raw-at w/in name [ none ] [
+        t/sure < w/count w/most 'words
+        b/set w/in name 1  b/set w/list w/count name  w/count: + w/count 1
+    ]
+]
+b/set w/in n/func 1               ;; comes last: only the reader can make one, and it takes two blocks after it
+w/plain: func [j] [
+    e: f/after-func j
+    j: + j 1
+    loop/while [ < j e ] [
+        kind: s/raw-at f/kind j
+        either = kind 5 [ w/add s/raw-at f/value j ] [ either = kind 3 [ w/add n/string ] [ none ] ]
+        j: + j 1
+    ]
+]
+w/variables: func [j] [
+    ;; set 'name in a function is one cell, that of name:   A variable of the function's is local/name in its cells
+    e: f/after-func j
+    j: + j 1
+    was: 0
+    name: 0
+    i: j
+    loop/while [ < i e ] [
+        either = 6 s/raw-at f/kind i [ none ] [
+            name: either = 5 s/raw-at f/kind i [ s/raw-at f/value i ] [ -1 ]
+            either either was [ >= name 0 ] [ 0 ] [ either = 39 n/char name 0 [ w/add n/made "" name 1 0 ":" ] [ none ] ] [ none ]
+            was: = name n/set
+        ]
+        i: + i 1
+    ]
+    loop/while [ < j e ] [
+        either = 5 s/raw-at f/kind j [
+            name: s/raw-at f/value j
+            either = 58 n/last name [ w/local n/made "" name 0 1 "" ] [ none ]
+            either = 39 n/char name 0 [ w/local n/made "" name 1 0 "" ] [ none ]
+        ] [ none ]
+        j: + j 1
+    ]
+]
+w/local: func [name] [
+    either n/slash? name [ none ] [
+        w/add n/made "local/" name 0 0 ""
+        w/add n/made "local/" name 0 0 ":"
+        w/add n/made "'local/" name 0 0 ""
+        w/add n/made ":local/" name 0 0 ""
+    ]
+]
+;; a loop, not p/each: only what waits for a file may go on from inside the one before, since the return stack is short
+p/words-of: func [each] [ p/m: 0  loop/while [ < p/m p/n ] [ p/statements  p/all-funcs :each  p/m: + p/m 1 ] ]
+p/ask: func [n] [
+    t/sure < n 64 'modules
+    p/n: n
+    p/read func [] [
+        p/each func [then] [
+            p/statements
+            put/text "[ g2m-shown: ["
+            p/all-funcs func [j] [ nl put/text "func " put/form + j 1 put/byte 32 put/form s/raw-at f/next + j 1  w/plain j ]
+            line " ] none ]"
+            t/put p/name ".ask" :then
+        ] func [] [
+            p/words-of :w/variables
+            put/text "[ g2m-shown: ["
+            k: 0
+            loop/while [ < k w/count ] [ either = k * 20 / k 20 [ nl ] [ put/byte 32 ]  put/name s/raw-at w/list k  k: + k 1 ]
+            line " func [ ] [ ] ] none ]"
+            t/put "words.ask" func [] [ none ]
+        ]
+    ]
+]
+
+;; ---- what was printed ----
+r/most: 180000
+r/numbers: b/make r/most
+r/cells: b/make / r/most 3        ;; the cell whose parts begin at 3 * i + r/off, once it was asked for
+r/off: 0
+r/at: 0                           ;; the next one
+r/join: masm 4 [                  ;; ( cells i numbers j -> )
+    LIT 16 DIV ADD LIT T_STRING SUB LIT 1 ADD LIT SCRATCH_B !
+    LIT 16 DIV ADD LIT T_STRING SUB LIT 1 ADD LIT SCRATCH_A !
+    LIT SCRATCH_B @ @ LIT 1073741824 MUL LIT SCRATCH_B @ LIT 1 ADD @ ADD LIT 1073741824 MUL LIT SCRATCH_B @ LIT 2 ADD @ ADD LIT SCRATCH_A @ !
+    ARITY 0 EXIT
+]
+r/next: func [] [
+    t/sure < + 2 + r/off * 3 r/at s/raw-length r/numbers 'printed
+    r/join r/cells r/at r/numbers + r/off * 3 r/at
+    r/at: + r/at 1
+    - r/at 1
+]
+r/number: func [] [ b/clip r/cells r/next ]
+r/tag: masm 1 [ LIT 16 DIV LIT 29609 @ ADD @ LIT 16 MOD LIT 16 MUL ARITY 1 EXIT ]
+r/place: masm 1 [ LIT T_STRING SUB LIT 1 ADD LIT 29609 ! ARITY 0 EXIT ]
+r/place r/cells
+r/mark?: func [i] [ either = -7 s/raw-at r/numbers i [ either = -7 s/raw-at r/numbers + i 1 [ = -7 s/raw-at r/numbers + i 2 ] [ 0 ] ] [ 0 ] ]
+;; to what is after the next mark, three times -7
+r/begin: func [] [
+    i: + r/off * 3 r/at
+    n: - s/raw-length r/numbers 2
+    loop/while [ either < i n [ - 1 r/mark? i ] [ 0 ] ] [ i: + i 1 ]
+    t/sure < i n 'printed
+    r/off: + i 3
+    r/at: 0
+]
+r/block: 6                        ;; the tag of a block
+;; passes one block; r/least is the least site in it that is not 0
+r/least: 0
+r/pass: func [] [
+    n: r/number
+    site: r/number
+    site: either < site 0 [ - - 0 site 1 ] [ site ]
+    either either site [ < site r/least ] [ 0 ] [ r/least: site ] [ none ]
+    loop/while [ > n 0 ] [ either = r/block r/tag r/next [ r/pass ] [ none ]  n: - n 1 ]
+]
+k/list: b/make w/most             ;; the cell that each word is, func last
+k/count: 0
+k/read: func [] [
+    r/begin
+    n: r/number
+    r/next
+    t/sure = n + w/count 3 'a-word-is-not-one-cell
+    k/count: + w/count 1
+    i: 0
+    loop/while [ < i k/count ] [ b/copy k/list i r/cells r/next 1  i: + i 1 ]
+    b/length! k/list k/count
+]
+;; ---- a module in cells: 7 * value + what it is ----
+;; 0 a word, by its place in the list of words   1 a number   2 a block   3 as it is   4 a number below 0   5 a site   6 one that depends on what is around it
+o/most: 120000
+o/cells: b/make o/most
+o/start: b/make 65                ;; where each module is; two cells before it: the hash of the words, and how many cells
+o/funcs: b/make 64
+o/base: 2
+o/count: 0
+o/put: func [i value kind] [ b/set o/cells + o/base i + * 7 value kind ]
+o/room: func [n] [
+    p: o/count
+    o/count: + p * 16 / + n 17 16
+    t/sure < + o/base o/count - o/most 3 'cells
+    k: p
+    loop/while [ < k o/count ] [ o/put k 0 3  k: + k 1 ]
+    o/put p n 3
+    p
+]
+;; o/number! ( out i array j by -> ): the number j, divided by `by`, as 1 or 4
+o/number!: masm 5 [
+    LIT 16 DIV LIT SCRATCH_C !
+    LIT 16 DIV ADD LIT T_STRING SUB LIT 1 ADD @ LIT SCRATCH_C @ DIV LIT SCRATCH_B !
+    LIT 16 DIV ADD LIT T_STRING SUB LIT 1 ADD LIT SCRATCH_A !
+    LIT SCRATCH_B @ LIT 0 LT ZBRANCH on-plus
+    LIT 4 LIT SCRATCH_B @ LIT 7 MUL SUB LIT SCRATCH_A @ ! ARITY 0 EXIT
+  on-plus:
+    LIT SCRATCH_B @ LIT 7 MUL LIT 1 ADD LIT SCRATCH_A @ ! ARITY 0 EXIT
+]
+;; the words of all modules, in the order in which they are needed; func is -1 until all are known
+a/index: b/make n/most            ;; 1 + its place
+a/list: b/make w/most
+a/count: 0
+a/given: 0                        ;; how many there were already, if words were given
+a/add: func [name] [
+    t/sure < a/count w/most 'words
+    b/set a/list a/count name
+    a/count: + a/count 1
+    b/set a/index name a/count
+]
+o/word: func [i name] [
+    either = name n/func [ o/put i -1 0 ] [
+        either s/raw-at a/index name [ none ] [ a/add name ]
+        o/put i - s/raw-at a/index name 1 0
+    ]
+]
+
+;; ---- a function, as the reader made it ----
+;; its sites count from the first of its own: that of its body, which is done before its parameters
+p/first: 0
+p/base: 0                         ;; how many functions of the module came before it
+p/total: 0
+p/mine: b/make 3000               ;; the site around each: 0 not seen   1 none   2 + a site
+p/none-yet: b/make 3000
+p/seen: 0
+p/dependent: 0
+p/taken: func [inside top] [
+    n: r/number
+    site: r/number
+    dep: < site 0
+    s: either dep [ - - 0 site 1 ] [ site ]
+    p: o/room n
+    either s [
+        s: - s p/first
+        t/sure either < s 0 [ 0 ] [ < s 3000 ] 'site
+        either s/raw-at p/mine s [ none ] [ b/set p/mine s + inside 2  p/seen: + p/seen 1 ]
+        either top [ none ] [ o/put + p 1 + s p/base either dep [ 6 ] [ 5 ] ]
+    ] [ s: -1 ]
+    p/dependent: dep
+    p/site: s
+    i: + p 2
+    e: + i n
+    tag: 0
+    j: 0
+    loop/while [ < i e ] [
+        j: r/next
+        tag: r/tag j
+        either = tag r/block [ o/put i + 6 p/taken s 0 2 ] [
+            either = tag 0 [ o/number! o/cells + o/base i r/cells j 16 ] [
+                tag: b/find k/list 0 k/count b/clip r/cells j
+                either < tag w/count [ o/word i s/raw-at w/list tag ] [
+                    either = tag w/count [ o/word i n/func ] [
+                        t/sure = 13 r/tag j 'a-cell-that-is-not-known
+                        o/put i b/clip r/cells j 3
+                    ]
+                ]
+            ]
+        ]
+        i: + i 1
+    ]
+    ;; what is inside it changed these
+    p/dependent: dep
+    p/site: s
+    p
+]
+p/site: 0
+q/most: 3000                      ;; the functions of a statement: where their blocks are, the number of the first, whether it depends
+q/spec: b/make q/most
+q/body: b/make q/most
+q/base: b/make q/most
+q/dep: b/make q/most
+q/count: 0
+q/next: 0
+g/parents: b/make 3000            ;; for each function of the module: 0, or 1 + the one around it
+p/function: func [j] [
+    ;; how many functions it is
+    e: f/after-func j
+    n: 0
+    loop/while [ < j e ] [ n: + n f/is j n/func  j: + j 1 ]
+    r/next                                                     ;; the reader's func
+    t/sure = r/block r/tag r/next 'printed
+    spec: r/at
+    r/pass
+    t/sure = r/block r/tag r/next 'printed
+    body: r/at
+    r/least: 1000000000
+    r/pass
+    after: r/at
+    p/first: r/least
+    p/base: p/total
+    b/copy p/mine 0 p/none-yet 0 3000
+    p/seen: 0
+    r/at: body
+    b/set q/body q/count p/taken -1 1
+    t/sure = 0 p/site 'site
+    b/set q/dep q/count p/dependent
+    r/at: spec
+    b/set q/spec q/count p/taken -1 1
+    r/at: after
+    b/set q/base q/count p/base
+    q/count: + q/count 1
+    t/sure < q/count q/most 'functions
+    ;; exactly its own functions have sites
+    p/total: + p/total n
+    t/sure < p/total 3000 'functions
+    t/sure = p/seen n 'sites
+    k: 0
+    loop/while [ < k n ] [
+        i: s/raw-at p/mine k
+        t/sure i 'sites
+        b/set g/parents + p/base k either = i 1 [ 0 ] [ - + p/base i 1 ]
+        k: + k 1
+    ]
+]
+
+;; ---- a statement ----
+;; NAME.again is a block that runs while its function does.  It says names only and is the same in every version, so the reader's own will do: a word
+p/pick?: func [i e] [ either < + i 1 e [ either f/is i n/invoke [ f/is + i 1 n/pick ] [ 0 ] ] [ 0 ] ]
+p/count: func [i e top] [
+    n: 0
+    loop/while [ < i e ] [
+        either f/func? i e [ n: + n 5  i: f/after-func i ] [
+            n: + n either top [ + 1 f/colon? i ] [ 1 ]
+            i: s/raw-at f/next i
+        ]
+    ]
+    n
+]
+p/made: func [c] [
+    ;; g2m/made: the function is made while its body has no site, as at the top of a source; then both get theirs
+    o/word c n/made-word
+    o/put + c 1 + 6 s/raw-at q/spec q/next 2
+    o/put + c 2 + 6 s/raw-at q/body q/next 2
+    o/put + c 3 s/raw-at q/base q/next 1
+    o/put + c 4 s/raw-at q/dep q/next 1
+    q/next: + q/next 1
+]
+;; done inside a function, NAME: would be a variable of that function's: at the top of a statement it is set 'NAME
+p/fill: func [c i e top] [
+    kind: 0
+    loop/while [ < i e ] [
+        kind: s/raw-at f/kind i
+        either f/func? i e [ p/made c  c: + c 5  i: f/after-func i ] [
+            either = kind 6 [
+                either p/pick? + i 1 s/raw-at f/next i [ o/word c p/text i ] [ o/put c + 6 p/block + i 1 s/raw-at f/next i 2 ]
+            ] [
+                either = kind 4 [ o/number! o/cells + o/base c f/value i 1 ] [
+                    either either top [ f/colon? i ] [ 0 ] [
+                        o/word c n/set  c: + c 1
+                        o/word c n/made "'" s/raw-at f/value i 0 1 ""
+                    ] [ o/word c s/raw-at f/value i ]
+                ]
+            ]
+            c: + c 1
+            i: s/raw-at f/next i
+        ]
+    ]
+]
+p/text: func [i] [ to n/texts put/form i to c/line n/new ]
+p/block: func [i e] [ p: o/room p/count i e 0  p/fill + p 2 i e 0  p ]
+p/statement: func [k] [
+    i: s/raw-at z/form k
+    e: s/raw-at z/end k
+    name: s/raw-at z/name k
+    q/count: 0
+    q/next: 0
+    p/funcs i e :p/function
+    p: 0
+    either < name 0 [ p: o/room p/count i e 1  p/fill + p 2 i e 1 ] [
+        p: o/room 7
+        o/word + p 2 n/set
+        o/word + p 3 n/made "'" name 0 0 ""
+        p/made + p 4
+    ]
+    p
+]
+
+;; ---- the names it gives a value ----
+;; while a module is loaded in steps these go to and fro between its values and the program's
+l/most: 3000
+l/list: b/make l/most
+l/count: 0
+l/in: b/make n/most
+l/add: func [name] [
+    either either = name n/sites [ 1 ] [ = s/raw-at l/in name + p/m 1 ] [ none ] [
+        t/sure < l/count l/most 'names
+        b/set l/in name + p/m 1  b/set l/list l/count name  l/count: + l/count 1
+    ]
+]
+l/find: func [k] [
+    i: s/raw-at z/form k
+    e: s/raw-at z/end k
+    b: 0
+    either >= s/raw-at z/name k 0 [ l/add s/raw-at z/name k  i: e ] [ none ]
+    loop/while [ < i e ] [
+        b: s/raw-at f/next i
+        either either f/is i n/set [ 1 ] [ f/is i n/piece ] [
+            either either < b e [ = 5 s/raw-at f/kind b ] [ 0 ] [
+                b: s/raw-at f/value b
+                t/sure = 39 n/char b 0 'set
+                l/add n/made "" b 1 0 ""
+            ] [ none ]
+        ] [ either f/colon? i [ l/add n/made "" s/raw-at f/value i 0 1 "" ] [ none ] ]
+        i: s/raw-at f/next i
+    ]
+]
+;; its name and how much room it needs, as g2m/module says them
+p/module-at: func [] [
+    k: 0
+    i: 0
+    e: 0
+    at: -1
+    loop/while [ either < at 0 [ < k z/count ] [ 0 ] ] [
+        i: s/raw-at z/form k
+        e: s/raw-at z/end k
+        loop/while [ either < at 0 [ < i e ] [ 0 ] ] [ either f/is i n/module [ at: + i 1 ] [ none ]  i: s/raw-at f/next i ]
+        k: + k 1
+    ]
+    t/sure >= at 0 'not-a-module
+    at
+]
+;; The first block: the names, the site around each site, the module's name, its room, and the statements
+p/module: func [] [
+    p/statements
+    o/count: 0
+    p/total: 0
+    top: + 2 o/room + z/count 4
+    k: 0
+    loop/while [ < k z/count ] [ o/put + + top 4 k + 6 p/statement k 2  k: + k 1 ]
+    l/count: 0
+    l/add n/of "g2m/units"
+    l/add n/of "g2m/modules"
+    l/add n/of "g2m/next"
+    k: 0
+    loop/while [ < k z/count ] [ l/find k  k: + k 1 ]
+    p: o/room l/count
+    o/put top + 6 p 2
+    k: 0
+    loop/while [ < k l/count ] [ o/word + + p 2 k s/raw-at l/list k  k: + k 1 ]
+    p: o/room p/total
+    o/put + top 1 + 6 p 2
+    k: 0
+    loop/while [ < k p/total ] [ o/put + + p 2 k s/raw-at g/parents k 1  k: + k 1 ]
+    k: p/module-at
+    o/word + top 2 s/raw-at f/value k
+    o/number! o/cells + + o/base top 3 f/value + k 1 1
+]
+
+;; ---- the files ----
+p/pool: 0
+p/hash: 0
+h/most: 100000
+;; p/fnv ( array from -> h ): FNV-1a of the bytes from `from` on.  S1 has no exclusive or: it is made for the low 8 bits, bit by bit
+p/fnv: masm 2 [
+    LIT 16 DIV LIT SCRATCH_A !
+    LIT T_STRING SUB DUP @ LIT SCRATCH_B ! LIT 1 ADD LIT SCRATCH_F !
+    LIT 2166136261 LIT SCRATCH_C !
+  fv-loop:
+    LIT SCRATCH_A @ LIT SCRATCH_B @ LT ZBRANCH fv-done
+    LIT SCRATCH_F @ LIT SCRATCH_A @ ADD @ LIT 29601 !
+    LIT SCRATCH_C @ LIT 29602 !
+    LIT 1 LIT SCRATCH_D !
+  fv-bit:
+    LIT SCRATCH_D @ LIT 256 LT ZBRANCH fv-next
+    LIT 29601 @ LIT SCRATCH_D @ DIV LIT 2 MOD ZBRANCH fv-same
+    LIT 29602 @ LIT SCRATCH_D @ DIV LIT 2 MOD ZBRANCH fv-one
+    LIT SCRATCH_C @ LIT SCRATCH_D @ SUB LIT SCRATCH_C !
+    BRANCH fv-same
+  fv-one:
+    LIT SCRATCH_C @ LIT SCRATCH_D @ ADD LIT SCRATCH_C !
+  fv-same:
+    LIT SCRATCH_D @ LIT 2 MUL LIT SCRATCH_D !
+    BRANCH fv-bit
+  fv-next:
+    LIT SCRATCH_C @ LIT 16777619 MUL LIT 4294967296 MOD LIT SCRATCH_C !
+    LIT SCRATCH_A @ LIT 1 ADD LIT SCRATCH_A !
+    BRANCH fv-loop
+  fv-done:
+    LIT SCRATCH_C @ LIT 16 MUL ARITY 1 EXIT
+]
+;; p/sum ( array i n -> s ): s = (x mod 2^32 + s) * 31 mod 2^32 over n cells; a cell below 0 counts as Python's % has it: none is
+p/sum: masm 3 [
+    LIT 16 DIV LIT SCRATCH_F !
+    LIT 16 DIV ADD LIT T_STRING SUB LIT 1 ADD LIT SCRATCH_A !
+    LIT 0 LIT SCRATCH_C !
+  su-loop:
+    LIT SCRATCH_F @ ZBRANCH su-done
+    LIT SCRATCH_A @ @ LIT 4294967296 MOD LIT SCRATCH_C @ ADD LIT 31 MUL LIT 4294967296 MOD LIT SCRATCH_C !
+    LIT SCRATCH_A @ LIT 1 ADD LIT SCRATCH_A !
+    LIT SCRATCH_F @ LIT 1 SUB LIT SCRATCH_F !
+    BRANCH su-loop
+  su-done:
+    LIT SCRATCH_C @ LIT 16 MUL ARITY 1 EXIT
+]
+;; 100 in a block: the reader takes only so much
+p/row: func [k] [ either = k * 100 / k 100 [ either k [ line " ]" ] [ none ] put/text "    [ " ] [ put/byte 32 ] ]
+p/words: func [slots] [
+    k: 0
+    loop/while [ < k a/count ] [ either k [ put/byte 32 ] [ none ]  put/name s/raw-at a/list k  k: + k 1 ]
+    p/hash: p/fnv c/line 0
+    b/length! c/line 0
+    put/byte 59 line "; made by pack"
+    line "["
+    line "g2m/packed-words: ["
+    k: 0
+    loop/while [ < k a/count ] [ p/row k  put/name s/raw-at a/list k  k: + k 1 ]
+    p/row k
+    line "func [ ] [ ] ]"
+    line "]"
+    put/text "g2m/packed-words-for: " put/int p/hash nl
+    put/byte 59 line "; places in the table of functions, for each slot as many as the module with the most functions needs"
+    put/text "g2m/packed-funcs: " put/int p/pool nl
+    line "g2m/site-pool: ["
+    k: 0
+    loop/while [ < k * p/pool slots ] [ p/row k  put/text "func [ ] [ ]"  k: + k 1 ]
+    either k [ line " ]" ] [ nl ]
+    line "]"
+    line "none"
+    line "]"
+]
+;; words.glon from before
+p/given-value: func [string] [
+    name: n/of string
+    p/inside p/given-from f/count
+    i: p/i
+    loop/while [ either < i p/e [ - 1 f/is i name ] [ 0 ] ] [ i: + i 1 ]
+    t/sure < + i 1 p/e 'words
+    + i 1
+]
+p/given-from: 0
+p/take-given: func [] [
+    p/given-from: f/count
+    f/read 0 s/raw-length t/text
+    p/hash: b/clip f/value p/given-value "g2m/packed-words-for:"
+    p/pool: b/clip f/value p/given-value "g2m/packed-funcs:"
+    i: p/given-value "g2m/packed-words:"
+    e: s/raw-at f/next i
+    i: + i 1
+    row: 0
+    k: 0
+    loop/while [ < i e ] [
+        k: + i 1
+        row: s/raw-at f/next i
+        loop/while [ < k row ] [
+            either f/is k n/func [ k: row ] [
+                a/add either f/block? k [ p/text k ] [ s/raw-at f/value k ]
+                k: s/raw-at f/next k
+            ]
+        ]
+        i: row
+    ]
+    a/given: a/count
+]
+p/given: func [given then] [ either given [ t/get-text "words.old" func [] [ p/take-given then ] ] [ then ] ]
+p/make: func [n given slots] [
+    t/sure < n 64 'modules
+    p/n: n
+    p/given given func [] [ p/read func [] [ t/get-numbers "printed" r/numbers r/most func [] [
+        p/words-of :w/plain
+        p/words-of :w/variables
+        p/modules given
+        either given [ p/write ] [ p/words slots  t/put "words.glon" :p/write ]
+    ] ] ]
+]
+p/modules: func [given] [
+    ;; the words were printed last
+    k: 0
+    loop/while [ < k p/n ] [ r/begin  b/set m/at k r/off  k: + k 1 ]
+    k/read
+    p/m: 0
+    loop/while [ < p/m p/n ] [
+        r/off: s/raw-at m/at p/m
+        r/at: 0
+        r/next r/next                                          ;; the block with all its functions
+        b/set o/start p/m o/base
+        p/module
+        b/set o/funcs p/m p/total
+        b/set o/start + p/m 1 + o/base + o/count 3             ;; between two: the sum of one, and two cells of the next
+        o/base: s/raw-at o/start + p/m 1
+        either given [ either either > a/count a/given [ 1 ] [ > p/total p/pool ] [ p/needs ] [ none ] ] [
+            either > p/total p/pool [ p/pool: p/total ] [ none ] ]
+        p/m: + p/m 1
+    ]
+]
+m/at: b/make 64
+p/needs: func [] [
+    to p/why put/int p/m put/text " needs new words or more functions:"
+    k: a/given
+    loop/while [ < k a/count ] [ put/byte 32 put/name s/raw-at a/list k  k: + k 1 ]
+    either = k a/given [ put/byte 32 put/int p/total ] [ none ]
+    p/refuse
+]
+p/report: b/make 5000
+b/length! p/report 0
+p/write: func [] [
+    to p/report put/int a/count put/text " words, " put/int p/pool line " functions a slot" to c/line
+    p/each func [then] [
+        i: s/raw-at o/start p/m
+        n: - - s/raw-at o/start + p/m 1 i 3
+        k: i
+        loop/while [ < k + i n ] [ either = -7 s/raw-at o/cells k [ b/set o/cells k * 7 a/count ] [ none ]  k: + k 1 ]
+        b/set o/cells - i 2 + 3 * 7 p/hash
+        b/set o/cells - i 1 + 3 * 7 n
+        b/set o/cells + i n + 3 * 7 p/sum o/cells - i 2 + n 2
+        put/one o/cells - i 2
+        put/numbers o/cells - i 1 + n 2 0
+        nl
+        to p/report put/int p/m put/text ": " put/int n put/text " cells, " put/int s/raw-at o/funcs p/m
+        put/text " functions, " put/int s/raw-length c/line line " bytes" to c/line
+        t/put p/name ".packed" :then
+    ] func [] [ put/some p/report 0 s/raw-length p/report  t/put "report.txt" func [] [ none ] ]
+]
+none
+]

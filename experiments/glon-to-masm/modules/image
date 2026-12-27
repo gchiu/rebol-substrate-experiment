@@ -1,0 +1,21 @@
+#!/bin/sh
+# image TARGET IN.masm.glon OUT.module.glon
+# Makes a compiled file into a module, for modules.glon: its masm words become numbers.  TARGET is the program that will load it:
+# the numbers are right for that one only, and the module checks it.
+# $GLON runs image.glon, as for glon-to-masm: OUT/glon of ../build.sh, or a faster one of the same profile.
+set -eu
+[ -n "${GLON:-}" ] && [ $# = 3 ] || { sed -n '2,5s/^# //p' "$0" >&2; exit 2; }
+H=$(cd "$(dirname "$0")" && pwd); W=$(mktemp -d); trap 'rm -rf "$W"' EXIT          # Glon may read and write only in here
+glon() {
+    "$GLON" --io-root "$W" --allow-file-read --allow-file-write "$H/../../s1-aot-glon/cells.glon" "$H/tokens.glon" "$H/image.glon" "$W/job.glon" > "$W/said" 2>&1 ||
+        { cat "$W/said" >&2; exit 3; }
+}
+# the numbers that TARGET prints, one on a line; $2 is loaded before the words
+numbers() { "$TARGET" "$H/../support.glon" "$H/../link.glon" $2 "$W/ask.glon" > "$W/printed" 2> "$W/error" || { cat "$W/error" >&2; exit 3; }; grep -E '^-?[0-9]+$' "$W/printed" > "$W/$1" || { echo "image: $TARGET printed nothing" >&2; exit 3; }; }
+TARGET=$1; cp "$2" "$W/in.glon"
+echo 'i/ask "in.glon" "ask.glon"' > "$W/job.glon"; glon
+{ echo '[ g2m-move: masm 0 ['; i=0; while [ $i -lt 59 ]; do echo EXIT; i=$((i + 1)); done; echo '] none ]'; } > "$W/move.glon"
+numbers a ''; numbers b "$W/move.glon"
+echo 'i/make "in.glon" "a" "b" "out.glon" "report.txt"' > "$W/job.glon"; glon
+[ -s "$W/report.txt" ] && [ -s "$W/out.glon" ] || { cat "$W/said" >&2; exit 3; }
+cp "$W/out.glon" "$3"; cat "$W/report.txt"

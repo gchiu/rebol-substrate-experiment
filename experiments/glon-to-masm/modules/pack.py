@@ -194,7 +194,7 @@ def main():
         done = [(name, [(k, new[old[v]]) if k == WORD else (k, v) for k, v in cells], n) for name, cells, n in done]
         h = 2166136261
         for c in ' '.join(words): h = (h ^ ord(c)) * 16777619 % 2 ** 32
-        open(out + '/words.glon', 'w', newline='\n').write(''';; made by pack.py
+        open(out + '/words.glon', 'w', newline='\n').write(''';; made by pack
 [
 g2m/packed-words: [
 %s
