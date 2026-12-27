@@ -19,6 +19,7 @@ SIZE = {'LIT': 2, 'INT': 2, 'ARITY': 2, 'ZBRANCH': 2, 'BRANCH': 5, 'CALL': 21, '
 OPERAND = {'LIT': 1, 'ZBRANCH': 1, 'BRANCH': 1, 'CALL': 17, 'JSR': 3}
 
 
+if hasattr(sys, 'set_int_max_str_digits'): sys.set_int_max_str_digits(0)      # a source may have a number of any length
 class No(Exception): pass
 
 
@@ -46,7 +47,7 @@ def read(text):
             while at < len(text) and digit(text[at]): at += 1
         else:
             while at < len(text) and text[at] not in ' \t\n\v\f\r[]': at += 1
-            if at - start > 60: raise No('a word of more than 60 letters: ' + text[start:at])
+            if at - start > 60: raise No('a word of more than 60 letters: ' + text[start:at][:200])
         stack[-1].append(text[start:at])
     if len(stack) > 1: raise No('[ without ]')
     return stack[0]
@@ -265,10 +266,10 @@ class Fn:
         if t == 'block': raise No('a block as a value')
         if t == 'number':
             n = int(x)
-            if not -HIGH - 1 <= n <= HIGH: raise No('a number too large: ' + x)
+            if not -HIGH - 1 <= n <= HIGH: raise No('a number too large: ' + x[:200])
             self.say('INT %d' % n); self.push(); self.k = 0; return i
         if t == 'string': raise No('a string')
-        if t == 'lit': raise No('a word as a value: ' + x)
+        if t == 'lit': raise No('a word as a value: ' + x[:200])
         if x == 'none': self.say('NONE'); self.push(); self.k = 1; return i
         if t == 'get':
             t, v = self.what(x[1:])
