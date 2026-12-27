@@ -1,8 +1,7 @@
 # Licensing and distribution audit
 
-- **Glon source:** no root `LICENSE` file exists in the repository at the
-  release commit. The source is published by the repository copyright holder;
-  no additional licence text is invented here.
+- **Glon source:** Apache License 2.0 (`LICENSE`, `NOTICE`), Copyright 2026 Graham Chiu, as decided by the owner
+  on 2026-12-05 for `release/v0.2.0`, with the exclusions that `NOTICE` names.
 - **CivetWeb 1.16:** MIT; full text at `third_party/civetweb/LICENSE.md`.
 - **OpenSSL 3:** Apache-2.0; full text at `release/OPENSSL-APACHE-2.0.txt`.
   Linux links to the system package; Windows HTTPS packages include the

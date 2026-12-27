@@ -1,0 +1,19 @@
+Glon
+Copyright 2026 Graham Chiu
+
+The original Glon source code in this repository is licensed under the
+Apache License, Version 2.0 (see LICENSE), subject to the exclusions below.
+
+Exclusions (not covered by this repository's Apache 2.0 grant):
+- third_party/ and experiments/glon-latex/web/katex/: third-party code under
+  their own licences (CivetWeb: MIT; KaTeX: MIT); see their LICENSE files.
+- demos/kaka/assets/: AI-generated images, excluded from the Apache 2.0
+  grant until their generation terms are verified.
+
+This product includes or links third-party software:
+- CivetWeb 1.16 (MIT), compiled into builds with the http feature.
+- OpenSSL 3 (Apache 2.0), linked by builds with the http feature.
+- SQLite (public domain), linked by builds with the sqlite feature.
+See release/THIRD-PARTY-NOTICES.md for details.  Written with
+the help of AI tools, among them Claude (Anthropic) and DeepSeek; see the Git
+history.
