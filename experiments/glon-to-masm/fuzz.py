@@ -149,6 +149,20 @@ def probe(masm):
         ' '.join('either g2m/number-at probe/%d [ n: 1 ] [ none ] g2m/put-number probe/%d 0' % (i, i) for i in range(len(at))), RAN, NOT)
 
 
+# with this loaded, memory is collected at every moment when compiled code has given over to the evaluator: while an error is made,
+# and for a `return` that goes astray.
+# What the stacks then hold must be values
+COLLECT = '''[ collect/now: masm 0 [ CALL collect ARITY 0 EXIT ]
+collect/and: func [ collect/x ] [ collect/now :collect/x ]
+collect/held: masm 0 [ LIT SCRATCH_A @ LIT -1 EQ ZBRANCH some CALL collect ARITY 0 EXIT some: LIT SCRATCH_A @ CALL collect ARITY 1 EXIT ]
+collect/astray: [ return collect/held ]
+g2m/put-block :g2m/astray 7 collect/astray
+g2m/put-block :g2m/astray 30 collect/astray
+g2m/put-block :g2m/raise 20 [ raise create-sin collect/and g2m/sin-type collect/and g2m/sin-id collect/and g2m/sin-arg ]
+none ]
+'''
+
+
 def one(a):
     """The program's own verdict, and one for each call"""
     glon, work, seed, compiler, only, k = a; r = random.Random(seed); src, calls = Gen(r).program() if seed else (open(only[0]).read(), only[1]); d = '%s/%d%s' % (work, seed, '' if seed else '-%d' % k); os.makedirs(d, exist_ok=True)
@@ -156,7 +170,7 @@ def one(a):
     texts = calls; s = w('src.glon', src); c = [w('c%02d.glon' % i, x + '\n') for i, x in enumerate(calls)]
     p = subprocess.run([*compiler, s, d + '/masm.glon', '--partial'], capture_output=True, text=True); n = re.search(r'(\d+) of (\d+) functions compiled', p.stdout)
     if not n: return seed, 'refused' if p.returncode == 1 else 'DIFFERENT', {'refused': len(c)}, p.stdout[-300:] + p.stderr[-300:], (0, 3)
-    before = [s, H + '/support.glon', H + '/link.glon', d + '/masm.glon']; n = int(n[1]), int(n[2]); skip = 3
+    more = [w('collect.glon', COLLECT)] if seed % 3 == 1 or not seed else []; before = [s, H + '/support.glon', H + '/link.glon', *more, d + '/masm.glon']; n = int(n[1]), int(n[2]); skip = 3
     before.append(w('probe.glon', probe(open(d + '/masm.glon').read()))); look = w('look.glon', '[ probe ]\n')
 
     def both(cs, limit):
