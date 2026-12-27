@@ -3,7 +3,7 @@
 Modules.olean) and by modules.glon itself: after each step both must have the same modules in the same places, as many open units, and as many closings."""
 import os, random, re, subprocess, sys, tempfile
 H = os.path.dirname(os.path.abspath(__file__)); UP = os.path.dirname(H); glon, count, seed = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]); r = random.Random(seed)
-SIZE = int(re.search(r'^g2m/arena-size: (\d+)', open(UP + '/modules/modules.glon').read(), re.M)[1])
+SIZE = int(re.search(r'^g2m/arena-size: (\d+)', open(UP + '/modules/arena.glon').read(), re.M)[1])
 # unpack.glon needs some packed words; none of them is used here
 STUB = '[ g2m/packed-words: [ [ none func [ ] [ ] ] ] g2m/packed-words-for: 0 g2m/packed-funcs: 1 g2m/site-pool: [ [ func [ ] [ ] ] ] none ]'
 WORDS = '''[
@@ -45,7 +45,7 @@ with tempfile.TemporaryDirectory() as d:
     open(d + '/words.glon', 'w').write(WORDS); open(d + '/stub.glon', 'w').write(STUB)
     for ops, want in zip(runs, model):
         open(d + '/go.glon', 'w').write('[\n' + ''.join('judge [ %s\n ]\ntell\n' % (DO[k] % (n, c)) for k, n, c in ops) + 'none\n]\n')
-        p = subprocess.run([glon, UP + '/support.glon', UP + '/link.glon', UP + '/modules/modules.glon', d + '/stub.glon', UP + '/modules/unpack.glon', d + '/words.glon', d + '/go.glon'], capture_output=True, text=True)
+        p = subprocess.run([glon, UP + '/support.glon', UP + '/link.glon', UP + '/modules/arena.glon', UP + '/modules/modules.glon', d + '/stub.glon', UP + '/modules/unpack.glon', d + '/words.glon', d + '/go.glon'], capture_output=True, text=True)
         got = ' '.join(x for x in p.stdout.split() if x.lstrip('-').isdigit()).split(' -1'); got = [g.strip() for g in got[:-1]]; steps += len(want); closings += int(want[-1].split()[-1])
         if got != want:
             bad += 1

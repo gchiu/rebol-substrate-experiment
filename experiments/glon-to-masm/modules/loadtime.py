@@ -4,7 +4,7 @@ on Windows too.  BIN has run/glon, run/fast and run/frozen.  The least of seven 
 import os, subprocess, sys, time
 b, w, H = (os.path.abspath(x) for x in sys.argv[1:4]); os.makedirs(w, exist_ok=True); os.chdir(w); UP = os.path.dirname(H); sys.path[:0] = [UP, H]
 s = open(H + '/replace.py').read(); r = {'__file__': H + '/replace.py', '__name__': 'r'}; exec(s[:s.rindex('main()')], r); r['versions'](b + '/run/glon')
-files = [UP + '/support.glon', UP + '/link.glon', H + '/modules.glon', 'steps/words.glon', H + '/unpack.glon', 'nasch.glon'] + [r['text'](v, open('steps-%s.packed' % v[-1]).read()) for v in ('va', 'vb')]
+files = [UP + '/support.glon', UP + '/link.glon', H + '/arena.glon', H + '/modules.glon', 'steps/words.glon', H + '/unpack.glon', 'nasch.glon'] + [r['text'](v, open('steps-%s.packed' % v[-1]).read()) for v in ('va', 'vb')]
 def least(who, body):
     f = r['write']('go.glon', '[ g2m/slots 3 40000 g2m/load va g2m/load vb count: 0 %s none ]' % body); t = 9
     for _ in range(7):

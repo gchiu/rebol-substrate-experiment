@@ -13,7 +13,7 @@ def python(*a): return subprocess.run([sys.executable, *a], check=True, capture_
 def image(name, *cmd): subprocess.run(cmd, env=dict(os.environ, S1_DUMP=os.path.abspath(name + '.txt')), check=True, stdout=subprocess.DEVNULL)
 source = open(m.PLACE['nasch']).read(); steps = write('steps.glon', source[:source.index('\n]\n', source.index('nasch-step: func')) + 3] + 'none\n]\n'); write('nasch.glon', source)
 python(UP + '/reference.py', 'steps.glon', 'steps.masm'); python(H + '/image.py', glon, 'steps.masm', 'steps.module')
-base = [UP + '/support.glon', UP + '/link.glon', H + '/modules.glon', 'nasch.glon']; once, twice = base + ['steps.module'], base + ['steps.module', 'steps.module']
+base = [UP + '/support.glon', UP + '/link.glon', H + '/arena.glon', H + '/modules.glon', 'nasch.glon']; once, twice = base + ['steps.module'], base + ['steps.module', 'steps.module']
 STEPS = "nasch-init-seed 1 nasch-init loop/range 'i 0 200 [ nasch-step ]"; none = write('none.glon', '[ nasch-seed ]')
 def calls(n): return write('calls%d.glon' % n, '[ %s nasch-seed ]' % ' '.join([STEPS] * n))
 W = os.path.abspath('.') + '/'

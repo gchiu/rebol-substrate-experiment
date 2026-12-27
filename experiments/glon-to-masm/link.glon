@@ -256,10 +256,12 @@ g2m/check-guard: func [word slot] [
         ]
     ] [ either = g2m/number-at slot + * g2m-n 16 9 [ none ] [ g2m/fail 'redefined word ] ]
 ]
+g2m/no-keeps: g2m/table 1                                  ;; for a unit that g2m/keeps-at gives nothing else: g2m/leave reads it in any case
 g2m/unit: func [depth guards plains locals functions] [
     g2m/close-older functions
     g2m-t: g2m/table + + + + 8 * 2 block-len guards block-len plains block-len locals * 2 block-len functions
     g2m-a: + 1 g2m/at g2m-t
+    g2m/put-number + g2m-a 2 + 1 g2m/at g2m/no-keeps
     g2m/put-number + g2m-a 3 depth
     g2m/put-number + g2m-a 4 block-len guards
     g2m/put-number + g2m-a 5 block-len plains

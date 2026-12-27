@@ -5,7 +5,7 @@ they are. What limits it is not the code space but the runtime's table of functi
 
     GLON=OUT/glon ../glon-to-masm area.glon area.masm.glon          # as always
     GLON=OUT/glon ./image OUT/run/glon area.masm.glon area.module.glon
-    OUT/run/glon ../support.glon ../link.glon modules.glon area.glon area.module.glon ...
+    OUT/run/glon ../support.glon ../link.glon arena.glon modules.glon area.glon area.module.glon ...
 
     g2m/unload 'area          ; its functions are the evaluator's again, and its room is free
 
@@ -14,7 +14,7 @@ they are. What limits it is not the code space but the runtime's table of functi
 `masm` is assembled by the reader, one block after another, and the reader never goes back. A compiled file can be loaded at any time in a session, but its room is
 gone for good, also after its functions have been replaced: a module of 284 cells can be loaded 9 times and then the code space is full.
 
-So here one masm block is set aside once, the *arena* (2,040 cells; its size is one line in `modules.glon`). A module is a compiled file in which the code is
+So here one masm block is set aside once, the *arena* (2,040 cells; its size is one line in `arena.glon`). A module is a compiled file in which the code is
 written as numbers, and Glon writes them into the arena. `image` makes it: the program that will load it reads the code at two places, and what
 differs is an address. It also says where each word begins, and so how long it is: nothing else has to know what masm becomes. The rest of the compiled file is the same text. A module checks that it is loaded into the Glon it was made with.
 

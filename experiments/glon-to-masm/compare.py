@@ -2,7 +2,8 @@
 """compare.py GLON WORK N [SEED] [FILE.glon ...] [--stops K] -- compile.glon and reference.py must do the same with a source: the same file, or
 the same reasons not to make one.  The sources are the files named, those in programs/ and refused/, and N random ones: half as
 fuzz.py makes them, half of those then damaged (a word or bracket lost, doubled or changed), so that refusals are compared too.
-The last lines count all of them.  GLON runs the compiler in Glon: OUT/glon of build.sh.  Every source is compiled with --partial and without.
+The last lines count all of them.  GLON runs the compiler in Glon: OUT/glon of build.sh.  Every source is compiled with --partial and without, and
+the random ones also --sealed-for a text that names some of their functions.  And base.glon must have its words as they are in cells.glon.
 
 Two results that are the same are not enough: each must be right by itself (a whole file, or a reason why there is none), all of programs/ must compile, and
 every source must have been compared.  STOPS: the compiler in Glon has less room than Python, and stops when a source is too large or too deep.  Such a source
@@ -36,7 +37,7 @@ def result(p, o):
         elif not text: wrong = 'an empty file'
         elif not text.endswith(b'\nnone\n]\n'): wrong = 'a file without its end'
         elif not mark or hashlib.sha256(CONTENT.sub(b'', text)).hexdigest().encode() != mark[1]: wrong = 'a file that its own hash does not fit'
-        elif not n or not int(n[1]) or len(re.findall(rb'(?m)^\S+\.entry: g2m/entry ', text)) != int(n[1]): wrong = 'not as many functions in the file as it says'
+        elif not n or not int(n[1]) or len(re.findall(rb'(?m)^(?:\S+\.entry: g2m/entry|g2m/sealed-entry) ', text)) != int(n[1]): wrong = 'not as many functions in the file as it says'
     elif p.returncode == 0: wrong = 'exit 0, but no file'
     elif p.returncode != 1 or not said.strip() or re.search(r'Traceback|\bhalted\b|^glon: |No such file', said, re.M): wrong = 'exit %d and no file, but no reason' % p.returncode
     return p.returncode, said, text, wrong
@@ -50,7 +51,11 @@ def one(a):
     with_ = [x for l in libs for x in ('--with', l)]
     if text is not None: open(s, 'w').write(text)
     else: open(s, 'wb').write(open(name if os.path.isabs(name) else H + '/' + name, 'rb').read())
-    for partial in [], ['--partial']:
+    ways = [], ['--partial']
+    if text is not None:
+        names = re.findall(r'(?m)^([^\s:";]+): func ', text); r = random.Random(name); open(d + '/users.glon', 'w').write('[ %s none ]\n' % ' '.join(r.sample(names, len(names) // 2)))
+        ways += ['--partial', '--sealed-for', d + '/users.glon'],
+    for partial in ways:
         for who in [H + '/glon-to-masm'], [sys.executable, H + '/reference.py']:
             o = d + '/out%d' % len(out); p = subprocess.run([*who, s, o, *partial, *with_], capture_output=True, text=True, env={**os.environ, 'GLON': glon})
             p.stdout = p.stdout.replace(s + ': ', ''); p.stderr = p.stderr.replace(s + ': ', ''); out.append(result(p, o))
@@ -59,9 +64,15 @@ def one(a):
     for why, sign in ('too large for Glon', 'source-too-large'), ('too deep for Glon', 'source-too-deep'):
         if all(x[0] == 3 and sign in x[1] and x[2] is None for x in out[::2]) and not any(x[3] for x in out[1::2]): return name, why, 'nothing was compared', files
     for k, x in enumerate(out):
-        if x[3]: return name, 'BROKEN', '%s\n  %s%s: %s; %.300s' % (d, 'Python' if k % 2 else 'Glon', ' --partial' * (k > 1), x[3], x[1]), files
-    if out[0] == out[1] and out[2] == out[3]: shutil.rmtree(d); return name, 'compiled' if out[0][2] else 'part' if out[2][2] else 'refused', '', files
-    k = 0 if out[0] != out[1] else 2; return name, 'DIFFERENT', '%s\n  Glon:   %s %.300s\n  Python: %s %.300s' % (d, out[k][0], out[k][1], out[k + 1][0], out[k + 1][1]), files
+        if x[3]: return name, 'BROKEN', '%s\n  %s%s: %s; %.300s' % (d, 'Python' if k % 2 else 'Glon', ('', ' --partial', ' --sealed-for')[k // 2], x[3], x[1]), files
+    if out[::2] == out[1::2]: shutil.rmtree(d); return name, 'compiled' if out[0][2] else 'part' if out[2][2] else 'refused', '', files
+    k = next(k for k in range(0, len(out), 2) if out[k] != out[k + 1]); return name, 'DIFFERENT', '%s\n  Glon:   %s %.300s\n  Python: %s %.300s' % (d, out[k][0], out[k][1], out[k + 1][0], out[k + 1][1]), files
+
+
+def base_is_right():
+    """Is every word of base.glon in cells.glon, the same but for comments and space?"""
+    words = lambda f: dict(re.findall(r'(?m)^([^\s:;"]+): ((?:masm|raw|func)\b.*?)(?=^[^\s:;"]+: |^none|\Z)', re.sub(r'("[^"\n]*")|;[^\n]*', lambda m: m[1] or '', open(f).read()), re.S))
+    a, b = words(H + '/base.glon'), words(H + '/../s1-aot-glon/cells.glon'); return len(a) >= 18 and all(k in b and a[k].split() == b[k].split() for k in a)
 
 
 def main():
@@ -85,6 +96,7 @@ def main():
             if name.startswith('programs/') and how != 'compiled' or name.startswith('refused/') and how == 'compiled': bad.append('%s: %s' % (name, how))
     stopped = sum(count.get(k, 0) for k in ('too large for Glon', 'too deep for Glon')); wrong = count.get('DIFFERENT', 0) + count.get('BROKEN', 0)
     if len(own['programs']) < 5 or len(own['refused']) < 4: bad.append('programs/ or refused/ is not complete')
+    if not base_is_right(): bad.append('base.glon and ../s1-aot-glon/cells.glon differ')
     if stopped != stops: bad.append('%d sources were not compared, since the compiler in Glon stopped; expected %d (--stops)' % (stopped, stops))
     if done + stopped + wrong != len(jobs): bad.append('sources are missing')
     if made[0] != made[1] and not stopped and not wrong: bad.append('not as many files from one as from the other')

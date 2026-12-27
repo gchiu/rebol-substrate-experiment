@@ -55,8 +55,8 @@ program() {
     { echo "$answer"; echo 7777; } > "$d/both"
     said "$d/evaluated" "$src" "$d/call.glon"
     said "$d/compiled" "$src" "$M/support.glon" "$M/link.glon" "$d/$p.masm" "$d/call.glon" "$d/entered.glon"
-    said "$d/as-module" "$M/support.glon" "$M/link.glon" "$N/modules.glon" "$src" "$d/$p.module" "$d/call.glon" "$d/entered.glon"
-    said "$d/as-packed" "$M/support.glon" "$M/link.glon" "$N/modules.glon" "$d/words.glon" "$N/unpack.glon" "$src" "$d/text.glon" "$d/load.glon" "$d/call.glon" "$d/entered.glon"
+    said "$d/as-module" "$M/support.glon" "$M/link.glon" "$N/arena.glon" "$N/modules.glon" "$src" "$d/$p.module" "$d/call.glon" "$d/entered.glon"
+    said "$d/as-packed" "$M/support.glon" "$M/link.glon" "$N/arena.glon" "$N/modules.glon" "$d/words.glon" "$N/unpack.glon" "$src" "$d/text.glon" "$d/load.glon" "$d/call.glon" "$d/entered.glon"
     cmp "$d/evaluated" "$d/answer" || { echo "$p, evaluated: $(tail -1 "$d/evaluated"), not $answer"; return 1; }
     for w in compiled as-module as-packed; do cmp "$d/both" "$d/$w" || { echo "$p, $w: $(tail -2 "$d/$w" | tr '\n' ' '), not $answer and 7777"; return 1; }; done
     echo "$p: $answer four ways, three of them in compiled code"

@@ -104,6 +104,15 @@ MISTAKES = [                                                    # what, in which
     ('raise leaves what was on the stack', 'support.glon', "LIT SCRATCH_A ! LIT 0 @ LIT REG_SP !\n    LIT SCRATCH_A @ LIT SCRATCH_B", "LIT SCRATCH_A ! LIT 0 @ DROP LIT 0 DROP\n    LIT SCRATCH_A @ LIT SCRATCH_B"),
     ('raise of any value makes a SIN!', R, "LIT %d BRANCH {throw}' % made", "LIT %d BRANCH {throw}' % 1"),
     ('raise as a needless jump', R, "if back(n) == ('BRANCH', w): del out[-n]", "if back(n) == ('BRANCH', w) or back(n) == ('BRANCH', '{throw}') and w == 'L16': del out[-n]"),
+    # sealed units, and what the compiler does to have room for itself
+    ('sealed: leaving compiled code reads a table that is not there', 'link.glon', "    g2m/put-number + g2m-a 2 + 1 g2m/at g2m/no-keeps\n", "", 'sealed.py'),
+    ('sealed: a function that cannot go on gives none', 'link.glon', "g2m/w.= g2m-s none [ g2m/fail 'sealed 0 ] [ none ]", "g2m/w.= g2m-s none [ return none ] [ none ]", 'sealed.py'),
+    ('sealed: what was refused gives none', 'link.glon', "g2m/sealed-block: [ g2m/sealed ]", "g2m/sealed-block: [ none ]", 'sealed.py'),
+    ('sealed: the functions have the numbers of others', 'link.glon', "g2m/number-at + + 1 j g2m/at g2m/records-table ]", "g2m/number-at + + 1 / j 2 g2m/at g2m/records-table ]", 'sealed.py'),
+    ('packed output: one character is lost', 'write.glon', "    LIT 7 LIT SCRATCH_C !\n  pk-byte:", "    LIT 6 LIT SCRATCH_C !\n  pk-byte:", 'compare.py'),
+    ('packed output: what does not fill a cell is lost', 'write.glon', "    b/length! c/line rest\n", "    b/length! c/line 0\n", 'compare.py'),
+    ('the stack need of a call does not count what that calls', R, "return max(need.values())", "return max(own.values())", 'sealed.py'),
+    ('a word of base.glon is not the one of cells.glon', 'base.glon', "    LIT SCRATCH_A @ LIT 16 MUL ARITY 1 EXIT\n", "    LIT SCRATCH_A @ LIT 16 MUL LIT 0 ADD ARITY 1 EXIT\n", 'compare.py'),
 ]
 
 
@@ -118,8 +127,8 @@ def main():
         what, name, old, new = MISTAKES[k][:4]; test = (MISTAKES[k][4:] or ('fuzz.py',))[0]; d = '%s/%d' % (work, k); shutil.rmtree(d, True); shutil.copytree(H, d, ignore=shutil.ignore_patterns('lean', 'results', '__pycache__')); text = open('%s/%s' % (d, name)).read()
         if text.count(old) != 1: sys.exit('%d times in %s: %s' % (text.count(old), name, old))
         open('%s/%s' % (d, name), 'w').write(text.replace(old, new))
-        p = subprocess.run([sys.executable, d + '/' + test] + ([os.path.dirname(os.path.dirname(glon)), d + '/work', '30', '0'] if test == 'modules/replace.py' else [glon, d + '/work', {'modules/test.py': '3', 'modules/packed.py': '6'}.get(test, n), '1']), capture_output=True, text=True, env=dict(os.environ, GLON_TASK=os.path.abspath(H + '/../../modules/task.glon')))
-        m = re.search(r'DIFFERENT (\d+)', p.stdout) or (re.search(r'(\d+) differ', p.stdout) if test in ('modules/test.py', 'modules/packed.py') and p.returncode else None) or (re.search(r'([1-9]\d*)', str(p.stdout.count(' WRONG '))) if test == 'modules/replace.py' else None); shutil.rmtree(d); return what, m, p.stderr[-200:]
+        p = subprocess.run([sys.executable, d + '/' + test] + ([os.path.dirname(os.path.dirname(glon)), d + '/work', '30', '0'] if test == 'modules/replace.py' else [os.path.dirname(os.path.dirname(glon)) + '/glon', d + '/work', '20', '1'] if test == 'compare.py' else [glon, d + '/work', {'modules/test.py': '3', 'modules/packed.py': '6'}.get(test, n), '1']), capture_output=True, text=True, env=dict(os.environ, GLON_TASK=os.path.abspath(H + '/../../modules/task.glon')))
+        m = re.search(r'DIFFERENT (\d+)', p.stdout) or (re.search(r'(\d+) differ', p.stdout) if test in ('modules/test.py', 'modules/packed.py') and p.returncode else None) or (re.search(r'([1-9]\d*)', str(p.stdout.count(' WRONG '))) if test == 'modules/replace.py' else re.search(r'(WRONG|BROKEN)', p.stdout) if test in ('compare.py', 'sealed.py') and p.returncode else None); shutil.rmtree(d); return what, m, p.stderr[-200:]
     with ThreadPoolExecutor(2) as pool:
         for what, m, error in pool.map(one, which): missed += not m; print('%-55s %s' % (what, '%s programs differ' % m[1] if m else 'NOT NOTICED ' + error), flush=True)
     sys.exit(missed > 0)

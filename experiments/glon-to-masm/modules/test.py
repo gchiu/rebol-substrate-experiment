@@ -9,7 +9,7 @@ import os, random, re, shutil, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 H = os.path.dirname(os.path.abspath(__file__)); UP = os.path.dirname(H); sys.path.insert(0, UP)
 from fuzz import Gen, probe, RAN, NOT, BLOCKS, TEXTS
-NEEDS = [UP + '/support.glon', UP + '/link.glon', H + '/modules.glon']
+NEEDS = [UP + '/support.glon', UP + '/link.glon', H + '/arena.glon', H + '/modules.glon']
 # room that is given back is filled with a number that is no instruction: were anything still to go there, the machine would stop
 POISON = '''[ g2m/forget-only: :g2m/forget
 g2m/forget: func [from to] [ g2m/forget-only from to  i: from  g2m/w.loop/while [ g2m/w.< i to ] [ g2m/put-number i 99  i: g2m/w.+ i 1 ] ] none ]'''
@@ -88,7 +88,7 @@ PADS = ['[ pad: func [ q ] [ q q ] none ]', '[ pad: reduce [ 1 2 3 4 5 6 7 ] non
 def tasks(glon, work):
     """Three tasks wait in the middle of leaving compiled code, while their module is taken out and another is loaded.  Beside the task module there is little
     room for code, so the arena is small"""
-    k = Maker(glon, work + '/tasks'); small = open(H + '/modules.glon').read(); small = k.file(small.replace(' '.join(['EXIT'] * 120), ' '.join(['EXIT'] * 26)).replace('arena-size: 2040', 'arena-size: 442'))
+    k = Maker(glon, work + '/tasks'); small = open(H + '/arena.glon').read(); small = k.file(small.replace(' '.join(['EXIT'] * 120), ' '.join(['EXIT'] * 26)).replace('arena-size: 2040', 'arena-size: 442'))
     v1 = k.file("[ slow: func [ a ] [ yield * a 10 ] from: reduce [ :slow ] ask: func [ n ] [ + 1 inner n ] inner: func [ n ] [ x: block-at from 0 + n x n ] ]")
     v2 = k.file("[ ask: func [ n ] [ + 2 inner n ] inner: func [ n ] [ x: block-at from 0 - x n n ] ]"); m1 = k.module(v1)[0]; all2 = k.file(open(v1).read()[:open(v1).read().index('ask:')] + open(v2).read()[2:]); m2 = k.module(all2)[0]
     keep = k.file("[ keep!: masm 3 [ LIT SCRATCH_C ! LIT SCRATCH_B ! DUP LIT 16 MOD SUB LIT SCRATCH_A ! LIT SCRATCH_C @ LIT SCRATCH_A @ LIT 2 ADD LIT SCRATCH_B @ LIT 16 DIV ADD ! ARITY 0 EXIT ] answers: [ 0 0 0 0 0 0 ] ]")
@@ -98,7 +98,7 @@ def tasks(glon, work):
     look = "keep! seen 0 g2m/leaving keep! seen 1 g2m/w.block-at g2m/modules 2 g2m/unload 'ask keep! seen 2 g2m/w.= none g2m/modules"
     end = k.file('[ tasks/error ]'); again = k.file("[ keep! seen 4 g2m/leaving g2m/sweep keep! seen 5 g2m/w.= none g2m/w.block-at g2m/modules 0 seen ]"); seen = k.file("[ seen: reduce [ 0 0 0 0 0 0 ] none ]");
     task = os.environ.get('GLON_TASK') or UP + '/../../modules/task.glon'; x = run(glon, [task, keep, v1, later, k.file(swap % ('', '')), end])
-    return x, run(glon, [task, *NEEDS[:2], small, k.file(POISON), keep, seen, v1, m1, both, k.file(swap % (look, 'keep! seen 3 g2m/w.block-at g2m/modules 2')), end, again])
+    return x, run(glon, [task, *NEEDS[:2], small, NEEDS[3], k.file(POISON), keep, seen, v1, m1, both, k.file(swap % (look, 'keep! seen 3 g2m/w.block-at g2m/modules 2')), end, again])
 
 
 def tidy(p): return re.sub(r'^#\[(func|raw)\]\n|^none\n', '', re.sub(r'(SIN! escape \w+) \d+', r'\1 #', p.stdout), flags=re.M)

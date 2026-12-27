@@ -19,7 +19,7 @@ live      the traffic simulation goes on while its rules are read from disk, ROU
 import os, re, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 H = os.path.dirname(os.path.abspath(__file__)); UP = os.path.dirname(H); R = os.path.abspath(UP + '/../..'); sys.path.insert(0, H); import pack
-S, L, M, U = UP + '/support.glon', UP + '/link.glon', H + '/modules.glon', H + '/unpack.glon'
+S, L, A, M, U = UP + '/support.glon', UP + '/link.glon', H + '/arena.glon', H + '/modules.glon', H + '/unpack.glon'
 WANT = {'errors': '0 0 0 1 0 0 0', 'hard': '18 18 9 9 18 9 165 1 165 18 9 18 70 18 18 1 12 165 70 63 1 70', 'once': '12 1001 0 1002 70', 'between': '1 0 0 0 1 0 0 1', 'gone': '165 1 1 165', 'steps': '27 0 0 0 0 0', 'tasks': '12 16 0 0 16 0', 'held': '0 1 1 0 1 1 0 0', 'full': '0 0 1 1 0 0 1 1 0 0 1 1 0 0 1 1 0 0 1 1 0 0 1 1 0 0', 'names 33': '1 1 0', 'names 34': '165 70 0', 'plain': '165 1 70 18 1 165 18 1'}
 TURNS = '''[ g2m/slots 3 8192  rounds: 0  wrong: 0
 turn: func [ text want other ] [ g2m/load text  either = want sum 5 [ none ] [ set 'wrong + wrong 1 ]  either = other odd 0 [ none ] [ set 'wrong + wrong 1 ]  set 'rounds + rounds 1 ]
@@ -42,7 +42,7 @@ def text(name, packed):
     return write(name + '.glon', '[\n%s: ""\n' % name + ''.join("set '%s s/+ %s \"%s\"\n" % (name, name, packed[i:i + 480].replace('\n', ' ')) for i in range(0, len(packed), 480)) + 'none\n]\n')
 
 
-def smaller(name, cells): return write(name, read(M).replace(' '.join(['EXIT'] * 120), ' '.join(['EXIT'] * (cells // 17))).replace('arena-size: 2040', 'arena-size: %d' % cells))
+def smaller(name, cells): return write(name, read(A).replace(' '.join(['EXIT'] * 120), ' '.join(['EXIT'] * (cells // 17))).replace('arena-size: 2040', 'arena-size: %d' % cells))
 def small_tasks():
     """the task module without the words that this does not use: with all of them there is no room for the loader's own code"""
     t = read(os.environ.get('GLON_TASK') or R + '/modules/task.glon')
@@ -77,12 +77,12 @@ def versions(glon):
 def live(build, rounds):
     glon = build + '/run/glon'; source, other = versions(glon)
     # beside the file module there is less room for code
-    small = smaller('modules-small.glon', 1445)
+    small = smaller('arena-small.glon', 1445)
     nasch = 'nasch.glon'; n = write('rounds.glon', '[ rounds: %d none ]' % rounds); program = H + '/replace/live.glon'
     i = other.index('nasch-rule123: func'); rule = other[i:other.index('\n]\n', i) + 2].replace('nasch-rule123: func', 'rule-b: func', 1)
     ref = write('evaluated.glon', '''[ rule-a: :nasch-rule123 %s nasch-init-seed 1 nasch-init %s
 k: rounds  loop/while [ > k 0 ] [ either = k * 2 / k 2 [ nasch-rule123: :rule-a ] [ nasch-rule123: :rule-b ]  loop/repeat 5 [ nasch-step ]  print look  k: - k 1 ] none ]''' % (rule, re.search(r'^look: .*$', read(program), re.M)[0]))
-    want = run(glon, nasch, n, ref); got = run(build + '/glon', '--io-root', '.', '--allow-file-read', S, L, small, R + '/modules/file.glon', nasch, 'steps/words.glon', U, 'lhp.glon', n, program)
+    want = run(glon, nasch, n, ref); got = run(build + '/glon', '--io-root', '.', '--allow-file-read', S, L, small, M, R + '/modules/file.glon', nasch, 'steps/words.glon', U, 'lhp.glon', n, program)
     # at the end the expression that called back is still in permanent memory: some cells
     ok = len(want) == rounds and got[1:-1] == want and 0 <= int(got[-1]) - int(got[0]) < 16
     return ok, '%d replacements while it ran; the last state %s, evaluated %s; permanent memory up to %s, then %s' % (len(got) - 2, got[-2], want[-1], got[0], got[-1])
@@ -94,11 +94,11 @@ def main():
     os.makedirs(work, exist_ok=True); os.chdir(work); src = read(H + '/test.py'); ns = {'__file__': H + '/test.py', '__name__': 'test'}; exec(compile(src.replace('\nmain()\n', '\n'), 'test.py', 'exec'), ns)
     one = ns['V1']; module(glon, 'one', one); module(glon, 'two', one.replace('[ * scale * w h ]', '[ + scale * w h ]').replace('[ + n deep - n 1 i ]', '[ * 2 + n deep - n 1 i ]'))
     os.environ['SLOTS'] = '5'; python(H + '/pack.py', glon, '.', 'one.glon', 'one.masm', 'one.module', 'two.glon', 'two.masm', 'two.module'); packed = read('one.packed'); cut = packed[:packed.rindex(' ', 0, 3000) + 1]
-    write('lhp.glon', '[ lhp: func [] [ g2m/number-at 25035 ] none ]'); base = [S, L, M, 'words.glon', U, 'one.glon', text('v1', packed), text('v2', read('two.packed')), text('v3', cut), 'lhp.glon']
-    tasks = [small_tasks(), S, L, smaller('modules-tasks.glon', 952)] + base[3:]
-    ordinary = [S, L, M, write('gc.glon', '[ gc: masm 0 [ CALL collect ARITY 0 EXIT ] none ]'), 'one.glon', 'one.module', staged()]; n = reloads // 2; turns = write('turns.glon', TURNS % n); jobs = []
+    write('lhp.glon', '[ lhp: func [] [ g2m/number-at 25035 ] none ]'); base = [S, L, A, M, 'words.glon', U, 'one.glon', text('v1', packed), text('v2', read('two.packed')), text('v3', cut), 'lhp.glon']
+    tasks = [small_tasks(), S, L, smaller('arena-tasks.glon', 952), M] + base[4:]
+    ordinary = [S, L, A, M, write('gc.glon', '[ gc: masm 0 [ CALL collect ARITY 0 EXIT ] none ]'), 'one.glon', 'one.module', staged()]; n = reloads // 2; turns = write('turns.glon', TURNS % n); jobs = []
     for g in [glon] + others:
-        for name, want, files in ('hard', WANT['hard'], base + [H + '/replace/hard.glon']), ('once', WANT['once'], ordinary + [H + '/replace/once.glon']), ('between', WANT['between'], base + [H + '/replace/between.glon']), ('steps', WANT['steps'], base + [H + '/replace/steps.glon']), ('tasks', WANT['tasks'], tasks + [H + '/replace/tasks.glon']), ('held', WANT['held'], tasks + [H + '/replace/held.glon']), ('errors', WANT['errors'], tasks + [H + '/replace/errors.glon']), ('plain', WANT['plain'], base[:2] + [smaller('modules-plain.glon', 1156)] + base[3:6] + ['one.masm'] + base[6:] + [H + '/replace/plain.glon']), ('full', WANT['full'], tasks + [H + '/replace/full.glon']), ('names 33', WANT['names 33'], tasks + [many(33), H + '/replace/names.glon']), ('names 34', WANT['names 34'], tasks + [many(34), H + '/replace/names.glon']), ('gone', WANT['gone'], ordinary + [H + '/replace/gone.glon']), ('reloads', '%d 0 0' % (2 * n + 1), base + [turns]):
+        for name, want, files in ('hard', WANT['hard'], base + [H + '/replace/hard.glon']), ('once', WANT['once'], ordinary + [H + '/replace/once.glon']), ('between', WANT['between'], base + [H + '/replace/between.glon']), ('steps', WANT['steps'], base + [H + '/replace/steps.glon']), ('tasks', WANT['tasks'], tasks + [H + '/replace/tasks.glon']), ('held', WANT['held'], tasks + [H + '/replace/held.glon']), ('errors', WANT['errors'], tasks + [H + '/replace/errors.glon']), ('plain', WANT['plain'], base[:2] + [smaller('arena-plain.glon', 1156), M] + base[4:7] + ['one.masm'] + base[7:] + [H + '/replace/plain.glon']), ('full', WANT['full'], tasks + [H + '/replace/full.glon']), ('names 33', WANT['names 33'], tasks + [many(33), H + '/replace/names.glon']), ('names 34', WANT['names 34'], tasks + [many(34), H + '/replace/names.glon']), ('gone', WANT['gone'], ordinary + [H + '/replace/gone.glon']), ('reloads', '%d 0 0' % (2 * n + 1), base + [turns]):
             jobs.append((name + ', ' + os.path.basename(g), lambda g=g, want=want, files=files: (lambda got: (got == want, got))(' '.join(run(g, *files)))))
         low, high = map(int, os.environ.get('SESSIONS', '1-4').split('-'))
         for seed in range(low, high + 1) if high else (): jobs.append(('stress %d, %s' % (seed, os.path.basename(g)), lambda g=g, seed=seed: stress(g, tasks, seed)))

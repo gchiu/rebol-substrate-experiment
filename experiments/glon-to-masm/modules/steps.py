@@ -13,7 +13,7 @@ def main():
     src = open(UP + '/latency.py').read(); ns = {'__file__': UP + '/latency.py', '__name__': 'l'}; exec(src, ns); G = ns['build'](b, w)
     # the two versions, made as replace.py does
     src = open(H + '/replace.py').read(); rp = {'__file__': H + '/replace.py', '__name__': 'r'}; exec(src[:src.rindex('main()')], rp); rp['versions'](b + '/run/glon')
-    files = [UP + '/support.glon', UP + '/link.glon', H + '/modules.glon', 'steps/words.glon', H + '/unpack.glon', 'nasch.glon'] + [rp['text'](v, open('steps-%s.packed' % v[-1]).read()) for v in ('va', 'vb')]
+    files = [UP + '/support.glon', UP + '/link.glon', H + '/arena.glon', H + '/modules.glon', 'steps/words.glon', H + '/unpack.glon', 'nasch.glon'] + [rp['text'](v, open('steps-%s.packed' % v[-1]).read()) for v in ('va', 'vb')]
     go = rp['write']('go.glon', '''[ g-tick: masm 1 [ LIT 16 DIV PRINT LIT 424242 PRINT ARITY 0 EXIT ]  g2m/slots 3 40000  nasch-init-seed 1  nasch-init
 ticks: func [ text ] [ g2m/load-begin text  more: 1  g-tick 0  loop/while [ more ] [ now: g2m/phase  more: g2m/load-step  g-tick now ] ]
 g2m/load va g2m/load vb ticks va ticks vb loop/repeat 5 [ nasch-step ] print nasch-seed none ]''')
