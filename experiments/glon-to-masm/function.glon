@@ -57,7 +57,7 @@ k/most: 10000
 k/count: 0
 k/from: b/make k/most
 k/to: b/make k/most
-;; errors: 32 * kind + word, or 1000 + a name
+;; errors: 32 * kind + word, or 1000 + a name; 65 is 64, overflow, with a raw number on the stack that has to go first
 e/most: 1500
 e/count: 0
 e/code: b/make e/most

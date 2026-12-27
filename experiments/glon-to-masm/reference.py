@@ -25,6 +25,9 @@ class No(Exception): pass
 class Block(list): pass
 
 
+RAW = 65      # overflow as well, but the sum, a raw number, is still on the stack: the collector would take it for a value, so it is dropped first
+
+
 def read(text):
     """The source as the reader sees it: words and numbers as text, strings with their quote, blocks as lists"""
     text = re.sub(r';;[^\n]*', '', text); at = 0; stack = [Block()]
@@ -285,12 +288,14 @@ class Fn:
     def got(self, k): self.push(); self.k = k; self.known = None
 
     def do_add(self, op, b, i):
-        i, k = self.two(op, b, i); over = self.error(2, op)
+        i, k = self.two(op, b, i)
         if k is not None and abs(k) < 2 ** 40:
+            over = self.error(2, op)
             if op == '-': k = -k
             self.say('LIT SCRATCH_A @ INT %d %s ZBRANCH %s' % ((HIGH - k, 'LE', over) if k >= 0 else (-HIGH - 1 - k, 'GE', over)))
             self.say('LIT SCRATCH_A @ INT %d ADD' % k)
         else:
+            over = self.u.error(RAW)
             self.say('LIT SCRATCH_A @ LIT 16 DIV %s %s' % ('LIT SCRATCH_B @ LIT 16 DIV' if k is None else 'LIT %d' % k, 'ADD' if op == '+' else 'SUB'))
             self.say('DUP LIT %d LE ZBRANCH %s DUP LIT %d GE ZBRANCH %s LIT 16 MUL' % (HIGH, over, -HIGH - 1, over))
         self.got(0); return i
@@ -458,7 +463,7 @@ class Unit:
         out = []
         for code, l in self.errors.items():
             if isinstance(code, str): out += ['%s:' % l, 'LIT', '{%s}' % code, 'LIT', 'SCRATCH_A', '!', 'LIT', '128', 'LIT', 'SCRATCH_D', '!', 'BRANCH', '{raise}']
-            else: out += ['%s:' % l, 'LIT', '%d' % code, 'LIT', 'SCRATCH_D', '!', 'BRANCH', '{raise}']
+            else: out += ['%s:' % l] + ['DROP'] * (code == RAW) + ['LIT', '%d' % (64 if code == RAW else code), 'LIT', 'SCRATCH_D', '!', 'BRANCH', '{raise}']
         return out
 
 

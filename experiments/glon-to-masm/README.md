@@ -50,6 +50,13 @@ Of the repository's 416 Glon files, 57 have something that compiles, and in thos
 four: `return g n`, for example. The evaluator keeps the function that returns in one cell, RV_SITE, which such a call overwrites.
 Compiled code stops there too. It looks like a mistake in the runtime; nothing was changed.
 
+## Repaired on 28 December 2026
+
+**An error in compiled code while memory is collected (fault A).** When compiled code raises an error, the evaluator makes the SIN!, and may collect memory to do so.
+After an overflow of `+` or `-` of two values, the raw sum was still on the stack. The collector could take it for a value and the machine stopped, instead of raising the
+error. Now it is dropped first. (The later branches have the same fault in another form, and another repair.)
+`fuzz.py` now collects memory at every such moment in a third of its programs and in all of `cases/`; without the repair that shows the fault.
+
 ## How it is tested
 
 | | | result |

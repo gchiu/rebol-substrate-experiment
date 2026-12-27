@@ -92,6 +92,7 @@ c/stubs: func [] [
     loop/while [ < i e/count ] [
         code: s/raw-at e/code i
         def + 20001 i
+        either = code 65 [ say [ DROP ]  code: 64 ] [ none ]             ;; the collector would take a raw number for a value
         either < code 1000 [ say [ LIT ] num code ] [ say [ LIT ] o/add 8 - code 1000 say [ LIT SCRATCH_A ! LIT 128 ] ]
         say [ LIT SCRATCH_D ! BRANCH {raise} ]
         i: + i 1

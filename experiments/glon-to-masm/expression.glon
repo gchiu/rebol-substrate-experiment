@@ -51,14 +51,16 @@ c/small?: func [n limit] [ either < n limit [ > n - 0 limit ] [ 0 ] ]
 c/high: 576460752303423487
 c/low: - - 0 c/high 1
 c/add: func [op] [
-    over: c/error 64
     k: c/second
+    over: 0
     either either c/number? [ c/small? k 1099511627776 ] [ 0 ] [
+        over: c/error 64
         either = op 2 [ k: - 0 k ] [ none ]
         say [ LIT SCRATCH_A @ INT ]
         either >= k 0 [ num - c/high k say [ LE ZBRANCH ] ] [ num - c/low k say [ GE ZBRANCH ] ]
         ref over say [ LIT SCRATCH_A @ INT ] num k say [ ADD ]
     ] [
+        over: c/error 65                                       ;; the raw sum is still on the stack: see c/stubs
         say [ LIT SCRATCH_A @ LIT 16 DIV ]
         either c/number? [ say [ LIT ] num k ] [ say [ LIT SCRATCH_B @ LIT 16 DIV ] ]
         either = op 1 [ say [ ADD ] ] [ say [ SUB ] ]

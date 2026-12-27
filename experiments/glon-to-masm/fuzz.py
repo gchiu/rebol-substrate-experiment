@@ -101,6 +101,15 @@ def cases():
         for i in range(0, len(l), n): yield f[:-4] + '.glon', l[i:i + n]
 
 
+# with this loaded, memory is collected at every moment when compiled code has given over to the evaluator, while an error is made.
+# What the stacks then hold must be values
+COLLECT = '''[ collect/now: masm 0 [ CALL collect ARITY 0 EXIT ]
+collect/and: func [ collect/x ] [ collect/now :collect/x ]
+g2m/put-block :g2m/raise 1 [ raise create-sin collect/and g2m/sin-type collect/and g2m/sin-id collect/and g2m/sin-arg ]
+none ]
+'''
+
+
 def one(a):
     glon, work, seed, compiler, only, k = a; r = random.Random(seed); src, calls = Gen(r).program() if seed else (open(only[0]).read(), only[1]); d = '%s/%d%s' % (work, seed, '' if seed else '-%d' % k); os.makedirs(d, exist_ok=True)
     def w(n, t): open(d + '/' + n, 'w').write(t); return d + '/' + n
@@ -108,7 +117,8 @@ def one(a):
     p = subprocess.run([*compiler, s, d + '/masm.glon'], capture_output=True, text=True)
     if p.returncode: return seed, 'refused', p.stdout[-300:] + p.stderr[-300:]
     said = []
-    for extra in [], [H + '/support.glon', H + '/link.glon', d + '/masm.glon']:
+    more = [w('collect.glon', COLLECT)] if seed % 3 == 1 or not seed else []
+    for extra in [], [H + '/support.glon', H + '/link.glon', *more, d + '/masm.glon']:
         try: q = subprocess.run([glon, s, *extra, *c], capture_output=True, encoding='latin-1', timeout=5)
         except subprocess.TimeoutExpired: return seed, 'slow', ''
         said.append((q.returncode, re.sub(r'#\[word \d+\]', '#[word]', q.stdout).split('\n')[3 if extra else 1:], q.stderr if q.returncode else ''))
