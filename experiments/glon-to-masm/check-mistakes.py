@@ -4,7 +4,7 @@ support.glon and runs N random programs (300).
 Given more numbers, only those mistakes, from 0."""
 import os, re, shutil, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
-H = os.path.dirname(os.path.abspath(__file__))
+H = os.path.dirname(os.path.abspath(__file__)); os.environ.setdefault('CELLS', os.path.abspath(H + '/../s1-aot-glon/cells.glon'))      # compare.py looks at it from a copy of this directory
 R = 'reference.py'
 U = 'modules/unpack.glon'
 MISTAKES = [                                                    # what, in which file, and the change
@@ -101,10 +101,12 @@ MISTAKES = [                                                    # what, in which
     ('a string may go into a cell of the visual buffer', R, "if a == ARG or x == ARG and a not in SCRATCH: return False", "if a == ARG or x == ARG and a not in SCRATCH and a not in VISUAL: return False"),
     ('a masm word may set the return stack', R, "back == 'pointer' and w == '!'", "0"),
     ('raise loses one argument', 'support.glon', "LIT SCRATCH_A @ LIT SCRATCH_B @ LIT SCRATCH_C @\n    LIT SCRATCH_D @ ZBRANCH th", "LIT SCRATCH_A @ LIT SCRATCH_A @ LIT SCRATCH_C @\n    LIT SCRATCH_D @ ZBRANCH th"),
-    ('raise leaves what was on the stack', 'support.glon', "LIT SCRATCH_A ! LIT 0 @ LIT REG_SP !\n    LIT SCRATCH_A @ LIT SCRATCH_B", "LIT SCRATCH_A ! LIT 0 @ DROP LIT 0 DROP\n    LIT SCRATCH_A @ LIT SCRATCH_B"),
+    ('raise leaves what was on the stack', 'support.glon', "LIT SCRATCH_A ! LIT 0 @ LIT SCRATCH_F ! LIT 0 LIT SCRATCH_E ! BRANCH 0\n", "LIT SCRATCH_A ! LIT 0 @ LIT SCRATCH_F ! LIT 0 LIT SCRATCH_E ! LIT 0 LIT 0 DROP DROP\n"),
     ('raise of any value makes a SIN!', R, "LIT %d BRANCH {throw}' % made", "LIT %d BRANCH {throw}' % 1"),
     ('raise as a needless jump', R, "if back(n) == ('BRANCH', w): del out[-n]", "if back(n) == ('BRANCH', w) or back(n) == ('BRANCH', '{throw}') and w == 'L16': del out[-n]"),
     # sealed units, and what the compiler does to have room for itself
+    ('raw numbers lie on the stack while an error is made', 'support.glon', "    LIT 0 BRANCH ba-next\n", "    LIT SCRATCH_F @ LIT REG_SP ! BRANCH ba-next\n", 'fuzz.py'),
+    ('a value of the caller is taken for one of compiled code', 'support.glon', "LIT 1 ADD @ ADD LIT REG_SP !\n  ba-next", "LIT 1 ADD @ ADD LIT 1 ADD LIT REG_SP !\n  ba-next", 'fuzz.py'),
     ('sealed: leaving compiled code reads a table that is not there', 'link.glon', "    g2m/put-number + g2m-a 2 + 1 g2m/at g2m/no-keeps\n", "", 'sealed.py'),
     ('sealed: a function that cannot go on gives none', 'link.glon', "g2m/w.= g2m-s none [ g2m/fail 'sealed 0 ] [ none ]", "g2m/w.= g2m-s none [ return none ] [ none ]", 'sealed.py'),
     ('sealed: what was refused gives none', 'link.glon', "g2m/sealed-block: [ g2m/sealed ]", "g2m/sealed-block: [ none ]", 'sealed.py'),

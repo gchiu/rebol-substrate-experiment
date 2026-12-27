@@ -295,6 +295,18 @@ def probe(masm):
         ' '.join('either g2m/number-at probe/%d [ probe-n: 1 ] [ none ] g2m/put-number probe/%d 0' % (i, i) for i in range(len(at))), RAN, NOT)
 
 
+# with this loaded, memory is collected at every moment when compiled code has given over to the evaluator: while an error is made, and when code is left.  What the
+# stacks then hold must be values
+COLLECT = '''[ collect/now: masm 0 [ CALL collect ARITY 0 EXIT ]
+collect/and: func [ collect/x ] [ collect/now :collect/x ]
+g2m/put-block :g2m/raise 20 [ raise create-sin collect/and g2m/sin-type collect/and g2m/sin-id collect/and g2m/sin-arg ]
+g2m/put-block :g2m/throw 43 [ g2m/w.raise g2m/w.create-sin collect/and g2m/arg 3 collect/and g2m/arg 3 collect/and g2m/arg 3 ]
+g2m/put-block :g2m/throw 50 [ g2m/w.raise collect/and g2m/arg 3 ]
+g2m/put-block :g2m/leave 241 [ collect/now g2m/up g2m/left ]
+none ]
+'''
+
+
 def one(a):
     """The program's own verdict, and one for each call"""
     glon, work, seed, compiler, only, k = a; r = random.Random(seed); g = (Leaver if seed % 4 == 3 else Gen)(r); src, calls = g.short_names(*g.program()) if seed else (open(only[0]).read(), only[1]); d = '%s/%d%s' % (work, seed, '' if seed else '-%d' % k); os.makedirs(d, exist_ok=True)
@@ -304,7 +316,7 @@ def one(a):
     texts = calls; s = w('src.glon', src); c = [w('c%02d.glon' % i, x + '\n') for i, x in enumerate(calls)]
     p = subprocess.run([*compiler, s, d + '/masm.glon', '--partial', *(x for l in libs for x in ('--with', l))], capture_output=True, text=True); n = re.search(r'(\d+) of (\d+) functions compiled', p.stdout)
     if not n: return seed, 'refused' if p.returncode == 1 else 'DIFFERENT', {'refused': len(c)}, p.stdout[-300:] + p.stderr[-300:], (0, 3)
-    before = [*libs, s, H + '/support.glon', H + '/link.glon', d + '/masm.glon']; n = int(n[1]), int(n[2]); own = 1 + len(libs); skip = own + 2
+    more = [w('collect.glon', COLLECT)] if seed % 3 == 1 or not seed else []; before = [*libs, s, H + '/support.glon', H + '/link.glon', *more, d + '/masm.glon']; n = int(n[1]), int(n[2]); own = 1 + len(libs); skip = own + 2
     before.append(w('probe.glon', probe(open(d + '/masm.glon').read()))); look = w('look.glon', '[ probe ]\n')
 
     def both(cs, limit):

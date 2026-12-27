@@ -72,7 +72,7 @@ def one(a):
 def base_is_right():
     """Is every word of base.glon in cells.glon, the same but for comments and space?"""
     words = lambda f: dict(re.findall(r'(?m)^([^\s:;"]+): ((?:masm|raw|func)\b.*?)(?=^[^\s:;"]+: |^none|\Z)', re.sub(r'("[^"\n]*")|;[^\n]*', lambda m: m[1] or '', open(f).read()), re.S))
-    a, b = words(H + '/base.glon'), words(H + '/../s1-aot-glon/cells.glon'); return len(a) >= 18 and all(k in b and a[k].split() == b[k].split() for k in a)
+    a, b = words(H + '/base.glon'), words(os.environ.get('CELLS') or H + '/../s1-aot-glon/cells.glon'); return len(a) >= 18 and all(k in b and a[k].split() == b[k].split() for k in a)
 
 
 def main():

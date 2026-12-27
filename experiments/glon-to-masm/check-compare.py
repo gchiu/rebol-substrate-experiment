@@ -4,7 +4,7 @@ both are made to give nothing, an empty file, a part of one, or a file and the w
 and it must be noticed all the same.  The first line is the copy as it is, which must pass."""
 import os, shutil, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
-H = os.path.dirname(os.path.abspath(__file__))
+H = os.path.dirname(os.path.abspath(__file__)); os.environ.setdefault('CELLS', os.path.abspath(H + '/../s1-aot-glon/cells.glon'))      # compare.py looks at it from a copy of this directory
 WRAP = '''#!/usr/bin/env python3
 if __name__ != '__main__': from reference_real import *
 else:
