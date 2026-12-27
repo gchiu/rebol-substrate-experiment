@@ -192,7 +192,7 @@ say: masm 1 [
 c/most: 40000
 c/text: b/make c/most             ;; the file as it is
 c/src: b/make c/most              ;; and without its comments
-c/line: b/make 150000             ;; what is written
+c/line: b/make 190000             ;; what is written: up to 150,000, see w/room, and one line more
 b/length! c/text 0
 b/length! c/line 0
 c/why: b/make 1000                ;; why something is refused
@@ -200,8 +200,12 @@ put/on: c/line                    ;; the array that text is added to
 to: func [array] [ put/on: array put/to array ]
 put/some: func [array i n] [ b/copy put/on s/raw-length put/on array i n b/length! put/on + s/raw-length put/on n ]
 c/no: func [s] [ b/length! c/why 0 to c/why put/text s ]               ;; begins a reason
+;; a piece of the source in a reason: no more than 200 characters, since c/why has room for 1,000
+c/quote: func [i n] [ put/some c/src i either > n 200 [ 200 ] [ n ] ]
 c/refuse: func [] [ to c/line raise create-sin 'no 'no none ]          ;; and ends it
 c/never: func [s] [ c/no s c/refuse ]
+;; is there room for n more instructions?  o/add and say do not look
+o/room: func [n] [ either > o/n - o/most n [ c/never "too much code" ] [ none ] ]
 
 ;; ---- names ----
 n/most: 3000
@@ -215,6 +219,8 @@ n/local: b/make n/most            ;; the name local/x, or 0
 n/new: func [] [
     ;; the text of a new name has been added to n/texts
     b/set n/start + n/count 1 s/raw-length n/texts
+    ;; one name has at most 121 letters, so the next one has room
+    either > s/raw-length n/texts 29800 [ c/never "too many letters in names" ] [ none ]
     id: c/find-name n/texts n/start n/count
     either < id n/count [ b/length! n/texts s/raw-at n/start n/count ] [
         either > n/count - n/most 3 [ c/never "too many names" ] [ n/count: + n/count 1 ]
@@ -318,7 +324,7 @@ f/number: func [i end] [
     ]
 ]
 f/word: func [i end] [
-    either > - end i 60 [ c/no "a word of more than 60 letters: " put/some c/src i - end i c/refuse ] [ none ]
+    either > - end i 60 [ c/no "a word of more than 60 letters: " c/quote i - end i c/refuse ] [ none ]
     c: s/raw-at c/src i
     many: > - end i 1
     either = c 39 [ f/add 2 n/from-source + i 1 - - end i 1 i end ] [
