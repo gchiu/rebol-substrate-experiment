@@ -112,6 +112,7 @@ def library(b, before, known):
         i += 1
 
 
+STACK = (2, 24634)                      # how far the return stack goes, and may go: a masm word may read these two cells, to see what is left
 VISUAL = range(29458, 32018)                                             # the numbers of G1_VIS_DATA's cells: masm words may keep things there, as in the other G1_ buffers
 
 
@@ -147,13 +148,13 @@ def masm_word(b, i):
             else:
                 scratch = kind(a) == 'word' and (a in SCRATCH or a[:3] == 'G1_') or w == 'LIT' and kind(a) == 'number' and int(a) in VISUAL
                 if kind(a) != 'number' and not (w == 'LIT' and (scratch or kind(a) == 'word' and a[:2] == 'T_')): return 'uses ' + a
-                depth += 1; now = 'results %d' % int(a) if w == 'ARITY' and kind(a) == 'number' else '' if scratch else 'number'
+                depth += 1; now = 'results %d' % int(a) if w == 'ARITY' and kind(a) == 'number' else '' if scratch else 'pointer' if w == 'LIT' and kind(a) == 'number' and int(a) in STACK else 'number'
         elif w == 'NONE': depth += 1
         elif w == 'EXIT':
             if back not in ('results 0', 'results 1') or depth != 1 + int(back[8:]) or results not in (None, depth - 1): return 'does not end with ARITY 0 or 1 and nothing else'
             results = depth - 1; depth = None
         elif w in ('@', '!'):
-            if back == 'number': return 'uses a cell by its number'
+            if back == 'number' or back == 'pointer' and w == '!': return 'uses a cell by its number'
             depth -= 0 if w == '@' else 2
         elif w in PLAIN: depth += {'DUP': 1}.get(w, -1)
         else: return 'uses ' + w

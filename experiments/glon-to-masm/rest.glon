@@ -1,4 +1,4 @@
-;; rest.glon -- the Glon-to-masm compiler, part 8 of 9: what is left to do where compiled code is left, as a text.
+;; rest.glon -- the Glon-to-masm compiler, part 8 of 10: what is left to do where compiled code is left, as a text.
 [
 ;; leaving compiled code: what link.glon needs for it, and what is then left to do ----
 w/kept: 0                         ;; cells of the functions that may have to be left
@@ -21,14 +21,14 @@ w/under: func [call above] [
 w/item: func [node site] [
     kind: s/raw-at z/kind node
     value: s/raw-at z/value node
-    either = kind 1 [ w/forms value + value 1 ] [
-    either = kind 2 [ w/token "g2m/w." put/name value ] [
-    either = kind 3 [ w/gap put/function value put/text ".copy" ] [
-    either = kind 4 [ w/gap put/text "g2m/was." put/name value ] [
-    either = kind 5 [ w/cell "g2m/kept g2m-s " "" + - s/raw-at place/depth site + value 1 w/under s/raw-at place/under site value ] [
-    either = kind 6 [ w/token "return" ] [
-    either = kind 7 [ w/gap put/form value ] [ w/gap put/form - value 1 put/byte 32 put/form value ]
-    ] ] ] ] ] ]
+    either = kind 1 [ return w/forms value + value 1 ] [ none ]
+    either = kind 2 [ w/token "g2m/w." return put/name value ] [ none ]
+    either = kind 3 [ w/gap put/function value return put/text ".copy" ] [ none ]
+    either = kind 4 [ w/gap put/text "g2m/was." return put/name value ] [ none ]
+    either = kind 5 [ return w/cell "g2m/kept g2m-s " "" + - s/raw-at place/depth site + value 1 w/under s/raw-at place/under site value ] [ none ]
+    either = kind 6 [ return w/token "return" ] [ none ]
+    w/gap
+    either = kind 7 [ put/form value ] [ put/form - value 1 put/byte 32 put/form value ]
 ]
 w/chain: func [node site] [
     w/listed: 0
@@ -151,20 +151,21 @@ w/under-way: func [site size] [
     call: s/raw-at place/under site
     inner: 0
     loop/while [ >= call 0 ] [
-        either s/raw-at k/late call [ none ] [
-            saved: s/raw-at k/wanted call
-            i: c/back
-            loop/while [ >= i 0 ] [
-                either bit/has saved i [
-                    w/gap put/int either = i c/back [ - size 1 ] [ i ]
-                    put/byte 32 put/int + inner - s/raw-at place/depth site s/raw-at k/depth call
-                    inner: + inner 1
-                ] [ none ]
-                i: - i 1
-            ]
-        ]
+        either s/raw-at k/late call [ none ] [ inner: w/kept-values s/raw-at k/wanted call size inner - s/raw-at place/depth site s/raw-at k/depth call ]
         call: s/raw-at k/outer call
     ]
+]
+w/kept-values: func [saved size inner depth] [
+    i: c/back
+    loop/while [ >= i 0 ] [
+        either bit/has saved i [
+            w/gap put/int either = i c/back [ - size 1 ] [ i ]
+            put/byte 32 put/int + inner depth
+            inner: + inner 1
+        ] [ none ]
+        i: - i 1
+    ]
+    inner
 ]
 w/site: func [site number base] [
     call: s/raw-at place/call site
@@ -199,18 +200,22 @@ w/sites: func [f base] [
 ]
 w/leaving: func [] [
     n: 0
-    w/times w/count func [j] [ w/listed: either j [ + w/listed s/raw-at u/leaves s/raw-at w/names j ] [ s/raw-at u/leaves s/raw-at w/names j ] ]
-    n: w/listed
+    j: 0
+    loop/while [ < j w/count ] [ n: + n s/raw-at u/leaves s/raw-at w/names j  j: + j 1 ]
+    w/listed: n
     w/begin put/base put/text ".keeps: g2m/table " put/int + 1 * 2 n nl
     w/begin put/text "g2m/keeps-at " put/base put/text ".table " put/base line ".keeps"
-    w/times w/count func [j] [
+    j: 0
+    loop/while [ < j w/count ] [
         f: s/raw-at w/names j
         either s/raw-at u/leaves f [
             w/begin put/text "g2m/keep-cells " put/base put/text ".keeps " put/function f put/text ".entry " put/int s/raw-at u/size f nl
         ] [ none ]
+        j: + j 1
     ]
     w/masm-words
-    w/times w/many func [j] [ w/begin put/text "g2m/was." put/name s/raw-at w/sorted j put/text ": :" put/name s/raw-at w/sorted j nl ]
+    j: 0
+    loop/while [ < j w/many ] [ w/begin put/text "g2m/was." put/name s/raw-at w/sorted j put/text ": :" put/name s/raw-at w/sorted j nl  j: + j 1 ]
     w/many: 0
     w/end
     i: 0

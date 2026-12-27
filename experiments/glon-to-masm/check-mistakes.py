@@ -99,6 +99,7 @@ MISTAKES = [                                                    # what, in which
     ('it is not looked at how many names there are', U, "[ g2m/fail 'too-many-names n ]", "[ none ]", 'modules/replace.py'),
     ('a word of a library counts, also if the source has its own', R, "            if n not in self.functions and n not in self.data: self.data.append(n);", "            if 1: self.functions.pop(n, None); self.data.append(n);"),
     ('a string may go into a cell of the visual buffer', R, "if a == ARG or x == ARG and a not in SCRATCH: return False", "if a == ARG or x == ARG and a not in SCRATCH and a not in VISUAL: return False"),
+    ('a masm word may set the return stack', R, "back == 'pointer' and w == '!'", "0"),
     ('raise loses one argument', 'support.glon', "LIT SCRATCH_A @ LIT SCRATCH_B @ LIT SCRATCH_C @\n    LIT SCRATCH_D @ ZBRANCH th", "LIT SCRATCH_A @ LIT SCRATCH_A @ LIT SCRATCH_C @\n    LIT SCRATCH_D @ ZBRANCH th"),
     ('raise leaves what was on the stack', 'support.glon', "LIT SCRATCH_A ! LIT 0 @ LIT REG_SP !\n    LIT SCRATCH_A @ LIT SCRATCH_B", "LIT SCRATCH_A ! LIT 0 @ DROP LIT 0 DROP\n    LIT SCRATCH_A @ LIT SCRATCH_B"),
     ('raise of any value makes a SIN!', R, "LIT %d BRANCH {throw}' % made", "LIT %d BRANCH {throw}' % 1"),

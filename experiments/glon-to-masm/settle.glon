@@ -1,4 +1,4 @@
-;; settle.glon -- the Glon-to-masm compiler, part 6 of 9: what a call must not lose, and what does nothing.
+;; settle.glon -- the Glon-to-masm compiler, part 6 of 10: what a call must not lose, and what does nothing.
 ;;
 ;; The variables of a function are cells of its own, so a call that may come back to it must keep, on the data stack, those that are
 ;; still wanted after it.  Which ones can be said only when the whole function has been.  Then its code goes from o/type and o/value to
@@ -73,44 +73,49 @@ t/get: func [] [
     ] [ t/put 8 0 0 ]
 ]
 t/add: func [op type value] [
-    either < op 0 [ t/label value ] [
-    either either t/is 1 3 [ 1 ] [ t/is 1 5 ] [ none ] [               ;; nothing comes here
-    either = op 7 [ t/drop ] [
-    either = op 8 [ t/get ] [
-    either either = op 9 [ either t/is 2 8 [ either t/cell? 1 [ t/same? ] [ 0 ] ] [ 0 ] ] [ 0 ] [ t/less 3 ] [
-        either either = op 2 [ either t/is 1 12 [ either t/is 2 0 [ either = 1 s/raw-at t/type - t/count 2 [ = 16 s/raw-at t/value - t/count 2 ] [ 0 ] ] [ 0 ] ] [ 0 ] ] [ 0 ] [
-            t/less 2 ] [ none ]
-        t/put op type value
-    ] ] ] ] ]
+    either < op 0 [ return t/label value ] [ none ]
+    either either t/is 1 3 [ 1 ] [ t/is 1 5 ] [ return none ] [ none ]      ;; nothing comes here
+    either = op 7 [ return t/drop ] [ none ]
+    either = op 8 [ return t/get ] [ none ]
+    either either = op 9 [ t/set-again? ] [ 0 ] [ return t/less 3 ] [ none ]
+    either either = op 2 [ t/turned? ] [ 0 ] [ t/less 2 ] [ none ]
+    t/put op type value
+]
+t/set-again?: func [] [ either t/is 2 8 [ either t/cell? 1 [ t/same? ] [ 0 ] ] [ 0 ] ]
+t/turned?: func [] [
+    either either t/is 1 12 [ t/is 2 0 ] [ 0 ] [ none ] [ return 0 ]
+    either = 1 s/raw-at t/type - t/count 2 [ = 16 s/raw-at t/value - t/count 2 ] [ 0 ]
 ]
 
 ;; ---- what is wanted after each call ----
 y/live: b/make 26100              ;; variables that are wanted at a label
 y/changed: 0
-y/more: func [array i set] [ either = set s/raw-at array i [ none ] [ b/set array i set  y/changed: 1 ] ]
+y/more: func [array i bits] [ either = bits s/raw-at array i [ none ] [ b/set array i bits  y/changed: 1 ] ]
 y/kept: func [call wanted] [ bit/or wanted s/raw-at k/wanted call ]
 y/scan: func [from i] [
     ;; from the end to the beginning
     x: 0
-    type: 0
-    value: 0
-    loop/while [ > i from ] [
-        i: - i 1
-        type: s/raw-at o/type i
-        either either = type 4 [ 1 ] [ = type 1 ] [ none ] [
-            value: s/raw-at o/value i
-            either = type 11 [ x: either = 8 s/raw-at o/value + i 1 [ bit/with x - value * 64 c/f ] [ bit/less x - value * 64 c/f ] ] [
-            either = type 2 [ y/more y/live value x ] [
-            either = type 3 [
-                type: s/raw-at o/value - i 1
-                either = type 3 [ x: s/raw-at y/live value ] [ either = type 2 [ x: bit/or x s/raw-at y/live value ] [ none ] ]
-            ] [
-            either = type 5 [ either = 3 s/raw-at o/value - i 1 [ x: 0 ] [ none ] ] [      ;; a jump out: nothing is wanted there
-            either = type 13 [ either s/raw-at u/around s/raw-at k/to value [ y/more k/wanted value x  x: 0 ] [ none ] ] [
-            either either = type 12 [ = 0 s/raw-at k/late value ] [ = type 14 ] [ x: y/kept value x ] [ none ]
-            ] ] ] ] ]
-        ]
-    ]
+    loop/while [ > i from ] [ i: - i 1  x: y/before x s/raw-at o/type i i ]
+]
+;; what is wanted before the instruction i, if x is after it
+y/before: func [x type i] [
+    either either = type 4 [ 1 ] [ = type 1 ] [ return x ] [ none ]
+    value: s/raw-at o/value i
+    either = type 11 [
+        value: - value * 64 c/f
+        return either = 8 s/raw-at o/value + i 1 [ bit/with x value ] [ bit/less x value ]
+    ] [ none ]
+    either = type 2 [ y/more y/live value x  return x ] [ none ]
+    either = type 3 [
+        type: s/raw-at o/value - i 1
+        either = type 3 [ return s/raw-at y/live value ] [ none ]
+        return either = type 2 [ bit/or x s/raw-at y/live value ] [ x ]
+    ] [ none ]
+    either = type 5 [ return either = 3 s/raw-at o/value - i 1 [ 0 ] [ x ] ] [ none ]      ;; a jump out: nothing is wanted there
+    either = type 13 [
+        either s/raw-at u/around s/raw-at k/to value [ y/more k/wanted value x  return 0 ] [ return x ]
+    ] [ none ]
+    either either = type 12 [ = 0 s/raw-at k/late value ] [ = type 14 ] [ y/kept value x ] [ x ]
 ]
 
 ;; ---- the code goes over ----
@@ -133,36 +138,36 @@ y/pass: func [i e] [
     ]
 ]
 y/instead: func [type value] [
-    either = type 12 [ either s/raw-at k/late value [ none ] [ y/save s/raw-at k/wanted value ] ] [
-    either = type 13 [ y/restore value s/raw-at k/wanted value ] [
-    either = type 14 [ y/save s/raw-at k/wanted value  y/again value s/raw-at k/wanted value ] [
-    either = type 15 [ y/leave value ] [ either y/recursive? [ say [ LIT REG_SP @ LIT {floor} @ GE ZBRANCH {deep} ] ] [ none ] ]
-    ] ] ]
+    either = type 12 [ return either s/raw-at k/late value [ none ] [ y/save s/raw-at k/wanted value ] ] [ none ]
+    either = type 13 [ return y/restore value s/raw-at k/wanted value ] [ none ]
+    either = type 14 [ y/save s/raw-at k/wanted value  return y/again value s/raw-at k/wanted value ] [ none ]
+    either = type 15 [ return y/leave value ] [ none ]
+    either y/recursive? [ say [ LIT REG_SP @ LIT {floor} @ GE ZBRANCH {deep} ] ] [ none ]
 ]
-y/count: func [set] [ n: 0  loop/while [ set ] [ n: + n bit/odd set  set: / set 2 ] n ]
+y/count: func [bits] [ n: 0  loop/while [ bits ] [ n: + n bit/odd bits  bits: / bits 2 ] n ]
 y/keeps: func [n] [ b/set u/saved c/f + n s/raw-at u/saved c/f ]
-y/save: func [set] [
-    y/keeps y/count set
+y/save: func [bits] [
+    y/keeps y/count bits
     i: 0
-    loop/while [ set ] [ either bit/odd set [ at i say [ @ ] ] [ none ]  set: / set 2  i: + i 1 ]
+    loop/while [ bits ] [ either bit/odd bits [ at i say [ @ ] ] [ none ]  bits: / bits 2  i: + i 1 ]
 ]
-y/restore: func [call set] [
+y/restore: func [call bits] [
     i: c/back
-    either set [
+    either bits [
         say [ LIT SCRATCH_A ! ]
-        loop/while [ >= i 0 ] [ either bit/has set i [ at i say [ ! ] ] [ none ]  i: - i 1 ]
+        loop/while [ >= i 0 ] [ either bit/has bits i [ at i say [ ! ] ] [ none ]  i: - i 1 ]
         either s/raw-at k/late call [ y/drops s/raw-at u/arity s/raw-at k/to call ] [ none ]
         say [ LIT SCRATCH_A @ ]
     ] [ none ]
 ]
 y/drops: func [n] [ loop/while [ n ] [ say [ DROP ]  n: - n 1 ] ]
-y/again: func [call set] [
+y/again: func [call bits] [
     ;; the arguments, which lie under what is kept, are said again
     n: s/raw-at u/arity s/raw-at k/to call
     i: n
-    either set [
+    either bits [
         y/keeps n
-        loop/while [ i ] [ say [ LIT REG_SP @ LIT ] num - + y/count set n 1 say [ ADD @ ]  i: - i 1 ]
+        loop/while [ i ] [ say [ LIT REG_SP @ LIT ] num - + y/count bits n 1 say [ ADD @ ]  i: - i 1 ]
     ] [ none ]
 ]
 y/leave: func [value] [

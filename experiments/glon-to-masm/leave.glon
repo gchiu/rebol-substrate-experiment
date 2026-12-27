@@ -1,4 +1,4 @@
-;; leave.glon -- the Glon-to-masm compiler, part 4 of 9: the places where compiled code may be left for the evaluator.
+;; leave.glon -- the Glon-to-masm compiler, part 4 of 10: the places where compiled code may be left for the evaluator.
 [
 ;; Compiled code may be left, for good, at a value from a block that is a function, or while a call waits for its result.  What is left of
 ;; the function's work is then done by the evaluator, from a text made for this place: see w/rest in write.glon.

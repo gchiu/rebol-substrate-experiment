@@ -1,11 +1,6 @@
-;; compile.glon -- the Glon-to-masm compiler, part 9 of 9.
+;; compile.glon -- the Glon-to-masm compiler, part 9 of 10.
 ;;
-;;   c/compile SOURCE OUT REPORT PARTIAL      three file names; PARTIAL 1: compile the functions that can be, 0: all or none
-;;
-;; c/with has the names of libraries, files whose masm words the source uses: before c/compile, or none.
-;; OUT is made only if something is compiled.  REPORT says what was, and why the rest was not.
-;; glon-to-masm is its command line.  Needs the file and loop modules, a profile with a large managed heap (compiler.profile), and
-;; ../s1-aot-glon/cells.glon and the seven other parts before it.
+;; From the text of a source and of its libraries to the text that is written.  driver.glon has c/compile, which is called from outside.
 [
 ;; ---- the top level of the source ----
 u/define: func [name i] [
@@ -56,8 +51,9 @@ c/hash: b/make 100                ;; the line about the source
 c/hashes: b/make 4000             ;; and those about the libraries
 b/length! c/hash 0
 b/length! c/hashes 0
-u/forms: func [hashes what] [
-    c/comment put/text what h/of c/text s/raw-length c/line nl
+u/forms: func [hashes] [
+    ;; its hash is in the line: c/hashed of driver.glon
+    nl
     to hashes put/some c/line 0 s/raw-length c/line to c/line
     b/length! c/line 0
     c/strip c/text
@@ -69,8 +65,7 @@ u/forms: func [hashes what] [
     f/read from
     first
 ]
-u/read: func [] [
-    i: u/forms c/hash " source "
+u/know: func [i] [
     either either < i f/count [ either = 6 s/raw-at f/kind i [ = f/count s/raw-at f/next i ] [ 0 ] ] [ 0 ] [ none ] [
         c/never "a source must be one block: [ ... ]" ]
     u/top + i 1 f/count
@@ -143,7 +138,8 @@ c/make: func [] [
         either s/raw-at u/why f [ none ] [ b/set w/names w/count f  w/count: + w/count 1 ]
         f: + f 1
     ]
-    w/times w/count func [j] [ y/function s/raw-at w/names j ]
+    f: 0
+    loop/while [ < f w/count ] [ y/function s/raw-at w/names f  f: + f 1 ]
     f: o/n
     c/stubs
     y/pass f o/n
@@ -153,21 +149,26 @@ c/make: func [] [
     put/some c/hash 0 s/raw-length c/hash
     c/head-end: s/raw-length c/line
     put/some c/hashes 0 s/raw-length c/hashes
-    w/times q/count :w/piece
-    w/times w/count func [j] [ w/function s/raw-at w/names j ]
+    f: 0
+    loop/while [ < f q/count ] [ w/piece f  f: + f 1 ]
+    f: 0
+    loop/while [ < f w/count ] [ w/function s/raw-at w/names f  f: + f 1 ]
     w/link
-    ;; the hash of all this goes between the head and the rest
+    ;; the hash of all this goes between the head and the rest: driver.glon adds it, then c/place-hash
     n: s/raw-length c/line
     c/comment put/text " content "
     size: s/raw-length c/line
     b/length! c/line n
-    h/of c/line size
+    size
+]
+c/place-hash: func [n] [
     nl
     size: - s/raw-length c/line n
     b/copy h/tail 0 c/line n size
     b/copy c/line + c/head-end size c/line c/head-end - n c/head-end
     b/copy c/line c/head-end h/tail 0 size
 ]
+h/tail: b/make 200
 c/head-end: 0
 c/comment: func [] [ put/byte 59 put/byte 59 ]                  ;; two semicolons in a string would begin a comment
 c/stubs: func [] [
@@ -194,74 +195,14 @@ c/report: func [] [
 r/report: b/make 30000
 b/length! r/report 0
 r/partial: 0
-c/work: func [] [
-    u/read
-    either u/count [ u/over-again ] [ none ]
-    n: c/report
-    either either n [ either u/refused [ r/partial ] [ 1 ] ] [ 0 ] [
-        c/make
-        to r/report
-        put/numbers r/report n 1 2  put/text " of " put/numbers r/report u/count 1 2
-        put/text " functions compiled, " put/numbers r/report w/cells 1 2 line " cells of code"
-    ] [
-        to r/report
-        either u/count [ either either u/refused [ - 1 r/partial ] [ 0 ] [ none ] [ line "nothing to compile" ] ] [ line "no functions" ]
-    ]
+c/some?: func [n] [ either n [ either u/refused [ r/partial ] [ 1 ] ] [ 0 ] ]
+c/say-count: func [n] [
+    to r/report
+    put/int n put/text " of " put/int u/count put/text " functions compiled, " put/int w/cells line " cells of code"
 ]
-c/fail: func [e] [ raise e ]
-c/write-all: func [name array then] [ io/open name 'write func [h] [ c/write-more h array 0 :then ] :c/fail ]
-c/write-more: func [h array from then] [
-    n: - s/raw-length array from
-    either n [
-        io/write h s/slice array from either > n 4096 [ 4096 ] [ n ] func [n] [ c/write-more h array + from n :then ] :c/fail
-    ] [ io/close h func [x] [ then ] :c/fail ]
-]
-c/read-more: func [h then] [
-    io/read h 4096 func [piece] [
-        either s/length piece [
-            either > + s/raw-length c/text s/length piece c/most [ raise create-sin 'compile 'source-too-large c/most ] [ none ]
-            to c/text put/text piece to c/line
-            c/read-more h :then
-        ] [ io/close h func [x] [ then ] :c/fail ]
-    ] :c/fail
-]
-c/used: 0
-c/with: [ ]
-c/said: none                      ;; the name of the report
-l/read: func [] [
-    either > s/raw-length c/hashes 3900 [ c/never "too many libraries" ] [ none ]
-    i: u/forms c/hashes " with "
-    l/top i f/count 0
-]
-;; what came of it: a refusal goes into the report, any other error goes on
-c/judged: func [e] [
-    either sin? e [
-        either s/raw-length c/why [ none ] [ raise e ]
-        b/length! c/line 0
-        to r/report put/some c/why 0 s/raw-length c/why line ""
-        to c/line
-    ] [ none ]
-]
-c/file: func [name then] [ b/length! c/text 0  io/open name 'read func [h] [ c/read-more h :then ] :c/fail ]
-;; reads the libraries from number j on, then does `then`
-c/libraries: func [j then] [
-    either < j block-len c/with [
-        c/file block-at c/with j func [] [
-            c/judged judge [ l/read none ]
-            either s/raw-length r/report [ c/write-all c/said r/report func [] [ none ] ] [ c/libraries + j 1 :then ]
-        ]
-    ] [ then ]
-]
-c/compile: func [source out report partial] [
-    either c/used [ raise create-sin 'compile 'once-in-a-session none ] [ c/used: 1 ]
-    r/partial: partial
-    c/said: report
-    c/libraries 0 func [] [ c/file source func [] [ c/then out report ] ]
-]
-c/then: func [out report] [
-    c/judged judge [ c/work none ]
-    either s/raw-length c/line [ c/write-all out c/line func [] [ c/write-all report r/report func [] [ none ] ] ] [
-        c/write-all report r/report func [] [ none ] ]
+c/say-none: func [] [
+    to r/report
+    either u/count [ either either u/refused [ - 1 r/partial ] [ 0 ] [ none ] [ line "nothing to compile" ] ] [ line "no functions" ]
 ]
 none
 ]

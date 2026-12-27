@@ -1,4 +1,4 @@
-;; write.glon -- the Glon-to-masm compiler, part 7 of 9: the file it makes.
+;; write.glon -- the Glon-to-masm compiler, part 7 of 10: the file it makes.
 [
 ;; ---- pieces that masm takes ----
 i/most: 20000
@@ -59,15 +59,15 @@ i/size: func [i] [ op: s/raw-at i/op i  either < op 0 [ 0 ] [ block-at op/sizes 
 q/place: func [] [
     p: 0
     i: 0
-    at: 0
+    cell: 0
     loop/while [ < p q/count ] [
-        at: 0
+        cell: 0
         loop/while [ < i s/raw-at q/from + p 1 ] [
-            either < s/raw-at i/op i 0 [ b/set l/piece s/raw-at i/value i + p 1  b/set l/at s/raw-at i/value i at ] [ none ]
-            at: + at i/size i
+            either < s/raw-at i/op i 0 [ b/set l/piece s/raw-at i/value i + p 1  b/set l/at s/raw-at i/value i cell ] [ none ]
+            cell: + cell i/size i
             i: + i 1
         ]
-        w/cells: + w/cells at
+        w/cells: + w/cells cell
         p: + p 1
     ]
 ]
@@ -75,7 +75,30 @@ q/place: func [] [
 ;; ---- text ----
 nl: func [] [ put/byte 10 ]
 line: func [s] [ put/text s nl ]
-put/int: func [n] [ put/numbers c/line n 1 2 ]
+;; put/int ( n -> ): in decimal, where text is added.  put/numbers of cells.glon leaves the digits on the stack, so that how much is there is not clear
+put/int: masm 1 [
+    LIT 16 DIV LIT SCRATCH_F !
+    LIT 29460 @ DUP @ ADD LIT 1 ADD LIT SCRATCH_B !
+    LIT SCRATCH_F @ LIT 0 LT ZBRANCH pi-plus
+    LIT 45 LIT SCRATCH_B @ !
+    LIT SCRATCH_B @ LIT 1 ADD LIT SCRATCH_B !
+    BRANCH pi-size
+  pi-plus:
+    LIT 0 LIT SCRATCH_F @ SUB LIT SCRATCH_F !
+  pi-size:
+    LIT SCRATCH_F @ LIT SCRATCH_A !
+  pi-more:
+    LIT SCRATCH_B @ LIT 1 ADD LIT SCRATCH_B !
+    LIT SCRATCH_A @ LIT 10 DIV DUP LIT SCRATCH_A !
+    LIT 0 EQ ZBRANCH pi-more
+    LIT SCRATCH_B @ LIT SCRATCH_C !
+  pi-digit:
+    LIT SCRATCH_C @ LIT 1 SUB LIT SCRATCH_C !
+    LIT 48 LIT SCRATCH_F @ LIT 10 MOD SUB LIT SCRATCH_C @ !
+    LIT SCRATCH_F @ LIT 10 DIV DUP LIT SCRATCH_F !
+    LIT 0 EQ ZBRANCH pi-digit
+    LIT SCRATCH_B @ LIT 29460 @ SUB LIT 1 SUB LIT 29460 @ ! ARITY 0 EXIT
+]
 put/op: func [op] [ put/text block-at op/names op ]
 put/label: func [l] [
     either < l 20000 [ put/byte 76 put/int l ] [ either < l 22000 [ put/byte 69 put/int - l 20000 ] [ either < l 24000 [ put/byte 70 put/int - l 22000 ] [
@@ -109,7 +132,7 @@ w/operand: func [at i p] [
 w/place-site: func [n p at] [ either n [ b/set place/piece - n 1 p  b/set place/at - n 1 at ] [ none ] ]
 w/masm: func [p] [
     i: s/raw-at q/from p
-    at: 0
+    cell: 0
     row: 0
     op: 0
     loop/while [ < i s/raw-at q/from + p 1 ] [
@@ -119,10 +142,10 @@ w/masm: func [p] [
             put/label s/raw-at i/value i  put/byte 58  row: 1
         ] [
             either row [ put/byte 32 ] [ none ]
-            either = op 4 [ w/place-site s/raw-at i/site i p + at 7  x/add p + at 1 9 + at 7  put/text "LIT 0 BRANCH"  w/operand + at 3 i p ] [
-                either = op 5 [ put/text "LIT REG_IP !" ] [ put/op op  either s/raw-at i/type i [ w/operand + at 1 i p ] [ none ] ]
+            either = op 4 [ w/place-site s/raw-at i/site i p + cell 7  x/add p + cell 1 9 + cell 7  put/text "LIT 0 BRANCH"  w/operand + cell 3 i p ] [
+                either = op 5 [ put/text "LIT REG_IP !" ] [ put/op op  either s/raw-at i/type i [ w/operand + cell 1 i p ] [ none ] ]
             ]
-            at: + at i/size i
+            cell: + cell i/size i
             row: + row 1
             either < row 16 [ none ] [ nl row: 0 ]
         ]
@@ -138,25 +161,26 @@ w/source: func [b] [ put/byte 91  w/first: 1  w/forms + b 1 s/raw-at f/next b  p
 w/first: 1                        ;; 1: what is said next is the first in its block
 w/gap: func [] [ either w/first [ w/first: 0 ] [ put/byte 32 ] ]
 w/forms: func [i e] [
-    kind: 0
-    n: 0
     loop/while [ < i e ] [
-        kind: s/raw-at f/kind i
-        n: s/raw-at f/value i
         w/gap
-        either = kind 6 [ either either w/resting [ = u/pass s/raw-at f/fixed i ] [ 0 ] [ w/fixed i c/f ".copy" ] [ w/source i ] ] [ either = kind 0 [ put/int n ] [
-            either either < kind 3 [ 1 ] [ either = kind 5 [ either = n n/none [ 1 ] [ = n n/return ] ] [ 0 ] ] [ put/form i ] [
-                either either f/is i n/set [ f/lit? + i 1 e ] [ 0 ] [ put/form i put/byte 32 i: + i 1 put/form i ] [
-                    n: c/what n
-                    either = kind 3 [ put/byte 58 ] [ either either = kind 4 [ = n 3 ] [ 0 ] [ put/text "set '" ] [ none ] ]
-                    either = n 1 [ w/variable ] [ none ]
-                    put/name c/is
-                    either either = kind 4 [ - n 3 ] [ 0 ] [ put/byte 58 ] [ none ]
-                ]
-            ]
-        ] ]
+        i: + i w/form i s/raw-at f/kind i e
         i: s/raw-at f/next i
     ]
+]
+;; answers 1 if the form after this one has been written too, that of `set 'x`
+w/form: func [i kind e] [
+    either = kind 6 [ either either w/resting [ = u/pass s/raw-at f/fixed i ] [ 0 ] [ w/fixed i c/f ".copy" ] [ w/source i ]  return 0 ] [ none ]
+    n: s/raw-at f/value i
+    either = kind 0 [ put/int n  return 0 ] [ none ]
+    either either < kind 3 [ 1 ] [ either = kind 5 [ either = n n/none [ 1 ] [ = n n/return ] ] [ 0 ] ] [ put/form i  return 0 ] [ none ]
+    either either f/is i n/set [ f/lit? + i 1 e ] [ 0 ] [ put/form i put/byte 32 put/form + i 1  return 1 ] [ none ]
+    n: c/what n
+    either = kind 3 [ put/byte 58 ] [ none ]
+    either either = kind 4 [ = n 3 ] [ 0 ] [ put/text "set '" ] [ none ]
+    either = n 1 [ w/variable ] [ none ]
+    put/name c/is
+    either either = kind 4 [ - n 3 ] [ 0 ] [ put/byte 58 ] [ none ]
+    0
 ]
 ;; in the text for a place where compiled code is left (w/resting 1) a parameter is a local too, and which variables are named is noted
 w/resting: 0
@@ -174,7 +198,6 @@ w/index: func [name] [
     loop/while [ either < i n [ - name s/raw-at v/name + * 20 c/f i ] [ 0 ] ] [ i: + i 1 ]
     either < i n [ i ] [ -1 ]
 ]
-w/times: func [n do-it] [ j: 0  loop/while [ < j n ] [ do-it j  j: + j 1 ] ]
 ;; which names are the function's own, again
 w/know: func [f] [
     c/f: f  c/serial: + c/serial 1  c/vars: 0
@@ -189,15 +212,18 @@ w/function: func [f] [
     w/cells: + w/cells 7
     w/know f
     put/function f put/text ".copy: func ["
-    w/times n func [j] [ either j [ put/byte 32 ] [ none ] put/name s/raw-at f/value + + p 1 j ]
+    j: 0
+    loop/while [ < j n ] [ either j [ put/byte 32 ] [ none ] put/name s/raw-at f/value + + p 1 j  j: + j 1 ]
     put/text "] " w/source s/raw-at u/body f nl
     put/function f put/text ".stub: func ["
-    w/times n func [j] [ either j [ put/byte 32 ] [ none ] put/byte 112 put/int + j 1 ]
+    j: 0
+    loop/while [ < j n ] [ either j [ put/byte 32 ] [ none ] put/byte 112  j: + j 1  put/int j ]
     put/text "] [" put/function f put/text ".in"
-    w/times n func [j] [ put/text " :p" put/int + j 1 ]
+    j: 0
+    loop/while [ < j n ] [ j: + j 1  put/text " :p" put/int j ]
     line "]"
     put/function f put/text ".again: [invoke g2m/pick " put/base put/text ".table :" put/function f put/text ".copy"
-    w/times n func [j] [ put/text " g2m/arg " put/int + n 1 ]
+    loop/repeat n [ put/text " g2m/arg " put/int + n 1 ]
     line "]"
     line "]"
 ]
@@ -213,8 +239,8 @@ w/sort-in: func [name] [
         loop/while [ < j w/many ] [ b/set w/sorted j s/raw-at w/sorted + j 1  j: + j 1 ]
     ] [ b/set w/sorted j name  w/many: + w/many 1 ]
 ]
-w/say-sorted: func [] [ w/times w/many func [j] [ either j [ put/byte 32 ] [ none ] put/name s/raw-at w/sorted j ]  w/many: 0 ]
-w/say-functions: func [] [ w/times w/count func [j] [ either j [ put/byte 32 ] [ none ] put/function s/raw-at w/names j ] ]
+w/say-sorted: func [] [ j: 0  loop/while [ < j w/many ] [ either j [ put/byte 32 ] [ none ] put/name s/raw-at w/sorted j  j: + j 1 ]  w/many: 0 ]
+w/say-functions: func [] [ j: 0  loop/while [ < j w/count ] [ either j [ put/byte 32 ] [ none ] put/function s/raw-at w/names j  j: + j 1 ] ]
 w/depth: func [] [
     ;; the data stack that all the functions need
     n: 0
@@ -226,7 +252,8 @@ w/depth: func [] [
 w/masm-words: func [] [ i: 0  loop/while [ < i n/count ] [ either = u/pass s/raw-at u/run i [ w/sort-in i ] [ none ]  i: + i 1 ] ]
 w/table: func [] [
     w/kept: 0
-    w/times w/count func [j] [ f: s/raw-at w/names j  either s/raw-at u/leaves f [ w/kept: + w/kept s/raw-at u/size f ] [ none ] ]
+    i: 0
+    loop/while [ < i w/count ] [ f: s/raw-at w/names i  either s/raw-at u/leaves f [ w/kept: + w/kept s/raw-at u/size f ] [ none ]  i: + i 1 ]
     line "do ["
     put/base put/text ".table: g2m/unit " put/int + w/depth either w/kept [ + 5 w/kept ] [ 0 ] put/text " ["
     i: 0
@@ -240,7 +267,8 @@ w/table: func [] [
     i: 0
     loop/while [ < i n/count ] [ either = u/pass s/raw-at u/plain i [ w/sort-in i ] [ none ]  i: + i 1 ]
     w/say-sorted put/text "] ["
-    w/times w/count :w/locals
+    i: 0
+    loop/while [ < i w/count ] [ w/locals i  i: + i 1 ]
     w/say-sorted put/text "] [" w/say-functions line "]"
     line "]"
 ]
@@ -261,7 +289,8 @@ w/entry: func [j] [
     l: + 22001 f
     n: s/raw-at u/arity f
     w/begin put/function f put/text ".entry: g2m/entry " put/base put/text ".table " put/int s/raw-at u/size f put/text " ["
-    w/times n func [j] [ either j [ put/byte 32 ] [ none ] put/int < 0 s/raw-at v/kind + * 20 f j ]
+    i: 0
+    loop/while [ < i n ] [ either i [ put/byte 32 ] [ none ] put/int < 0 s/raw-at v/kind + * 20 f i  i: + i 1 ]
     put/text "] + g2m/code :" put/piece - s/raw-at l/piece l 1 put/byte 32 put/int s/raw-at l/at l put/byte 32 put/function f line ".again"
     w/begin put/text "g2m/put :" put/function f put/text ".in 1 + 1 g2m/at " put/function f line ".entry"
     w/begin put/text "g2m/put :" put/function f line ".in 3 g2m/code :g2m/enter"
@@ -301,7 +330,7 @@ w/word: func [j] [
         i: s/raw-at x/value j
         text: = 1 s/raw-at f/kind i
         w/begin
-        put/text either text [ "g2m/text :" ] [ "g2m/fixed-in :" ]
+        either text [ put/text "g2m/text :" ] [ put/text "g2m/fixed-in :" ]
         put/piece s/raw-at x/code j put/byte 32 put/int s/raw-at x/at j put/byte 32
         either text [ put/form i ] [ w/fixed i w/holder i "" ]
         nl
@@ -354,67 +383,37 @@ w/group: func [i] [
 ]
 w/link: func [] [
     w/table
-    w/times w/count :w/entry w/end
-    w/times x/count :w/word
-    w/times x/count func [j] [ either s/raw-at x/said j [ none ] [ w/group j ] ]
+    j: 0
+    loop/while [ < j w/count ] [ w/entry j  j: + j 1 ]
+    w/end
+    j: 0
+    loop/while [ < j x/count ] [ w/word j  j: + j 1 ]
+    j: 0
+    loop/while [ < j x/count ] [ either s/raw-at x/said j [ none ] [ w/group j ]  j: + j 1 ]
     w/end
     either w/kept [ w/leaving ] [ none ]
     w/masm-words
-    w/times w/many func [j] [
+    j: 0
+    loop/while [ < j w/many ] [
         f: s/raw-at w/sorted j
         w/begin put/text "g2m/check-masm '" put/name f put/text " :" put/name f put/byte 32 put/int s/raw-at m/args f nl
+        j: + j 1
     ]
     w/many: 0
-    w/times w/count func [j] [ f: s/raw-at w/names j  w/begin put/text "g2m/check '" put/function f put/text " :" put/function f put/text " :" put/function f line ".copy" ]
-    w/times w/count func [j] [
+    j: 0
+    loop/while [ < j w/count ] [
+        f: s/raw-at w/names j
+        w/begin put/text "g2m/check '" put/function f put/text " :" put/function f put/text " :" put/function f line ".copy"
+        j: + j 1
+    ]
+    j: 0
+    loop/while [ < j w/count ] [
         f: s/raw-at w/names j
         w/begin put/text "g2m/install " put/base put/text ".table :" put/function f put/text " :" put/function f put/text ".copy :" put/function f line ".stub"
+        j: + j 1
     ]
     w/begin line "none" w/end
 ]
 
-;; ---- SHA-256 of an array, written in the line ----
-h/k: b/make 64
-h/h: b/make 8
-h/s: b/make 65536
-h/u: b/make 65536
-h/tail: b/make 200
-h/numbers: func [array numbers] [ i: 0 loop/while [ < i block-len numbers ] [ b/set array i block-at numbers i  i: + i 1 ] ]
-h/numbers h/k [
-    1116352408 1899447441 3049323471 3921009573 961987163 1508970993 2453635748 2870763221
-    3624381080 310598401 607225278 1426881987 1925078388 2162078206 2614888103 3248222580
-    3835390401 4022224774 264347078 604807628 770255983 1249150122 1555081692 1996064986
-    2554220882 2821834349 2952996808 3210313671 3336571891 3584528711 113926993 338241895
-    666307205 773529912 1294757372 1396182291 1695183700 1986661051 2177026350 2456956037
-    2730485921 2820302411 3259730800 3345764771 3516065817 3600352804 4094571909 275423344
-    430227734 506948616 659060556 883997877 958139571 1322822218 1537002063 1747873779
-    1955562222 2024104815 2227730452 2361852424 2428436474 2756734187 3204031479 3329325298 ]
-h/numbers h/h [ 1779033703 3144134277 1013904242 2773480762 1359893119 2600822924 528734635 1541459225 ]
-sha/tables h/s h/u
-h/hex: func [n] [
-    d: 268435456
-    loop/while [ d ] [
-        q: - / n d * 16 / n * 16 d
-        put/byte + q either > q 9 [ 87 ] [ 48 ]
-        d: / d 16
-    ]
-]
-h/of: func [array end] [
-    ;; `end` is where the line ends: the array may be the line itself, cut shorter
-    n: s/raw-length array
-    sha/begin h/k h/h
-    sha/add array
-    b/length! h/tail 0
-    to h/tail
-    put/byte 128
-    loop/while [ - 56 - + n s/raw-length h/tail * 64 / + n s/raw-length h/tail 64 ] [ put/byte 0 ]
-    put/text io/u32 / * n 8 4294967296
-    put/text io/u32 - * n 8 * 4294967296 / * n 8 4294967296
-    sha/add h/tail
-    b/length! c/line end
-    to c/line
-    n: 0
-    loop/while [ < n 8 ] [ h/hex sha/state n  n: + n 1 ]
-]
 none
 ]

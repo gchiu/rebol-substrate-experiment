@@ -5,6 +5,7 @@
 [ draw 7 ]
 [ drawn ]
 [ drawn ]
+[ room ]
 [ last-cell 9 ]
 [ helped 1 ]
 [ tripled 2 ]

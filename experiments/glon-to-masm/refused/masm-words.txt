@@ -2,6 +2,9 @@ use-calls: not compiled: calls uses CALL
 use-leaves: not compiled: leaves uses REG_IP
 use-stack-moved: not compiled: stack-moved uses REG_SP
 use-by-number: not compiled: by-number uses a cell by its number
+use-sets-stack: not compiled: sets-stack uses a cell by its number
+use-sets-limit: not compiled: sets-limit uses a cell by its number
+use-by-int: not compiled: by-int uses a cell by its number
 use-below: not compiled: below takes more than its arguments
 use-fetches-none: not compiled: fetches-none takes more than its arguments
 use-leaves-more: not compiled: leaves-more does not end with ARITY 0 or 1 and nothing else

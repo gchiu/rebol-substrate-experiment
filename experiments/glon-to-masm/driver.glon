@@ -1,0 +1,165 @@
+;; driver.glon -- the Glon-to-masm compiler, part 10 of 10: what the evaluator does, also when the compiler itself is compiled.
+;;
+;;   c/compile SOURCE OUT REPORT PARTIAL      three file names; PARTIAL 1: compile the functions that can be, 0: all or none
+;;
+;; c/with has the names of libraries, files whose masm words the source uses: before c/compile, or none.
+;; OUT is made only if something is compiled.  REPORT says what was, and why the rest was not.
+;; glon-to-masm is its command line.  Needs the file and loop modules, a profile with a large managed heap (compiler.profile), and
+;; ../s1-aot-glon/cells.glon and the nine other parts before it.
+;;
+;; Every function that is not compiled is in this file, and nothing in the nine other parts calls one of them.  They are here because they
+;; catch errors (judge), read and write files, which gives functions to functions, or use a part of SHA-256 that is entered from S1 code.
+[
+;; ---- errors are caught ----
+m/settle: func [] [
+    i: 0
+    loop/while [ < i m/waits ] [
+        name: s/raw-at m/waiting i
+        n: judge [ m/look name ]
+        either sin? n [ either s/raw-length c/why [ n: -1 ] [ raise n ] ] [ none ]
+        m/looked name n
+        i: + i 1
+    ]
+    m/waits: 0
+]
+u/over: func [] [
+    u/begin
+    f: 0
+    loop/while [ < f u/count ] [
+        either s/raw-at u/why f [ none ] [
+            from: o/n
+            u/tried f from sin? judge [ c/function f none ]
+        ]
+        f: + f 1
+    ]
+]
+u/over-again: func [] [
+    ;; until no function is refused any more: those that call a refused one are refused after it
+    more: 1
+    loop/while [ more ] [
+        u/clear
+        before: u/refused
+        loop/while [ either = before u/refused [ u/changed ] [ 0 ] ] [ u/over ]
+        u/all-calls-refused
+        more: - u/refused before
+    ]
+]
+c/work: func [] [
+    c/hashed " source "
+    u/know u/forms c/hash
+    m/settle
+    either u/count [ u/over-again ] [ none ]
+    n: c/report
+    either c/some? n [
+        size: c/make
+        end: s/raw-length c/line
+        h/of c/line size
+        c/place-hash end
+        c/say-count n
+    ] [ c/say-none ]
+]
+
+;; ---- SHA-256 of an array, written in the line ----
+h/k: b/make 64
+h/h: b/make 8
+h/s: b/make 65536
+h/u: b/make 65536
+h/numbers: func [array numbers] [ i: 0 loop/while [ < i block-len numbers ] [ b/set array i block-at numbers i  i: + i 1 ] ]
+h/numbers h/k [
+    1116352408 1899447441 3049323471 3921009573 961987163 1508970993 2453635748 2870763221
+    3624381080 310598401 607225278 1426881987 1925078388 2162078206 2614888103 3248222580
+    3835390401 4022224774 264347078 604807628 770255983 1249150122 1555081692 1996064986
+    2554220882 2821834349 2952996808 3210313671 3336571891 3584528711 113926993 338241895
+    666307205 773529912 1294757372 1396182291 1695183700 1986661051 2177026350 2456956037
+    2730485921 2820302411 3259730800 3345764771 3516065817 3600352804 4094571909 275423344
+    430227734 506948616 659060556 883997877 958139571 1322822218 1537002063 1747873779
+    1955562222 2024104815 2227730452 2361852424 2428436474 2756734187 3204031479 3329325298 ]
+h/numbers h/h [ 1779033703 3144134277 1013904242 2773480762 1359893119 2600822924 528734635 1541459225 ]
+sha/tables h/s h/u
+h/hex: func [n] [
+    d: 268435456
+    loop/while [ d ] [
+        q: - / n d * 16 / n * 16 d
+        put/byte + q either > q 9 [ 87 ] [ 48 ]
+        d: / d 16
+    ]
+]
+h/of: func [array end] [
+    ;; `end` is where the line ends: the array may be the line itself, cut shorter
+    n: s/raw-length array
+    sha/begin h/k h/h
+    sha/add array
+    b/length! h/tail 0
+    to h/tail
+    put/byte 128
+    loop/while [ - 56 - + n s/raw-length h/tail * 64 / + n s/raw-length h/tail 64 ] [ put/byte 0 ]
+    put/text io/u32 / * n 8 4294967296
+    put/text io/u32 - * n 8 * 4294967296 / * n 8 4294967296
+    sha/add h/tail
+    b/length! c/line end
+    to c/line
+    n: 0
+    loop/while [ < n 8 ] [ h/hex sha/state n  n: + n 1 ]
+]
+;; begins a line of the head: the hash of c/text
+c/hashed: func [what] [ c/comment put/text what h/of c/text s/raw-length c/line ]
+
+;; ---- files ----
+c/fail: func [e] [ raise e ]
+c/write-all: func [name array then] [ io/open name 'write func [h] [ c/write-more h array 0 :then ] :c/fail ]
+c/write-more: func [h array from then] [
+    n: - s/raw-length array from
+    either n [
+        io/write h s/slice array from either > n 4096 [ 4096 ] [ n ] func [n] [ c/write-more h array + from n :then ] :c/fail
+    ] [ io/close h func [x] [ then ] :c/fail ]
+]
+c/read-more: func [h then] [
+    io/read h 4096 func [piece] [
+        either s/length piece [
+            either > + s/raw-length c/text s/length piece c/most [ raise create-sin 'compile 'source-too-large c/most ] [ none ]
+            to c/text put/text piece to c/line
+            c/read-more h :then
+        ] [ io/close h func [x] [ then ] :c/fail ]
+    ] :c/fail
+]
+c/used: 0
+c/with: [ ]
+c/said: none                      ;; the name of the report
+l/read: func [] [
+    either > s/raw-length c/hashes 3900 [ c/never "too many libraries" ] [ none ]
+    c/hashed " with "
+    i: u/forms c/hashes
+    l/top i f/count 0
+]
+;; what came of it: a refusal goes into the report, any other error goes on
+c/judged: func [e] [
+    either sin? e [
+        either s/raw-length c/why [ none ] [ raise e ]
+        b/length! c/line 0
+        to r/report put/some c/why 0 s/raw-length c/why line ""
+        to c/line
+    ] [ none ]
+]
+c/file: func [name then] [ b/length! c/text 0  io/open name 'read func [h] [ c/read-more h :then ] :c/fail ]
+;; reads the libraries from number j on, then does `then`
+c/libraries: func [j then] [
+    either < j block-len c/with [
+        c/file block-at c/with j func [] [
+            c/judged judge [ l/read none ]
+            either s/raw-length r/report [ c/write-all c/said r/report func [] [ none ] ] [ c/libraries + j 1 :then ]
+        ]
+    ] [ then ]
+]
+c/compile: func [source out report partial] [
+    either c/used [ raise create-sin 'compile 'once-in-a-session none ] [ c/used: 1 ]
+    r/partial: partial
+    c/said: report
+    c/libraries 0 func [] [ c/file source func [] [ c/then out report ] ]
+]
+c/then: func [out report] [
+    c/judged judge [ c/work none ]
+    either s/raw-length c/line [ c/write-all out c/line func [] [ c/write-all report r/report func [] [ none ] ] ] [
+        c/write-all report r/report func [] [ none ] ]
+]
+none
+]

@@ -16,6 +16,8 @@ own: masm 1 [ ARITY 1 EXIT ]
 pen: masm 1 [ LIT 29458 ! ARITY 0 EXIT ]
 pen-up: masm 0 [ LIT 29458 @ LIT 16 ADD LIT 29458 ! ARITY 0 EXIT ]
 pen?: masm 0 [ LIT 29458 @ ARITY 1 EXIT ]
+;; how much of the return stack is left
+left: masm 0 [ LIT 2 @ LIT 24634 @ SUB LIT 16 MUL ARITY 1 EXIT ]
 far: masm 1 [ LIT 32017 ! LIT 32017 @ LIT 16 ADD ARITY 1 EXIT ]
 none
 ]

@@ -1,4 +1,4 @@
-;; function.glon -- the Glon-to-masm compiler, part 2 of 9: goes over the body of each function and says its code.
+;; function.glon -- the Glon-to-masm compiler, part 2 of 10: goes over the body of each function and says its code.
 [
 ;; ---- what is said ----
 ;; o/type and o/value hold one item for each token of the masm to be written:
@@ -61,14 +61,14 @@ m/needs: [ 0 0 0 0 1 0 0 0 1 2 2 0 1 1 ]
 m/gives: [ 0 0 0 0 0 0 1 0 1 0 1 0 0 2 ]      ;; for those from NONE on
 n/begins?: func [name text] [
     i: 0
-    loop/while [ either < i s/length text [ = n/char name i s/raw-at text i ] [ 0 ] ] [ i: + i 1 ]
-    = i s/length text
+    loop/while [ either < i s/raw-length text [ = n/char name i s/raw-at text i ] [ 0 ] ] [ i: + i 1 ]
+    = i s/raw-length text
 ]
 m/name: 0
 m/no: func [s] [ c/no "" put/some n/texts s/raw-at n/start m/name n/length m/name put/byte 32 put/text s c/refuse ]
 m/uses: func [i] [ c/no "" put/some n/texts s/raw-at n/start m/name n/length m/name put/text " uses " put/some c/src s/raw-at f/start i s/raw-at f/length i c/refuse ]
 m/stack: -1                       ;; values on it, or -1: nothing comes here
-m/back: 0                         ;; the word before: 1 a number, 2 ARITY 0, 3 ARITY 1
+m/back: 0                         ;; the word before: 1 a number, -1 a cell that may only be read, 2 ARITY 0, 3 ARITY 1
 m/label: func [n] [
     ;; the stack is as at every other jump to it
     either = m/serial / s/raw-at m/depth n 100 [ none ] [ b/set m/depth n + * 100 m/serial m/stack ]
@@ -80,51 +80,61 @@ m/at: func [n] [
         either = m/serial / s/raw-at m/depth n 100 [ m/stack: - s/raw-at m/depth n * 100 m/serial ] [ m/no "has a stack that is not clear" ]
     ] [ m/label n ]
 ]
+;; cells 2 and 24634, how far the return stack goes and may go: a masm word may read them, to see what is left
+m/stack?: func [i] [ n: s/raw-at f/value i  either s/raw-at f/big i [ 0 ] [ either = n 2 [ 1 ] [ = n 24634 ] ] ]
 ;; answers 0 for the number of a cell of G1_VIS_DATA, where masm words may keep things, as in the other G1_ buffers; 1 for any other
 m/visual?: func [i] [ n: s/raw-at f/value i  either s/raw-at f/big i [ 1 ] [ either < n 29458 [ 1 ] [ >= n 32018 ] ] ]
 m/operand: func [op i e] [
     either < i e [ none ] [ m/no "ends too early" ]
     kind: s/raw-at f/kind i
-    n: s/raw-at f/value i
     either = kind 6 [ m/no "has a block" ] [ none ]
-    either > op 3 [
-        either = kind 5 [ none ] [ m/no "has a jump to no label" ]
-        either = op 4 [ m/stack: - m/stack 1 ] [ none ]
-        m/label n
-        either < m/count 600 [ none ] [ c/never "too many jumps in a masm word" ]
-        b/set m/goes m/count n
-        m/count: + m/count 1
-        either = op 5 [ m/stack: -1 ] [ none ]
-        0
-    ] [
-        m/stack: + m/stack 1
-        cell: either = kind 5 [ either = 11 s/raw-at m/op n [ 1 ] [ n/begins? n "G1_" ] ] [ 0 ]
-        either = kind 0 [ either = op 3 [ either = n 0 [ 2 ] [ either = n 1 [ 3 ] [ 0 ] ] ] [ either = op 1 [ m/visual? i ] [ 1 ] ] ] [
-            either either = op 1 [ either cell [ 1 ] [ either = kind 5 [ n/begins? n "T_" ] [ 0 ] ] ] [ 0 ] [ - 1 cell ] [ m/uses i ]
-        ]
-    ]
+    either > op 3 [ return m/jump op kind s/raw-at f/value i ] [ none ]
+    m/stack: + m/stack 1
+    either = kind 0 [ return m/number op i ] [ none ]
+    either = kind 5 [ none ] [ m/uses i ]
+    n: s/raw-at f/value i
+    either = op 1 [ none ] [ m/uses i ]
+    either either = 11 s/raw-at m/op n [ 1 ] [ n/begins? n "G1_" ] [ return 0 ] [ none ]
+    either n/begins? n "T_" [ 1 ] [ m/uses i ]
+]
+m/jump: func [op kind n] [
+    either = kind 5 [ none ] [ m/no "has a jump to no label" ]
+    either = op 4 [ m/stack: - m/stack 1 ] [ none ]
+    m/label n
+    either < m/count 600 [ none ] [ c/never "too many jumps in a masm word" ]
+    b/set m/goes m/count n
+    m/count: + m/count 1
+    either = op 5 [ m/stack: -1 ] [ none ]
+    0
+]
+m/number: func [op i] [
+    n: s/raw-at f/value i
+    either = op 3 [ return either = n 0 [ 2 ] [ either = n 1 [ 3 ] [ 0 ] ] ] [ none ]
+    either = op 1 [ none ] [ return 1 ]
+    either m/stack? i [ -1 ] [ m/visual? i ]
 ]
 m/word: func [i e] [
     ;; answers how many forms it takes
     op: either = 5 s/raw-at f/kind i [ s/raw-at m/op s/raw-at f/value i ] [ 0 ]
     back: m/back
     m/back: 0
-    n: 1
     either < m/stack 0 [ m/no "has code that is not reached" ] [ none ]
     either > m/stack 30 [ m/no "has a stack that is too deep" ] [ none ]
     either < m/stack block-at m/needs op [ m/no "takes more than its arguments" ] [ none ]
-    either either < op 1 [ 1 ] [ = op 11 ] [ m/uses i ] [
-    either < op 6 [ none ] [
-    either = op 7 [
-        n: - back 2
-        either either >= n 0 [ either = m/stack + n 1 [ either < m/result 0 [ 1 ] [ = m/result n ] ] [ 0 ] ] [ 0 ] [ none ] [ m/no m/ends ]
-        m/result: n
-        m/stack: -1
-    ] [
-        either either < op 10 [ = back 1 ] [ 0 ] [ m/no "uses a cell by its number" ] [ none ]
-        m/stack: + - m/stack block-at m/needs op block-at m/gives op
-    ] ] ]
-    either < op 6 [ m/back: m/operand op + i 1 e  2 ] [ 1 ]
+    either either < op 1 [ 1 ] [ = op 11 ] [ m/uses i ] [ none ]
+    either < op 6 [ m/back: m/operand op + i 1 e  return 2 ] [ none ]
+    either = op 7 [ m/exit - back 2  return 1 ] [ none ]
+    either < op 10 [
+        either either = back 1 [ 1 ] [ * = back -1 = op 9 ] [ m/no "uses a cell by its number" ] [ none ]
+    ] [ none ]
+    m/stack: + - m/stack block-at m/needs op block-at m/gives op
+    1
+]
+m/exit: func [n] [
+    either either < n 0 [ 0 ] [ = m/stack + n 1 ] [ none ] [ m/no m/ends ]
+    either either < m/result 0 [ 1 ] [ = m/result n ] [ none ] [ m/no m/ends ]
+    m/result: n
+    m/stack: -1
 ]
 m/ends: "does not end with ARITY 0 or 1 and nothing else"
 m/result: -1
@@ -154,8 +164,14 @@ m/look: func [name] [
 m/define: func [name i e] [
     b/set m/form name i
     b/set m/end name e
-    n: judge [ m/look name ]
-    either sin? n [ either s/raw-length c/why [ n: -1 ] [ raise n ]  b/length! c/why 0 ] [ none ]
+    b/set m/waiting m/waits name
+    m/waits: + m/waits 1
+]
+m/waiting: b/make n/most          ;; the masm words that m/settle (driver.glon) has not looked at yet
+m/waits: 0
+;; n: the arguments of the masm word, or -1: it is refused
+m/looked: func [name n] [
+    b/length! c/why 0
     b/set m/args name n
     b/set m/results name m/result
 ]
@@ -247,16 +263,14 @@ c/is: 0
 c/what: func [name] [
     l: s/raw-at n/local name
     c/is: name
-    either = c/serial s/raw-at v/param name [ 1 ] [
-        either either l [ = c/serial s/raw-at v/local l ] [ 0 ] [ c/is: l 1 ] [
-            either c/ranged? name [ 1 ] [
-                either s/raw-at n/function name [ 2 ] [ either s/raw-at n/data name [ 3 ] [
-                    w: s/raw-at n/word name
-                    either either < 0 w [ either < w 12 [ 1 ] [ > w 23 ] ] [ 0 ] [ 4 ] [ either either < 12 w [ < w 16 ] [ 0 ] [ 5 ] [ 0 ] ]
-                ] ]
-            ]
-        ]
-    ]
+    either = c/serial s/raw-at v/param name [ return 1 ] [ none ]
+    either either l [ = c/serial s/raw-at v/local l ] [ 0 ] [ c/is: l  return 1 ] [ none ]
+    either c/ranged? name [ return 1 ] [ none ]
+    either s/raw-at n/function name [ return 2 ] [ none ]
+    either s/raw-at n/data name [ return 3 ] [ none ]
+    w: s/raw-at n/word name
+    either either < 0 w [ either < w 12 [ 1 ] [ > w 23 ] ] [ 0 ] [ return 4 ] [ none ]
+    either either < 12 w [ < w 16 ] [ 0 ] [ 5 ] [ 0 ]
 ]
 c/ranged?: func [name] [ either = c/serial s/raw-at v/ranged name [ = 0 + s/raw-at n/data name s/raw-at n/function name ] [ 0 ] ]
 c/variable: func [name] [ i: - s/raw-at v/index name * 32 c/serial  either either >= i 0 [ < i c/vars ] [ 0 ] [ i ] [ -1 ] ]
@@ -301,20 +315,24 @@ c/find-local: func [n] [
         b/set v/local n/local-of n c/serial
     ]
 ]
+c/parameter: func [i] [
+    n: s/raw-at f/value i                                               ;; only a word's value is a name
+    either either = 5 s/raw-at f/kind i [ c/plain? n ] [ 0 ] [ none ] [ c/never "a parameter that is not a plain word" ]
+    twice: = c/serial s/raw-at v/param n
+    b/set v/param n c/serial
+    twice
+]
+c/plain?: func [n] [
+    either = n n/colon [ return 0 ] [ none ]
+    either n/slash? n [ return 0 ] [ none ]
+    w: s/raw-at n/word n
+    = 0 either > w 15 [ < w 23 ] [ 0 ]
+]
 c/parameters: func [] [
     b: s/raw-at u/params c/f
     i: + b 1
     twice: 0
-    loop/while [ < i s/raw-at f/next b ] [
-        plain: = 5 s/raw-at f/kind i
-        n: either plain [ s/raw-at f/value i ] [ 0 ]       ;; only a word's value is a name
-        w: s/raw-at n/word n
-        either either plain [ either = n n/colon [ 0 ] [ either n/slash? n [ 0 ] [ = 0 either > w 15 [ < w 23 ] [ 0 ] ] ] ] [ 0 ] [ none ] [
-            c/never "a parameter that is not a plain word" ]
-        either = c/serial s/raw-at v/param n [ twice: 1 ] [ none ]
-        b/set v/param n c/serial
-        i: + i 1
-    ]
+    loop/while [ < i s/raw-at f/next b ] [ twice: + twice c/parameter i  i: + i 1 ]
     either twice [ c/never "two parameters of one name" ] [ none ]
     i: + b 1
     loop/while [ < i s/raw-at f/next b ] [ c/new-variable s/raw-at f/value i  i: + i 1 ]

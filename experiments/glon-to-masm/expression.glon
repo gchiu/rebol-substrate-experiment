@@ -1,4 +1,4 @@
-;; expression.glon -- the Glon-to-masm compiler, part 5 of 9: the code of each expression, and going over all functions until nothing
+;; expression.glon -- the Glon-to-masm compiler, part 5 of 10: the code of each expression, and going over all functions until nothing
 ;; changes.  A word that takes i and e takes the form where something begins and the end of its block, and answers where it ends.
 ;;
 ;; A call of a Glon function takes some 90 of the return stack's 4,096 cells, so c/expression does all that has expressions in it
@@ -112,14 +112,15 @@ c/either: func [name i e] [
     c/known: 0
     s/raw-at f/next no
 ]
-;; does something for each name that a block may give a value
-c/each-assigned: func [i e do-it] [
+;; does something for each name that a block may give a value: 1 c/may-one, 2 c/not-whole, 3 c/look
+c/one: func [way] [ either = way 1 [ c/may-one c/is ] [ either = way 2 [ c/not-whole c/is ] [ c/look c/is ] ] ]
+c/each-assigned: func [i e way] [
     c/deep 450
     loop/while [ < i e ] [
         kind: s/raw-at f/kind i
-        either = kind 6 [ c/each-assigned + i 1 s/raw-at f/next i :do-it ] [
-            either = kind 4 [ c/what s/raw-at f/value i  do-it c/is ] [
-                either either f/is i n/range [ f/lit? + i 1 e ] [ 0 ] [ c/what s/raw-at f/value + i 1  do-it c/is ] [ none ]
+        either = kind 6 [ c/each-assigned + i 1 s/raw-at f/next i way ] [
+            either = kind 4 [ c/what s/raw-at f/value i  c/one way ] [
+                either either f/is i n/range [ f/lit? + i 1 e ] [ 0 ] [ c/what s/raw-at f/value + i 1  c/one way ] [ none ]
             ]
         ]
         i: s/raw-at f/next i
@@ -134,8 +135,8 @@ c/not-whole: func [name] [ v: c/variable name  either < v 0 [ none ] [ c/whole: 
 c/looked: 0
 c/found: 0
 c/look: func [name] [ either = name c/looked [ c/found: 1 ] [ none ] ]
-c/in-block: func [b do-it] [ c/each-assigned + b 1 s/raw-at f/next b :do-it ]
-c/may: func [b] [ c/in-block b :c/may-one ]
+c/in-block: func [b way] [ c/each-assigned + b 1 s/raw-at f/next b way ]
+c/may: func [b] [ c/in-block b 1 ]
 c/while: func [name i e] [
     c/deep 700
     op: c/before
@@ -145,8 +146,8 @@ c/while: func [name i e] [
     out: c/label
     c/may cond
     c/may body
-    c/in-block cond :c/not-whole
-    c/in-block body :c/not-whole
+    c/in-block cond 2
+    c/in-block body 2
     def top
     after: s/raw-at f/next body
     c/within 3 after e cond body 0 0
@@ -177,21 +178,27 @@ c/skip: func [i e] [
     kind: s/raw-at f/kind i
     n: s/raw-at f/value i
     j: s/raw-at f/next i
-    either either < kind 4 [ 1 ] [ either = kind 6 [ 1 ] [ either = kind 5 [ = n n/none ] [ 0 ] ] ] [ j ] [
-        either either = kind 4 [ 1 ] [ = n n/return ] [ c/skip j e ] [
-            either either = n n/set [ f/lit? j e ] [ 0 ] [ c/skip + j 1 e ] [
-                t: c/what n
-                more: 0
-                either = t 2 [ more: s/raw-at u/arity - s/raw-at n/function n 1 ] [
-                    either > t 3 [ w: s/raw-at n/word n  more: either either = w 10 [ 1 ] [ = w 25 ] [ 1 ] [ either = w 11 [ 3 ] [ either = w 15 [ 4 ] [ 2 ] ] ] ] [
-                        either either = t 3 [ = 3 s/raw-at n/data n ] [ 0 ] [ more: s/raw-at m/args n ] [
-                        either = t 0 [ more: either = n n/raise [ 1 ] [ * 3 = n n/create-sin ] ] [ none ] ] ]
-                ]
-                loop/while [ > more 0 ] [ j: c/skip j e  more: - more 1 ]
-                j
-            ]
-        ]
-    ]
+    either either < kind 4 [ 1 ] [ = kind 6 ] [ return j ] [ none ]
+    either = kind 4 [ return c/skip j e ] [ none ]
+    either = n n/none [ return j ] [ none ]
+    either = n n/return [ return c/skip j e ] [ none ]
+    either either = n n/set [ f/lit? j e ] [ 0 ] [ return c/skip + j 1 e ] [ none ]
+    loop/repeat c/takes n [ j: c/skip j e ]
+    j
+]
+;; how many expressions follow a word
+c/takes: func [n] [
+    t: c/what n
+    either = t 2 [ return s/raw-at u/arity - s/raw-at n/function n 1 ] [ none ]
+    either > t 3 [
+        w: s/raw-at n/word n
+        either either = w 10 [ 1 ] [ = w 25 ] [ return 1 ] [ none ]
+        either = w 11 [ return 3 ] [ none ]
+        return either = w 15 [ 4 ] [ 2 ]
+    ] [ none ]
+    either = t 3 [ return either = 3 s/raw-at n/data n [ s/raw-at m/args n ] [ 0 ] ] [ none ]
+    either t [ return 0 ] [ none ]
+    either = n n/raise [ 1 ] [ * 3 = n n/create-sin ]
 ]
 c/hide: func [] [
     c/hidden: + c/hidden 1
@@ -211,7 +218,7 @@ c/repeat: func [name i e] [
     out: c/label
     at n say [ ! ]
     c/may body
-    c/in-block body :c/not-whole
+    c/in-block body 2
     sure: c/sure
     whole: c/whole
     def top at n say [ @ LIT 0 GT ZBRANCH ] ref out
@@ -274,14 +281,14 @@ c/range: func [name i e] [
     v: c/variable w
     before: either < v 0 [ 0 ] [ bit/has c/whole v ]
     c/may body
-    c/in-block body :c/not-whole
+    c/in-block body 2
     c/before: op
     c/within 5 s/raw-at f/next body e word body n m
     c/range-around w global top n m out body
     c/without op
     c/looked: w
     c/found: 0
-    c/in-block body :c/look
+    c/in-block body 3
     either either before [ = 0 + global c/found ] [ 0 ] [ c/whole: bit/with c/whole v ] [ none ]
     def out say [ NONE ]
     c/hidden: - c/hidden 2
@@ -352,22 +359,33 @@ c/unknown: func [name] [
 c/word: func [name i e] [
     ;; what has no expression in it is said here: answers 0.  Else 1 word: 2 set 3 return 4 a function 5 two arguments 6 print 7 a loop or either 8 blocks and masm words
     ;; 9 raise
-    either = name n/none [ say [ NONE ] c/push  c/k: 1  0 ] [
-        t: c/what name
-        either either = name n/set [ either f/lit? i e [ = t 0 ] [ 0 ] ] [ 0 ] [ c/settable s/raw-at f/value i  2 ] [
-        either = name n/return [ 3 ] [
-        either = t 1 [ either c/share? [ none ] [ c/keep c/is ]  c/load c/is  0 ] [
-        either = t 2 [ 4 ] [
-        either either = t 3 [ = 2 s/raw-at n/data name ] [ 0 ] [ c/no-name "" name " holds code" ] [ none ]
-        either either = t 3 [ = 3 s/raw-at n/data name ] [ 0 ] [ either < s/raw-at m/args name 0 [ m/look name ] [ none ]  8 ] [
-        either = t 3 [ b/set u/plain name u/pass  say [ LIT ] o/add 6 name say [ @ ] c/push  c/k: 1  0 ] [
-        either t [
-            t: s/raw-at n/word name
-            b/set u/guard t u/pass
-            either < t 10 [ 5 ] [ either = t 10 [ 6 ] [ either < t 24 [ 7 ] [ 8 ] ] ]
-        ] [ either = name n/raise [ 9 ] [ c/unknown name ] ]
-        ] ] ] ] ] ]
-    ]
+    either = name n/none [ say [ NONE ] c/push  c/k: 1  return 0 ] [ none ]
+    t: c/what name
+    either either = name n/set [ either f/lit? i e [ = t 0 ] [ 0 ] ] [ 0 ] [ c/settable s/raw-at f/value i  return 2 ] [ none ]
+    either = name n/return [ return 3 ] [ none ]
+    either = t 1 [ either c/share? [ none ] [ c/keep c/is ]  c/load c/is  return 0 ] [ none ]
+    either = t 2 [ return 4 ] [ none ]
+    either = t 3 [ return c/global name ] [ none ]
+    either t [
+        t: s/raw-at n/word name
+        b/set u/guard t u/pass
+        return c/native-kind t
+    ] [ none ]
+    either = name n/raise [ 9 ] [ c/unknown name ]
+]
+c/global: func [name] [
+    kind: s/raw-at n/data name
+    either = 2 kind [ c/no-name "" name " holds code" ] [ none ]
+    either = 3 kind [ either < s/raw-at m/args name 0 [ m/look name ] [ none ]  return 8 ] [ none ]
+    b/set u/plain name u/pass
+    say [ LIT ] o/add 6 name say [ @ ] c/push
+    c/k: 1
+    0
+]
+c/native-kind: func [t] [
+    either < t 10 [ return 5 ] [ none ]
+    either = t 10 [ return 6 ] [ none ]
+    either < t 24 [ 7 ] [ 8 ]
 ]
 c/simple: func [i] [
     ;; a number, string, 'word, :word or block
@@ -376,15 +394,20 @@ c/simple: func [i] [
         either s/raw-at f/big i [ c/no "a number too large: " put/form i c/refuse ] [ none ]
         say [ INT ] num s/raw-at f/value i c/push
         c/k: 0
-    ] [ either = kind 3 [
+    ] [ none ]
+    either = kind 3 [
         either = 1 c/what s/raw-at f/value i [ c/load c/is c/keep c/is ] [ c/no-name "takes the value of " s/raw-at f/value i " without using it" ]
-    ] [ either either = kind 1 [ 1 ] [ = kind 6 ] [ c/constant i ] [
-        n: s/raw-at f/value i
-        either either = 0 n/length n [ 1 ] [ either n/slash? n [ 1 ] [ < b/find-in n 58 s/raw-at n/start + n 1 ] ] [ c/no "a word as a value: " put/form i c/refuse ] [ none ]
-        say [ LIT ] o/add 8 n c/push
-        c/k: 1
-    ] ] ]
+    ] [ none ]
+    either either = kind 1 [ 1 ] [ = kind 6 ] [ c/constant i ] [ none ]
+    either either = kind 2 [ 1 ] [ > kind 3 ] [ either = kind 6 [ none ] [ c/word-value i ] ] [ none ]
     s/raw-at f/next i
+]
+c/word-value: func [i] [
+    n: s/raw-at f/value i
+    either either n/length n [ n/slash? n ] [ 1 ] [ c/no "a word as a value: " put/form i c/refuse ] [ none ]
+    either < b/find-in n 58 s/raw-at n/start + n 1 [ c/no "a word as a value: " put/form i c/refuse ] [ none ]
+    say [ LIT ] o/add 8 n c/push
+    c/k: 1
 ]
 c/masm?: func [name] [ either = name n/block-at [ 0 ] [ - 1 = name n/block-len ] ]
 c/block-args: func [name] [ either = name n/block-at [ 2 ] [ either = name n/block-len [ 1 ] [ s/raw-at m/args name ] ] ]
@@ -555,7 +578,7 @@ u/refuse: func [f] [
     u/refused: + u/refused 1
 ]
 b/clear: func [array n] [ i: 0 loop/while [ < i n ] [ b/set array i 0  i: + i 1 ] ]
-u/over-again: func [] [
+u/clear: func [] [
     b/clear v/kind * 20 u/count
     b/clear v/unset * 20 u/count
     b/clear v/block * 20 u/count
@@ -564,32 +587,27 @@ u/over-again: func [] [
     b/clear u/places u/count
     b/clear u/leaves u/count
     k/count: 0
-    before: u/refused
     u/changed: 1
-    loop/while [ either = before u/refused [ u/changed ] [ 0 ] ] [ u/over ]
-    f: 0
-    loop/while [ < f u/count ] [ either s/raw-at u/why f [ none ] [ u/calls-refused f ]  f: + f 1 ]
-    either = before u/refused [ none ] [ u/over-again ]
 ]
-u/over: func [] [
+u/begin: func [] [
     u/changed: 0  u/labels: 0  e/count: 0  k/count: 0  z/count: 0  g/count: 0  place/count: 0
     u/pass: + u/pass 1
     o/n! 0
-    f: 0
-    loop/while [ < f u/count ] [
-        either s/raw-at u/why f [ none ] [
-            from: o/n
-            either sin? judge [ c/function f none ] [
-                either s/raw-length c/why [ none ] [ either c/too-deep [ raise create-sin 'compile 'source-too-deep s/raw-at u/name f ] [ raise create-sin 'compiler 'failed s/raw-at u/name f ] ]
-                u/refuse f
-                o/n! from
-            ] [
-                either = s/raw-at u/places f c/vars [ none ] [ b/set u/places f c/vars  u/changed: 1 ]
-            ]
-            b/length! c/why 0
-        ]
-        f: + f 1
+]
+;; the function f has been compiled, or not (failed 1); what it said begins at `from`
+u/tried: func [f from failed] [
+    either failed [
+        either s/raw-length c/why [ none ] [ either c/too-deep [ raise create-sin 'compile 'source-too-deep s/raw-at u/name f ] [ raise create-sin 'compiler 'failed s/raw-at u/name f ] ]
+        u/refuse f
+        o/n! from
+    ] [
+        either = s/raw-at u/places f c/vars [ none ] [ b/set u/places f c/vars  u/changed: 1 ]
     ]
+    b/length! c/why 0
+]
+u/all-calls-refused: func [] [
+    f: 0
+    loop/while [ < f u/count ] [ either s/raw-at u/why f [ none ] [ u/calls-refused f ]  f: + f 1 ]
 ]
 u/around: b/make u/most           ;; 1: may be waiting while f runs: see settle.glon
 u/spread: func [marks from to] [

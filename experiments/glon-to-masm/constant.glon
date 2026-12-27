@@ -1,4 +1,4 @@
-;; constant.glon -- the Glon-to-masm compiler, part 3 of 9: strings and blocks that are written out in a function.
+;; constant.glon -- the Glon-to-masm compiler, part 3 of 10: strings and blocks that are written out in a function.
 ;;
 ;; A block that names nothing of its function is the same for every call: the evaluator has one, made when the source was read, and compiled code uses that.
 ;; A string is new each time.  Compiled code has one for all, which is the same only where nothing keeps, changes or answers it: as an argument that is
@@ -37,25 +37,25 @@ rd/place: func [name] [
 ]
 rd/both: func [x y] [ either = x y [ x ] [ either either = x 1 [ 1 ] [ = y 1 ] [ 1 ] [ 0 ] ] ]
 rd/here: func [name] [
-    ;; the stack here and that known at the label become one; rd/n -1: nothing comes here but by a jump
-    at: rd/place name
-    known: s/raw-at rd/at at
+    ;; the stack here and that known known-at the label become one; rd/n -1: nothing comes here but by a jump
+    known-at: rd/place name
+    known: s/raw-at rd/at known-at
     either < rd/n 0 [ none ] [
-        either known [ none ] [ b/set rd/at at + rd/n 1  rd/again: 1 ]
+        either known [ none ] [ b/set rd/at known-at + rd/n 1  rd/again: 1 ]
         i: 0
         loop/while [ < i rd/n ] [
             x: s/raw-at rd/stack i
-            y: either known [ s/raw-at rd/at + + at 1 i ] [ x ]
+            y: either known [ s/raw-at rd/at + + known-at 1 i ] [ x ]
             z: rd/both x y
-            either either known [ = z y ] [ 0 ] [ none ] [ b/set rd/at + + at 1 i z  rd/again: 1 ]
+            either either known [ = z y ] [ 0 ] [ none ] [ b/set rd/at + + known-at 1 i z  rd/again: 1 ]
             i: + i 1
         ]
     ]
 ]
 rd/from: func [name] [
-    at: rd/place name
-    n: s/raw-at rd/at at
-    either n [ b/copy rd/stack 0 rd/at + at 1 - n 1  rd/n: - n 1 ] [ either < rd/n 0 [ rd/n: 0 ] [ none ] ]
+    known-at: rd/place name
+    n: s/raw-at rd/at known-at
+    either n [ b/copy rd/stack 0 rd/at + known-at 1 - n 1  rd/n: - n 1 ] [ either < rd/n 0 [ rd/n: 0 ] [ none ] ]
 ]
 rd/arithmetic?: func [name y] [
     either = name n/mod [ - 1 = y 2 ] [ either = name n/add [ 1 ] [ either = name n/sub [ 1 ] [ either = name n/mul [ 1 ] [ = name n/div ] ] ] ]
@@ -152,16 +152,17 @@ c/fixed?: func [b] [
     i: + b 1
     e: s/raw-at f/next b
     ok: 1
-    loop/while [ either ok [ < i e ] [ 0 ] ] [
-        kind: s/raw-at f/kind i
-        either = kind 6 [ ok: c/fixed? i ] [ either < kind 2 [ none ] [
-            n: s/raw-at f/value i
-            w: s/raw-at n/word n
-            ok: either either > w 15 [ < w 22 ] [ 0 ] [ 0 ] [ either c/scoped? n [ 0 ] [ - 1 = 1 c/what n ] ]
-        ] ]
-        i: s/raw-at f/next i
-    ]
+    loop/while [ either ok [ < i e ] [ 0 ] ] [ ok: c/fixed-form? i  i: s/raw-at f/next i ]
     ok
+]
+c/fixed-form?: func [i] [
+    kind: s/raw-at f/kind i
+    either = kind 6 [ return c/fixed? i ] [ none ]
+    either < kind 2 [ return 1 ] [ none ]
+    n: s/raw-at f/value i
+    w: s/raw-at n/word n
+    either either > w 15 [ < w 22 ] [ 0 ] [ return 0 ] [ none ]
+    either c/scoped? n [ 0 ] [ - 1 = 1 c/what n ]
 ]
 c/constant: func [i] [
     either = 6 s/raw-at f/kind i [

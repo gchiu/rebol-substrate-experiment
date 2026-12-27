@@ -1,4 +1,4 @@
-;; read.glon -- the Glon-to-masm compiler, part 1 of 9: words over arrays, and the source as a list of forms.
+;; read.glon -- the Glon-to-masm compiler, part 1 of 10: words over arrays, and the source as a list of forms.
 ;;
 ;; The compiler is reference.py again, in Glon: read, function, leave, expression, settle, write, rest and compile.glon, loaded in this order after
 ;; ../s1-aot-glon/cells.glon (arrays, text, SHA-256).  Both write the same file.  What is compiled and why is said in README.md.
@@ -141,10 +141,10 @@ bit/of: b/make 58
 c/n: 1
 b/set bit/of 0 1
 loop/while [ < c/n 58 ] [ b/set bit/of c/n * 2 s/raw-at bit/of - c/n 1  c/n: + c/n 1 ]
-bit/has: func [set v] [ bit/odd / set s/raw-at bit/of v ]
-bit/with: func [set v] [ either bit/has set v [ set ] [ + set s/raw-at bit/of v ] ]
+bit/has: func [bits v] [ bit/odd / bits s/raw-at bit/of v ]
+bit/with: func [bits v] [ either bit/has bits v [ bits ] [ + bits s/raw-at bit/of v ] ]
 bit/or: func [a b] [ either = a b [ a ] [ either a [ either b [ - + a b bit/and a b ] [ a ] ] [ b ] ] ]
-bit/less: func [set v] [ either bit/has set v [ - set s/raw-at bit/of v ] [ set ] ]
+bit/less: func [bits v] [ either bit/has bits v [ - bits s/raw-at bit/of v ] [ bits ] ]
 
 ;; ---- instructions as they are said: function.glon explains ----
 o/most: 24000

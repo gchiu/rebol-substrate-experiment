@@ -17,7 +17,7 @@ esac; done
 H=$(cd "$(dirname "$0")" && pwd)
 cp "$in" "$W/in.glon"; echo "c/with: reduce [$with ] c/compile \"in.glon\" \"out.glon\" \"report.txt\" $partial" > "$W/job.glon"
 "$GLON" --io-root "$W" --allow-file-read --allow-file-write "$H/../s1-aot-glon/cells.glon" \
-    "$H/read.glon" "$H/function.glon" "$H/constant.glon" "$H/leave.glon" "$H/expression.glon" "$H/settle.glon" "$H/write.glon" "$H/rest.glon" "$H/compile.glon" "$W/job.glon" > "$W/said" || { cat "$W/said" >&2; exit 3; }
+    "$H/read.glon" "$H/function.glon" "$H/constant.glon" "$H/leave.glon" "$H/expression.glon" "$H/settle.glon" "$H/write.glon" "$H/rest.glon" "$H/compile.glon" "$H/driver.glon" "$W/job.glon" > "$W/said" || { cat "$W/said" >&2; exit 3; }
 cat "$W/report.txt"
 [ -f "$W/out.glon" ] || exit 1
 cp "$W/out.glon" "$out"
