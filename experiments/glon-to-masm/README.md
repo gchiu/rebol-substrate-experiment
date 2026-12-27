@@ -84,6 +84,14 @@ uses `return` or has four variables. It looks like a mistake in the runtime. Not
 examples and the cause. Compiled code does the same, wrong answers included, or the function is refused. Stage 1 got one case of
 this wrong: it stopped where the evaluator gives a wrong answer.
 
+## Repaired on 28 December 2026
+
+**An error in compiled code while memory is collected (fault A).** When compiled code raises an error, the evaluator makes the SIN!, and may collect memory to do so.
+The cells of the stack that had held the arguments of the compiled function then still held raw numbers and addresses. The collector took them for values and the machine
+could stop, instead of raising the error. Now they are cleared first (`g2m/bare` in `support.glon`), also where a call finds no more room (`g2m/deep`)
+and where a `return` goes astray (`g2m/astray`; nothing is known to allocate there, so that one was found only by forcing a collection).
+`fuzz.py` now collects memory at every such moment in a third of its programs and in all of `cases/`; without the repair that shows the fault.
+
 ## How it is tested
 
 | | | result |
