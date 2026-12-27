@@ -1,0 +1,14 @@
+#!/bin/sh
+# core-source > CORE.glon
+# The compiler's core, the nine files that can be compiled, as one source.  driver.glon is not in it: that stays with the evaluator.
+set -eu
+H=$(cd "$(dirname "$0")/.." && pwd); set --
+for part in read function constant leave expression settle write rest compile; do set -- "$@" "$H/$part.glon"; done
+echo '['
+awk '
+    function flush(  i) { for (i = 1; i < last; i++) if (text[i] != "none") print text[i] }
+    FNR == 1 { flush(); n = last = 0; inside = 0 }
+    !inside { if (substr($0, 1, 1) != "[") next; inside = 1; $0 = substr($0, 2) }
+    { text[++n] = $0; if ($0 == "]") last = n }
+    END { flush() }' "$@"
+echo none; echo ']'

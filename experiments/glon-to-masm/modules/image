@@ -12,10 +12,43 @@ glon() {
 }
 # the numbers that TARGET prints, one on a line; $2 is loaded before the words
 numbers() { "$TARGET" "$H/../support.glon" "$H/../link.glon" $2 "$W/ask.glon" > "$W/printed" 2> "$W/error" || { cat "$W/error" >&2; exit 3; }; grep -E '^-?[0-9]+$' "$W/printed" > "$W/$1" || { echo "image: $TARGET printed nothing" >&2; exit 3; }; }
-TARGET=$1; cp "$2" "$W/in.glon"
-echo 'i/ask "in.glon" "ask.glon"' > "$W/job.glon"; glon
+TARGET=$1
 { echo '[ g2m-move: masm 0 ['; i=0; while [ $i -lt 59 ]; do echo EXIT; i=$((i + 1)); done; echo '] none ]'; } > "$W/move.glon"
-numbers a ''; numbers b "$W/move.glon"
-echo 'i/make "in.glon" "a" "b" "out.glon" "report.txt"' > "$W/job.glon"; glon
-[ -s "$W/report.txt" ] && [ -s "$W/out.glon" ] || { cat "$W/said" >&2; exit 3; }
-cp "$W/out.glon" "$3"; cat "$W/report.txt"
+# The file is cut before a `do [` when the masm words so far have $TOKENS tokens (a thousand), or the text 60,000 characters: TARGET has room for the code of that many,
+# and Glon for the text.  head: what is before the first; tail: the last two lines, `none` and a bracket.  name: what is before .table
+awk -v W="$W" -v most="${TOKENS:-1000}" '
+    { line[NR] = $0 }
+    END {
+        while (NR && line[NR] ~ /^[ \t]*$/) NR--
+        if (line[NR] != "]" || line[NR - 1] != "none") { print "image: this is not a whole compiled file" > "/dev/stderr"; exit 3 }
+        for (i = 1; i <= NR && line[i] != "do ["; i++) print line[i] > (W "/head")
+        n = 0; file = ""
+        for (; i <= NR - 2; i++) {
+            if (line[i] == "do [" && (file == "" || tokens > most || size > 60000)) { if (file != "") close(file); n++; file = sprintf("%s/part-%05d", W, n); tokens = size = 0 }
+            if (line[i] ~ /^[^ ]+: masm [0-9] \[/) inside = 1
+            if (inside) tokens += split(line[i], word, " ")
+            if (line[i] ~ /\]$/) inside = 0
+            if (line[i] ~ /^[^ ]+\.table: g2m\/(unit|table) /) { name = line[i]; sub(/\.table: g2m\/(unit|table) .*/, "", name); print name > (W "/name") }
+            size += length(line[i]) + 1; print line[i] > file
+        }
+    }' "$2" || exit 3
+[ -s "$W/name" ] || { echo "image: no unit in $2" >&2; exit 3; }
+words=0; cells=0
+for part in "$W"/part-*; do
+    grep -Eq '^[^ ]+: masm [0-9] \[' "$part" || continue
+    cp "$part" "$W/in.glon"; rm -f "$W/report.txt"
+    echo 'i/ask "in.glon" "ask.glon"' > "$W/job.glon"; glon
+    numbers a ''; numbers b "$W/move.glon"
+    echo 'i/make "in.glon" "a" "b" "out.glon" "made.txt" "report.txt"' > "$W/job.glon"; glon
+    [ -s "$W/report.txt" ] && [ -s "$W/out.glon" ] || { cat "$W/said" >&2; exit 3; }
+    read -r w c < "$W/report.txt"; words=$((words + w)); cells=$((cells + c)); cp "$W/out.glon" "$part"
+done
+[ $words -gt 0 ] || { echo "image: no masm words in $2" >&2; exit 3; }
+name=$(cat "$W/name")
+{
+    sed 's/do not edit\./do not edit.  Then image made it a module./' "$W/head"
+    echo 'do ['; cat "$W/made.txt"; echo "g2m/module '$name $cells"; echo ']'
+    cat "$W"/part-*
+    echo "g2m/ready $name.table"; echo none; echo ']'
+} > "$W/module"
+cp "$W/module" "$3"; echo "$words masm words, $cells cells of code"

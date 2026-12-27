@@ -1,0 +1,23 @@
+#!/bin/sh
+# make-compiled CORE.masm.glon DIR
+# Makes DIR, a compiled compiler for $COMPILED of ../glon-to-masm.  CORE.masm.glon is what a compiler made of core-source, --sealed-for driver.glon.
+# $GLON makes it, and is the only program that can run it.  No Python.
+set -eu
+[ -n "${GLON:-}" ] && [ $# = 2 ] || { sed -n '2,4s/^# //p' "$0" >&2; exit 2; }
+S=$(cd "$(dirname "$0")" && pwd); H=$(dirname "$S"); mkdir -p "$2"; D=$(cd "$2" && pwd)
+# The masm words of base.glon and of the core become a module of their own, words.module: there is no room for them in the code area beside link.glon.
+# The files without them follow.  A masm word begins at the start of a line, and holds no string.
+{ echo '['; echo 'do ['; echo 'words.table: g2m/table 20'; echo ']'; } > "$D/words.masm"
+for part in base read function constant leave expression settle write rest compile; do
+    awk -v words="$D/words.masm" '
+        /^[^ ;"]+: masm [0-9] \[/ { inside = 1; print "do [" >> words }
+        inside { sub(/[ \t]*;.*/, ""); sub(/[ \t]+$/, ""); print >> words; if ($0 ~ /\]$/) { inside = 0; print "]" >> words }; next }
+        { print }' "$H/$part.glon" > "$D/$part.glon"
+done
+{ echo none; echo ']'; } >> "$D/words.masm"
+export TOKENS=300          # $GLON has less room for code than the program that image is mostly for
+"$H/modules/image" "$GLON" "$D/words.masm" "$D/words.module" > "$D/words.said"
+"$H/modules/image" "$GLON" "$1" "$D/core.module" > "$D/core.said"
+# the room for both, and a little for what modules.glon rounds up
+echo "[ g2m/arena-of $(awk '{ n += $4 + 16 * $1 } END { print n + 64 }' "$D/words.said" "$D/core.said") none ]" > "$D/arena.glon"
+cat "$D/words.said" "$D/core.said"

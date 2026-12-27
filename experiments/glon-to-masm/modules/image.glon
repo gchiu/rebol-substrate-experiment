@@ -4,7 +4,7 @@
 ;; after 1,003 cells of other code, and says where each is and what is in it.  A cell that is 1,003 more the second time is an address in the code.
 ;;
 ;;   i/ask IN ASK          ASK is for that program: the masm words of IN, and then what prints them
-;;   i/make IN A B OUT     A and B: the numbers it printed
+;;   i/make IN A B OUT MADE REPORT     A and B: the numbers it printed
 [
 i/move: 1003                      ;; 59 times EXIT: image has them in a file
 i/words: 0
@@ -185,40 +185,23 @@ i/made-for: func [name] [
     put/text "g2m/made-for? :" put/text name put/text " [" put/numbers i/a i/at i/size 0 line " ]"
 ]
 
-;; ---- the module ----
-i/make: func [in a b out report] [
+;; ---- a part of the module ----
+;; image cuts the compiled file into parts, each with as many masm words as there is room for, and puts them together again.  MADE gets the lines that say
+;; which Glon the numbers are for, the same for every part; REPORT how many words and cells
+i/make: func [in a b out made report] [
     t/get-text in func [] [ t/get-numbers a i/a i/room func [] [ t/get-numbers b i/b i/room func [] [
         i/find-words
-        i/module
-        t/put out func [] [ put/int i/words put/text " masm words, " put/int i/total line " cells of code"  t/put report func [] [ none ] ]
+        i/made-for "g2m/put-number"
+        i/made-for "g2m/run"
+        t/put made func [] [
+            i/part
+            t/put out func [] [ put/int i/words put/byte 32 put/int i/total nl  t/put report func [] [ none ] ]
+        ]
     ] ] ]
 ]
-i/module: func [] [
-    n: s/raw-length t/text
-    ;; the lines before the first do, and the name before .table:
-    first: 0
-    loop/while [ - 1 t/here? t/text first "do [" ] [ first: + 1 b/find t/text first n 10  t/sure < first n 'no-do ]
-    at: first
-    dot: 0
-    loop/while [ = dot 0 ] [
-        t/sure < at n 'no-table
-        end: b/find t/text at n 10
-        sp: b/find t/text at end 32
-        either either > - sp at 7 [ t/here? t/text - sp 7 ".table: g2m/unit" ] [ 0 ] [ dot: - sp 7 ] [ at: + end 1 ]
-    ]
-    k: 0
-    loop/while [ < k first ] [
-        either t/here? t/text k "do not edit." [
-            put/text "do not edit.  Then image made it a module." k: + k 12
-        ] [ put/byte s/raw-at t/text k  k: + k 1 ]
-    ]
-    line "do ["
-    i/made-for "g2m/put-number"
-    i/made-for "g2m/run"
-    put/text "g2m/module '" put/some t/text at - dot at put/byte 32 put/int i/rest nl
-    line "]"
+i/part: func [] [
     w: 0
-    k: first
+    k: 0
     loop/while [ < w i/words ] [
         put/some t/text k - s/raw-at i/line w k
         i/piece w
@@ -226,21 +209,7 @@ i/module: func [] [
         w: + w 1
     ]
     t/sure = i/p s/raw-length i/a 'printed
-    ;; the end is `none` and a bracket; the module is ready just before it
-    loop/while [ <= s/raw-at t/text - n 1 32 ] [ n: - n 1 ]
-    n: - n 6
-    t/sure either <= k n [ either t/here? t/text n "none" [ = 93 s/raw-at t/text + n 5 ] [ 0 ] ] [ 0 ] 'end
-    put/some t/text k - n k
-    put/text "g2m/ready " put/some t/text at - dot at line ".table"
-    line "none"
-    line "]"
-]
-;; the cells of all the words still to come
-i/rest: func [] [
-    p: i/p
-    total: 0
-    loop/while [ < p s/raw-length i/a ] [ total: + total s/raw-at i/a + p 1  p: + + p 2 * 3 s/raw-at i/a + p 1 ]
-    total
+    put/some t/text k - s/raw-length t/text k
 ]
 none
 ]
