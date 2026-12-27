@@ -1,5 +1,7 @@
 # Can the Glon-to-masm compiler compile itself?
 
+> Since then it does: [the milestone](../../experiments/glon-to-masm/self/MILESTONE.md). What follows is the study from before.
+
 Not yet. Of the 242 functions in its nine source files it compiles 16 today. Nothing that is missing needs a change to S1, the runtime or a memory profile.
 This is a study: no file of the compiler is changed here.
 

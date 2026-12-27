@@ -120,6 +120,8 @@ what is on the stack, leave. `link.glon` refuses to load into a runtime that is 
 
 ## The compiler compiles itself
 
+The report of this milestone, how to do it again, its limits and what is still to be verified: [self/MILESTONE.md](self/MILESTONE.md). The run on WSL: [self/WSL-RESULT.md](self/WSL-RESULT.md).
+
     ./build.sh OUT
     GLON=OUT/glon self/bootstrap.sh WORK        # about three minutes on frozen S1; no Python
 
@@ -207,7 +209,8 @@ smaller tables refuses a source that compiled before. But the *evaluated* compil
 `view/glon/vid_look.glon` and `demo/shop/demos/linda.glon`: its functions are more and smaller, so it needs more of the return stack for each level. The compiled one takes all three.
 
 **Until 27 December 2026 five of these had no check**: letters in names, a reason why a function is refused, all reasons together, the report, and the instructions said. A source with more than
-30,000 letters in names, or with one word of a few thousand letters, stopped the machine, or never ended. No wrong file was ever seen, but nothing excluded it. All published branches have this fault.
+30,000 letters in names, or with one word of a few thousand letters, stopped the machine, or never ended. No wrong file was ever seen, but nothing excluded it. The six published branches from
+`experiment/glon-to-masm` to `-replacement` had this fault too, and a sixth such table; they were repaired on 28 December 2026.
 
 ### What the new parts gain
 
