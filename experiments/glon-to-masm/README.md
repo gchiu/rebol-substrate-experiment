@@ -98,6 +98,13 @@ what is on the stack, leave. `link.glon` refuses to load into a runtime that is 
 
 `modules/` is an experiment with compiled code that comes and goes in a running Glon: it works, in code space that is used again, and with `unpack.glon` without using anything up.
 
+## Repaired on 28 December 2026
+
+**An error in compiled code while memory is collected (fault A).** When compiled code raises an error, the evaluator makes the SIN!, and may collect memory to do so.
+The cells of the stack that had held the arguments of the compiled function then still held raw numbers and addresses. The collector took them for values and the machine
+could stop, instead of raising the error. Now they are cleared first (`g2m/bare` in `support.glon`), also where a call finds no more room (`g2m/deep`).
+`fuzz.py` now collects memory at every such moment in a third of its programs and in all of `cases/`; without the repair that shows the fault.
+
 ## How it is tested
 
 | | | result |
