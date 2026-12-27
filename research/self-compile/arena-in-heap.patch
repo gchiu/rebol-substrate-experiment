@@ -1,0 +1,27 @@
+--- modules.glon
++++ modules.glon
+@@ -6,9 +6,22 @@
+ ;; no compiled function is under way.  The one thing that can still hold addresses of code is leaving compiled code (g2m/up): while that is
+ ;; under way anywhere, in any task, no room is used again.
+ [
+-g2m/arena-code: masm 0 [ EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT EXIT ]
++g2m/arena-make: masm 1 [
++    LIT 16 DIV LIT SCRATCH_F !
++    LIT SCRATCH_F @ LIT 16 ADD LIT 16 DIV LIT 16 MUL LIT GC_KIND_STRING CALL alloc LIT SCRATCH_C !
++    LIT SCRATCH_F @ LIT SCRATCH_C @ !
++  mk-loop:
++    LIT SCRATCH_F @ ZBRANCH mk-done
++    LIT 0 LIT SCRATCH_C @ LIT SCRATCH_F @ ADD !
++    LIT SCRATCH_F @ LIT 1 SUB LIT SCRATCH_F !
++    BRANCH mk-loop
++  mk-done:
++    LIT SCRATCH_C @ LIT T_STRING ADD ARITY 1 EXIT
++]
++g2m/arena-first: masm 1 [ LIT T_STRING SUB LIT 1 ADD LIT 16 MUL ARITY 1 EXIT ]
+ g2m/arena-size: 2040
+-g2m/arena: g2m/code :g2m/arena-code
++g2m/arena-code: g2m/arena-make 2040
++g2m/arena: g2m/arena-first g2m/arena-code
+ ;; the modules, the last loaded first: 0 the next   1 its name   2 where its code is   3 how many cells   4 its unit's table, or none until all of it
+ ;; is loaded   5 what its masm words need kept
+ g2m/modules: none

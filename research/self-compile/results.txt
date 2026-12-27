@@ -1,0 +1,18 @@
+18004 tokens in 9 files
+0 today                                                        16 of 242 functions, 1286 cells of code
+1 words of strings-ext.glon and strings.glon known             65 of 242 functions, 7989 cells of code
+2 and masm words may use the cells set aside for them          80 of 242 functions, 8893 cells of code
+3 and constants inside functions (302)                         99 of 242 functions, 11853 cells of code
+4 and raise; a few names and one masm word written otherwise   198 of 242 functions, 34628 cells of code
+What is left then:
+   21 calls one that is left
+    7 func is not supported
+    5 gives a function to another
+    2 judge is not supported
+    2 assigns pos
+    2 io/open is not defined in this source
+    1 s/length is not defined in this source
+    1 sin? is not supported
+    1 sha/add uses CALL
+    1 io/write is not defined in this source
+    1 io/read is not defined in this source
