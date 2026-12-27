@@ -35,14 +35,25 @@ def size(code):
     return n
 
 
+def parted(words, sizes, most=1500):
+    out = [[]]; n = 0
+    for w in words:
+        if n + sizes[w[0]] > most and out[-1]: out.append([]); n = 0
+        out[-1].append(w); n += sizes[w[0]]
+    return out
+
+
 def block(x): return '[ %s ]' % ' '.join(map(str, x))
 
 
 def main():
     glon, given, made = sys.argv[1:]; text = open(given).read(); words = WORD.findall(text); sizes = {n: size(c) for n, _, c in words}
-    a, b = cells(glon, words, sizes, False), cells(glon, words, sizes, True); name = re.search(r'^(\S+)\.table: g2m/unit', text, re.M)[1]; big = 2 ** 59
+    a, b, begins = {}, {}, {}
+    # what GLON has room for at a time: a large module is read in parts
+    for part in parted(words, sizes): a.update(cells(glon, part, sizes, False)); b.update(cells(glon, part, sizes, True)); begins.update(starts(glon, part))
+    name = re.search(r'^(\S+)\.table: g2m/unit', text, re.M)[1]; big = 2 ** 59
     # where each word begins in the first run: the least address of its own code cannot be seen, so it is asked for by a word with a label at its start
-    begins = starts(glon, words); total = sum(sizes.values())
+    total = sum(sizes.values())
     parts = ['do [\n%s\ng2m/module \'%s %d\n]' % ('\n'.join('g2m/made-for? :%s %s' % (n, block(a[n])) for n, _ in PROBES), name, total)]
 
     def piece(m):

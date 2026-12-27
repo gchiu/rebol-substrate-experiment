@@ -196,6 +196,7 @@ y/function: func [f] [
     u/spread u/around k/to k/from
     b/set u/saved f 0
     y/changed: y/recursive?
+    b/set u/turns f y/changed
     loop/while [ y/changed ] [ y/changed: 0  y/scan s/raw-at u/from f s/raw-at u/to f ]
     y/pass s/raw-at u/from f s/raw-at u/to f
 ]

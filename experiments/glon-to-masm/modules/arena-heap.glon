@@ -1,0 +1,34 @@
+;; arena-heap.glon -- the room for the code of modules, in collected memory, for modules that are larger than what is free of the code area.
+;; Loaded before modules.glon instead of arena.glon, and then, once:
+;;
+;;     g2m/arena-of CELLS
+;;
+;; S1 runs a cell wherever it is.  The room is one string: the collector never moves one, does not look inside it, and keeps it while g2m/arena-code
+;; has it.  A native Glon has no room here for code that it knows: it runs such modules on S1, as it does those of the code area.
+[
+g2m/arena-make: masm 1 [
+    LIT 16 DIV LIT SCRATCH_F !
+    LIT SCRATCH_F @ LIT 16 ADD LIT 16 DIV LIT 16 MUL LIT GC_KIND_STRING CALL alloc LIT SCRATCH_C !
+    LIT SCRATCH_F @ LIT SCRATCH_C @ !
+  mk-loop:
+    LIT SCRATCH_F @ ZBRANCH mk-done
+    LIT 0 LIT SCRATCH_C @ LIT SCRATCH_F @ ADD !
+    LIT SCRATCH_F @ LIT 1 SUB LIT SCRATCH_F !
+    BRANCH mk-loop
+  mk-done:
+    LIT SCRATCH_C @ LIT T_STRING ADD ARITY 1 EXIT
+]
+g2m/arena-first: masm 1 [ LIT T_STRING SUB LIT 1 ADD LIT 16 MUL ARITY 1 EXIT ]
+g2m/arena-code: none
+g2m/arena-size: 0
+g2m/arena: 0
+g2m/arena-of: func [cells] [
+    ;; another one would leave the modules that are loaded without their code
+    either = g2m/arena-code none [ none ] [ g2m/fail 'there-is-an-arena g2m/arena-size ]
+    set 'g2m/arena-code g2m/arena-make cells
+    set 'g2m/arena g2m/arena-first g2m/arena-code
+    set 'g2m/arena-size cells
+    none
+]
+none
+]

@@ -112,7 +112,7 @@ def library(b, before, known):
         i += 1
 
 
-STACK = (2, 24634)                      # how far the return stack goes, and may go: a masm word may read these two cells, to see what is left
+STACK = (1, 2, 24630, 24634)            # how far the data and the return stack go, and may go: a masm word may read these cells, to see what is left
 VISUAL = range(29458, 32018)                                             # the numbers of G1_VIS_DATA's cells: masm words may keep things there, as in the other G1_ buffers
 
 
@@ -710,7 +710,10 @@ class Unit:
                     if c in self.why and n not in self.why: self.why[n] = 'calls %s, which is not compiled' % c
             if len(self.why) == before: break
         self.every = every; self.out = []
-        for n, f in self.fns.items(): f.settle({g for g in self.calls.get(n, ()) if n in self.reach([g])}); self.out += f.out
+        self.turns = set()
+        for n, f in self.fns.items():
+            back = {g for g in self.calls.get(n, ()) if n in self.reach([g])}; f.settle(back); self.out += f.out
+            if back: self.turns.add(n)
 
     def fixed_block(self, x, copy):
         """The words that find this block again in the function it is written in: its length, and the way to it.  A string takes two places, `set 'x` one"""
@@ -856,11 +859,21 @@ class Writer:
             out.append("set '%s" % v if z and t == 'global' else a + v + z)
         return '[%s]' % ' '.join(out)
 
+    def depth(self):
+        """The data stack that calls need, one in another, until a function that looks itself if there is room: one that may be called again before it is finished"""
+        u = self.u; own = {n: f.deepest + f.saved + 3 for n, f in u.fns.items()}; need = dict(own); more = True
+        while more:
+            more = False
+            for n in u.fns:
+                for g in u.calls.get(n, ()):
+                    if g not in u.turns and own[n] + need[g] > need[n]: need[n] = own[n] + need[g]; more = True
+        return max(need.values())
+
     def link(self, names):
         u, say = self.u, self.lines.append; params = set()
         locals_ = sorted({v for f in u.fns.values() for v in f.vars if v not in f.params})
         leaves = [n for n in names if n in u.leaves]; kept = sum(u.fns[n].size for n in leaves)
-        depth = sum(f.deepest + f.saved + 3 for f in u.fns.values()) + (kept + 5 if leaves else 0)
+        depth = self.depth() + (kept + 5 if leaves else 0)
         say('do ['); say('%s.table: g2m/unit %d [%s] [%s] [%s] [%s]' % (self.base, depth, ' '.join(sorted(u.guards) + ['create-sin', 'raise'] + names),
                                                                              ' '.join(sorted(u.plains)), ' '.join(locals_), ' '.join(names))); say(']')
         entries = []

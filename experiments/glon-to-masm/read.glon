@@ -205,10 +205,12 @@ c/refuse: func [] [ to c/line raise create-sin 'no 'no none ]          ;; and en
 c/never: func [s] [ c/no s c/refuse ]
 ;; what is left of the return stack: cell 2 is its pointer, cell 24634 (RV_RSLIMIT) the lowest that the evaluator allows
 c/room: masm 0 [ LIT 2 @ LIT 24634 @ SUB LIT 16 MUL ARITY 1 EXIT ]
+;; and of the data stack: cell 1, and cell 24630 where the code ends.  The evaluator needs little of it, but it is what compiled code needs
+c/data-room: masm 0 [ LIT 1 @ LIT 24630 @ SUB LIT 16 MUL ARITY 1 EXIT ]
 c/too-deep: 0
 c/deep: func [cells] [
     ;; before going deeper: end the compiler with an error while there is room for one.  cells: what is used before the next such look
-    either < c/room cells [ c/too-deep: 1  b/length! c/why 0  raise create-sin 'compile 'source-too-deep none ] [ none ]
+    either either < c/room cells [ 1 ] [ < c/data-room 200 ] [ c/too-deep: 1  b/length! c/why 0  raise create-sin 'compile 'source-too-deep none ] [ none ]
 ]
 
 ;; ---- names ----

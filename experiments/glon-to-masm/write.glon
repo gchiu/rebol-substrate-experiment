@@ -241,13 +241,32 @@ w/sort-in: func [name] [
 ]
 w/say-sorted: func [] [ j: 0  loop/while [ < j w/many ] [ either j [ put/byte 32 ] [ none ] put/name s/raw-at w/sorted j  j: + j 1 ]  w/many: 0 ]
 w/say-functions: func [] [ j: 0  loop/while [ < j w/count ] [ either j [ put/byte 32 ] [ none ] put/function s/raw-at w/names j  j: + j 1 ] ]
+w/own: func [f] [ + + 3 s/raw-at u/deepest f s/raw-at u/saved f ]
 w/depth: func [] [
-    ;; the data stack that all the functions need
+    ;; the data stack that calls need, one in another, until a function that looks itself if there is room
+    i: 0
+    loop/while [ < i u/count ] [ b/set u/need i w/own i  i: + i 1 ]
+    loop/while [ w/deeper ] [ 1 ]
     n: 0
     i: 0
     f: 0
-    loop/while [ < i w/count ] [ f: s/raw-at w/names i  n: + + + n 3 s/raw-at u/deepest f s/raw-at u/saved f  i: + i 1 ]
+    loop/while [ < i w/count ] [
+        f: s/raw-at u/need s/raw-at w/names i
+        either > f n [ n: f ] [ none ]
+        i: + i 1
+    ]
     n
+]
+w/deeper: func [] [
+    more: 0
+    i: 0
+    loop/while [ < i k/count ] [
+        f: s/raw-at k/from i
+        n: either s/raw-at u/turns s/raw-at k/to i [ 0 ] [ + w/own f s/raw-at u/need s/raw-at k/to i ]
+        either > n s/raw-at u/need f [ b/set u/need f n  more: 1 ] [ none ]
+        i: + i 1
+    ]
+    more
 ]
 w/masm-words: func [] [ i: 0  loop/while [ < i n/count ] [ either = u/pass s/raw-at u/run i [ w/sort-in i ] [ none ]  i: + i 1 ] ]
 w/table: func [] [

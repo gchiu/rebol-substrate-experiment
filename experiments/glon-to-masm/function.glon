@@ -80,8 +80,8 @@ m/at: func [n] [
         either = m/serial / s/raw-at m/depth n 100 [ m/stack: - s/raw-at m/depth n * 100 m/serial ] [ m/no "has a stack that is not clear" ]
     ] [ m/label n ]
 ]
-;; cells 2 and 24634, how far the return stack goes and may go: a masm word may read them, to see what is left
-m/stack?: func [i] [ n: s/raw-at f/value i  either s/raw-at f/big i [ 0 ] [ either = n 2 [ 1 ] [ = n 24634 ] ] ]
+;; cells 1 and 2, how far the data and the return stack go, 24630 and 24634, how far they may: a masm word may read them, to see what is left
+m/stack?: func [i] [ n: s/raw-at f/value i  either s/raw-at f/big i [ 0 ] [ either < n 3 [ > n 0 ] [ either = n 24630 [ 1 ] [ = n 24634 ] ] ] ]
 ;; answers 0 for the number of a cell of G1_VIS_DATA, where masm words may keep things, as in the other G1_ buffers; 1 for any other
 m/visual?: func [i] [ n: s/raw-at f/value i  either s/raw-at f/big i [ 1 ] [ either < n 29458 [ 1 ] [ >= n 32018 ] ] ]
 m/operand: func [op i e] [
@@ -187,6 +187,8 @@ u/vars: b/make u/most             ;; parameters and locals, in this pass
 u/places: b/make u/most           ;; and in the last
 u/size: b/make u/most             ;; cells for them, the counters of loops and the address to go back to
 u/deepest: b/make u/most          ;; the most values on the data stack
+u/turns: b/make u/most            ;; 1: it may be called again before it is finished, and looks itself if there is room
+u/need: b/make u/most             ;; what it needs with what it calls, but for those that look
 u/saved: b/make u/most            ;; and those that calls keep there
 u/from: b/make u/most             ;; its code in o/type
 u/to: b/make u/most
