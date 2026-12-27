@@ -106,6 +106,8 @@ put/label: func [l] [
     ] ] ]
 ]
 w/names: b/make u/most            ;; the compiled functions
+w/number: b/make u/most           ;; for each function, which of them it is
+w/called: b/make u/most             ;; 1: a sealed unit lets the evaluator call it
 w/count: 0
 put/function: func [f] [ put/name s/raw-at u/name f ]
 put/base: func [] [ put/function s/raw-at w/names 0 ]
@@ -204,17 +206,26 @@ w/know: func [f] [
     c/parameters
     c/find-locals + 1 s/raw-at u/body f s/raw-at f/next s/raw-at u/body f
 ]
-w/function: func [f] [
-    n: s/raw-at u/arity f
-    p: s/raw-at u/params f
-    line "do ["
-    put/function f put/text ".in: masm " put/int n line " [ LIT 0 BRANCH 0 ]"
-    w/cells: + w/cells 7
+w/copy: func [f n p] [
     w/know f
     put/function f put/text ".copy: func ["
     j: 0
     loop/while [ < j n ] [ either j [ put/byte 32 ] [ none ] put/name s/raw-at f/value + + p 1 j  j: + j 1 ]
     put/text "] " w/source s/raw-at u/body f nl
+]
+w/again: func [f n] [
+    put/function f put/text ".again: [invoke g2m/pick " put/base put/text ".table :" put/function f put/text ".copy"
+    loop/repeat n [ put/text " g2m/arg " put/int + n 1 ]
+    line "]"
+]
+w/function: func [f] [
+    n: s/raw-at u/arity f
+    p: s/raw-at u/params f
+    either w/shut? f [ return none ] [ none ]
+    line "do ["
+    put/function f put/text ".in: masm " put/int n line " [ LIT 0 BRANCH 0 ]"
+    w/cells: + w/cells 7
+    either c/sealed [ none ] [ w/copy f n p ]
     put/function f put/text ".stub: func ["
     j: 0
     loop/while [ < j n ] [ either j [ put/byte 32 ] [ none ] put/byte 112  j: + j 1  put/int j ]
@@ -222,9 +233,7 @@ w/function: func [f] [
     j: 0
     loop/while [ < j n ] [ j: + j 1  put/text " :p" put/int j ]
     line "]"
-    put/function f put/text ".again: [invoke g2m/pick " put/base put/text ".table :" put/function f put/text ".copy"
-    loop/repeat n [ put/text " g2m/arg " put/int + n 1 ]
-    line "]"
+    either c/sealed [ none ] [ w/again f n ]
     line "]"
 ]
 
@@ -274,7 +283,7 @@ w/table: func [] [
     i: 0
     loop/while [ < i w/count ] [ f: s/raw-at w/names i  either s/raw-at u/leaves f [ w/kept: + w/kept s/raw-at u/size f ] [ none ]  i: + i 1 ]
     line "do ["
-    put/base put/text ".table: g2m/unit " put/int + w/depth either w/kept [ + 5 w/kept ] [ 0 ] put/text " ["
+    put/base put/text ".table: g2m/unit " put/int + w/depth either either c/sealed [ 0 ] [ w/kept ] [ + 5 w/kept ] [ 0 ] put/text " ["
     i: 0
     loop/while [ < i 15 ] [ either = u/pass s/raw-at u/guard + i 1 [ w/sort-in n/of block-at n/known i ] [ none ]  i: + i 1 ]
     either = u/pass s/raw-at u/guard 24 [ w/sort-in n/block-at ] [ none ]
@@ -298,20 +307,31 @@ w/locals: func [j] [
 ]
 w/lines: 0
 w/begin: func [] [
-    ;; a `do` has up to 60 lines: the reader takes at most 512 values in a block, and three lines of an entry have 22
-    either = w/lines * 60 / w/lines 60 [ either w/lines [ line "]" ] [ none ] line "do [" ] [ none ]
+    ;; a `do` has up to 60 lines: the reader takes at most 512 values in a block, and three lines of an entry have 22, or in a sealed unit one has 9
+    most: either c/sealed [ 50 ] [ 60 ]
+    either = w/lines * most / w/lines most [ either w/lines [ line "]" ] [ none ] line "do [" ] [ none ]
     w/lines: + w/lines 1
 ]
 w/end: func [] [ either w/lines [ line "]" ] [ none ] w/lines: 0 ]
+;; in a sealed unit a function that the evaluator does not call
+w/shut?: func [f] [ either c/sealed [ = 0 s/raw-at w/called f ] [ 0 ] ]
+;; where the record of a function is
+w/record: func [f] [
+    either c/sealed [ put/text "g2m/record-at " put/int s/raw-at w/number f ] [ put/text "+ 1 g2m/at " put/function f put/text ".entry" ]
+]
 w/entry: func [j] [
     f: s/raw-at w/names j
     l: + 22001 f
     n: s/raw-at u/arity f
-    w/begin put/function f put/text ".entry: g2m/entry " put/base put/text ".table " put/int s/raw-at u/size f put/text " ["
+    w/begin
+    either c/sealed [ put/text "g2m/sealed-entry " put/int j put/byte 32 ] [ put/function f put/text ".entry: g2m/entry " ]
+    put/base put/text ".table " put/int s/raw-at u/size f put/text " ["
     i: 0
     loop/while [ < i n ] [ either i [ put/byte 32 ] [ none ] put/int < 0 s/raw-at v/kind + * 20 f i  i: + i 1 ]
-    put/text "] + g2m/code :" put/piece - s/raw-at l/piece l 1 put/byte 32 put/int s/raw-at l/at l put/byte 32 put/function f line ".again"
-    w/begin put/text "g2m/put :" put/function f put/text ".in 1 + 1 g2m/at " put/function f line ".entry"
+    put/text "] + g2m/code :" put/piece - s/raw-at l/piece l 1 put/byte 32 put/int s/raw-at l/at l
+    either c/sealed [ nl ] [ put/byte 32 put/function f line ".again" ]
+    either w/shut? f [ return none ] [ none ]
+    w/begin put/text "g2m/put :" put/function f put/text ".in 1 " w/record f nl
     w/begin put/text "g2m/put :" put/function f line ".in 3 g2m/code :g2m/enter"
 ]
 ;; what goes into cells is put there by lines of up to 200 that have the piece and w/base in common
@@ -336,7 +356,7 @@ w/base: func [j] [
     either = type 5 [ either = value 14 [ put/text "+ 33 g2m/words-at" ] [ put/text "g2m/code :g2m/" put/text block-at op/fill-names value ] ] [
     either = type 10 [ put/text "g2m/code :" put/name value ] [
     either = type 6 [ put/text "g2m/slot '" put/name value ] [
-    either = type 9 [ put/text "g2m/code :" put/piece s/raw-at x/code j ] [ put/text "+ 1 g2m/at " put/function / value 64 put/text ".entry" ]
+    either = type 9 [ put/text "g2m/code :" put/piece s/raw-at x/code j ] [ w/record / value 64 ]
     ] ] ] ]
 ]
 w/word: func [j] [
@@ -400,25 +420,7 @@ w/group: func [i] [
     ]
     line " ]"
 ]
-w/link: func [] [
-    w/table
-    j: 0
-    loop/while [ < j w/count ] [ w/entry j  j: + j 1 ]
-    w/end
-    j: 0
-    loop/while [ < j x/count ] [ w/word j  j: + j 1 ]
-    j: 0
-    loop/while [ < j x/count ] [ either s/raw-at x/said j [ none ] [ w/group j ]  j: + j 1 ]
-    w/end
-    either w/kept [ w/leaving ] [ none ]
-    w/masm-words
-    j: 0
-    loop/while [ < j w/many ] [
-        f: s/raw-at w/sorted j
-        w/begin put/text "g2m/check-masm '" put/name f put/text " :" put/name f put/byte 32 put/int s/raw-at m/args f nl
-        j: + j 1
-    ]
-    w/many: 0
+w/install: func [] [
     j: 0
     loop/while [ < j w/count ] [
         f: s/raw-at w/names j
@@ -431,6 +433,36 @@ w/link: func [] [
         w/begin put/text "g2m/install " put/base put/text ".table :" put/function f put/text " :" put/function f put/text ".copy :" put/function f line ".stub"
         j: + j 1
     ]
+]
+w/seal: func [] [
+    j: 0
+    loop/while [ < j w/count ] [
+        f: s/raw-at w/names j
+        w/begin put/text "g2m/seal " put/base put/text ".table :" put/function f
+        either w/shut? f [ line " :g2m/sealed" ] [ put/text " :" put/function f line ".stub" ]
+        j: + j 1
+    ]
+]
+w/link: func [] [
+    w/table
+    j: 0
+    loop/while [ < j w/count ] [ w/entry j  j: + j 1 ]
+    w/end
+    j: 0
+    loop/while [ < j x/count ] [ w/word j  j: + j 1 ]
+    j: 0
+    loop/while [ < j x/count ] [ either s/raw-at x/said j [ none ] [ w/group j ]  j: + j 1 ]
+    w/end
+    either either c/sealed [ 0 ] [ w/kept ] [ w/leaving ] [ none ]
+    w/masm-words
+    j: 0
+    loop/while [ < j w/many ] [
+        f: s/raw-at w/sorted j
+        w/begin put/text "g2m/check-masm '" put/name f put/text " :" put/name f put/byte 32 put/int s/raw-at m/args f nl
+        j: + j 1
+    ]
+    w/many: 0
+    either c/sealed [ w/seal ] [ w/install ]
     w/begin line "none" w/end
 ]
 

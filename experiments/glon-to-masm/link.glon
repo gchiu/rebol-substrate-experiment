@@ -159,6 +159,7 @@ g2m/put-back: func [site stack cells] [
 ;; the innermost function first; its result is the value that the one waiting for it goes on with
 g2m/up: func [top] [
     g2m-s: g2m/site-of g2m/kept top 1
+    g2m/w.either g2m/w.= g2m-s none [ g2m/fail 'sealed 0 ] [ none ]
     g2m-c: g2m/w.+ top 2
     g2m-v: g2m/w.+ g2m-c g2m/w.block-at g2m-s 3
     g2m-p: g2m/w.+ g2m-v 1
@@ -290,6 +291,26 @@ g2m/entry: func [unit cells kinds code block] [
     g2m-i: 0
     loop/while [ < g2m-i block-len kinds ] [ g2m/put-number + + g2m-a 4 g2m-i block-at kinds g2m-i  g2m-i: + g2m-i 1 ]
     g2m-t
+]
+;; ---- a sealed unit ----
+;; It cannot go back to the evaluator: its functions keep no body for that, and only those that the evaluator is to call have a stub.  When its code may
+;; not run, because a word has another meaning or there is not enough stack, or cannot go on, that is an error.  Its functions go by number
+g2m/sealed: func [] [ g2m/fail 'sealed 0 ]
+g2m/sealed-block: [ g2m/sealed ]
+g2m/records-table: none                                  ;; for each function where its record is
+g2m/record-at: func [j] [ g2m/number-at + + 1 j g2m/at g2m/records-table ]
+g2m/sealed-entry: func [j unit cells kinds code] [
+    either j [ none ] [ set 'g2m/records-table g2m/table 1000 ]
+    either < j 1000 [ none ] [ g2m/fail 'too-many-functions j ]
+    g2m-e: g2m/entry unit cells kinds code g2m/sealed-block
+    g2m/put-number + + 1 j g2m/at g2m/records-table + 1 g2m/at g2m-e
+    g2m/set-item g2m/units 2 reduce [ g2m/w.block-at g2m/units 2 g2m-e ]
+]
+;; f becomes the stub, or a function that says that the evaluator may not call it
+g2m/seal: func [unit f stub] [
+    g2m/set-item g2m/units 2 reduce [ g2m/w.block-at g2m/units 2 :f ]
+    g2m-i: 0
+    loop/while [ < g2m-i 5 ] [ g2m/copy-cell + g2m/at :stub g2m-i + g2m/at :f g2m-i  g2m-i: + g2m-i 1 ]
 ]
 ;; the same parameters, body and place of binding, cell by cell.  g2m/pairs: the addresses of values still to compare; too many are not the same
 g2m/pairs-table: g2m/table 1000

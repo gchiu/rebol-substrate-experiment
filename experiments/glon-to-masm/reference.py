@@ -70,6 +70,13 @@ def bare(x): return x[1:] if kind(x) in ('lit', 'get') else x[:-1] if kind(x) ==
 def is_lit(b, i): return i < len(b) and kind(b[i]) == 'lit'
 
 
+def every_word(b):
+    """The names in a text that has been read"""
+    for x in b:
+        if isinstance(x, Block): yield from every_word(x)
+        elif kind(x) not in ('number', 'string'): yield bare(x)
+
+
 class Source:
     """The top level: the functions, and the other names it defines"""
     def __init__(self, text, libraries=()):
@@ -691,8 +698,9 @@ class Fn:
 
 
 class Unit:
-    def __init__(self, text, partial, libraries=()):
+    def __init__(self, text, partial, libraries=(), users=None):
         self.text, self.libraries, self.src = text, libraries, Source(text, libraries); self.why = {}
+        self.users = users                                               # the texts whose functions call this unit's, if it is sealed; else None
         self.leaves = set(); self.blocks_by_id = {}; self.data = self.src.data; every = dict(self.src.functions)
         while True:
             try_ = [n for n in every if n not in self.why]; self.kind, self.result, self.unset, self.calls, self.places = {}, {}, set(), {}, {}; self.blocks = set(); self.keeps = set(); self.leaves = set(); before = len(self.why)
@@ -816,8 +824,11 @@ class Writer:
         say(';; made by glon-to-masm; do not edit.  Load it after its source.')
         say(';; source %s' % hashlib.sha256(u.text.encode('latin-1')).hexdigest())
         for t in u.libraries: say(';; with %s' % hashlib.sha256(t.encode('latin-1')).hexdigest())
+        for t in u.users or (): say(';; for %s' % hashlib.sha256(t.encode('latin-1')).hexdigest())
+        self.sealed = u.users is not None; self.open = {x for t in u.users or () for x in every_word(read(t))}
         for p, piece in enumerate(pieces): say('do ['); say('%s: masm 0 [' % self.piece(p)); self.masm(p, piece); say(']'); say(']')
-        for n in names: say('do ['); self.function(n); say(']')
+        for n in names:
+            if not self.sealed or n in self.open: say('do ['); self.function(n); say(']')
         self.link(names)
 
     def piece(self, p): return '%s.%d' % (self.base, p + 1)
@@ -842,9 +853,9 @@ class Writer:
         """The word the evaluator calls, a copy of the source, and the function's new body"""
         f = self.u.fns[n]; k = len(f.params); say = self.lines.append; self.cells += 7
         say('%s.in: masm %d [ LIT 0 BRANCH 0 ]' % (n, k))
-        say('%s.copy: func [%s] %s' % (n, ' '.join(f.params), self.source(f, f.body)))
+        if not self.sealed: say('%s.copy: func [%s] %s' % (n, ' '.join(f.params), self.source(f, f.body)))
         say('%s.stub: func [%s] [%s]' % (n, ' '.join('p%d' % (j + 1) for j in range(k)), ' '.join([n + '.in'] + [':p%d' % (j + 1) for j in range(k)])))
-        say('%s.again: [invoke g2m/pick %s.table :%s.copy%s]' % (n, self.base, n, (' g2m/arg %d' % (k + 1)) * k))
+        if not self.sealed: say('%s.again: [invoke g2m/pick %s.table :%s.copy%s]' % (n, self.base, n, (' g2m/arg %d' % (k + 1)) * k))
 
     def source(self, f, b):
         """A body again, with each name written so that it means what it was taken to mean"""
@@ -873,20 +884,23 @@ class Writer:
         u, say = self.u, self.lines.append; params = set()
         locals_ = sorted({v for f in u.fns.values() for v in f.vars if v not in f.params})
         leaves = [n for n in names if n in u.leaves]; kept = sum(u.fns[n].size for n in leaves)
-        depth = self.depth() + (kept + 5 if leaves else 0)
+        if self.sealed: leaves = []
+        depth = self.depth() + (kept + 5 if leaves else 0); number = {n: i for i, n in enumerate(names)}
         say('do ['); say('%s.table: g2m/unit %d [%s] [%s] [%s] [%s]' % (self.base, depth, ' '.join(sorted(u.guards) + ['create-sin', 'raise'] + names),
                                                                              ' '.join(sorted(u.plains)), ' '.join(locals_), ' '.join(names))); say(']')
         entries = []
         for n in names:
             f = u.fns[n]; p, off = self.place[u.entry(n)]; size = f.size; kinds = ' '.join('%d' % min(1, u.kind.get((n, x), 0)) for x in f.params)
-            entries.append('%s.entry: g2m/entry %s.table %d [%s] + g2m/code :%s %d %s.again' % (n, self.base, size, kinds, self.piece(p), off, n))
-            entries.append('g2m/put :%s.in 1 + 1 g2m/at %s.entry' % (n, n)); entries.append('g2m/put :%s.in 3 g2m/code :g2m/enter' % n)
+            if self.sealed: entries.append('g2m/sealed-entry %d %s.table %d [%s] + g2m/code :%s %d' % (number[n], self.base, size, kinds, self.piece(p), off))
+            else: entries.append('%s.entry: g2m/entry %s.table %d [%s] + g2m/code :%s %d %s.again' % (n, self.base, size, kinds, self.piece(p), off, n))
+            if self.sealed and n not in self.open: continue
+            entries.append('g2m/put :%s.in 1 %s' % (n, 'g2m/record-at %d' % number[n] if self.sealed else '+ 1 g2m/at %s.entry' % n)); entries.append('g2m/put :%s.in 3 g2m/code :g2m/enter' % n)
         self.does(entries)
         many, single = {}, []
         for code, at, what in self.fill:
             if what[0] == '@': p, off = self.place[what[1:]]; base = 'g2m/code :' + self.piece(p)
             elif what[0] == '.': base = 'g2m/code :' + code; off = int(what[1:])
-            elif what[:2] == 'v:': f, v = what[2:].split(':'); f = u.fns[f]; base = '+ 1 g2m/at %s.entry' % f.name; off = 4 + len(f.params) + (f.size - 1 if v == 'r' else int(v))
+            elif what[:2] == 'v:': f, v = what[2:].split(':'); f = u.fns[f]; base = 'g2m/record-at %d' % number[f.name] if self.sealed else '+ 1 g2m/at %s.entry' % f.name; off = 4 + len(f.params) + (f.size - 1 if v == 'r' else int(v))
             elif what[:5] == 'slot:': base = "g2m/slot '" + what[5:]; off = 0
             elif what[:5] == 'masm:': base = 'g2m/code :' + what[5:]; off = 0
             elif what[:5] == 'word:': single.append("g2m/put-word :%s %d '%s" % (code, at, what[5:])); continue
@@ -899,7 +913,8 @@ class Writer:
             for i in range(0, len(cells), 200): single.append('g2m/address :%s %s [ %s ]' % (code, base, ' '.join(cells[i:i + 200])))
         self.does(single)
         if leaves: self.leaving(leaves, kept)
-        self.does(["g2m/check-masm '%s :%s %d" % (w, w, u.src.masm[w][0]) for w in sorted(u.guards) if w in u.src.masm] + ["g2m/check '%s :%s :%s.copy" % (n, n, n) for n in names] + ['g2m/install %s.table :%s :%s.copy :%s.stub' % (self.base, n, n, n) for n in names] + ['none'])
+        self.does(["g2m/check-masm '%s :%s %d" % (w, w, u.src.masm[w][0]) for w in sorted(u.guards) if w in u.src.masm] + ([] if self.sealed else ["g2m/check '%s :%s :%s.copy" % (n, n, n) for n in names])
+                  + ['g2m/seal %s.table :%s :%s' % (self.base, n, n + '.stub' if n in self.open else 'g2m/sealed') if self.sealed else 'g2m/install %s.table :%s :%s.copy :%s.stub' % (self.base, n, n, n) for n in names] + ['none'])
 
     def leaving(self, leaves, cells):
         """What link.glon needs to leave compiled code: the cells of each function, and each place"""
@@ -916,15 +931,17 @@ class Writer:
             base += f.size
 
     def does(self, lines):
-        """The reader takes at most 512 values in a block: none of these lines has more than 10, and the entry of a function 22 in three"""
-        for i in range(0, len(lines), 60): self.lines += ['do ['] + lines[i:i + 60] + [']']
+        """The reader takes at most 512 values in a block: none of these lines has more than 10, and the entry of a function 22 in three, or 9 in one if the unit is sealed"""
+        most = 50 if self.sealed else 60
+        for i in range(0, len(lines), most): self.lines += ['do ['] + lines[i:i + most] + [']']
 
 
 def main():
-    a = sys.argv[1:]; libraries = []; partial = '--partial' in a; a = [x for x in a if x != '--partial']; text = lambda f: open(f, 'rb').read().decode('latin-1')
+    a = sys.argv[1:]; libraries = []; users = None; partial = '--partial' in a; a = [x for x in a if x != '--partial']; text = lambda f: open(f, 'rb').read().decode('latin-1')
     while '--with' in a[:-1]: i = a.index('--with'); libraries.append(text(a[i + 1])); del a[i:i + 2]
+    while '--sealed-for' in a[:-1]: i = a.index('--sealed-for'); users = (users or []) + [text(a[i + 1])]; del a[i:i + 2]
     if len(a) != 2: sys.exit(__doc__)
-    try: u = Unit(text(a[0]), partial, libraries)
+    try: u = Unit(text(a[0]), partial, libraries, users)
     except No as e: sys.exit('%s: %s' % (a[0], e))
     for n in u.every:
         if n in u.why: print('%s: not compiled: %s' % (n, u.why[n]))

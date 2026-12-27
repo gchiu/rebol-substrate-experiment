@@ -93,6 +93,18 @@ l/join: func [before name] [
         n/new
     ] [ name ]
 ]
+;; the functions that a file names, from its form i on, are open to the evaluator
+u/named: b/make n/most
+u/opens: func [i] [
+    loop/while [ < i f/count ] [
+        either either > s/raw-at f/kind i 2 [ < s/raw-at f/kind i 6 ] [ 0 ] [ b/set u/named s/raw-at f/value i 1 ] [ none ]
+        i: + i 1
+    ]
+]
+u/open: func [] [
+    f: 0
+    loop/while [ < f u/count ] [ b/set w/called f s/raw-at u/named s/raw-at u/name f  f: + f 1 ]
+]
 l/masm?: func [i e] [ either < i e [ either f/is i n/masm [ 1 ] [ f/is i n/raw ] ] [ 0 ] ]
 l/vocabulary?: func [i e] [ either f/is i n/vocabulary [ either < + i 1 e [ either = 5 s/raw-at f/kind + i 1 [ f/block? + i 2 e ] [ 0 ] ] [ 0 ] ] [ 0 ] ]
 l/top: func [i e before] [
@@ -135,7 +147,7 @@ c/head: " made by glon-to-masm; do not edit.  Load it after its source."
 c/make: func [] [
     f: 0
     loop/while [ < f u/count ] [
-        either s/raw-at u/why f [ none ] [ b/set w/names w/count f  w/count: + w/count 1 ]
+        either s/raw-at u/why f [ none ] [ b/set w/names w/count f  b/set w/number f w/count  w/count: + w/count 1 ]
         f: + f 1
     ]
     f: 0

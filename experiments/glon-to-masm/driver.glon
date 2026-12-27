@@ -3,6 +3,8 @@
 ;;   c/compile SOURCE OUT REPORT PARTIAL      three file names; PARTIAL 1: compile the functions that can be, 0: all or none
 ;;
 ;; c/with has the names of libraries, files whose masm words the source uses: before c/compile, or none.
+;; c/for has the names of files, or none.  If there are any the unit is sealed: only its functions that these files name can be called by the evaluator, none has
+;; a body for it, and where compiled code would have to be left an error is raised.
 ;; OUT is made only if something is compiled.  REPORT says what was, and why the rest was not.
 ;; glon-to-masm is its command line.  Needs the file and loop modules, a profile with a large managed heap (compiler.profile), and
 ;; ../s1-aot-glon/cells.glon and the nine other parts before it.
@@ -49,6 +51,7 @@ c/work: func [] [
     u/know u/forms c/hash
     m/settle
     either u/count [ u/over-again ] [ none ]
+    u/open
     n: c/report
     either c/some? n [
         size: c/make
@@ -124,6 +127,7 @@ c/read-more: func [h then] [
 ]
 c/used: 0
 c/with: [ ]
+c/for: [ ]
 c/said: none                      ;; the name of the report
 l/read: func [] [
     either > s/raw-length c/hashes 3900 [ c/never "too many libraries" ] [ none ]
@@ -141,12 +145,18 @@ c/judged: func [e] [
     ] [ none ]
 ]
 c/file: func [name then] [ b/length! c/text 0  io/open name 'read func [h] [ c/read-more h :then ] :c/fail ]
-;; reads the libraries from number j on, then does `then`
-c/libraries: func [j then] [
-    either < j block-len c/with [
-        c/file block-at c/with j func [] [
-            c/judged judge [ l/read none ]
-            either s/raw-length r/report [ c/write-all c/said r/report func [] [ none ] ] [ c/libraries + j 1 :then ]
+l/read-user: func [] [
+    either > s/raw-length c/hashes 3900 [ c/never "too many files" ] [ none ]
+    c/hashed " for "
+    u/opens u/forms c/hashes
+]
+;; reads the libraries, and after them the files of c/for, from number j on, then does `then`
+c/others: func [j then] [
+    n: block-len c/with
+    either < j + n block-len c/for [
+        c/file either < j n [ block-at c/with j ] [ block-at c/for - j n ] func [] [
+            c/judged judge [ either < j block-len c/with [ l/read ] [ l/read-user ] none ]
+            either s/raw-length r/report [ c/write-all c/said r/report func [] [ none ] ] [ c/others + j 1 :then ]
         ]
     ] [ then ]
 ]
@@ -154,7 +164,8 @@ c/compile: func [source out report partial] [
     either c/used [ raise create-sin 'compile 'once-in-a-session none ] [ c/used: 1 ]
     r/partial: partial
     c/said: report
-    c/libraries 0 func [] [ c/file source func [] [ c/then out report ] ]
+    either block-len c/for [ c/sealed: 1 ] [ none ]
+    c/others 0 func [] [ c/file source func [] [ c/then out report ] ]
 ]
 c/then: func [out report] [
     c/judged judge [ c/work none ]
