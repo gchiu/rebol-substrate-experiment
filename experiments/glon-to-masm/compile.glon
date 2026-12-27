@@ -90,6 +90,7 @@ c/stubs: func [] [
     i: 0
     code: 0
     loop/while [ < i e/count ] [
+        o/room 100
         code: s/raw-at e/code i
         def + 20001 i
         either = code 65 [ say [ DROP ]  code: 64 ] [ none ]             ;; the collector would take a raw number for a value
@@ -104,6 +105,7 @@ c/report: func [] [
     to r/report
     loop/while [ < f u/count ] [
         either s/raw-at u/why f [
+            either > s/raw-length r/report 29500 [ raise create-sin 'compile 'too-many-reasons s/raw-at u/name f ] [ none ]
             put/function f put/text ": not compiled: "
             put/some u/reasons - s/raw-at u/why f 1 - + s/raw-at u/why-end f 1 s/raw-at u/why f nl
         ] [ none ]

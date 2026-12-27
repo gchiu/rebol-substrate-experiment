@@ -95,7 +95,7 @@ c/binds: 0
 c/touched: 0
 c/finish: 0
 c/label: func [] [ either < u/labels 19990 [ none ] [ c/never "too many labels" ] u/labels: + u/labels 1  u/labels ]
-c/push: func [] [ c/d: + c/d 1  either > c/d c/deepest [ c/deepest: c/d ] [ none ] ]
+c/push: func [] [ o/room 600  c/d: + c/d 1  either > c/d c/deepest [ c/deepest: c/d ] [ none ] ]
 c/pop: func [n] [ c/d: - c/d n ]
 c/got: func [k] [ c/push c/k: k  c/known: 0 ]
 c/var: func [i] [ + * 20 c/f i ]

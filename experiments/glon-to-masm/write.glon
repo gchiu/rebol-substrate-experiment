@@ -71,7 +71,9 @@ q/place: func [] [
 ]
 
 ;; ---- text ----
-nl: func [] [ put/byte 10 ]
+;; put/byte and put/text do not look whether there is room: this does, at the end of each line and at each form of a source
+w/room: func [] [ either > s/raw-length c/line 150000 [ raise create-sin 'compile 'too-much-text none ] [ none ] ]
+nl: func [] [ w/room put/byte 10 ]
 line: func [s] [ put/text s nl ]
 put/int: func [n] [ put/numbers c/line n 1 2 ]
 put/op: func [op] [ put/text block-at op/names op ]
@@ -178,6 +180,7 @@ w/source: func [b] [
     n: 0
     put/byte 91
     loop/while [ < i e ] [
+        w/room
         kind: s/raw-at f/kind i
         n: s/raw-at f/value i
         either = i + b 1 [ none ] [ put/byte 32 ]
