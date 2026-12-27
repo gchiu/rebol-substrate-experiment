@@ -103,11 +103,16 @@ def tasks(glon, work):
 def tidy(p): return re.sub(r'^#\[(func|raw)\]\n|^none\n', '', re.sub(r'(SIN! escape \w+) \d+', r'\1 #', p.stdout), flags=re.M)
 
 
+TRIES = 200                                                      # far more than a Glon that works needs for ten
+
+
 def sequence(a):
     glon, work, seed = a; k = Maker(glon, '%s/%d' % (work, seed)); r0 = random.Random(seed).random() < 0.2
     # some give x and y a value outside: from then on, those in new functions are the same words, and modules are refused
     words = k.file('[ %s none ]' % '\n'.join(MASM.findall(BLOCKS))); evaluated, compiled, n = [words], NEEDS + [k.file(POISON), words], 0
+    first = seed
     while n < 10:
+        if seed > first + TRIES * 1000003: return first, False, 0, 0, '%s: %d programs in a row cannot be used: each stops, never ends or is refused' % (k.d, TRIES)
         seed += 1000003; g = Gen(random.Random(seed)); src, calls = g.program(); calls = [c for c in calls if '+: func' not in c and (r0 or not re.match(r'\[ (x|y): ', c))]; whole = k.file(src); s = k.file(MASM.sub('', src)); fs = [k.file(c) for c in calls]
         try: p = run(glon, [words, s, *fs], 10)
         except subprocess.TimeoutExpired: continue
@@ -131,14 +136,14 @@ def main():
     with ThreadPoolExecutor(os.cpu_count()) as pool:
         for name, same, x, y in pool.map(lambda i: case(glon, work, i), range(len(CASES))): same = same and len(x) > 1; bad += not same; print('%s: %s' % (name, 'the same %s' % x[1:] if same else 'DIFFERENT\n  evaluated %s\n  compiled  %s' % (x, y)))
         x, y = tasks(glon, work); want = r'\[ 2 (\d+) 0 (?!\1 )\d+ 0 1 \]'         # two were leaving; the old one kept its room; the new one got other room; later it was given back
-        a, b = x.stdout.split('\n')[-2], y.stdout.split('\n')[-3:-1]; same = x.returncode == y.returncode == 0 and b[0] == a and bool(re.fullmatch(want, b[1])); bad += not same
+        a, b = (['', '', *p.stdout.split('\n')][-n - 1:-1] for p, n in ((x, 1), (y, 2))); a = a[0]; same = bool(a) and x.returncode == y.returncode == 0 and b[0] == a and bool(re.fullmatch(want, b[1])); bad += not same
         print('replaced while two tasks wait in the middle of leaving it: %s' % ('the same %s' % a if same else 'DIFFERENT %s %s %s' % (a, b, y.stderr[-300:])))
         lines = ran = stray = 0
         for s, same, u, c, why in pool.map(sequence, [(glon, work, seed + i) for i in range(n)]):
             lines += u; ran += c; stray += why == 'stray'
             if not same: bad += 1; print(s, 'DIFFERENT', why)
     print('%d times ten programs in one Glon: %d values compared, compiled code was entered after %d of %d loadings; %d differ; in %d the evaluator read stray memory' % (n, lines, ran, 10 * n, bad, stray))
-    if n and not (lines and ran): sys.exit('nothing was compared: no value, or no compiled code was entered')        # two programs that both do nothing are the same too
+    if n and not bad and not (lines and ran): sys.exit('nothing was compared: no value, or no compiled code was entered')        # two programs that both do nothing are the same too
     sys.exit(bad > 0)
 
 

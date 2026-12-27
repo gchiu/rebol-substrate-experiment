@@ -31,6 +31,7 @@ CHECK = '[ asked: func [ ] [ reduce [ early 0 inner 3 2 ] ]  same: func [ p q ] 
 def sequence(a):
     glon, work, seed = a; k = test.Maker(glon, '%s/%d' % (work, seed)); words = k.file('[ %s none ]' % '\n'.join(test.MASM.findall(test.BLOCKS))); made = []; at = seed; start = k.file(START)
     while len(made) < EACH:
+        if at > seed + test.TRIES * 1000003: return seed, False, 0, 0, '%s: %d programs in a row cannot be used: each stops, never ends or is refused' % (k.d, test.TRIES)
         at += 1000003; r = random.Random(at); src, calls = Gen(r).program(); calls = [c for c in calls if '+: func' not in c and not re.match(r'\[ (x|y): ', c)]
         src = src.rstrip()[:-1] + nested(r) + '\n]\n'; whole = k.file(src); s = k.file(test.MASM.sub('', src)); fs = [k.file(c) for c in calls[:12] + [KEEP] + SHOW + calls[12:]]
         try: p = test.run(glon, [words, start, s, *fs], 10)

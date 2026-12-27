@@ -1,0 +1,58 @@
+The 47 Python files that nothing in the repository starts, and what was decided for each: all stay in Python.
+None is needed to compile Glon or to build a module.  None is started by build-all.sh (without-python.sh) and none is read by it
+(sources-used.txt).  The classes are a reader's judgement from each file's opening text, name and callers.
+
+benchmark or study: 33.  Stay: measures or studies something; its numbers go into a report
+  experiments/glon-authoring-b5/generation/analyze_opencode_trials.py
+  experiments/glon-authoring-b5/generation/run_opencode_suite.py
+  experiments/glon-execution-architecture/measure/analyse.py
+  experiments/glon-execution-architecture/measure/trace.py
+  experiments/glon-execution-architecture/measure/tsum.py
+  experiments/glon-execution-b8/tools/check_coverage.py
+  experiments/glon-execution-b8/tools/make_workloads.py
+  experiments/glon-execution-b8/tools/run_b8.py
+  experiments/glon-generated-analysis/tools/collect_trials.py
+  experiments/glon-generated-analysis/tools/decode_b.py
+  experiments/glon-generated-analysis/tools/run_measurements.py
+  experiments/glon-memory-audit/measure_memory.py
+  experiments/glon-profiles-b13/measure_apps.py
+  experiments/glon-to-masm/coverage.py
+  experiments/glon-to-masm/density.py
+  experiments/glon-to-masm/modules/loadtime.py
+  experiments/glon-to-masm/modules/reload.py
+  experiments/glon-to-masm/modules/where.py
+  experiments/glon-to-masm/space.py
+  experiments/io4/empty_callback.py
+  experiments/io4/loader_lifetime.py
+  experiments/io4/stream_copy_check.py
+  experiments/masm-vocabulary/bench_find.py
+  experiments/masm2/stream_compare.py
+  experiments/masm2/u32_bench.py
+  experiments/masm3/slice2_bench.py
+  experiments/masm3/stream_compare.py
+  experiments/s1-aot-glon/bench.py
+  experiments/s1-aot/bench_apps.py
+  experiments/s1-fast/bench_apps.py
+  research/glon-to-masm/latency/pause.py
+  research/glon-to-masm/measure.py
+  research/glon-to-masm/survey.py
+
+test: 9.  Stay: an independent reference test, or a check of one
+  experiments/glon-to-masm/check-mistakes.py
+  experiments/glon-to-masm/windows.py
+  experiments/masm-vocabulary/stream_integration.py
+  experiments/masm2/u32_cases.py
+  experiments/masm3/slice2_cases.py
+  experiments/s1-fast/check-step.py
+  experiments/translation-check/test.py
+  tests/glon-worlds-m6/vocab_audit.py
+  tests/https-g3/workloads.py
+
+generates committed files: 3.  Stay: makes inputs of a page, a benchmark or a test, which are committed; the build reads none of them
+  experiments/glon-inflate-web/tools-make-samples.py
+  experiments/masm3/make_benches.py
+  view/tests/gen_widget_gallery_full.py
+
+product (Jupyter kernel): 2.  Stay: part of the Jupyter kernel, which is a Python program by its nature
+  jupyter/glon_kernel/__init__.py
+  jupyter/glon_kernel/__main__.py

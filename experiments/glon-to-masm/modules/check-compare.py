@@ -28,7 +28,9 @@ CASES = [('as it is', None)] + [('Glon: ' + h, ('wrap', h, 0)) for h in FILES + 
     ('a number below 0 as one above', 'pack.glon', 'LIT 4 LIT SCRATCH_B @ LIT 7 MUL SUB', 'LIT 1 LIT SCRATCH_B @ LIT 7 MUL SUB'), ('what depends on a call does not', 'pack.glon', 'either dep [ 6 ] [ 5 ]', '5'),
     ('no function is inside another', 'pack.glon', 'b/set p/mine s + inside 2', 'b/set p/mine s 1'), ('func is an ordinary word', 'pack.glon', 'k * 7 a/count', 'k * 7 0'), ('another start for the sum', 'pack.glon', 'LIT 0 LIT SCRATCH_C !\n  su-loop', 'LIT 1 LIT SCRATCH_C !\n  su-loop'),
     ('words are not refused', 'pack.glon', '[ p/needs ]', '[ none ]'), ('masm in a function is not refused', 'pack.glon', 'n/of "masm" n/of "raw"', 'n/of "no-masm" n/of "no-raw"'), ('the functions of the source are left out', 'pack.glon', '    p/own\n', ''),
-    ('g2m/sites goes to and fro', 'pack.glon', 'either either = name n/sites [ 1 ]', 'either either 0 [ 1 ]'), ('one place too few for functions', 'pack.glon', '[ < k * p/pool slots ]', '[ < k - * p/pool slots 1 ]')]]
+    ('g2m/sites goes to and fro', 'pack.glon', 'either either = name n/sites [ 1 ]', 'either either 0 [ 1 ]'), ('one module is begun from inside the one before', 'pack.glon', '        p/words-of :w/plain\n        p/words-of :w/variables\n        p/modules given\n',
+        '        p/each func [then] [ p/statements  p/all-funcs :w/plain  then ] func [] [ p/each func [then] [ p/statements  p/all-funcs :w/variables  then ] func [] [ p/modules given ] ]\n'),
+    ('one place too few for functions', 'pack.glon', '[ < k * p/pool slots ]', '[ < k - * p/pool slots 1 ]')]]
 
 
 def one(k):

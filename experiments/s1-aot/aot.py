@@ -66,17 +66,20 @@ def translation(r, work):
     names = []
     if r['app']:
         sh([*HOSTCC, *FLAGS, '-O2', *r['flags'], *inc, *r['source'], *dump, '-o', work + '/host'])
-        libraries(work)
+        libraries(work, r['flags'])
         for name, args in r['app']:
             sh([work + '/host', *args], {'S1_DUMP': '%s/%s.txt' % (work, name)})
             names.append('%s=%s/%s.txt' % (name, work, name))
     return sh([sys.executable, H + '/translate.py', work + '/blocks.h', '--evaluator', work + '/evaluator.txt', *names]).stdout.strip()
 
 
-def libraries(d):
-    """Glon's command line looks for glon-lib beside itself"""
-    sh(['make', '-s', *['glon-lib/%s.glon' % n for n in ('prelude', 'binding', 'strings', 'strings-ext')]])
-    shutil.copytree(R + '/glon-lib', d + '/glon-lib', dirs_exist_ok=True)
+def libraries(d, flags):
+    """Glon's command line looks for glon-lib beside itself; each module that the recipe compiles in reads one or two more"""
+    names = ['prelude', 'binding', 'strings', 'strings-ext']
+    for f in flags:
+        if f.startswith('-DGLON_MODULE_'): names += {'file': ['file', 'file-stream']}.get(f[14:].lower(), [f[14:].lower()])
+    sh(['make', '-s', *['glon-lib/%s.glon' % n for n in names]]); os.makedirs(d + '/glon-lib', exist_ok=True)
+    for n in names: shutil.copy(R + '/glon-lib/%s.glon' % n, d + '/glon-lib')
 
 
 def id_in(name):
@@ -123,7 +126,7 @@ def main():
         s1, inc = s1_of(r, work)
         sh([*shlex.split(opt['--cc']), *FLAGS, '-O2', *shlex.split(opt['--flags']), *r['flags'], *inc, *r['source'],
             '-DS1_FROZEN_SOURCE="%s"' % s1, '-DS1_AOT_BLOCKS="%s"' % old, H + '/s1_aot.c', '-o', program])
-        libraries(out)
+        libraries(out, r['flags'])
         if id_in(program) != new: stop('the program does not have the translation just made')
         if shlex.split(opt['--cc']) == HOSTCC:
             bad = runs(r, program)

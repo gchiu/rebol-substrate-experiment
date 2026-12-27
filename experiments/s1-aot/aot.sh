@@ -51,7 +51,9 @@ if [ "${profile:-default}" != default ]; then sh scripts/glon-profile.sh "profil
 # compile COMPILER OUTPUT WORDS...: COMPILER may be several words, as "zig cc"
 compile() { comp=$1; to=$2; shift 2; $comp -std=gnu17 -fwrapv -w -I. ${IN:+-include "$IN"} "$@" "-DS1_FROZEN_SOURCE=\"$S1\"" -o "$to" || stop "$to: the C compiler failed"; [ -s "$to" ] || stop "$to was not made"; }
 libraries() {                                                    # the command line looks for glon-lib beside itself
-    make -s glon-lib/prelude.glon glon-lib/binding.glon glon-lib/strings.glon glon-lib/strings-ext.glon || stop "no glon-lib"; mkdir -p "$1/glon-lib"; cp glon-lib/* "$1/glon-lib/"
+    libs="prelude binding strings strings-ext"; to=$1                # and what each module that the recipe compiles in reads
+    for m in $(echo "$GIVEN" | tr ' ' '\n' | sed -n 's/^-DGLON_MODULE_//p' | tr 'A-Z' 'a-z'); do libs="$libs $m"; [ "$m" != file ] || libs="$libs file-stream"; done
+    mkdir -p "$to/glon-lib"; for m in $libs; do make -s "glon-lib/$m.glon" || stop "no glon-lib/$m.glon"; cp "glon-lib/$m.glon" "$to/glon-lib/"; done
 }
 
 # ---- the translation, from the sources as they are

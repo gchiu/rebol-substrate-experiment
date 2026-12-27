@@ -5,7 +5,7 @@
 #   s1  glon  glon-modules        S1 and the command line, also with the file, http, sqlite, sec, task and loop modules
 #   translator/                   the S1-to-C translator, made by itself from frozen S1 (bootstrap.sh)
 #   evaluators/                   Glon's evaluator as C, for the default build and every profile
-#   native/                       each program of s1-aot/recipes, as native code (aot.sh); native/alone: one more, made without a translator at hand
+#   native/                       each program of s1-aot/recipes, and the translator, as native code (aot.sh); native/alone: one more, made without a translator at hand
 #   compiler/                     the Glon-to-masm compiler and the program that runs what it makes (build.sh)
 #   modules/                      the compiler's programs/: compiled, as modules, and packed
 #
@@ -31,12 +31,13 @@ step compiler sh "$M/build.sh" "$OUT/compiler"
 step translator sh experiments/s1-aot-glon/bootstrap.sh "$OUT/translator"
 wait
 
-native() { for r in "$@"; do sh experiments/s1-aot/aot.sh build "experiments/s1-aot/recipes/$r.aot" "$OUT/native/$r" && sh experiments/s1-aot/aot.sh check "experiments/s1-aot/recipes/$r.aot" "$OUT/native/$r" || return 1; done; }
+RECIPES="experiments/s1-aot/recipes/*.aot experiments/s1-aot-glon/translator.aot"
+native() { for r in "$@"; do f=$(ls $RECIPES | grep "/$r\.aot\$"); sh experiments/s1-aot/aot.sh build "$f" "$OUT/native/$r" && sh experiments/s1-aot/aot.sh check "$f" "$OUT/native/$r" || return 1; done; }
 use() { GLON=$OUT/translator/translate-glon; export GLON; "$@"; }                                         # the translator just made
 mkdir "$OUT/native"
 step evaluators use sh experiments/s1-aot/evaluators.sh "$OUT/evaluators"
 step native-1 use native fib glon json
-step native-2 use native kaka patrol traffic
+step native-2 use native kaka patrol traffic translator
 step native-alone sh experiments/s1-aot/aot.sh build experiments/s1-aot/recipes/patrol.aot "$OUT/native/alone"
 
 RUN=$OUT/compiler/run/glon; N=$M/modules
@@ -75,9 +76,8 @@ wait
 # ---- is everything there?
 hash() { if command -v sha256sum > /dev/null; then sha256sum "$1"; else shasum -a 256 "$1"; fi | cut -c1-64; }
 {
-    for f in s1 glon with-modules/glon compiler/glon compiler/run/glon translator/translate-glon native/alone/patrol $(cd experiments/s1-aot/recipes && ls *.aot | sed 's/\.aot$//' | while read -r r; do
-        echo "native/$r/$(awk '$1 == "program" { print $2 }' "$r.aot")"; done); do [ -x "$OUT/$f" ] && [ -s "$OUT/$f" ] && echo "program $f" || echo "MISSING $f"; done
-    for f in translator/first.h translator/second.h native/alone/blocks.h $(cd experiments/s1-aot/recipes && ls *.aot | sed 's/\(.*\)\.aot$/native\/\1\/blocks.h/') evaluators/default.h $(cd profiles && ls *.profile | sed 's/\(.*\)\.profile$/evaluators\/\1.h/') \
+    for f in s1 glon with-modules/glon compiler/glon compiler/run/glon translator/translate-glon native/alone/patrol $(for r in $RECIPES; do echo "native/$(basename "$r" .aot)/$(awk '$1 == "program" { print $2 }' "$r")"; done); do [ -x "$OUT/$f" ] && [ -s "$OUT/$f" ] && echo "program $f" || echo "MISSING $f"; done
+    for f in translator/first.h translator/second.h native/alone/blocks.h $(for r in $RECIPES; do echo "native/$(basename "$r" .aot)/blocks.h"; done) evaluators/default.h $(cd profiles && ls *.profile | sed 's/\(.*\)\.profile$/evaluators\/\1.h/') \
         $(cut -d' ' -f1 $calls | while read -r p; do echo modules/$p/$p.masm modules/$p/$p.module modules/$p/$p.packed modules/$p/words.glon; done); do [ -s "$OUT/$f" ] && echo "$(hash "$OUT/$f") $f" || echo "MISSING $f"; done
 } > "$OUT/made"
 grep '^MISSING' "$OUT/made" && fail "$(grep -c '^MISSING' "$OUT/made") files are missing"

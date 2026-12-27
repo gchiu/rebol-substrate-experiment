@@ -150,7 +150,7 @@ Beside `modules/task.glon` about 580 cells are free for the arena.
 do the same and are kept to compare with:
 
     ./compare.py OUT/glon OUT/run/glon WORK N       ; the same bytes from both, for programs/, special sources, N random programs, and groups of modules
-    ./check-compare.py OUT/glon OUT/run/glon WORK   ; 26 planted faults must be noticed
+    ./check-compare.py OUT/glon OUT/run/glon WORK   ; 28 planted faults must be noticed
 
 `pack` takes up to 63 modules at a time, and as much as fits in its arrays: 200,000 bytes of each file, 80,000 words and numbers in all, 180,000 printed numbers,
 120,000 cells. Blocks inside each other use up the return stack, as in the compiler. Beyond a limit both stop with an error and write no file.
@@ -160,7 +160,7 @@ do the same and are kept to compare with:
 All that is known is in `../results/limits.md`. Of this directory:
 
 - `image` starts Glon four times. The compiler could write numbers itself.
-- A module is right for one build of Glon and one place of the support code. It is refused anywhere else.
+- A module is right for one build of Glon and one place of the support code. A Glon in which the numbers it was made with are different refuses it; builds that agree in them take it, and it is right there.
 - In a function, `x: 1` means the global `x` if there is one when the function is read. So a source that is read again in a session may not mean what it did when it was compiled. The module notices
   and refuses, and the evaluator does the work.
 - Compiled code that is left again and again is slower than none (`../results/latency.md`), and nothing takes such a module out by itself. `g2m/unload` now could.

@@ -9,6 +9,7 @@ import glob, os, random, re, shutil, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 H = os.path.dirname(os.path.abspath(__file__)); UP = os.path.dirname(H); sys.path[:0] = [UP, H]
 from fuzz import Gen
+import test
 from packed import nested
 BIG = 2 ** 59 - 1
 SPECIAL = {                                                                       # what random programs hardly have
@@ -19,6 +20,7 @@ SPECIAL = {                                                                     
     'data': '[ table: [ 1 -2 [ word \'lit :get set: "text" ] [ ] ] made: reduce [ func [ q ] [ q ] ] sum: func [ n ] [ + n block-at made 0 ] other: func [ i ] [ block-at table i ] ]',
     'loops': '[ go: func [ n ] [ i: 0 t: 0 loop/while [ < i n ] [ t: + t i i: + i 1 ] loop/repeat 3 [ t: + t 1 ] t ] far: func [ n ] [ either = n 0 [ return 1 ] [ none ] * n far - n 1 ] ]',
     'long': '[ %s ]' % ' '.join('f%d: func [ x ] [ %s ]' % (i, ' '.join(['+ * x %d' % (i * 1000 + j) for j in range(40)] + ['x'] * 41)) for i in range(2))}
+SPECIAL['left'] = test.V1                                                         # compiled code that is left for good, so that g2m/sites is in the module
 REFUSED = {                                                                       # not to be packed, and what the reason names
     'masm': ('[ a: func [ x ] [ + x 1 ] b: func [ ] [ w: masm 0 [ ARITY 0 EXIT ] 1 ] ]', 'masm in a function'),
     'raw': ('[ a: func [ x ] [ + x 1 ] b: func [ ] [ w: raw 0 [ ] 1 ] ]', 'raw in a function')}
@@ -103,6 +105,7 @@ if __name__ == '__main__':
             else: none.append(name); bad += [name + ' was refused'] * (name in must)
         r = random.Random(seed); pool_names = [n for n in good]; groups = []
         for k in range(max(4, count // 8) if len(good) > 7 else 0): names = r.sample(pool_names, r.randint(2, 6)); groups.append((k, names, r.sample(pool_names, k % 3)))
+        if groups: groups.append((len(groups), pool_names[:6], []))                       # always as many as six
         gs = list(pool.map(group, groups)); bad += [w for w, _, _ in gs if w]; bad += [w for w in pool.map(refused, REFUSED.items()) if w]
     for b in bad: print('BAD ' + b)
     a, b = sum(n for _, n, _ in gs), sum(n for _, _, n in gs)

@@ -296,7 +296,7 @@ def main():
     say = lambda c: '; '.join('%s %d' % x for x in sorted(c.items(), key=lambda x: -x[1]))
     print('functions compiled: %d of %d' % (done, of)); print('calls: ' + say(calls)); print('programs: ' + say(count))
     # two programs that both do nothing are the same too
-    if not done or not calls.get('same, compiled'): sys.exit('nothing was compared: no compiled function was compiled and called')
+    if 'DIFFERENT' not in count and (not done or not calls.get('same, compiled')): sys.exit('nothing was compared: no compiled function was compiled and called')
     sys.exit('DIFFERENT' in count)
 
 

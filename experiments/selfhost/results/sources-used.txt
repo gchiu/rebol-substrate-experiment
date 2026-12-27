@@ -54,6 +54,7 @@ experiments/s1-aot-glon/frozen_dump.c
 experiments/s1-aot-glon/text.glon
 experiments/s1-aot-glon/translate-glon
 experiments/s1-aot-glon/translate.glon
+experiments/s1-aot-glon/translator.aot
 experiments/s1-aot-glon/write.glon
 experiments/s1-aot/aot.sh
 experiments/s1-aot/cc-aot
@@ -71,6 +72,7 @@ experiments/s1-aot/s1_aot.h
 experiments/s1-aot/translator.sh
 experiments/s1-fast/s1_fast.c
 experiments/s1-fast/win-clock.h
+experiments/selfhost/build-all.sh
 experiments/selfhost/calls
 experiments/selfhost/expected
 glon.c
