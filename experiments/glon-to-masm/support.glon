@@ -53,7 +53,17 @@ g2m/find: masm 1 [
 ;; g2m/raise: raises the SIN! the evaluator would.  On the stack is 32 * kind + word; the kinds are
 ;;   0 the first operand has the wrong type   1 the second has   2 overflow   3 division by zero   4 unbound word   5 the second is out of range
 ;;   6 a value from a block that compiled code cannot keep: see g2m/hold
-g2m/raise: masm 0 [ LIT SCRATCH_D ! LIT 0 @ LIT REG_SP ! again: LIT 0 CALL run-block BRANCH again ]
+;; g2m/bare: before the evaluator makes an error, and so may collect memory.  The stack, from SCRATCH_F up to where it was before the arguments of the
+;; function that was entered, was compiled code's: it holds raw numbers and addresses, which the collector would take for values.  All become 0.  It goes on at SCRATCH_E
+g2m/bare: masm 0 [
+    LIT 0 @ LIT 0 @ LIT 1 ADD @ ADD LIT REG_SP !
+  ba-next:
+    LIT REG_SP @ LIT SCRATCH_F @ EQ ZBRANCH ba-more
+    LIT SCRATCH_E @ LIT REG_IP !
+  ba-more:
+    LIT 0 BRANCH ba-next
+]
+g2m/raise: masm 0 [ LIT SCRATCH_D ! LIT 0 @ LIT SCRATCH_F ! LIT 0 LIT SCRATCH_E ! BRANCH 0 again: LIT 0 CALL run-block BRANCH again ]
 ;; g2m/over ( first operand ): overflow, whose SIN! has that operand
 g2m/over: masm 0 [ LIT SCRATCH_A ! LIT 64 BRANCH 0 ]
 g2m/sin-type: masm 0 [ LIT SCRATCH_D @ LIT 32 DIV LIT 0 ADD @ ARITY 1 EXIT ]
@@ -79,8 +89,9 @@ g2m/sin-arg: masm 0 [
   sa-end:
     ARITY 1 EXIT
 ]
-;; g2m/deep: there is no room for another call.  The evaluator's own check stops the machine, or raises in a task
-g2m/deep: masm 0 [ LIT 0 @ LIT REG_SP ! again: LIT 0 CALL run-block BRANCH again ]
+;; g2m/deep: there is no room for another call.  It goes on in g2m/raise, with the stack as full as it is: so the evaluator's own check stops the machine, or
+;; raises in a task, before anything of the block there is done
+g2m/deep: masm 0 [ LIT 0 @ LIT SCRATCH_F ! BRANCH 0 ]
 ;; ---- arithmetic ----
 ;; Compiled code goes to these with ( operands, where to go on ), and has ( result ) when it goes on.
 ;; The product a * b of cells 16a and b wraps around at 64 bits.  If it does, it is not what 16b goes into a times, since the rest of a

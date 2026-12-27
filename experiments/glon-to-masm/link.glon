@@ -34,8 +34,7 @@ g2m/fill 14 [ + - * / < > <= >= print loop/repeat loop/range block-at block-len 
 g2m/put :g2m/sin-type 8 g2m/words-at
 g2m/put :g2m/sin-id 38 + g2m/words-at 14
 g2m/put :g2m/sin-id 55 + g2m/words-at 7
-g2m/put-block :g2m/raise 10 [ raise create-sin g2m/sin-type g2m/sin-id g2m/sin-arg ]
-g2m/put-block :g2m/deep 7 [ none ]
+g2m/put-block :g2m/raise 20 [ raise create-sin g2m/sin-type g2m/sin-id g2m/sin-arg ]
 g2m/raises: func [code cells] [ g2m-i: 0  loop/while [ < g2m-i block-len cells ] [ g2m/put :code block-at cells g2m-i g2m/code :g2m/raise  g2m-i: + g2m-i 1 ] ]
 g2m/raises :g2m/over [ 6 ]
 g2m/raises :g2m/integers [ 54 66 ]
@@ -57,6 +56,11 @@ g2m/lasts :g2m/enter 31 [ 297 ]
 g2m/lasts :g2m/enter 32 [ 270 ]
 g2m/lasts :g2m/enter 33 [ 290 300 ]
 g2m/lasts :g2m/raise 31 [ 4 ]
+g2m/lasts :g2m/bare 31 [ 1 ]
+g2m/lasts :g2m/bare 30 [ 4 ]
+g2m/put :g2m/raise 10 + g2m/code :g2m/raise 19
+g2m/put :g2m/raise 15 g2m/code :g2m/bare
+g2m/put :g2m/deep 7 + g2m/code :g2m/raise 9
 g2m/lasts :g2m/deep 32 [ 1 ]
 
 ;; ---- leaving compiled code: see g2m/leave in support.glon ----
