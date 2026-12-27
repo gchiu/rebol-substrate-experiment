@@ -66,7 +66,7 @@ n/begins?: func [name text] [
 ]
 m/name: 0
 m/no: func [s] [ c/no "" put/some n/texts s/raw-at n/start m/name n/length m/name put/byte 32 put/text s c/refuse ]
-m/uses: func [i] [ c/no "" put/some n/texts s/raw-at n/start m/name n/length m/name put/text " uses " put/some c/src s/raw-at f/start i s/raw-at f/length i c/refuse ]
+m/uses: func [i] [ c/no "" put/some n/texts s/raw-at n/start m/name n/length m/name put/text " uses " c/quote s/raw-at f/start i s/raw-at f/length i c/refuse ]
 m/stack: -1                       ;; values on it, or -1: nothing comes here
 m/back: 0                         ;; the word before: 1 a number, 2 ARITY 0, 3 ARITY 1
 m/label: func [n] [
@@ -236,7 +236,7 @@ c/binds: 0
 c/finish: 0
 c/under: -1                       ;; the innermost call whose arguments are being said
 c/label: func [] [ either < u/labels 19990 [ none ] [ c/never "too many labels" ] u/labels: + u/labels 1  u/labels ]
-c/push: func [] [ c/d: + c/d 1  either > c/d c/deepest [ c/deepest: c/d ] [ none ] ]
+c/push: func [] [ o/room 600  c/d: + c/d 1  either > c/d c/deepest [ c/deepest: c/d ] [ none ] ]
 c/pop: func [n] [ c/d: - c/d n ]
 c/got: func [k] [ c/push c/k: k  c/known: 0 ]
 c/var: func [i] [ + * 20 c/f i ]
