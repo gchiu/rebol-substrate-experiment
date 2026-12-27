@@ -57,6 +57,11 @@ A module that was replaced while its code was being left could later write over 
 
 If a compiled function was redefined and garbage was then collected, the next call of another function of the same file could write over live memory. `modules/README.md` has the cause.
 
+### A bug of all published stages, repaired here
+
+When compiled code raised an error, the stack still held its raw numbers and addresses while the evaluator made the SIN!. If memory was collected at that very moment, the collector could take one for
+a value, and the machine stopped. A loop of 100,000 errors showed it. Now `g2m/bare` clears those cells first, and `fuzz.py` collects memory at each such moment in every third program.
+
 ## Constants
 
 - **A block that is written out** in a function is, for the evaluator, one block, made when the source is read: what one call changes in it, the next one sees. Compiled code uses the same one.
@@ -113,6 +118,66 @@ what is on the stack, leave. `link.glon` refuses to load into a runtime that is 
 
 `modules/` is an experiment with compiled code that comes and goes in a running Glon: it works, in code space that is used again, and with `unpack.glon` without using anything up.
 
+## The compiler compiles itself
+
+    ./build.sh OUT
+    GLON=OUT/glon self/bootstrap.sh WORK        # about three minutes on frozen S1; no Python
+
+| stage | made by | |
+|---|---|---|
+| 1 | the compiler, run by the evaluator | `stage-1.glon` |
+| 2 | stage 1 | `stage-2.glon` |
+| 3 | stage 2 | `stage-3.glon`, the same file as stage 2, byte for byte (and as stage 1) |
+
+What is compiled is the core: `read`, `function`, `constant`, `leave`, `expression`, `settle`, `write`, `rest` and `compile.glon`, 296 functions, 59,870 cells of code. It needs no
+other profile than `compiler.profile`, which is as it was. The script then compares stage 2 with the evaluated compiler: on `programs/` the same files, on `refused/` the same words and exit.
+
+**What stays with the evaluator.** All of it is in `driver.glon`: 27 functions, and one masm word (`c/collect`).
+
+| | functions | why |
+|---|---|---|
+| files | `l/read` `l/read-user` `c/read-more` `c/others` `c/file` `c/write-all` `c/write-more` `c/write-part` `c/write-some` `c/then` | they wait for the file module and give it functions to call |
+| what is said, and errors | `c/compile` `c/judged` `c/fail` | only the evaluator has `judge` |
+| memory for the tables | `c/make` `c/for-text` `c/no-text` | they make the arrays, and give them up, between the steps |
+| order of the steps | `m/settle` `u/over` `u/over-again` `c/work` | `judge` around each function catches why it cannot be compiled; each compiled call ends and gives its stack back |
+| SHA-256 | `h/tables` `h/numbers` `h/end` `h/say` `h/hex` `c/hashed` `c/hash-all` | they work on what was read and written; the block function itself is masm |
+
+Beside those, the evaluator does what each file of the core does once when it is loaded: making small arrays and filling them.
+
+**No fallback that nobody sees.** The core is compiled `--sealed-for driver.glon`: see below. Every one of its functions is overwritten where it is, by its compiled form or, when
+only the core itself calls it, by one that raises an error. `bootstrap.sh` counts that these are all functions of the core.
+
+### Sealed units
+
+    glon-to-masm FILE.glon OUT.glon --sealed-for USER.glon
+
+An ordinary unit goes back to the evaluator when a word has got another meaning, a value is not what the code is for, or there is too little stack, and so keeps every function's body. A sealed one
+keeps none: it raises `[g2m sealed 0]`. Only functions that USER names can be called from outside. The file is less than half as large (462,000 characters for the core, not 1,070,000).
+Loading it replaces those functions whatever they were; only a fixed block is taken from the source, and refused if it is not there.
+`sealed.py` tests it: each call gives what the evaluator gives, or that error.
+
+### What it took
+
+- `base.glon`: the 18 words of `../s1-aot-glon/cells.glon` that the compiler uses, so that they take less of the code area. `compare.py` checks that they are the same.
+- The output is held seven characters to a cell (`c/pack`), and tables are there only while a step needs them (`c/make`).
+- A unit asks for as much data stack as its longest chain of calls takes, not for the sum over all functions: 146 cells for the core, not 2,991.
+- Masm words may read the cells of the two stack pointers and their limits, by name or number, but not write them.
+- `modules/arena-heap.glon` has room for modules in ordinary memory, since the code area is too small for the core; `modules/image` makes a large file into a module part by part.
+
+### What the new parts gain
+
+`measure-extensions.py`, frozen S1, 100,000 times each:
+
+| | evaluated, s | compiled, s | heap cells each time, evaluated and compiled |
+|---|---|---|---|
+| a string as an argument | 1.595 | 0.026 | 48, 0 |
+| a fixed block | 0.737 | 0.028 | 0, 0 |
+| a masm word of a library | 0.872 | 0.031 | 0, 0 |
+| `raise`, with `judge` around it | 1.607 | 1.865 | 32, 32 |
+| early returns, as the compiler now has them | 2.938 | 0.018 | 0, 0 |
+
+`raise` gains nothing: the evaluator makes the error, and compiled code has first to go back to it. It is there so that functions that contain it can be compiled.
+
 ## How it is tested
 
 | | | result |
@@ -123,7 +188,8 @@ what is on the stack, leave. `link.glon` refuses to load into a runtime that is 
 | `modules/test.py`, three back ends | 2,300 random programs loaded, one over the other | no difference |
 | `compare.py` | `compile.glon` and `reference.py`, the same compiler in Python: the same file, or the same refusals; 400 random programs and `programs/`, `refused/` | no difference |
 | `check-compare.py` | 22 faults planted in the compilers' results: missing, empty, cut, a function too few, by one of them and by both | all noticed by `compare.py` |
-| `check-mistakes.py` | 92 mistakes put into the compiler, the support code or the module loader | all noticed: `results/mistakes.txt` |
+| `sealed.py` | 180 random programs, sealed, each call by itself; and with less and less stack | the same, or the error `g2m sealed` |
+| `check-mistakes.py` | 103 mistakes put into the compiler, the support code or the module loader | all noticed: `results/mistakes.txt` |
 | `lean/prove.sh` | below | 69 theorems, 175 pieces of code; `modules.glon` and the search for references against their models |
 | `modules/replace.py`, three back ends | the same module replaced again and again, also while a program runs; in steps, given up or failing at each step; with tasks waiting in it | no difference |
 | the same, `SESSIONS` | 60 random sessions of 300 things: loading, failing, giving up, old functions, waiting tasks, too little stack, memory or slots | no difference |
