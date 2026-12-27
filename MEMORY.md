@@ -918,5 +918,8 @@ language facilities speculatively.** Full specification: `docs/glon-shop-product
   the browser host.
 - `experiments/glon-links-native/README.md` — `glon-web`: a native Glon program
   prints a real page's hyperlinks (libcurl, libxml2).
+- `experiments/selfhost/README.md` — everything that belongs to building Glon, made
+  without Python and from a source archive without Git history (S1 of the self-hosting
+  work; experimental, December 2026). Python stays for tests, studies and packaging.
 - `docs/glon-shop-product-spec.md` — Glon Shop (browser/shop application target).
 - `docs/distributed-glon-agents.md` — distributed/federated agent architecture.

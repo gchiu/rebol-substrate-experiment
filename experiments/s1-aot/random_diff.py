@@ -3,7 +3,7 @@
 Each program runs three times (diff_driver.c).
 Programs are translated BATCH at a time (default 8), half of them made to change their
 own code.  FLAGS go to the C compiler ($CC, such as "cc -m32" for cells of 32 bits), -O1 if
-none are given."""
+none are given.  The translator is translate.py, or the one in $S1_AOT_TRANSLATE: with GLON set, "sh ../s1-aot-glon/translate-glon"."""
 import concurrent.futures as cf, os, shlex, shutil, subprocess, sys, tempfile
 H = os.path.dirname(os.path.abspath(__file__)); R = os.path.abspath(H + '/../..')
 seed, count = int(sys.argv[1]), int(sys.argv[2]); batch = int(sys.argv[3]) if len(sys.argv) > 3 else 8
@@ -25,7 +25,7 @@ sh(*cc, '-O1', T + '/d.o', H + '/../s1-fast/s1_fast.c', '-o', T + '/make')
 def one(i):
     b = '%s/%d' % (T, i)
     with open(b + '.p', 'w') as f: f.write(sh(T + '/make', 'make', str(seed * 1000003 + i), str(batch), str(i & 1)))
-    sh(sys.executable, H + '/translate.py', b + '.h', '--programs', b + '.p')
+    sh(*(shlex.split(os.environ.get('S1_AOT_TRANSLATE', '')) or [sys.executable, H + '/translate.py']), b + '.h', '--programs', b + '.p')
     sh(*cc, *flags, '-DS1_AOT_COUNT', '-DS1_AOT_BLOCKS="%s.h"' % b, H + '/s1_aot.c', '-fdata-sections', '-c', '-o', b + '.o')
     # M by itself, with nothing mapped on either side: an access outside M cannot go unnoticed
     sh('objcopy', '--rename-section', '.bss.M=.s1m', b + '.o')

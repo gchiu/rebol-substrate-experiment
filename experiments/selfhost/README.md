@@ -6,6 +6,8 @@ Everything that belongs to building Glon can be made with a C compiler, `sh`, `m
     sh without-python.sh SOURCE WORK        # the same where no Python can run, with every started program written down
     sh without-python.sh SOURCE WORK all-faults     # eight planted faults, each of which must be noticed; about 8 minutes
 
+    PYTHON=python3 sh check-id.sh OUT WORK2 # the rule for a translation's name, and that a changed source is reported
+
 What was Python in the build and what does it now:
 
 | Made | Before | Now |
@@ -30,4 +32,5 @@ be seen that compiled code was entered, since the evaluator would give the same 
 
 - Native Windows is not covered: `aot.sh` and `translate-glon` are written to work in Git Bash, but that is to be tested by itself.
 - The C compiler, the shell and `make` are taken as they are, and so is what was used to build those.
-- A file that a Python program made earlier and that is in the sources would not be noticed here. `expected` is compared with files made now; it is not used to make any.
+- A committed file could itself have been made by Python. `results/sources-used.txt` lists the 179 committed files that `build-all.sh` read, from a trace of the files it opened, with
+  copying left out; none of them is made by a program. `expected` is compared with files made now, and none is made from it.
