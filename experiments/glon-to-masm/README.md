@@ -129,7 +129,7 @@ what is on the stack, leave. `link.glon` refuses to load into a runtime that is 
 | 2 | stage 1 | `stage-2.glon` |
 | 3 | stage 2 | `stage-3.glon`, the same file as stage 2, byte for byte (and as stage 1) |
 
-What is compiled is the core: `read`, `function`, `constant`, `leave`, `expression`, `settle`, `write`, `rest` and `compile.glon`, 296 functions, 59,870 cells of code. It needs no
+What is compiled is the core: `read`, `function`, `constant`, `leave`, `expression`, `settle`, `write`, `rest` and `compile.glon`, 298 functions, 60,345 cells of code. It needs no
 other profile than `compiler.profile`, which is as it was. The script then compares stage 2 with the evaluated compiler: on `programs/` the same files, on `refused/` the same words and exit.
 
 **What stays with the evaluator.** All of it is in `driver.glon`: 27 functions, and one masm word (`c/collect`).
@@ -147,6 +147,10 @@ Beside those, the evaluator does what each file of the core does once when it is
 **No fallback that nobody sees.** The core is compiled `--sealed-for driver.glon`: see below. Every one of its functions is overwritten where it is, by its compiled form or, when
 only the core itself calls it, by one that raises an error. `bootstrap.sh` counts that these are all functions of the core.
 
+`self/check-core.py` checks it in a Glon that has loaded the compiled compiler: of 298 functions, 27 are compiled code that `driver.glon` may call, 271 are closed to it, none is as it was. The
+27 functions that stay are listed in `self/interpreted`; one more is an error. It also plants five faults, which must be noticed. What `driver.glon` does is part of what decides
+which functions are compiled: the order of the steps and `judge` are there. It writes no masm.
+
 ### Sealed units
 
     glon-to-masm FILE.glon OUT.glon --sealed-for USER.glon
@@ -156,6 +160,17 @@ keeps none: it raises `[g2m sealed 0]`. Only functions that USER names can be ca
 Loading it replaces those functions whatever they were; only a fixed block is taken from the source, and refused if it is not there.
 `sealed.py` tests it: each call gives what the evaluator gives, or that error.
 
+**How much stack.** A function's own need is what it has on the stack at most. A unit asks for the most that a chain of calls needs, until one that may be called again before it has
+ended: such functions, whether they call themselves or come back through others, look for room themselves at every call. Compiled code cannot call a function that it was given as a value;
+the evaluator can, and then the whole need is looked for again. When there is no room, the machine stops, as the evaluator does. `sealed.py` tries each depth around the greatest one:
+
+| calls | compiled, to depth | evaluated |
+|---|---|---|
+| itself | 1,425 | 40 |
+| one another | 771 | 27 |
+| one another through others | 181 | 10 |
+| from the evaluator, while it waits | 40 | 40 |
+
 ### What it took
 
 - `base.glon`: the 18 words of `../s1-aot-glon/cells.glon` that the compiler uses, so that they take less of the code area. `compare.py` checks that they are the same.
@@ -163,6 +178,31 @@ Loading it replaces those functions whatever they were; only a fixed block is ta
 - A unit asks for as much data stack as its longest chain of calls takes, not for the sum over all functions: 146 cells for the core, not 2,991.
 - Masm words may read the cells of the two stack pointers and their limits, by name or number, but not write them.
 - `modules/arena-heap.glon` has room for modules in ordinary memory, since the code area is too small for the core; `modules/image` makes a large file into a module part by part.
+
+### How full the tables are
+
+The words that write into an array do not look at its size. So each table has a check, and `full.py` fills all of them until it answers: the compiler, evaluated or
+compiled, then ends with an error and writes nothing (or refuses that one function, with `--partial`).
+
+| table | before | now | the compiler itself needs |
+|---|---|---|---|
+| characters of the source and its libraries | 40,000 | 135,000 | |
+| forms | 9,000 | 24,000 | 20,159 |
+| names; letters in names | 3,000; 30,000 | the same | 1,041; 7,402 |
+| functions | 250 | 320 | 298 |
+| instructions said, all functions | 24,000 | 48,000 | 46,260 |
+| and after settling | 24,000 | 30,000 | |
+| and when written | 20,000 | 30,000 | |
+| addresses in the code | 6,000 | 15,000 | |
+| calls | 10,000 | 5,000 | 987 |
+| places to leave | 4,000 | 3,000 | 708 |
+| values and blocks around those | 40,000; 6,000 | 20,000; 4,000 | |
+| errors, pieces | 1,500 each | the same | |
+
+They are larger where the compiler itself needs it, and smaller where it left most of it unused, since all have to fit in the normal memory profile. The compiler uses 96% of the instructions.
+
+**Until 27 December 2026 five of these had no check**: letters in names, a reason why a function is refused, all reasons together, the report, and the instructions said. A source with more than
+30,000 letters in names, or with one word of a few thousand letters, stopped the machine, or never ended. No wrong file was ever seen, but nothing excluded it. All published branches have this fault.
 
 ### What the new parts gain
 
@@ -188,6 +228,7 @@ Loading it replaces those functions whatever they were; only a fixed block is ta
 | `modules/test.py`, three back ends | 2,300 random programs loaded, one over the other | no difference |
 | `compare.py` | `compile.glon` and `reference.py`, the same compiler in Python: the same file, or the same refusals; 400 random programs and `programs/`, `refused/` | no difference |
 | `check-compare.py` | 22 faults planted in the compilers' results: missing, empty, cut, a function too few, by one of them and by both | all noticed by `compare.py` |
+| `full.py` | 20 tables, each with sources that need little of it and too much; the compiler evaluated and compiled | the same file or refusal as `reference.py`, or the error of that limit |
 | `sealed.py` | 180 random programs, sealed, each call by itself; and with less and less stack | the same, or the error `g2m sealed` |
 | `check-mistakes.py` | 103 mistakes put into the compiler, the support code or the module loader | all noticed: `results/mistakes.txt` |
 | `lean/prove.sh` | below | 73 theorems, 175 pieces of code; `modules.glon` and the search for references against their models |
@@ -292,8 +333,8 @@ to load it, 47 ms.
 The five small programs are 31 to 88 times faster than evaluated, with the same code size as in stage 2. 2,862 cells are left for a program without tasks, 586 beside
 the task module.
 
-The compiler itself takes a source of up to 40,000 characters. Eight of the repository's files are longer; Python takes them.
-A source may have 250 functions. If the code does not fit, loading stops with an error; nothing runs half compiled.
+The compiler itself takes a source of up to 135,000 characters.
+A source may have 320 functions. If the code does not fit, loading stops with an error; nothing runs half compiled.
 
 ## Is a compiled file intact, and is it current?
 

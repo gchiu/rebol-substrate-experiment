@@ -68,7 +68,7 @@ def main():
             lines += u; ran += c; stray += why == 'stray'
             if not same: bad += 1; print(s, 'DIFFERENT', why)
     print('%d times %d versions in one Glon: %d values compared, compiled code was entered after %d of %d loadings; %d differ; in %d the evaluator read stray memory' % (n, EACH, lines, ran, EACH * n, bad, stray))
-    if n and ran * 5 < EACH * n * 4: sys.exit('compiled code was entered after too few loadings: a loading that leaves all to the evaluator is right too, and shows nothing')
+    if ran != EACH * n and not bad: sys.exit('after %d loadings no compiled code was entered: all of these modules should be' % (EACH * n - ran))
     if not (lines and ran): sys.exit('nothing was compared: no value, or no compiled code was entered')        # two programs that both do nothing are the same too
     sys.exit(bad > 0)
 

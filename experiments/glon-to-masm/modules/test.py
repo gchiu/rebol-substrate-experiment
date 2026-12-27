@@ -4,7 +4,8 @@ GLON: run/glon of build.sh.
 
 First the cases below, each written out.  Then N times: ten random programs of ../fuzz.py, one after another in the same Glon, all with the same names, so that
 each module takes the place of the one before; after each, its calls.  Some give one of its functions, or a global, a new meaning, which stops a module.
-After each program a probe looks if compiled code was entered at all."""
+After each program a probe looks if compiled code was entered at all.  If not, the loading must have said why it refused the module, or the program has no
+call that compiled code is for: then it is not entered either when that module is loaded alone.  Any other loading is a failure."""
 import os, random, re, shutil, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 H = os.path.dirname(os.path.abspath(__file__)); UP = os.path.dirname(H); sys.path.insert(0, UP)
@@ -104,6 +105,14 @@ def tasks(glon, work):
 def tidy(p): return re.sub(r'^#\[(func|raw)\]\n|^none\n', '', re.sub(r'(SIN! escape \w+) \d+', r'\1 #', p.stdout), flags=re.M)
 
 
+def missed(said):
+    """The numbers of the loadings after which no compiled code was entered: those that said why they refused the module, and the others"""
+    parts = re.split(r'(?m)^(%s|%s)$' % (RAN, NOT), said); told, untold = [], []
+    for i, (text, what) in enumerate(zip(parts[::2], parts[1::2])):
+        if what == NOT: (told if re.search(r'(?m)^#\[SIN! g2m ', text) else untold).append(i)
+    return told, untold
+
+
 TRIES = 200                                                      # far more than a Glon that works needs for ten
 
 
@@ -111,18 +120,23 @@ def sequence(a):
     glon, work, seed = a; k = Maker(glon, '%s/%d' % (work, seed)); r0 = random.Random(seed).random() < 0.2
     # some give x and y a value outside: from then on, those in new functions are the same words, and modules are refused
     words = k.file('[ %s none ]' % '\n'.join(MASM.findall(WORDS))); evaluated, compiled, n = [words], NEEDS + [k.file(POISON), words], 0
-    first = seed
+    first = seed; each = []
     while n < 10:
-        if seed > first + TRIES * 1000003: return first, False, 0, 0, '%s: %d programs in a row cannot be used: each stops, never ends or is refused' % (k.d, TRIES)
+        if seed > first + TRIES * 1000003: return first, False, 0, [0, 0, 0], '%s: %d programs in a row cannot be used: each stops, never ends or is refused' % (k.d, TRIES)
         seed += 1000003; g = Gen(random.Random(seed)); src, calls = g.program(); calls = [c for c in calls if '+: func' not in c and (r0 or not re.match(r'\[ (x|y): ', c))]; whole = k.file(src); s = k.file(MASM.sub('', src)); fs = [k.file(c) for c in calls]
         try: p = run(glon, [words, s, *fs], 10)
         except subprocess.TimeoutExpired: continue
         if p.returncode: continue                                # it stops the machine, or never ends
         m = k.module(whole)
         if not m: continue
-        evaluated += [s, *fs]; compiled += [s, k.file('[ judge [ %s none ] none ]' % '\n'.join(blocks(open(m[0]).read()))), m[1], *fs, k.file('[ probe ]')]; n += 1
-    x, y = run(glon, evaluated), run(glon, compiled); drop = r'(%s|%s|#\[(func|raw)\]|none)$' % (RAN, NOT); ran = y.stdout.split('\n').count(RAN)
-    # what loading says is not looked at
+        evaluated += [s, *fs]; each.append([s, k.file('[ judge [ %s none ] ]' % '\n'.join(blocks(open(m[0]).read()))), m[1], *fs, k.file('[ probe ]')]); compiled += each[-1]; n += 1
+    x, y = run(glon, evaluated), run(glon, compiled); drop = r'(%s|%s|#\[(func|raw)\]|none|#\[SIN! g2m .*)$' % (RAN, NOT); ran = y.stdout.split('\n').count(RAN)
+    told, untold = missed(y.stdout)
+    # the others must be programs that no call gives anything their code is for: then it is not entered in a Glon that has loaded nothing else either
+    for i in untold:
+        if NOT not in run(glon, NEEDS + [k.file(POISON), words] + each[i]).stdout.split('\n'): return seed, False, 0, [ran, 0, 0], 'no compiled code was entered after loading %d, which said nothing, and by itself it is' % i
+    ran = [ran, len(told), len(untold)]
+    # apart from that, what loading says is not looked at
     x.stdout, y.stdout = tidy(x), tidy(y)
     u, v = ([l for l in p.stdout.splitlines() if not re.match(drop, l)] for p in (x, y)); same = (x.returncode, u) == (y.returncode, v); why = ''
     if not same and any(tidy(run(glon, evaluated[:1] + [k.file(p)] + evaluated[1:])) != tidy(x) for p in PADS): return seed, True, 0, ran, 'stray'
@@ -139,13 +153,13 @@ def main():
         x, y = tasks(glon, work); want = r'\[ 2 (\d+) 0 (?!\1 )\d+ 0 1 \]'         # two were leaving; the old one kept its room; the new one got other room; later it was given back
         a, b = (['', '', *p.stdout.split('\n')][-n - 1:-1] for p, n in ((x, 1), (y, 2))); a = a[0]; same = bool(a) and x.returncode == y.returncode == 0 and b[0] == a and bool(re.fullmatch(want, b[1])); bad += not same
         print('replaced while two tasks wait in the middle of leaving it: %s' % ('the same %s' % a if same else 'DIFFERENT %s %s %s' % (a, b, y.stderr[-300:])))
-        lines = ran = stray = 0
+        lines = stray = 0; ran = [0, 0, 0]
         for s, same, u, c, why in pool.map(sequence, [(glon, work, seed + i) for i in range(n)]):
-            lines += u; ran += c; stray += why == 'stray'
+            lines += u; ran = [p + q for p, q in zip(ran, c)]; stray += why == 'stray'
             if not same: bad += 1; print(s, 'DIFFERENT', why)
-    print('%d times ten programs in one Glon: %d values compared, compiled code was entered after %d of %d loadings; %d differ; in %d the evaluator read stray memory' % (n, lines, ran, 10 * n, bad, stray))
-    if n and ran * 5 < 10 * n * 4: sys.exit('compiled code was entered after too few loadings: a loading that leaves all to the evaluator is right too, and shows nothing')
-    if n and not bad and not (lines and ran): sys.exit('nothing was compared: no value, or no compiled code was entered')        # two programs that both do nothing are the same too
+    print('%d times ten programs in one Glon: %d values compared, compiled code was entered after %d of %d loadings, %d said why they refused the module, and %d have no call that their code is for, tried alone; %d differ; in %d the evaluator read stray memory' % (n, lines, ran[0], 10 * n, *ran[1:], bad, stray))
+    if n and not bad and sum(ran) != 10 * n: sys.exit('%d loadings are not accounted for' % (10 * n - sum(ran)))
+    if n and not bad and not (lines and ran[0]): sys.exit('nothing was compared: no value, or no compiled code was entered')        # two programs that both do nothing are the same too
     sys.exit(bad > 0)
 
 

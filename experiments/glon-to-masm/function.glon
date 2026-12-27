@@ -66,7 +66,7 @@ n/begins?: func [name text] [
 ]
 m/name: 0
 m/no: func [s] [ c/no "" put/some n/texts s/raw-at n/start m/name n/length m/name put/byte 32 put/text s c/refuse ]
-m/uses: func [i] [ c/no "" put/some n/texts s/raw-at n/start m/name n/length m/name put/text " uses " put/some c/src s/raw-at f/start i s/raw-at f/length i c/refuse ]
+m/uses: func [i] [ c/no "" put/some n/texts s/raw-at n/start m/name n/length m/name put/text " uses " c/quote s/raw-at f/start i s/raw-at f/length i c/refuse ]
 m/stack: -1                       ;; values on it, or -1: nothing comes here
 m/back: 0                         ;; the word before: 1 a number, -1 a cell that may only be read, 2 ARITY 0, 3 ARITY 1
 m/label: func [n] [

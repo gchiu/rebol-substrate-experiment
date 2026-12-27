@@ -195,6 +195,7 @@ c/comment: func [] [ put/byte 59 put/byte 59 ]                  ;; two semicolon
 c/stubs: func [] [
     i: 0
     loop/while [ < i e/count ] [
+        o/room 100
         def + 20001 i say [ LIT ] o/add 8 s/raw-at e/code i say [ LIT SCRATCH_A ! LIT 128 BRANCH {raise} ]
         i: + i 1
     ]
@@ -205,6 +206,7 @@ c/report: func [] [
     to r/report
     loop/while [ < f u/count ] [
         either s/raw-at u/why f [
+            either > s/raw-length r/report 29500 [ raise create-sin 'compile 'too-many-reasons s/raw-at u/name f ] [ none ]
             put/function f put/text ": not compiled: "
             put/some u/reasons - s/raw-at u/why f 1 - + s/raw-at u/why-end f 1 s/raw-at u/why f nl
         ] [ none ]

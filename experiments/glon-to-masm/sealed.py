@@ -11,7 +11,9 @@ another meaning before the unit is loaded, which must be refused; and every func
 must change nothing: a sealed unit puts its functions in the place of those, whatever they were.  Only a block that a function always hands on as the same one
 is taken from the source, and a unit that has such a block is refused then.
 
-Last, thirty functions that call one another while many values wait, with less and less room for the stack: each time the right answer, or `g2m sealed`."""
+Last, thirty functions that call one another while many values wait, with less and less room for the stack: each time the right answer, or `g2m sealed`.
+And functions that call themselves, one another, one another through others, or are called from the evaluator while it waits: around the greatest depth that
+there is room for, one deeper each time."""
 import os, random, re, shlex, shutil, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 from fuzz import Gen, Leaver, judge, run
@@ -61,6 +63,35 @@ def narrow(glon, work):
     return got
 
 
+SHAPES = {                                                      # the functions, what is called with n, and the answer
+    'itself': ('f: func [ n ] [ either n [ + n f - n 1 ] [ 0 ] ]', '[ f %d ]', lambda n: n * (n + 1) // 2),
+    'one another': ('f: func [ n ] [ either n [ + n g - n 1 ] [ 0 ] ]\ng: func [ n ] [ either n [ + 1 h - n 1 n ] [ 0 ] ]\nh: func [ n m ] [ - + m f n m ]', '[ f %d ]', lambda n: sum(n - i if i % 2 == 0 else 1 for i in range(n))),
+    'through others': ('f: func [ n ] [ either n [ + n a 1 2 3 - n 1 ] [ 0 ] ]\na: func [ p q r n ] [ - + p b p q r n p ]\nb: func [ p q r n ] [ - + p c p q r n p ]\nc: func [ p q r n ] [ - + + p q + r f n + + p q r ]', '[ f %d ]', lambda n: n * (n + 1) // 2),
+    # the evaluator calls compiled code, which it was called from: nothing compiled can call a function that it gets as a value
+    'by the evaluator': ('f: func [ n ] [ + n 1 ]', '[ up: func [ n ] [ either n [ f up - n 1 ] [ 0 ] ] up %d ]', lambda n: n),
+}
+
+
+def recursion(glon, work):
+    """For each shape, calls deeper and deeper, one more each time: the answer up to some depth, and from the next one on
+    the stop that the evaluator comes to as well, when its stacks are full; never another answer"""
+    d = work + '/recursion'; shutil.rmtree(d, True); os.makedirs(d); w = lambda n, t: open(d + '/' + n, 'w').write(t) and d + '/' + n; bad = 0
+    for name, (src, call, answer) in SHAPES.items():
+        k = name.replace(' ', '-'); s = w(k + '.glon', '[\n%s\nnone ]\n' % src); u = w(k + '.for', '[ f none ]\n'); m = d + '/' + k + '.masm'
+        p = subprocess.run([sys.executable, H + '/reference.py', s, m, '--sealed-for', u], capture_output=True, text=True); assert p.returncode == 0, p.stderr
+        def at(n, loaded=[H + '/support.glon', H + '/link.glon', m]):
+            x = run(glon, [s, *loaded, w('%s-%d%s' % (k, n, '' if loaded else '-e'), call % n + '\n')], 20)
+            return 'answer' if x[0] == 'end' and str(answer(n)) in x[1][:-1] else 'stop' if x[0] == 'stop' and 'machine-level fail-stop' in x[2] or ERROR in str(x) else str(x)[:300]
+        low, high = 1, 1
+        while high < 1 << 16 and at(high) == 'answer': low, high = high, high * 2
+        while high - low > 1: mid = (low + high) // 2; low, high = (mid, high) if at(mid) == 'answer' else (low, mid)
+        with ThreadPoolExecutor(os.cpu_count()) as pool: got = list(pool.map(at, range(max(1, low - 20), low + 60)))
+        first = got.index('stop') if 'stop' in got else -1; right = first > 0 and set(got[:first]) == {'answer'} and set(got[first:]) == {'stop'}
+        mine = next((n for n in range(1, low + 200) if at(n, []) != 'answer'), 0) - 1; right = right and at(mine + 1, []) == 'stop'; bad += not right      # where the evaluator stops
+        print('calls %s: %s' % (name, 'the answer to depth %d, then it stops; evaluated, to depth %d' % (max(1, low - 20) + first - 1, mine) if right else 'WRONG %s' % [x for x in got if x not in ('answer', 'stop')][:2]))
+    return bad
+
+
 def main():
     a = sys.argv[1:]; compiler = [sys.executable, H + '/reference.py']
     if '--compiler' in a: i = a.index('--compiler'); compiler = shlex.split(a[i + 1]); del a[i:i + 2]
@@ -79,6 +110,7 @@ def main():
     print('%d programs: another + was refused, and nothing changed when the functions of the source were gone' % tried if not bad else 'WRONG: %d' % bad)
     got = narrow(glon, work); other = [x for x in got if x not in ('answer', 'sealed')]; print('less and less stack: %d times the answer, %d times the error, %d times something else' % (got.count('answer'), got.count('sealed'), len(other)))
     if other or len(set(got)) < 2: bad += 1; print('WRONG', other[:2])
+    bad += recursion(glon, work)
     same, sealed = total.get('same', 0), total.get('sealed', 0)
     if not (tried and sealed and same > sealed): sys.exit('too little was compared')
     sys.exit(bad > 0)
