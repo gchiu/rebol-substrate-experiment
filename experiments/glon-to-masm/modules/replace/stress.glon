@@ -44,7 +44,8 @@ too-deep: 0
 filled: none
 fill: func [ leave ] [ g2m/collect  size: - - 1605632 g2m/number-at 3 leave  either > size 100 [ set 'filled reduce [ filled g2m/table size ] ] [ none ]
     at: g2m/number-at 24632
-    loop/while [ < at g2m/number-at 3 ] [ size: g2m/number-at at  either either g2m/number-at + at 1 [ 0 ] [ > size 1000 ] [ set 'filled reduce [ filled g2m/table - size 40 ] ] [ none ]  at: + at size ] ]
+    loop/while [ < at g2m/number-at 3 ] [ size: g2m/number-at at  either either g2m/number-at + at 1 [ 0 ] [ > size 1000 ] [ set 'filled reduce [ filled g2m/table - size 200 ] ] [ none ]  at: + at size ] ]
+;; 200: what filling needs itself goes into the free places too, and what then no longer fits stops the machine
 nearly-full: func [ ] [ fill + 3000 random 7000  load-now  in-order  set 'filled none ]
 things: [ [ load-now ] [ load-slowly ] [ load-now ] [ load-slowly ] [ give-up ] [ fail-inside ] [ damaged ] [ break-off ] [ keep ] [ keep ] [ let-go ] [ let-all-go ] [ g2m/collect ] [ go-below ]
     [ loop/repeat 3 [ yield ] ] [ either random 6 [ load-now ] [ nearly-full ] ] [ g2m/unload-if ] ]

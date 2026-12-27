@@ -8,7 +8,7 @@ After each program a probe looks if compiled code was entered at all."""
 import os, random, re, shutil, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 H = os.path.dirname(os.path.abspath(__file__)); UP = os.path.dirname(H); sys.path.insert(0, UP)
-from fuzz import Gen, probe, RAN, NOT, BLOCKS
+from fuzz import Gen, probe, RAN, NOT, BLOCKS, TEXTS
 NEEDS = [UP + '/support.glon', UP + '/link.glon', H + '/modules.glon']
 # room that is given back is filled with a number that is no instruction: were anything still to go there, the machine would stop
 POISON = '''[ g2m/forget-only: :g2m/forget
@@ -80,6 +80,7 @@ def tell(p, files, shown, k):
     return [p.returncode] + [l for l in p.stdout.splitlines() if not re.match(r'#\[|none$|%s$|%s$' % (RAN, NOT), l) or 'SIN' in l]
 
 
+WORDS = BLOCKS + '\n' + TEXTS
 MASM = re.compile(r'^\S+: masm \d \[.*?\]$', re.M | re.S)                 # the masm words of the programs, the same in all: they are loaded once, as they take room for good
 # A call that lacks arguments at the end of a block takes what lies in memory after the block: the evaluator does that.  Then its own answer changes when
 # something else was made before.  Such a sequence says nothing, and is counted apart
@@ -109,7 +110,7 @@ TRIES = 200                                                      # far more than
 def sequence(a):
     glon, work, seed = a; k = Maker(glon, '%s/%d' % (work, seed)); r0 = random.Random(seed).random() < 0.2
     # some give x and y a value outside: from then on, those in new functions are the same words, and modules are refused
-    words = k.file('[ %s none ]' % '\n'.join(MASM.findall(BLOCKS))); evaluated, compiled, n = [words], NEEDS + [k.file(POISON), words], 0
+    words = k.file('[ %s none ]' % '\n'.join(MASM.findall(WORDS))); evaluated, compiled, n = [words], NEEDS + [k.file(POISON), words], 0
     first = seed
     while n < 10:
         if seed > first + TRIES * 1000003: return first, False, 0, 0, '%s: %d programs in a row cannot be used: each stops, never ends or is refused' % (k.d, TRIES)
@@ -143,6 +144,7 @@ def main():
             lines += u; ran += c; stray += why == 'stray'
             if not same: bad += 1; print(s, 'DIFFERENT', why)
     print('%d times ten programs in one Glon: %d values compared, compiled code was entered after %d of %d loadings; %d differ; in %d the evaluator read stray memory' % (n, lines, ran, 10 * n, bad, stray))
+    if n and ran * 5 < 10 * n * 4: sys.exit('compiled code was entered after too few loadings: a loading that leaves all to the evaluator is right too, and shows nothing')
     if n and not bad and not (lines and ran): sys.exit('nothing was compared: no value, or no compiled code was entered')        # two programs that both do nothing are the same too
     sys.exit(bad > 0)
 

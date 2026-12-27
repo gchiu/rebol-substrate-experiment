@@ -1,4 +1,4 @@
-;; compile.glon -- the Glon-to-masm compiler, part 8 of 8.
+;; compile.glon -- the Glon-to-masm compiler, part 9 of 9.
 ;;
 ;;   c/compile SOURCE OUT REPORT PARTIAL      three file names; PARTIAL 1: compile the functions that can be, 0: all or none
 ;;

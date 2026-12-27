@@ -90,6 +90,20 @@ g2m/address-at: func [address n] [
     g2m-a: g2m/number-at g2m/w.+ address n
     g2m/w.either g2m/w.< g2m-a 0 [ g2m/w./ g2m-a -16 ] [ g2m-a ]
 ]
+;; a block that is written in the body of a function, the same for every call.  way: its place in the body, or the place there of the block it is in, its place in
+;; that, and so on; count: how many values it has.  none if it is not there, or belongs to a call
+g2m/fixed: func [g2m-f count way] [
+    g2m-a: g2m/w.+ 1 g2m/at :g2m-f
+    g2m-i: 0
+    g2m/w.loop/while [ g2m/w.either g2m/w.= 6 g2m/tag-at g2m-a [ g2m/w.< g2m-i g2m/w.block-len way ] [ 0 ] ] [
+        g2m-a: g2m/w.+ g2m/w.- g2m/number-at g2m-a 4 g2m/w.block-at way g2m-i
+        g2m-i: g2m/w.+ g2m-i 1
+    ]
+    g2m/w.either g2m/w.either g2m/w.= 6 g2m/tag-at g2m-a [
+        g2m-n: g2m/w.- g2m/number-at g2m-a 6
+        g2m/w.either g2m/w.= count g2m/number-at g2m-n [ g2m/w.>= g2m/number-at g2m/w.+ g2m-n 1 0 ] [ 0 ]
+    ] [ 0 ] [ g2m/kept g2m-a 0 ] [ none ]
+]
 ;; every place where compiled code may be left, the last made first: 0 the next   1 its address   2 where the cells of its function begin among
 ;; all that are kept   3 how many are kept   4 values on the stack   5 the cells that a call here kept there, the last on top   6 arguments under them
 ;; 7 the cell with the address to go back to   8 a function for what is left of the work, or none if there is nothing   9 cells that calls whose arguments

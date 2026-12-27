@@ -120,6 +120,8 @@ class Layout:
         if w not in self.at: self.at[w] = len(self.at)
         return WORD, self.at[w]
     def block(self, items):
+        # a string is two cells: a word that makes it, and the block of its bytes
+        items = [y for x in items for y in ([Atom('mk-string'), [str(c) for c in x[1:-1].encode('latin-1')]] if isinstance(x, str) and x[0] == '"' else [x])]
         p = self.room(len(items))
         for i, x in enumerate(items): self.cells[p + 2 + i] = self.item(x)
         return p

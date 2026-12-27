@@ -20,6 +20,7 @@ SPECIAL = {                                                                     
     'data': '[ table: [ 1 -2 [ word \'lit :get set: "text" ] [ ] ] made: reduce [ func [ q ] [ q ] ] sum: func [ n ] [ + n block-at made 0 ] other: func [ i ] [ block-at table i ] ]',
     'loops': '[ go: func [ n ] [ i: 0 t: 0 loop/while [ < i n ] [ t: + t i i: + i 1 ] loop/repeat 3 [ t: + t 1 ] t ] far: func [ n ] [ either = n 0 [ return 1 ] [ none ] * n far - n 1 ] ]',
     'long': '[ %s ]' % ' '.join('f%d: func [ x ] [ %s ]' % (i, ' '.join(['+ * x %d' % (i * 1000 + j) for j in range(40)] + ['x'] * 41)) for i in range(2))}
+SPECIAL['written'] = '[ %s ]' % test.TEXTS
 SPECIAL['left'] = test.V1                                                         # compiled code that is left for good, so that g2m/sites is in the module
 REFUSED = {                                                                       # not to be packed, and what the reason names
     'masm': ('[ a: func [ x ] [ + x 1 ] b: func [ ] [ w: masm 0 [ ARITY 0 EXIT ] 1 ] ]', 'masm in a function'),

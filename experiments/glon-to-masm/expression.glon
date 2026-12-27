@@ -1,4 +1,4 @@
-;; expression.glon -- the Glon-to-masm compiler, part 4 of 8: the code of each expression, and going over all functions until nothing
+;; expression.glon -- the Glon-to-masm compiler, part 5 of 9: the code of each expression, and going over all functions until nothing
 ;; changes.  A word that takes i and e takes the form where something begins and the end of its block, and answers where it ends.
 ;;
 ;; A call of a Glon function takes some 90 of the return stack's 4,096 cells, so c/expression does all that has expressions in it
@@ -344,12 +344,8 @@ c/control: func [w name i e] [
     c/range name i e
 ]
 c/unknown: func [name] [
-    slash: b/find-in name 47
-    start: s/raw-at n/start name
     either > s/raw-at n/word name 0 [ c/no-name "" name " is not supported" ] [
-        either either n/slash? name [
-            either = 5 - slash start [ n/local? name ] [ either = 6 - slash start [ n/begins? name "global" ] [ 0 ] ]
-        ] [ 0 ] [ c/no-name "" name ": names with local/ and global/ are not supported" ] [ c/no-name "" name " is not defined in this source" ]
+        either c/scoped? name [ c/no-name "" name ": names with local/ and global/ are not supported" ] [ c/no-name "" name " is not defined in this source" ]
     ]
 ]
 c/word: func [name i e] [
@@ -358,7 +354,7 @@ c/word: func [name i e] [
         t: c/what name
         either either = name n/set [ either f/lit? i e [ = t 0 ] [ 0 ] ] [ 0 ] [ c/settable s/raw-at f/value i  2 ] [
         either = name n/return [ 3 ] [
-        either = t 1 [ c/load c/is  0 ] [
+        either = t 1 [ either c/share? [ none ] [ c/keep c/is ]  c/load c/is  0 ] [
         either = t 2 [ 4 ] [
         either either = t 3 [ = 2 s/raw-at n/data name ] [ 0 ] [ c/no-name "" name " holds code" ] [ none ]
         either either = t 3 [ = 3 s/raw-at n/data name ] [ 0 ] [ either < s/raw-at m/args name 0 [ m/look name ] [ none ]  8 ] [
@@ -379,13 +375,13 @@ c/simple: func [i] [
         say [ INT ] num s/raw-at f/value i c/push
         c/k: 0
     ] [ either = kind 3 [
-        either = 1 c/what s/raw-at f/value i [ c/load c/is ] [ c/no-name "takes the value of " s/raw-at f/value i " without using it" ]
-    ] [ either = kind 1 [ c/never "a string" ] [ either = kind 6 [ c/never "a block as a value" ] [
+        either = 1 c/what s/raw-at f/value i [ c/load c/is c/keep c/is ] [ c/no-name "takes the value of " s/raw-at f/value i " without using it" ]
+    ] [ either either = kind 1 [ 1 ] [ = kind 6 ] [ c/constant i ] [
         n: s/raw-at f/value i
         either either = 0 n/length n [ 1 ] [ either n/slash? n [ 1 ] [ < b/find-in n 58 s/raw-at n/start + n 1 ] ] [ c/no "a word as a value: " put/form i c/refuse ] [ none ]
         say [ LIT ] o/add 8 n c/push
         c/k: 1
-    ] ] ] ]
+    ] ] ]
     s/raw-at f/next i
 ]
 c/masm?: func [name] [ either = name n/block-at [ 0 ] [ - 1 = name n/block-len ] ]
@@ -418,6 +414,7 @@ c/expression: func [i e] [
     kind: s/raw-at f/kind i
     name: s/raw-at f/value i
     how: either = kind 5 [ c/word name + i 1 e ] [ either = kind 4 [ 1 ] [ c/simple i  0 ] ]
+    c/to: 0
     i: s/raw-at f/next i
     either = how 5 [
         c/comes 2 name
@@ -441,6 +438,7 @@ c/expression: func [i e] [
         c/comes 3 k
         j: 0
         loop/while [ < j s/raw-at u/arity k ] [
+            c/to: + 1 + * 20 k j
             i: c/expression i e
             c/argument k j i e
             j: + j 1
@@ -452,6 +450,7 @@ c/expression: func [i e] [
         c/comes either c/masm? name [ 4 ] [ 2 ] name
         j: 0
         loop/while [ < j k ] [
+            c/to: either c/masm? name [ - -1 + * 16 name j ] [ 0 ]
             i: c/expression i e
             c/plainly
             c/old
@@ -543,6 +542,7 @@ u/over-again: func [] [
     b/clear v/kind * 20 u/count
     b/clear v/unset * 20 u/count
     b/clear v/block * 20 u/count
+    b/clear v/keeps * 20 u/count
     b/clear u/result u/count
     b/clear u/places u/count
     b/clear u/leaves u/count

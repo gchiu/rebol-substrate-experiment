@@ -7,7 +7,7 @@ import os, random, re, shutil, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 import test
 from fuzz import Gen, NOT, RAN
-H, UP, NEEDS = test.H, test.UP, test.NEEDS; EACH, ROWS = 8, 108                       # beside the programs' masm words there is room for so many rows of 17 cells
+H, UP, NEEDS = test.H, test.UP, test.NEEDS; EACH = 8
 
 
 def nested(r):
@@ -29,15 +29,18 @@ CHECK = '[ asked: func [ ] [ reduce [ early 0 inner 3 2 ] ]  same: func [ p q ] 
 
 
 def sequence(a):
-    glon, work, seed = a; k = test.Maker(glon, '%s/%d' % (work, seed)); words = k.file('[ %s none ]' % '\n'.join(test.MASM.findall(test.BLOCKS))); made = []; at = seed; start = k.file(START)
+    glon, work, seed = a; k = test.Maker(glon, '%s/%d' % (work, seed)); texts = seed % 3 == 0; words = k.file('[ %s none ]' % '\n'.join(test.MASM.findall(test.WORDS if texts else test.BLOCKS)))
+    made = []; at = seed; start = k.file(START)
+    ROWS, most = (86, 560) if texts else (108, 1836)                # beside the programs' masm words there is room for so many rows of 17 cells; with those for strings two modules must fit
     while len(made) < EACH:
         if at > seed + test.TRIES * 1000003: return seed, False, 0, 0, '%s: %d programs in a row cannot be used: each stops, never ends or is refused' % (k.d, test.TRIES)
-        at += 1000003; r = random.Random(at); src, calls = Gen(r).program(); calls = [c for c in calls if '+: func' not in c and not re.match(r'\[ (x|y): ', c)]
+        at += 1000003; r = random.Random(at); g = Gen(r); src, calls = g.program(); calls = [c for c in calls if '+: func' not in c and not re.match(r'\[ (x|y): ', c)]
         src = src.rstrip()[:-1] + nested(r) + '\n]\n'; whole = k.file(src); s = k.file(test.MASM.sub('', src)); fs = [k.file(c) for c in calls[:12] + [KEEP] + SHOW + calls[12:]]
+        if g.texts and not texts: continue
         try: p = test.run(glon, [words, start, s, *fs], 10)
         except subprocess.TimeoutExpired: continue
         m = k.module(whole) if not p.returncode else None
-        if m and int(re.search(r"g2m/module '\S+ (\d+)", open(m[0]).read())[1]) <= 17 * ROWS: made.append((s, m, fs))
+        if m and int(re.search(r"g2m/module '\S+ (\d+)", open(m[0]).read())[1]) <= most: made.append((s, m, fs))
     # packed with what a program has read before each: the source of the one before
     pk = k.d + '/packed'; q = subprocess.run([sys.executable, H + '/pack.py', glon, pk, '--before', words, '--before', start] + [f for s, m, _ in made for f in (s, m[2], m[0])], capture_output=True, text=True, env=dict(os.environ, SLOTS='9'))
     if q.returncode: return seed, False, 0, 0, 'not packed: ' + q.stderr[-600:]
@@ -65,6 +68,7 @@ def main():
             lines += u; ran += c; stray += why == 'stray'
             if not same: bad += 1; print(s, 'DIFFERENT', why)
     print('%d times %d versions in one Glon: %d values compared, compiled code was entered after %d of %d loadings; %d differ; in %d the evaluator read stray memory' % (n, EACH, lines, ran, EACH * n, bad, stray))
+    if n and ran * 5 < EACH * n * 4: sys.exit('compiled code was entered after too few loadings: a loading that leaves all to the evaluator is right too, and shows nothing')
     if not (lines and ran): sys.exit('nothing was compared: no value, or no compiled code was entered')        # two programs that both do nothing are the same too
     sys.exit(bad > 0)
 

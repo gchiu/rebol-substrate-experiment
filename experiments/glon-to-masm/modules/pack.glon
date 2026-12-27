@@ -466,7 +466,7 @@ p/count: func [i e top] [
     n: 0
     loop/while [ < i e ] [
         either f/func? i e [ n: + n 5  i: f/after-func i ] [
-            n: + n either top [ + 1 f/colon? i ] [ 1 ]
+            n: + n either = 3 s/raw-at f/kind i [ 2 ] [ either top [ + 1 f/colon? i ] [ 1 ] ]
             i: s/raw-at f/next i
         ]
     ]
@@ -490,12 +490,15 @@ p/fill: func [c i e top] [
             either = kind 6 [
                 either p/pick? + i 1 s/raw-at f/next i [ o/word c p/text i ] [ o/put c + 6 p/block + i 1 s/raw-at f/next i 2 ]
             ] [
-                either = kind 4 [ o/number! o/cells + o/base c f/value i 1 ] [
+                either = kind 4 [ o/number! o/cells + o/base c f/value i 1 ] [ either = kind 3 [
+                    o/word c n/string  c: + c 1
+                    o/put c + 6 p/bytes s/raw-at f/value i 2
+                ] [
                     either either top [ f/colon? i ] [ 0 ] [
                         o/word c n/set  c: + c 1
                         o/word c n/made "'" s/raw-at f/value i 0 1 ""
                     ] [ o/word c s/raw-at f/value i ]
-                ]
+                ] ]
             ]
             c: + c 1
             i: s/raw-at f/next i
@@ -503,6 +506,14 @@ p/fill: func [c i e top] [
     ]
 ]
 p/text: func [i] [ to n/texts put/form i to c/line n/new ]
+;; a string is two cells: a word that makes it, and the block of its bytes
+p/bytes: func [name] [
+    n: - n/length name 2
+    p: o/room n
+    k: 0
+    loop/while [ < k n ] [ o/put + + p 2 k n/char name + k 1 1  k: + k 1 ]
+    p
+]
 p/block: func [i e] [ p: o/room p/count i e 0  p/fill + p 2 i e 0  p ]
 p/statement: func [k] [
     i: s/raw-at z/form k

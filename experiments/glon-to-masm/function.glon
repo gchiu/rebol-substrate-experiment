@@ -1,4 +1,4 @@
-;; function.glon -- the Glon-to-masm compiler, part 2 of 8: goes over the body of each function and says its code.
+;; function.glon -- the Glon-to-masm compiler, part 2 of 9: goes over the body of each function and says its code.
 [
 ;; ---- what is said ----
 ;; o/type and o/value hold one item for each token of the masm to be written:
@@ -180,7 +180,7 @@ u/reasons: b/make 20000
 b/length! u/reasons 0
 u/refused: 0
 u/plain: b/make n/most            ;; the pass in which this global was used
-u/guard: b/make 26                ;; the pass in which this native or loop was used
+u/guard: b/make 27                ;; the pass in which this native or loop was used
 u/run: b/make n/most              ;; and this masm word
 u/pass: 0
 u/changed: 0

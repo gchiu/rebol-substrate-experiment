@@ -1,0 +1,182 @@
+;; constant.glon -- the Glon-to-masm compiler, part 3 of 9: strings and blocks that are written out in a function.
+;;
+;; A block that names nothing of its function is the same for every call: the evaluator has one, made when the source was read, and compiled code uses that.
+;; A string is new each time.  Compiled code has one for all, which is the same only where nothing keeps, changes or answers it: as an argument that is
+;; only read, by a function or by a masm word.
+[
+f/fixed: b/make f/most            ;; the pass in which this block was a value
+;; c/to: what the next expression is for: 0 anything   1 + 20 * function + its parameter   -1 - 16 * masm word - the number of its argument
+c/to: 0
+v/keeps: b/make 5000              ;; 1: this parameter may be kept, changed or answered
+
+;; ---- does a masm word only read what its argument j points to? ----
+;; It may work out addresses from it and read there, but not write there, keep it in a cell that lasts, or answer with it.
+;; On rd/stack: 0 anything   1 from that argument   2 the number 16   3 + a name: the address of that scratch cell
+rd/stack: b/make 40
+rd/n: 0
+rd/dirty: b/make n/most           ;; serial: this scratch cell may hold what comes from it
+rd/label: b/make n/most           ;; 200 * serial + the label's place in rd/at
+rd/labels: 0
+rd/at: b/make 8000                ;; the stack at each label, 40 cells each: its height + 1, then the values
+rd/serial: 0
+rd/again: 0
+rd/yes: b/make n/most             ;; what is known already: a bit for each argument
+rd/no: b/make n/most
+rd/push: func [x] [ b/set rd/stack rd/n x  rd/n: + rd/n 1 ]
+rd/pop: func [] [ rd/n: - rd/n 1  s/raw-at rd/stack rd/n ]
+rd/place: func [name] [
+    i: - s/raw-at rd/label name * 200 rd/serial
+    either < i 0 [
+        i: rd/labels
+        either < i 200 [ none ] [ c/never "too many labels in a masm word" ]
+        rd/labels: + i 1
+        b/set rd/label name + i * 200 rd/serial
+        b/set rd/at * 40 i 0
+    ] [ none ]
+    * 40 i
+]
+rd/both: func [x y] [ either = x y [ x ] [ either either = x 1 [ 1 ] [ = y 1 ] [ 1 ] [ 0 ] ] ]
+rd/here: func [name] [
+    ;; the stack here and that known at the label become one; rd/n -1: nothing comes here but by a jump
+    at: rd/place name
+    known: s/raw-at rd/at at
+    either < rd/n 0 [ none ] [
+        either known [ none ] [ b/set rd/at at + rd/n 1  rd/again: 1 ]
+        i: 0
+        loop/while [ < i rd/n ] [
+            x: s/raw-at rd/stack i
+            y: either known [ s/raw-at rd/at + + at 1 i ] [ x ]
+            z: rd/both x y
+            either either known [ = z y ] [ 0 ] [ none ] [ b/set rd/at + + at 1 i z  rd/again: 1 ]
+            i: + i 1
+        ]
+    ]
+]
+rd/from: func [name] [
+    at: rd/place name
+    n: s/raw-at rd/at at
+    either n [ b/copy rd/stack 0 rd/at + at 1 - n 1  rd/n: - n 1 ] [ either < rd/n 0 [ rd/n: 0 ] [ none ] ]
+]
+rd/arithmetic?: func [name y] [
+    either = name n/mod [ - 1 = y 2 ] [ either = name n/add [ 1 ] [ either = name n/sub [ 1 ] [ either = name n/mul [ 1 ] [ = name n/div ] ] ] ]
+]
+n/add: n/of "ADD"
+n/sub: n/of "SUB"
+n/mul: n/of "MUL"
+n/div: n/of "DIV"
+n/mod: n/of "MOD"
+rd/word: func [op name i] [
+    ;; one word; answers 0 if it does more than read.  i: its operand
+    either < op 4 [
+        n: s/raw-at f/value i
+        rd/push either = 0 s/raw-at f/kind i [ either = n 16 [ 2 ] [ 0 ] ] [ either = 11 s/raw-at m/op n [ + 3 n ] [ 0 ] ]
+        return 1
+    ] [ none ]
+    either = op 4 [ rd/pop rd/here s/raw-at f/value i  return 1 ] [ none ]
+    either = op 5 [ rd/here s/raw-at f/value i  rd/n: -1  return 1 ] [ none ]
+    either = op 6 [ rd/push 0  return 1 ] [ none ]
+    either = op 7 [
+        ok: 1
+        loop/while [ > rd/n 0 ] [ either = 1 rd/pop [ ok: 0 ] [ none ] ]
+        rd/n: -1
+        return ok
+    ] [ none ]
+    y: rd/pop
+    either = op 12 [ return 1 ] [ none ]
+    either = op 13 [ rd/push y rd/push y  return 1 ] [ none ]
+    either = op 8 [ rd/push either > y 2 [ = rd/serial s/raw-at rd/dirty - y 3 ] [ 0 ]  return 1 ] [ none ]
+    x: rd/pop
+    either = op 9 [
+        either = y 1 [ return 0 ] [ none ]
+        either = x 1 [
+            either > y 2 [ none ] [ return 0 ]
+            either = rd/serial s/raw-at rd/dirty - y 3 [ none ] [ b/set rd/dirty - y 3 rd/serial  rd/again: 1 ]
+        ] [ none ]
+        return 1
+    ] [ none ]
+    rd/push either either = x 1 [ 1 ] [ = y 1 ] [ rd/arithmetic? name y ] [ 0 ]
+    1
+]
+rd/once: func [i e] [
+    ok: 1
+    loop/while [ either ok [ < i e ] [ 0 ] ] [
+        name: s/raw-at f/value i
+        op: s/raw-at m/op name
+        either = 4 s/raw-at f/kind i [ rd/here name rd/from name ] [
+            ok: rd/word op name + i 1
+            either < op 6 [ i: + i 1 ] [ none ]
+        ]
+        i: + i 1
+    ]
+    ok
+]
+rd/only-reads: func [name j] [
+    rd/serial: + rd/serial 1
+    rd/labels: 0
+    n: s/raw-at m/args name
+    b: s/raw-at m/form name
+    either = 6 s/raw-at f/kind b [ none ] [ b: + b 1 ]
+    ok: 1
+    rd/again: 1
+    loop/while [ either ok [ rd/again ] [ 0 ] ] [
+        rd/again: 0
+        rd/n: 0
+        loop/while [ < rd/n n ] [ rd/push = rd/n j ]
+        ok: rd/once + b 1 s/raw-at f/next b
+    ]
+    ok
+]
+c/share?: func [] [
+    ;; is what the next expression is for only read?
+    either > c/to 0 [ = 0 s/raw-at v/keeps - c/to 1 ] [ either c/to [
+        name: / - -1 c/to 16
+        j: - - -1 c/to * 16 name
+        either bit/has s/raw-at rd/yes name j [ 1 ] [ either bit/has s/raw-at rd/no name j [ 0 ] [
+            ok: rd/only-reads name j
+            to-set: either ok [ rd/yes ] [ rd/no ]
+            b/set to-set name bit/with s/raw-at to-set name j
+            ok
+        ] ]
+    ] [ 0 ] ]
+]
+c/keep: func [name] [ either = c/serial s/raw-at v/param name [ c/raise-to v/keeps c/var c/variable name 1 ] [ none ] ]
+
+;; ---- a string or a block as a value ----
+c/scoped?: func [name] [
+    ;; local/x or global/x
+    n: - b/find-in name 47 s/raw-at n/start name
+    either n/slash? name [ either = n 5 [ n/local? name ] [ either = n 6 [ n/begins? name "global" ] [ 0 ] ] ] [ 0 ]
+]
+c/fixed?: func [b] [
+    c/deep 450
+    i: + b 1
+    e: s/raw-at f/next b
+    ok: 1
+    loop/while [ either ok [ < i e ] [ 0 ] ] [
+        kind: s/raw-at f/kind i
+        either = kind 6 [ ok: c/fixed? i ] [ either < kind 2 [ none ] [
+            n: s/raw-at f/value i
+            w: s/raw-at n/word n
+            ok: either either > w 15 [ < w 22 ] [ 0 ] [ 0 ] [ either c/scoped? n [ 0 ] [ - 1 = 1 c/what n ] ]
+        ] ]
+        i: s/raw-at f/next i
+    ]
+    ok
+]
+c/constant: func [i] [
+    either = 6 s/raw-at f/kind i [
+        either c/fixed? i [ none ] [ c/never "a block as a value that belongs to a call" ]
+        b/set f/fixed i u/pass
+    ] [
+        either c/to [ none ] [ c/never "a string that is not an argument of a function" ]
+        either c/share? [ none ] [ c/no-name "a string that " either > c/to 0 [ s/raw-at u/name / - c/to 1 20 ] [ / - -1 c/to 16 ] " may keep or change" ]
+        b/set u/guard 26 u/pass
+    ]
+    say [ LIT ] o/add 7 i c/push
+    c/k: 1
+]
+n/mk-string: n/of "mk-string"
+;; how many places the form i takes in its block, which ends at e: a string two, `set 'x` one
+c/places: func [i e] [ either = 1 s/raw-at f/kind i [ 2 ] [ either f/is i n/set [ - 1 f/lit? + i 1 e ] [ 1 ] ] ]
+none
+]

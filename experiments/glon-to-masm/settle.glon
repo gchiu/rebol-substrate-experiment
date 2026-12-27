@@ -1,4 +1,4 @@
-;; settle.glon -- the Glon-to-masm compiler, part 5 of 8: what a call must not lose, and what does nothing.
+;; settle.glon -- the Glon-to-masm compiler, part 6 of 9: what a call must not lose, and what does nothing.
 ;;
 ;; The variables of a function are cells of its own, so a call that may come back to it must keep, on the data stack, those that are
 ;; still wanted after it.  Which ones can be said only when the whole function has been.  Then its code goes from o/type and o/value to

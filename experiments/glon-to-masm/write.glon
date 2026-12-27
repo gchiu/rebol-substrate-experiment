@@ -1,4 +1,4 @@
-;; write.glon -- the Glon-to-masm compiler, part 6 of 8: the file it makes.
+;; write.glon -- the Glon-to-masm compiler, part 7 of 9: the file it makes.
 [
 ;; ---- pieces that masm takes ----
 i/most: 20000
@@ -144,7 +144,7 @@ w/forms: func [i e] [
         kind: s/raw-at f/kind i
         n: s/raw-at f/value i
         w/gap
-        either = kind 6 [ w/source i ] [ either = kind 0 [ put/int n ] [
+        either = kind 6 [ either either w/resting [ = u/pass s/raw-at f/fixed i ] [ 0 ] [ w/fixed i c/f ".copy" ] [ w/source i ] ] [ either = kind 0 [ put/int n ] [
             either either < kind 3 [ 1 ] [ either = kind 5 [ either = n n/none [ 1 ] [ = n n/return ] ] [ 0 ] ] [ put/form i ] [
                 either either f/is i n/set [ f/lit? + i 1 e ] [ 0 ] [ put/form i put/byte 32 i: + i 1 put/form i ] [
                     n: c/what n
@@ -233,6 +233,7 @@ w/table: func [] [
     loop/while [ < i 15 ] [ either = u/pass s/raw-at u/guard + i 1 [ w/sort-in n/of block-at n/known i ] [ none ]  i: + i 1 ]
     either = u/pass s/raw-at u/guard 24 [ w/sort-in n/block-at ] [ none ]
     either = u/pass s/raw-at u/guard 25 [ w/sort-in n/block-len ] [ none ]
+    either = u/pass s/raw-at u/guard 26 [ w/sort-in n/mk-string ] [ none ]
     w/masm-words
     either w/many [ w/say-sorted put/byte 32 ] [ none ]
     put/text "create-sin raise " w/say-functions put/text "] ["
@@ -296,6 +297,41 @@ w/word: func [j] [
         put/text "g2m/put-word :" put/piece s/raw-at x/code j put/byte 32 put/int s/raw-at x/at j put/text " '" put/name s/raw-at x/value j nl
         b/set x/said j 1
     ] [ none ]
+    either = 7 s/raw-at x/type j [
+        i: s/raw-at x/value j
+        text: = 1 s/raw-at f/kind i
+        w/begin
+        put/text either text [ "g2m/text :" ] [ "g2m/fixed-in :" ]
+        put/piece s/raw-at x/code j put/byte 32 put/int s/raw-at x/at j put/byte 32
+        either text [ put/form i ] [ w/fixed i w/holder i "" ]
+        nl
+        b/set x/said j 1
+    ] [ none ]
+]
+;; the words that find the block i again in the function f it is written in: its length, and the way to it
+w/holder: func [i] [
+    f: 0
+    loop/while [ either < i s/raw-at u/body f [ 1 ] [ >= i s/raw-at f/next s/raw-at u/body f ] ] [ f: + f 1 ]
+    f
+]
+w/fixed: func [i f copy] [
+    put/text "g2m/fixed :" put/function f put/text copy
+    j: + i 1
+    e: s/raw-at f/next i
+    n: 0
+    loop/while [ < j e ] [ n: + n c/places j e  j: s/raw-at f/next j ]
+    put/byte 32 put/int n put/text " ["
+    j: s/raw-at u/body f
+    loop/while [ < j i ] [
+        ;; in the block j, up to the form that is the block i or has it in it
+        e: s/raw-at f/next j
+        j: + j 1
+        n: 0
+        loop/while [ >= i s/raw-at f/next j ] [ n: + n c/places j e  j: s/raw-at f/next j ]
+        put/int n
+        either < j i [ put/byte 32 ] [ none ]
+    ]
+    put/byte 93
 ]
 w/group: func [i] [
     code: s/raw-at x/code i

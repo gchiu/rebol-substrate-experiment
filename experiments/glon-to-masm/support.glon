@@ -49,26 +49,6 @@ g2m/find: masm 1 [
     ARITY 1 EXIT
 ]
 
-;; g2m/fixed ( :function count way -> block | none ): a block that is written in the function's body, the same for every call.  way: its place in the body, or
-;; the place there of the block it is in, its place in that, and so on
-g2m/fixed: masm 3 [
-    LIT 6 SUB LIT SCRATCH_A ! LIT 16 DIV LIT SCRATCH_C !
-    DUP LIT 16 MOD SUB LIT 1 ADD @ LIT SCRATCH_B !
-    LIT SCRATCH_A @ @ LIT SCRATCH_D !
-  fx-step:
-    LIT SCRATCH_B @ LIT 16 MOD LIT 6 EQ ZBRANCH fx-no
-    LIT SCRATCH_D @ ZBRANCH fx-there
-    LIT SCRATCH_A @ LIT 1 ADD LIT SCRATCH_A ! LIT SCRATCH_D @ LIT 1 SUB LIT SCRATCH_D !
-    LIT SCRATCH_B @ LIT 4 SUB LIT SCRATCH_A @ LIT 1 ADD @ LIT 16 DIV ADD @ LIT SCRATCH_B !
-    BRANCH fx-step
-  fx-there:
-    LIT SCRATCH_B @ LIT 6 SUB @ LIT SCRATCH_C @ EQ ZBRANCH fx-no
-    LIT SCRATCH_B @ LIT 5 SUB @ LIT 0 GE ZBRANCH fx-no
-    LIT SCRATCH_B @ ARITY 1 EXIT
-  fx-no:
-    NONE ARITY 1 EXIT
-]
-
 ;; ---- called by compiled code ----
 ;; g2m/raise: raises the SIN! the evaluator would.  On the stack is 32 * kind + word; the kinds are
 ;;   0 the first operand has the wrong type   1 the second has   2 overflow   3 division by zero   4 unbound word   5 the second is out of range

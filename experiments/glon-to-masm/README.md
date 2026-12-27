@@ -16,7 +16,7 @@ back end and the libraries are as they were, and there is no new primitive and n
 A source is one block `[ ... ]`. In its functions: integers, `none` and words such as `'red`; parameters, locals, and globals of the same source that
 hold values; `+ - * / < > <= >= =`; `print`; `either`; `return`; `loop/while`, `loop/repeat`, `loop/range`; `set 'global`; calls of functions of the
 same source; **`block-at` and `block-len`; and the source's own small `masm` words**, which is how Glon programs change a block (there is no word for
-it in the language). Everything else is refused by name: strings, blocks written inside a function, `do`, `reduce`, `judge`, functions as values,
+it in the language); strings and blocks that are written out, see "Constants". Everything else is refused by name: blocks that name something of the function around them, `do`, `reduce`, `judge`, functions as values,
 words from elsewhere. So is a function that calls a refused one. `refused/` has each case and its message.
 
 If a compiled function is given something that it was not compiled for, such as a function, the evaluator does that call. Such a call needs
@@ -24,7 +24,7 @@ more room than an ordinary one: a recursion in which every call goes back to the
 If `+`, a loop word, a masm word or one of the functions is given a new meaning, the originals come back for good.
 
 Of the repository's 422 other Glon files, 73 have something that compiles, and in those 411 functions do (stage 2: 48 files, 140 functions). The most common
-reason against one is a word from another file; then `reduce` and strings.
+reason against one is a word from another file; then `reduce` and strings. That was counted before "Constants".
 
 ## Blocks
 
@@ -56,6 +56,18 @@ A module that was replaced while its code was being left could later write over 
 ### A bug of stages 1 to 3, repaired here
 
 If a compiled function was redefined and garbage was then collected, the next call of another function of the same file could write over live memory. `modules/README.md` has the cause.
+
+## Constants
+
+- **A block that is written out** in a function is, for the evaluator, one block, made when the source is read: what one call changes in it, the next one sees. Compiled code uses the same one.
+  A block that names a parameter or local, or has `return` in it, belongs to the call and is still refused.
+- **A string that is written out** is a new one each time for the evaluator. Compiled code has one for all, and only where nobody can tell: where it is an argument of a function or masm word that
+  only reads it. The compiler goes over all functions until it knows which parameters are kept, changed, answered or passed on to something that does so; anywhere else the function is refused.
+  `print "text"` is one such place.
+- Nothing is made when such code runs: 0 cells, against 32 for each string in the evaluator. A call with a string argument, 200,000 times on frozen S1: 0.08 s, against 2.30 s evaluated;
+  with a fixed block 0.06 s, against 0.77 s.
+- `lean/Constant.lean` proves for a small language that one string for all gives what new ones give, if functions can only read it. That the compiler's analysis lets nothing else through is
+  tested: `cases/written.glon` has each way to keep or change one, and `check-mistakes.py` breaks the analysis in seven ways.
 
 ## Tasks
 
@@ -95,8 +107,8 @@ what is on the stack, leave. `link.glon` refuses to load into a runtime that is 
 | `modules/test.py`, three back ends | 2,300 random programs loaded, one over the other | no difference |
 | `compare.py` | `compile.glon` and `reference.py`, the same compiler in Python: the same file, or the same refusals; 400 random programs and `programs/`, `refused/` | no difference |
 | `check-compare.py` | 22 faults planted in the compilers' results: missing, empty, cut, a function too few, by one of them and by both | all noticed by `compare.py` |
-| `check-mistakes.py` | 79 mistakes put into the compiler, the support code or the module loader | all noticed: `results/mistakes.txt` |
-| `lean/prove.sh` | below | 67 theorems, 175 pieces of code; `modules.glon` and the search for references against their models |
+| `check-mistakes.py` | 86 mistakes put into the compiler, the support code or the module loader | all noticed: `results/mistakes.txt` |
+| `lean/prove.sh` | below | 69 theorems, 175 pieces of code; `modules.glon` and the search for references against their models |
 | `modules/replace.py`, three back ends | the same module replaced again and again, also while a program runs; in steps, given up or failing at each step; with tasks waiting in it | no difference |
 | the same, `SESSIONS` | 60 random sessions of 300 things: loading, failing, giving up, old functions, waiting tasks, too little stack, memory or slots | no difference |
 | `modules/packed.py`, three back ends | 1,440 random programs with `return` and functions in functions, replaced in turn | no difference |
@@ -126,7 +138,7 @@ Not tested: compiled code together with the network, file and window modules. Th
 
 ## What Lean 4 proves
 
-`lean/prove.sh` checks 67 theorems, on the pinned model of S1's arithmetic and Lean's three usual axioms:
+`lean/prove.sh` checks 69 theorems, on the pinned model of S1's arithmetic and Lean's three usual axioms:
 
 - `Templates.lean`: each operation gives what the rule says, or goes to the right error, for all arguments: `+ - * /` with 60-bit
   overflow and division by zero, comparison, `=` of any two values, the type check, and truth.
@@ -138,6 +150,7 @@ Not tested: compiled code together with the network, file and window modules. Th
   `block-at` then gives the new value under every name of the block, and the old one everywhere else.
 - `Fib.lean`: a whole program. The code made of `programs/fib.glon` gives the Fibonacci number for every argument whose result is a Glon integer.
 
+- `Constant.lean`: one string for all calls instead of a new one each time, see "Constants". A model of its own, not joined to `Compose.lean`.
 - `Compose.lean`: **composition**, for every program of a part of the language: integers, `+ - * /`, comparisons, `either`, variables, assignment, `loop/while`, `return`, and calls, also of itself. If
   the rules give a result, the compiled program gives it and leaves the stack as it was; if they give an error, the compiled program goes to that error. It includes which variables are kept across a call.
 

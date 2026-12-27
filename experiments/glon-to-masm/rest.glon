@@ -1,4 +1,4 @@
-;; rest.glon -- the Glon-to-masm compiler, part 7 of 8: what is left to do where compiled code is left, as a text.
+;; rest.glon -- the Glon-to-masm compiler, part 8 of 9: what is left to do where compiled code is left, as a text.
 [
 ;; leaving compiled code: what link.glon needs for it, and what is then left to do ----
 w/kept: 0                         ;; cells of the functions that may have to be left
