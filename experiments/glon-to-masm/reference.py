@@ -20,6 +20,7 @@ PLAIN = ['DUP', 'DROP', 'ADD', 'SUB', 'MUL', 'DIV', 'MOD', 'EQ', 'NE', 'LT', 'GT
 OPERAND = {'LIT': 1, 'ZBRANCH': 1, 'BRANCH': 1, 'CALL': 17, 'JSR': 3}
 
 
+if hasattr(sys, 'set_int_max_str_digits'): sys.set_int_max_str_digits(0)      # a source may have a number of any length
 class No(Exception): pass
 
 
@@ -47,7 +48,7 @@ def read(text):
             while at < len(text) and digit(text[at]): at += 1
         else:
             while at < len(text) and text[at] not in ' \t\n\v\f\r[]': at += 1
-            if at - start > 60: raise No('a word of more than 60 letters: ' + text[start:at])
+            if at - start > 60: raise No('a word of more than 60 letters: ' + text[start:at][:200])
         stack[-1].append(text[start:at])
     if len(stack) > 1: raise No('[ without ]')
     return stack[0]
@@ -127,7 +128,7 @@ def masm_word(b, i):
                 if w == 'BRANCH': depth = None
             else:
                 scratch = kind(a) == 'word' and (a in SCRATCH or a[:3] == 'G1_')
-                if kind(a) != 'number' and not (w == 'LIT' and (scratch or kind(a) == 'word' and a[:2] == 'T_')): return 'uses ' + a
+                if kind(a) != 'number' and not (w == 'LIT' and (scratch or kind(a) == 'word' and a[:2] == 'T_')): return 'uses ' + a[:200]
                 depth += 1; now = 'results %d' % int(a) if w == 'ARITY' and kind(a) == 'number' else '' if scratch else 'number'
         elif w == 'NONE': depth += 1
         elif w == 'EXIT':
@@ -137,7 +138,7 @@ def masm_word(b, i):
             if back == 'number': return 'uses a cell by its number'
             depth -= 0 if w == '@' else 2
         elif w in PLAIN: depth += {'DUP': 1}.get(w, -1)
-        else: return 'uses ' + w
+        else: return 'uses ' + w[:200]
         back = now
     if depth is not None or results is None: return 'does not end with ARITY 0 or 1 and nothing else'
     if set(at) - here: return 'has a jump to no label'
@@ -326,11 +327,11 @@ class Fn:
         if t == 'block': raise No('a block as a value')
         if t == 'number':
             n = int(x)
-            if not -HIGH - 1 <= n <= HIGH: raise No('a number too large: ' + x)
+            if not -HIGH - 1 <= n <= HIGH: raise No('a number too large: ' + x[:200])
             self.say('INT %d' % n); self.push(); self.k = 0; return i
         if t == 'string': raise No('a string')
         if t == 'lit':
-            if len(x) < 2 or ':' in x or '/' in x: raise No('a word as a value: ' + x)
+            if len(x) < 2 or ':' in x or '/' in x: raise No('a word as a value: ' + x[:200])
             self.say('LIT {word:%s}' % x[1:]); self.push(); self.k = 1; return i
         if x == 'none': self.say('NONE'); self.push(); self.k = 1; return i
         if t == 'get':

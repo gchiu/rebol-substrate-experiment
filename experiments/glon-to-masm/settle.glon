@@ -130,6 +130,7 @@ y/pass: func [i e] [
     ]
 ]
 y/instead: func [type value] [
+    o/room 400                                                                             ;; for all that is kept in one call
     either = type 12 [ either s/raw-at k/late value [ none ] [ y/save s/raw-at k/wanted value ] ] [
     either = type 13 [ y/restore value s/raw-at k/wanted value ] [
     either = type 14 [ y/save s/raw-at k/wanted value  y/again value s/raw-at k/wanted value ] [

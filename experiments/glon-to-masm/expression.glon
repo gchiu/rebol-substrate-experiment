@@ -347,14 +347,14 @@ c/simple: func [i] [
     ;; a number, string, 'word, :word or block
     kind: s/raw-at f/kind i
     either = kind 0 [
-        either s/raw-at f/big i [ c/no "a number too large: " put/form i c/refuse ] [ none ]
+        either s/raw-at f/big i [ c/no "a number too large: " c/quote s/raw-at f/start i s/raw-at f/length i c/refuse ] [ none ]
         say [ INT ] num s/raw-at f/value i c/push
         c/k: 0
     ] [ either = kind 3 [
         either = 1 c/what s/raw-at f/value i [ c/load c/is ] [ c/no-name "takes the value of " s/raw-at f/value i " without using it" ]
     ] [ either = kind 1 [ c/never "a string" ] [ either = kind 6 [ c/never "a block as a value" ] [
         n: s/raw-at f/value i
-        either either = 0 n/length n [ 1 ] [ either n/slash? n [ 1 ] [ < b/find-in n 58 s/raw-at n/start + n 1 ] ] [ c/no "a word as a value: " put/form i c/refuse ] [ none ]
+        either either = 0 n/length n [ 1 ] [ either n/slash? n [ 1 ] [ < b/find-in n 58 s/raw-at n/start + n 1 ] ] [ c/no "a word as a value: " c/quote s/raw-at f/start i s/raw-at f/length i c/refuse ] [ none ]
         say [ LIT ] o/add 8 n c/push
         c/k: 1
     ] ] ] ]
@@ -483,6 +483,7 @@ c/enter: func [params] [
 u/refuse: func [f] [
     ;; c/why is why this function is not compiled
     b/set u/why f + 1 s/raw-length u/reasons
+    either > + s/raw-length u/reasons s/raw-length c/why 20000 [ b/length! c/why 0  raise create-sin 'compile 'too-many-reasons s/raw-at u/name f ] [ none ]
     to u/reasons put/some c/why 0 s/raw-length c/why to c/line
     b/set u/why-end f s/raw-length u/reasons
     u/refused: + u/refused 1
