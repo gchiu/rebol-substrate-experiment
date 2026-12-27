@@ -284,6 +284,7 @@ c/hold: func [i e] [ either > c/k 3 [ say [ JSR {hold} ]  place/add i e - c/d 1 
 ;; ---- before the code: which names are local ----
 c/set-name?: func [i] [ either = 4 s/raw-at f/kind i [ = 0 n/slash? s/raw-at f/value i ] [ 0 ] ]
 c/find-locals: func [i e] [
+    c/deep 450
     loop/while [ < i e ] [
         either = 6 s/raw-at f/kind i [ c/find-locals + i 1 s/raw-at f/next i ] [
             either c/set-name? i [ c/find-local s/raw-at f/value i ] [

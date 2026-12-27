@@ -114,6 +114,7 @@ c/either: func [name i e] [
 ]
 ;; does something for each name that a block may give a value
 c/each-assigned: func [i e do-it] [
+    c/deep 450
     loop/while [ < i e ] [
         kind: s/raw-at f/kind i
         either = kind 6 [ c/each-assigned + i 1 s/raw-at f/next i :do-it ] [
@@ -136,6 +137,7 @@ c/look: func [name] [ either = name c/looked [ c/found: 1 ] [ none ] ]
 c/in-block: func [b do-it] [ c/each-assigned + b 1 s/raw-at f/next b :do-it ]
 c/may: func [b] [ c/in-block b :c/may-one ]
 c/while: func [name i e] [
+    c/deep 700
     op: c/before
     cond: c/literal i e name
     body: c/literal + 0 s/raw-at f/next i e name
@@ -170,6 +172,7 @@ c/while: func [name i e] [
 ]
 ;; where the expression at i ends
 c/skip: func [i e] [
+    c/deep 450
     either < i e [ none ] [ c/never c/missing ]
     kind: s/raw-at f/kind i
     n: s/raw-at f/value i
@@ -196,6 +199,7 @@ c/hide: func [] [
     either < n c/back [ n ] [ c/never "too many loops in loops" ]
 ]
 c/repeat: func [name i e] [
+    c/deep 700
     op: c/before
     i: c/value i e
     body: c/literal i e name
@@ -254,6 +258,7 @@ c/range-give: func [w global] [
     ]
 ]
 c/range: func [name i e] [
+    c/deep 700
     op: c/before
     word: i
     c/comes 7 i
@@ -333,7 +338,10 @@ c/settable: func [name] [
     either = c/serial s/raw-at v/param name [ c/no-name "sets " name ", a parameter" ] [ none ]
 ]
 c/control: func [w name i e] [
-    either = w 11 [ c/either name i e ] [ either = w 13 [ c/while name i e ] [ either = w 14 [ c/repeat name i e ] [ c/range name i e ] ] ]
+    either = w 11 [ return c/either name i e ] [ none ]
+    either = w 13 [ return c/while name i e ] [ none ]
+    either = w 14 [ return c/repeat name i e ] [ none ]
+    c/range name i e
 ]
 c/unknown: func [name] [
     slash: b/find-in name 47
@@ -401,6 +409,7 @@ c/argument: func [g j i e] [
     c/raise-to v/kind j c/k
 ]
 c/expression: func [i e] [
+    c/deep 450
     either < i e [ none ] [ c/never c/missing ]
     truth: c/truth?
     before: c/before
@@ -423,7 +432,9 @@ c/expression: func [i e] [
         either number [ i: + i 1 ] [ i: c/expression i e  c/plainly ]
         c/number?: number
         c/finish-two s/raw-at n/word name k known binds s/raw-at f/value j - 1 truth
-    ] [ either = how 7 [ c/comes 2 name  i: c/control s/raw-at n/word name name i e ] [ either = how 4 [
+    ] [ none ]
+    either = how 7 [ c/comes 2 name  i: c/control s/raw-at n/word name name i e ] [ none ]
+    either = how 4 [
         k: c/call-begins name
         number: c/under
         binds: c/binds
@@ -435,7 +446,8 @@ c/expression: func [i e] [
             j: + j 1
         ]
         c/call k number binds i e before
-    ] [ either = how 8 [
+    ] [ none ]
+    either = how 8 [
         k: c/block-args name
         c/comes either c/masm? name [ 4 ] [ 2 ] name
         j: 0
@@ -447,12 +459,13 @@ c/expression: func [i e] [
             j: + j 1
         ]
         c/block-op name k
-    ] [ either how [
+    ] [ none ]
+    either either = how 6 [ 1 ] [ either how [ < how 4 ] [ 0 ] ] [
         either = how 2 [ c/comes 8 i  name: s/raw-at f/value i  i: + i 1 ] [
             either = how 1 [ c/comes 1 - i 1 ] [ either = how 3 [ c/comes 6 c/skip i e ] [ c/comes 2 name ] ] ]
         i: c/expression i e
         either = how 3 [ c/return ] [ c/plainly  either = how 1 [ c/hold i e c/assign name ] [ either = how 2 [ c/hold i e c/slot-store name ] [ c/print ] ] ]
-    ] [ none ] ] ] ] ]
+    ] [ none ]
     either truth [
         c/plainly
         either c/k [ say [ LIT 2 DIV ] ] [ none ]
@@ -550,7 +563,7 @@ u/over: func [] [
         either s/raw-at u/why f [ none ] [
             from: o/n
             either sin? judge [ c/function f none ] [
-                either s/raw-length c/why [ none ] [ raise create-sin 'compiler 'failed s/raw-at u/name f ]
+                either s/raw-length c/why [ none ] [ either c/too-deep [ raise create-sin 'compile 'source-too-deep s/raw-at u/name f ] [ raise create-sin 'compiler 'failed s/raw-at u/name f ] ]
                 u/refuse f
                 o/n! from
             ] [

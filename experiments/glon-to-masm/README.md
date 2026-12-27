@@ -113,6 +113,9 @@ and that case was wrong. With the programs made for it, 16 of 60 differed; now n
 The Glon compiler has less room than Python: with 8 sources of more than 40,000 characters and one nested too deeply (`integrity/stack-ok.glon`) it
 stops with an error and writes nothing. Nothing is compared then, so `compare.py` fails, unless told how many such sources there are (`--stops 9`).
 
+A source nested too deeply for it now ends with the error `source-too-deep`. Before, the seventh `either` inside another stopped the machine. `deep.py` nests
+every construct in every other: of 2,100 random sources none stops the machine, and those compiled are the same as Python's. Without the look at the room left, 42 of 100 stop it.
+
 Until December 2026 `compare.py` could end well when nothing had been compared: it counted a compiler that stopped on every source as "too deep", and two empty
 files as the same. Now each result must be right by itself, and all sources must have been compared. `check-compare.py` plants 22 such faults, in one compiler and
 in both.

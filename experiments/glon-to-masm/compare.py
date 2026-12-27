@@ -53,7 +53,7 @@ def one(a):
             p.stdout = p.stdout.replace(s + ': ', ''); p.stderr = p.stderr.replace(s + ': ', ''); out.append(result(p, o))
     files = [sum(x[2] is not None for x in out[i::2]) for i in (0, 1)]
     # the compiler in Glon has less room than Python: it then stops with an error, and must write nothing.  That is no comparison: see STOPS
-    for why, sign in ('too large for Glon', 'source-too-large'), ('too deep for Glon', 'halted'):
+    for why, sign in ('too large for Glon', 'source-too-large'), ('too deep for Glon', 'source-too-deep'):
         if all(x[0] == 3 and sign in x[1] and x[2] is None for x in out[::2]) and not any(x[3] for x in out[1::2]): return name, why, 'nothing was compared', files
     for k, x in enumerate(out):
         if x[3]: return name, 'BROKEN', '%s\n  %s%s: %s; %.300s' % (d, 'Python' if k % 2 else 'Glon', ' --partial' * (k > 1), x[3], x[1]), files
