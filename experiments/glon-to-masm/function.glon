@@ -177,7 +177,7 @@ m/looked: func [name n] [
 ]
 
 ;; ---- functions of the source, from 0 ----
-u/most: 250
+u/most: 320
 u/count: 0
 u/name: b/make u/most
 u/params: b/make u/most           ;; the form that is its parameter block
@@ -206,12 +206,12 @@ u/pass: 0
 u/changed: 0
 u/labels: 0
 ;; variables: 20 for each function
-v/name: b/make 5000
-v/kind: b/make 5000               ;; 0 an integer  1 a value that a variable can hold  + 2 or no result  + 4 or anything a block can hold
-v/block: b/make 5000              ;; 1: used as a block or a word
-v/unset: b/make 5000              ;; 1: may be used before it has a value
+v/name: b/make 6400
+v/kind: b/make 6400               ;; 0 an integer  1 a value that a variable can hold  + 2 or no result  + 4 or anything a block can hold
+v/block: b/make 6400              ;; 1: used as a block or a word
+v/unset: b/make 6400              ;; 1: may be used before it has a value
 ;; calls, once each time one is said
-k/most: 10000
+k/most: 5000
 k/count: 0
 k/from: b/make k/most
 k/to: b/make k/most

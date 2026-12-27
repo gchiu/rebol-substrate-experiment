@@ -3,7 +3,7 @@
 ;; Compiled code may be left, for good, at a value from a block that is a function, or while a call waits for its result.  What is left of
 ;; the function's work is then done by the evaluator, from a text made for this place: see w/rest in write.glon.
 ;; What of an expression comes before a value is a chain, the last first:
-z/most: 40000
+z/most: 20000
 z/count: 0
 z/up: b/make z/most               ;; the one before it, or -1
 z/kind: b/make z/most             ;; 1 a form, x:   2 a native or loop   3 a function   4 a masm word   5 a value on the stack
@@ -19,7 +19,7 @@ c/comes: func [kind value] [
 ]
 c/old: func [] [ c/comes 5 - c/d 1 ]
 ;; and the blocks around it:
-g/most: 6000
+g/most: 4000
 g/count: 0
 g/up: b/make g/most               ;; the block around this one, or -1
 g/kind: b/make g/most             ;; 1 either's   2 the body of loop/while   3 its condition   4 the body of loop/repeat   5 of loop/range
@@ -48,7 +48,7 @@ c/within: func [kind i e first body n m] [
     g/count: + g/count 1
 ]
 c/without: func [before] [ c/level: s/raw-at g/up c/level  c/before: before ]
-place/most: 4000
+place/most: 3000
 place/count: 0
 place/f: b/make place/most                ;; its function
 place/level: b/make place/most

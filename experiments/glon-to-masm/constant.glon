@@ -7,7 +7,7 @@
 f/fixed: b/make f/most            ;; the pass in which this block was a value
 ;; c/to: what the next expression is for: 0 anything   1 + 20 * function + its parameter   -1 - 16 * masm word - the number of its argument
 c/to: 0
-v/keeps: b/make 5000              ;; 1: this parameter may be kept, changed or answered
+v/keeps: b/make 6400              ;; 1: this parameter may be kept, changed or answered
 
 ;; ---- does a masm word only read what its argument j points to? ----
 ;; It may work out addresses from it and read there, but not write there, keep it in a cell that lasts, or answer with it.

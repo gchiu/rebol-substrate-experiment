@@ -144,7 +144,8 @@ l/known: func [] [
 
 ;; ---- the whole of it ----
 c/head: " made by glon-to-masm; do not edit.  Load it after its source."
-c/make: func [] [
+;; the four steps from what was said to the text: driver.glon has their order
+c/settle-all: func [] [
     f: 0
     loop/while [ < f u/count ] [
         either s/raw-at u/why f [ none ] [ b/set w/names w/count f  b/set w/number f w/count  w/count: + w/count 1 ]
@@ -152,36 +153,44 @@ c/make: func [] [
     ]
     f: 0
     loop/while [ < f w/count ] [ y/function s/raw-at w/names f  f: + f 1 ]
+]
+c/pass-all: func [] [
     f: o/n
     c/stubs
     y/pass f o/n
-    q/make
-    q/place
+]
+c/place-all: func [] [ q/make q/place ]
+c/write: func [] [
     c/comment line c/head
     put/some c/hash 0 s/raw-length c/hash
     c/head-end: s/raw-length c/line
     put/some c/hashes 0 s/raw-length c/hashes
     f: 0
-    loop/while [ < f q/count ] [ w/piece f  f: + f 1 ]
+    loop/while [ < f q/count ] [ w/piece f  c/flush 2000  f: + f 1 ]
     f: 0
-    loop/while [ < f w/count ] [ w/function s/raw-at w/names f  f: + f 1 ]
+    loop/while [ < f w/count ] [ w/function s/raw-at w/names f  c/flush 2000  f: + f 1 ]
     w/link
-    ;; the hash of all this goes between the head and the rest: driver.glon adds it, then c/place-hash
-    n: s/raw-length c/line
-    c/comment put/text " content "
-    size: s/raw-length c/line
-    b/length! c/line n
-    size
+    c/flush 1
 ]
-c/place-hash: func [n] [
-    nl
-    size: - s/raw-length c/line n
-    b/copy h/tail 0 c/line n size
-    b/copy c/line + c/head-end size c/line c/head-end - n c/head-end
-    b/copy c/line c/head-end h/tail 0 size
-]
-h/tail: b/make 200
 c/head-end: 0
+;; c/text gets the text from cell i of c/done on, as much as there is room for; answers how many cells that was, or 0: that was all.  In the first part the
+;; line with the hash of all the rest, which is in c/why, goes in after the head
+c/part: func [i] [
+    n: - c/done-at i
+    either > n 15000 [ n: 15000 ] [ none ]
+    c/unpack c/text c/done i n
+    to c/text
+    either = c/done-at + i n [ put/some c/line 0 s/raw-length c/line  b/length! c/line 0 ] [ none ]
+    either i [ none ] [
+        size: s/raw-length c/why
+        rest: - s/raw-length c/text c/head-end
+        b/copy c/text + c/head-end size c/text c/head-end rest
+        b/copy c/text c/head-end c/why 0 size
+        b/length! c/text + + c/head-end size rest
+    ]
+    to c/line
+    n
+]
 c/comment: func [] [ put/byte 59 put/byte 59 ]                  ;; two semicolons in a string would begin a comment
 c/stubs: func [] [
     i: 0

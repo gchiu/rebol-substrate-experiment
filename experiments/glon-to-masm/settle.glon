@@ -4,12 +4,12 @@
 ;; still wanted after it.  Which ones can be said only when the whole function has been.  Then its code goes from o/type and o/value to
 ;; t/op, t/type and t/value: one item for each operation, with its operand.
 [
-t/most: 24000
+t/most: 30000
 t/count: 8                        ;; the first 8 are no operation, so that one can always look back
-t/op: b/make t/most               ;; a word of op/names, or -1: a label
-t/type: b/make t/most             ;; of its operand, as o/type; 0 none
-t/value: b/make t/most
-t/site: b/make t/most             ;; 1 + a number for place/f and the others: compiled code may be left at this JSR
+t/op: none               ;; a word of op/names, or -1: a label
+t/type: none             ;; of its operand, as o/type; 0 none
+t/value: none
+t/site: none             ;; 1 + a number for place/f and the others: compiled code may be left at this JSR
 b/set t/op 0 99  b/set t/op 1 99  b/set t/op 2 99  b/set t/op 3 99  b/set t/op 4 99  b/set t/op 5 99  b/set t/op 6 99  b/set t/op 7 99
 
 ;; ---- what does nothing is left out ----

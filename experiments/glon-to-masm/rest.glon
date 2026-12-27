@@ -173,6 +173,7 @@ w/site: func [site number base] [
     size: s/raw-at u/size c/f
     w/find-levels site
     done: w/done? site
+    c/flush 2000
     line "do ["
     either done [ none ] [ w/rest site number ]
     put/text "g2m/sites: reduce [ g2m/sites + g2m/code :" put/piece s/raw-at place/piece site put/byte 32 put/int s/raw-at place/at site

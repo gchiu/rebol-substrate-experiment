@@ -1,7 +1,7 @@
 ;; read.glon -- the Glon-to-masm compiler, part 1 of 10: words over arrays, and the source as a list of forms.
 ;;
 ;; The compiler is reference.py again, in Glon: read, function, leave, expression, settle, write, rest and compile.glon, loaded in this order after
-;; ../s1-aot-glon/cells.glon (arrays, text, SHA-256).  Both write the same file.  What is compiled and why is said in README.md.
+;; base.glon (arrays, text, SHA-256).  Both write the same file.  What is compiled and why is said in README.md.
 ;;
 ;; A source becomes arrays indexed by form: its kind, its number or name, and where the next form of the same block is.  A name is
 ;; a number too, given when it is first seen; its text is in one array for all names.  A set of variables is an integer, a bit each.
@@ -147,7 +147,7 @@ bit/or: func [a b] [ either = a b [ a ] [ either a [ either b [ - + a b bit/and 
 bit/less: func [bits v] [ either bit/has bits v [ - bits s/raw-at bit/of v ] [ bits ] ]
 
 ;; ---- instructions as they are said: function.glon explains ----
-o/most: 24000
+o/most: 48000
 o/type: b/make o/most
 o/value: b/make o/most
 c/place: masm 2 [ LIT 16 DIV LIT 29603 ADD LIT SCRATCH_A ! LIT T_STRING SUB LIT 1 ADD LIT SCRATCH_A @ ! ARITY 0 EXIT ]
@@ -189,11 +189,10 @@ say: masm 1 [
 ]
 
 ;; ---- the text ----
-c/most: 40000
-c/text: b/make c/most             ;; the file as it is
+c/most: 135000
+c/text: none                      ;; there while files are read and written: driver.glon             ;; the file as it is
 c/src: b/make c/most              ;; the libraries and the file, without comments
-c/line: b/make 150000             ;; what is written
-b/length! c/text 0
+c/line: b/make 100000             ;; what is written, until it goes into c/done
 b/length! c/src 0
 b/length! c/line 0
 c/why: b/make 1000                ;; why something is refused
@@ -208,10 +207,11 @@ c/room: masm 0 [ LIT 2 @ LIT 24634 @ SUB LIT 16 MUL ARITY 1 EXIT ]
 ;; and of the data stack: cell 1, and cell 24630 where the code ends.  The evaluator needs little of it, but it is what compiled code needs
 c/data-room: masm 0 [ LIT 1 @ LIT 24630 @ SUB LIT 16 MUL ARITY 1 EXIT ]
 c/too-deep: 0
+c/data-least: 60                  ;; 200 if this is compiled: what one chain of calls needs, and 40
 c/sealed: 0                       ;; 1: what is made cannot go back to the evaluator, and the evaluator may call only the functions named in the files of c/for
 c/deep: func [cells] [
     ;; before going deeper: end the compiler with an error while there is room for one.  cells: what is used before the next such look
-    either either < c/room cells [ 1 ] [ < c/data-room 200 ] [ c/too-deep: 1  b/length! c/why 0  raise create-sin 'compile 'source-too-deep none ] [ none ]
+    either either < c/room cells [ 1 ] [ < c/data-room c/data-least ] [ c/too-deep: 1  b/length! c/why 0  raise create-sin 'compile 'source-too-deep none ] [ none ]
 ]
 
 ;; ---- names ----
@@ -301,7 +301,7 @@ n/range: n/of "loop/range"
 n/colon: n/of ":"
 
 ;; ---- forms ----
-f/most: 9000
+f/most: 24000
 f/kind: b/make f/most             ;; 0 number 1 string 2 'word 3 :word 4 word: 5 word 6 block
 f/value: b/make f/most            ;; the number, or the name without its mark
 f/next: b/make f/most             ;; the form after it in its block; what is in a block begins after it

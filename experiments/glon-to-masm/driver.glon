@@ -7,10 +7,10 @@
 ;; a body for it, and where compiled code would have to be left an error is raised.
 ;; OUT is made only if something is compiled.  REPORT says what was, and why the rest was not.
 ;; glon-to-masm is its command line.  Needs the file and loop modules, a profile with a large managed heap (compiler.profile), and
-;; ../s1-aot-glon/cells.glon and the nine other parts before it.
+;; base.glon and the nine other parts before it.
 ;;
 ;; Every function that is not compiled is in this file, and nothing in the nine other parts calls one of them.  They are here because they
-;; catch errors (judge), read and write files, which gives functions to functions, or use a part of SHA-256 that is entered from S1 code.
+;; catch errors (judge), read and write files, which gives functions to functions, get memory, or use a part of SHA-256 that is entered from S1 code.
 [
 ;; ---- errors are caught ----
 m/settle: func [] [
@@ -46,27 +46,30 @@ u/over-again: func [] [
         more: - u/refused before
     ]
 ]
+c/made: 0
 c/work: func [] [
     c/hashed " source "
-    u/know u/forms c/hash
+    i: u/forms c/hash
+    c/no-text
+    u/know i
     m/settle
     either u/count [ u/over-again ] [ none ]
     u/open
     n: c/report
     either c/some? n [
-        size: c/make
-        end: s/raw-length c/line
-        h/of c/line size
-        c/place-hash end
+        c/make
         c/say-count n
+        c/made: 1
     ] [ c/say-none ]
 ]
 
 ;; ---- SHA-256 of an array, written in the line ----
 h/k: b/make 64
 h/h: b/make 8
-h/s: b/make 65536
-h/u: b/make 65536
+h/s: none                         ;; two tables, there while something is hashed: h/tables
+h/u: none
+h/part: b/make 4100
+h/tail: b/make 200
 h/numbers: func [array numbers] [ i: 0 loop/while [ < i block-len numbers ] [ b/set array i block-at numbers i  i: + i 1 ] ]
 h/numbers h/k [
     1116352408 1899447441 3049323471 3921009573 961987163 1508970993 2453635748 2870763221
@@ -78,7 +81,10 @@ h/numbers h/k [
     430227734 506948616 659060556 883997877 958139571 1322822218 1537002063 1747873779
     1955562222 2024104815 2227730452 2361852424 2428436474 2756734187 3204031479 3329325298 ]
 h/numbers h/h [ 1779033703 3144134277 1013904242 2773480762 1359893119 2600822924 528734635 1541459225 ]
-sha/tables h/s h/u
+h/tables: func [] [
+    set 'h/s b/make 65536  set 'h/u b/make 65536
+    sha/tables h/s h/u
+]
 h/hex: func [n] [
     d: 268435456
     loop/while [ d ] [
@@ -87,11 +93,9 @@ h/hex: func [n] [
         d: / d 16
     ]
 ]
-h/of: func [array end] [
-    ;; `end` is where the line ends: the array may be the line itself, cut shorter
-    n: s/raw-length array
-    sha/begin h/k h/h
-    sha/add array
+h/end: func [] [
+    ;; to what was given to sha/add since sha/begin
+    n: sha/count
     b/length! h/tail 0
     to h/tail
     put/byte 128
@@ -99,13 +103,27 @@ h/of: func [array end] [
     put/text io/u32 / * n 8 4294967296
     put/text io/u32 - * n 8 * 4294967296 / * n 8 4294967296
     sha/add h/tail
-    b/length! c/line end
-    to c/line
-    n: 0
-    loop/while [ < n 8 ] [ h/hex sha/state n  n: + n 1 ]
 ]
+h/say: func [] [ n: 0  loop/while [ < n 8 ] [ h/hex sha/state n  n: + n 1 ] ]
 ;; begins a line of the head: the hash of c/text
-c/hashed: func [what] [ c/comment put/text what h/of c/text s/raw-length c/line ]
+c/hashed: func [what] [ sha/begin h/k h/h  sha/add c/text  h/end  to c/line  c/comment put/text what h/say ]
+;; the same line about all that has been made, in c/why
+c/hash-all: func [] [
+    sha/begin h/k h/h
+    i: 0
+    n: 0
+    loop/while [ < i c/done-at ] [
+        n: either > - c/done-at i 576 [ 576 ] [ - c/done-at i ]
+        c/unpack h/part c/done i n
+        sha/add h/part
+        i: + i n
+    ]
+    sha/add c/line
+    h/end
+    b/length! c/why 0
+    to c/why c/comment put/text " content " h/say nl
+    to c/line
+]
 
 ;; ---- files ----
 c/fail: func [e] [ raise e ]
@@ -115,6 +133,16 @@ c/write-more: func [h array from then] [
     either n [
         io/write h s/slice array from either > n 4096 [ 4096 ] [ n ] func [n] [ c/write-more h array + from n :then ] :c/fail
     ] [ io/close h func [x] [ then ] :c/fail ]
+]
+c/write-part: func [h i then] [
+    either either i [ < i c/done-at ] [ 1 ] [
+        n: c/part i
+        c/write-some h 0 func [] [ either n [ c/write-part h + i n :then ] [ io/close h func [x] [ then ] :c/fail ] ]
+    ] [ io/close h func [x] [ then ] :c/fail ]
+]
+c/write-some: func [h from then] [
+    n: - s/raw-length c/text from
+    either n [ io/write h s/slice c/text from either > n 4096 [ 4096 ] [ n ] func [n] [ c/write-some h + from n :then ] :c/fail ] [ then ]
 ]
 c/read-more: func [h then] [
     io/read h 4096 func [piece] [
@@ -135,11 +163,35 @@ l/read: func [] [
     i: u/forms c/hashes
     l/top i f/count 0
 ]
+;; the memory for the texts of files, and the tables for their hashes
+c/for-text: func [] [ set 'c/text b/make c/most  b/length! c/text 0  h/tables ]
+c/no-text: func [] [ set 'c/text none  set 'h/s none  set 'h/u none  c/collect ]
+;; the largest tables are there only while they are needed, since not all of them have room at one time.  What the functions say (o/) becomes shorter (t/),
+;; is laid out in pieces (i/), and is written, with what goes into cells when it is loaded (x/)
+c/collect: masm 0 [ CALL collect ARITY 0 EXIT ]           ;; what has been given up is given to others at once: alone, the runtime may find too late that it is short
+c/make: func [] [
+    set 't/op b/make t/most  set 't/type b/make t/most  set 't/value b/make t/most  set 't/site b/make t/most
+    c/settle-all
+    c/pass-all
+    set 'y/live none  set 'o/type none  set 'o/value none
+    c/collect
+    set 'i/op b/make i/most  set 'i/type b/make i/most  set 'i/value b/make i/most  set 'i/site b/make i/most
+    c/place-all
+    set 't/op none  set 't/type none  set 't/value none  set 't/site none
+    c/collect
+    set 'x/code b/make x/most  set 'x/at b/make x/most  set 'x/type b/make x/most  set 'x/value b/make x/most  set 'x/said b/make x/most
+    set 'c/done b/make c/done-most
+    c/write
+    set 'i/op none  set 'i/type none  set 'i/value none  set 'i/site none
+    set 'x/code none  set 'x/at none  set 'x/type none  set 'x/value none  set 'x/said none
+    c/collect
+]
 ;; what came of it: a refusal goes into the report, any other error goes on
 c/judged: func [e] [
     either sin? e [
         either s/raw-length c/why [ none ] [ raise e ]
         b/length! c/line 0
+        c/made: 0
         to r/report put/some c/why 0 s/raw-length c/why line ""
         to c/line
     ] [ none ]
@@ -165,12 +217,16 @@ c/compile: func [source out report partial] [
     r/partial: partial
     c/said: report
     either block-len c/for [ c/sealed: 1 ] [ none ]
+    c/for-text
     c/others 0 func [] [ c/file source func [] [ c/then out report ] ]
 ]
 c/then: func [out report] [
     c/judged judge [ c/work none ]
-    either s/raw-length c/line [ c/write-all out c/line func [] [ c/write-all report r/report func [] [ none ] ] ] [
-        c/write-all report r/report func [] [ none ] ]
+    either c/made [
+        c/for-text
+        c/hash-all
+        io/open out 'write func [h] [ c/write-part h 0 func [] [ c/write-all report r/report func [] [ none ] ] ] :c/fail
+    ] [ c/write-all report r/report func [] [ none ] ]
 ]
 none
 ]

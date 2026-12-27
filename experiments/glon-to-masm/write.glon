@@ -1,12 +1,12 @@
 ;; write.glon -- the Glon-to-masm compiler, part 7 of 10: the file it makes.
 [
 ;; ---- pieces that masm takes ----
-i/most: 20000
+i/most: 30000
 i/count: 0
-i/op: b/make i/most               ;; a word of op/names, or -1: a label
-i/type: b/make i/most             ;; of its operand, as o/type; 0 none
-i/value: b/make i/most
-i/site: b/make i/most             ;; as t/site
+i/op: none               ;; a word of op/names, or -1: a label
+i/type: none             ;; of its operand, as o/type; 0 none
+i/value: none
+i/site: none             ;; as t/site
 q/most: 1500
 q/count: 0
 q/from: b/make q/most             ;; where a piece begins; q/count + 1 of them
@@ -14,13 +14,13 @@ l/piece: b/make 26100             ;; where a label is: 1 + its piece
 l/at: b/make 26100
 w/cells: 0
 ;; addresses to be filled in: the piece, the cell in it, the kind and value of what goes there
-x/most: 6000
+x/most: 15000
 x/count: 0
-x/code: b/make x/most
-x/at: b/make x/most
-x/type: b/make x/most
-x/value: b/make x/most
-x/said: b/make x/most             ;; 1: it is in the file
+x/code: none
+x/at: none
+x/type: none
+x/value: none
+x/said: none             ;; 1: it is in the file
 
 i/add: func [op type value] [
     either < i/count i/most [ none ] [ c/never "too much code" ]
@@ -70,6 +70,67 @@ q/place: func [] [
         w/cells: + w/cells cell
         p: + p 1
     ]
+]
+
+;; ---- memory ----
+;; what has been written goes from c/line into c/done, seven characters to a cell
+c/done-most: 100000
+c/done: none
+c/done-at: 0
+;; c/pack ( to i from n -> ): n cells of `to`, from i on, get the first 7 * n characters of `from`
+c/pack: masm 4 [
+    LIT 16 DIV LIT SCRATCH_F !
+    LIT T_STRING SUB LIT 1 ADD LIT SCRATCH_B !
+    LIT 16 DIV ADD LIT T_STRING SUB LIT 1 ADD LIT SCRATCH_A !
+  pk-cell:
+    LIT SCRATCH_F @ ZBRANCH pk-end
+    LIT 0 LIT SCRATCH_A @ !
+    LIT 7 LIT SCRATCH_C !
+  pk-byte:
+    LIT SCRATCH_A @ @ LIT 256 MUL LIT SCRATCH_B @ @ ADD LIT SCRATCH_A @ !
+    LIT SCRATCH_B @ LIT 1 ADD LIT SCRATCH_B !
+    LIT SCRATCH_C @ LIT 1 SUB DUP LIT SCRATCH_C !
+    LIT 0 EQ ZBRANCH pk-byte
+    LIT SCRATCH_A @ LIT 1 ADD LIT SCRATCH_A !
+    LIT SCRATCH_F @ LIT 1 SUB LIT SCRATCH_F !
+    BRANCH pk-cell
+  pk-end:
+    ARITY 0 EXIT
+]
+;; c/unpack ( to from i n -> ): `to` becomes the characters in n cells of `from`, from i on
+c/unpack: masm 4 [
+    LIT 16 DIV LIT SCRATCH_F !
+    LIT 16 DIV ADD LIT T_STRING SUB LIT 1 ADD LIT SCRATCH_A !
+    LIT T_STRING SUB LIT SCRATCH_B !
+    LIT SCRATCH_F @ LIT 7 MUL LIT SCRATCH_B @ !
+  uk-cell:
+    LIT SCRATCH_F @ ZBRANCH uk-end
+    LIT SCRATCH_A @ @ LIT SCRATCH_D !
+    LIT SCRATCH_B @ LIT 7 ADD LIT SCRATCH_B !
+    LIT 7 LIT SCRATCH_C !
+  uk-byte:
+    LIT SCRATCH_D @ LIT 256 MOD LIT SCRATCH_B @ LIT 7 SUB LIT SCRATCH_C @ ADD !
+    LIT SCRATCH_D @ LIT 256 DIV LIT SCRATCH_D !
+    LIT SCRATCH_C @ LIT 1 SUB DUP LIT SCRATCH_C !
+    LIT 0 EQ ZBRANCH uk-byte
+    LIT SCRATCH_A @ LIT 1 ADD LIT SCRATCH_A !
+    LIT SCRATCH_F @ LIT 1 SUB LIT SCRATCH_F !
+    BRANCH uk-cell
+  uk-end:
+    ARITY 0 EXIT
+]
+;; least: how many cells must be full
+c/flush: func [least] [
+    n: s/raw-length c/line
+    either > n 100000 [ raise create-sin 'compile 'line-too-long n ] [ none ]
+    n: / n 7
+    either < n least [ return none ] [ none ]
+    either > + c/done-at n c/done-most [ raise create-sin 'compile 'too-much-to-write c/done-at ] [ none ]
+    c/pack c/done c/done-at c/line n
+    c/done-at: + c/done-at n
+    rest: - s/raw-length c/line * 7 n
+    b/copy c/line 0 c/line * 7 n rest
+    b/length! c/line rest
 ]
 
 ;; ---- text ----
@@ -307,6 +368,7 @@ w/locals: func [j] [
 ]
 w/lines: 0
 w/begin: func [] [
+    c/flush 2000
     ;; a `do` has up to 60 lines: the reader takes at most 512 values in a block, and three lines of an entry have 22, or in a sealed unit one has 9
     most: either c/sealed [ 50 ] [ 60 ]
     either = w/lines * most / w/lines most [ either w/lines [ line "]" ] [ none ] line "do [" ] [ none ]
