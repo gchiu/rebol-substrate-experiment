@@ -28,6 +28,23 @@ trade!: masm 3 [
     LIT SCRATCH_F @ LIT SCRATCH_E @ ! ARITY 1 EXIT
   never: ARITY 1 EXIT ]
 first-of: masm 1 [ LIT 4 SUB @ ARITY 1 EXIT ]"""
+TEXTS = """text-len: masm 1 [ DUP LIT 16 MOD LIT T_STRING EQ ZBRANCH no LIT T_STRING SUB @ LIT 16 MUL ARITY 1 EXIT no: DROP INT -7 ARITY 1 EXIT ]
+text-at: masm 2 [
+    LIT 16 DIV LIT SCRATCH_B ! LIT SCRATCH_A ! LIT SCRATCH_A @ LIT 16 MOD LIT T_STRING EQ ZBRANCH no
+    LIT SCRATCH_B @ LIT 0 GE LIT SCRATCH_B @ LIT SCRATCH_A @ LIT T_STRING SUB @ LT MUL ZBRANCH no
+    LIT SCRATCH_A @ LIT T_STRING SUB LIT 1 ADD LIT SCRATCH_B @ ADD @ LIT 16 MUL ARITY 1 EXIT
+  no: INT -8 ARITY 1 EXIT ]
+text-is: masm 1 [ ARITY 1 EXIT ]
+text-put: masm 2 [
+    LIT SCRATCH_B ! LIT SCRATCH_A ! LIT SCRATCH_A @ LIT 16 MOD LIT T_STRING EQ ZBRANCH no LIT SCRATCH_A @ LIT T_STRING SUB @ ZBRANCH no
+    LIT SCRATCH_A @ LIT T_STRING SUB LIT 1 ADD DUP @ LIT 1 ADD LIT SCRATCH_C ! LIT SCRATCH_C @ LIT SCRATCH_A ! LIT SCRATCH_D ! LIT SCRATCH_A @ LIT SCRATCH_D @ ! LIT SCRATCH_A @ LIT 16 MUL ARITY 1 EXIT
+  no: INT -9 ARITY 1 EXIT ]
+text-sum: func [ s ] [ n: 0 loop/range 'i 0 text-len s [ n: + n text-at s i ] n ]
+text-twice: func [ k s ] [ + k + text-sum s text-sum s ]
+text-kept: func [ s ] [ last: s = last s ]
+text-back: func [ s ] [ s ]
+part: func [ b i ] [ either < i block-len b [ block-at b i ] [ -6 ] ]"""
+WRITTEN = ['[ 3 1 4 ]', '[ 1 none "t" red ]', "[ [ 1 2 ] 'green ]", '[ ]', '[ :+ 5 ]', '[ zork: "a b" ]', '[ a 1 ]', '[ [ x ] 2 ]', '[ return 1 ]']
 
 
 class Gen:
@@ -45,6 +62,7 @@ class Gen:
             if y < .71: return 'none'
             return self.num()
         if self.blocks and r.random() < .3: return self.on_blocks(d)
+        if self.texts and r.random() < .15: return self.written(d)
         if x < .33 and self.vars:                               # two values that are often no integers, or a large number written out
             v = r.choice(self.vars); w = r.choice(self.vars + ['mark', 'mark', '536870912', '1152921504606847', '576460752303423487', '-576460752303423488'])
             return '%s %s %s' % (r.choice('+ * < = = /'.split()), v, w)
@@ -73,6 +91,18 @@ class Gen:
         b, n = r.choice([('cells', 5), ('cells', 5), ('odds', 7), ('block-at nest 0', 2), ('block-at nest 1', 3), ('grid', 3), ('made', 2)])
         v = r.choice(['cells', 'odds', 'made', '9']) if b == 'grid' else r.choice([self.num(), "'blue", 'none', '+ 1 ' + self.expr(d - 1), '* 1 ' + self.expr(d - 1)])
         return '%s %s %d %s' % (r.choice(['put!', 'put!', 'trade!']), b, r.randrange(n), v)
+
+    def written(self, d):
+        """Strings and blocks that are written out in the function: the first are new each time, the others always the same, also if they are changed"""
+        r = self.r; x = r.random(); t = r.choice(['"text"', '"a  b"', '""', '"x"']); b = r.choice(WRITTEN[:6] if r.random() < .93 else WRITTEN)
+        if x < .35: return r.choice(['text-len %s', 'text-at %s 1', 'text-sum %s', 'text-twice 3 %s', 'text-twice %s %%s' % self.expr(0)]) % t
+        if x < .38: return r.choice(['text-kept %s', 'text-back %s', 'text-is %s', 'text-put %s', '%s', 'x: %s', '= 1 %s', 'print %s']) % t
+        if x < .5: return 'block-at %s %s' % (b, self.expr(0))
+        if x < .6: return 'part %s %s' % (b, self.expr(d - 1))
+        if x < .7: return '%s: %s' % (r.choice(self.locals), b)
+        if x < .8: return 'put! [ 1 2 3 ] %d %s' % (r.randrange(3), r.choice(['7', 'none', '+ 1 ' + self.expr(d - 1)]))
+        if x < .9: return 'either = 1 %s [ %s ] [ %s ]' % (self.expr(0), b, r.choice(WRITTEN[:6]))
+        return b
 
     def call(self, d):
         r = self.r; own = self.calls < 2 and self.fuel and not self.loops
@@ -118,9 +148,9 @@ class Gen:
         self.fns.append((self.name, len(self.params), self.fuel)); return '%s: func [ %s ] [ %s %s ]' % (self.name, ' '.join(self.params), start, b)
 
     def program(self):
-        self.blocks = self.r.random() < .75; self.heads = [(self.r.random() < .5, self.r.randrange(4)) for _ in range(3)]
+        self.blocks = self.r.random() < .75; self.texts = self.r.random() < .4; self.heads = [(self.r.random() < .5, self.r.randrange(4)) for _ in range(3)]
         self.doers = self.blocks and self.r.random() < .5
-        src = '[\n%s\n%s\n%s%s\n]\n' % (BLOCKS, '\n'.join('%s: %s' % (g, "'green" if g == 'mark' else i) for i, g in enumerate(GLOBALS)), '\n'.join(self.function(i) for i in range(3)), self.for_blocks() if self.doers else '')
+        src = '[\n%s\n%s\n%s%s\n]\n' % (BLOCKS + '\n' + TEXTS + '\nlast: 0' if self.texts else BLOCKS, '\n'.join('%s: %s' % (g, "'green" if g == 'mark' else i) for i, g in enumerate(GLOBALS)), '\n'.join(self.function(i) for i in range(3)), self.for_blocks() if self.doers else '')
         calls = []; r = self.r
         for k in range(30):
             if self.doers and r.random() < .3: calls.append('[ put! %s %s :%s none ]' % (r.choice(['cells', 'cells', 'odds', 'block-at nest 0', 'made']), r.randrange(4), r.choice(DOERS + ['f0', 'f1', 'f2', '+', '=', 'put!', 'first-of'])))

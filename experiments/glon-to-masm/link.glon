@@ -19,6 +19,15 @@ g2m/address: func [code base cells] [
     loop/while [ < g2m-i block-len cells ] [ g2m/put-number + g2m-a block-at cells g2m-i + base block-at cells + g2m-i 1  g2m-i: + g2m-i 2 ]
 ]
 g2m/put-block: func [code offset block] [ g2m/put-value + g2m/code :code offset :block ]
+;; what is written out in a function: a string of its own, which the unit keeps, and the block that the evaluator uses
+g2m/text: func [code offset text] [
+    g2m/set-item g2m/units 2 reduce [ g2m/w.block-at g2m/units 2 text none ]
+    g2m/put-value + g2m/code :code offset text
+]
+g2m/fixed-in: func [code offset block] [
+    either = block none [ g2m/fail 'not-the-block-compiled offset ] [ none ]
+    g2m/put-value + g2m/code :code offset block
+]
 g2m/put-word: func [code offset word] [ g2m/put-value + g2m/code :code offset word ]
 
 ;; ---- support.glon's own addresses ----
@@ -215,7 +224,7 @@ g2m/native-of: func [word] [
     ]
     g2m-n
 ]
-g2m/loops: [ loop/while 2 loop/repeat 2 loop/range 4 ]
+g2m/loops: [ loop/while 2 loop/repeat 2 loop/range 4 mk-string 1 ]
 ;; the word must mean what the compiler took it to mean
 g2m/check-guard: func [word slot] [
     g2m-n: g2m/native-of word

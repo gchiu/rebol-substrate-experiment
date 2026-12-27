@@ -1,0 +1,71 @@
+;; strings and blocks that are written out in a function.  A string is new each time, a block is always the same one
+[
+last: 0
+
+count: 0
+text-len: masm 1 [ DUP LIT 16 MOD LIT T_STRING EQ ZBRANCH no LIT T_STRING SUB @ LIT 16 MUL ARITY 1 EXIT no: DROP INT -7 ARITY 1 EXIT ]
+text-at: masm 2 [
+    LIT 16 DIV LIT SCRATCH_B ! LIT SCRATCH_A ! LIT SCRATCH_A @ LIT 16 MOD LIT T_STRING EQ ZBRANCH no
+    LIT SCRATCH_B @ LIT 0 GE LIT SCRATCH_B @ LIT SCRATCH_A @ LIT T_STRING SUB @ LT MUL ZBRANCH no
+    LIT SCRATCH_A @ LIT T_STRING SUB LIT 1 ADD LIT SCRATCH_B @ ADD @ LIT 16 MUL ARITY 1 EXIT
+  no: INT -8 ARITY 1 EXIT ]
+text-is: masm 1 [ ARITY 1 EXIT ]
+text-put: masm 2 [
+    LIT SCRATCH_B ! LIT SCRATCH_A ! LIT SCRATCH_A @ LIT 16 MOD LIT T_STRING EQ ZBRANCH no LIT SCRATCH_A @ LIT T_STRING SUB @ ZBRANCH no
+    LIT SCRATCH_A @ LIT T_STRING SUB LIT 1 ADD DUP @ LIT 1 ADD LIT SCRATCH_C ! LIT SCRATCH_C @ LIT SCRATCH_A ! LIT SCRATCH_D ! LIT SCRATCH_A @ LIT SCRATCH_D @ ! LIT SCRATCH_A @ LIT 16 MUL ARITY 1 EXIT
+  no: INT -9 ARITY 1 EXIT ]
+text-sum: func [ s ] [ n: 0 loop/range 'i 0 text-len s [ n: + n text-at s i ] n ]
+text-twice: func [ k s ] [ + k + text-sum s text-sum s ]
+text-kept: func [ s ] [ last: s = last s ]
+text-back: func [ s ] [ s ]
+part: func [ b i ] [ either < i block-len b [ block-at b i ] [ -6 ] ]
+text-other: masm 1 [ LIT SCRATCH_A ! LIT SCRATCH_A @ LIT SCRATCH_E ! LIT SCRATCH_E @ ARITY 1 EXIT ]
+text-up: masm 1 [ DUP LIT T_STRING SUB LIT 1 ADD @ LIT 1 ADD LIT SCRATCH_B ! LIT T_STRING SUB LIT 1 ADD LIT SCRATCH_C ! LIT SCRATCH_B @ LIT SCRATCH_C @ ! LIT SCRATCH_B @ LIT 16 MUL ARITY 1 EXIT ]
+text-far: masm 1 [ LIT 2 ADD LIT 2 SUB ARITY 1 EXIT ]
+text-tag: masm 1 [ LIT 16 MOD LIT 16 MUL ARITY 1 EXIT ]
+text-round: masm 1 [ LIT SCRATCH_B ! LIT 0 LIT SCRATCH_A ! LIT 2 LIT SCRATCH_C ! again: LIT SCRATCH_C @ ZBRANCH done LIT SCRATCH_A @ LIT SCRATCH_D ! LIT SCRATCH_B @ LIT SCRATCH_A ! LIT SCRATCH_C @ LIT 1 SUB LIT SCRATCH_C ! BRANCH again
+  done: LIT SCRATCH_D @ ARITY 1 EXIT ]
+block-put: masm 2 [ LIT 16 DIV LIT 16 MUL LIT SCRATCH_B ! LIT 6 SUB LIT 2 ADD LIT SCRATCH_A ! LIT SCRATCH_A @ @ LIT 16 ADD LIT SCRATCH_A @ ! LIT SCRATCH_A @ @ ARITY 1 EXIT ]
+reads: func [ s ] [ + text-len s text-sum s ]
+reads-other: func [ s ] [ + reads s text-tag s ]
+keeps: func [ s ] [ set 'last s 1 ]
+keeps-far: func [ s ] [ keeps s ]
+keeps-local: func [ s ] [ x: s set 'last x 1 ]
+keeps-get: func [ s ] [ set 'last :s 1 ]
+answers: func [ s ] [ either 1 [ s ] [ 0 ] ]
+first-of-two: func [ s u ] [ + text-len s keeps u ]
+use: func [ ] [ reads "abc" ]
+use-other: func [ ] [ reads-other "abc" ]
+same-kept: func [ ] [ keeps "abc" old: last keeps "abc" = old last ]
+kept: func [ ] [ keeps "abc" last ]
+kept-far: func [ ] [ keeps-far "abc" last ]
+kept-local: func [ ] [ keeps-local "abc" last ]
+kept-get: func [ ] [ keeps-get "abc" last ]
+kept-two: func [ ] [ first-of-two "abc" "def" last ]
+answered: func [ ] [ answers "abc" ]
+answered-twice: func [ ] [ x: 0 loop/repeat 2 [ y: x x: answers "abc" ] = x y ]
+masm-answers: func [ ] [ text-is "abc" ]
+masm-other: func [ ] [ text-other "abc" ]
+masm-far: func [ ] [ text-far "abc" ]
+masm-round: func [ ] [ text-round "abc" ]
+masm-writes: func [ ] [ text-put "abc" 1 ]
+masm-up: func [ ] [ text-up "abc" ]
+masm-reads: func [ i ] [ text-at "abc" i ]
+local: func [ ] [ x: "abc" text-put x 1 ]
+in-arm: func [ i ] [ either i [ "abc" ] [ 0 ] ]
+always: func [ ] [ [ 1 2 3 ] ]
+counts: func [ ] [ block-put [ 1 2 3 ] 0 ]
+inner: func [ i ] [ either i [ block-put [ 5 [ "a" ] ] 0 ] [ block-put [ 7 "b" "c" ] 0 ] ]
+after-text: func [ ] [ reads "one" set 'count + count 1 block-put [ 9 ] 0 ]
+words: func [ ] [ block-at [ red 'green :pink none "t" ] 1 ]
+one: func [ ] [ 5 ]
+fs: reduce [ 3 :one ]
+take: func [ i ] [ block-at fs i ]
+rest: func [ i ] [ x: take i block-put [ 40 ] 0 ]
+rest-within: func [ i ] [ n: 0 loop/repeat 2 [ x: take i n: + n block-put [ 60 ] 0 ] n ]
+rest-text: func [ i ] [ x: take i reads "abcd" ]
+type-error: func [ ] [ + 1 [ 1 2 ] ]
+belongs: func [ i ] [ block-len [ i 2 ] ]
+belongs-local: func [ ] [ x: 1 block-len [ [ x ] 2 ] ]
+belongs-return: func [ ] [ block-len [ return 2 ] ]
+]

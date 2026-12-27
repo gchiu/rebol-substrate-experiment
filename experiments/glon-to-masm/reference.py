@@ -75,7 +75,7 @@ class Source:
     def __init__(self, text):
         b = read(text)
         if len(b) != 1 or not isinstance(b[0], Block): raise No('a source must be one block: [ ... ]')   # outside one, the reader binds no parameters
-        b = b[0]; self.functions, self.data, self.odd, self.masm = {}, [], [], {}; self.top(b)
+        b = b[0]; self.functions, self.data, self.odd, self.masm, self.code = {}, [], [], {}, {}; self.top(b)
 
     def top(self, b):
         i = 0
@@ -91,7 +91,7 @@ class Source:
                 self.data.append(n)
                 if b[i + 1:i + 2] == ['func']: self.odd.append(n)        # code: g2m/enter would send every call back
                 if b[i + 1:i + 2] in (['masm'], ['raw']):                # one word, new and old
-                    self.masm[n] = masm_word(b, i + 2)
+                    self.masm[n] = masm_word(b, i + 2); self.code[n] = next((x for x in b[i + 2:i + 4] if isinstance(x, Block)), None)
             i += 1
 
 
@@ -143,6 +143,41 @@ def masm_word(b, i):
     return n, results
 
 
+ARG = 'arg'
+
+
+def only_reads(code, n, j):
+    """Does this masm word only read what argument j points to?  It may work out addresses from it and read there, but not write there, keep it in a cell that
+    lasts, or answer with it.  A value on the stack is ARG if it comes from that argument, a number, the name of a scratch cell, or None"""
+    dirty = set(); at = {}; again = True
+    while again:
+        again = False; stack = [ARG if k == j else None for k in range(n)]; i = 0
+        def here(l):
+            nonlocal stack, again
+            if stack is None: stack = list(at.get(l, [])); return
+            new = [ARG if ARG in (x, y) else x if x == y else None for x, y in zip(stack, at.get(l, stack))]
+            if at.get(l) != new: at[l] = new; again = True
+        while i < len(code):
+            w = code[i]; i += 1
+            if kind(w) == 'set': here(w[:-1]); stack = list(at.get(w[:-1], stack)); continue
+            if w in ('LIT', 'INT', 'ARITY'): stack.append(int(code[i]) if kind(code[i]) == 'number' else code[i] if code[i] in SCRATCH else None); i += 1
+            elif w == 'NONE': stack.append(None)
+            elif w == 'ZBRANCH': stack.pop(); here(code[i]); i += 1
+            elif w == 'BRANCH': here(code[i]); i += 1; stack = None
+            elif w == 'EXIT':
+                if ARG in stack: return False
+                stack = None
+            elif w == '@': a = stack.pop(); stack.append(ARG if a in dirty else None)
+            elif w == '!':
+                a = stack.pop(); x = stack.pop()
+                if a == ARG or x == ARG and a not in SCRATCH: return False
+                if x == ARG and a not in dirty: dirty.add(a); again = True
+            elif w == 'DUP': stack.append(stack[-1])
+            elif w == 'DROP': stack.pop()
+            else: y = stack.pop(); x = stack.pop(); stack.append(ARG if ARG in (x, y) and (w in ('ADD', 'SUB', 'MUL', 'DIV') or w == 'MOD' and y != 16) else None)
+    return True
+
+
 NEEDS = {'@': 1, '!': 2, 'DUP': 1, 'DROP': 1, 'ZBRANCH': 1}
 SCRATCH = ['SCRATCH_A', 'SCRATCH_B', 'SCRATCH_C', 'SCRATCH_D', 'SCRATCH_E', 'SCRATCH_F']
 
@@ -156,7 +191,7 @@ class Fn:
         if len(set(self.params)) != len(self.params): raise No('two parameters of one name')
         self.vars = list(self.params); self.local = []; self.find_locals(self.body)
         self.hidden = self.most_hidden = 0; self.d = self.binds = 0; self.deepest = 1; self.under = []; self.late = set(); self.saves = 0
-        self.sites = []; self.before = []; self.level = None; self.depth_at = {}; self.call_of = {}
+        self.sites = []; self.before = []; self.level = None; self.depth_at = {}; self.call_of = {}; self.to = None
 
     def find_locals(self, b):
         for x in b:
@@ -358,7 +393,7 @@ class Fn:
             if v in self.params or v[:6] == 'local/': say = ['local/' + bare(v).split('/')[-1] + ':', 'g2m/kept', 'g2m-c', at]
             else: say = ['g2m/w.loop/range', "'" + v, 'g2m/kept', 'g2m-c', at, 'g2m/after', 'g2m-c', at, Block()]
             first += say if v in sure else ['g2m/w.either', 'g2m/set?', 'g2m-c', at, Block(say), Block(['none'])]
-        def filled(b): return Block(y for x in b for y in ([filled(x)] if isinstance(x, Block) else ['g2m/kept', 'g2m-v', '0'] if isinstance(x, tuple) else ['local/' + x if x in self.params else ':local/' + x[1:] if kind(x) == 'get' and x[1:] in self.params else 'local/' + x if kind(x) == 'set' and x[:-1] in self.params else x]))
+        def filled(b): return Block(y for x in b for y in (self.u.fixed_block(x, '.copy') if id(x) in self.u.fixed else [filled(x)] if isinstance(x, Block) else ['g2m/kept', 'g2m-v', '0'] if isinstance(x, tuple) else ['local/' + x if x in self.params else ':local/' + x[1:] if kind(x) == 'get' and x[1:] in self.params else 'local/' + x if kind(x) == 'set' and x[:-1] in self.params else x]))
         return filled(first + text)
 
     def literal(self, b, i, what):
@@ -370,15 +405,37 @@ class Fn:
 
     def old(self): self.before.append(('old', self.d - 1))                 # the value on the stack comes before what follows
 
+    # ---- constants ----
+    def fixed(self, b):
+        """Is this block the same for every call?  Then the evaluator has one, made when the source was read"""
+        for x in b:
+            if isinstance(x, Block):
+                if not self.fixed(x): return False
+            elif kind(x) not in ('number', 'string') and (bare(x) in ('func', 'raw', 'masm', 'vocabulary', 'set', 'return') or '/' in x and bare(x).split('/')[0] in ('local', 'global') or self.what(bare(x))[0] == 'var'): return False
+        return True
+
+    def may_share(self, to):
+        """The evaluator makes a new string each time.  Compiled code has one for all, which is the same only where nothing keeps, changes or answers it: as an argument
+        that is only read.  `to`: a function and its parameter, or a masm word and the number of its argument"""
+        f, p = to
+        if isinstance(p, str): return (f, p) not in self.u.keeps
+        return only_reads(self.u.src.code[f], self.u.src.masm[f][0], p)
+
     def expression(self, b, i):
+        to, self.to = self.to, None
         if i >= len(b): raise No('an argument is missing')
         x = b[i]; i += 1; self.known = None; t = kind(x)
-        if t == 'block': raise No('a block as a value')
+        if t == 'block':
+            if not self.fixed(x): raise No('a block as a value that belongs to a call')
+            self.u.fixed[id(x)] = self.name; self.u.blocks_by_id[id(x)] = x; self.say('LIT {fixed:%d}' % id(x)); self.push(); self.k = 1; return i
         if t == 'number':
             n = int(x)
             if not -HIGH - 1 <= n <= HIGH: raise No('a number too large: ' + x)
             self.say('INT %d' % n); self.push(); self.k = 0; return i
-        if t == 'string': raise No('a string')
+        if t == 'string':
+            if not to: raise No('a string that is not an argument of a function')
+            if not self.may_share(to): raise No('a string that %s may keep or change' % to[0])
+            self.u.guard('mk-string'); self.u.texts.append(x); self.say('LIT {text:%d}' % (len(self.u.texts) - 1)); self.push(); self.k = 1; return i
         if t == 'lit':
             if len(x) < 2 or ':' in x or '/' in x: raise No('a word as a value: ' + x)
             self.say('LIT {word:%s}' % x[1:]); self.push(); self.k = 1; return i
@@ -386,7 +443,7 @@ class Fn:
         if t == 'get':
             t, v = self.what(x[1:])
             if t != 'var': raise No('takes the value of %s without using it' % x[1:])
-            self.load(v); return i
+            self.load(v); self.keep(v); return i
         if t == 'set': self.before.append(x); i = self.value(b, i); self.hold(b, i); self.assign(bare(x)); return i
         if x == 'set' and is_lit(b, i) and self.what(x)[0] == '':
             w = bare(b[i])
@@ -397,7 +454,9 @@ class Fn:
             self.before.append(('return', self.skip(b, i))); i = self.expr(b, i); self.result(self.k); self.say('DROPS:%d:%s' % (self.d - 1, ','.join(self.under)))
             self.say('BRANCH %s' % self.finish); self.k = 0; return i
         t, v = self.what(x)
-        if t == 'var': self.load(v); return i
+        if t == 'var':
+            if not to or not self.may_share(to): self.keep(v)
+            self.load(v); return i
         if t == 'global' and v in self.u.src.masm: return self.run(v, b, i)
         if t == 'global' and v in self.u.src.odd: raise No('%s holds code' % x)
         if t == 'global': self.u.plain(v); self.say('LIT {slot:%s} @' % v); self.push(); self.k = 1; return i
@@ -409,6 +468,10 @@ class Fn:
         if '/' in x and x.split('/')[0] in ('local', 'global'): raise No('%s: names with local/ and global/ are not supported' % x)
         raise No('%s is not defined in this source' % x)
 
+    def keep(self, v):
+        """The parameter v may be kept, changed or answered"""
+        if v in self.params and (self.name, v) not in self.u.keeps: self.u.keeps.add((self.name, v)); self.u.changed = True
+
     def load(self, v):
         self.new_var(v); self.at(self.slot(v)); self.say('@'); self.push(); self.k = 0 if v in self.whole else self.kind_of(v); self.known = v
         if v not in self.sure:
@@ -418,7 +481,7 @@ class Fn:
         params = self.u.src.functions[f][0]; self.u.calls.setdefault(self.name, set()).add(f)
         self.saves += 1; k = str(self.saves); self.depth_at[k] = self.d; self.before.append(f + '.copy'); mark = 'SAVE:%s:%s' % (f, k); self.say(mark); self.under.append(k); binds = self.binds; more = ''
         for p in params:
-            i = self.value(b, i); self.hold(b, i); self.old()
+            self.to = None if isinstance(p, Block) else (f, p); i = self.value(b, i); self.hold(b, i); self.old()
             if not isinstance(p, Block) and (f, p) in self.u.blocks: self.block_in(self.known)
             if not isinstance(p, Block) and self.k & ~self.u.kind.get((f, p), 0): self.u.kind[f, p] = self.k | self.u.kind.get((f, p), 0); self.u.changed = True
         if self.binds != binds:                                          # an argument gives a variable a value: it is kept after them, and they are said again
@@ -493,7 +556,7 @@ class Fn:
         if isinstance(how, str): raise No('%s %s' % (w, how))
         self.before.append(w + '.was')
         for j in range(how[0]):
-            i = self.value(b, i); self.old()
+            self.to = w, j; i = self.value(b, i); self.old()
             if not j: self.block_in(self.known)                          # the first is usually a block
         self.u.guard(w); self.push(); self.push(); self.say('LIT {masm:%s} JSR {run} DROP' % w); self.d -= how[0] + 2
         if not how[1]: self.say('LIT -1')
@@ -600,11 +663,11 @@ class Fn:
 class Unit:
     def __init__(self, text, partial):
         self.text, self.src = text, Source(text); self.why = {}
-        self.leaves = set(); self.data = self.src.data; every = dict(self.src.functions)
+        self.leaves = set(); self.blocks_by_id = {}; self.data = self.src.data; every = dict(self.src.functions)
         while True:
-            try_ = [n for n in every if n not in self.why]; self.kind, self.result, self.unset, self.calls, self.places = {}, {}, set(), {}, {}; self.blocks = set(); self.leaves = set(); before = len(self.why)
+            try_ = [n for n in every if n not in self.why]; self.kind, self.result, self.unset, self.calls, self.places = {}, {}, set(), {}, {}; self.blocks = set(); self.keeps = set(); self.leaves = set(); before = len(self.why)
             while True:
-                self.changed = False; self.labels = 0; self.errors = {}; self.guards, self.plains = [], []; self.out = []; self.fns = {}
+                self.changed = False; self.labels = 0; self.errors = {}; self.guards, self.plains = [], []; self.texts = []; self.fixed = {}; self.out = []; self.fns = {}
                 for n in try_:
                     if n in self.why: continue
                     try: f = Fn(self, n); f.go()
@@ -618,6 +681,17 @@ class Unit:
             if len(self.why) == before: break
         self.every = every; self.out = []
         for n, f in self.fns.items(): f.settle({g for g in self.calls.get(n, ()) if n in self.reach([g])}); self.out += f.out
+
+    def fixed_block(self, x, copy):
+        """The words that find this block again in the function it is written in: its length, and the way to it.  A string takes two places, `set 'x` one"""
+        def places(b): return sum(1 + (kind(y) == 'string') - (y == 'set' and is_lit(b, i + 1)) for i, y in enumerate(b))
+        def way(b):
+            for i, y in enumerate(b):
+                if y is x: return [places(b[:i])]
+                if isinstance(y, Block):
+                    w = way(y)
+                    if w: return [places(b[:i])] + w
+        f = self.fixed[id(x)]; return ['g2m/fixed', ':' + f + copy, str(places(x)), Block(map(str, way(self.src.functions[f][1])))]
 
     def reach(self, names):
         names = set(names); todo = list(names)
@@ -772,6 +846,8 @@ class Writer:
             elif what[:5] == 'slot:': base = "g2m/slot '" + what[5:]; off = 0
             elif what[:5] == 'masm:': base = 'g2m/code :' + what[5:]; off = 0
             elif what[:5] == 'word:': single.append("g2m/put-word :%s %d '%s" % (code, at, what[5:])); continue
+            elif what[:5] == 'text:': single.append('g2m/text :%s %d %s' % (code, at, u.texts[int(what[5:])])); continue
+            elif what[:6] == 'fixed:': x = u.blocks_by_id[int(what[6:])]; w = u.fixed_block(x, ''); single.append('g2m/fixed-in :%s %d %s %s %s [%s]' % (code, at, *w[:3], ' '.join(w[3]))); continue
             elif what == 'floor': base = '+ 33 g2m/words-at'; off = 0
             else: base = 'g2m/code :g2m/' + what; off = 0
             many.setdefault((code, base), []).append('%d %d' % (at, off))
