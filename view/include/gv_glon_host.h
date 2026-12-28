@@ -20,6 +20,8 @@ int gv_glon_host_load_app(gv_glon_host *h, const char *root,
                           const char *app_path);
 int gv_glon_host_load_vid_app(gv_glon_host *h, const char *root,
                               const char *app_path);
+/* app_path: one source, or several separated by commas, loaded in that order
+ * (GL-ANDROID-3; also gv_glon_host_load_machine_vid_app) */
 int gv_glon_host_load_vocab_vid_app(gv_glon_host *h, const char *root,
                                     const char *app_path);
 /* INTENT-4B-3: the same desktop VID stack without the Intent dialect (and
@@ -137,6 +139,13 @@ void gv_glon_host_set_service_provider(gv_glon_host *h, const gv_service_provide
  * request that is not open is dropped.  0: taken; the application hears it at
  * the next gv_glon_host_bind */
 int gv_glon_host_service_answer(gv_glon_host *h, int q, const char *status, const char *detail);
+/* ---- GL-ANDROID-3: the system's Back (view/glon/back.glon) --------------------
+ * use_back, before loading: load its words.  back_wanted: the application has
+ * something for Back to do; otherwise Back is the system's.  back: it was
+ * pressed; -1: not wanted (any more), or an error */
+void gv_glon_host_use_back(gv_glon_host *h, int on);
+int gv_glon_host_back_wanted(const gv_glon_host *h);
+int gv_glon_host_back(gv_glon_host *h);
 int gv_glon_host_window_count(gv_glon_host *h);
 int gv_glon_host_window_gid(gv_glon_host *h, int i);
 int gv_glon_host_window_index(gv_glon_host *h, int gid);

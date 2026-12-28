@@ -61,6 +61,8 @@ final class Engine {
     interface Listener {
         void onFrame(Frame f);
         void onFailed(String why);
+        /** Whether the application wants Back; otherwise it is the system's. */
+        void onBackWanted(boolean on);
     }
 
     private static final String TAG = "glon";
@@ -84,6 +86,7 @@ final class Engine {
     private final Handler ui = new Handler(Looper.getMainLooper());
     private Handler glon;
     private final AtomicInteger waiting = new AtomicInteger();
+    private boolean backWanted;                     // screen thread
     private Listener listener;                      // screen thread
     private Frame last;                             // screen thread
     private String failed;                          // screen thread
@@ -115,6 +118,7 @@ final class Engine {
     void setListener(Listener l) {
         listener = l;
         if (l == null) return;
+        l.onBackWanted(backWanted);
         if (failed != null) l.onFailed(failed);
         else if (last != null) l.onFrame(last);
     }
@@ -157,6 +161,10 @@ final class Engine {
             }
             nativePointer(0, px, py, 0);
         });
+    }
+
+    void back() {
+        event(this::nativeBack);
     }
 
     void key(int key, int mods) {
@@ -303,10 +311,23 @@ final class Engine {
         }
     }
 
+    private boolean backSaid;                       // glon thread
+
+    private void sayBack() {
+        boolean on = nativeBackWanted();
+        if (on == backSaid) return;
+        backSaid = on;
+        ui.post(() -> {
+            backWanted = on;
+            if (listener != null) listener.onBackWanted(on);
+        });
+    }
+
     private long drawn;
 
     private void render() {
         drawn = SystemClock.elapsedRealtime();
+        sayBack();
         ByteBuffer b = nativeFrame();
         if (b == null) return;
         byte[] bytes = new byte[b.remaining()];
@@ -602,6 +623,8 @@ final class Engine {
     private native int nativeTableRow(int x, int y);
     private native int nativeWheel(int x, int y, int dx, int dy);
     private native int nativeResize(int w, int h);
+    private native int nativeBack();
+    private native boolean nativeBackWanted();
     private native int nativeTick();
     private native ByteBuffer nativeFrame();
     private native boolean nativeFillBitmap(int cmd, Bitmap b);

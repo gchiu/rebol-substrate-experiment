@@ -37,7 +37,8 @@ writes `example/tally-1.0-test.apk`. Install it with `adb install`, or copy it t
 | `name` | under the icon; any letters |
 | `id` | yours for ever: Android knows the application by it. Usually a web address you own, backwards |
 | `version` | `1.0` or `1.2.3`. Raise it for each update |
-| `main` | the application's Glon source, one file |
+| `main` | the application's Glon source; with several, the last one |
+| `source` | optional, one line each: another Glon source. They are loaded in the order of their lines, then `main` |
 | `icon` | optional: a square PNG, best 192 x 192 or larger |
 | `file` | optional, one line each: another file to include. Without `as`, `pic.png` becomes `app/pic.png`, and that is the name your Glon code uses |
 | `services` | optional: `clipboard` `photo` `share` `location` `location-precise`. Only these are given to the application, and only their permissions are asked for |
@@ -45,6 +46,35 @@ writes `example/tally-1.0-test.apk`. Install it with `adb install`, or copy it t
 
 `#` starts a comment. Files an application saves go in `view/data/`, and only
 pictures under `view/` can be shared.
+
+## Several source files
+
+```text
+source   notes_store.glon
+source   notes_edit.glon
+main     notes.glon
+```
+
+They share one set of names, as if they were one file: what one defines, the
+others can use when they run. So begin a file's names with something of its own
+(`no/save`, `ne/open`). Each file is a block of its own, `[ ... ]`, of at most
+512 items.
+
+## The Back button
+
+At the start Back leaves the application, as Android's own does. When a second
+screen opens, ask for Back, and give it up when the first screen is there again:
+
+```text
+back/on func [] [ ... ]     ;; from now on Back calls this
+back/off                    ;; Back leaves the application again
+```
+
+If the keyboard is open, Back closes it first. `example/notes.app` shows both
+subjects: a list, a second screen, and Back that keeps what was written.
+
+Write a screen's layout outside any function, as in `notes_edit.glon`. Inside
+one, `note:` names a variable of the function, not a field.
 
 Everything in a package, your source included, can be read by whoever has it.
 
@@ -78,6 +108,8 @@ python glonapk.py tally.app --release --key D:/keys/my-apps.p12
 ## Not yet
 
 - Google Play's format (AAB). The package can be given to people directly.
-- More than one Glon source file; the Back button; saving when Android closes
-  the application; screen readers.
-- The Glon source is not checked here. A mistake shows when the application starts.
+- Word of it when Android is about to close the application: save at each change.
+- Screen readers.
+- The Glon source is not checked here. A mistake shows when the application
+  starts. **One inside a button's or Back's function shows nothing**: the button
+  does nothing, and the error is in `intent/last-error`.

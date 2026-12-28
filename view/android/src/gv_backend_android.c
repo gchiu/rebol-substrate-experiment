@@ -329,6 +329,7 @@ FN(jstring, nativeStart)(JNIEnv *env, jobject self, jstring jroot, jstring japp,
         if (!H) why = "out of memory";
         else {
             gv_glon_host_fold_layouts(H, 1);        /* INTENT-FOLD-1 */
+            gv_glon_host_use_back(H, 1);            /* GL-ANDROID-3 */
             const char *grant = (*env)->GetStringUTFChars(env, jgrant, NULL);
             if (grant && grant[0]) {                 /* GL-ANDROID-1 */
                 gv_service_provider p = { a_service_ask, a_service_stop, NULL };
@@ -429,6 +430,15 @@ FN(jint, nativeAnswer)(JNIEnv *env, jobject self, jint q, jbyteArray status, jby
     int rc = s && d ? gv_glon_host_service_answer(H, q, s, d) : -1;
     free(s); free(d);
     return rc == 0 ? gv_glon_host_bind(H) : rc;
+}
+/* the system's Back, and whether the application wants it */
+FN(jint, nativeBack)(JNIEnv *env, jobject self) {
+    (void)self; E = env;
+    return H ? gv_glon_host_back(H) : -1;
+}
+FN(jboolean, nativeBackWanted)(JNIEnv *env, jobject self) {
+    (void)env; (void)self;
+    return gv_glon_host_back_wanted(H) ? JNI_TRUE : JNI_FALSE;
 }
 FN(jint, nativeTick)(JNIEnv *env, jobject self) {
     (void)self; E = env;

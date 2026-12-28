@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the Android kit of Glon/View, and the test packages from it. No Gradle.
 
-    python view/android/build.py [--package kit|intent|services|tasks|tally] [--abi arm64-v8a,x86_64] [--profile desktop-4m]
+    python view/android/build.py [--package kit|intent|services|tasks|tally|notes] [--abi arm64-v8a,x86_64] [--profile desktop-4m]
 
 The kit (GL-ANDROID-2) is view/build/android/glon-android-kit: everything that
 is compiled, and glonapk.py, which makes an application from Glon source with
@@ -114,7 +114,7 @@ def library():
     body = host[host.index('static int gv_glon_host_load_desktop_vid('):]
     body = body[:body.index('};')]
     names = re.findall(r'^\s*"([^"]+\.glon)"', body, re.M)
-    return list(dict.fromkeys(names + ['view/glon/intent_fold.glon', 'view/glon/services.glon']))
+    return list(dict.fromkeys(names + ['view/glon/intent_fold.glon', 'view/glon/services.glon', 'view/glon/back.glon']))
 
 
 def dex(t, work):
@@ -136,7 +136,8 @@ def make_kit(t, libs):
              'README.md': HERE / 'kit/README.md', 'glon/view/data/about.txt': HERE / 'kit/about.txt'}
     parts.update({f'lib/{abi}/{lib.name}': lib for abi, lib in libs.items()})
     parts.update({f'glon/{n}': ROOT / n for n in library()})
-    parts.update({f'example/{n}': HERE / 'apps' / n for n in ('tally.app', 'tally.glon', 'tally.png')})
+    parts.update({f'example/{n}': HERE / 'apps' / n for n in (
+        'tally.app', 'tally.glon', 'tally.png', 'notes.app', 'notes.glon', 'notes_store.glon', 'notes_edit.glon', 'notes.png')})
     for name, src in parts.items():
         (KIT / name).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(src, KIT / name)
@@ -152,7 +153,7 @@ def application(glonapk, name):
     if name != 'intent':
         return glonapk.describe(HERE / 'apps' / f'{name}.app')
     app = glonapk.App()
-    app.name, app.ident, app.version, app.build, app.icon = 'Glon Intent', 'org.glon.view', '0.1.5', 1005, None
+    app.name, app.ident, app.version, app.build, app.icon = 'Glon Intent', 'org.glon.view', '0.1.6', 1006, None
     app.apps = [line.split() for line in (HERE / 'intent.txt').read_text().splitlines() if ' ' in line]
     names = [a[1] for a in app.apps] + ['view/data/members-seed.tsv']
     names += [p.relative_to(ROOT).as_posix() for p in sorted((ROOT / 'view/images').iterdir()) if p.suffix in ('.png', '.jpg')]
@@ -162,7 +163,7 @@ def application(glonapk, name):
 
 def main():
     a = argparse.ArgumentParser()
-    a.add_argument('--package', default='intent', choices=['kit', 'intent', 'services', 'tasks', 'tally'])
+    a.add_argument('--package', default='intent', choices=['kit', 'intent', 'services', 'tasks', 'tally', 'notes'])
     a.add_argument('--abi', default='arm64-v8a,x86_64')
     a.add_argument('--profile', default='desktop-4m')
     a = a.parse_args()

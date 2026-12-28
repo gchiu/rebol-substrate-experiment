@@ -376,7 +376,7 @@ test-intent: $(BUILD)/test_gui_p2
 FOLD_CASES = intent-fold intent4-demo-fold intent4-forms-fold intent4-layout-demo-fold intent4-select-demo-fold intent5-gallery-fold intent6-fold
 test-fold: $(BUILD)/test_gui_p2
 	@set -e; for c in $(FOLD_CASES); do ./$(BUILD)/test_gui_p2 .. $$c; done
-SERVICE_CASES = services services-refused services-words
+SERVICE_CASES = services services-refused services-words back
 test-services: $(BUILD)/test_gui_p2
 	@set -e; for c in $(SERVICE_CASES); do ./$(BUILD)/test_gui_p2 .. $$c; done
 

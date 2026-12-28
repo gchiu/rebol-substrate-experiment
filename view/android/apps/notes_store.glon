@@ -1,0 +1,26 @@
+;; notes_store.glon -- GL-ANDROID-3 example: the notes and their file.
+;; A line of view/data/notes.txt is a note.
+[
+no/file: "view/data/notes.txt"
+no/items: list/new
+no/read: func [] [ vb/start "file read" vb/i vb/buf 0 vb/s vb/buf vk/sp vb/s vb/buf no/file vb/end ]
+no/line: func [text] [ vb/start "file line" vb/s vb/buf vk/sp vb/s-esc vb/buf text 0 s/length text vb/end ]
+no/save: func [] [
+    vb/start "file begin" vb/s vb/buf vk/sp vb/s vb/buf no/file vb/end
+    list/each no/items :no/line
+    vb/start "file commit" vb/i vb/buf 1 vb/end
+]
+;; a line read: "Q|N|text"
+no/on-line: func [value] [
+    p: s/find-byte value 0 124
+    p: s/find-byte value + p 1 124
+    list/append no/items s/span value + p 1 s/length value
+]
+;; put text at place k (-1: a new note); an empty one is removed
+no/put: func [k text] [
+    either = s/length text 0 [ either < k 0 [ 0 ] [ list/remove no/items k ] ] [
+        either < k 0 [ list/append no/items text ] [ list/put no/items k text ]
+    ]
+    no/save
+]
+]

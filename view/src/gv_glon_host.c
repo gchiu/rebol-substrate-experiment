@@ -162,6 +162,8 @@ struct gv_glon_host {
     struct gv_service_said *service_said, **service_tail;       /* answers Glon has not heard */
     char *service_part;         /* the argument's bytes sent ahead ("service part") */
     size_t service_part_len;
+    /* GL-ANDROID-3: the system's Back */
+    int back_lib, back_on, back_said;   /* load back.glon; Glon wants Back; pressed, not yet heard */
     gv_bind binds[GV_GLON_MAX_BINDS];
     int bind_count;
     char root[1024];
@@ -1100,6 +1102,8 @@ static void gv_glon_batch_command(gv_glon_host *h, const char *arg, int len) {
             gv_glon_file_command(h, line + 5, (int)strlen(line + 5));
         else if (strncmp(line, "service ", 8) == 0)
             gv_glon_service_command(h, line + 8);
+        else if (strcmp(line, "back on") == 0) h->back_on = 1;
+        else if (strcmp(line, "back off") == 0) h->back_on = 0;
         else if (strncmp(line, "next ", 5) == 0) {
             /* INTENT-6: continue in a new event.  One event's batch is built
              * in the managed heap and must stay small (INTENT-6.md 7), so an
@@ -1368,6 +1372,24 @@ int gv_glon_host_load_vid_app(gv_glon_host *h, const char *root,
     return gv_load_file(h, path);
 }
 
+/* GL-ANDROID-3: an application's sources, "a.glon,b.glon,main.glon", in order */
+static int gv_load_sources(gv_glon_host *h, const char *root, const char *names) {
+    for (const char *p = names; ; ) {
+        size_t n = strcspn(p, ",");
+        char path[2048];
+        int rel = p[0] != '/' && root && root[0];
+        int k = snprintf(path, sizeof path, "%s%s%.*s", rel ? root : "", rel ? "/" : "", (int)n, p);
+        if (n == 0 || k < 0 || (size_t)k >= sizeof path) {
+            fprintf(stderr, "gv-glon: a bad list of sources: %s\n", names);
+            h->error = 1;
+            return -1;
+        }
+        if (gv_load_file(h, path) != 0) return -1;
+        if (!p[n]) return 0;
+        p += n + 1;
+    }
+}
+
 /* INTENT-4B-3: the desktop VID loader, with or without the Intent dialect
  * (edit_core.glon, vid_edit.glon, intent.glon).  A session holds at most
  * SITE_PARENT_CAP (640) func literals; the Intent dialect is about 350 of
@@ -1449,10 +1471,12 @@ static int gv_glon_host_load_desktop_vid(gv_glon_host *h, const char *root,
         else snprintf(path, sizeof path, "view/glon/services.glon");
         if (gv_load_file(h, path) != 0) return -1;
     }
-    if (app_path[0] == '/') snprintf(path, sizeof path, "%s", app_path);
-    else if (root && root[0]) snprintf(path, sizeof path, "%s/%s", root, app_path);
-    else snprintf(path, sizeof path, "%s", app_path);
-    return gv_load_file(h, path);
+    if (with_intent && h->back_lib) {
+        if (root && root[0]) snprintf(path, sizeof path, "%s/view/glon/back.glon", root);
+        else snprintf(path, sizeof path, "view/glon/back.glon");
+        if (gv_load_file(h, path) != 0) return -1;
+    }
+    return gv_load_sources(h, root, app_path);
 }
 
 int gv_glon_host_load_vocab_vid_app(gv_glon_host *h, const char *root,
@@ -2305,6 +2329,7 @@ static void gv_glon_send_pending_queries(gv_glon_host *h) {
     if (!h) return;
     if (h->file_saved_q || h->file_read_q || h->next_q) gv_glon_file_answers(h);
     if (h->service_said) gv_glon_service_answers(h);
+    if (h->back_said) { h->back_said = 0; gv_send_text(h, "back", ""); }
     if (h->clipboard_paste_pending) {
         char buf[4096];
         buf[0] = 0;
@@ -3434,6 +3459,13 @@ static void gv_glon_windows_check_focus(gv_glon_host *h) {
 void gv_glon_host_set_window_ops(gv_glon_host *h, const gv_window_ops *ops) { if (h) h->wops = ops; }
 void gv_glon_host_use_windows(gv_glon_host *h, int on) { if (h) h->windows_lib = on; }
 void gv_glon_host_fold_layouts(gv_glon_host *h, int on) { if (h) h->fold_lib = on; }
+void gv_glon_host_use_back(gv_glon_host *h, int on) { if (h) h->back_lib = on; }
+int gv_glon_host_back_wanted(const gv_glon_host *h) { return h && h->back_on; }
+int gv_glon_host_back(gv_glon_host *h) {
+    if (!h || !h->back_on) return -1;
+    h->back_said = 1;
+    return gv_glon_host_bind(h);
+}
 void gv_glon_host_use_services(gv_glon_host *h, const char *granted) {
     if (!h) return;
     h->service_lib = 1;

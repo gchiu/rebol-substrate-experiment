@@ -303,6 +303,7 @@ static int setup(const char *root) {
      * (the optional library must not change a single-window application) */
     if (h && c1_windows) gv_glon_host_use_windows(h, 1);
     if (h && fold_case) gv_glon_host_fold_layouts(h, 1);
+    if (h && strstr(app_file, "/notes")) gv_glon_host_use_back(h, 1);
     if (h && strstr(app_file, "/services")) gv_glon_host_use_services(h, services_grant);
     if (h && getenv("GV_TEST_WINDOWS_LIB") && !strcmp(getenv("GV_TEST_WINDOWS_LIB"), "1")) gv_glon_host_use_windows(h, 1);
     /* the gallery is a machine-VID application: no Intent dialect (INTENT-4B-3) */
@@ -7146,6 +7147,25 @@ static void case_services_words(void) {
     CHECK(gint("list/length service/open") == 0 && presented_ok() == 0);
     printf("services-words: UTF-8 and long text, limits, parts, 16 open, a series\n");
 }
+/* GL-ANDROID-3: an application of three sources, and the system's Back */
+static void case_back(void) {
+    CHECK(gv_glon_host_run(h, "[ no/file: \"view/build/back-notes.txt\" ]") == 0);
+    CHECK(ig("list/length no/items") == 0 && !gv_glon_host_back_wanted(h) && gv_glon_host_back(h) == -1);
+    for (int i = 0; i < 3; i++) {                       /* Back keeps the note and returns */
+        CHECK(sv_run("[ ne/open -1 widget/flush ]") == 0 && gv_glon_host_back_wanted(h));
+        CHECK(sv_run(i == 1 ? "[ face/set-value ne/note \"Milk\" widget/flush ]" : "[ face/set-value ne/note \"Tea\" widget/flush ]") == 0 && gv_glon_host_back(h) == 0 && host_ok());
+        CHECK(!gv_glon_host_back_wanted(h) && gv_glon_host_back(h) == -1 && ig("list/length no/items") == i + 1);
+        CHECK(ig("list/length intent/layouts") == 1);
+    }
+    CHECK(ig("s/= list/at no/items 1 \"Milk\"") == 1);
+    CHECK(sv_run("[ ne/open 1 widget/flush ]") == 0 && ig("s/= face/value form/field form/current 'note \"Milk\"") == 1);
+    CHECK(resize(500, 700) == 0 && gv_glon_host_back_wanted(h) && resize(1200, 700) == 0);
+    CHECK(sv_run("[ face/set-value form/field form/current 'note \"\" widget/flush ]") == 0 && gv_glon_host_back(h) == 0 && ig("list/length no/items") == 2);
+    /* a handler that fails: the application goes on (no/f wants an argument it can use) */
+    CHECK(sv_run("[ back/on :ne/keep widget/flush ]") == 0 && gv_glon_host_back(h) == 0 && host_ok() && ig("either sin? intent/last-error [ 1 ] [ 0 ]") == 1);
+    CHECK(sv_run("[ zz: judge [ back/on 5 ] widget/flush ]") == 0 && ig("either sin? zz [ 1 ] [ 0 ]") == 1);
+    printf("back: three sources in order; Back only while asked for, once each; the note kept, reopened, removed\n");
+}
 static void case_services_refused(void) {
     gv_service_provider p = { sv_ask, sv_stop, NULL };
     gv_glon_host_set_service_provider(h, &p);
@@ -7162,6 +7182,7 @@ int main(int argc, char **argv) {
     const char *which = argc > 2 ? argv[2] : "sizes";
     fold_case = strlen(which) > 5 && !strcmp(which + strlen(which) - 5, "-fold");
     if (!strncmp(which, "intent7", 7)) app_file = getenv("GV_I7_APP") && !strcmp(which, "intent7-eval") ? getenv("GV_I7_APP") : "view/glon/membership_app.glon";
+    else if (!strcmp(which, "back")) app_file = "view/android/apps/notes_store.glon,view/android/apps/notes_edit.glon,view/android/apps/notes.glon";
     else if (!strncmp(which, "services", 8)) {
         app_file = !strcmp(which, "services-words") ? "view/tests/services_words.glon" : "view/android/apps/services.glon";
         if (!strcmp(which, "services-refused")) services_grant = "clipboard";
@@ -7233,6 +7254,7 @@ int main(int argc, char **argv) {
     else if (!strcmp(which, "intent4-state")) case_intent4_state();
     else if (fold_case) case_fold();
     else if (!strcmp(which, "services")) case_services();
+    else if (!strcmp(which, "back")) case_back();
     else if (!strcmp(which, "services-words")) case_services_words();
     else if (!strcmp(which, "services-refused")) case_services_refused();
     else if (!strcmp(which, "intent4-layout-demo")) case_intent4_layout_demo();

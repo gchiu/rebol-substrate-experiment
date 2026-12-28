@@ -1,0 +1,30 @@
+;; view/glon/back.glon -- GL-ANDROID-3: the system's Back.
+;;
+;;     back/on func [] [ ... ]     from now on Back calls this
+;;     back/off                    Back leaves the application again (as at the start)
+;;
+;; An application says beforehand whether Back has something to do in it: the
+;; system shows where Back leads while the finger still moves.  So: back/on
+;; when a second screen opens, back/off when the first one is there again.
+;; Back/on again replaces the function.  An open keyboard takes Back first.
+;; On a system without Back the words exist and nothing calls the function.
+;;
+;; Loaded by gv_glon_host_use_back, after intent.glon.
+[
+back/handler: 0
+back/k-on: "back on"
+back/k-off: "back off"
+back/on: func [handler] [
+    either = value-tag :handler 8 [ 0 ] [ raise create-sin 'back 'handler-must-be-a-function 0 ]
+    back/handler: :handler
+    vb/start back/k-on  vb/end
+]
+back/off: func [] [ back/handler: 0  vb/start back/k-off  vb/end ]
+;; an error in it is kept in intent/last-error, as a button's is
+back/pressed: func [] [
+    r: judge [ either = value-tag :back/handler 8 [ back/handler ] [ 0 ] ]
+    either sin? r [ intent/last-error: r ] [ 0 ]
+]
+back/intent-event: :intent/event
+intent/event: func [ev value] [ either = ev 'back [ back/pressed ] [ back/intent-event ev value ] ]
+]

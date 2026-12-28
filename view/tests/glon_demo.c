@@ -75,6 +75,7 @@ int main(int argc, char **argv) {
     /* GLON-INST-3B: an application's own native windows are SDL windows too */
     if (h) gv_glon_host_set_window_ops(h, gv_backend_sdl_window_ops());
     if (h && windows) gv_glon_host_use_windows(h, 1);
+    if (h && vocab_vid) gv_glon_host_use_back(h, 1);    /* GL-ANDROID-3: the words; nothing here calls them */
     int load_rc = app ? (gui3 ? gv_glon_host_load_gui3_app(h, root, app)
                               : vocab_vid ? gv_glon_host_load_vocab_vid_app(h, root, app)
                               : vid_gui3 ? gv_glon_host_load_vid_gui3_app(h, root, app)

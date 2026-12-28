@@ -54,15 +54,23 @@ parts, the Glon library and `glonapk.py`. With that folder an application is
 made from its Glon source and a short description, without the NDK, a Java
 compiler or this repository. Its guide is `kit/README.md`.
 
-`apps/tasks.app`, `apps/services.app` and `apps/tally.app` are descriptions;
-`--package tasks`, `services` or `tally` builds one with the repository's own test key.
+`apps/tasks.app`, `services.app`, `tally.app` and `notes.app` are descriptions;
+`--package tasks`, `services`, `tally` or `notes` builds one with the repository's own test key.
 
 ```sh
 python view/android/build.py --package kit
 python view/android/kit_test.py       # descriptions, packages, signing; no device
 python view/android/accept_kit.py     # an emulator only: runs, saves, updates by key
+python view/android/accept_notes.py    # an emulator only: several sources, Back
 python view/android/accept_services.py   # an emulator only: org.glon.services
 ```
+
+**Several sources and Back (GL-ANDROID-3).** The shared loader takes
+`a.glon,b.glon,main.glon`. `view/glon/back.glon` has `back/on` and `back/off`;
+the host tells Android whether the application wants Back, before it is
+pressed, as Android 13's predictive Back needs. Android 11 and 12 use the older
+call. Desktops load the words too, and nothing calls them. Back was tested on
+Android 17 only.
 
 The six Intent demonstrations still go through `build.py`, because a
 description names one application.

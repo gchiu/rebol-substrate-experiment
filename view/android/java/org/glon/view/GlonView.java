@@ -29,6 +29,7 @@ import android.widget.OverScroller;
  */
 final class GlonView extends View implements Engine.Listener {
     interface BackgroundListener { void onBackground(int color); }
+    interface BackListener { void onBackWanted(boolean on); }
 
     private static final int WAIT = 0, PRESSED = 1, DRAG = 2, SCROLL = 3, NONE = 4;
     private static final int SHIFT = 1, CTRL = 0x40;        // SDL's modifier bits
@@ -42,6 +43,7 @@ final class GlonView extends View implements Engine.Listener {
     private Engine.Frame frame;
     private String failed;
     private BackgroundListener background;
+    private BackListener back;
 
     GlonView(Context c, Engine e, String app, String granted) {
         super(c);
@@ -57,6 +59,12 @@ final class GlonView extends View implements Engine.Listener {
     }
 
     void setBackgroundListener(BackgroundListener l) { background = l; }
+
+    void setBackListener(BackListener l) { back = l; }
+
+    @Override public void onBackWanted(boolean on) {
+        if (back != null) back.onBackWanted(on);
+    }
 
     // ---- frames ---------------------------------------------------------------
 

@@ -1,0 +1,35 @@
+;; notes.glon -- GL-ANDROID-3 example: the first screen, all notes.
+[
+no/started: 0
+no/f: func [w] [ form/field form/current w ]
+no/rows: func [] [ loop/collect 0 list/length no/items func [k] [ reduce [ s/from-int + k 1 list/at no/items k ] ] ]
+no/show: func [] [
+    face/set-rows no/f 'notes no/rows
+    face/set-text no/f 'status s/+ s/from-int list/length no/items " notes"
+    face/set-enabled no/f 'open 0
+]
+no/chosen: func [] [ v: face/value no/f 'notes  either = v none [ -1 ] [ - parse-int v 1 ] ]
+no/picked: func [self event] [ face/set-enabled no/f 'open >= no/chosen 0 ]
+no/new: func [self event] [ ne/open -1 ]
+no/open: func [self event] [ either < no/chosen 0 [ 0 ] [ ne/open no/chosen ] ]
+no/form: layout [
+    style big button look [ height 44 ]
+    margin 14
+    heading "Notes"
+    notes: table [ "No" 4 "Note" 25 ] 10 key 1 on-change no/picked
+    across
+    new: big 12 "New" on-click no/new
+    open: big 12 "Open" on-click no/open disabled
+    return
+    status: label 30 "Loading..."
+]
+do-event: [
+    either = current-event 'file-line [ no/on-line current-value ] [
+    either = current-event 'file-done [ no/show ] [
+        intent/event current-event current-value
+        either either = no/started 0 [ = current-event 'view-build ] [ 0 ] [ no/started: 1  no/read ] [ 0 ]
+    ] ]
+    widget/flush
+]
+view no/form
+]

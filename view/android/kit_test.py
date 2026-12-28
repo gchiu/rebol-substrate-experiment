@@ -57,6 +57,10 @@ def refusals():
         ('a bad build', 'whole number', dict(build='0')),
         ('no source file', 'there is no file', dict(main='b.glon')),
         ('a source that is not Glon', '.glon file', dict(main='a.txt')),
+        ('a source that is missing', 'there is no file', dict(more='source b.glon\n')),
+        ('a source that is not Glon, as source', 'source must be a .glon file', dict(more='source a.txt\n')),
+        ('two sources on a line', 'one source on a line', dict(more='source a.glon b.glon\n')),
+        ('main as a source too', 'there twice', dict(more='source a.glon\n')),
         ('no icon file', 'there is no file', dict(icon='i.png')),
         ('an icon that is not PNG', 'PNG', dict(icon='a.txt')),
         ('an icon that is not square', 'square', dict(icon='wide.png')),
@@ -94,7 +98,7 @@ def badging(apk):
 
 def packages():
     """three applications from one kit"""
-    apps = {n: TMP / f'{n}.apk' for n in ('tasks', 'services', 'tally')}
+    apps = {n: TMP / f'{n}.apk' for n in ('tasks', 'services', 'tally', 'notes')}
     tool(HERE / 'apps/tasks.app', '-o', TMP / 'first.apk')       # makes the kit's test key
     again = TMP / 'tally2.apk'
     jobs = [(HERE / f'apps/{n}.app', p) for n, p in apps.items()] + [(KIT / 'example/tally.app', again)]
@@ -102,18 +106,21 @@ def packages():
         for (src, _), (code, said) in zip(jobs, pool.map(lambda j: tool(j[0], '-o', j[1]), jobs)):
             check(f'{src.parent.name}/{src.name} is packaged', code == 0, said[-300:])
     p = {n: parts(a) for n, a in apps.items()}
-    check('all three have the same compiled parts', len(compiled(p['tally'])) == 3 and
-          compiled(p['tasks']) == compiled(p['services']) == compiled(p['tally']))
+    check('all four have the same compiled parts', len(compiled(p['tally'])) == 3 and
+          compiled(p['tasks']) == compiled(p['services']) == compiled(p['tally']) == compiled(p['notes']))
+    with zipfile.ZipFile(apps['notes']) as z:
+        check('sources in the order given, main last', z.read('assets/apps.txt') == b'main app/notes_store.glon,app/notes_edit.glon,app/notes.glon\n')
     check('the same description gives the same package', again.read_bytes() == apps['tally'].read_bytes())
     lib = {f'assets/{f.relative_to(KIT).as_posix()}' for f in (KIT / 'glon').rglob('*') if f.is_file()}
     own = {n: sorted(x[12:] for x in p[n] if x.startswith('assets/glon/') and x not in lib) for n in p}
     check('only their own files', own == {'tasks': ['app/tasks.glon'], 'tally': ['app/tally.glon', 'view/images/tally.png'],
+                                          'notes': ['app/notes.glon', 'app/notes_edit.glon', 'app/notes_store.glon'],
                                           'services': ['app/services.glon', 'view/images/landscape.jpg']}, str(own))
     b = {n: badging(a) for n, a in apps.items()}
     check('identity', all(s in b['tally'] for s in ("name='nz.example.tally'", "versionCode='1000000'", "versionName='1.0'", "label='Tally 数'")), b['tally'][:300])
     asks = {n: sorted(set(re.findall(r"uses-permission: name='([^']+)", t))) for n, t in b.items()}
     where = [f'android.permission.ACCESS_{x}_LOCATION' for x in ('COARSE', 'FINE')]
-    check('permissions only where a service needs them', asks == {'tasks': [], 'tally': [], 'services': where}, str(asks))
+    check('permissions only where a service needs them', asks == {'tasks': [], 'tally': [], 'notes': [], 'services': where}, str(asks))
     check('test packages can be inspected', all('application-debuggable' in t for t in b.values()))
     d = TMP / 'odd'; d.mkdir(); (d / 'a.glon').write_text('[ ]')
     (d / 'o.app').write_text('name @Graham\'s\nid nz.example.odd\nversion 1\nmain a.glon\n')

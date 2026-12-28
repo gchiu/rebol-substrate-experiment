@@ -1,0 +1,32 @@
+;; notes_edit.glon -- GL-ANDROID-3 example: the second screen, one note.
+;; Back, or Keep, saves the note and returns; Back then leaves the application.
+[
+ne/k: -1                ;; the note's place, or -1
+ne/screen: 0
+ne/note: func [] [ form/field form/current 'note ]
+ne/keep: func [] [
+    line: face/value ne/note
+    back/off
+    intent/close ne/screen
+    no/put ne/k line
+    no/show
+]
+ne/on-keep: func [self event] [ ne/keep ]
+;; not inside ne/open: a name: in a function is a variable of the function
+ne/layout: [
+    style big button look [ height 44 ]
+    margin 14
+    heading "Note"
+    note: field 30 on-enter ne/on-keep
+    keep: big 12 "Keep" on-click ne/on-keep
+    return
+    label 30 "Back keeps it too. An empty note is removed."
+]
+ne/open: func [k] [
+    ne/k: k
+    ne/screen: intent/open ne/layout
+    either < k 0 [ 0 ] [ face/set-value ne/note list/at no/items k ]
+    face/focus ne/note
+    back/on :ne/keep
+]
+]

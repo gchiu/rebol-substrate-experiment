@@ -27,7 +27,7 @@ from xml.sax.saxutils import escape
 KIT = Path(__file__).resolve().parent
 WIN = os.name == 'nt'
 EXE = '.exe' if WIN else ''
-FIELDS = ('name', 'id', 'version', 'build', 'icon', 'main', 'file', 'services')
+FIELDS = ('name', 'id', 'version', 'build', 'icon', 'source', 'main', 'file', 'services')
 KEY_FILES = ('.keystore', '.jks', '.p12', '.pfx', '.pem', '.key')
 
 
@@ -69,7 +69,7 @@ def describe(path):
         raise Problem(f'{path}: no such file')
     services = json.loads((KIT / 'services.json').read_text())
     library = {p.relative_to(KIT / 'glon').as_posix().lower() for p in (KIT / 'glon').rglob('*') if p.is_file()}
-    seen, extra = {}, []
+    seen, extra, sources = {}, [], []
     try:
         lines = path.read_text(encoding='utf-8-sig').splitlines()
     except UnicodeDecodeError:
@@ -91,6 +91,11 @@ def describe(path):
             if len(values) not in (1, 3) or len(values) == 3 and values[1] != 'as':
                 raise Problem(f'{where}: write  file SOURCE  or  file SOURCE as PLACE')
             extra.append((where, values[0], values[2] if len(values) == 3 else None))
+            continue
+        if field == 'source':
+            if len(values) != 1:
+                raise Problem(f'{where}: write one source on a line:  source FILE.glon')
+            sources.append((where, values[0]))
             continue
         if field in seen:
             raise Problem(f'{where}: "{field}" is there twice')
@@ -146,17 +151,18 @@ def describe(path):
         taken[low] = 1
         app.files[to] = src
         return to
-    where, text = one('main')
-    if not text.endswith('.glon'):
-        raise Problem(f'{where}: main must be a .glon file')
-    main = put(where, text, None if '..' not in text else f'app/{Path(text).name}')
+    code = []       # loaded in this order: the sources as listed, then main
+    for field, (where, text) in [('source', x) for x in sources] + [('main', one('main'))]:
+        if not text.endswith('.glon') or ',' in text:
+            raise Problem(f'{where}: {field} must be a .glon file, without a comma in its name')
+        code.append(put(where, text, None if '..' not in text else f'app/{Path(text).name}'))
     for where, text, to in extra:
         put(where, text, to)
     where, wanted = seen.get('services', ('', []))
     for s in wanted:
         if s not in services:
             raise Problem(f'{where}: there is no service "{s}".{near(s, list(services))}')
-    app.apps = [['main', main, *dict.fromkeys(wanted)]]
+    app.apps = [['main', ','.join(code), *dict.fromkeys(wanted)]]
     return app
 
 
