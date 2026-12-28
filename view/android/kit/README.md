@@ -60,6 +60,14 @@ others can use when they run. So begin a file's names with something of its own
 (`no/save`, `ne/open`). Each file is a block of its own, `[ ... ]`, of at most
 512 items.
 
+## Typing
+
+Fields need nothing from you: suggestions, correction, swiping, Chinese input,
+emoji, selection, and copy and paste work in every `field`, `area` and
+`password`. `on-change` hears one change for each step of the keyboard; while a
+word is composed or corrected, that is the whole word again. An `on-change` that
+puts another text into its own field ends what is being composed.
+
 ## The Back button
 
 At the start Back leaves the application, as Android's own does. When a second

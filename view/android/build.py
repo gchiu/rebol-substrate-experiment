@@ -114,7 +114,7 @@ def library():
     body = host[host.index('static int gv_glon_host_load_desktop_vid('):]
     body = body[:body.index('};')]
     names = re.findall(r'^\s*"([^"]+\.glon)"', body, re.M)
-    return list(dict.fromkeys(names + ['view/glon/intent_fold.glon', 'view/glon/services.glon', 'view/glon/back.glon']))
+    return list(dict.fromkeys(names + ['view/glon/intent_fold.glon', 'view/glon/services.glon', 'view/glon/back.glon', 'view/glon/input.glon']))
 
 
 def dex(t, work):
@@ -153,7 +153,7 @@ def application(glonapk, name):
     if name != 'intent':
         return glonapk.describe(HERE / 'apps' / f'{name}.app')
     app = glonapk.App()
-    app.name, app.ident, app.version, app.build, app.icon = 'Glon Intent', 'org.glon.view', '0.1.6', 1006, None
+    app.name, app.ident, app.version, app.build, app.icon = 'Glon Intent', 'org.glon.view', '0.1.7', 1007, None
     app.apps = [line.split() for line in (HERE / 'intent.txt').read_text().splitlines() if ' ' in line]
     names = [a[1] for a in app.apps] + ['view/data/members-seed.tsv']
     names += [p.relative_to(ROOT).as_posix() for p in sorted((ROOT / 'view/images').iterdir()) if p.suffix in ('.png', '.jpg')]

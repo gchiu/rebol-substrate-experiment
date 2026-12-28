@@ -3,12 +3,16 @@ package org.glon.view;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
+import android.graphics.Rect;
 import android.text.InputType;
 import android.text.StaticLayout;
 import android.text.TextPaint;
+import android.view.ActionMode;
 import android.view.HapticFeedbackConstants;
 import android.view.InputDevice;
 import android.view.KeyEvent;
+import android.view.Menu;
+import android.view.MenuItem;
 import android.view.MotionEvent;
 import android.view.VelocityTracker;
 import android.view.View;
@@ -40,6 +44,7 @@ final class GlonView extends View implements Engine.Listener {
     private final float density;
     private final int slop;
     private final OverScroller fling;
+    private final TextInput input;
     private Engine.Frame frame;
     private String failed;
     private BackgroundListener background;
@@ -53,6 +58,7 @@ final class GlonView extends View implements Engine.Listener {
         density = getResources().getDisplayMetrics().density;
         slop = ViewConfiguration.get(c).getScaledTouchSlop();
         fling = new OverScroller(c);
+        input = new TextInput(this, e);
         setFocusable(true);
         setFocusableInTouchMode(true);
         setDefaultFocusHighlightEnabled(false);
@@ -69,15 +75,10 @@ final class GlonView extends View implements Engine.Listener {
     // ---- frames ---------------------------------------------------------------
 
     @Override public void onFrame(Engine.Frame f) {
-        boolean had = frame != null && frame.caret;
-        boolean first = frame == null;
         frame = f;
         failed = null;
         if (background != null) background.onBackground(f.background);
         invalidate();
-        // the keyboard follows the caret, once the person has touched something
-        if (f.caret && touched && !had) keyboard(true);
-        else if (!f.caret && had && !first) keyboard(false);
         reveal();
     }
 
@@ -140,10 +141,13 @@ final class GlonView extends View implements Engine.Listener {
         pressAt(downX, downY);
     };
     private final Runnable hold = () -> {
-        if (state != PRESSED) return;
+        if (state == PRESSED) hold();
+    };
+    private void hold() {
         state = DRAG;
         performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
-    };
+        input.after(engine.touch(downX / density, downY / density, Engine.WORD, true));
+    }
 
     private void pressAt(float x, float y) {
         engine.pointer(0, dp(x), dp(y), 0);
@@ -151,7 +155,7 @@ final class GlonView extends View implements Engine.Listener {
     }
     private void release(float x, float y) {
         engine.pointer(2, dp(x), dp(y), 0);
-        engine.pointer(0, -1, -1, 0);               // no finger, no hover
+        input.after(engine.pointer(0, -1, -1, 0));  // no finger, no hover
     }
 
     @Override public boolean onTouchEvent(MotionEvent e) {
@@ -160,6 +164,8 @@ final class GlonView extends View implements Engine.Listener {
             case MotionEvent.ACTION_DOWN:
                 requestFocus();
                 touched = true;
+                held = extending = false;
+                if (menu != null) menu.finish();
                 fling.forceFinished(true);
                 engine.scrollEnd();
                 state = WAIT;
@@ -181,7 +187,10 @@ final class GlonView extends View implements Engine.Listener {
                     state = SCROLL;
                 }
                 if (state == SCROLL) engine.scroll(dp(downX), dp(downY), (lastX - x) / density, (lastY - y) / density);
-                else if (state == DRAG) engine.drag(x / density, y / density);
+                else if (state == DRAG) {
+                    if (Math.hypot(x - downX, y - downY) > slop) extending = true;
+                    engine.drag(x / density, y / density, extending);
+                }
                 lastX = x;
                 lastY = y;
                 return true;
@@ -193,9 +202,13 @@ final class GlonView extends View implements Engine.Listener {
                     tapX = x;
                     tapY = y;
                     // a tap in the text it is already in: the keyboard again
-                    postDelayed(() -> { if (frame != null && frame.caret) keyboard(true); }, 150);
+                    postDelayed(() -> { if (input.writable()) keyboard(true); }, 150);
                 }
-                if (state == WAIT || state == PRESSED || state == DRAG) release(x, y);
+                boolean tapped = state != DRAG;
+                if (state == WAIT || state == PRESSED || state == DRAG) {
+                    release(x, y);
+                    if (tapped) input.after(engine.touch(x / density, y / density, taps == 2 ? Engine.WORD : Engine.CARET, false));
+                }
                 else if (state == SCROLL && velocity != null) {
                     velocity.computeCurrentVelocity(1000, ViewConfiguration.get(getContext()).getScaledMaximumFlingVelocity());
                     flingX = flingY = 0;
@@ -204,6 +217,7 @@ final class GlonView extends View implements Engine.Listener {
                     postInvalidateOnAnimation();
                 }
                 end();
+                if (held) offer();
                 return true;
             case MotionEvent.ACTION_CANCEL:
                 stopTimers();
@@ -247,7 +261,7 @@ final class GlonView extends View implements Engine.Listener {
     }
 
     @Override public boolean onHoverEvent(MotionEvent e) {
-        if (e.getActionMasked() == MotionEvent.ACTION_HOVER_MOVE) engine.drag(e.getX() / density, e.getY() / density);
+        if (e.getActionMasked() == MotionEvent.ACTION_HOVER_MOVE) engine.drag(e.getX() / density, e.getY() / density, false);
         return true;
     }
 
@@ -261,60 +275,76 @@ final class GlonView extends View implements Engine.Listener {
         } else m.hideSoftInputFromWindow(getWindowToken(), 0);
     }
 
-    @Override public boolean onCheckIsTextEditor() { return frame != null && frame.caret; }
-
-    @Override public InputConnection onCreateInputConnection(EditorInfo info) {
-        // the text itself lives in Glon, so suggestions are not asked for;
-        // an input method that composes (Chinese, Japanese ...) still works
-        info.inputType = InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE
-                | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS | InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD;
-        info.imeOptions = EditorInfo.IME_ACTION_NONE | EditorInfo.IME_FLAG_NO_FULLSCREEN
-                | EditorInfo.IME_FLAG_NO_EXTRACT_UI | EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING;
-        return new Typing();
+    /** The keyboard follows the field, once the person has touched something. */
+    @Override public void onField(Engine.Field f) {
+        int had = input.writable() ? input.field().id : 0;
+        input.onField(f);
+        int has = input.writable() ? input.field().id : 0;
+        if (has != 0 && has != had && touched) keyboard(true);
+        else if (has == 0 && had != 0) keyboard(false);
+        if (menu != null && has == 0) menu.finish();
+        else if (menu != null) menu.invalidate();
     }
 
-    /** Shows what is being composed by typing it, and corrects it by deleting. */
-    private final class Typing extends BaseInputConnection {
-        private String composing = "";
+    @Override public boolean onCheckIsTextEditor() { return input.writable(); }
 
-        Typing() { super(GlonView.this, false); }
+    @Override public InputConnection onCreateInputConnection(EditorInfo info) {
+        if (input.writable()) return input.connect(info);
+        info.inputType = InputType.TYPE_NULL;               // no text: a keyboard may press keys
+        return new BaseInputConnection(this, false);
+    }
 
-        private void replace(String s) {
-            int same = 0, n = Math.min(s.length(), composing.length());
-            while (same < n && s.charAt(same) == composing.charAt(same)) same++;
-            if (same > 0 && same < Math.max(s.length(), composing.length())
-                    && Character.isHighSurrogate(composing.charAt(same - 1))) same--;
-            delete(composing.codePointCount(same, composing.length()));
-            if (same < s.length()) engine.text(s.substring(same));
-            composing = s;
-        }
-        private void delete(int n) {
-            for (int i = 0; i < n; i++) engine.key(8, 0);
-        }
-        @Override public boolean setComposingText(CharSequence s, int cursor) { replace(s.toString()); return true; }
-        @Override public boolean commitText(CharSequence s, int cursor) { replace(s.toString()); composing = ""; return true; }
-        @Override public boolean finishComposingText() { composing = ""; return true; }
-        @Override public boolean setComposingRegion(int a, int b) { return false; }
-        @Override public CharSequence getTextBeforeCursor(int n, int flags) { return composing; }
-        @Override public CharSequence getTextAfterCursor(int n, int flags) { return ""; }
-        @Override public boolean deleteSurroundingText(int before, int after) {
-            delete(before);
-            for (int i = 0; i < after; i++) engine.key(127, 0);
-            composing = "";
-            return true;
-        }
-        @Override public boolean deleteSurroundingTextInCodePoints(int before, int after) {
-            return deleteSurroundingText(before, after);
-        }
-        @Override public boolean performEditorAction(int action) { engine.key(13, 0); return true; }
+    // ---- cut, copy, paste ---------------------------------------------------------
+
+    private ActionMode menu;
+    private boolean held, extending;
+
+    @Override public void onHeld(boolean inText) {
+        held = inText;
+        if (inText && state == NONE) offer();
+    }
+
+    private void offer() {
+        held = false;
+        final int[] ids = {android.R.id.cut, android.R.id.copy, android.R.id.paste, android.R.id.selectAll};
+        final int[] names = {android.R.string.cut, android.R.string.copy, android.R.string.paste, android.R.string.selectAll};
+        menu = startActionMode(new ActionMode.Callback2() {
+            @Override public boolean onCreateActionMode(ActionMode m, Menu list) {
+                for (int i = 0; i < ids.length; i++) list.add(Menu.NONE, ids[i], i, names[i]);
+                return true;
+            }
+            @Override public boolean onPrepareActionMode(ActionMode m, Menu list) {
+                for (int id : ids) list.findItem(id).setVisible(input.can(id));
+                return true;
+            }
+            @Override public boolean onActionItemClicked(ActionMode m, MenuItem item) {
+                input.menu(item.getItemId());
+                if (item.getItemId() == android.R.id.selectAll) m.invalidate();
+                else m.finish();
+                return true;
+            }
+            @Override public void onDestroyActionMode(ActionMode m) { menu = null; }
+            @Override public void onGetContentRect(ActionMode m, View v, Rect r) {
+                if (frame == null) return;
+                r.set((int) ((frame.caretX - 40) * density), (int) (frame.caretTop * density),
+                        (int) ((frame.caretX + 40) * density), (int) (frame.caretBottom * density));
+            }
+        }, ActionMode.TYPE_FLOATING);
     }
 
     @Override public boolean onKeyDown(int code, KeyEvent e) {
         int mods = (e.isShiftPressed() ? SHIFT : 0) | (e.isCtrlPressed() ? CTRL : 0);
         int key;
+        boolean text = input.writable() && !e.isCtrlPressed();
         switch (code) {
-            case KeyEvent.KEYCODE_DEL: key = 8; break;
-            case KeyEvent.KEYCODE_FORWARD_DEL: key = 127; break;
+            case KeyEvent.KEYCODE_DEL:
+                if (text) { input.delete(-1); return true; }
+                key = 8;
+                break;
+            case KeyEvent.KEYCODE_FORWARD_DEL:
+                if (text) { input.delete(1); return true; }
+                key = 127;
+                break;
             case KeyEvent.KEYCODE_TAB: key = 9; break;
             case KeyEvent.KEYCODE_ENTER:
             case KeyEvent.KEYCODE_NUMPAD_ENTER:
@@ -335,11 +365,12 @@ final class GlonView extends View implements Engine.Listener {
                 }
                 int ch = e.getUnicodeChar();
                 if (ch == 0 || (ch & Integer.MIN_VALUE) != 0) return super.onKeyDown(code, e);
+                if (text) { input.insert(new String(Character.toChars(ch))); return true; }
                 if (ch == ' ') engine.key(32, mods);    // as SDL: the key, then the character
                 engine.text(new String(Character.toChars(ch)));
                 return true;
         }
-        engine.key(key, mods);
+        input.after(engine.key(key, mods));
         return true;
     }
 

@@ -146,6 +146,16 @@ int gv_glon_host_service_answer(gv_glon_host *h, int q, const char *status, cons
 void gv_glon_host_use_back(gv_glon_host *h, int on);
 int gv_glon_host_back_wanted(const gv_glon_host *h);
 int gv_glon_host_back(gv_glon_host *h);
+/* ---- GL-ANDROID-IME: a system keyboard (view/glon/input.glon) ------------------
+ * use_input, before loading: load it.  input: the editable field that has the
+ * focus, 0 none.  mode: 0 one line, 1 a password (text is its bullets), 2 many
+ * lines.  text is valid until the next call; caret and anchor are byte offsets
+ * in it.  input_edit: start..end of that text becomes TEXT, then the caret and
+ * anchor go to those places of the new text; one change for the application. */
+typedef struct gv_input_field { int id, mode, read_only, caret, anchor; const char *text; } gv_input_field;
+void gv_glon_host_use_input(gv_glon_host *h, int on);
+int gv_glon_host_input(gv_glon_host *h, gv_input_field *f);
+int gv_glon_host_input_edit(gv_glon_host *h, int start, int end, const char *text, int caret, int anchor);
 int gv_glon_host_window_count(gv_glon_host *h);
 int gv_glon_host_window_gid(gv_glon_host *h, int i);
 int gv_glon_host_window_index(gv_glon_host *h, int gid);

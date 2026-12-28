@@ -330,6 +330,7 @@ FN(jstring, nativeStart)(JNIEnv *env, jobject self, jstring jroot, jstring japp,
         else {
             gv_glon_host_fold_layouts(H, 1);        /* INTENT-FOLD-1 */
             gv_glon_host_use_back(H, 1);            /* GL-ANDROID-3 */
+            gv_glon_host_use_input(H, 1);           /* GL-ANDROID-IME */
             const char *grant = (*env)->GetStringUTFChars(env, jgrant, NULL);
             if (grant && grant[0]) {                 /* GL-ANDROID-1 */
                 gv_service_provider p = { a_service_ask, a_service_stop, NULL };
@@ -430,6 +431,23 @@ FN(jint, nativeAnswer)(JNIEnv *env, jobject self, jint q, jbyteArray status, jby
     int rc = s && d ? gv_glon_host_service_answer(H, q, s, d) : -1;
     free(s); free(d);
     return rc == 0 ? gv_glon_host_bind(H) : rc;
+}
+/* the field with the focus: its text, and [id mode read-only caret anchor] in V; NULL: none */
+FN(jbyteArray, nativeField)(JNIEnv *env, jobject self, jintArray v) {
+    (void)self; E = env;
+    gv_input_field f;
+    if (!H || !gv_glon_host_input(H, &f)) return NULL;
+    jint i[5] = { f.id, f.mode, f.read_only, f.caret, f.anchor };
+    (*env)->SetIntArrayRegion(env, v, 0, 5, i);
+    return bytes_of(f.text, (int)strlen(f.text));
+}
+FN(jint, nativeEdit)(JNIEnv *env, jobject self, jint start, jint end, jbyteArray text, jint caret, jint anchor) {
+    (void)self; E = env;
+    char *t = H ? copy_bytes(env, text) : NULL;
+    int rc = t ? gv_glon_host_input_edit(H, start, end, t, caret, anchor) : -1;
+    free(t);
+    if (H) gv_glon_host_pump(H);
+    return rc;
 }
 /* the system's Back, and whether the application wants it */
 FN(jint, nativeBack)(JNIEnv *env, jobject self) {

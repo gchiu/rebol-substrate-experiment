@@ -1,0 +1,80 @@
+;; view/glon/input.glon -- GL-ANDROID-IME: a system keyboard's edits.
+;;
+;; A phone's keyboard edits text, it does not press keys: it replaces a word
+;; it corrects, rewrites what it is composing, and wants to know the text and
+;; the selection.  The host keeps the system's copy of the focused field and
+;; sends each change as one step: this part becomes that text, then the caret
+;; goes there.  An application needs no word of this file; it sees 'change as
+;; it does for typing.
+;;
+;; Out:  "input field NODE MODE READ-ONLY", whenever a focused field is shown;
+;;       its text, caret and selection are the View node's (a password's
+;;       bullets, never the password).
+;; In:   'input-at "START END CARET ANCHOR TYPED", byte offsets in that shown
+;;       text.  TYPED 0: only the caret and selection.  TYPED 1: the next
+;;       'view-char replaces START..END; CARET and ANCHOR are for the new text.
+;; Loaded by gv_glon_host_use_input, after intent.glon.
+[
+input/field: 0          ;; the state of the field shown with the focus last
+input/after: ""         ;; the 'input-at whose text is to come
+input/k-field: "input field"
+input/nth: func [v p k] [
+    either = k 0 [ parse-int-at v p 0 ] [ input/nth v + s/scan-set v p "0123456789" 1 - k 1 ]
+]
+;; a place in the shown text as a place in the text (a bullet is 3 bytes)
+input/step: func [ctx k] [ vid/set-block! ctx 1 edit/step block-at ctx 0 block-at ctx 1 1  0 ]
+input/real: func [st p] [
+    text: block-at st 5
+    either = vid/edit/mode st 1 [
+        ctx: reduce [ text 0 ]
+        edit/repeat :input/step ctx / p 3
+        block-at ctx 1
+    ] [ edit/char-at text either > p s/length text [ s/length text ] [ p ] ]
+]
+input/select: func [st caret anchor] [
+    vid/set-block! st 8 reduce [ input/real st caret input/real st anchor vid/edit/mode st ]
+]
+input/at: func [value] [
+    st: input/field
+    either = st 0 [ 0 ] [
+        either = input/nth value 0 4 1 [
+            input/select st input/nth value 0 1 input/nth value 0 0
+            input/after: value
+        ] [
+            input/select st input/nth value 0 2 input/nth value 0 3
+            vid/edit/show st vid/edit/focused? st
+        ]
+    ]
+]
+input/show0: :vid/edit/show
+vid/edit/show: func [st focused] [
+    input/show0 st focused
+    either focused [
+        input/field: st
+        vb/start input/k-field vb/i vb/buf block-at st 3 vb/i vb/buf vid/edit/mode st vb/i vb/buf block-at st 4 vb/end
+    ] [ 0 ]
+    st
+]
+;; the caret is right before the application hears 'change
+input/type0: :vid/edit/type
+vid/edit/type: func [st s] [
+    a: input/after
+    input/after: ""
+    r: input/type0 st s
+    either either = r 1 [ > s/length a 0 ] [ 0 ] [
+        e: block-at st 8
+        was: block-at e 0
+        input/select st input/nth a 0 2 input/nth a 0 3
+        e: block-at st 8
+        either either = was block-at e 0 [ = was block-at e 1 ] [ 0 ] [ 0 ] [ vid/edit/show st vid/edit/focused? st ]
+    ] [ 0 ]
+    r
+]
+input/intent-event: :intent/event
+intent/event: func [ev value] [
+    either = ev 'input-at [ input/at value ] [
+        either = ev 'view-char [ 0 ] [ input/after: "" ]
+        input/intent-event ev value
+    ]
+]
+]

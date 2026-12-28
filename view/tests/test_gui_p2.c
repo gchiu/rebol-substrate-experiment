@@ -304,6 +304,7 @@ static int setup(const char *root) {
     if (h && c1_windows) gv_glon_host_use_windows(h, 1);
     if (h && fold_case) gv_glon_host_fold_layouts(h, 1);
     if (h && strstr(app_file, "/notes")) gv_glon_host_use_back(h, 1);
+    if (h && (strstr(app_file, "/notes") || strstr(app_file, "/fields.glon"))) gv_glon_host_use_input(h, 1);
     if (h && strstr(app_file, "/services")) gv_glon_host_use_services(h, services_grant);
     if (h && getenv("GV_TEST_WINDOWS_LIB") && !strcmp(getenv("GV_TEST_WINDOWS_LIB"), "1")) gv_glon_host_use_windows(h, 1);
     /* the gallery is a machine-VID application: no Intent dialect (INTENT-4B-3) */
@@ -7166,6 +7167,43 @@ static void case_back(void) {
     CHECK(sv_run("[ zz: judge [ back/on 5 ] widget/flush ]") == 0 && ig("either sin? zz [ 1 ] [ 0 ]") == 1);
     printf("back: three sources in order; Back only while asked for, once each; the note kept, reopened, removed\n");
 }
+/* GL-ANDROID-IME: a keyboard's edits, as the Android host sends them */
+static int in_is(int mode, const char *text, int caret, int anchor) {
+    gv_input_field f;
+    int ok = gv_glon_host_input(h, &f) && f.mode == mode && !strcmp(f.text, text) && f.caret == caret && f.anchor == anchor;
+    if (!ok) printf("  field: id %d mode %d ro %d \"%s\" %d %d\n", f.id, f.mode, f.read_only, f.text ? f.text : "", f.caret, f.anchor);
+    return ok;
+}
+#define IN_ED(a, b, t, c, n) (gv_glon_host_input_edit(h, a, b, t, c, n) == 0 && host_ok())
+static void case_input(void) {
+    gv_input_field f;
+    CHECK(!gv_glon_host_input(h, &f) && gv_glon_host_input_edit(h, 0, 0, "x", 1, 1) == -1);     /* no field */
+    CHECK(sv_run("[ iw/focus 'one ]") == 0 && in_is(0, "", 0, 0));
+    /* composing: the same part rewritten, then the characters chosen */
+    CHECK(IN_ED(0, 0, "n", 1, 1) && IN_ED(0, 1, "ni", 2, 2) && IN_ED(0, 2, "ni hao", 6, 6) && IN_ED(0, 6, "\xe4\xbd\xa0\xe5\xa5\xbd", 6, 6));
+    CHECK(in_is(0, "\xe4\xbd\xa0\xe5\xa5\xbd", 6, 6) && ig("iw/changes") == 4);
+    CHECK(IN_ED(6, 6, "\xef\xbc\x8c\xe4\xb8\x96\xe7\x95\x8c", 15, 15) && IN_ED(3, 6, "", 3, 3));
+    CHECK(in_is(0, "\xe4\xbd\xa0\xef\xbc\x8c\xe4\xb8\x96\xe7\x95\x8c", 3, 3));
+    /* a change in the middle; the caret not at its end; an emoji; a selection */
+    CHECK(IN_ED(0, 12, "teh cat \xf0\x9f\x98\x80", 12, 12) && IN_ED(0, 3, "the", 12, 12) && in_is(0, "the cat \xf0\x9f\x98\x80", 12, 12));
+    int was = ig("iw/changes");
+    CHECK(IN_ED(4, 4, "", 7, 4) && in_is(0, "the cat \xf0\x9f\x98\x80", 7, 4) && ig("iw/changes") == was);
+    CHECK(gv_glon_host_char_event(h, "d") == 0 && in_is(0, "the d \xf0\x9f\x98\x80", 5, 5));         /* and a key after it */
+    CHECK(IN_ED(6, 10, "", 6, 6) && in_is(0, "the d ", 6, 6) && gv_glon_host_input_edit(h, 0, 99, "", 0, 0) == -1);
+    CHECK(ig("s/= iw/heard \"the d \"") == 1);
+    /* Right and Delete take one character of several bytes, not the whole run */
+    CHECK(IN_ED(0, 6, "\xe4\xbd\xa0\xe5\xa5\xbd\xf0\x9f\x98\x80", 0, 0) && gv_glon_host_key(h, 1002) == 0 && in_is(0, "\xe4\xbd\xa0\xe5\xa5\xbd\xf0\x9f\x98\x80", 3, 3));
+    CHECK(gv_glon_host_key(h, 127) == 0 && in_is(0, "\xe4\xbd\xa0\xf0\x9f\x98\x80", 3, 3) && gv_glon_host_key(h, 1002) == 0 && in_is(0, "\xe4\xbd\xa0\xf0\x9f\x98\x80", 7, 7));
+    /* many lines; a password shows and counts bullets; read-only: selection only */
+    CHECK(sv_run("[ iw/focus 'area ]") == 0 && IN_ED(0, 0, "a\nb", 3, 3) && in_is(2, "a\nb", 3, 3) && IN_ED(1, 1, " \xe4\xb8\x96\n", 6, 6) && in_is(2, "a \xe4\xb8\x96\n\nb", 6, 6));
+    CHECK(sv_run("[ iw/focus 'secret ]") == 0 && IN_ED(0, 0, "p\xe4\xb8\x96q", 9, 9));
+    CHECK(in_is(1, "\xe2\x80\xa2\xe2\x80\xa2\xe2\x80\xa2", 9, 9) && IN_ED(3, 6, "\xf0\x9f\x98\x80!", 6, 6));
+    CHECK(in_is(1, "\xe2\x80\xa2\xe2\x80\xa2\xe2\x80\xa2\xe2\x80\xa2", 6, 6) && ig("s/= iw/value 'secret \"p\xf0\x9f\x98\x80!q\"") == 1);
+    CHECK(sv_run("[ iw/focus 'fixed ]") == 0 && gv_glon_host_input(h, &f) && f.read_only && IN_ED(0, 5, "", 5, 0) == 1 && ig("s/= iw/value 'fixed \"fixed\"") == 1);
+    /* the application rewrites what is typed: the field says so */
+    CHECK(sv_run("[ iw/focus 'digits ]") == 0 && IN_ED(0, 0, "12a", 3, 3) && in_is(0, "", 0, 0));
+    printf("input: composition, replacement, selection, lines, passwords and refusals, one change each\n");
+}
 static void case_services_refused(void) {
     gv_service_provider p = { sv_ask, sv_stop, NULL };
     gv_glon_host_set_service_provider(h, &p);
@@ -7183,6 +7221,7 @@ int main(int argc, char **argv) {
     fold_case = strlen(which) > 5 && !strcmp(which + strlen(which) - 5, "-fold");
     if (!strncmp(which, "intent7", 7)) app_file = getenv("GV_I7_APP") && !strcmp(which, "intent7-eval") ? getenv("GV_I7_APP") : "view/glon/membership_app.glon";
     else if (!strcmp(which, "back")) app_file = "view/android/apps/notes_store.glon,view/android/apps/notes_edit.glon,view/android/apps/notes.glon";
+    else if (!strcmp(which, "input")) app_file = "view/android/ime_test/fields.glon";
     else if (!strncmp(which, "services", 8)) {
         app_file = !strcmp(which, "services-words") ? "view/tests/services_words.glon" : "view/android/apps/services.glon";
         if (!strcmp(which, "services-refused")) services_grant = "clipboard";
@@ -7255,6 +7294,7 @@ int main(int argc, char **argv) {
     else if (fold_case) case_fold();
     else if (!strcmp(which, "services")) case_services();
     else if (!strcmp(which, "back")) case_back();
+    else if (!strcmp(which, "input")) case_input();
     else if (!strcmp(which, "services-words")) case_services_words();
     else if (!strcmp(which, "services-refused")) case_services_refused();
     else if (!strcmp(which, "intent4-layout-demo")) case_intent4_layout_demo();

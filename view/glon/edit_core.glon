@@ -41,7 +41,7 @@ edit/step: func [text pos dir] [
         step: func [p] [
             either < p len [
                 b: s/at text p
-                either >= b 128 [ step + p 1 ] [ p ]
+                either either >= b 128 [ < b 192 ] [ 0 ] [ step + p 1 ] [ p ]
             ] [ p ]
         ]
         either < pos len [ step + pos 1 ] [ pos ]

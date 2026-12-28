@@ -2,7 +2,7 @@
 # The sources are loaded in this order, main last.
 name     "Glon Notes"
 id       nz.example.notes
-version  1.0
+version  1.1
 icon     notes.png
 source   notes_store.glon
 source   notes_edit.glon

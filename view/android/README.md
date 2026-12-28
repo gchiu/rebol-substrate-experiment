@@ -8,7 +8,8 @@ Intent, VID, View words        the same Glon sources as on a desktop
 gv_view, gv_table, gv_glon_host the same C
 gv_backend_android.c           new: View's backend and the engine calls (JNI)
 Engine.java                    new: the one Glon thread; draws with Android's Canvas
-GlonView.java                  new: fingers, keyboard, frames
+GlonView.java                  new: fingers, keys, frames
+TextInput.java                 new: the system's keyboard on Glon's focused field
 GlonActivity.java              new: the window, bars, cut-outs
 Services.java, SharedImage.java new: system services (GL-ANDROID-1.md)
 ```
@@ -22,6 +23,9 @@ Services.java, SharedImage.java new: system services (GL-ANDROID-1.md)
   then moved, drags like a mouse button (selecting text, a scrollbar).
 - **The keyboard follows the caret**: it appears for an editable text with the
   focus, after a first touch, and the caret is scrolled back into view.
+- **A keyboard edits, it does not press keys** (GL-ANDROID-IME): suggestions,
+  correction, swiping, Pinyin and emoji work on the text itself. A tap places the
+  caret, a double tap or long press selects a word and offers Cut, Copy, Paste.
 - **Layouts fold** (INTENT-FOLD-1). In a window narrower than a layout, its rows
   continue on the next lines, side-by-side panels go below each other, and
   fields and tables shrink. A label stays with its field. A table wider than the
@@ -100,10 +104,12 @@ this work. Of the other cases, 32 stop at their set-up on both.
 - **Real phones:** tried on one, Android 13 (28 December 2026): the photo picker
   and location work. GPS alone has not been shown there.
 - Android 11 to 16 (the package allows 11 and later), tablets, foldables.
-- Input methods that compose (Chinese, Japanese). Chinese text can be shown,
-  copied and pasted through the services.
+- Voice dictation, and any real keyboard but Gboard 17.2 on an emulator, are not
+  tested by us (see GL-ANDROID-IME.md for what was, and how).
 - **Accessibility:** a screen reader sees one empty view.
-- No text suggestions or autocorrection, and no "next field" key.
+- No "next field" key, no handles to drag the ends of a selection, and no undo.
+- A field holds at most 3,900 bytes (1,300 Chinese characters). An area does not
+  wrap a long line; it scrolls sideways.
 - Folding does not wrap text: a label or heading longer than a line is cut.
 - If Android ends the process, unsaved input is lost.
 - One application per process; extra windows and embedded X11 or WebKit

@@ -14,6 +14,7 @@ import android.graphics.Path;
 import android.graphics.Picture;
 import android.graphics.RectF;
 import android.graphics.Typeface;
+import android.icu.text.BreakIterator;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
@@ -58,7 +59,24 @@ final class Engine {
         float caretTop, caretBottom, caretX;
     }
 
+    /** The editable field with the focus, as Glon shows it; offsets are UTF-16. */
+    static final class Field {
+        static final Field NONE = new Field();
+        int id, mode, caret, anchor;            // mode 0: one line, 1: a password (bullets), 2: lines
+        boolean readOnly;
+        String text = "";
+        long upto;                              // the last event it includes
+
+        boolean same(Field f) {
+            return id == f.id && mode == f.mode && readOnly == f.readOnly && caret == f.caret && anchor == f.anchor
+                    && text.equals(f.text);
+        }
+    }
+
     interface Listener {
+        void onField(Field f);
+        /** A long press: whether it was in the field, so that a menu can be offered. */
+        void onHeld(boolean inText);
         void onFrame(Frame f);
         void onFailed(String why);
         /** Whether the application wants Back; otherwise it is the system's. */
@@ -119,6 +137,7 @@ final class Engine {
         listener = l;
         if (l == null) return;
         l.onBackWanted(backWanted);
+        l.onField(field());
         if (failed != null) l.onFailed(failed);
         else if (last != null) l.onFrame(last);
     }
@@ -137,15 +156,15 @@ final class Engine {
         }
     }
 
-    void pointer(int kind, int x, int y, int clicks) {
-        event(() -> nativePointer(kind, x, y, clicks));
+    long pointer(int kind, int x, int y, int clicks) {
+        return event(() -> nativePointer(kind, x, y, clicks));
     }
 
     private float moveX, moveY;
     private boolean moveQueued;
 
     /** Only the newest of several waiting moves is delivered. */
-    void drag(float x, float y) {
+    void drag(float x, float y, boolean held) {
         synchronized (this) {
             moveX = x;
             moveY = y;
@@ -160,6 +179,7 @@ final class Engine {
                 moveQueued = false;
             }
             nativePointer(0, px, py, 0);
+            if (held && selecting) place(x, y, EXTEND);
         });
     }
 
@@ -167,9 +187,90 @@ final class Engine {
         event(this::nativeBack);
     }
 
-    void key(int key, int mods) {
-        event(() -> nativeKey(key, mods));
+    long key(int key, int mods) {
+        return event(() -> nativeKey(key, mods));
     }
+
+    /** From START to END of the text BASE becomes PART, which makes it NOW. */
+    long edit(int id, String base, int start, int end, String part, String now, int caret, int anchor) {
+        return event(() -> {
+            Field f = current;
+            int a = start, z = end, c = caret, n = anchor;
+            String to = now;
+            if (!f.text.equals(base)) {         // the application changed it meanwhile: typed at its caret
+                if (f.id != id || part.isEmpty()) return;
+                a = Math.min(f.caret, f.anchor);
+                z = Math.max(f.caret, f.anchor);
+                to = f.text.substring(0, a) + part + f.text.substring(z);
+                c = n = a + part.length();
+            }
+            nativeEdit(bytes(f.text, a), bytes(f.text, z), part.getBytes(StandardCharsets.UTF_8),
+                    bytes(to, c), bytes(to, n));
+        });
+    }
+    private static int bytes(String s, int n) {
+        return s.substring(0, n).getBytes(StandardCharsets.UTF_8).length;
+    }
+
+    static final int CARET = 0, WORD = 1, EXTEND = 2;
+
+    /** A finger at x, y (dp) puts the caret there, selects the word, or extends the selection. */
+    long touch(float x, float y, int how, boolean held) {
+        return event(() -> {
+            selecting = place(x, y, how) && held;
+            if (held) ui.post(() -> { if (listener != null) listener.onHeld(selecting); });
+        });
+    }
+    private volatile boolean selecting;
+
+    private boolean place(float x, float y, int how) {
+        render();                               // where the text is now
+        Field f = current;
+        Matrix back = new Matrix();
+        if (edited == null || f.id == 0 || !editAt.invert(back)) return false;
+        float[] p = {x, y};
+        back.mapPoints(p);
+        if (how != EXTEND && !(p[0] >= editBox.left - 10 && p[0] <= editBox.right + 10
+                && p[1] >= editBox.top - 8 && p[1] <= editBox.bottom + 8)) return false;
+        int line = edited.getLineForVertical(Math.round(p[1] - editY));
+        int at = Math.min(edited.getOffsetForHorizontal(line, p[0] - editX), f.text.length());
+        int caret = at, anchor = how == EXTEND ? f.anchor : at;
+        if (how == WORD && !f.text.isEmpty()) {
+            BreakIterator w = BreakIterator.getWordInstance();
+            w.setText(f.text);
+            caret = at >= f.text.length() ? w.last() : w.following(at);
+            anchor = w.previous();
+            if (at > 0 && !Character.isLetterOrDigit(f.text.codePointAt(anchor))) {     // beside a word: that one
+                anchor = w.preceding(at);
+                caret = w.next();
+            }
+        }
+        if (caret != f.caret || anchor != f.anchor) {
+            nativeEdit(0, 0, new byte[0], bytes(f.text, caret), bytes(f.text, anchor));
+            current = read();
+        }
+        return true;
+    }
+
+    /** Until that event has been heard, but not for long: a slow application does not freeze the keyboard. */
+    boolean waitFor(long event) {
+        synchronized (heard) {
+            long end = SystemClock.elapsedRealtime() + 300;
+            while (done < event) {
+                long left = end - SystemClock.elapsedRealtime();
+                if (left <= 0) return false;
+                try {
+                    heard.wait(left);
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                    return false;
+                }
+            }
+            return true;
+        }
+    }
+    /** The field after the last event heard. */
+    Field field() { return current; }
 
     void text(CharSequence s) {
         final int[] cps = s.toString().codePoints().toArray();
@@ -229,24 +330,67 @@ final class Engine {
         @Override public void run() {
             if (started) {
                 nativeTick();
+                Field f = read();
+                f.upto = done;                  // (only this thread writes it)
+                current = f;
+                tell(f, false);
                 if (waiting.get() == 0) render();
             }
             if (visible) glon.postDelayed(this, TICK_MS);
         }
     };
 
-    /** Deliver an event; draw when no other is waiting, and in between when they keep coming. */
-    private void event(Runnable r) {
-        waiting.incrementAndGet();
-        glon.post(() -> {
+    private final Object heard = new Object();
+    private long asks, done;                        // events given and heard, under heard
+    private volatile Field current = Field.NONE;    // written by the glon thread
+    private Field told = Field.NONE;                // glon thread
+
+    /** The field now; told to the screen when it differs from what it knows, or may. */
+    private Field read() {
+        int[] v = new int[5];
+        byte[] t = started ? nativeField(v) : null;
+        Field f = new Field();
+        if (t != null) {
+            f.id = v[0];
+            f.mode = v[1];
+            f.readOnly = v[2] != 0;
+            f.text = new String(t, StandardCharsets.UTF_8);
+            f.caret = chars(t, v[3]);
+            f.anchor = chars(t, v[4]);
+        }
+        return f;
+    }
+    private void tell(Field f, boolean always) {
+        if (!always && f.same(told)) return;
+        told = f;
+        ui.post(() -> { if (listener != null) listener.onField(f); });
+    }
+
+    /** Deliver an event; draw when no other is waiting, and in between when they keep coming. Its number. */
+    private long event(Runnable r) {
+        synchronized (heard) {
+            long n = ++asks;
+            waiting.incrementAndGet();
+            glon.post(() -> run(r, n));
+            return n;
+        }
+    }
+    private void run(Runnable r, long n) {
             int left;
             try {
                 if (started) r.run();
             } finally {
                 left = waiting.decrementAndGet();
+                Field f = read();
+                f.upto = n;
+                current = f;
+                synchronized (heard) {
+                    done = n;
+                    heard.notifyAll();
+                }
+                tell(f, left == 0);
             }
             if (started && (left == 0 || SystemClock.elapsedRealtime() - drawn > BUSY_MS)) render();
-        });
     }
 
     private void start(String app, String granted, int w, int h) {
@@ -354,6 +498,12 @@ final class Engine {
     private final RectF box = new RectF();
     private final LruCache<String, StaticLayout> layouts = new LruCache<>(400);
 
+    /** The text with the caret, as last drawn: its layout, and where. */
+    private StaticLayout edited;
+    private final Matrix editAt = new Matrix();
+    private final RectF editBox = new RectF();
+    private float editX, editY;
+
     private Frame draw(ByteBuffer b) {
         Frame f = new Frame();
         f.width = width;
@@ -361,6 +511,7 @@ final class Engine {
         f.picture = new Picture();
         Canvas c = f.picture.beginRecording(width, height);
         lastHasImages = false;
+        edited = null;
         ArrayDeque<Matrix> saved = new ArrayDeque<>();
         Matrix now = new Matrix();
         if (b.getInt() != 1) throw new IllegalStateException("frame version");
@@ -459,6 +610,13 @@ final class Engine {
                 bottom = l.getLineBottom(line);
                 if (cx + 2 > bw) ox = cx + 2 - bw;
                 if (bottom > bh) oy = bottom - bh;
+            }
+            if (at >= 0) {
+                edited = l;
+                editAt.set(now);
+                editBox.set(x, y, x + bw, y + bh);
+                editX = x - ox;
+                editY = y - oy;
             }
             c.save();
             c.clipRect(x, y, x + bw, y + bh);
@@ -619,6 +777,8 @@ final class Engine {
     private native int nativeAnswer(int q, byte[] status, byte[] detail);
     private native int nativePointer(int kind, int x, int y, int clicks);
     private native int nativeKey(int key, int mods);
+    private native byte[] nativeField(int[] v);
+    private native int nativeEdit(int start, int end, byte[] text, int caret, int anchor);
     private native int nativeChar(int codepoint);
     private native int nativeTableRow(int x, int y);
     private native int nativeWheel(int x, int y, int dx, int dy);

@@ -1,0 +1,25 @@
+;; view/android/ime_test/fields.glon -- GL-ANDROID-IME: the test application of
+;; test_gui_p2's case input and of accept_ime.py: every kind of field.
+[
+iw/changes: 0
+iw/heard: ""
+iw/f: func [w] [ form/field form/current w ]
+iw/value: func [w] [ face/value iw/f w ]
+iw/focus: func [w] [ face/focus iw/f w  widget/flush ]
+iw/changed: func [self event] [
+    iw/changes: + iw/changes 1
+    iw/heard: face/value self
+    face/set-text iw/f 'said s/from-int iw/changes
+]
+iw/clear: func [self event] [ iw/changed self event  face/set-value self "" ]
+iw/form: layout [
+    margin 14
+    one: field 30 on-change iw/changed
+    area: area 30 5 on-change iw/changed
+    secret: field 30 password
+    fixed: field 30 "fixed" read-only
+    digits: field 30 on-change iw/clear
+    said: label 30 "0"
+]
+view iw/form
+]

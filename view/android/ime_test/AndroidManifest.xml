@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- the test keyboard: an emulator only, never part of a package or the kit -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.glon.imetest" android:versionCode="1">
+    <uses-sdk android:minSdkVersion="30" android:targetSdkVersion="36" />
+    <application android:label="Glon test keyboard">
+        <service android:name=".Keys" android:permission="android.permission.BIND_INPUT_METHOD" android:exported="true">
+            <intent-filter><action android:name="android.view.InputMethod" /></intent-filter>
+            <meta-data android:name="android.view.im" android:resource="@xml/method" />
+        </service>
+    </application>
+</manifest>

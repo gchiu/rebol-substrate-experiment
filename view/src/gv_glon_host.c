@@ -163,6 +163,7 @@ struct gv_glon_host {
     char *service_part;         /* the argument's bytes sent ahead ("service part") */
     size_t service_part_len;
     /* GL-ANDROID-3: the system's Back */
+    int input_lib, input_gid, input_mode, input_ro;  /* load input.glon; the field Glon showed with the focus last */
     int back_lib, back_on, back_said;   /* load back.glon; Glon wants Back; pressed, not yet heard */
     gv_bind binds[GV_GLON_MAX_BINDS];
     int bind_count;
@@ -1102,6 +1103,8 @@ static void gv_glon_batch_command(gv_glon_host *h, const char *arg, int len) {
             gv_glon_file_command(h, line + 5, (int)strlen(line + 5));
         else if (strncmp(line, "service ", 8) == 0)
             gv_glon_service_command(h, line + 8);
+        else if (strncmp(line, "input field ", 12) == 0)
+            sscanf(line + 12, "%d %d %d", &h->input_gid, &h->input_mode, &h->input_ro);
         else if (strcmp(line, "back on") == 0) h->back_on = 1;
         else if (strcmp(line, "back off") == 0) h->back_on = 0;
         else if (strncmp(line, "next ", 5) == 0) {
@@ -1474,6 +1477,11 @@ static int gv_glon_host_load_desktop_vid(gv_glon_host *h, const char *root,
     if (with_intent && h->back_lib) {
         if (root && root[0]) snprintf(path, sizeof path, "%s/view/glon/back.glon", root);
         else snprintf(path, sizeof path, "view/glon/back.glon");
+        if (gv_load_file(h, path) != 0) return -1;
+    }
+    if (with_intent && h->input_lib) {
+        if (root && root[0]) snprintf(path, sizeof path, "%s/view/glon/input.glon", root);
+        else snprintf(path, sizeof path, "view/glon/input.glon");
         if (gv_load_file(h, path) != 0) return -1;
     }
     return gv_load_sources(h, root, app_path);
@@ -3464,6 +3472,29 @@ int gv_glon_host_back_wanted(const gv_glon_host *h) { return h && h->back_on; }
 int gv_glon_host_back(gv_glon_host *h) {
     if (!h || !h->back_on) return -1;
     h->back_said = 1;
+    return gv_glon_host_bind(h);
+}
+void gv_glon_host_use_input(gv_glon_host *h, int on) { if (h) h->input_lib = on; }
+int gv_glon_host_input(gv_glon_host *h, gv_input_field *f) {
+    memset(f, 0, sizeof *f);
+    if (!h || h->input_gid <= 0 || h->input_gid >= GV_GLON_MAX_NODES || !h->glon_to_view[h->input_gid]) return 0;
+    gv_node *n = gv_view_node(h->view, h->glon_to_view[h->input_gid]);
+    if (!n || !n->edit || n->caret <= 0) return 0;
+    f->id = h->input_gid; f->mode = h->input_mode; f->read_only = h->input_ro;
+    f->text = n->text ? n->text : "";
+    f->caret = n->caret - 1;
+    f->anchor = n->sel_anchor > 0 ? n->sel_anchor - 1 : f->caret;
+    return 1;
+}
+int gv_glon_host_input_edit(gv_glon_host *h, int start, int end, const char *text, int caret, int anchor) {
+    gv_input_field f;
+    if (!gv_glon_host_input(h, &f)) return -1;
+    int len = (int)strlen(f.text), typed = text[0] || start < end;
+    if (start < 0 || end < start || end > len || caret < 0 || anchor < 0) return -1;
+    char at[80];
+    snprintf(at, sizeof at, "%d %d %d %d %d", start, end, caret, anchor, typed);
+    if (gv_send_text(h, "input-at", at) != 0) return -1;
+    if (typed && gv_send_text(h, "view-char", text) != 0) return -1;
     return gv_glon_host_bind(h);
 }
 void gv_glon_host_use_services(gv_glon_host *h, const char *granted) {
