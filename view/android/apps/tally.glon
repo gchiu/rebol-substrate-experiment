@@ -1,0 +1,58 @@
+;; view/android/apps/tally.glon -- GL-ANDROID-2: a small application, to copy.
+;; It counts, keeps the count in view/data/tally.txt, and copies it.
+[
+ta/file: "view/data/tally.txt"
+ta/n: 0
+ta/started: 0
+ta/f: func [w] [ form/field form/current w ]
+ta/show: func [] [ face/set-text ta/f 'count s/+ "Count: " s/from-int ta/n ]
+ta/say: func [text] [ face/set-text ta/f 'status text ]
+
+;; the host's words for text files, as command lines
+ta/read: func [] [ vb/start "file read" vb/i vb/buf 0 vb/s vb/buf vk/sp vb/s vb/buf ta/file vb/end ]
+ta/save: func [] [
+    vb/start "file begin" vb/s vb/buf vk/sp vb/s vb/buf ta/file vb/end
+    vb/start "file line" vb/i vb/buf ta/n vb/end
+    vb/start "file commit" vb/i vb/buf 1 vb/end
+]
+;; a line read: "Q|N|text"
+ta/on-line: func [value] [
+    p: s/find-byte value 0 124
+    p: s/find-byte value + p 1 124
+    ta/n: parse-int s/span value + p 1 s/length value
+]
+;; "Q|ok|bytes" or "Q|error|reason"
+ta/on-saved: func [value] [
+    rest: s/span value + s/find-byte value 0 124 1 s/length value
+    ta/say either s/starts-with? rest "ok|" [ "Saved." ] [ s/+ "Not saved: " rest ]
+]
+ta/set: func [n] [ ta/n: n  ta/show  ta/save ]
+ta/add: func [self event] [ ta/set + ta/n 1 ]
+ta/clear: func [self event] [ ta/set 0 ]
+ta/copy: func [self event] [
+    clipboard/write s/from-int ta/n func [status detail] [ ta/say either = status 'ok [ "Copied." ] [ detail ] ]
+]
+
+ta/form: layout [
+    style big button look [ height 60 ]
+    margin 14
+    picture: image "view/images/tally.png" 96 96
+    count: heading "Count: 0"
+    across
+    add: big 12 "Add one" on-click ta/add
+    copy: big 8 "Copy" on-click ta/copy
+    clear: big 8 "Clear" on-click ta/clear
+    return
+    status: label 30 ""
+]
+do-event: [
+    either = current-event 'file-line [ ta/on-line current-value ] [
+    either = current-event 'file-done [ ta/show ] [
+    either = current-event 'file-saved [ ta/on-saved current-value ] [
+        intent/event current-event current-value
+        either either = ta/started 0 [ = current-event 'view-build ] [ 0 ] [ ta/started: 1  ta/read ] [ 0 ]
+    ] ] ]
+    widget/flush
+]
+view ta/form
+]

@@ -43,15 +43,29 @@ adb shell am start -n org.glon.view/.GlonActivity --es app members
 python view/android/accept.py       # needs Pillow; clears the test package's data
 ```
 
-`--package services` builds the second package, `org.glon.services`: one
-application for the photo picker, clipboard, sharing and location. Its checks,
-for an emulator only: `python view/android/accept_services.py`. Start it with
-`adb shell am start -n org.glon.services/org.glon.view.GlonActivity`.
+`intent` is a test package with six demonstrations, listed in `intent.txt`:
+`tasks` (the default, written for a phone), `members`, `forms`, `layout`,
+`gallery`, `demo`. A start command can only name one of these.
 
-`intent.txt` and `services.txt` name each package's applications and the
-services each one is given. In `intent.txt`: `tasks` (the default, written for a
-phone), `members`, `forms`, `layout`, `gallery`, `demo`. A start command can
-only name one of these.
+## Other applications: the kit (GL-ANDROID-2)
+
+`build.py` first makes `view/build/android/glon-android-kit`: the compiled
+parts, the Glon library and `glonapk.py`. With that folder an application is
+made from its Glon source and a short description, without the NDK, a Java
+compiler or this repository. Its guide is `kit/README.md`.
+
+`apps/tasks.app`, `apps/services.app` and `apps/tally.app` are descriptions;
+`--package tasks`, `services` or `tally` builds one with the repository's own test key.
+
+```sh
+python view/android/build.py --package kit
+python view/android/kit_test.py       # descriptions, packages, signing; no device
+python view/android/accept_kit.py     # an emulator only: runs, saves, updates by key
+python view/android/accept_services.py   # an emulator only: org.glon.services
+```
+
+The six Intent demonstrations still go through `build.py`, because a
+description names one application.
 
 ## Tested
 
@@ -86,4 +100,4 @@ this work. Of the other cases, 32 stop at their set-up on both.
 - If Android ends the process, unsaved input is lost.
 - One application per process; extra windows and embedded X11 or WebKit
   components do not exist here.
-- Debug signing only: not for a store.
+- No Google Play format (AAB). Release signing: `kit/README.md`.

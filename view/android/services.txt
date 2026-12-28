@@ -1,1 +1,0 @@
-services view/android/apps/services.glon clipboard photo share location location-precise
