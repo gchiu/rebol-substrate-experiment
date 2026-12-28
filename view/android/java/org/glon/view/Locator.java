@@ -41,8 +41,8 @@ final class Locator implements LocationListener {
 
     static final int NONE = 0, APPROXIMATE = 1, PRECISE = 2;
     private static final String[] LEVEL = { "none", "approximate", "precise" };
-    private static final long GOOD_METRES = 100;        // a precise request looks no further
-    private static final long SETTLE_MS = 10_000;       // how long it waits for better than its first
+    private static final long GOOD_METRES = 30;         // a precise request looks no further
+    private static final long SETTLE_MS = 20_000;       // after this long, the best so far will do
     private static final long APPROXIMATE_EVERY = 600;  // seconds: Android's own limit
 
     private final Context context;
@@ -54,7 +54,7 @@ final class Locator implements LocationListener {
     private final Map<String, String> asked = new TreeMap<>();      // source -> what became of it
     private final Runnable tick = this::tick, late = this::late;
     private GnssStatus.Callback sky;
-    private Location best;
+    private Location best, kept;        // kept: the remembered one, if it was recent enough
     private long begun;
     private int seen, used;
     private boolean ended;
@@ -104,8 +104,11 @@ final class Locator implements LocationListener {
         }
         Location l = remembered();
         if (l != null && age(l) <= maxAge) {
-            fixed(l, ", remembered");
-            return;
+            best = kept = l;
+            if (level != PRECISE || l.getAccuracy() <= GOOD_METRES) {
+                fixed(l, ", remembered");
+                return;
+            }
         }
         boolean any = false;
         for (String p : sources(manager)) {
@@ -123,12 +126,16 @@ final class Locator implements LocationListener {
                 asked.put(p, "missing");
             }
         }
+        if (!any && best != null) {
+            late();
+            return;
+        }
         if (!any) {
             end("unavailable", "no source of locations is on\n" + sourcesNow());
             return;
         }
         if (level == PRECISE) watchSky();
-        ui.postDelayed(late, seconds * 1000L);
+        ui.postDelayed(late, best == null ? seconds * 1000L : Math.min(seconds * 1000L, SETTLE_MS));
         if (trace) tick();
     }
 
@@ -158,9 +165,9 @@ final class Locator implements LocationListener {
         if (level != PRECISE || best.getAccuracy() <= GOOD_METRES) fixed(best, "");
         else {
             // roughly, for now: a better one may follow
-            long left = seconds * 1000L - (SystemClock.elapsedRealtime() - begun);
+            long left = Math.min(seconds * 1000L, SETTLE_MS) - waited();
             ui.removeCallbacks(late);
-            ui.postDelayed(late, Math.max(0, Math.min(left, SETTLE_MS)));
+            ui.postDelayed(late, Math.max(0, left));
         }
     }
 
@@ -206,7 +213,7 @@ final class Locator implements LocationListener {
 
     private void late() {
         if (best != null) {
-            fixed(best, "");
+            fixed(best, best == kept ? ", remembered" : "");
             return;
         }
         StringBuilder s = new StringBuilder("no location in ").append(seconds).append(" s\n").append(sourcesNow());

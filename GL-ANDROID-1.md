@@ -65,7 +65,7 @@ application is in use.
 | `photo/pick` | the system photo picker; before Android 13 without it, the document picker | nothing: only the chosen photo is seen |
 | `share/text`, `share/image` | the share list; a picture through one read-only grant | nothing |
 | `location/get` | about where; at most 10 minutes old | `location`: approximate |
-| `location/get-precise` | at most 30 seconds old; stops at 100 m or better | `location-precise`: precise |
+| `location/get-precise` | at most 30 seconds old when asked; stops at 30 m or better, or with the best after 20 seconds, a remembered one included | `location-precise`: precise |
 | `location/find` | the same, with your own time and age, and what happens meanwhile | either |
 | `location/status` | permission, sources on and off; looks for nothing | `location` |
 
@@ -101,7 +101,8 @@ phone's own log then showed the same for all three failed requests.
    It says that it was remembered, and how old it is.
 2. Otherwise all sources that are on are asked together: `fused`, `network`
    and `gps`. The first answer ends an approximate request. A precise one ends
-   at 100 m or better, or 10 seconds after a rougher first answer.
+   at 30 m or better; after 20 seconds the best so far is the answer, and
+   without any it goes on to its own time limit.
 3. The end says why: what each source did, satellites seen and used (precise
    only), and the age of the last location.
 

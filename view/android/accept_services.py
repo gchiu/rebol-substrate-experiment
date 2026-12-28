@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """GL-ANDROID-1 acceptance: the four services on an emulator (1080x2400, 420 dpi).
 
-    GLON_PKG=org.glon.services python view/android/accept_services.py [clipboard|share|photo|permission|approximate|precise|failures|gps|interrupt|killed ...]
+    GLON_PKG=org.glon.services python view/android/accept_services.py [clipboard|share|photo|permission|approximate|precise|settle|failures|gps|interrupt|killed ...]
 
 Installs nothing. Clears the test package's data, adds one picture to the
 emulator's gallery and gives it a made-up location: for an emulator only.
@@ -214,11 +214,22 @@ def precise():
     start('services', clear=True); allow('precise'); mock()
     try:
         start('services'); press(PRECISELY, 1); fix('gps', 12); check('found', answered(1) == 'ok' and 'precise, 12 m' in how(), how()); time.sleep(.5); shot('sv-precise')
-        mock(); press(PRECISELY, .6); fix('network', 900); time.sleep(2.2); shot('sv-waiting')
+        mock(); press(PRECISELY, .6); fix('network', 100); time.sleep(2.2); shot('sv-waiting')
         check('a rough one is not the end', len(said()) == 1); fix('gps', 15)
         check('a better one is', answered(2) == 'ok' and '15 m' in how(), how())
-        mock(); t = time.time(); press(PRECISELY, .6); fix('network', 900); got = answered(3, 16)
-        check('nothing better in 10 s: the rough one', got == 'ok' and '900 m' in how() and 8 < time.time() - t < 15, f'{how()} {time.time() - t:.0f} s')
+        mock(); fix('fused', 100); t = time.time(); press(PRECISELY, 1); check('a rough remembered one is not enough', len(said()) == 2)
+        fix('network', 900); got = answered(3, 26)
+        check('nothing better in 20 s: the remembered one, not a worse new one', got == 'ok' and '100 m' in how() and 18 < time.time() - t < 25, f'{how()} {time.time() - t:.0f} s')
+        check('no errors in the log', *clean())
+    finally:
+        unmock()
+
+
+def settle():
+    start('services', clear=True); allow('precise'); mock()
+    try:
+        start('services'); t = time.time(); press(PRECISELY, .6); fix('network', 900); got = answered(1, 26)
+        check('only a rough one in 20 s: that one', got == 'ok' and '900 m' in how() and 18 < time.time() - t < 25, f'{how()} {time.time() - t:.0f} s')
         check('no errors in the log', *clean())
     finally:
         unmock()
@@ -290,7 +301,7 @@ def killed():
 
 
 
-for name in sys.argv[1:] or ['clipboard', 'share', 'photo', 'permission', 'approximate', 'precise', 'failures', 'gps', 'interrupt', 'killed']:
+for name in sys.argv[1:] or ['clipboard', 'share', 'photo', 'permission', 'approximate', 'precise', 'settle', 'failures', 'gps', 'interrupt', 'killed']:
     print(f'-- {name}'); globals()[name]()
 print('FAILED: ' + ', '.join(bad) if bad else 'all passed')
 sys.exit(bool(bad))

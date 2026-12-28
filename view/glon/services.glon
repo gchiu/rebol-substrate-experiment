@@ -149,7 +149,8 @@ share/image: func [file handler] [ service/ask "share" "image" file :handler ]
 ;;
 ;; location/get: about where, in a kilometre or two; at most 10 minutes old
 ;; location/get-precise: a service of its own, "location-precise", that the
-;; application must have been given; at most 30 seconds old
+;; application must have been given; at most 30 seconds old when asked.  30 metres or better
+;; ends it; after 20 seconds the best so far does, however rough
 location/get: func [seconds handler] [ location/find "location" "get" seconds 600 :handler ]
 location/get-precise: func [seconds handler] [ location/find "location-precise" "get" seconds 30 :handler ]
 ;; service "location" or "location-precise"; max-age in seconds: an older
