@@ -218,8 +218,8 @@ def precise():
         check('a rough one is not the end', len(said()) == 1); fix('gps', 15)
         check('a better one is', answered(2) == 'ok' and '15 m' in how(), how())
         mock(); fix('fused', 100); t = time.time(); press(PRECISELY, 1); check('a rough remembered one is not enough', len(said()) == 2)
-        fix('network', 900); got = answered(3, 26)
-        check('nothing better in 20 s: the remembered one, not a worse new one', got == 'ok' and '100 m' in how() and 18 < time.time() - t < 25, f'{how()} {time.time() - t:.0f} s')
+        fix('network', 900); time.sleep(1.5); press(STOP, .8); shot('sv-stopped-best')
+        check('stopped: no answer from Android, the best so far stays on the screen', [x[1] for x in said()] == ['ok', 'ok', 'stopped'], str(said()))
         check('no errors in the log', *clean())
     finally:
         unmock()
@@ -228,8 +228,8 @@ def precise():
 def settle():
     start('services', clear=True); allow('precise'); mock()
     try:
-        start('services'); t = time.time(); press(PRECISELY, .6); fix('network', 900); got = answered(1, 26)
-        check('only a rough one in 20 s: that one', got == 'ok' and '900 m' in how() and 18 < time.time() - t < 25, f'{how()} {time.time() - t:.0f} s')
+        start('services'); t = time.time(); press(PRECISELY, .6); fix('fused', 100); time.sleep(1); fix('network', 900); got = answered(1, 68); time.sleep(.5); shot('sv-rough')
+        check('only rough ones in 60 s: the best of them', got == 'ok' and '100 m' in how() and 58 < time.time() - t < 66, f'{how()} {time.time() - t:.0f} s')
         check('no errors in the log', *clean())
     finally:
         unmock()

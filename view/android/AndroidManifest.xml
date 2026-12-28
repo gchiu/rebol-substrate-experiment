@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="org.glon.view"
-    android:versionCode="4"
-    android:versionName="0.1.3-experimental">
+    android:versionCode="5"
+    android:versionName="0.1.4-experimental">
     <!-- no permissions: no network, no shared storage. build.py adds what the
          packaged applications' services need (GL-ANDROID-1) -->
     <!--PERMISSIONS-->

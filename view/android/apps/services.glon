@@ -69,28 +69,52 @@ sd/look: func [] [
         sd/diagnose
     ]
 ]
-sd/known: func [text after] [ either s/= text "" [ "" ] [ s/+ text after ] ]
+sd/sky: func [seen used] [ either s/= seen "" [ "" ] [ s/+ "Satellites: " s/+ seen s/+ " seen, " s/+ used " used" ] ]
+sd/place: func [lat lon metres age source] [
+    sd/lines s/+ "Latitude " lat sd/lines s/+ "Longitude " lon
+        sd/lines s/+ "Within " s/+ metres s/+ " m, " s/+ age " s old" s/+ "From " source
+]
+sd/so-far: ""               ;; the best place so far, in words, for Stop
+sd/stars: ""
 sd/waiting: func [kind d] [
-    sd/request: s/+ kind s/+ ", " s/+ block-at d 0 " s"
-    sd/found: sd/lines block-at d 1 s/+ sd/known block-at d 2 " m so far  "
-        s/+ sd/known block-at d 3 " satellites, " sd/known block-at d 4 " used"
+    sd/request: s/+ kind s/+ ", looking, " s/+ block-at d 0 " s"
+    sd/stars: sd/sky block-at d 3 block-at d 4
+    sd/so-far: either s/= block-at d 2 "" [ "" ] [ sd/place block-at d 5 block-at d 6 block-at d 2 block-at d 7 block-at d 8 ]
+    sd/found: sd/lines block-at d 1 either s/= sd/so-far "" [ sd/stars ] [ sd/lines sd/so-far sd/stars ]
     sd/diagnose
 ]
+sd/took: func [ms] [ either < ms 1000 [ s/+ s/from-int ms " ms" ] [ s/+ s/from-int / ms 1000 " s" ] ]
+;; why a precise request found only a rough place
+sd/rough: func [d] [
+    either s/= block-at d 5 "approximate" [ "only approximate is allowed" ] [
+    either s/= block-at d 9 "asked" [ "GPS gave no location" ] [
+    either s/= block-at d 9 "answered" [ "GPS was not exact either" ] [ "GPS was not available" ] ] ]
+]
 sd/arrived: func [kind d] [
-    sd/request: s/+ kind s/+ ", ok after " s/+ s/from-int block-at d 6 " ms"
-    sd/found: sd/lines s/+ "Latitude " s/+ block-at d 0 s/+ ", longitude " block-at d 1
-        sd/lines s/+ "Within " s/+ s/from-int block-at d 2 s/+ " m, " s/+ s/from-int block-at d 3 " s old"
-            s/+ "From " s/+ block-at d 4 s/+ " (" s/+ block-at d 5 ")"
+    sd/found: sd/lines sd/place block-at d 0 block-at d 1 s/from-int block-at d 2 s/from-int block-at d 3 block-at d 4
+        sd/sky block-at d 7 block-at d 8
+    sd/request: s/+ kind s/+ ", found after " sd/took block-at d 6
+    either s/= kind "precise" [
+        either > block-at d 2 30 [
+            sd/request: sd/lines s/+ "only roughly, after " sd/took block-at d 6 sd/rough d
+        ] [ 0 ]
+    ] [ 0 ]
     sd/look
 ]
 sd/ended: func [kind status why] [
     sd/request: s/+ kind s/+ ": " sd/why status
     sd/found: why
+    either = status 'cancelled [
+        either s/= sd/so-far "" [ 0 ] [
+            sd/request: s/+ kind ": stopped; the best so far"
+            sd/found: sd/lines sd/so-far sd/stars
+        ]
+    ] [ 0 ]
     sd/look
 ]
 sd/find: func [name kind seconds] [
     either = sd/asked 0 [
-        sd/request: s/+ kind ", asking"  sd/found: ""
+        sd/request: s/+ kind ", asking"  sd/found: ""  sd/so-far: ""  sd/stars: ""
         sd/look
         face/set-enabled sd/f 'stop 1
         sd/asked: location/find name "trace" seconds either s/= name "location" [ 600 ] [ 30 ] func [status d] [

@@ -150,20 +150,25 @@ share/image: func [file handler] [ service/ask "share" "image" file :handler ]
 ;; location/get: about where, in a kilometre or two; at most 10 minutes old
 ;; location/get-precise: a service of its own, "location-precise", that the
 ;; application must have been given; at most 30 seconds old when asked.  30 metres or better
-;; ends it; after 20 seconds the best so far does, however rough
+;; ends it; otherwise it looks for all its seconds, and the best is the answer,
+;; however rough: see its metres
 location/get: func [seconds handler] [ location/find "location" "get" seconds 600 :handler ]
 location/get-precise: func [seconds handler] [ location/find "location-precise" "get" seconds 30 :handler ]
 ;; service "location" or "location-precise"; max-age in seconds: an older
 ;; location is not taken.  op "trace": the handler also hears, once a second,
-;; 'more [ seconds sources metres-so-far satellites-seen satellites-used ]
-;; (text; "" if not known)
+;; 'more [ seconds sources metres satellites-seen satellites-used lat lon age
+;; source ], the best so far (text; "" if not known).  ok: [ lat lon metres age
+;; source level milliseconds satellites-seen satellites-used gps ]; gps is
+;; "answered", "asked" (nothing came), "off" ... or ""
 location/find: func [name op seconds max-age handler] [
     service/ask name op s/+ s/from-int seconds s/+ " " s/from-int max-age func [status d] [
         handler status either = status 'ok [
             reduce [ service/part d 0 service/part d 1 parse-int service/part d 2 parse-int service/part d 3
-                     service/part d 4 service/part d 5 parse-int service/part d 6 ]
+                     service/part d 4 service/part d 5 parse-int service/part d 6
+                     service/part d 7 service/part d 8 service/part d 9 ]
         ] [ either = status 'more [
-            reduce [ service/part d 0 service/part d 1 service/part d 2 service/part d 3 service/part d 4 ]
+            reduce [ service/part d 0 service/part d 1 service/part d 2 service/part d 3 service/part d 4
+                     service/part d 5 service/part d 6 service/part d 7 service/part d 8 ]
         ] [ d ] ]
     ]
 ]

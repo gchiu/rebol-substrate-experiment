@@ -7041,6 +7041,8 @@ static int sv_says(const char *want) {
 static int sv_where(const char *want) {      /* the location's lines have it */
     char a[900];
     igs(a, sizeof a, "face/text " SVF("where-said"));
+    /* a value is read back in 200 characters at most: the rest on its own */
+    if (strlen(a) > 190) igs(a + 190, (int)sizeof a - 190, "s/span face/text " SVF("where-said") " 190 s/length face/text " SVF("where-said"));
     if (strstr(a, want)) return 1;
     fprintf(stderr, "  the location says \"%s\", not \"%s\"\n", a, want);
     return 0;
@@ -7069,11 +7071,11 @@ static void case_services(void) {
     CHECK(sv_press(SVF("where")) == 0 && sv_n == 1 && !strcmp(sv_what, "location trace") && !strcmp(sv_arg, "20 600"));
     for (int i = 0; i < 5; i++) CHECK(gv_glon_host_tick(h) == 0);
     CHECK(resize(700, 500) == 0 && resize(1200, 700) == 0 && sv_where("approximate, asking"));
-    CHECK(sv_answer(sv_q[0], "more", "3|gps asked, network answered|900|7|0") == 0 && sv_where("approximate, 3 s") && sv_where("900 m so far  7 satellites, 0 used"));
-    CHECK(sv_answer(sv_q[0], "more", "4|gps asked|||") == 0 && sv_where("approximate, 4 s"));
-    CHECK(sv_answer(sv_q[0], "ok", "-41.286500|174.776200|1800|3|gps, remembered|approximate|12") == 0 && sv_where("approximate, ok after 12 ms"));
-    CHECK(sv_where("Latitude -41.286500, longitude 174.776200") && sv_where("Within 1800 m, 3 s old") && sv_where("From gps, remembered (approximate)") && sv_where("Allowed: approximate"));
-    CHECK(sv_answer(sv_q[0], "ok", "0|0|0|0|x|y|1") == -1 && sv_answer(sv_q[0], "more", "9||||") == -1 && sv_where("Latitude -41"));        /* a second answer is dropped */
+    CHECK(sv_answer(sv_q[0], "more", "3|gps asked, network answered|900|7|0|-41.2|174.7|2|network") == 0 && sv_where("approximate, looking, 3 s") && sv_where("Latitude -41.2\nLongitude 174.7\nWithin 900 m, 2 s old\nFrom network\nSatellites: 7 seen, 0 used"));
+    CHECK(sv_answer(sv_q[0], "more", "4|gps asked|||||||") == 0 && sv_where("approximate, looking, 4 s"));
+    CHECK(sv_answer(sv_q[0], "ok", "-41.286500|174.776200|1800|3|gps, remembered|approximate|12|||") == 0 && sv_where("approximate, found after 12 ms"));
+    CHECK(sv_where("Latitude -41.286500\nLongitude 174.776200") && sv_where("Within 1800 m, 3 s old") && sv_where("From gps, remembered") && sv_where("Allowed: approximate"));
+    CHECK(sv_answer(sv_q[0], "ok", "0|0|0|0|x|y|1|||") == -1 && sv_answer(sv_q[0], "more", "9||||||||") == -1 && sv_where("Latitude -41"));        /* a second answer is dropped */
     CHECK(sv_answer(999, "ok", "") == -1);
     for (int i = 0; i < 7; i++) {
         CHECK(sv_press(SVF("where")) == 0 && sv_answer(sv_q[sv_n - 1], words[i], "why") == 0 && sv_where(said[i]));
@@ -7084,7 +7086,19 @@ static void case_services(void) {
     CHECK(sv_answer(sv_stopped, "ok", "1|1|1|1") == -1 && sv_where("approximate: Cancelled."));
     /* precise is a service of its own */
     CHECK(sv_press(SVF("exact")) == 0 && !strcmp(sv_what, "location-precise trace") && !strcmp(sv_arg, "60 30"));
-    CHECK(sv_answer(sv_q[sv_n - 1], "ok", "1.5|2.5|8|0|gps|precise|4100") == 0 && sv_where("Within 8 m, 0 s old") && sv_where("From gps (precise)"));
+    CHECK(sv_answer(sv_q[sv_n - 1], "ok", "1.5|2.5|8|0|gps|precise|4100|12|7|answered") == 0 && sv_where("Request: precise, found after 4 s\nLatitude 1.5") && sv_where("Within 8 m, 0 s old\nFrom gps\nSatellites: 12 seen, 7 used"));
+    /* a rough place is not called precise, and the reason is told */
+    { const char *gps[] = { "precise|60004|3|0|asked", "precise|60004|9|4|answered", "precise|60004|||off", "approximate|300|||asked" };
+      const char *why[] = { "only roughly, after 60 s\nGPS gave no location", "only roughly, after 60 s\nGPS was not exact either",
+                            "only roughly, after 60 s\nGPS was not available", "only roughly, after 300 ms\nonly approximate is allowed" };
+      for (int i = 0; i < 4; i++) {
+        char a[200]; snprintf(a, sizeof a, "1.5|2.5|100|19|fused|%s", gps[i]);
+        CHECK(sv_press(SVF("exact")) == 0 && sv_answer(sv_q[sv_n - 1], "ok", a) == 0 && sv_where(why[i]) && sv_where("Within 100 m, 19 s old"));
+      } }
+    /* Stop keeps the best so far, and nothing of an earlier request */
+    CHECK(sv_press(SVF("exact")) == 0 && sv_answer(sv_q[sv_n - 1], "more", "5|gps asked|100|4|0|1.5|2.5|5|fused") == 0);
+    CHECK(sv_press(SVF("stop")) == 0 && sv_where("precise: stopped; the best so far\nLatitude 1.5\nLongitude 2.5\nWithin 100 m") && sv_where("Satellites: 4 seen, 0 used"));
+    CHECK(sv_press(SVF("exact")) == 0 && sv_press(SVF("stop")) == 0 && sv_where("precise: Cancelled."));
     /* a photo is shown and can be shared; a missing file leaves a placeholder, not a failure */
     CHECK(sv_press(SVF("pick")) == 0 && sv_answer(sv_q[sv_n - 1], "ok", "view/images/check.png|16|16") == 0 && sv_says("Photo: 16 x 16"));
     CHECK(sv_press(SVF("share-photo")) == 0 && !strcmp(sv_what, "share image") && !strcmp(sv_arg, "view/images/check.png"));

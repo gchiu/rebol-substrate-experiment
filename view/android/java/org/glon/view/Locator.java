@@ -42,7 +42,6 @@ final class Locator implements LocationListener {
     static final int NONE = 0, APPROXIMATE = 1, PRECISE = 2;
     private static final String[] LEVEL = { "none", "approximate", "precise" };
     private static final long GOOD_METRES = 30;         // a precise request looks no further
-    private static final long SETTLE_MS = 20_000;       // after this long, the best so far will do
     private static final long APPROXIMATE_EVERY = 600;  // seconds: Android's own limit
 
     private final Context context;
@@ -135,7 +134,7 @@ final class Locator implements LocationListener {
             return;
         }
         if (level == PRECISE) watchSky();
-        ui.postDelayed(late, best == null ? seconds * 1000L : Math.min(seconds * 1000L, SETTLE_MS));
+        ui.postDelayed(late, seconds * 1000L);
         if (trace) tick();
     }
 
@@ -162,13 +161,8 @@ final class Locator implements LocationListener {
         if (ended || age(l) > Math.max(maxAge, 30)) return;
         asked.put(String.valueOf(l.getProvider()), "answered");
         if (best == null || l.getAccuracy() <= best.getAccuracy()) best = l;
+        // a rough one is not the end of a precise request: a better one may follow
         if (level != PRECISE || best.getAccuracy() <= GOOD_METRES) fixed(best, "");
-        else {
-            // roughly, for now: a better one may follow
-            long left = Math.min(seconds * 1000L, SETTLE_MS) - waited();
-            ui.removeCallbacks(late);
-            ui.postDelayed(late, Math.max(0, left));
-        }
     }
 
     @Override public void onProviderDisabled(String p) {
@@ -203,12 +197,13 @@ final class Locator implements LocationListener {
 
     // ---- what to say ------------------------------------------------------------
 
-    /** "seconds|sources|metres of the best so far or empty|satellites seen|used" */
+    /** "seconds|sources|metres|satellites seen|used|latitude|longitude|age|source": the best so far, or empty */
     private void tick() {
         if (ended) return;
         ui.postDelayed(tick, 1000);
         report.waiting(waited() / 1000 + "|" + sourcesNow() + "|" + (best == null ? "" : Math.round(best.getAccuracy())) + "|"
-                + (sky == null ? "|" : seen + "|" + used));
+                + satellites() + "|" + (best == null ? "|||" : String.format(Locale.ROOT, "%.6f|%.6f|%d|%s", best.getLatitude(),
+                best.getLongitude(), age(best), best.getProvider() + (best == kept ? ", remembered" : ""))));
     }
 
     private void late() {
@@ -227,12 +222,15 @@ final class Locator implements LocationListener {
         end("timeout", s.toString());
     }
 
-    /** "latitude|longitude|metres|age in seconds|source|level|milliseconds it took" */
+    /** "seen|used", empty if nobody counted */
+    private String satellites() { return sky == null ? "|" : seen + "|" + used; }
+
+    /** "latitude|longitude|metres|age in seconds|source|level|milliseconds it took|satellites seen|used|what became of GPS" */
     private void fixed(Location l, String how) {
         // for the log: everything but the place
         Log.i("glon", "location: from " + l.getProvider() + how + ", " + LEVEL[level] + ", " + Math.round(l.getAccuracy()) + " m, " + age(l) + " s old");
-        end("ok", String.format(Locale.ROOT, "%.6f|%.6f|%d|%d|%s%s|%s|%d", l.getLatitude(), l.getLongitude(),
-                Math.round(l.getAccuracy()), age(l), l.getProvider(), how, LEVEL[level], waited()));
+        end("ok", String.format(Locale.ROOT, "%.6f|%.6f|%d|%d|%s%s|%s|%d|%s|%s", l.getLatitude(), l.getLongitude(),
+                Math.round(l.getAccuracy()), age(l), l.getProvider(), how, LEVEL[level], waited(), satellites(), asked.getOrDefault("gps", "")));
     }
 
     /** The newest that Android still has from any source; nothing is switched on for it. */
