@@ -88,13 +88,15 @@ def native(t, abi, profile):
 # GL-ANDROID-1: a package asks Android only for what the services of its own
 # applications need. apps/PACKAGE.txt: "name path service ..." per application
 PACKAGES = {'intent': ('org.glon.view', 'Glon Intent'), 'services': ('org.glon.services', 'Glon Services')}
-NEEDS = {
-    'clipboard': ('', ''),
-    'photo': ('', ''),
-    'share': ('', '<provider android:name=".SharedImage" android:authorities="ID.shared" '
-                  'android:exported="false" android:grantUriPermissions="true" />'),
-    'location': ('<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />\n    '
-                 '<uses-feature android:name="android.hardware.location" android:required="false" />', ''),
+PERMIT = '<uses-permission android:name="android.permission.ACCESS_{}_LOCATION" />'
+GPS = '<uses-feature android:name="android.hardware.location{}" android:required="false" />'
+NEEDS = {   # service: (lines for the manifest, lines for its application)
+    'clipboard': ([], []),
+    'photo': ([], []),
+    'share': ([], ['<provider android:name=".SharedImage" android:authorities="ID.shared" '
+                   'android:exported="false" android:grantUriPermissions="true" />']),
+    'location': ([PERMIT.format('COARSE'), GPS.format('')], []),
+    'location-precise': ([PERMIT.format('COARSE'), PERMIT.format('FINE'), GPS.format(''), GPS.format('.gps')], []),
 }
 
 
@@ -107,7 +109,7 @@ def manifest(name, work):
     used = sorted({s for a in app_list(name) for s in a[2:]})
     text = (HERE / 'AndroidManifest.xml').read_text()
     for mark, k in (('PERMISSIONS', 0), ('COMPONENTS', 1)):
-        text = text.replace(f'<!--{mark}-->', '\n    '.join(NEEDS[s][k] for s in used if NEEDS[s][k]))
+        text = text.replace(f'<!--{mark}-->', '\n    '.join(sorted({line for s in used for line in NEEDS[s][k]}, reverse=True)))
     out = work / 'AndroidManifest.xml'
     out.write_text(text.replace('"ID.', f'"{ident}.').replace('"LABEL"', f'"{label}"'))
     return out, ident

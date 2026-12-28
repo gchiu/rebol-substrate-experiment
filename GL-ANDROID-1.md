@@ -44,7 +44,8 @@ event service              "Q|status|detail"
 1. `view/android/PACKAGE.txt` names each packaged application and **the
    services it is given**. Any other service is `refused` in C, before Java.
 2. `build.py` asks Android only for what those services need. `org.glon.view`
-   has no permissions. `org.glon.services` has one: approximate location.
+   has no permissions. `org.glon.services` asks for approximate and precise
+   location, because its application is given both services.
 3. The person decides when it is used: the location question, the photo picker
    and the share list are Android's own.
 
@@ -57,7 +58,10 @@ application: all Glon code in one application shares them.
 | `clipboard/read`, `clipboard/write` | plain text; reading only for the window in use | nothing |
 | `photo/pick` | the system photo picker; before Android 13 without it, the document picker | nothing: only the chosen photo is seen |
 | `share/text`, `share/image` | the share list; a picture through one read-only grant | nothing |
-| `location/get` | one approximate fix, 1 to 120 seconds | approximate location |
+| `location/get` | about where; at most 10 minutes old | `location`: approximate |
+| `location/get-precise` | at most 30 seconds old; stops at 100 m or better | `location-precise`: precise |
+| `location/find` | the same, with your own time and age, and what happens meanwhile | either |
+| `location/status` | permission, sources on and off; looks for nothing | `location` |
 
 - A chosen photo is copied upright, at most 1,600 pixels on its longest side,
   without its place, time or camera. The next one replaces it.
@@ -65,6 +69,42 @@ application: all Glon code in one application shares them.
   anything was sent.
 - `share/image` takes only a PNG or JPEG below the application's `view` folder.
 - The log has each request's number and status, never its content.
+
+## Location (GL-ANDROID-1.1)
+
+**What was wrong.** On a real phone every request timed out, while Maps worked.
+The first version asked one source, `fused`, once, with
+`LocationManager.getCurrentLocation` and the approximate permission. In
+Android's source (`LocationProviderManager`, `FusedLocationProvider`, 12 and 14):
+
+- an application with only that permission gets a new location every 10 minutes
+  at most, also while others get exact ones;
+- `getCurrentLocation` gives back nothing older than 30 seconds, yet does not
+  ask the source again before those 10 minutes are over. **Between 30 seconds
+  and 10 minutes after the last one, it can only time out;**
+- an approximate request to `fused` does not turn GPS on if there is a network
+  source, so without a network nothing answers.
+
+The second point was reproduced on an emulator: with a location 33 seconds old,
+the request timed out and Android's log shows the source was never asked. That
+these are what happened on the phone is likely, not proven: the phone's own log
+was not seen.
+
+**Now** (`Locator.java`; no Google Play Services):
+
+1. A remembered location, young enough for the request, is the answer at once.
+   It says that it was remembered, and how old it is.
+2. Otherwise all sources that are on are asked together: `fused`, `network`
+   and `gps`. The first answer ends an approximate request. A precise one ends
+   at 100 m or better, or 10 seconds after a rougher first answer.
+3. The end says why: what each source did, satellites seen and used (precise
+   only), and the age of the last location.
+
+The person may allow less than was asked for. Then the location is approximate
+and says so. GPS that starts cold needs open sky and often more than 30
+seconds; with an approximate permission Android 11 does not give it at all.
+
+The log says which source answered, how exactly and how old; never where.
 
 ## Interruptions
 
@@ -108,9 +148,14 @@ than a few times a second.
   series, no provider, and refused services.
 - **Emulator**, Android 17, x86_64 (`view/android/accept_services.py`): each
   service done, cancelled, denied, unavailable and timed out; the picker turned
-  twice, its activity removed, Home, and the process killed. The location was a
-  made-up one.
+  twice, its activity removed, Home, and the process killed. Location:
+  permission refused, approximate, precise, precise asked but approximate kept;
+  remembered; only GPS on; all sources off; one switched off meanwhile; location
+  off; stopped, with a late answer; timeout. **All these places were made up**,
+  by test sources or by the emulator's GPS.
+- **A real phone** (28 December 2026, by Graham): choosing and showing a photo
+  work. Location failed in the first version; the repair is not yet tried there.
 
-Not tested: a real phone, Android 11 to 16, the document picker, a real
+Not tested: the repaired location on a real phone, Android 11 to 16, the document picker, a real
 location, a clipboard over the limit, and what a receiving application does
 with a shared picture beyond Android's own preview.

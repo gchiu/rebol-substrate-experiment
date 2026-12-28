@@ -138,14 +138,40 @@ share/text: func [text handler] [ service/ask "share" "text" text :handler ]
 share/image: func [file handler] [ service/ask "share" "image" file :handler ]
 
 ;; ---- where the device is, once -----------------------------------------------------
-;; within seconds (1 to 120).  ok: [ latitude longitude metres age ]: degrees as
-;; text ("-41.2865"), the radius it is accurate to, and its age in seconds
-location/get: func [seconds handler] [
-    service/ask "location" "get" s/from-int seconds func [status d] [
+;; within seconds (1 to 120).  ok:
+;;     [ latitude longitude metres age source level took ]
+;; degrees as text ("-41.2865"), the radius it is accurate to, its age in
+;; seconds, what found it, "approximate" or "precise" (the person may allow
+;; less than was asked for), and the milliseconds the request took.
+;;
+;; location/get: about where, in a kilometre or two; at most 10 minutes old
+;; location/get-precise: a service of its own, "location-precise", that the
+;; application must have been given; at most 30 seconds old
+location/get: func [seconds handler] [ location/find "location" "get" seconds 600 :handler ]
+location/get-precise: func [seconds handler] [ location/find "location-precise" "get" seconds 30 :handler ]
+;; service "location" or "location-precise"; max-age in seconds: an older
+;; location is not taken.  op "trace": the handler also hears, once a second,
+;; 'more [ seconds sources metres-so-far satellites-seen satellites-used ]
+;; (text; "" if not known)
+location/find: func [name op seconds max-age handler] [
+    service/ask name op s/+ s/from-int seconds s/+ " " s/from-int max-age func [status d] [
         handler status either = status 'ok [
-            reduce [ service/part d 0 service/part d 1 parse-int service/part d 2 parse-int service/part d 3 ]
-        ] [ d ]
+            reduce [ service/part d 0 service/part d 1 parse-int service/part d 2 parse-int service/part d 3
+                     service/part d 4 service/part d 5 parse-int service/part d 6 ]
+        ] [ either = status 'more [
+            reduce [ service/part d 0 service/part d 1 service/part d 2 service/part d 3 service/part d 4 ]
+        ] [ d ] ]
     ]
+]
+;; asks nobody and looks for nothing.  ok: [ level on sources ]: what the
+;; person allows ("none" "approximate" "precise"), whether location is "on" or
+;; "off", and its sources, each with on or off
+location/status: func [handler] [
+    service/ask "location" "status" "" func [status d] [
+        handler status either = status 'ok [ reduce [ service/part d 0 service/part d 1 service/part d 2 ] ] [ d ]
+    ]
+]
+]
 ]
 ]
 ]

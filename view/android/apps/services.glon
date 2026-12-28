@@ -10,7 +10,7 @@ sd/say: func [text] [ face/set-text sd/f 'said text ]
 sd/why: func [status] [
     either = status 'cancelled [ "Cancelled." ] [
     either = status 'denied [ "Not allowed." ] [
-    either = status 'unavailable [ "Not available here, or not now." ] [
+    either = status 'unavailable [ "Not available." ] [
     either = status 'timeout [ "No answer in time." ] [
     either = status 'busy [ "Still busy with the last one." ] [
     either = status 'refused [ "This application may not use that." ] [ "That did not work." ] ] ] ] ] ]
@@ -52,25 +52,64 @@ sd/share-photo: func [self event] [
         either = status 'ok [ sd/say "Sharing was offered." ] [ sd/failed "Share" status d ]
     ]
 ]
-sd/locate: func [self event] [
-    either = sd/asked 0 [
-        sd/say "Looking for this device..."
-        face/set-text sd/f 'where "Stop"
-        sd/asked: location/get 20 func [status d] [
-            sd/asked: 0
-            face/set-text sd/f 'where "Where am I?"
-            either = status 'ok [
-                sd/say s/+ "Latitude " s/+ block-at d 0 s/+ sd/nl s/+ "Longitude " s/+ block-at d 1 s/+ sd/nl s/+ "Within "
-                    s/+ s/from-int block-at d 2 " m"
-            ] [ sd/failed "Location" status d ]
-        ]
-    ] [ service/stop sd/asked ]
+
+;; ---- the location, with what is known about it while it is looked for
+sd/allowed: "?"  sd/sources: "?"  sd/request: "none yet"  sd/found: ""
+sd/lines: func [a b] [ s/+ a s/+ sd/nl b ]
+sd/diagnose: func [] [
+    face/set-text sd/f 'where-said sd/lines s/+ "Allowed: " sd/allowed sd/lines s/+ "Sources: " sd/sources
+        sd/lines s/+ "Request: " sd/request sd/found
 ]
+sd/look: func [] [
+    location/status func [status d] [
+        either = status 'ok [
+            sd/allowed: block-at d 0
+            sd/sources: either s/= block-at d 1 "on" [ block-at d 2 ] [ "location is switched off" ]
+        ] [ sd/allowed: "-"  sd/sources: sd/why status ]
+        sd/diagnose
+    ]
+]
+sd/known: func [text after] [ either s/= text "" [ "" ] [ s/+ text after ] ]
+sd/waiting: func [kind d] [
+    sd/request: s/+ kind s/+ ", " s/+ block-at d 0 " s"
+    sd/found: sd/lines block-at d 1 s/+ sd/known block-at d 2 " m so far  "
+        s/+ sd/known block-at d 3 " satellites, " sd/known block-at d 4 " used"
+    sd/diagnose
+]
+sd/arrived: func [kind d] [
+    sd/request: s/+ kind s/+ ", ok after " s/+ s/from-int block-at d 6 " ms"
+    sd/found: sd/lines s/+ "Latitude " s/+ block-at d 0 s/+ ", longitude " block-at d 1
+        sd/lines s/+ "Within " s/+ s/from-int block-at d 2 s/+ " m, " s/+ s/from-int block-at d 3 " s old"
+            s/+ "From " s/+ block-at d 4 s/+ " (" s/+ block-at d 5 ")"
+    sd/look
+]
+sd/ended: func [kind status why] [
+    sd/request: s/+ kind s/+ ": " sd/why status
+    sd/found: why
+    sd/look
+]
+sd/find: func [name kind seconds] [
+    either = sd/asked 0 [
+        sd/request: s/+ kind ", asking"  sd/found: ""
+        sd/look
+        face/set-enabled sd/f 'stop 1
+        sd/asked: location/find name "trace" seconds either s/= name "location" [ 600 ] [ 30 ] func [status d] [
+            either = status 'more [ sd/waiting kind d ] [
+                sd/asked: 0
+                face/set-enabled sd/f 'stop 0
+                either = status 'ok [ sd/arrived kind d ] [ sd/ended kind status d ]
+            ]
+        ]
+    ] [ 0 ]
+]
+sd/about: func [self event] [ sd/find "location" "approximate" 20 ]
+sd/exactly: func [self event] [ sd/find "location-precise" "precise" 60 ]
+sd/stop: func [self event] [ either = sd/asked 0 [ 0 ] [ service/stop sd/asked ] ]
 
 sd/form: layout [
     margin 14
     heading "System services"
-    note: area 30 3 "Kia ora! 你好，世界"
+    note: area 30 2 "Kia ora! 你好，世界"
     across
     copy: button "Copy" on-click sd/copy
     paste: button "Paste" on-click sd/paste
@@ -79,11 +118,16 @@ sd/form: layout [
     pick: button "Choose photo" on-click sd/pick
     share-photo: button "Share photo" on-click sd/share-photo disabled
     return
-    photo: image "view/images/landscape.jpg" 340 220
+    photo: image "view/images/landscape.jpg" 260 160
     return
-    where: button 12 "Where am I?" on-click sd/locate
+    said: area 30 2 read-only
     return
-    said: area 30 3 read-only
+    where: button "Roughly" on-click sd/about
+    exact: button "Precisely" on-click sd/exactly
+    stop: button "Stop" on-click sd/stop disabled
+    return
+    where-said: area 30 9 read-only
 ]
 view sd/form
+sd/look
 ]

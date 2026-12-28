@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """GL-ANDROID-1 acceptance: the four services on an emulator (1080x2400, 420 dpi).
 
-    GLON_PKG=org.glon.services python view/android/accept_services.py [clipboard|share|photo|location|interrupt|killed ...]
+    GLON_PKG=org.glon.services python view/android/accept_services.py [clipboard|share|photo|permission|approximate|precise|failures|gps|interrupt|killed ...]
 
 Installs nothing. Clears the test package's data, adds one picture to the
 emulator's gallery and gives it a made-up location: for an emulator only.
@@ -12,10 +12,11 @@ os.environ['GLON_PKG'] = 'org.glon.services'
 from device import *
 from PIL import Image, ImageChops
 
-COPY, PASTE, SHARE = (141, 465), (372, 465), (674, 465)
-PICK, SHARE_PHOTO, WHERE = (241, 565), (657, 565), (241, 1263)
-NOTE_BOX, PHOTO_BOX = (45, 206, 1030, 398), (40, 636, 925, 1190)
-COARSE = 'android.permission.ACCESS_COARSE_LOCATION'
+COPY, PASTE, SHARE = (141, 407), (372, 407), (674, 407)
+PICK, SHARE_PHOTO = (241, 507), (657, 507)
+ROUGHLY, PRECISELY, STOP = (169, 1215), (484, 1215), (771, 1215)
+NOTE_BOX, PHOTO_BOX = (45, 206, 1030, 340), (100, 570, 660, 980)
+COARSE, FINE = 'android.permission.ACCESS_COARSE_LOCATION', 'android.permission.ACCESS_FINE_LOCATION'
 bad = []
 
 
@@ -27,7 +28,9 @@ def check(what, ok, more=''):
 def press(at, wait=.6): sh('input tap %d %d' % at); time.sleep(wait)
 
 
-def said(): return re.findall(r'service (\d+): (\w+)', sh('logcat -d -s glon'))
+def said():
+    """(number, status) of each ended request; location/status looks for nothing and is left out"""
+    return re.findall(r'service (\d+) (?!location status)[a-z-]+ [a-z]+: (\w+)', sh('logcat -d -s glon'))
 
 
 def answered(n, seconds=6):
@@ -97,10 +100,10 @@ def choose():
 def clipboard():
     start('services', clear=True); a = shot('sv-1')
     press(COPY); check('copy', answered(1) == 'ok')
-    press((900, 350), 1.2); text('XYZ', .5); key('KEYCODE_BACK', wait=1)
+    press((900, 300), 1.2); text('XYZ', .5); key('KEYCODE_BACK', wait=1)
     b = shot('sv-typed'); check('the note was changed', differ(a, b, NOTE_BOX) > .0005)
     press(PASTE); check('paste', answered(2) == 'ok')
-    press((900, 1700), .5); c = shot('sv-pasted')
+    press((900, 2100), .5); c = shot('sv-pasted')
     check('the Chinese text came back as it was', differ(a, c, NOTE_BOX) < .004, str(differ(a, c, NOTE_BOX)))
     check('no errors in the log', *clean())
 
@@ -136,35 +139,113 @@ def photo():
     check('no errors in the log', *clean())
 
 
-def test_provider(on):
-    if on:
-        sh('appops set 2000 android:mock_location allow'); sh('cmd location set-location-enabled true')
-        for p in ('fused', 'network'): sh(f'cmd location providers add-test-provider {p}; cmd location providers set-test-provider-enabled {p} true')
-    else:
-        for p in ('fused', 'network'): sh(f'cmd location providers remove-test-provider {p}')
+MOCK = ('fused', 'network', 'gps')
 
 
-def location():
-    sh(f'pm clear {PKG}; pm reset-permissions {PKG}'); test_provider(True)
+def mock(on=MOCK):
+    """sources under this test's control, new ones: they remember nothing. on: those that are switched on"""
+    # switching location off is what makes Android forget
+    sh('appops set 2000 android:mock_location allow; cmd location set-location-enabled false; sleep .3; cmd location set-location-enabled true')
+    sh('; '.join(f'cmd location providers remove-test-provider {p}; cmd location providers add-test-provider {p}; '
+                 f'cmd location providers set-test-provider-enabled {p} {str(p in on).lower()}' for p in MOCK))
+    own_window()
+
+
+def own_window():
+    """close what Play services says about location being off"""
+    time.sleep(.6)
+    for _ in range(3):
+        if re.search(r'mCurrentFocus=.*(org.glon.services|launcher|null)', sh('dumpsys window | grep mCurrentFocus')): return
+        key('KEYCODE_BACK', wait=.6)
+
+
+def unmock(): sh('; '.join(f'cmd location providers remove-test-provider {p}' for p in MOCK))
+
+
+def fix(source, metres=20): sh(f'cmd location providers set-test-provider-location {source} --location -41.286500,174.776200 --accuracy {metres}')
+
+
+def how():
+    """what the last location was, without the place"""
+    a = re.findall(r'location: (from .*)', sh('logcat -d -s glon'))
+    return a[-1].strip() if a else ''
+
+
+def allow(level):
+    sh(f'pm revoke {PKG} {FINE}; pm revoke {PKG} {COARSE}')
+    if level: sh(f'pm grant {PKG} {COARSE}')
+    if level == 'precise': sh(f'pm grant {PKG} {FINE}')
+
+
+def permission():
+    sh(f'pm clear {PKG}; pm reset-permissions {PKG}'); mock()
     try:
         start('services', clear=True)
-        press(WHERE); check('the permission is asked for only now', on_top('(?i)permission')); time.sleep(.5); shot('sv-permission')
-        at = find('(?i)deny_button|don.t allow'); press(at or (1, 1)); check('no: denied', answered(1) == 'denied')
-        press(WHERE); at = find('(?i)allow_foreground|while using'); press(at or (1, 1), .3)
-        for _ in range(3):
-            sh('for p in fused network; do cmd location providers set-test-provider-location $p --location -41.286500,174.776200 --accuracy 1500; done'); time.sleep(.3)
-        check('yes: a location', answered(2) == 'ok'); time.sleep(.5); shot('sv-location')
-        # Android gives a fix of the last 30 s at once: without one, it has to wait
-        test_provider(False); test_provider(True)
-        t = time.time(); press(WHERE, .8); press(WHERE); check('stopped by the application', len(said()) == 2 and time.time() - t < 6); shot('sv-stopped')
-        sh('cmd location set-location-enabled false'); time.sleep(.5)
-        press(WHERE); check('location switched off: unavailable', answered(3) == 'unavailable')
-        sh('cmd location set-location-enabled true'); time.sleep(.5)
-        t = time.time(); press(WHERE); press((900, 1700), 0)
-        got = answered(4, 26); check('nothing within 20 s: timeout', got == 'timeout' and 17 < time.time() - t < 25, f'{got} {time.time() - t:.0f} s'); shot('sv-timeout')
+        press(ROUGHLY); check('the permission is asked for only now', on_top('(?i)permission')); time.sleep(.5); shot('sv-permission')
+        press(find('(?i)deny_button|don.t allow') or (1, 1)); check('no: denied', answered(1) == 'denied'); time.sleep(.5); shot('sv-denied')
+        press(ROUGHLY); press(find('(?i)allow_foreground|while using') or (1, 1), .4); fix('fused')
+        check('approximate allowed: found', answered(2) == 'ok' and ', approximate,' in how(), how())
+        # precise is asked for again; keeping approximate is an answer too
+        mock(); press(PRECISELY); check('precise is another question', on_top('(?i)permission')); time.sleep(.5); shot('sv-permission-precise')
+        press(find('(?i)no_upgrade|keep approx|deny_button|don.t allow') or (1, 1), .4); fix('fused')
+        check('kept approximate: an approximate location, and it says so', answered(3) == 'ok' and ', approximate,' in how(), how())
         check('no errors in the log', *clean())
     finally:
-        test_provider(False)
+        unmock()
+
+
+def approximate():
+    start('services', clear=True); allow('approximate'); mock()
+    try:
+        start('services'); press(ROUGHLY, 1); fix('fused'); check('found', answered(1) == 'ok', how()); time.sleep(33)
+        # GL-ANDROID-1.1: here the first version always timed out
+        t = time.time(); press(ROUGHLY, .3); got = answered(2, 5); time.sleep(.5); shot('sv-remembered')
+        check('33 s later: the remembered one, with its age', got == 'ok' and time.time() - t < 6 and 'remembered' in how() and int(re.search(r'(\d+) s old', how())[1]) >= 33, how())
+        mock(('gps',)); press(ROUGHLY, 1); fix('gps'); check('only GPS is on: found by GPS', answered(3) == 'ok' and how().startswith('from gps'), how())
+        check('no errors in the log', *clean())
+    finally:
+        unmock()
+
+
+def precise():
+    start('services', clear=True); allow('precise'); mock()
+    try:
+        start('services'); press(PRECISELY, 1); fix('gps', 12); check('found', answered(1) == 'ok' and 'precise, 12 m' in how(), how()); time.sleep(.5); shot('sv-precise')
+        mock(); press(PRECISELY, .6); fix('network', 900); time.sleep(2.2); shot('sv-waiting')
+        check('a rough one is not the end', len(said()) == 1); fix('gps', 15)
+        check('a better one is', answered(2) == 'ok' and '15 m' in how(), how())
+        mock(); t = time.time(); press(PRECISELY, .6); fix('network', 900); got = answered(3, 16)
+        check('nothing better in 10 s: the rough one', got == 'ok' and '900 m' in how() and 8 < time.time() - t < 15, f'{how()} {time.time() - t:.0f} s')
+        check('no errors in the log', *clean())
+    finally:
+        unmock()
+
+
+def gps():
+    """the emulator's own GPS, no test source: satellites and all, but still a made-up place"""
+    unmock(); start('services', clear=True); allow('precise')
+    sh('cmd location set-location-enabled false; sleep .3; cmd location set-location-enabled true'); own_window()
+    start('services'); press(PRECISELY, 1); adb('emu', 'geo', 'fix', '174.7762', '-41.2865')
+    check("the emulator's GPS answers", answered(1, 30) == 'ok' and 'precise' in how(), how()); time.sleep(.5); shot('sv-gps')
+    check('no errors in the log', *clean())
+
+
+def failures():
+    start('services', clear=True); allow('precise'); mock()
+    try:
+        start('services'); press(PRECISELY, 1.5); press(STOP, .8); shot('sv-stopped')
+        check('stopped', 'location-precise trace: stopped' in sh('logcat -d -s glon'))
+        n = len(said()); fix('gps'); fix('fused'); time.sleep(1); check('a late location changes nothing', len(said()) == n)
+        sh('cmd location set-location-enabled false'); time.sleep(.5); own_window(); press(ROUGHLY)
+        check('location switched off: unavailable', answered(n + 1) == 'unavailable'); shot('sv-off')
+        mock(()); time.sleep(.5); press(ROUGHLY); check('no source on: unavailable', answered(n + 2) == 'unavailable'); time.sleep(.4); shot('sv-no-source')
+        mock(('gps',)); time.sleep(.3); press(PRECISELY, 1); sh('cmd location providers set-test-provider-enabled gps false')
+        check('the last source goes off meanwhile: unavailable', answered(n + 3) == 'unavailable')
+        mock(); t = time.time(); press(ROUGHLY); got = answered(n + 4, 26); time.sleep(.5); shot('sv-timeout')
+        check('nothing within 20 s: timeout', got == 'timeout' and 17 < time.time() - t < 25, f'{got} {time.time() - t:.0f} s')
+        check('no errors in the log', *clean())
+    finally:
+        unmock(); sh('cmd location set-location-enabled true')
 
 
 def interrupt():
@@ -206,7 +287,7 @@ def killed():
 
 
 
-for name in sys.argv[1:] or ['clipboard', 'share', 'photo', 'location', 'interrupt', 'killed']:
+for name in sys.argv[1:] or ['clipboard', 'share', 'photo', 'permission', 'approximate', 'precise', 'failures', 'gps', 'interrupt', 'killed']:
     print(f'-- {name}'); globals()[name]()
 print('FAILED: ' + ', '.join(bad) if bad else 'all passed')
 sys.exit(bool(bad))

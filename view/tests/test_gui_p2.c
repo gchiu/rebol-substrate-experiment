@@ -91,7 +91,7 @@ static int dispatched;
 static Uint32 win_target;
 static int c1_windows;      /* GLON-VIEW-PREP-1: c1-accept loads the window library */
 static int fold_case;                /* NAME-fold: with view/glon/intent_fold.glon */
-static const char *services_grant = "clipboard photo share location";
+static const char *services_grant = "clipboard photo share location location-precise";
 static int pump(void) {
     gv_event evs[256];
     int n = 0, rc = 0;
@@ -7023,6 +7023,8 @@ static int sv_q[40], sv_n, sv_stopped;
 static char sv_what[64], sv_arg[12000];
 static void sv_ask(void *ctx, int q, const char *name, const char *op, const char *arg) {
     (void)ctx;
+    /* the demo looks at the state after each request: answered at once, not counted */
+    if (!strcmp(op, "status")) { gv_glon_host_service_answer(h, q, "ok", "approximate|on|gps on, network off"); return; }
     if (sv_n < 40) sv_q[sv_n++] = q;
     snprintf(sv_what, sizeof sv_what, "%s %s", name, op);
     snprintf(sv_arg, sizeof sv_arg, "%s", arg);
@@ -7036,6 +7038,13 @@ static int sv_says(const char *want) {
     fprintf(stderr, "  said \"%s\", not \"%s\"\n", a, want);
     return 0;
 }
+static int sv_where(const char *want) {      /* the location's lines have it */
+    char a[900];
+    igs(a, sizeof a, "face/text " SVF("where-said"));
+    if (strstr(a, want)) return 1;
+    fprintf(stderr, "  the location says \"%s\", not \"%s\"\n", a, want);
+    return 0;
+}
 static int sv_answer(int q, const char *status, const char *detail) {
     int rc = gv_glon_host_service_answer(h, q, status, detail);
     return gv_glon_host_bind(h) == 0 ? rc : -9;
@@ -7043,8 +7052,8 @@ static int sv_answer(int q, const char *status, const char *detail) {
 static int sv_run(const char *src) { return gv_glon_host_run(h, src) == 0 && gv_glon_host_deliver(h) == 0 && gv_glon_host_bind(h) == 0 ? 0 : -1; }
 static void case_services(void) {
     static const char *const words[] = { "cancelled", "denied", "unavailable", "timeout", "busy", "refused", "error" };
-    static const char *const said[] = { "Location: Cancelled.", "Location: Not allowed.", "Location: Not available", "Location: No answer in time.",
-                                        "Location: Still busy", "Location: This application may not", "Location: That did not work." };
+    static const char *const said[] = { "approximate: Cancelled.", "approximate: Not allowed.", "approximate: Not available", "approximate: No answer in time.",
+                                        "approximate: Still busy", "approximate: This application may not", "approximate: That did not work." };
     char a[600];
     /* no provider: the clipboard is the desktop's, the others are unavailable */
     CHECK(sv_press(SVF("copy")) == 0 && sv_says("Copied."));
@@ -7052,24 +7061,30 @@ static void case_services(void) {
     igs(a, sizeof a, "face/text " SVF("note")); CHECK(!strcmp(a, "Kia ora! \xe4\xbd\xa0\xe5\xa5\xbd\xef\xbc\x8c\xe4\xb8\x96\xe7\x95\x8c"));
     CHECK(sv_press(SVF("pick")) == 0 && sv_says("Photo: Not available"));
     CHECK(sv_press(SVF("share")) == 0 && sv_says("Share: Not available"));
-    CHECK(sv_press(SVF("where")) == 0 && sv_says("Location: Not available"));
+    CHECK(sv_press(SVF("where")) == 0 && sv_where("approximate: Not available") && sv_where("Allowed: -"));
     CHECK(gint("list/length service/open") == 0);
     /* a provider: nothing is heard until it answers, however late */
     gv_service_provider p = { sv_ask, sv_stop, NULL };
     gv_glon_host_set_service_provider(h, &p);
-    CHECK(sv_press(SVF("where")) == 0 && sv_n == 1 && !strcmp(sv_what, "location get") && !strcmp(sv_arg, "20"));
+    CHECK(sv_press(SVF("where")) == 0 && sv_n == 1 && !strcmp(sv_what, "location trace") && !strcmp(sv_arg, "20 600"));
     for (int i = 0; i < 5; i++) CHECK(gv_glon_host_tick(h) == 0);
-    CHECK(resize(700, 500) == 0 && resize(1200, 700) == 0 && sv_says("Looking"));
-    CHECK(sv_answer(sv_q[0], "ok", "-41.286500|174.776200|1800|3") == 0 && sv_says("Latitude -41.286500\nLongitude 174.776200\nWithin 1800 m"));
-    CHECK(sv_answer(sv_q[0], "ok", "0|0|0|0") == -1 && sv_says("Latitude -41"));        /* a second answer is dropped */
+    CHECK(resize(700, 500) == 0 && resize(1200, 700) == 0 && sv_where("approximate, asking"));
+    CHECK(sv_answer(sv_q[0], "more", "3|gps asked, network answered|900|7|0") == 0 && sv_where("approximate, 3 s") && sv_where("900 m so far  7 satellites, 0 used"));
+    CHECK(sv_answer(sv_q[0], "more", "4|gps asked|||") == 0 && sv_where("approximate, 4 s"));
+    CHECK(sv_answer(sv_q[0], "ok", "-41.286500|174.776200|1800|3|gps, remembered|approximate|12") == 0 && sv_where("approximate, ok after 12 ms"));
+    CHECK(sv_where("Latitude -41.286500, longitude 174.776200") && sv_where("Within 1800 m, 3 s old") && sv_where("From gps, remembered (approximate)") && sv_where("Allowed: approximate"));
+    CHECK(sv_answer(sv_q[0], "ok", "0|0|0|0|x|y|1") == -1 && sv_answer(sv_q[0], "more", "9||||") == -1 && sv_where("Latitude -41"));        /* a second answer is dropped */
     CHECK(sv_answer(999, "ok", "") == -1);
     for (int i = 0; i < 7; i++) {
-        CHECK(sv_press(SVF("where")) == 0 && sv_answer(sv_q[sv_n - 1], words[i], "why") == 0 && sv_says(said[i]));
+        CHECK(sv_press(SVF("where")) == 0 && sv_answer(sv_q[sv_n - 1], words[i], "why") == 0 && sv_where(said[i]));
     }
-    CHECK(sv_press(SVF("where")) == 0 && sv_answer(sv_q[sv_n - 1], "nonsense", "") == 0 && sv_says("Location: That did not work."));
+    CHECK(sv_press(SVF("where")) == 0 && sv_answer(sv_q[sv_n - 1], "nonsense", "") == 0 && sv_where("approximate: That did not work."));
     /* stopped by the application: heard at once; the provider's late answer is dropped */
-    CHECK(sv_press(SVF("where")) == 0 && sv_press(SVF("where")) == 0 && sv_says("Location: Cancelled.") && sv_stopped == sv_q[sv_n - 1]);
-    CHECK(sv_answer(sv_stopped, "ok", "1|1|1|1") == -1 && sv_says("Location: Cancelled."));
+    CHECK(sv_press(SVF("where")) == 0 && sv_press(SVF("stop")) == 0 && sv_where("approximate: Cancelled.") && sv_stopped == sv_q[sv_n - 1]);
+    CHECK(sv_answer(sv_stopped, "ok", "1|1|1|1") == -1 && sv_where("approximate: Cancelled."));
+    /* precise is a service of its own */
+    CHECK(sv_press(SVF("exact")) == 0 && !strcmp(sv_what, "location-precise trace") && !strcmp(sv_arg, "60 30"));
+    CHECK(sv_answer(sv_q[sv_n - 1], "ok", "1.5|2.5|8|0|gps|precise|4100") == 0 && sv_where("Within 8 m, 0 s old") && sv_where("From gps (precise)"));
     /* a photo is shown and can be shared; a missing file leaves a placeholder, not a failure */
     CHECK(sv_press(SVF("pick")) == 0 && sv_answer(sv_q[sv_n - 1], "ok", "view/images/check.png|16|16") == 0 && sv_says("Photo: 16 x 16"));
     CHECK(sv_press(SVF("share-photo")) == 0 && !strcmp(sv_what, "share image") && !strcmp(sv_arg, "view/images/check.png"));
@@ -7113,7 +7128,7 @@ static void case_services_words(void) {
 static void case_services_refused(void) {
     gv_service_provider p = { sv_ask, sv_stop, NULL };
     gv_glon_host_set_service_provider(h, &p);
-    CHECK(sv_press(SVF("where")) == 0 && sv_says("Location: This application may not") && sv_n == 0);
+    CHECK(sv_press(SVF("where")) == 0 && sv_where("approximate: This application may not") && sv_n == 0);
     CHECK(sv_press(SVF("pick")) == 0 && sv_says("Photo: This application may not") && sv_n == 0);
     CHECK(sv_press(SVF("copy")) == 0 && sv_n == 1 && sv_answer(sv_q[0], "ok", "") == 0 && sv_says("Copied."));
     printf("services-refused: only the clipboard was given; the others never reach the provider\n");

@@ -75,8 +75,8 @@ this work. Of the other cases, 32 stop at their set-up on both.
 
 ## Not tested, or missing
 
-- **Real phones:** the first version ran on one (28 December 2026). Folding and
-  the services have not been tried on any.
+- **Real phones:** the first version ran on one (28 December 2026), and so did
+  the photo picker. The repaired location has not been tried on any.
 - Android 11 to 16 (the package allows 11 and later), tablets, foldables.
 - Input methods that compose (Chinese, Japanese). Chinese text can be shown,
   copied and pasted through the services.

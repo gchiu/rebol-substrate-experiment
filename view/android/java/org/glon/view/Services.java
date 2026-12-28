@@ -8,17 +8,12 @@ import android.content.ClipDescription;
 import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.Intent;
-import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
 import android.graphics.ImageDecoder;
-import android.location.Location;
-import android.location.LocationManager;
 import android.net.Uri;
 import android.os.Build;
-import android.os.CancellationSignal;
 import android.os.Handler;
 import android.os.Looper;
-import android.os.SystemClock;
 import android.os.ext.SdkExtensions;
 import android.provider.MediaStore;
 import android.util.Log;
@@ -28,8 +23,9 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.util.HashMap;
-import java.util.Locale;
 import java.util.Map;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /**
  * Android's side of the services bridge (GL-ANDROID-1.md): a fixed list of
@@ -54,8 +50,10 @@ final class Services {
     private final Handler ui = new Handler(Looper.getMainLooper());
     private static final Runnable NOTHING = () -> { };
     private final Map<Integer, Runnable> open = new HashMap<>();     // request -> what stopping it takes
+    private final Map<Integer, String> names = new HashMap<>();       // for the log
     private Activity activity;                              // while it is on the screen
-    private int photoQ, permissionQ, permissionSeconds;     // 0: none; one of each at a time
+    private int photoQ, permissionQ;     // 0: none; one of each at a time
+    private Runnable permitted;                             // what the permission is wanted for
 
     Services(Context c, Answers a) {
         context = c;
@@ -67,6 +65,7 @@ final class Services {
     void ask(int q, String name, String op, String arg) {
         ui.post(() -> {
             open.put(q, NOTHING);
+            names.put(q, name + " " + op);
             try {
                 begin(q, name + " " + op, arg);
             } catch (RuntimeException e) {
@@ -79,7 +78,9 @@ final class Services {
     void stop(int q) {
         ui.post(() -> {
             Runnable r = open.remove(q);
-            if (r != null) r.run();
+            if (r == null) return;
+            Log.i("glon", "service " + q + " " + names.remove(q) + ": stopped");
+            r.run();
         });
     }
 
@@ -121,8 +122,8 @@ final class Services {
         if (!open.containsKey(q)) return;
         // empty: the question was interrupted, which is not a no
         if (results.length == 0) done(q, "cancelled", "the question was interrupted");
-        else if (results[0] == PackageManager.PERMISSION_GRANTED) locate(q, permissionSeconds);
-        else done(q, "denied", "the location permission was not given");
+        else if (Locator.granted(context) != Locator.NONE) permitted.run();
+        else done(q, "denied", "the location permission was not given\nAndroid stops asking after two refusals:\nthen only its settings can change it");
     }
 
     // ---- the services (screen thread) ------------------------------------------
@@ -134,14 +135,19 @@ final class Services {
             case "photo pick": photoPick(q); break;
             case "share text": share(q, new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, arg)); break;
             case "share image": shareImage(q, arg); break;
-            case "location get": location(q, arg); break;
+            case "location get": location(q, arg, false, false); break;
+            case "location trace": location(q, arg, false, true); break;
+            case "location-precise get": location(q, arg, true, false); break;
+            case "location-precise trace": location(q, arg, true, true); break;
+            case "location status":
+            case "location-precise status": done(q, "ok", Locator.status(context)); break;
             default: done(q, "unavailable", "this version for Android does not offer " + what);
         }
     }
 
     private void done(int q, String status, String detail) {
         if (open.remove(q) == null) return;
-        Log.i("glon", "service " + q + ": " + status);          // never what was copied, chosen or located
+        Log.i("glon", "service " + q + " " + names.remove(q) + ": " + status);          // never what was copied, chosen or located
         answers.answer(q, status, detail == null ? "" : detail);
     }
 
@@ -256,19 +262,21 @@ final class Services {
         share(q, i);
     }
 
-    private void location(int q, String arg) {
-        int seconds;
-        try {
-            seconds = Integer.parseInt(arg);
-        } catch (NumberFormatException e) {
-            seconds = 0;
-        }
+    /**
+     * arg: "seconds" "greatest age in seconds". Precise is a service of its own:
+     * the application must have been given it. If the person allows only the
+     * approximate location, that is the answer, and it says so.
+     */
+    private void location(int q, String arg, boolean precise, boolean trace) {
+        Matcher m = Pattern.compile("(\\d{1,3}) (\\d{1,5})").matcher(arg);
+        int seconds = m.matches() ? Integer.parseInt(m.group(1)) : 0;
         if (seconds < 1 || seconds > 120) {
             done(q, "error", "the time must be 1 to 120 seconds");
             return;
         }
-        if (context.checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED) {
-            locate(q, seconds);
+        Runnable locate = () -> locate(q, seconds, Integer.parseInt(m.group(2)), precise, trace);
+        if (Locator.granted(context) >= (precise ? Locator.PRECISE : Locator.APPROXIMATE)) {
+            locate.run();
             return;
         }
         if (offScreen(q)) return;
@@ -277,40 +285,22 @@ final class Services {
             return;
         }
         permissionQ = q;
-        permissionSeconds = seconds;
-        activity.requestPermissions(new String[] { Manifest.permission.ACCESS_COARSE_LOCATION }, PERMISSION);
+        permitted = locate;
+        String coarse = Manifest.permission.ACCESS_COARSE_LOCATION;     // Android wants both asked together
+        activity.requestPermissions(precise ? new String[] { Manifest.permission.ACCESS_FINE_LOCATION, coarse } : new String[] { coarse }, PERMISSION);
     }
 
-    private void locate(int q, int seconds) {
-        LocationManager m = context.getSystemService(LocationManager.class);
-        String by = null;
-        if (m != null && m.isLocationEnabled())
-            for (String p : new String[] { "fused", LocationManager.NETWORK_PROVIDER })      // approximate is enough
-                if (by == null && m.getAllProviders().contains(p) && m.isProviderEnabled(p)) by = p;
-        if (by == null) {
-            done(q, "unavailable", "location is switched off or missing");
-            return;
-        }
-        CancellationSignal c = new CancellationSignal();
-        Runnable late = () -> {
-            c.cancel();
-            done(q, "timeout", "no location within " + seconds + " s");
-        };
-        open.put(q, () -> {
-            ui.removeCallbacks(late);
-            c.cancel();
-        });
-        ui.postDelayed(late, seconds * 1000L);
-        m.getCurrentLocation(by, c, ui::post, l -> {
-            if (c.isCanceled()) return;
-            ui.removeCallbacks(late);
-            if (l == null) done(q, "unavailable", "this device has no location now");
-            else done(q, "ok", describe(l));
-        });
-    }
+    private void locate(int q, int seconds, int maxAge, boolean precise, boolean trace) {
+        Locator l = new Locator(context, ui, seconds, maxAge, precise, trace, new Locator.Report() {
+            @Override public void waiting(String detail) {
+                if (open.containsKey(q)) answers.answer(q, "more", detail);
+            }
 
-    private static String describe(Location l) {
-        long age = (SystemClock.elapsedRealtimeNanos() - l.getElapsedRealtimeNanos()) / 1_000_000_000L;
-        return String.format(Locale.ROOT, "%.6f|%.6f|%d|%d", l.getLatitude(), l.getLongitude(), Math.round(l.getAccuracy()), Math.max(0, age));
+            @Override public void end(String status, String detail) {
+                done(q, status, detail);
+            }
+        });
+        open.put(q, l::stop);
+        l.start();
     }
 }
