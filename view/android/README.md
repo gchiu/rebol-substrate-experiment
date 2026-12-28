@@ -114,8 +114,8 @@ this work. Of the other cases, 32 stop at their set-up on both.
 - **Real phones:** tried on one, Android 13 (28 December 2026): the photo picker
   and location work. GPS alone has not been shown there.
 - Android 11 to 16 (the package allows 11 and later), tablets, foldables.
-- Voice dictation, and any real keyboard but Gboard 17.2 on an emulator, are not
-  tested by us (see GL-ANDROID-IME.md for what was, and how).
+- Any keyboard but Gboard. Gboard was tried on an emulator and on that phone,
+  with voice dictation there only (GL-ANDROID-IME.md).
 - **Accessibility:** a screen reader sees one empty view.
 - No "next field" key, no handles to drag the ends of a selection, and no undo.
 - A field holds at most 3,900 bytes (1,300 Chinese characters). An area does not
