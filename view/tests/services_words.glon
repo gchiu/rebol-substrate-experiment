@@ -11,6 +11,15 @@ tw/too-long: func [] [
     tw/text: s/+ tw/text tw/text  tw/text: s/+ tw/text tw/text  tw/text: s/+ tw/text tw/text
     share/text tw/text :tw/keep
 ]
+;; an application that fails between an argument and its request
+tw/half: func [] [ vb/start service/k-text vb/s vb/buf "secret " vb/end  service/send-parts "left over" 0 ]
+tw/short: func [] [ share/text "short" :tw/keep ]
+;; n times a three-byte character and k more bytes
+tw/exact: func [n k] [
+    tw/text: "" loop/for 0 10 func [i] [ tw/text: s/+ tw/text "世" ]
+    tw/ten: tw/text  tw/text: "" loop/for 0 / n 10 func [i] [ tw/text: s/+ tw/text tw/ten ]
+    share/text s/+ tw/text s/span "xxxxxxxxxxxxxxxxxxxx" 0 k :tw/keep
+]
 tw/read: func [] [ clipboard/read :tw/keep ]
 tw/stream: func [] [ tw/n: 0  service/ask "location" "get" "9" :tw/keep ]
 tw/count-busy: func [s d] [ either = s 'busy [ tw/busy: + tw/busy 1 ] [ 0 ] ]

@@ -207,6 +207,7 @@ final class Services {
      */
     private void receive(int q, Uri from) {
         String status = "ok", detail;
+        File made = null;
         try {
             Bitmap b = ImageDecoder.decodeBitmap(ImageDecoder.createSource(context.getContentResolver(), from), (d, info, s) -> {
                 d.setAllocator(ImageDecoder.ALLOCATOR_SOFTWARE);
@@ -222,8 +223,7 @@ final class Services {
             try (OutputStream o = new FileOutputStream(out)) {
                 if (!b.compress(alpha ? Bitmap.CompressFormat.PNG : Bitmap.CompressFormat.JPEG, 90, o)) throw new IOException("not written");
             }
-            File[] old = dir.listFiles();
-            if (old != null) for (File f : old) if (!f.equals(out)) f.delete();
+            made = out;
             detail = RECEIVED + "/" + name + "|" + b.getWidth() + "|" + b.getHeight();
             b.recycle();
         } catch (IOException | RuntimeException | OutOfMemoryError e) {
@@ -231,7 +231,13 @@ final class Services {
             detail = "the photo could not be read (" + e.getClass().getSimpleName() + ")";
         }
         String s = status, t = detail;
-        ui.post(() -> done(q, s, t));
+        File kept = made;
+        ui.post(() -> {
+            // stopped while it was copied: the application keeps the photo it had
+            if (kept != null && !open.containsKey(q)) kept.delete();
+            else if (kept != null) for (File f : kept.getParentFile().listFiles()) if (!f.equals(kept)) f.delete();
+            done(q, s, t);
+        });
     }
 
     private File root() {

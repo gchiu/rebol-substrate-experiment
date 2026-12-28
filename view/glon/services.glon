@@ -27,6 +27,7 @@
 [
 service/last: 0
 service/open: list/new              ;; [ q handler ] for each request without its last answer
+service/k-text: "service text "
 service/k-part: "service part "
 service/k-ask: "service ask "
 service/k-stop: "service stop "
@@ -36,6 +37,8 @@ service/piece: 1200                 ;; bytes of an argument in one command line
 ;; ( status detail ).  Answers the request's number, for service/stop
 service/ask: func [name op arg handler] [
     either = value-tag :handler 8 [ 0 ] [ raise create-sin 'service 'handler-must-be-a-function name ]
+    ;; always, also for no argument: nothing of a request that failed halfway stays
+    vb/start service/k-text  vb/end
     service/send-parts arg 0
     q: + service/last 1
     service/last: q

@@ -5,8 +5,14 @@ ADB = Path(os.environ.get('ANDROID_HOME') or Path(os.environ['LOCALAPPDATA']) / 
 PKG = os.environ.get('GLON_PKG', 'org.glon.view')
 
 
+# These tests clear data and change settings: an emulator only, never a phone
+# that happens to be connected as well
+SERIAL = os.environ.get('ANDROID_SERIAL', 'emulator-5554')
+if not SERIAL.startswith('emulator-'): raise SystemExit(f'{SERIAL} is not an emulator: these tests are not for a person\'s device')
+
+
 def adb(*a, raw=False):
-    r = subprocess.run([str(ADB), *map(str, a)], capture_output=True, timeout=60)
+    r = subprocess.run([str(ADB), '-s', SERIAL, *map(str, a)], capture_output=True, timeout=60)
     return r.stdout if raw else r.stdout.decode('utf-8', 'replace').replace('\r', '')
 
 

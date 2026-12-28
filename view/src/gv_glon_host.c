@@ -984,7 +984,9 @@ static void gv_glon_file_answers_once(gv_glon_host *h) {
 }
 
 /* ---- GL-ANDROID-1: operating-system services ----------------------------------
- *   service part TEXT         bytes of the next ask's argument (0x1F: a newline)
+ *   service text TEXT         the next ask's argument begins (0x1F: a newline);
+ *                             whatever an earlier, unfinished one left is gone
+ *   service part TEXT         more of it
  *   service ask Q NAME OP     begin request Q with the argument sent ahead
  *   service stop Q            the application no longer wants it
  * Glon hears "service" "Q|status|detail" (gv_glon_host.h).  Every ask gets
@@ -1032,7 +1034,8 @@ static void gv_glon_service_command(gv_glon_host *h, const char *arg) {
     int q = 0, used = 0;
     char name[24], op[24], granted[32];
     if (!h->service_lib) return;
-    if (!strncmp(arg, "part ", 5)) {
+    if (!strncmp(arg, "text ", 5)) h->service_part_len = 0;
+    if (!strncmp(arg, "text ", 5) || !strncmp(arg, "part ", 5)) {
         size_t n = strlen(arg + 5);
         /* one byte over the limit is kept, so that the ask is refused */
         if (h->service_part_len + n > GV_SERVICE_TEXT) n = GV_SERVICE_TEXT + 1 - h->service_part_len;

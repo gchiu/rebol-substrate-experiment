@@ -7120,6 +7120,13 @@ static void case_services_words(void) {
     CHECK(sv_n == 2 && !strcmp(sv_what, "share image") && !strcmp(sv_arg, "view/images/check.png") && ig("= tw/r 0") == 1);
     CHECK(sv_n == 2 && sv_answer(sv_q[1], "ok", "") == 0 && ig("= tw/r 'ok") == 1 && ig("list/length tw/d") == 2);
     CHECK(sv_run("[ tw/series widget/flush ]") == 0 && sv_n == 3 && sv_answer(sv_q[2], "cancelled", "") == 0 && ig("= tw/r 'cancelled") == 1 && sv_n == 3);
+    CHECK(sv_run("[ tw/half widget/flush ]") == 0 && sv_run("[ tw/half tw/short widget/flush ]") == 0);
+    CHECK(sv_n == 4 && !strcmp(sv_arg, "short") && sv_answer(sv_q[3], "ok", "") == 0);
+    CHECK(sv_run("[ tw/half tw/read widget/flush ]") == 0 && sv_n == 5 && !sv_arg[0] && sv_answer(sv_q[4], "ok", "") == 0);
+    /* the limit is in bytes: 3,660 characters of three and 20 more are 11,000 */
+    CHECK(sv_run("[ tw/exact 3660 20 widget/flush ]") == 0 && sv_n == 6 && strlen(sv_arg) == 11000 && sv_answer(sv_q[5], "ok", "") == 0);
+    CHECK(sv_run("[ tw/r: 0 tw/exact 3670 0 widget/flush ]") == 0 && sv_n == 6 && ig("= tw/r 'error") == 1);
+    sv_n = 3;
     CHECK(sv_run("[ tw/reused widget/flush ]") == 0 && sv_n == 3 && sv_answer(1, "ok", "") == -1);
     CHECK(sv_run("[ tw/not-given widget/flush ]") == 0 && sv_n == 3 && ig("= tw/r 'refused") == 1);
     CHECK(gint("list/length service/open") == 0 && presented_ok() == 0);

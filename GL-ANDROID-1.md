@@ -18,7 +18,8 @@ A request is a command line in the batch that Glon already hands its host
 (`HOST` `batch-ref`); an answer is an event like a click. Nothing waits.
 
 ```text
-service part TEXT          bytes of the next argument (0x1F: a newline)
+service text TEXT          the next argument begins (0x1F: a newline)
+service part TEXT          more of it
 service ask Q NAME OP      begin request Q
 service stop Q             not wanted any more
 event service              "Q|status|detail"
@@ -32,7 +33,10 @@ event service              "Q|status|detail"
   answer, and turns an unknown status into `error`.
 - **Numbers only rise.** The host ignores a request number that was used
   before, so a late answer can never meet a newer request.
-- **Limits.** 16 requests open; 11,000 bytes of text each way. Larger text is an
+- **An argument starts afresh** with `service text`, so nothing of a request
+  that failed halfway can reach the next one.
+- **Limits.** 16 requests open; 11,000 bytes of text each way (bytes of UTF-8,
+  without the command words). Larger text is an
   `error`, never cut. Pictures travel as a file name below the application's
   folder; their bytes never enter Glon's memory.
 - **In any order.** Requests in one step reach the platform together.
@@ -51,7 +55,9 @@ event service              "Q|status|detail"
 
 A service is a case in a `switch`. No class, method, intent or shell command
 can be named from Glon. Grants are per packaged application, not per part of an
-application: all Glon code in one application shares them.
+application: all Glon code in one application shares them. In an application
+with the clipboard, any of it can read the clipboard without a tap while the
+application is in use.
 
 | Service | Android | Needs |
 |---|---|---|

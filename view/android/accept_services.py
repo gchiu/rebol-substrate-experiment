@@ -82,7 +82,9 @@ def back_to_app(): return on_top('org.glon.services')
 
 def picture():
     p = Path(__file__).resolve().parent.parent / 'build/android/shots/test-photo.jpg'
-    im = Image.new('RGB', (3000, 2000), (200, 30, 40)); im.paste((30, 60, 200), (0, 0, 1500, 2000)); im.save(p, quality=90)
+    im = Image.new('RGB', (3000, 2000), (200, 30, 40)); im.paste((30, 60, 200), (0, 0, 1500, 2000)); exif = im.getexif(); exif[0x010F] = 'Glon test camera'
+    exif.get_ifd(0x8825).update({1: 'S', 2: (41.0, 17.0, 11.0), 3: 'E', 4: (174.0, 46.0, 34.0)}); im.save(p, quality=90, exif=exif)
+    assert Image.open(p).getexif().get_ifd(0x8825), 'the test photo has no place'
     adb('push', p, '/sdcard/Pictures/glon-test.jpg')
     sh('content call --uri content://media --method scan_volume --arg external_primary'); time.sleep(1.5)
 
@@ -129,6 +131,7 @@ def photo():
     n = files.split('photo-')[-1].split('.')[0]
     r = adb('exec-out', 'run-as', PKG, 'cat', f'files/glon/view/data/received/photo-{n}.jpg', raw=True)
     p = Path(shot('sv-photo')).with_name('sv-received.jpg'); p.write_bytes(r)
+    e = Image.open(p).getexif(); check('without its place, camera or anything else', not dict(e) and not e.get_ifd(0x8825) and b'Glon test camera' not in r, str(dict(e)))
     check('no larger than a screen needs', max(Image.open(p).size) == 1600, str(Image.open(p).size))
     press(SHARE_PHOTO); check('it can be shared', on_top('(?i)chooser|resolver') and answered(3) == 'ok'); time.sleep(5); shot('sv-share-photo')
     key('KEYCODE_BACK', wait=1)
