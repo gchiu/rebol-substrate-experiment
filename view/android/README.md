@@ -10,6 +10,7 @@ gv_backend_android.c           new: View's backend and the engine calls (JNI)
 Engine.java                    new: the one Glon thread; draws with Android's Canvas
 GlonView.java                  new: fingers, keyboard, frames
 GlonActivity.java              new: the window, bars, cut-outs
+Services.java, SharedImage.java new: system services (GL-ANDROID-1.md)
 ```
 
 - **No SDL, Cairo or Pango.** View already hands its backend a list of drawing
@@ -21,7 +22,13 @@ GlonActivity.java              new: the window, bars, cut-outs
   then moved, drags like a mouse button (selecting text, a scrollbar).
 - **The keyboard follows the caret**: it appears for an editable text with the
   focus, after a first touch, and the caret is scrolled back into view.
-- **No permissions.** Files stay in the application's private folder. The Glon
+- **Layouts fold** (INTENT-FOLD-1). In a window narrower than a layout, its rows
+  continue on the next lines, side-by-side panels go below each other, and
+  fields and tables shrink. A label stays with its field. A table wider than the
+  window slides sideways. In a wide window every widget is where it was. The
+  code is `view/glon/intent_fold.glon`; `intent/folding: 0` switches it off, and
+  desktops do not load it.
+- **No permissions** in the Intent package. Files stay in the application's private folder. The Glon
   sources are copied there from the package; an update keeps saved data.
 
 One shared file changed: `gv_glon_host_set_wheel_rows` lets a table move one row
@@ -36,17 +43,23 @@ adb shell am start -n org.glon.view/.GlonActivity --es app members
 python view/android/accept.py       # needs Pillow; clears the test package's data
 ```
 
-`apps.txt` names the packaged applications: `tasks` (the default, written for a
+`--package services` builds the second package, `org.glon.services`: one
+application for the photo picker, clipboard, sharing and location. Its checks,
+for an emulator only: `python view/android/accept_services.py`. Start it with
+`adb shell am start -n org.glon.services/org.glon.view.GlonActivity`.
+
+`intent.txt` and `services.txt` name each package's applications and the
+services each one is given. In `intent.txt`: `tasks` (the default, written for a
 phone), `members`, `forms`, `layout`, `gallery`, `demo`. A start command can
 only name one of these.
 
 ## Tested
 
-Emulator, Android 17 (API 37), x86_64, 1080x2400: `accept.py`, 22 of 22 checks.
+Emulator, Android 17 (API 37), x86_64, 1080x2400: `accept.py`, 24 of 24 checks.
 They cover the on-screen keyboard, 15 tasks added in order, scrolling, selecting,
 cancelling a press, deleting, leaving and returning, saved data after the process
-ends, a wide application scrolled sideways, search among 120 members, and
-rotation with the keyboard open. `forms`, `layout` and `gallery` were also
+ends, a wide application folded with its table sliding, search among 120
+members, and rotation with the keyboard open. `forms`, `layout` and `gallery` were also
 started and looked at; `demo` was not run.
 
 | | tasks | members (120) |
@@ -55,19 +68,21 @@ started and looked at; `demo` was not run.
 | Memory (PSS) | 39 MB | 44 MB |
 | Idle processor use | under 0.4% | under 0.3% |
 
-Package: 737 KB with both processors. The desktop `make test`, `test-members` and
+Packages: 778 KB and 761 KB, each with both processors. The desktop `make test`, `test-members` and
 77 View and Intent cases give the same results with and without the shared
 change. On both, `intent-handlers` and `intent3-errors` fail: they did before
 this work. Of the other cases, 32 stop at their set-up on both.
 
 ## Not tested, or missing
 
-- **A real phone.** The ARM64 library is built but has never run.
+- **Real phones:** the first version ran on one (28 December 2026). Folding and
+  the services have not been tried on any.
 - Android 11 to 16 (the package allows 11 and later), tablets, foldables.
-- Input methods that compose (Chinese, Japanese), and copy and paste.
+- Input methods that compose (Chinese, Japanese). Chinese text can be shown,
+  copied and pasted through the services.
 - **Accessibility:** a screen reader sees one empty view.
 - No text suggestions or autocorrection, and no "next field" key.
-- Desktop layouts do not fold into one column: they scroll sideways.
+- Folding does not wrap text: a label or heading longer than a line is cut.
 - If Android ends the process, unsaved input is lost.
 - One application per process; extra windows and embedded X11 or WebKit
   components do not exist here.

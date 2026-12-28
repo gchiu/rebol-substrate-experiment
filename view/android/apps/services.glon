@@ -1,0 +1,89 @@
+;; view/android/apps/services.glon -- GL-ANDROID-1: what a Glon application can
+;; ask of the system: the clipboard, a photo, sharing, the location.  Written
+;; with the portable words of view/glon/services.glon; it runs on a desktop
+;; too, where most of them answer "unavailable".
+[
+sd/f: func [w] [ form/field form/current w ]
+sd/nl: mk-string [ 10 ]
+sd/say: func [text] [ face/set-text sd/f 'said text ]
+;; a status that is not ok, in words for a person
+sd/why: func [status] [
+    either = status 'cancelled [ "Cancelled." ] [
+    either = status 'denied [ "Not allowed." ] [
+    either = status 'unavailable [ "Not available here, or not now." ] [
+    either = status 'timeout [ "No answer in time." ] [
+    either = status 'busy [ "Still busy with the last one." ] [
+    either = status 'refused [ "This application may not use that." ] [ "That did not work." ] ] ] ] ] ]
+]
+sd/failed: func [what status why] [
+    sd/say s/+ what s/+ ": " s/+ sd/why status s/+ sd/nl why
+]
+
+sd/photo: ""
+sd/asked: 0                 ;; the open location request, or 0
+sd/copy: func [self event] [
+    clipboard/write face/text sd/f 'note func [status d] [
+        either = status 'ok [ sd/say "Copied." ] [ sd/failed "Copy" status d ]
+    ]
+]
+sd/paste: func [self event] [
+    clipboard/read func [status d] [
+        either = status 'ok [ face/set-value sd/f 'note d  sd/say "Pasted." ] [ sd/failed "Paste" status d ]
+    ]
+]
+sd/pick: func [self event] [
+    sd/say "Choosing a photo..."
+    photo/pick func [status d] [
+        either = status 'ok [
+            sd/photo: block-at d 0
+            face/set-image sd/f 'photo sd/photo
+            face/set-enabled sd/f 'share-photo 1
+            sd/say s/+ "Photo: " s/+ s/from-int block-at d 1 s/+ " x " s/from-int block-at d 2
+        ] [ sd/failed "Photo" status d ]
+    ]
+]
+sd/share-text: func [self event] [
+    share/text face/text sd/f 'note func [status d] [
+        either = status 'ok [ sd/say "Sharing was offered." ] [ sd/failed "Share" status d ]
+    ]
+]
+sd/share-photo: func [self event] [
+    share/image sd/photo func [status d] [
+        either = status 'ok [ sd/say "Sharing was offered." ] [ sd/failed "Share" status d ]
+    ]
+]
+sd/locate: func [self event] [
+    either = sd/asked 0 [
+        sd/say "Looking for this device..."
+        face/set-text sd/f 'where "Stop"
+        sd/asked: location/get 20 func [status d] [
+            sd/asked: 0
+            face/set-text sd/f 'where "Where am I?"
+            either = status 'ok [
+                sd/say s/+ "Latitude " s/+ block-at d 0 s/+ sd/nl s/+ "Longitude " s/+ block-at d 1 s/+ sd/nl s/+ "Within "
+                    s/+ s/from-int block-at d 2 " m"
+            ] [ sd/failed "Location" status d ]
+        ]
+    ] [ service/stop sd/asked ]
+]
+
+sd/form: layout [
+    margin 14
+    heading "System services"
+    note: area 30 3 "Kia ora! 你好，世界"
+    across
+    copy: button "Copy" on-click sd/copy
+    paste: button "Paste" on-click sd/paste
+    share: button "Share text" on-click sd/share-text
+    return
+    pick: button "Choose photo" on-click sd/pick
+    share-photo: button "Share photo" on-click sd/share-photo disabled
+    return
+    photo: image "view/images/landscape.jpg" 340 220
+    return
+    where: button 12 "Where am I?" on-click sd/locate
+    return
+    said: area 30 3 read-only
+]
+view sd/form
+]

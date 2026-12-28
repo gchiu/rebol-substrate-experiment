@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Build the Android package of Glon/View (INTENT-ANDROID-1). No Gradle.
 
-    python view/android/build.py [--abi arm64-v8a,x86_64] [--profile desktop-4m]
+    python view/android/build.py [--package intent|services] [--abi arm64-v8a,x86_64] [--profile desktop-4m]
 
 Needs an Android SDK (platform, build-tools, NDK), a JDK 17 or newer, and a
 POSIX sh for scripts/glon-profile.sh. They are found through ANDROID_HOME,
 JAVA_HOME and SH, or in their usual places. Writes
-view/build/android/glon-intent-debug.apk, signed with a debug key made there
+view/build/android/glon-PACKAGE-debug.apk, signed with a debug key made there
 on the first build. Nothing is downloaded.
 """
 import argparse
@@ -85,33 +85,62 @@ def native(t, abi, profile):
     return lib
 
 
-def glon_files():
+# GL-ANDROID-1: a package asks Android only for what the services of its own
+# applications need. apps/PACKAGE.txt: "name path service ..." per application
+PACKAGES = {'intent': ('org.glon.view', 'Glon Intent'), 'services': ('org.glon.services', 'Glon Services')}
+NEEDS = {
+    'clipboard': ('', ''),
+    'photo': ('', ''),
+    'share': ('', '<provider android:name=".SharedImage" android:authorities="ID.shared" '
+                  'android:exported="false" android:grantUriPermissions="true" />'),
+    'location': ('<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />\n    '
+                 '<uses-feature android:name="android.hardware.location" android:required="false" />', ''),
+}
+
+
+def app_list(name):
+    return [line.split() for line in (HERE / f'{name}.txt').read_text().splitlines() if ' ' in line]
+
+
+def manifest(name, work):
+    ident, label = PACKAGES[name]
+    used = sorted({s for a in app_list(name) for s in a[2:]})
+    text = (HERE / 'AndroidManifest.xml').read_text()
+    for mark, k in (('PERMISSIONS', 0), ('COMPONENTS', 1)):
+        text = text.replace(f'<!--{mark}-->', '\n    '.join(NEEDS[s][k] for s in used if NEEDS[s][k]))
+    out = work / 'AndroidManifest.xml'
+    out.write_text(text.replace('"ID.', f'"{ident}.').replace('"LABEL"', f'"{label}"'))
+    return out, ident
+
+
+def glon_files(name):
     """The Glon sources the Intent loader names, the applications and their data."""
     host = (ROOT / 'view/src/gv_glon_host.c').read_text(encoding='utf-8')
     body = host[host.index('static int gv_glon_host_load_desktop_vid('):]
     body = body[:body.index('};')]
     names = re.findall(r'^\s*"([^"]+\.glon)"', body, re.M)
-    apps = [line.split(' ', 1)[1].strip() for line in (HERE / 'apps.txt').read_text().splitlines() if ' ' in line]
-    names += apps + ['view/data/members-seed.tsv']
+    names += ['view/glon/intent_fold.glon', 'view/glon/services.glon']
+    names += [a[1] for a in app_list(name)] + ['view/data/members-seed.tsv']
     names += [p.relative_to(ROOT).as_posix() for p in sorted((ROOT / 'view/images').iterdir()) if p.suffix in ('.png', '.jpg')]
     return list(dict.fromkeys(names))
 
 
-def package(t, libs):
-    work = OUT / 'apk'
+def package(t, libs, name):
+    work = OUT / 'apk' / name
     shutil.rmtree(work, ignore_errors=True)
     (work / 'classes').mkdir(parents=True)
+    man, ident = manifest(name, work)
     bt, bat = t['bt'], '.bat' if WIN else ''
     run(bt / f'aapt2{t["exe"]}', 'compile', '--dir', HERE / 'res', '-o', work / 'res.zip')
-    run(bt / f'aapt2{t["exe"]}', 'link', '--debug-mode', '-I', t['jar'], '--manifest', HERE / 'AndroidManifest.xml',
-        '-o', work / 'base.apk', work / 'res.zip')
+    run(bt / f'aapt2{t["exe"]}', 'link', '--debug-mode', '-I', t['jar'], '--manifest', man,
+        '--rename-manifest-package', ident, '-o', work / 'base.apk', work / 'res.zip')
     run(t['java'] / f'javac{t["exe"]}', '--release', '11', '-Xlint:-options', '-encoding', 'UTF-8', '-classpath', t['jar'],
         '-d', work / 'classes', *sorted((HERE / 'java').rglob('*.java')))
     env = dict(os.environ, JAVA_HOME=str(t['java'].parent), PATH=f'{t["java"]}{os.pathsep}{os.environ["PATH"]}')
     run(bt / f'd8{bat}', '--release', '--min-api', MIN_API, '--lib', t['jar'], '--output', work,
         *sorted((work / 'classes').rglob('*.class')), env=env)
 
-    names, listing = glon_files(), []
+    names, listing = glon_files(name), []
     unsigned = work / 'unsigned.apk'
     with zipfile.ZipFile(work / 'base.apk') as base, zipfile.ZipFile(unsigned, 'w', zipfile.ZIP_DEFLATED) as z:
         def add(name, data, kind=zipfile.ZIP_DEFLATED):
@@ -124,10 +153,10 @@ def package(t, libs):
             listing.append(f'{hashlib.sha256(data).hexdigest()} {n}')
             add(f'assets/glon/{n}', data)
         add('assets/files.txt', '\n'.join(listing) + '\n')
-        add('assets/apps.txt', (HERE / 'apps.txt').read_bytes())
+        add('assets/apps.txt', (HERE / f'{name}.txt').read_bytes())
         for abi, lib in libs.items():
             add(f'lib/{abi}/{lib.name}', lib.read_bytes(), zipfile.ZIP_STORED)
-    aligned, apk = work / 'aligned.apk', OUT / 'glon-intent-debug.apk'
+    aligned, apk = work / 'aligned.apk', OUT / f'glon-{name}-debug.apk'
     run(bt / f'zipalign{t["exe"]}', '-f', '-P', '16', '4', unsigned, aligned)
     key = OUT / 'debug.keystore'
     if not key.exists():
@@ -139,12 +168,13 @@ def package(t, libs):
 
 def main():
     a = argparse.ArgumentParser()
+    a.add_argument('--package', default='intent', choices=PACKAGES)
     a.add_argument('--abi', default='arm64-v8a,x86_64')
     a.add_argument('--profile', default='desktop-4m')
     a = a.parse_args()
     t = tools()
     libs = {abi: native(t, abi, a.profile) for abi in a.abi.split(',')}
-    apk, n = package(t, libs)
+    apk, n = package(t, libs, a.package)
     for abi, lib in libs.items():
         print(f'{abi}: {lib.stat().st_size:,} bytes')
     print(f'{apk}: {apk.stat().st_size:,} bytes, {n} Glon files')

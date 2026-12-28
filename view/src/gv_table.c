@@ -443,9 +443,22 @@ int gv_table_row_at(gv_table *t, int y) {
     return idx;
 }
 
+static int gv_table_slides;
+void gv_table_set_slide(int on) { gv_table_slides = on != 0; }
+int gv_table_slide(gv_table *t, int dx) {
+    if (!t || !gv_table_slides || t->text_mode) return 0;
+    int x = t->scroll_x + dx;
+    x = x > t->scroll_x_max ? t->scroll_x_max : x;
+    x = x < 0 ? 0 : x;
+    if (x == t->scroll_x) return 0;
+    t->scroll_x = x;
+    t->dirty = 1;
+    return 1;
+}
+
 int gv_table_column_at(gv_table *t, int x) {
     if (!t || x < 0) return -1;
-    int cx = 0;                          /* columns start at the table's left edge */
+    int cx = -t->scroll_x;                          /* columns start at the table's left edge */
     for (int c = 0; c < t->ncols; c++) {
         if (x < cx + t->cols[c].width) return c;
         cx += t->cols[c].width;
@@ -494,6 +507,8 @@ int gv_table_layout_columns(gv_table *t, int viewport_w) {
     /* the flexible column takes the spare width; it never shrinks below its
      * requested width, so a narrow table cuts the columns on the right */
     if (flex >= 0 && sum < avail) t->cols[flex].width += avail - sum;
+    t->scroll_x_max = gv_table_slides && sum > avail ? sum - avail : 0;
+    if (t->scroll_x > t->scroll_x_max) t->scroll_x = t->scroll_x_max;
     return 1;
 }
 
@@ -506,7 +521,7 @@ int gv_table_col_x(gv_table *t, int c) {
 
 int gv_table_divider_at(gv_table *t, int x, int y) {
     if (!t || t->text_mode || t->ncols <= 0 || y < 0 || y >= t->header_h) return -1;
-    int best = -1, bestd = GV_TABLE_DIVIDER_HIT + 1, edge = 0;
+    int best = -1, bestd = GV_TABLE_DIVIDER_HIT + 1, edge = -t->scroll_x;
     for (int c = 0; c < t->ncols; c++) {
         edge += t->cols[c].width;
         if (edge > t->view_w + GV_TABLE_DIVIDER_HIT) break;     /* cut off: not reachable */
@@ -1192,7 +1207,9 @@ static void gv_table_draw_scrollbar(gv_display_list *dl, gv_table *t, gv_rect vi
      * while it is dragged */
     gv_color thumb = t->text;
     thumb.a = 150;
-    gv_table_add_rect(dl, viewport.x + sx0, viewport.y + t->header_h, sx1 - sx0,
+    /* over columns that go on under it, one wider: a clip that falls inside a
+     * pixel shows all of it (the clip cuts the rest) */
+    gv_table_add_rect(dl, viewport.x + sx0, viewport.y + t->header_h, sx1 - sx0 + (t->scroll_x_max > 0),
                       viewport.h - t->header_h, t->header);
     gv_table_add_rect(dl, viewport.x + sx0 + 2, viewport.y + thy, sx1 - sx0 - 4, thl,
                       t->bar_active ? t->accent : thumb);
@@ -1257,7 +1274,8 @@ int gv_table_render(gv_view *v, gv_node_id node, gv_table *t, gv_rect viewport) 
     int header_y = viewport.y;
     gv_table_add_rect(&dl, viewport.x, header_y, viewport.w,
                       t->ncols > 0 ? t->header_h : 0, header);
-    int cx = viewport.x + 8;
+    int left = viewport.x - t->scroll_x;          /* the first column's left edge */
+    int cx = left + 8;
     for (int c = 0; c < t->ncols; c++) {
         /* titles are fitted and clipped to their column like cells */
         gv_table_add_text_clipped(&dl, cx, header_y + 8, 13.0, t->cols[c].title,
@@ -1275,7 +1293,7 @@ int gv_table_render(gv_view *v, gv_node_id node, gv_table *t, gv_rect viewport) 
         int selected = gv_table_is_selected_id(t, rowp->id);
         gv_color rowbg = selected ? (t->selection.a ? t->selection : accent) : (row % 2 ? t->row_alt : panel);
         gv_table_add_rect(&dl, viewport.x, y, viewport.w, t->row_h, rowbg);
-        int cx2 = viewport.x + 8;
+        int cx2 = left + 8;
         for (int c = 0; c < t->ncols && c < rowp->ncols; c++) {
             gv_color cell_text = rowp->cells[c].readonly ? muted : text;
             int avail = t->cols[c].width - 12;
@@ -1283,7 +1301,7 @@ int gv_table_render(gv_view *v, gv_node_id node, gv_table *t, gv_rect viewport) 
             cx2 += t->cols[c].width;
         }
         if (t->focus_active && row == focus_row) {
-            int fx = viewport.x;
+            int fx = left;
             for (int c = 0; c < t->focus_col && c < t->ncols; c++)
                 fx += t->cols[c].width;
             int fw = t->focus_col < t->ncols ? t->cols[t->focus_col].width : 40;
@@ -1293,7 +1311,7 @@ int gv_table_render(gv_view *v, gv_node_id node, gv_table *t, gv_rect viewport) 
             gv_table_add_rect(&dl, fx + fw - 2, y, 2, t->row_h, accent);
         }
         if (t->edit_active && row == edit_row) {
-            int ex = viewport.x;
+            int ex = left;
             for (int c = 0; c < t->edit_col && c < t->ncols; c++)
                 ex += t->cols[c].width;
             int ew = t->edit_col < t->ncols ? t->cols[t->edit_col].width : 80;
@@ -1307,7 +1325,7 @@ int gv_table_render(gv_view *v, gv_node_id node, gv_table *t, gv_rect viewport) 
         y += t->row_h;
     }
     if (t->show_grid && t->ncols > 0) {
-        int gx = viewport.x;
+        int gx = left;
         for (int c = 0; c < t->ncols; c++) {
             gx += t->cols[c].width;
             gv_table_add_rect(&dl, gx, viewport.y, 1, viewport.h, border);
@@ -1321,8 +1339,14 @@ int gv_table_render(gv_view *v, gv_node_id node, gv_table *t, gv_rect viewport) 
     }
     /* the header divider under the pointer or being dragged */
     if (t->col_hot >= 0 && t->col_hot < t->ncols)
-        gv_table_add_rect(&dl, viewport.x + gv_table_col_x(t, t->col_hot + 1) - 1, viewport.y, 3,
+        gv_table_add_rect(&dl, left + gv_table_col_x(t, t->col_hot + 1) - 1, viewport.y, 3,
                           t->header_h, accent);
+    /* INTENT-FOLD-1: where the columns are, while they are wider than the table */
+    if (t->scroll_x_max > 0) {
+        int len = viewport.w * viewport.w / (viewport.w + t->scroll_x_max);
+        gv_table_add_rect(&dl, viewport.x + (viewport.w - len) * t->scroll_x / t->scroll_x_max,
+                          viewport.y + viewport.h - 3, len, 3, muted);
+    }
     /* vertical scrollbar: track and a thumb sized and placed by the visible
      * share of the rows (a click on the track pages, gv_glon_host) */
     gv_table_draw_scrollbar(&dl, t, viewport);

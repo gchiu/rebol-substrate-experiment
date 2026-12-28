@@ -21,7 +21,9 @@ public final class GlonActivity extends Activity {
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
         engine = Engine.get(this);
-        view = new GlonView(this, engine, chosen());
+        if (saved == null) engine.services.orphaned();       // no result can come to this one
+        String[] app = chosen();
+        view = new GlonView(this, engine, app[0], app[1]);
         FrameLayout frame = new FrameLayout(this);
         frame.addView(view);
         frame.setBackgroundColor(0xFF1C1F24);
@@ -47,20 +49,21 @@ public final class GlonActivity extends Activity {
     }
 
     /**
-     * assets/apps.txt lists the packaged applications ("name path"), the
-     * default first. A start command may name one of them, never a path:
+     * assets/apps.txt lists the packaged applications ("name path service ...":
+     * the services the application is given), the default first. A start command may name one of them, never a path:
      * adb shell am start -n org.glon.view/.GlonActivity --es app members
      */
-    private String chosen() {
-        String want = getIntent().getStringExtra("app"), first = null;
+    private String[] chosen() {
+        String want = getIntent().getStringExtra("app");
+        String[] first = null;
         try {
             String list = new String(Engine.all(getAssets().open("apps.txt")), StandardCharsets.UTF_8);
             for (String line : list.split("\n")) {
-                int sp = line.indexOf(' ');
-                if (sp < 0) continue;
-                String path = line.substring(sp + 1).trim();
-                if (first == null) first = path;
-                if (line.substring(0, sp).equals(want)) return path;
+                String[] part = line.trim().split(" +", 3);
+                if (part.length < 2) continue;
+                String[] app = { part[1], part.length > 2 ? part[2] : "" };
+                if (first == null) first = app;
+                if (part[0].equals(want)) return app;
             }
         } catch (IOException e) {
             throw new IllegalStateException(e);
@@ -72,9 +75,19 @@ public final class GlonActivity extends Activity {
         super.onStart();
         engine.setListener(view);
         engine.setVisible(true);
+        engine.services.attach(this);
+    }
+
+    @Override protected void onActivityResult(int code, int result, android.content.Intent data) {
+        engine.services.onResult(code, result, data);
+    }
+
+    @Override public void onRequestPermissionsResult(int code, String[] names, int[] results) {
+        engine.services.onPermission(code, names, results);
     }
 
     @Override protected void onStop() {
+        engine.services.detach(this);
         engine.setVisible(false);
         engine.setListener(null);
         super.onStop();

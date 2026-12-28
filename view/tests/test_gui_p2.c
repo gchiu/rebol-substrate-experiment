@@ -90,6 +90,8 @@ static int dispatched;
  * which SDL routes to the first window) */
 static Uint32 win_target;
 static int c1_windows;      /* GLON-VIEW-PREP-1: c1-accept loads the window library */
+static int fold_case;                /* NAME-fold: with view/glon/intent_fold.glon */
+static const char *services_grant = "clipboard photo share location";
 static int pump(void) {
     gv_event evs[256];
     int n = 0, rc = 0;
@@ -300,6 +302,8 @@ static int setup(const char *root) {
      * window library; GV_TEST_WINDOWS_LIB=1 loads it into any other session
      * (the optional library must not change a single-window application) */
     if (h && c1_windows) gv_glon_host_use_windows(h, 1);
+    if (h && fold_case) gv_glon_host_fold_layouts(h, 1);
+    if (h && strstr(app_file, "/services")) gv_glon_host_use_services(h, services_grant);
     if (h && getenv("GV_TEST_WINDOWS_LIB") && !strcmp(getenv("GV_TEST_WINDOWS_LIB"), "1")) gv_glon_host_use_windows(h, 1);
     /* the gallery is a machine-VID application: no Intent dialect (INTENT-4B-3) */
     int gallery = strstr(app_file, "widget_gallery.glon") != NULL;
@@ -1726,6 +1730,7 @@ static int ibox(int i, gv_rect *r) {
     r->x = sr.x; r->y = sr.y - (int)dy;
     r->w = (int)ig("intent/live-w intent/current %d", i);          /* its rule's box when it has one */
     r->h = (int)ig("block-at intent/face intent/current %d 7", i);
+    if (fold_case) r->h = (int)ig("intent/live-h intent/current %d", i);   /* folded, a container is taller */
     return 0;
 }
 static int inamed_box(const char *name, gv_rect *r) { long i = inamed(name); return i < 0 ? -1 : ibox((int)i, r); }
@@ -6962,12 +6967,169 @@ static void case_c1_accept(void) {
            "sites %ld, globals %ld, view/id %ld, free ids %ld\n", gint("c1/edits"), s1, g1, id0, fc);
 }
 
+/* ==== INTENT-FOLD-1: any layout in narrow windows =============================
+ * NAME-fold: with intent_fold.glon no widget is wider than the window or over
+ * another at phone and tablet widths; a wide window, and folding switched off,
+ * give the places the layout always had.  FOLD_WIDE: a layout that holds a widget of
+ * a fixed width (a box, an image) may stay that wide. */
+static int i_fold_right(int W) {
+    int n = (int)icount(), over = 0;
+    for (int i = 0; i < n; i++) {
+        gv_rect r;
+        if (ibox(i, &r) != 0) continue;
+        if (r.x < 0 || r.x + r.w > W) {
+            over++;
+            fprintf(stderr, "  %d wide: face %d kind %ld at %d, %d wide\n", W, i, ikind(i), r.x, r.w);
+        }
+    }
+    return over;
+}
+static void case_fold(void) {
+    static i4_geo wide[64], narrow[64], g[64];
+    int widths[] = { 360, 411, 600, 768, 320 }, hidden_tabs = 0, folded = 0;
+    CHECK(resize(1700, 900) == 0);
+    int n = i4_snapshot(wide, 64);
+    for (int i = 0; i < n; i++) if (ikind(i) == 11) hidden_tabs = 1;       /* pages lie over each other */
+    CHECK(gv_glon_host_run(h, "[ intent/folding: 0 ]") == 0 && resize(411, 860) == 0);
+    i4_snapshot(narrow, 64);
+    CHECK(gv_glon_host_run(h, "[ intent/folding: 1 ]") == 0);
+    for (int k = 0; k < 5; k++) {
+        int W = widths[k];
+        CHECK(resize(W, 860) == 0);
+        folded += (int)ig("block-at block-at intent/current 29 1");
+        CHECK((ig("block-at block-at intent/current 29 1") == 1) == (W < ig("block-at intent/current 9")));
+        if (!getenv("FOLD_WIDE")) CHECK(i_fold_right(W) == 0);
+        CHECK(hidden_tabs || no_overlaps() == 0);
+        if (png_dir) { char pth[512]; snprintf(pth, sizeof pth, "%s/%s-%d.png", png_dir, strrchr(app_file, '/') + 1, W);
+                       CHECK(render() == 0 && gv_backend_sdl_save_png(b, pth) == 0); }
+    }
+    CHECK(resize(1700, 900) == 0);
+    i4_snapshot(g, 64);
+    CHECK(i4_moved(wide, g, n, -1) == 0);
+    CHECK(resize(411, 860) == 0 && gv_glon_host_run(h, "[ intent/folding: 0 ]") == 0);
+    CHECK(resize(412, 860) == 0 && resize(411, 860) == 0);
+    i4_snapshot(g, 64);
+    CHECK(i4_moved(narrow, g, n, -1) == 0);
+    printf("fold: %s, %d faces: folded at %d of 5 widths, nothing cut off%s; wide and switched off: as before\n",
+           app_file, n, folded, hidden_tabs ? " (tabs: overlaps not checked)" : " or overlapping");
+}
+
+/* ==== GL-ANDROID-1: services (view/glon/services.glon) =========================
+ * The demo application on a desktop, first with no provider, then with one
+ * that answers as told: every status, late, twice, unknown, stopped, too many. */
+static int host_ok(void) { return gv_glon_host_tick(h) == 0; }
+#define SVF(w) "form/field form/current '" w
+static int sv_q[40], sv_n, sv_stopped;
+static char sv_what[64], sv_arg[12000];
+static void sv_ask(void *ctx, int q, const char *name, const char *op, const char *arg) {
+    (void)ctx;
+    if (sv_n < 40) sv_q[sv_n++] = q;
+    snprintf(sv_what, sizeof sv_what, "%s %s", name, op);
+    snprintf(sv_arg, sizeof sv_arg, "%s", arg);
+}
+static void sv_stop(void *ctx, int q) { (void)ctx; sv_stopped = q; }
+static int sv_press(const char *hexpr) { return click_face_i((int)hindex(hexpr)); }
+static int sv_says(const char *want) {
+    char a[600];
+    igs(a, sizeof a, "face/text " SVF("said"));
+    if (!strncmp(a, want, strlen(want))) return 1;
+    fprintf(stderr, "  said \"%s\", not \"%s\"\n", a, want);
+    return 0;
+}
+static int sv_answer(int q, const char *status, const char *detail) {
+    int rc = gv_glon_host_service_answer(h, q, status, detail);
+    return gv_glon_host_bind(h) == 0 ? rc : -9;
+}
+static int sv_run(const char *src) { return gv_glon_host_run(h, src) == 0 && gv_glon_host_deliver(h) == 0 && gv_glon_host_bind(h) == 0 ? 0 : -1; }
+static void case_services(void) {
+    static const char *const words[] = { "cancelled", "denied", "unavailable", "timeout", "busy", "refused", "error" };
+    static const char *const said[] = { "Location: Cancelled.", "Location: Not allowed.", "Location: Not available", "Location: No answer in time.",
+                                        "Location: Still busy", "Location: This application may not", "Location: That did not work." };
+    char a[600];
+    /* no provider: the clipboard is the desktop's, the others are unavailable */
+    CHECK(sv_press(SVF("copy")) == 0 && sv_says("Copied."));
+    CHECK(sv_run("[ face/set-value " SVF("note") " \"\" widget/flush ]") == 0 && sv_press(SVF("paste")) == 0 && sv_says("Pasted."));
+    igs(a, sizeof a, "face/text " SVF("note")); CHECK(!strcmp(a, "Kia ora! \xe4\xbd\xa0\xe5\xa5\xbd\xef\xbc\x8c\xe4\xb8\x96\xe7\x95\x8c"));
+    CHECK(sv_press(SVF("pick")) == 0 && sv_says("Photo: Not available"));
+    CHECK(sv_press(SVF("share")) == 0 && sv_says("Share: Not available"));
+    CHECK(sv_press(SVF("where")) == 0 && sv_says("Location: Not available"));
+    CHECK(gint("list/length service/open") == 0);
+    /* a provider: nothing is heard until it answers, however late */
+    gv_service_provider p = { sv_ask, sv_stop, NULL };
+    gv_glon_host_set_service_provider(h, &p);
+    CHECK(sv_press(SVF("where")) == 0 && sv_n == 1 && !strcmp(sv_what, "location get") && !strcmp(sv_arg, "20"));
+    for (int i = 0; i < 5; i++) CHECK(gv_glon_host_tick(h) == 0);
+    CHECK(resize(700, 500) == 0 && resize(1200, 700) == 0 && sv_says("Looking"));
+    CHECK(sv_answer(sv_q[0], "ok", "-41.286500|174.776200|1800|3") == 0 && sv_says("Latitude -41.286500\nLongitude 174.776200\nWithin 1800 m"));
+    CHECK(sv_answer(sv_q[0], "ok", "0|0|0|0") == -1 && sv_says("Latitude -41"));        /* a second answer is dropped */
+    CHECK(sv_answer(999, "ok", "") == -1);
+    for (int i = 0; i < 7; i++) {
+        CHECK(sv_press(SVF("where")) == 0 && sv_answer(sv_q[sv_n - 1], words[i], "why") == 0 && sv_says(said[i]));
+    }
+    CHECK(sv_press(SVF("where")) == 0 && sv_answer(sv_q[sv_n - 1], "nonsense", "") == 0 && sv_says("Location: That did not work."));
+    /* stopped by the application: heard at once; the provider's late answer is dropped */
+    CHECK(sv_press(SVF("where")) == 0 && sv_press(SVF("where")) == 0 && sv_says("Location: Cancelled.") && sv_stopped == sv_q[sv_n - 1]);
+    CHECK(sv_answer(sv_stopped, "ok", "1|1|1|1") == -1 && sv_says("Location: Cancelled."));
+    /* a photo is shown and can be shared; a missing file leaves a placeholder, not a failure */
+    CHECK(sv_press(SVF("pick")) == 0 && sv_answer(sv_q[sv_n - 1], "ok", "view/images/check.png|16|16") == 0 && sv_says("Photo: 16 x 16"));
+    CHECK(sv_press(SVF("share-photo")) == 0 && !strcmp(sv_what, "share image") && !strcmp(sv_arg, "view/images/check.png"));
+    CHECK(sv_answer(sv_q[sv_n - 1], "ok", "") == 0 && sv_says("Sharing was offered."));
+    CHECK(sv_press(SVF("pick")) == 0 && sv_answer(sv_q[sv_n - 1], "ok", "view/images/none.png|1|1") == 0 && host_ok());
+    CHECK(gint("list/length service/open") == 0 && presented_ok() == 0);
+    printf("services: no provider: clipboard works, others unavailable; with one: 8 statuses, late, repeated, unknown and stopped answers, a photo\n");
+}
+static void case_services_words(void) {
+    char big[12000];
+    gv_service_provider p = { sv_ask, sv_stop, NULL };
+    gv_glon_host_set_service_provider(h, &p);
+    /* text of several lines and pieces arrives whole; too much is refused, both ways */
+    CHECK(sv_run("[ tw/long widget/flush ]") == 0 && sv_n == 1);
+    CHECK(strlen(sv_arg) == 300 * 8 && !strncmp(sv_arg, "\xe4\xb8\x96  a \n\xe4\xb8\x96", 11) && !strncmp(sv_arg + 299 * 8, "\xe4\xb8\x96  a \n", 8));
+    CHECK(sv_n && sv_answer(sv_q[0], "ok", "") == 0 && ig("= tw/r 'ok") == 1);
+    CHECK(sv_run("[ tw/too-long widget/flush ]") == 0 && sv_n == 1 && ig("= tw/r 'error") == 1);
+    memset(big, 'x', 11500); big[11500] = 0;
+    CHECK(sv_run("[ tw/read widget/flush ]") == 0 && sv_n == 2 && sv_answer(sv_q[1], "ok", big) == 0 && ig("= tw/r 'error") == 1);
+    big[11000] = 0;
+    CHECK(sv_run("[ tw/read widget/flush ]") == 0 && sv_n == 3 && sv_answer(sv_q[2], "ok", big) == 0 && ig("= tw/r 'ok") == 1 && ig("s/length tw/d") == 11000);
+    /* parts: the handler stays until the last answer */
+    CHECK(sv_run("[ tw/stream widget/flush ]") == 0 && sv_n == 4);
+    CHECK(sv_answer(sv_q[3], "more", "a") == 0 && sv_answer(sv_q[3], "more", "b") == 0 && sv_answer(sv_q[3], "ok", "c") == 0 && sv_answer(sv_q[3], "more", "d") == -1);
+    CHECK(ig("tw/n") == 3 && ig("= tw/r 'ok") == 1);
+    /* 16 open at once; the 17th is busy; the answers come in any order */
+    CHECK(sv_run("[ tw/many widget/flush ]") == 0 && sv_n == 20 && ig("tw/busy") == 1);
+    for (int i = 0; i < 16 && sv_n == 20; i++) CHECK(sv_answer(sv_q[19 - i], "timeout", "") == 0);
+    CHECK(gint("list/length service/open") == 0);
+    /* a series: in order, a later step uses the result before it, the first failure ends it */
+    sv_n = 0;
+    CHECK(sv_run("[ tw/series widget/flush ]") == 0 && sv_n == 1 && sv_answer(sv_q[0], "ok", "view/images/check.png|16|16") == 0);
+    CHECK(sv_n == 2 && !strcmp(sv_what, "share image") && !strcmp(sv_arg, "view/images/check.png") && ig("= tw/r 0") == 1);
+    CHECK(sv_n == 2 && sv_answer(sv_q[1], "ok", "") == 0 && ig("= tw/r 'ok") == 1 && ig("list/length tw/d") == 2);
+    CHECK(sv_run("[ tw/series widget/flush ]") == 0 && sv_n == 3 && sv_answer(sv_q[2], "cancelled", "") == 0 && ig("= tw/r 'cancelled") == 1 && sv_n == 3);
+    CHECK(sv_run("[ tw/reused widget/flush ]") == 0 && sv_n == 3 && sv_answer(1, "ok", "") == -1);
+    CHECK(sv_run("[ tw/not-given widget/flush ]") == 0 && sv_n == 3 && ig("= tw/r 'refused") == 1);
+    CHECK(gint("list/length service/open") == 0 && presented_ok() == 0);
+    printf("services-words: UTF-8 and long text, limits, parts, 16 open, a series\n");
+}
+static void case_services_refused(void) {
+    gv_service_provider p = { sv_ask, sv_stop, NULL };
+    gv_glon_host_set_service_provider(h, &p);
+    CHECK(sv_press(SVF("where")) == 0 && sv_says("Location: This application may not") && sv_n == 0);
+    CHECK(sv_press(SVF("pick")) == 0 && sv_says("Photo: This application may not") && sv_n == 0);
+    CHECK(sv_press(SVF("copy")) == 0 && sv_n == 1 && sv_answer(sv_q[0], "ok", "") == 0 && sv_says("Copied."));
+    printf("services-refused: only the clipboard was given; the others never reach the provider\n");
+}
+
 int main(int argc, char **argv) {
     i7_t_main0 = i6_now();
     const char *root = argc > 1 ? argv[1] : "..";
     root_dir = root;
     const char *which = argc > 2 ? argv[2] : "sizes";
+    fold_case = strlen(which) > 5 && !strcmp(which + strlen(which) - 5, "-fold");
     if (!strncmp(which, "intent7", 7)) app_file = getenv("GV_I7_APP") && !strcmp(which, "intent7-eval") ? getenv("GV_I7_APP") : "view/glon/membership_app.glon";
+    else if (!strncmp(which, "services", 8)) {
+        app_file = !strcmp(which, "services-words") ? "view/tests/services_words.glon" : "view/android/apps/services.glon";
+        if (!strcmp(which, "services-refused")) services_grant = "clipboard";
+    }
     else if (!strncmp(which, "inst1", 5)) app_file = "view/glon/intent_components_demo.glon";
     else if (!strncmp(which, "win3", 4)) app_file = "view/glon/intent_windows_demo.glon";
     else if (!strncmp(which, "c1-", 3)) { app_file = "view/glon/c1_accept_app.glon"; c1_windows = !strcmp(which, "c1-accept"); }
@@ -7033,6 +7195,10 @@ int main(int argc, char **argv) {
     else if (!strcmp(which, "intent4-layout")) case_intent4_layout();
     else if (!strcmp(which, "intent4-fill")) case_intent4_fill();
     else if (!strcmp(which, "intent4-state")) case_intent4_state();
+    else if (fold_case) case_fold();
+    else if (!strcmp(which, "services")) case_services();
+    else if (!strcmp(which, "services-words")) case_services_words();
+    else if (!strcmp(which, "services-refused")) case_services_refused();
     else if (!strcmp(which, "intent4-layout-demo")) case_intent4_layout_demo();
     else if (!strcmp(which, "theme-contrast")) case_theme_contrast();
     else if (!strcmp(which, "intent5-theme")) case_intent5_theme();

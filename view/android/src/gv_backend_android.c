@@ -33,6 +33,7 @@
 static JNIEnv *E;               /* the current call's (one thread) */
 static jobject J;               /* the Engine */
 static jmethodID m_measure, m_wrap, m_decode, m_clip_set, m_clip_get;
+static jmethodID m_service_ask, m_service_stop;
 static gv_backend *B;
 static gv_view *V;
 static gv_glon_host *H;
@@ -213,6 +214,23 @@ static int a_decode_image(gv_backend *b, const char *path, uint8_t **pixels, int
     return 0;
 }
 
+/* GL-ANDROID-1: requests go to Java's Services, which answers through
+ * nativeAnswer; what each service does is there */
+static void a_service_ask(void *ctx, int q, const char *name, const char *op, const char *arg) {
+    (void)ctx;
+    jbyteArray n = bytes_of(name, (int)strlen(name)), o = bytes_of(op, (int)strlen(op)), a = bytes_of(arg, (int)strlen(arg));
+    if (n && o && a) (*E)->CallVoidMethod(E, J, m_service_ask, (jint)q, n, o, a);
+    if (threw() || !n || !o || !a) gv_glon_host_service_answer(H, q, "error", "the request did not reach Android");
+    if (n) (*E)->DeleteLocalRef(E, n);
+    if (o) (*E)->DeleteLocalRef(E, o);
+    if (a) (*E)->DeleteLocalRef(E, a);
+}
+static void a_service_stop(void *ctx, int q) {
+    (void)ctx;
+    (*E)->CallVoidMethod(E, J, m_service_stop, (jint)q);
+    threw();
+}
+
 static gv_backend *gv_backend_android(void) {
     gv_backend *b = calloc(1, sizeof *b);
     if (!b) return NULL;
@@ -284,7 +302,7 @@ static int dispatch(gv_event *ev) {
 }
 
 /* NULL: started; else what went wrong */
-FN(jstring, nativeStart)(JNIEnv *env, jobject self, jstring jroot, jstring japp, jint w, jint h) {
+FN(jstring, nativeStart)(JNIEnv *env, jobject self, jstring jroot, jstring japp, jstring jgrant, jint w, jint h) {
     E = env;
     log_start();
     if (H) return NULL;                         /* one Glon session per process */
@@ -296,6 +314,8 @@ FN(jstring, nativeStart)(JNIEnv *env, jobject self, jstring jroot, jstring japp,
         m_decode = (*env)->GetMethodID(env, c, "decode", "([B)Landroid/graphics/Bitmap;");
         m_clip_set = (*env)->GetMethodID(env, c, "setClipboard", "([B)V");
         m_clip_get = (*env)->GetMethodID(env, c, "getClipboard", "(I)[B");
+        m_service_ask = (*env)->GetMethodID(env, c, "serviceAsk", "(I[B[B[B)V");
+        m_service_stop = (*env)->GetMethodID(env, c, "serviceStop", "(I)V");
         if (threw()) return (*env)->NewStringUTF(env, "Engine.java and the native library do not match");
     }
     const char *root = (*env)->GetStringUTFChars(env, jroot, NULL);
@@ -307,14 +327,24 @@ FN(jstring, nativeStart)(JNIEnv *env, jobject self, jstring jroot, jstring japp,
         B = gv_backend_android();
         H = V && B ? gv_glon_host_new(V, B) : NULL;
         if (!H) why = "out of memory";
+        else {
+            gv_glon_host_fold_layouts(H, 1);        /* INTENT-FOLD-1 */
+            const char *grant = (*env)->GetStringUTFChars(env, jgrant, NULL);
+            if (grant && grant[0]) {                 /* GL-ANDROID-1 */
+                gv_service_provider p = { a_service_ask, a_service_stop, NULL };
+                gv_glon_host_use_services(H, grant);
+                gv_glon_host_set_service_provider(H, &p);
+            }
+            if (grant) (*env)->ReleaseStringUTFChars(env, jgrant, grant);
+        }
     }
     if (!why && gv_glon_host_load_vocab_vid_app(H, root, app) != 0) why = "the application did not load";
     if (!why && gv_glon_host_build_app(H, NULL) != 0) why = "the application did not build its window";
     if (!why && gv_glon_host_bind(H) != 0) why = "the application's first window was refused";
     /* a finger scrolls by small steps (Java counts them): 8 dp a step in a
-     * viewport (a mouse wheel's is 40), one row in a table (a wheel's is 3) */
+     * viewport (a mouse wheel's is 40), one row or 8 dp in a table */
     if (!why && gv_glon_host_run(H, "[ lay/wheel-step: 8 ]") != 0) why = "the scroll step was refused";
-    if (!why) gv_glon_host_set_wheel_rows(1);
+    if (!why) { gv_glon_host_set_wheel_rows(1); gv_glon_host_set_table_slide(8); }
     if (!why && gv_glon_host_resize(H, w, h) != 0) why = "the application did not lay itself out";
     if (root) (*env)->ReleaseStringUTFChars(env, jroot, root);
     if (app) (*env)->ReleaseStringUTFChars(env, japp, app);
@@ -382,6 +412,23 @@ FN(jint, nativeResize)(JNIEnv *env, jobject self, jint w, jint h) {
     gv_event ev; memset(&ev, 0, sizeof ev);
     ev.type = GV_EVENT_RESIZE; ev.width = w; ev.height = h;
     return dispatch(&ev);
+}
+static char *copy_bytes(JNIEnv *env, jbyteArray a) {
+    int n = (*env)->GetArrayLength(env, a);
+    char *s = malloc((size_t)n + 1);
+    if (!s) return NULL;
+    (*env)->GetByteArrayRegion(env, a, 0, n, (jbyte *)s);
+    s[n] = 0;
+    return s;
+}
+/* a service's answer; the application hears it before this returns */
+FN(jint, nativeAnswer)(JNIEnv *env, jobject self, jint q, jbyteArray status, jbyteArray detail) {
+    (void)self; E = env;
+    if (!H) return -1;
+    char *s = copy_bytes(env, status), *d = copy_bytes(env, detail);
+    int rc = s && d ? gv_glon_host_service_answer(H, q, s, d) : -1;
+    free(s); free(d);
+    return rc == 0 ? gv_glon_host_bind(H) : rc;
 }
 FN(jint, nativeTick)(JNIEnv *env, jobject self) {
     (void)self; E = env;

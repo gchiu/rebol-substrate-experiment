@@ -35,7 +35,7 @@ final class GlonView extends View implements Engine.Listener {
     private static final int SDL = 1 << 30;                 // SDL's non-character keys
 
     private final Engine engine;
-    private final String app;
+    private final String app, granted;
     private final float density;
     private final int slop;
     private final OverScroller fling;
@@ -43,10 +43,11 @@ final class GlonView extends View implements Engine.Listener {
     private String failed;
     private BackgroundListener background;
 
-    GlonView(Context c, Engine e, String app) {
+    GlonView(Context c, Engine e, String app, String granted) {
         super(c);
         engine = e;
         this.app = app;
+        this.granted = granted;
         density = getResources().getDisplayMetrics().density;
         slop = ViewConfiguration.get(c).getScaledTouchSlop();
         fling = new OverScroller(c);
@@ -81,7 +82,7 @@ final class GlonView extends View implements Engine.Listener {
         int dw = Math.round(w / density), dh = Math.round(h / density);
         if (dw <= 0 || dh <= 0) return;
         revealSize = dh < Math.round(oh / density) ? dh : 0;
-        engine.size(app, dw, dh);
+        engine.size(app, granted, dw, dh);
     }
 
     private int revealSize;

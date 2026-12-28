@@ -1,0 +1,271 @@
+;; view/glon/intent_fold.glon -- INTENT-FOLD-1: layouts fold in a narrow window
+;; A window narrower than the layout's preferred width
+;; is filled by folding the layout instead of scrolling it sideways:
+;;   - a row that does not fit continues on the next line, in reading order;
+;;     a label stays with the widget after it;
+;;   - fields, areas, tables, lists, drop-downs and long labels shrink, to a
+;;     least width; a widget that can grow takes the rest of its line;
+;;   - panels, forms and tab pages wider than the window fold inside;
+;;     columns (down ... return) come one under the other.
+;; Only places and sizes change: every widget keeps its state, and hidden
+;; ones keep their place.  A window that is wide enough gets the layout as
+;; always, by its rules, which folding never touches.  fill-height does not
+;; apply while folded.
+;;
+;; Loaded after intent.glon by a host that asks for it
+;; (gv_glon_host_fold_layouts); an application may switch it off with
+;; intent/folding: 0.
+;;
+;; Layout slot 29: [ containers folded ]: a list of [ rule margin space ], and 1
+;; while folded.  This file makes a face four slots longer: 29 its row, 30 its
+;; place [ x y w h ] if folding moved it and it has no rule.
+[
+intent/folding: 1
+intent/apply: func [lay w h] [
+    either either = intent/folding 1 [ < w block-at lay 9 ] [ 0 ] [ intent/fold lay w h ] [
+        either = block-at block-at lay 29 1 1 [ intent/unfold lay ] [ 0 ]
+        lay/apply w h
+    ]
+]
+;; a container ends: what folding needs of its cursor
+intent/fold-note: func [c] [
+    lay: block-at c 0
+    either = block-at lay 29 0 [ vid/set-block! lay 29 reduce [ list/new 0 ] ] [ 0 ]
+    list/append block-at block-at lay 29 0 reduce [ block-at c 15 block-at c 16 block-at c 23 ]
+]
+intent/fold-add-face: :intent/add-face
+intent/add-face: func [c kind st action w h geo] [
+    n: intent/fold-add-face c kind st action w h geo
+    faces: block-at block-at c 0 2
+    f: block-at faces n
+    f: intent/copy-n f intent/blank + block-len f 4 block-len f
+    vid/set-block! f 29 n
+    vid/set-block! faces n f
+    n
+]
+intent/live-w: func [lay i] [
+    face: intent/face lay i
+    either < block-at face 9 0 [
+        either = block-at face 30 0 [ block-at face 6 ] [ block-at block-at face 30 2 ]
+    ] [ lay/box-w block-at face 9 ]
+]
+intent/seg-mark: func [c i] [
+    face: intent/face block-at c 0 i
+    either intent/mine? c face [ vid/set-block! face 29 block-at c 14 ] [ 0 ]
+]
+intent/min-of: func [a b] [ either < a b [ a ] [ b ] ]
+;; place the rules lo .. hi - 1 by their formulas
+intent/fold-rules: func [lo hi] [
+    n: lay/count
+    lay/count: hi
+    lay/apply-from lo
+    lay/count: n
+]
+intent/fold: func [lay w h] [
+    lay/w: w
+    lay/h: h
+    vid/set-block! block-at lay 29 1 1
+    ;; the window's group and viewport (rules 0 and 1), then the content (2)
+    intent/fold-rules 0 2
+    b: intent/fold-box lay 2 w
+    intent/fold-rule 2 0 0 intent/max-of w block-at b 0 intent/max-of h block-at b 1
+    lay/clamp-scrolls 0
+]
+;; put rule r's node at x y w h, if it is not there
+intent/fold-rule: func [r x y w h] [
+    rec: block-at lay/rules r
+    either either = x block-at rec 13 [ either = y block-at rec 14 [ either = w block-at rec 15 [ = h block-at rec 16 ] [ 0 ] ] [ 0 ] ] [ 0 ] [ 0 ] [
+        vid/set-block! rec 13 x
+        vid/set-block! rec 14 y
+        vid/set-block! rec 15 w
+        vid/set-block! rec 16 h
+        lay/place block-at rec 0 block-at rec 1 x y w h
+    ]
+]
+;; put a face's node at x y w h
+intent/fold-set: func [face x y w h] [
+    either >= block-at face 9 0 [ intent/fold-rule block-at face 9 x y w h ] [
+        p: block-at face 30
+        either either = p 0 [ 0 ] [ either = x block-at p 0 [ either = y block-at p 1 [ either = w block-at p 2 [ = h block-at p 3 ] [ 0 ] ] [ 0 ] ] [ 0 ] ] [ 0 ] [
+            vid/set-block! face 30 reduce [ x y w h ]
+            lay/place block-at face 13 block-at face 12 x y w h
+        ]
+    ]
+    intent/fold-arrow face w
+]
+intent/fold-arrow: func [face w] [
+    either = block-at face 0 15 [
+        font: block-at block-at block-at face 2 4 69
+        view/rect block-at block-at face 22 10 - w 24 / - 30 + font 6 2 20 + font 6
+    ] [ 0 ]
+]
+;; the least width of a face where avail is there
+intent/fold-least: func [face avail] [
+    k: block-at face 0
+    w: block-at face 6
+    either either = k 2 [ 1 ] [ = k 15 ] [ intent/min-of w 120 ] [
+        either = k 13 [ intent/min-of w 160 ] [
+            either intent/tab? k [ intent/min-of w 200 ] [
+                ;; labels, buttons and containers shrink only to the line
+                either either = k 1 [ 1 ] [ either = k 3 [ 1 ] [ intent/fold-holds? k ] ] [ intent/min-of w avail ] [ w ]
+            ]
+        ]
+    ]
+]
+intent/fold-holds?: func [k] [ either = k 4 [ 1 ] [ either = k 8 [ 1 ] [ = k 11 ] ] ]
+;; the faces rule r's container holds, in reading order
+intent/fold-own: func [lay r] [
+    out: list/new
+    loop/for 0 intent/count lay func [i] [
+        f: intent/face lay i
+        either = block-at f 11 r [ list/append out f ] [ 0 ]
+    ]
+    out
+]
+intent/fold-info: func [lay r] [
+    l: block-at block-at lay 29 0
+    list/at l list/find l func [q] [ = block-at q 0 r ]
+]
+;; fold container r's content into aw pixels -> [ width height ] it takes
+;; ctx: [ lay own margin space avail y right line used ]
+intent/fold-box: func [lay r aw] [
+    q: intent/fold-info lay r
+    m: block-at q 1
+    ctx: reduce [ lay intent/fold-own lay r m block-at q 2 - aw * 2 m m m list/new 0 ]
+    loop/for 0 list/length block-at ctx 1 func [k] [ intent/fold-item ctx k ]
+    intent/fold-line ctx
+    reduce [ + block-at ctx 6 m intent/max-of * 2 m + - block-at ctx 5 block-at ctx 3 m ]
+]
+intent/fold-item: func [ctx k] [
+    f: list/at block-at ctx 1 k
+    n: intent/fold-least f block-at ctx 4
+    sp: block-at ctx 3
+    used: block-at ctx 8
+    line: block-at ctx 7
+    either either > used 0 [
+        either = block-at f 29 block-at list/at line 0 29 [ > + + used sp + n intent/fold-with ctx k block-at ctx 4 ] [ 1 ]
+    ] [ 0 ] [
+        intent/fold-line ctx
+        used: 0
+    ] [ 0 ]
+    list/append block-at ctx 7 f
+    vid/set-block! ctx 8 either = used 0 [ n ] [ + + used sp n ]
+]
+;; what a label needs beside it: the widget after it in its row
+intent/fold-with: func [ctx k] [
+    own: block-at ctx 1
+    f: list/at own k
+    either either = block-at f 0 1 [ < + k 1 list/length own ] [ 0 ] [
+        g: list/at own + k 1
+        either = block-at g 29 block-at f 29 [ + block-at ctx 3 intent/fold-least g block-at ctx 4 ] [ 0 ]
+    ] [ 0 ]
+]
+;; place the open line; t: [ x short slack spare growers height ]
+intent/fold-line: func [ctx] [
+    line: block-at ctx 7
+    n: list/length line
+    either = n 0 [ 0 ] [
+        t: reduce [ block-at ctx 2 0 0 0 0 0 ]
+        vid/set-block! t 3 - block-at ctx 4 * block-at ctx 3 - n 1
+        loop/for 0 n func [k] [ intent/fold-sum ctx t list/at line k ]
+        either < block-at t 3 0 [ vid/set-block! t 1 intent/min-of - 0 block-at t 3 block-at t 2  vid/set-block! t 3 0 ] [ 0 ]
+        loop/for 0 n func [k] [ intent/fold-face ctx t list/at line k ]
+        vid/set-block! ctx 5 + + block-at ctx 5 block-at t 5 block-at ctx 3
+        vid/set-block! ctx 7 list/new
+        vid/set-block! ctx 8 0
+    ]
+]
+intent/fold-sum: func [ctx t f] [
+    w: block-at f 6
+    vid/set-block! t 3 - block-at t 3 w
+    vid/set-block! t 2 + block-at t 2 - w intent/fold-least f block-at ctx 4
+    vid/set-block! t 4 + block-at t 4 block-at f 10
+]
+;; a face's share: short pixels are taken by what each can give, spare ones
+;; go to the faces that grow, equally
+intent/fold-face: func [ctx t f] [
+    w: block-at f 6
+    s: - w intent/fold-least f block-at ctx 4
+    d: either > block-at t 2 0 [ / * s block-at t 1 block-at t 2 ] [ 0 ]
+    vid/set-block! t 1 - block-at t 1 d
+    vid/set-block! t 2 - block-at t 2 s
+    g: either = block-at f 10 1 [ / block-at t 3 block-at t 4 ] [ 0 ]
+    either = block-at f 10 1 [ vid/set-block! t 3 - block-at t 3 g  vid/set-block! t 4 - block-at t 4 1 ] [ 0 ]
+    x: block-at t 0
+    b: intent/fold-put block-at ctx 0 f x block-at ctx 5 + - w d g
+    x: + x block-at b 0
+    vid/set-block! ctx 6 intent/max-of block-at ctx 6 x
+    vid/set-block! t 0 + x block-at ctx 3
+    vid/set-block! t 5 intent/max-of block-at t 5 block-at b 1
+]
+;; put a face at x y, w wide, with what it holds -> [ width height ]
+intent/fold-put: func [lay f x y w] [
+    k: block-at f 0
+    either = intent/fold-holds? k 0 [
+        intent/fold-set f x + y block-at f 14 w block-at f 15
+        reduce [ w block-at f 7 ]
+    ] [
+        either >= w block-at f 6 [
+            intent/fold-set f x y w block-at f 7
+            intent/fold-plain lay f
+            reduce [ w block-at f 7 ]
+        ] [
+            b: either = k 11 [ intent/fold-tabs lay f w ] [ intent/fold-box lay block-at f 9 w ]
+            w: intent/max-of w block-at b 0
+            intent/fold-set f x y w block-at b 1
+            either = k 11 [ intent/fold-pages lay f func [r] [ intent/fold-rules r + r 1 ] ] [ 0 ]
+            reduce [ w block-at b 1 ]
+        ]
+    ]
+]
+;; what a container that is wide enough holds: placed as always
+intent/fold-plain: func [lay f] [
+    either = block-at f 0 11 [
+        intent/fold-pages lay f func [r] [ intent/fold-rules r + r 1  intent/fold-inner lay r ]
+    ] [ intent/fold-inner lay block-at f 9 ]
+]
+intent/fold-inner: func [lay r] [
+    own: intent/fold-own lay r
+    loop/for 0 list/length own func [k] [
+        f: list/at own k
+        fr: block-at f 9
+        either < fr 0 [
+            intent/fold-set f block-at f 4 + block-at f 5 block-at f 14 block-at f 6 block-at f 15
+        ] [
+            intent/fold-rules fr + fr 1
+            intent/fold-arrow f lay/box-w fr
+        ]
+        either intent/fold-holds? block-at f 0 [ intent/fold-plain lay f ] [ 0 ]
+    ]
+]
+;; each page of tabs f: do is called with its rule
+intent/fold-pages: func [lay f do-page] [
+    l: block-at block-at lay 29 0
+    rt: block-at f 9
+    loop/for 0 list/length l func [k] [
+        r: block-at list/at l k 0
+        either = block-at block-at lay/rules r 2 rt [ do-page r ] [ 0 ]
+    ]
+]
+intent/fold-tabs: func [lay f w] [
+    t: reduce [ 0 0 ]
+    intent/fold-pages lay f func [r] [
+        b: intent/fold-box lay r - w 2
+        vid/set-block! t 0 intent/max-of block-at t 0 block-at b 0
+        vid/set-block! t 1 intent/max-of block-at t 1 block-at b 1
+    ]
+    reduce [ + block-at t 0 2 + + block-at t 1 vid/tabs-strip-h 1 ]
+]
+;; wide enough again: the faces without a rule go back (the rules do the rest)
+intent/unfold: func [lay] [
+    vid/set-block! block-at lay 29 1 0
+    loop/for 0 intent/count lay func [i] [
+        f: intent/face lay i
+        either = block-at f 30 0 [ 0 ] [
+            vid/set-block! f 30 0
+            lay/place block-at f 13 block-at f 12 block-at f 4 + block-at f 5 block-at f 14 block-at f 6 block-at f 15
+        ]
+        intent/fold-arrow f block-at f 6
+    ]
+]
+]

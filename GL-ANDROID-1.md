@@ -1,0 +1,116 @@
+# GL-ANDROID-1: operating-system services for Glon applications
+
+Status: 28 December 2026, experimental, branch `experiment/intent-android`.
+Four services work on Android: a photo the person chooses, the clipboard,
+sharing, and the location. S1 and its seven primitives are unchanged.
+
+```text
+application      photo/pick func [status d] [ ... ]
+services.glon    portable words, handlers waiting by number            Glon
+gv_glon_host.c   grants, limits, exactly one last answer, the queue    C
+backend          passes a request on; brings the answer back           C (JNI)
+Services.java    a fixed switch: a few calls to Android per service    Java
+```
+
+## The boundary
+
+A request is a command line in the batch that Glon already hands its host
+(`HOST` `batch-ref`); an answer is an event like a click. Nothing waits.
+
+```text
+service part TEXT          bytes of the next argument (0x1F: a newline)
+service ask Q NAME OP      begin request Q
+service stop Q             not wanted any more
+event service              "Q|status|detail"
+```
+
+- **Every request ends once.** `ok`, `cancelled`, `denied`, `unavailable`,
+  `timeout`, `busy`, `refused` or `error`. `more` is a part, for services that
+  will report repeatedly; the handler then stays.
+- **The host keeps that promise, not the platform.** It answers refused and
+  impossible requests and stops itself. It drops a second, late or unknown
+  answer, and turns an unknown status into `error`.
+- **Numbers only rise.** The host ignores a request number that was used
+  before, so a late answer can never meet a newer request.
+- **Limits.** 16 requests open; 11,000 bytes of text each way. Larger text is an
+  `error`, never cut. Pictures travel as a file name below the application's
+  folder; their bytes never enter Glon's memory.
+- **In any order.** Requests in one step reach the platform together.
+  `service/series` runs several in order instead: each can use the result
+  before it, and the first that fails ends the series.
+
+## What an application may do
+
+1. `view/android/PACKAGE.txt` names each packaged application and **the
+   services it is given**. Any other service is `refused` in C, before Java.
+2. `build.py` asks Android only for what those services need. `org.glon.view`
+   has no permissions. `org.glon.services` has one: approximate location.
+3. The person decides when it is used: the location question, the photo picker
+   and the share list are Android's own.
+
+A service is a case in a `switch`. No class, method, intent or shell command
+can be named from Glon. Grants are per packaged application, not per part of an
+application: all Glon code in one application shares them.
+
+| Service | Android | Needs |
+|---|---|---|
+| `clipboard/read`, `clipboard/write` | plain text; reading only for the window in use | nothing |
+| `photo/pick` | the system photo picker; before Android 13 without it, the document picker | nothing: only the chosen photo is seen |
+| `share/text`, `share/image` | the share list; a picture through one read-only grant | nothing |
+| `location/get` | one approximate fix, 1 to 120 seconds | approximate location |
+
+- A chosen photo is copied upright, at most 1,600 pixels on its longest side,
+  without its place, time or camera. The next one replaces it.
+- `ok` from sharing means the list was shown. Android does not say whether
+  anything was sent.
+- `share/image` takes only a PNG or JPEG below the application's `view` folder.
+- The log has each request's number and status, never its content.
+
+## Interruptions
+
+Requests belong to the process, not the screen. Turning the device, or Android
+removing the activity behind the picker, does not lose them. If the process
+ends, they end with it: a late photo is dropped and the application starts
+clean. It must ask again; nothing is stored. If Android throws the screen away
+and starts a new one in the same process, the open picker or question ends as
+`cancelled`.
+
+A location has a time limit. A picker or a question has none: the person may
+take as long as they like. Until then the request keeps one of the 16 places,
+and the application can `service/stop` it.
+
+## On a desktop
+
+The same application runs. The clipboard is the desktop's own; the other three
+answer `unavailable`. An application needs no test for the system it is on.
+
+## Adding a service
+
+One pair of words in Glon, one case in `Services.java`, one line in `build.py`
+for its permission. The protocol, the C host and S1 stay as they are.
+
+| Later | How it fits | Not decided |
+|---|---|---|
+| Camera photo | like `photo/pick` | nothing |
+| Notifications | `ok` when posted; a tap as an answer | a tap after the process ended |
+| Contact | the system's contact picker, no permission | several values in one answer |
+| Sound | `more` for its position, `stop` | mixing, the audio focus |
+| Microphone | record to a file, `stop` ends it | live samples: too much for events, needs a surface-like buffer |
+| Sensors, Bluetooth | `more` for each value | how to drop old values when Glon is slower |
+
+`more` has no flow control yet, and no cap on the number of parts. That comes before any service that sends faster
+than a few times a second.
+
+## Tested
+
+- **Desktop** (`make -C view test-services`): every status, late, repeated,
+  unknown and stopped answers, long Chinese text, limits, 16 open requests, a
+  series, no provider, and refused services.
+- **Emulator**, Android 17, x86_64 (`view/android/accept_services.py`): each
+  service done, cancelled, denied, unavailable and timed out; the picker turned
+  twice, its activity removed, Home, and the process killed. The location was a
+  made-up one.
+
+Not tested: a real phone, Android 11 to 16, the document picker, a real
+location, a clipboard over the limit, and what a receiving application does
+with a shared picture beyond Android's own preview.

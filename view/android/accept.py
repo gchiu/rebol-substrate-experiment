@@ -61,7 +61,7 @@ def tasks():
     tap(260, 390, 1); left = file(T).splitlines()
     check('Delete removes that task', len(left) == 14 and not any(l[0] == '1' for l in left), str(left))
     pid = sh(f'pidof {PKG}').strip()
-    key('KEYCODE_HOME', wait=1); sh(f'am start -n {PKG}/.GlonActivity'); time.sleep(1.2)
+    key('KEYCODE_HOME', wait=1); sh(f'am start -n {PKG}/org.glon.view.GlonActivity'); time.sleep(1.2)
     check('leaving and coming back keeps the session', sh(f'pidof {PKG}').strip() == pid)
     start('tasks'); shot('t-restart')
     tap(150, 156, .6); tap(100, 390, 1)          # the second row
@@ -72,12 +72,16 @@ def tasks():
 
 def members():
     start('members', clear=True); time.sleep(2)
-    a = shot('m-left'); swipe(300, 700, 60, 700); swipe(300, 700, 60, 700); b = shot('m-right')
-    check('a wide application scrolls sideways', differ(a, b) > .05)
-    swipe(60, 700, 390, 700); swipe(60, 700, 390, 700); swipe(60, 700, 390, 700)
-    check('and back', differ(a, shot('m-back')) < .01)
-    tap(250, 80, 1); text('fong s', 3); c = shot('m-search')
-    check('search narrows the list', differ(a, c, (70, 500, 1000, 1300)) > .02)
+    # INTENT-FOLD-1: the list and the details under it, not beside it
+    a = shot('m-left'); swipe(300, 570, 60, 570); swipe(300, 570, 60, 570)
+    check('a wide application fits the width: nothing scrolls sideways', differ(a, shot('m-fits')) < .001)
+    swipe(300, 400, 100, 400); swipe(300, 400, 100, 400); b = shot('m-right')
+    check('the wide table slides', differ(a, b, (70, 530, 970, 1500)) > .03)
+    check('and nothing else does', differ(a, b, (0, 1540, 1080, 2300)) < .001)
+    swipe(100, 400, 340, 400); swipe(100, 400, 340, 400); swipe(100, 400, 340, 400)
+    check('and back', differ(a, shot('m-back')) < .001)
+    tap(180, 85, 1); text('fong s', 3); c = shot('m-search')
+    check('search narrows the list', differ(a, c, (70, 530, 970, 1500)) > .02)
     key('KEYCODE_BACK', wait=1)
     tap(150, 202, 1.2); shot('m-select')
     check('no errors in the log', *clean())

@@ -1,0 +1,316 @@
+package org.glon.view;
+
+import android.Manifest;
+import android.app.Activity;
+import android.content.ActivityNotFoundException;
+import android.content.ClipData;
+import android.content.ClipDescription;
+import android.content.ClipboardManager;
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.graphics.Bitmap;
+import android.graphics.ImageDecoder;
+import android.location.Location;
+import android.location.LocationManager;
+import android.net.Uri;
+import android.os.Build;
+import android.os.CancellationSignal;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.SystemClock;
+import android.os.ext.SdkExtensions;
+import android.provider.MediaStore;
+import android.util.Log;
+
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.OutputStream;
+import java.util.HashMap;
+import java.util.Locale;
+import java.util.Map;
+
+/**
+ * Android's side of the services bridge (GL-ANDROID-1.md): a fixed list of
+ * services, each a few calls to the system. The host has already checked that
+ * the application was given the service. Nothing here is reached by name
+ * except through begin()'s switch.
+ *
+ * Everything but copying a photo runs on the screen's thread. A request ends
+ * once, in done(); the native host drops anything after that too.
+ */
+final class Services {
+    interface Answers {
+        void answer(int q, String status, String detail);
+    }
+
+    private static final int PHOTO = 1, PERMISSION = 2;     // kinds of activity result
+    private static final int PHOTO_SIDE = 1600;             // the longest side of the copy
+    private static final String RECEIVED = "view/data/received";
+
+    private final Context context;
+    private final Answers answers;
+    private final Handler ui = new Handler(Looper.getMainLooper());
+    private static final Runnable NOTHING = () -> { };
+    private final Map<Integer, Runnable> open = new HashMap<>();     // request -> what stopping it takes
+    private Activity activity;                              // while it is on the screen
+    private int photoQ, permissionQ, permissionSeconds;     // 0: none; one of each at a time
+
+    Services(Context c, Answers a) {
+        context = c;
+        answers = a;
+    }
+
+    // ---- from the glon thread -----------------------------------------------
+
+    void ask(int q, String name, String op, String arg) {
+        ui.post(() -> {
+            open.put(q, NOTHING);
+            try {
+                begin(q, name + " " + op, arg);
+            } catch (RuntimeException e) {
+                // a system service that fails is an answer, not a crash
+                done(q, "error", e.getClass().getSimpleName());
+            }
+        });
+    }
+
+    void stop(int q) {
+        ui.post(() -> {
+            Runnable r = open.remove(q);
+            if (r != null) r.run();
+        });
+    }
+
+    // ---- from the activity ---------------------------------------------------
+
+    void attach(Activity a) {
+        activity = a;
+    }
+
+    void detach(Activity a) {
+        if (activity == a) activity = null;
+    }
+
+    /**
+     * A new activity, not one that Android brings back: whatever the last one
+     * had open (a picker, a question) went with it, and its answer never comes.
+     */
+    void orphaned() {
+        int p = photoQ, l = permissionQ;
+        photoQ = permissionQ = 0;
+        if (p != 0) done(p, "cancelled", "the application was closed meanwhile");
+        if (l != 0) done(l, "cancelled", "the application was closed meanwhile");
+    }
+
+    void onResult(int code, int result, Intent data) {
+        if (code != PHOTO || photoQ == 0) return;           // of an earlier process: nobody waits
+        int q = photoQ;
+        photoQ = 0;
+        Uri from = result == Activity.RESULT_OK && data != null ? data.getData() : null;
+        if (!open.containsKey(q)) return;
+        if (from == null) done(q, "cancelled", "nothing was chosen");
+        else new Thread(() -> receive(q, from), "photo").start();
+    }
+
+    void onPermission(int code, String[] names, int[] results) {
+        if (code != PERMISSION || permissionQ == 0) return;
+        int q = permissionQ;
+        permissionQ = 0;
+        if (!open.containsKey(q)) return;
+        // empty: the question was interrupted, which is not a no
+        if (results.length == 0) done(q, "cancelled", "the question was interrupted");
+        else if (results[0] == PackageManager.PERMISSION_GRANTED) locate(q, permissionSeconds);
+        else done(q, "denied", "the location permission was not given");
+    }
+
+    // ---- the services (screen thread) ------------------------------------------
+
+    private void begin(int q, String what, String arg) {
+        switch (what) {
+            case "clipboard read": clipboardRead(q); break;
+            case "clipboard write": clipboardWrite(q, arg); break;
+            case "photo pick": photoPick(q); break;
+            case "share text": share(q, new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, arg)); break;
+            case "share image": shareImage(q, arg); break;
+            case "location get": location(q, arg); break;
+            default: done(q, "unavailable", "this version for Android does not offer " + what);
+        }
+    }
+
+    private void done(int q, String status, String detail) {
+        if (open.remove(q) == null) return;
+        Log.i("glon", "service " + q + ": " + status);          // never what was copied, chosen or located
+        answers.answer(q, status, detail == null ? "" : detail);
+    }
+
+    /** Pickers and questions need the application on the screen. */
+    private boolean offScreen(int q) {
+        if (activity != null) return false;
+        done(q, "unavailable", "the application is not on the screen");
+        return true;
+    }
+
+    private void clipboardRead(int q) {
+        // Android gives the clipboard only to the window the person is using
+        if (activity == null || !activity.hasWindowFocus()) {
+            done(q, "unavailable", "only the application in use may read the clipboard");
+            return;
+        }
+        ClipboardManager m = context.getSystemService(ClipboardManager.class);
+        ClipDescription d = m.getPrimaryClipDescription();
+        if (d == null || !(d.hasMimeType(ClipDescription.MIMETYPE_TEXT_PLAIN) || d.hasMimeType(ClipDescription.MIMETYPE_TEXT_HTML))) {
+            done(q, "unavailable", "the clipboard holds no text");
+            return;
+        }
+        ClipData c = m.getPrimaryClip();
+        CharSequence s = c == null || c.getItemCount() == 0 ? null : c.getItemAt(0).getText();
+        if (s == null) done(q, "unavailable", "the clipboard holds no text");
+        else done(q, "ok", s.toString());
+    }
+
+    private void clipboardWrite(int q, String text) {
+        context.getSystemService(ClipboardManager.class).setPrimaryClip(ClipData.newPlainText("Glon", text));
+        done(q, "ok", "");
+    }
+
+    /** The system's photo picker: the application sees only what is chosen, and needs no permission. */
+    private void photoPick(int q) {
+        if (offScreen(q)) return;
+        if (photoQ != 0) {
+            done(q, "busy", "a photo is being chosen");
+            return;
+        }
+        boolean picker = Build.VERSION.SDK_INT >= 33 || SdkExtensions.getExtensionVersion(Build.VERSION_CODES.R) >= 2;
+        Intent i = picker ? new Intent(MediaStore.ACTION_PICK_IMAGES)
+                : new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE);
+        try {
+            activity.startActivityForResult(i.setType("image/*"), PHOTO);
+        } catch (ActivityNotFoundException e) {
+            done(q, "unavailable", "this device has no photo picker");
+            return;
+        }
+        photoQ = q;
+        // stopped: the picker stays until the person closes it; its result finds nobody
+    }
+
+    /**
+     * Copy the photo, turned upright and no larger than a screen needs, into the
+     * application's folder. Its place, time and camera are not copied. (own thread)
+     */
+    private void receive(int q, Uri from) {
+        String status = "ok", detail;
+        try {
+            Bitmap b = ImageDecoder.decodeBitmap(ImageDecoder.createSource(context.getContentResolver(), from), (d, info, s) -> {
+                d.setAllocator(ImageDecoder.ALLOCATOR_SOFTWARE);
+                int w = info.getSize().getWidth(), h = info.getSize().getHeight(), side = Math.max(w, h);
+                if (side > PHOTO_SIDE)
+                    d.setTargetSize(Math.max(1, (int) ((long) w * PHOTO_SIDE / side)), Math.max(1, (int) ((long) h * PHOTO_SIDE / side)));
+            });
+            File dir = new File(root(), RECEIVED);
+            if (!dir.isDirectory() && !dir.mkdirs()) throw new IOException("no folder");
+            boolean alpha = b.hasAlpha();
+            String name = "photo-" + System.currentTimeMillis() + (alpha ? ".png" : ".jpg");
+            File out = new File(dir, name);
+            try (OutputStream o = new FileOutputStream(out)) {
+                if (!b.compress(alpha ? Bitmap.CompressFormat.PNG : Bitmap.CompressFormat.JPEG, 90, o)) throw new IOException("not written");
+            }
+            File[] old = dir.listFiles();
+            if (old != null) for (File f : old) if (!f.equals(out)) f.delete();
+            detail = RECEIVED + "/" + name + "|" + b.getWidth() + "|" + b.getHeight();
+            b.recycle();
+        } catch (IOException | RuntimeException | OutOfMemoryError e) {
+            status = "error";
+            detail = "the photo could not be read (" + e.getClass().getSimpleName() + ")";
+        }
+        String s = status, t = detail;
+        ui.post(() -> done(q, s, t));
+    }
+
+    private File root() {
+        return new File(context.getFilesDir(), "glon");
+    }
+
+    /** Android does not say whether anything was sent: ok means that its list was shown. */
+    private void share(int q, Intent what) {
+        if (offScreen(q)) return;
+        try {
+            activity.startActivity(Intent.createChooser(what, null));
+            done(q, "ok", "");
+        } catch (ActivityNotFoundException e) {
+            done(q, "unavailable", "nothing on this device can share");
+        }
+    }
+
+    /** Only a picture below the application's view folder; others can read it only through this one grant. */
+    private void shareImage(int q, String path) {
+        Uri u = SharedImage.uri(context, root(), path);
+        if (u == null) {
+            done(q, "error", "not a picture of this application");
+            return;
+        }
+        Intent i = new Intent(Intent.ACTION_SEND).setType(SharedImage.type(path)).putExtra(Intent.EXTRA_STREAM, u)
+                .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        i.setClipData(ClipData.newRawUri(null, u));
+        share(q, i);
+    }
+
+    private void location(int q, String arg) {
+        int seconds;
+        try {
+            seconds = Integer.parseInt(arg);
+        } catch (NumberFormatException e) {
+            seconds = 0;
+        }
+        if (seconds < 1 || seconds > 120) {
+            done(q, "error", "the time must be 1 to 120 seconds");
+            return;
+        }
+        if (context.checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED) {
+            locate(q, seconds);
+            return;
+        }
+        if (offScreen(q)) return;
+        if (permissionQ != 0) {
+            done(q, "busy", "the permission is being asked for");
+            return;
+        }
+        permissionQ = q;
+        permissionSeconds = seconds;
+        activity.requestPermissions(new String[] { Manifest.permission.ACCESS_COARSE_LOCATION }, PERMISSION);
+    }
+
+    private void locate(int q, int seconds) {
+        LocationManager m = context.getSystemService(LocationManager.class);
+        String by = null;
+        if (m != null && m.isLocationEnabled())
+            for (String p : new String[] { "fused", LocationManager.NETWORK_PROVIDER })      // approximate is enough
+                if (by == null && m.getAllProviders().contains(p) && m.isProviderEnabled(p)) by = p;
+        if (by == null) {
+            done(q, "unavailable", "location is switched off or missing");
+            return;
+        }
+        CancellationSignal c = new CancellationSignal();
+        Runnable late = () -> {
+            c.cancel();
+            done(q, "timeout", "no location within " + seconds + " s");
+        };
+        open.put(q, () -> {
+            ui.removeCallbacks(late);
+            c.cancel();
+        });
+        ui.postDelayed(late, seconds * 1000L);
+        m.getCurrentLocation(by, c, ui::post, l -> {
+            if (c.isCanceled()) return;
+            ui.removeCallbacks(late);
+            if (l == null) done(q, "unavailable", "this device has no location now");
+            else done(q, "ok", describe(l));
+        });
+    }
+
+    private static String describe(Location l) {
+        long age = (SystemClock.elapsedRealtimeNanos() - l.getElapsedRealtimeNanos()) / 1_000_000_000L;
+        return String.format(Locale.ROOT, "%.6f|%.6f|%d|%d", l.getLatitude(), l.getLongitude(), Math.round(l.getAccuracy()), Math.max(0, age));
+    }
+}

@@ -294,14 +294,14 @@ $(BUILD)/bench_gui_p2_prof: tests/bench_gui_p2.c $(GV_GLON_SRC) $(MS1_CORE) $(MS
 
 # GUI-P2 responsive resizing, through the SDL runner path
 GUI_P2_CASES = sizes rapid clicks edit state themes lifecycle reveal scrollbars press caret edges edges-default tabs tabs-resize tabs-lifecycle table table-unicode source table-drag source-drag table-cols native-window capture edge-promise-cursor edge-promise-both edge-promise-default edge-clearance-6 edge-clearance-12 intent-demo-clearance-6 intent-demo-clearance-12 edge-policy-wslg edge-policy-default edge-policy-override
-$(BUILD)/test_gui_p2: tests/test_gui_p2.c glon/vid_look.glon glon/intent4_demo.glon glon/intent_forms_demo.glon glon/intent_select_demo.glon glon/widget_gallery.glon glon/vid_layout.glon glon/vid_tabs.glon glon/intent.glon glon/intent_test.glon glon/intent_demo.glon glon/intent_members.glon $(GV_GLON_SRC) $(MS1_CORE) $(MS1_CORE_DEPS) include/gv_glon_host.h include/gv_view.h include/gv_backend.h | $(BUILD)
+$(BUILD)/test_gui_p2: tests/test_gui_p2.c glon/vid_look.glon glon/intent4_demo.glon glon/intent_forms_demo.glon glon/intent_select_demo.glon glon/widget_gallery.glon glon/vid_layout.glon glon/vid_tabs.glon glon/intent.glon glon/intent_fold.glon glon/services.glon glon/intent_test.glon glon/intent_demo.glon glon/intent_members.glon $(GV_GLON_SRC) $(MS1_CORE) $(MS1_CORE_DEPS) include/gv_glon_host.h include/gv_view.h include/gv_backend.h | $(BUILD)
 	$(CC) $(CFLAGS) $(CPPFLAGS) -Iinclude -I.. $(SDL_CFLAGS) $(CAIRO_CFLAGS) $(PANGO_CFLAGS) $(MS1_FLAGS) -o $@ tests/test_gui_p2.c $(GV_GLON_SRC) $(MS1_CORE) $(S1_1M) $(SDL_LIBS) $(CAIRO_LIBS) $(PANGO_LIBS) -lm
 # INTENT-6: the same program in the 4M profile (1,048,576 managed cells), for
 # the membership application (INTENT-6.md 7: the 1M heap fragments)
-$(BUILD)/test_gui_p2_4m: tests/test_gui_p2.c glon/vid_look.glon glon/intent4_demo.glon glon/intent_forms_demo.glon glon/intent_select_demo.glon glon/widget_gallery.glon glon/vid_layout.glon glon/vid_tabs.glon glon/intent.glon glon/intent_test.glon glon/intent_demo.glon glon/intent_members.glon $(GV_GLON_SRC) $(MS1_CORE) $(MS1_CORE_DEPS) include/gv_glon_host.h include/gv_view.h include/gv_backend.h | $(BUILD)
+$(BUILD)/test_gui_p2_4m: tests/test_gui_p2.c glon/vid_look.glon glon/intent4_demo.glon glon/intent_forms_demo.glon glon/intent_select_demo.glon glon/widget_gallery.glon glon/vid_layout.glon glon/vid_tabs.glon glon/intent.glon glon/intent_fold.glon glon/services.glon glon/intent_test.glon glon/intent_demo.glon glon/intent_members.glon $(GV_GLON_SRC) $(MS1_CORE) $(MS1_CORE_DEPS) include/gv_glon_host.h include/gv_view.h include/gv_backend.h | $(BUILD)
 	$(CC) $(CFLAGS) $(CPPFLAGS) -Iinclude -I.. $(SDL_CFLAGS) $(CAIRO_CFLAGS) $(PANGO_CFLAGS) $(MS1_FLAGS_4M) -o $@ tests/test_gui_p2.c $(GV_GLON_SRC) $(MS1_CORE) $(S1_4M) $(SDL_LIBS) $(CAIRO_LIBS) $(PANGO_LIBS) -lm
 # INTENT-7: the same with the linear set-word scan (-DR0S1_SET_LINEAR), for comparison
-$(BUILD)/test_gui_p2_4m_setlin: tests/test_gui_p2.c glon/vid_look.glon glon/intent4_demo.glon glon/intent_forms_demo.glon glon/intent_select_demo.glon glon/widget_gallery.glon glon/vid_layout.glon glon/vid_tabs.glon glon/intent.glon glon/intent_test.glon glon/intent_demo.glon glon/intent_members.glon $(GV_GLON_SRC) $(MS1_CORE) $(MS1_CORE_DEPS) include/gv_glon_host.h include/gv_view.h include/gv_backend.h | $(BUILD)
+$(BUILD)/test_gui_p2_4m_setlin: tests/test_gui_p2.c glon/vid_look.glon glon/intent4_demo.glon glon/intent_forms_demo.glon glon/intent_select_demo.glon glon/widget_gallery.glon glon/vid_layout.glon glon/vid_tabs.glon glon/intent.glon glon/intent_fold.glon glon/services.glon glon/intent_test.glon glon/intent_demo.glon glon/intent_members.glon $(GV_GLON_SRC) $(MS1_CORE) $(MS1_CORE_DEPS) include/gv_glon_host.h include/gv_view.h include/gv_backend.h | $(BUILD)
 	$(CC) $(CFLAGS) $(CPPFLAGS) -Iinclude -I.. $(SDL_CFLAGS) $(CAIRO_CFLAGS) $(PANGO_CFLAGS) $(MS1_FLAGS_4M) -DR0S1_SET_LINEAR -o $@ tests/test_gui_p2.c $(GV_GLON_SRC) $(MS1_CORE) $(S1_4M) $(SDL_LIBS) $(CAIRO_LIBS) $(PANGO_LIBS) -lm
 # GLON-MEM-4: the collector-profiling build (-DR0S1_GC_PROF: C-side address
 # ranges only, the emitted code is identical; tests/gcprof.h), for the
@@ -312,15 +312,15 @@ $(BUILD)/test_gui_p2_4m_gcprof: tests/test_gui_p2.c tests/gcprof.h $(GV_GLON_SRC
 # GLON-MEM-5), and the plain 4M test with it, for the old/new measurements
 $(BUILD)/test_gui_p2_4m_gcprof_walk: tests/test_gui_p2.c tests/gcprof.h $(GV_GLON_SRC) $(MS1_CORE) $(MS1_CORE_DEPS) include/gv_glon_host.h include/gv_view.h include/gv_backend.h | $(BUILD)
 	$(CC) $(CFLAGS) $(CPPFLAGS) -Iinclude -I.. $(SDL_CFLAGS) $(CAIRO_CFLAGS) $(PANGO_CFLAGS) $(MS1_FLAGS_4M) -DR0S1_GC_PROF -DR0S1_GC_CLOSURE_WALK_ALWAYS -o $@ tests/test_gui_p2.c $(GV_GLON_SRC) $(MS1_CORE) $(S1_4M) $(SDL_LIBS) $(CAIRO_LIBS) $(PANGO_LIBS) -lm
-$(BUILD)/test_gui_p2_4m_walk: tests/test_gui_p2.c glon/vid_look.glon glon/intent4_demo.glon glon/intent_forms_demo.glon glon/intent_select_demo.glon glon/widget_gallery.glon glon/vid_layout.glon glon/vid_tabs.glon glon/intent.glon glon/intent_test.glon glon/intent_demo.glon glon/intent_members.glon $(GV_GLON_SRC) $(MS1_CORE) $(MS1_CORE_DEPS) include/gv_glon_host.h include/gv_view.h include/gv_backend.h | $(BUILD)
+$(BUILD)/test_gui_p2_4m_walk: tests/test_gui_p2.c glon/vid_look.glon glon/intent4_demo.glon glon/intent_forms_demo.glon glon/intent_select_demo.glon glon/widget_gallery.glon glon/vid_layout.glon glon/vid_tabs.glon glon/intent.glon glon/intent_fold.glon glon/services.glon glon/intent_test.glon glon/intent_demo.glon glon/intent_members.glon $(GV_GLON_SRC) $(MS1_CORE) $(MS1_CORE_DEPS) include/gv_glon_host.h include/gv_view.h include/gv_backend.h | $(BUILD)
 	$(CC) $(CFLAGS) $(CPPFLAGS) -Iinclude -I.. $(SDL_CFLAGS) $(CAIRO_CFLAGS) $(PANGO_CFLAGS) $(MS1_FLAGS_4M) -DR0S1_GC_CLOSURE_WALK_ALWAYS -o $@ tests/test_gui_p2.c $(GV_GLON_SRC) $(MS1_CORE) $(S1_4M) $(SDL_LIBS) $(CAIRO_LIBS) $(PANGO_LIBS) -lm
 # GLON-MEM-3 (E): the same tests with the GLON-MEM-2 hint rule
 # (-DR0S1_ALLOC_HINT_MEM2), and in 1M, for the old/new measurements
-$(BUILD)/test_gui_p2_4m_mem2: tests/test_gui_p2.c glon/vid_look.glon glon/intent4_demo.glon glon/intent_forms_demo.glon glon/intent_select_demo.glon glon/widget_gallery.glon glon/vid_layout.glon glon/vid_tabs.glon glon/intent.glon glon/intent_test.glon glon/intent_demo.glon glon/intent_members.glon $(GV_GLON_SRC) $(MS1_CORE) $(MS1_CORE_DEPS) include/gv_glon_host.h include/gv_view.h include/gv_backend.h | $(BUILD)
+$(BUILD)/test_gui_p2_4m_mem2: tests/test_gui_p2.c glon/vid_look.glon glon/intent4_demo.glon glon/intent_forms_demo.glon glon/intent_select_demo.glon glon/widget_gallery.glon glon/vid_layout.glon glon/vid_tabs.glon glon/intent.glon glon/intent_fold.glon glon/services.glon glon/intent_test.glon glon/intent_demo.glon glon/intent_members.glon $(GV_GLON_SRC) $(MS1_CORE) $(MS1_CORE_DEPS) include/gv_glon_host.h include/gv_view.h include/gv_backend.h | $(BUILD)
 	$(CC) $(CFLAGS) $(CPPFLAGS) -Iinclude -I.. $(SDL_CFLAGS) $(CAIRO_CFLAGS) $(PANGO_CFLAGS) $(MS1_FLAGS_4M) -DR0S1_ALLOC_HINT_MEM2 -o $@ tests/test_gui_p2.c $(GV_GLON_SRC) $(MS1_CORE) $(S1_4M) $(SDL_LIBS) $(CAIRO_LIBS) $(PANGO_LIBS) -lm
-$(BUILD)/test_gui_p2_1m: tests/test_gui_p2.c glon/vid_look.glon glon/intent4_demo.glon glon/intent_forms_demo.glon glon/intent_select_demo.glon glon/widget_gallery.glon glon/vid_layout.glon glon/vid_tabs.glon glon/intent.glon glon/intent_test.glon glon/intent_demo.glon glon/intent_members.glon $(GV_GLON_SRC) $(MS1_CORE) $(MS1_CORE_DEPS) include/gv_glon_host.h include/gv_view.h include/gv_backend.h | $(BUILD)
+$(BUILD)/test_gui_p2_1m: tests/test_gui_p2.c glon/vid_look.glon glon/intent4_demo.glon glon/intent_forms_demo.glon glon/intent_select_demo.glon glon/widget_gallery.glon glon/vid_layout.glon glon/vid_tabs.glon glon/intent.glon glon/intent_fold.glon glon/services.glon glon/intent_test.glon glon/intent_demo.glon glon/intent_members.glon $(GV_GLON_SRC) $(MS1_CORE) $(MS1_CORE_DEPS) include/gv_glon_host.h include/gv_view.h include/gv_backend.h | $(BUILD)
 	$(CC) $(CFLAGS) $(CPPFLAGS) -Iinclude -I.. $(SDL_CFLAGS) $(CAIRO_CFLAGS) $(PANGO_CFLAGS) $(MS1_FLAGS) -o $@ tests/test_gui_p2.c $(GV_GLON_SRC) $(MS1_CORE) $(S1_1M) $(SDL_LIBS) $(CAIRO_LIBS) $(PANGO_LIBS) -lm
-$(BUILD)/test_gui_p2_1m_mem2: tests/test_gui_p2.c glon/vid_look.glon glon/intent4_demo.glon glon/intent_forms_demo.glon glon/intent_select_demo.glon glon/widget_gallery.glon glon/vid_layout.glon glon/vid_tabs.glon glon/intent.glon glon/intent_test.glon glon/intent_demo.glon glon/intent_members.glon $(GV_GLON_SRC) $(MS1_CORE) $(MS1_CORE_DEPS) include/gv_glon_host.h include/gv_view.h include/gv_backend.h | $(BUILD)
+$(BUILD)/test_gui_p2_1m_mem2: tests/test_gui_p2.c glon/vid_look.glon glon/intent4_demo.glon glon/intent_forms_demo.glon glon/intent_select_demo.glon glon/widget_gallery.glon glon/vid_layout.glon glon/vid_tabs.glon glon/intent.glon glon/intent_fold.glon glon/services.glon glon/intent_test.glon glon/intent_demo.glon glon/intent_members.glon $(GV_GLON_SRC) $(MS1_CORE) $(MS1_CORE_DEPS) include/gv_glon_host.h include/gv_view.h include/gv_backend.h | $(BUILD)
 	$(CC) $(CFLAGS) $(CPPFLAGS) -Iinclude -I.. $(SDL_CFLAGS) $(CAIRO_CFLAGS) $(PANGO_CFLAGS) $(MS1_FLAGS) -DR0S1_ALLOC_HINT_MEM2 -o $@ tests/test_gui_p2.c $(GV_GLON_SRC) $(MS1_CORE) $(S1_1M) $(SDL_LIBS) $(CAIRO_LIBS) $(PANGO_LIBS) -lm
 
 GUI_P2_WSLG_CASES = edge-cursor-decision table-drag table-cols source-drag capture edges edge-promise-default edge-clearance-12 native-window
@@ -367,11 +367,19 @@ members-scale-1000: $(BUILD)/test_gui_p2_4m
 	python3 -I tools/gen_members.py 1000 $(BUILD)/members-1000.tsv
 	GV_MB_REPORT_SETUP=1 GV_MEMBERS_SOURCE=view/build/members-1000.tsv ./$(BUILD)/test_gui_p2_4m .. intent6-scale
 
-# INTENT-1: the declarative dialect (glon/intent.glon) through the same runner
+# INTENT-1: the declarative dialect (glon/intent.glon glon/intent_fold.glon glon/services.glon) through the same runner
 INTENT_CASES = intent-parse intent-directions intent-unequal intent-alias intent-nested intent-edit intent-escape intent-lifecycle intent-resize intent-demo intent-stretch intent-demo-resize intent-demo-native intent-handlers intent-foreign intent-foreign-tab intent-browser-mock webkit-address intent3-styles intent3-commands intent3-follow intent3-forms intent3-errors intent4-check intent4-tabs intent4-table intent4-demo-disabled intent4-edit intent4-forms-demo intent4-select intent4-select-demo intent4-layout intent4-fill intent4-state intent4-layout-demo theme-contrast intent5-theme intent5-look intent5-image intent5-gallery intent-members-handlers intent-members-forms intent-members-validate
 test-intent: $(BUILD)/test_gui_p2
 	@set -e; for c in $(INTENT_CASES); do ./$(BUILD)/test_gui_p2 .. $$c; done
 # FOREIGN-1 on a real X11 display: the x11-edit component, no input sent
+# INTENT-FOLD-1: layouts that fold in a narrow window; GL-ANDROID-1: services
+FOLD_CASES = intent-fold intent4-demo-fold intent4-forms-fold intent4-layout-demo-fold intent4-select-demo-fold intent5-gallery-fold intent6-fold
+test-fold: $(BUILD)/test_gui_p2
+	@set -e; for c in $(FOLD_CASES); do ./$(BUILD)/test_gui_p2 .. $$c; done
+SERVICE_CASES = services services-refused services-words
+test-services: $(BUILD)/test_gui_p2
+	@set -e; for c in $(SERVICE_CASES); do ./$(BUILD)/test_gui_p2 .. $$c; done
+
 test-foreign-x11: $(BUILD)/test_gui_p2
 	SDL_VIDEODRIVER=x11 ./$(BUILD)/test_gui_p2 .. intent-foreign-x11
 # FOREIGN-2: a real browser engine (WebKitGTK 4.1, loaded at run time) in an

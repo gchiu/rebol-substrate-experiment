@@ -92,6 +92,9 @@ typedef struct gv_table {
     int wrap_w;          /* width of the last wrap */
     int *wrap_start, *wrap_len;   /* display rows: byte ranges of text */
     int wrap_count, wrap_cap;
+    /* INTENT-FOLD-1: columns wider than the table slide sideways (only with
+     * gv_table_set_slide; otherwise both stay 0 and the columns are cut) */
+    int scroll_x, scroll_x_max;
     int doc_top_req;     /* byte to bring to the top at the next layout, or -1 */
     int focus_id;
     int focus_col;
@@ -131,6 +134,10 @@ int gv_table_render(gv_view *v, gv_node_id node, gv_table *t, gv_rect viewport);
 int gv_table_next_row(gv_table *t, int row, int delta);
 int gv_table_page(gv_table *t, int viewport_h, int delta);
 int gv_table_scroll(gv_table *t, int delta);
+/* INTENT-FOLD-1: let tables slide sideways (process-wide, off by default),
+ * and slide one by dx px: 1 when it moved */
+void gv_table_set_slide(int on);
+int gv_table_slide(gv_table *t, int dx);
 /* rows that fit wholly below the header in the last rendered viewport */
 int gv_table_page_rows(gv_table *t);
 /* the largest visible_start: the last row is the bottom full row */

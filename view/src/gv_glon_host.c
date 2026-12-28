@@ -129,6 +129,9 @@ static int gv_view_next_int(char **p, int *out);
 static int gv_view_next_word(char **p, char *buf, int cap);
 static void gv_view_rest(char **p, char *buf, int cap);
 
+#define GV_SERVICE_OPEN 16         /* services: requests open at once */
+#define GV_SERVICE_TEXT 11000      /* bytes of an argument or an answer (an event holds 12,000) */
+typedef struct gv_service_said { struct gv_service_said *next; char text[]; } gv_service_said;
 struct gv_glon_host {
     gv_view *view;
     gv_backend *backend;
@@ -149,6 +152,16 @@ struct gv_glon_host {
     long win_opened, win_closed, win_refused;
     const gv_window_ops *wops;  /* how secondary windows are made (NULL: headless) */
     int windows_lib;            /* load view/glon/intent_windows.glon after intent.glon */
+    int fold_lib;               /* and view/glon/intent_fold.glon (INTENT-FOLD-1) */
+    /* GL-ANDROID-1: services */
+    int service_lib;            /* load view/glon/services.glon */
+    char service_grant[256];    /* " name name ": the services this application may use */
+    gv_service_provider service;
+    int service_last;           /* the highest request number so far: none is used twice */
+    int service_open[GV_SERVICE_OPEN];          /* requests without their final answer (0: free) */
+    struct gv_service_said *service_said, **service_tail;       /* answers Glon has not heard */
+    char *service_part;         /* the argument's bytes sent ahead ("service part") */
+    size_t service_part_len;
     gv_bind binds[GV_GLON_MAX_BINDS];
     int bind_count;
     char root[1024];
@@ -367,6 +380,8 @@ void gv_glon_host_free(gv_glon_host *h) {
     for (int i = 0; i < h->draw_text_count; i++) free(h->draw_texts[i]);
     free(h->draw_texts);
     free(h->file_buf);
+    free(h->service_part);
+    while (h->service_said) { gv_service_said *a = h->service_said; h->service_said = a->next; free(a); }
     gv_display_list_free(&h->display);
     gv_glon_windows_close_all(h);
     free(h->wins);
@@ -968,6 +983,99 @@ static void gv_glon_file_answers_once(gv_glon_host *h) {
     }
 }
 
+/* ---- GL-ANDROID-1: operating-system services ----------------------------------
+ *   service part TEXT         bytes of the next ask's argument (0x1F: a newline)
+ *   service ask Q NAME OP     begin request Q with the argument sent ahead
+ *   service stop Q            the application no longer wants it
+ * Glon hears "service" "Q|status|detail" (gv_glon_host.h).  Every ask gets
+ * exactly one final answer, whatever the provider does: refused and unknown
+ * services are answered here, and so is a stop. */
+static void gv_service_say(gv_glon_host *h, int q, const char *status, const char *detail) {
+    size_t n = strlen(status) + strlen(detail) + 20;
+    gv_service_said *a = malloc(sizeof *a + n);
+    if (!a) { h->error = 1; return; }
+    snprintf(a->text, n, "%d|%s|%s", q, status, detail);
+    a->next = NULL;
+    if (!h->service_said) h->service_tail = &h->service_said;
+    *h->service_tail = a;
+    h->service_tail = &a->next;
+}
+int gv_glon_host_service_answer(gv_glon_host *h, int q, const char *status, const char *detail) {
+    static const char *const known = " ok cancelled denied unavailable timeout busy refused error more ";
+    char w[24];
+    if (!h || q <= 0 || !status) return -1;
+    int k = 0;
+    while (k < GV_SERVICE_OPEN && h->service_open[k] != q) k++;
+    if (k == GV_SERVICE_OPEN) return -1;
+    snprintf(w, sizeof w, " %s ", status);
+    if (!strstr(known, w)) { status = "error"; detail = "the host gave an unknown answer"; }
+    if (detail && strlen(detail) > GV_SERVICE_TEXT) { status = "error"; detail = "the answer is too large"; }
+    if (strcmp(status, "more")) h->service_open[k] = 0;
+    gv_service_say(h, q, status, detail ? detail : "");
+    return 0;
+}
+/* the clipboard of any backend that has one: the desktop's */
+static void gv_service_clipboard(gv_glon_host *h, int q, const char *op, const char *arg) {
+    gv_backend *b = h->backend;
+    if (!b || !b->has_cap || !b->has_cap(b, GV_CAP_CLIPBOARD) || !b->set_clipboard || !b->get_clipboard)
+        gv_glon_host_service_answer(h, q, "unavailable", "no clipboard here");
+    else if (!strcmp(op, "write"))
+        gv_glon_host_service_answer(h, q, b->set_clipboard(b, arg) == 0 ? "ok" : "error", "");
+    else if (!strcmp(op, "read")) {
+        char *buf = calloc(1, GV_SERVICE_TEXT + 2);
+        int rc = buf ? b->get_clipboard(b, buf, GV_SERVICE_TEXT + 2) : -1;
+        gv_glon_host_service_answer(h, q, rc == 0 ? "ok" : "unavailable", rc == 0 ? buf : "nothing to read");
+        free(buf);
+    } else gv_glon_host_service_answer(h, q, "error", "no such operation");
+}
+static void gv_glon_service_command(gv_glon_host *h, const char *arg) {
+    int q = 0, used = 0;
+    char name[24], op[24], granted[32];
+    if (!h->service_lib) return;
+    if (!strncmp(arg, "part ", 5)) {
+        size_t n = strlen(arg + 5);
+        /* one byte over the limit is kept, so that the ask is refused */
+        if (h->service_part_len + n > GV_SERVICE_TEXT) n = GV_SERVICE_TEXT + 1 - h->service_part_len;
+        char *p = realloc(h->service_part, h->service_part_len + n + 1);
+        if (!p) { h->error = 1; return; }
+        for (size_t i = 0; i < n; i++) p[h->service_part_len + i] = arg[5 + i] == 0x1f ? '\n' : arg[5 + i];
+        h->service_part = p;
+        h->service_part_len += n;
+        p[h->service_part_len] = 0;
+    } else if (sscanf(arg, "stop %d", &q) == 1) {
+        if (gv_glon_host_service_answer(h, q, "cancelled", "stopped") == 0 && h->service.stop) h->service.stop(h->service.ctx, q);
+    } else if (sscanf(arg, "ask %d %23[a-z-] %23[a-z-]%n", &q, name, op, &used) == 3 && !arg[used] && q > h->service_last) {
+        /* numbers only rise, so a late answer can never meet a newer request */
+        h->service_last = q;
+        char *text = h->service_part;
+        size_t len = h->service_part_len;
+        h->service_part = NULL;
+        h->service_part_len = 0;
+        int k = 0;
+        while (k < GV_SERVICE_OPEN && h->service_open[k]) k++;
+        snprintf(granted, sizeof granted, " %s ", name);
+        if (k == GV_SERVICE_OPEN) gv_service_say(h, q, "busy", "too many requests are open");
+        else {
+            h->service_open[k] = q;
+            if (!strstr(h->service_grant, granted)) gv_glon_host_service_answer(h, q, "refused", "this application was not given that service");
+            else if (len > GV_SERVICE_TEXT) gv_glon_host_service_answer(h, q, "error", "the text is too large");
+            else if (h->service.ask) h->service.ask(h->service.ctx, q, name, op, text ? text : "");
+            else if (!strcmp(name, "clipboard")) gv_service_clipboard(h, q, op, text ? text : "");
+            else gv_glon_host_service_answer(h, q, "unavailable", "this computer does not offer that service");
+        }
+        free(text);
+    } else fprintf(stderr, "gv-glon: a malformed service command was ignored\n");
+}
+/* the answers, one event each */
+static void gv_glon_service_answers(gv_glon_host *h) {
+    for (int guard = 0; guard < 1000 && h->service_said && !h->error; guard++) {
+        gv_service_said *a = h->service_said;
+        h->service_said = a->next;
+        gv_send_text(h, "service", a->text);
+        free(a);
+    }
+}
+
 static void gv_glon_batch_command(gv_glon_host *h, const char *arg, int len) {
     h->last_batch_len = len;
     if (len > h->max_batch_len) h->max_batch_len = len;
@@ -987,6 +1095,8 @@ static void gv_glon_batch_command(gv_glon_host *h, const char *arg, int len) {
             gv_glon_table_command(h, line + 6, (int)strlen(line + 6));
         else if (strncmp(line, "file ", 5) == 0)
             gv_glon_file_command(h, line + 5, (int)strlen(line + 5));
+        else if (strncmp(line, "service ", 8) == 0)
+            gv_glon_service_command(h, line + 8);
         else if (strncmp(line, "next ", 5) == 0) {
             /* INTENT-6: continue in a new event.  One event's batch is built
              * in the managed heap and must stay small (INTENT-6.md 7), so an
@@ -1323,6 +1433,17 @@ static int gv_glon_host_load_desktop_vid(gv_glon_host *h, const char *root,
     if (with_intent && h->windows_lib) {
         if (root && root[0]) snprintf(path, sizeof path, "%s/view/glon/intent_windows.glon", root);
         else snprintf(path, sizeof path, "view/glon/intent_windows.glon");
+        if (gv_load_file(h, path) != 0) return -1;
+    }
+    /* INTENT-FOLD-1: folding, only for a host with narrow windows */
+    if (with_intent && h->fold_lib) {
+        if (root && root[0]) snprintf(path, sizeof path, "%s/view/glon/intent_fold.glon", root);
+        else snprintf(path, sizeof path, "view/glon/intent_fold.glon");
+        if (gv_load_file(h, path) != 0) return -1;
+    }
+    if (with_intent && h->service_lib) {
+        if (root && root[0]) snprintf(path, sizeof path, "%s/view/glon/services.glon", root);
+        else snprintf(path, sizeof path, "view/glon/services.glon");
         if (gv_load_file(h, path) != 0) return -1;
     }
     if (app_path[0] == '/') snprintf(path, sizeof path, "%s", app_path);
@@ -2180,6 +2301,7 @@ static void gv_glon_file_answers(gv_glon_host *h);
 static void gv_glon_send_pending_queries(gv_glon_host *h) {
     if (!h) return;
     if (h->file_saved_q || h->file_read_q || h->next_q) gv_glon_file_answers(h);
+    if (h->service_said) gv_glon_service_answers(h);
     if (h->clipboard_paste_pending) {
         char buf[4096];
         buf[0] = 0;
@@ -2449,19 +2571,28 @@ static int gv_glon_table_scrolled(gv_glon_host *h, gv_table *t) {
  * moves 3 (unchanged); a finger needs one row at a time. */
 static int gv_wheel_rows = 3;
 void gv_glon_host_set_wheel_rows(int rows) { if (rows > 0) gv_wheel_rows = rows; }
+/* INTENT-FOLD-1: px a table slides sideways for one step; 0 (default): it does not */
+static int gv_wheel_slide;
+void gv_glon_host_set_table_slide(int px) { gv_wheel_slide = px > 0 ? px : 0; gv_table_set_slide(px > 0); }
 int gv_glon_host_wheel(gv_glon_host *h, int x, int y, int dx, int dy) {
     if (!h) return -1;
     if (h->view->layout_dirty) gv_view_layout(h->view);
     /* GUI-P2: a table under the pointer takes a vertical wheel first (3 rows
-     * a step); at its first or last row the wheel goes on to the viewports */
-    for (int i = 0; dy && i < h->table_count; i++) {
+     * a step); at its first or last row the wheel goes on to the viewports.
+     * INTENT-FOLD-1: and a sideways one, where tables slide */
+    for (int i = 0; (dx || dy) && i < h->table_count; i++) {
         gv_table *t = h->tables[i];
         if (!t || t->id <= 0 || t->id >= GV_GLON_MAX_NODES || !h->glon_to_view[t->id]) continue;
         gv_rect tr = {0, 0, 0, 0};
         if (gv_view_visible_rect(h->view, h->glon_to_view[t->id], &tr) != 0) continue;
         if (x < tr.x || y < tr.y || x >= tr.x + tr.w || y >= tr.y + tr.h) continue;
+        if (dx && gv_table_slide(t, dx * gv_wheel_slide)) {
+            dx = 0;
+            gv_glon_render_tables(h);
+            if (!dy) return 0;
+        }
         int before = t->visible_start;
-        gv_table_scroll(t, dy * gv_wheel_rows);
+        if (dy) gv_table_scroll(t, dy * gv_wheel_rows);
         if (t->visible_start != before) return gv_glon_table_scrolled(h, t);
         break;
     }
@@ -3299,6 +3430,16 @@ static void gv_glon_windows_check_focus(gv_glon_host *h) {
 }
 void gv_glon_host_set_window_ops(gv_glon_host *h, const gv_window_ops *ops) { if (h) h->wops = ops; }
 void gv_glon_host_use_windows(gv_glon_host *h, int on) { if (h) h->windows_lib = on; }
+void gv_glon_host_fold_layouts(gv_glon_host *h, int on) { if (h) h->fold_lib = on; }
+void gv_glon_host_use_services(gv_glon_host *h, const char *granted) {
+    if (!h) return;
+    h->service_lib = 1;
+    snprintf(h->service_grant, sizeof h->service_grant, " %s ", granted ? granted : "");
+}
+void gv_glon_host_set_service_provider(gv_glon_host *h, const gv_service_provider *p) {
+    if (!h) return;
+    if (p) h->service = *p; else memset(&h->service, 0, sizeof h->service);
+}
 static void gv_glon_close_backend(gv_glon_host *h, gv_backend *b) {
     if (!b) return;
     if (h->wops) h->wops->close(b);

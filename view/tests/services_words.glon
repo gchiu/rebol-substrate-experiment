@@ -1,0 +1,30 @@
+;; view/tests/services_words.glon -- GL-ANDROID-1: the words of services.glon,
+;; called without a person.  For the case "services-words" of test_gui_p2.c
+;; (handlers must live in a loaded file: what gv_glon_host_run is given is
+;; gone when it returns).
+[
+tw/r: 0  tw/d: ""  tw/n: 0  tw/busy: 0  tw/text: ""  tw/list: 0
+tw/keep: func [s d] [ tw/n: + tw/n 1  tw/r: s  tw/d: d ]
+tw/build: func [i] [ tw/text: s/+ tw/text s/+ "世  a " mk-string [ 10 ] ]
+tw/long: func [] [ tw/text: ""  loop/for 0 300 :tw/build  share/text tw/text :tw/keep ]
+tw/too-long: func [] [
+    tw/text: s/+ tw/text tw/text  tw/text: s/+ tw/text tw/text  tw/text: s/+ tw/text tw/text
+    share/text tw/text :tw/keep
+]
+tw/read: func [] [ clipboard/read :tw/keep ]
+tw/stream: func [] [ tw/n: 0  service/ask "location" "get" "9" :tw/keep ]
+tw/count-busy: func [s d] [ either = s 'busy [ tw/busy: + tw/busy 1 ] [ 0 ] ]
+tw/many: func [] [ tw/busy: 0  loop/for 0 17 func [i] [ location/get 5 :tw/count-busy ] ]
+tw/series: func [] [
+    tw/r: 0
+    service/series reduce [
+        reduce [ "photo" "pick" "" ]
+        reduce [ "share" "image" func [d] [ service/part d 0 ] ]
+    ] :tw/keep
+]
+;; a number used before: the host must not begin it
+tw/reused: func [] [ vb/start service/k-ask  vb/i vb/buf 1  vb/s vb/buf " photo pick"  vb/end ]
+tw/not-given: func [] [ tw/r: 0  service/ask "clip" "read" "" :tw/keep ]
+tw/form: layout [ margin 10  said: label "services" ]
+view tw/form
+]

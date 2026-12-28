@@ -111,7 +111,7 @@ intent/no-names: func [] [
 layout: func [spec] [
     either = intent/tag spec 6 [ 0 ] [ raise create-sin 'intent 'layout-needs-block spec ]
     reduce [ intent/magic spec intent/zeros 0 0 intent/no-names 0 intent/theme -1 0 0 -1 0
-             reduce [ 0 0 0 0 0 0 0 0 0 0 ] intent/zeros 0 0 0 none 0 0 0 0 0 -1 list/new -2 0 0 ]
+             reduce [ 0 0 0 0 0 0 0 0 0 0 ] intent/zeros 0 0 0 none 0 0 0 0 0 -1 list/new -2 0 0 0 ]
 ]
 ;; view lay: the application's main layout (built at view-build)
 view: func [lay] [ intent/main: lay  lay ]
@@ -212,6 +212,7 @@ intent/walk: func [c spec i] [
     either < i block-len spec [ intent/walk c spec intent/walk8 c spec i 8 ] [
         intent/end-seg c either = block-at c 2 1 [ 0 ] [ 2 ]
         intent/vfill c
+        intent/fold-note c
         i
     ]
 ]
@@ -369,7 +370,8 @@ intent/end-seg: func [c mode] [
         ]
     ]
     ;; INTENT-4B-4: top / middle / bottom in an across row
-    either = block-at c 2 1 [ intent/range c :intent/seg-valign block-at c 14 ] [ 0 ]
+    ;; INTENT-FOLD-1: the row's faces belong together
+    either = block-at c 2 1 [ intent/range c :intent/seg-valign block-at c 14  intent/range c :intent/seg-mark block-at c 14 ] [ 0 ]
     vid/set-block! c 14 block-at lay 3
     c
 ]
@@ -757,6 +759,7 @@ intent/build: func [lay] [
     vid/set-block! lay 23 0
     vid/set-block! lay 24 -1
     vid/set-block! lay 26 -2
+    vid/set-block! lay 29 0
     intent/register lay
     vid/set-block! lay 3 0
     vid/set-block! lay 5 intent/no-names
@@ -804,7 +807,7 @@ intent/finish: func [lay c rv rvr rg cr] [
     intent/each lay :intent/resolve-links
     intent/each lay :intent/apply-state
     intent/bind-actions lay
-    lay/apply lay/w lay/h
+    intent/apply lay lay/w lay/h
     lay
 ]
 ;; each action block becomes func [clear set-text get-text focus name ...]:
@@ -1066,7 +1069,7 @@ intent/switch-to: func [lay] [
         vid/set-block! lay 22 0
         view/flags block-at lay 4 1 1 0 0
         ;; the window may have been resized while it was hidden
-        lay/apply lay/w lay/h
+        intent/apply lay lay/w lay/h
         intent/resume-focus lay
     ] [
         intent/engine-fresh
@@ -1221,12 +1224,12 @@ intent/start: func [] [
     ]
 ]
 ;; "7101|1|x y w h"
-intent/window-size: func [value] [
+intent/window-size: func [lay value] [
     q: lay/ints value + lay/bar value + lay/bar value 0 1 1 4
     q: block-at block-at q 1 1
     w: block-at q 0
     h: block-at block-at q 1 0
-    either either > w 0 [ > h 0 ] [ 0 ] [ lay/apply w h ] [ 0 ]
+    either either > w 0 [ > h 0 ] [ 0 ] [ intent/apply lay w h ] [ 0 ]
 ]
 
 ;; ---- action words (the parameters clear set-text get-text focus) ------------
@@ -1265,12 +1268,12 @@ intent/event: func [ev value] [
         lay: intent/route ev value
         either = lay 0 [ 0 ] [
             either = ev 'view-resize [
-                lay/apply parse-int value parse-int-at value + s/scan-set value 0 "0123456789" 1 0
+                intent/apply lay parse-int value parse-int-at value + s/scan-set value 0 "0123456789" 1 0
             ] [
             either = ev 'view-wheel [ intent/dd-close lay  lay/wheel value ] [
             either = ev 'host-event [ intent/host-event lay value ] [
             either = ev 'view-get [
-                either = parse-int value intent/size-query [ intent/window-size value ] [
+                either = parse-int value intent/size-query [ intent/window-size lay value ] [
                     either = parse-int value intent/dd-query [ intent/dd-place lay value ] [ lay/view-get value ]
                 ]
             ] [
@@ -3154,12 +3157,12 @@ intent/w-drop-down: func [c spec i] [
     intent/place c w 30
     st: vid/button theme block-at c 1 block-at c 11 block-at c 12 w 30 ""
     ;; the arrow at its right end
-    vid/text-node theme block-at st 1 - w 24 0 20 30 "▾" block-at theme 69 29
+    arrow: vid/text-node theme block-at st 1 - w 24 0 20 30 "▾" block-at theme 69 29
     ;; its list: made now (it keeps the rows), hidden, out of the Tab order
     lt: intent/list-table theme block-at c 1 block-at c 11 + block-at c 12 30 w + * nr intent/table-row-h 2
     view/flags block-at lt 1 0 1 0 1
     k: intent/add-face c 15 st 0 w 30 reduce [ 0 4 st 0 30 -1 ]
-    vid/set-block! intent/face block-at c 0 k 22 reduce [ 0 0 0 0 nr 0 0 1 intent/blank 64 block-at lt 1 ]
+    vid/set-block! intent/face block-at c 0 k 22 reduce [ 0 0 0 0 nr 0 0 1 intent/blank 64 block-at lt 1 arrow ]
     vid/set-block! intent/face block-at c 0 k 19 1
     i
 ]
@@ -3245,7 +3248,9 @@ intent/dd-place: func [lay value] [
         face: intent/face lay i
         info: block-at face 22
         lh: + * intent/max-of 1 either < block-at info 2 block-at info 4 [ block-at info 2 ] [ block-at info 4 ] intent/table-row-h 2
-        view/rect intent/tid face x + y h block-at face 6 lh
+        ;; INTENT-FOLD-1: as narrow as the drop-down, if that has shrunk
+        lw: intent/live-w lay i
+        view/rect intent/tid face x + y h either < lw block-at face 6 [ lw ] [ block-at face 6 ] lh
         view/flags intent/tid face 1 1 0 1
         intent/table-reveal face intent/max-of 1 block-at info 3
     ]
@@ -3593,6 +3598,11 @@ intent/live-h: func [lay i] [
     face: intent/face lay i
     either < block-at face 9 0 [ block-at face 7 ] [ lay/box-h block-at face 9 ]
 ]
+;; ==== INTENT-FOLD-1: three hooks; intent_fold.glon (loaded only where layouts
+;; fold in narrow windows, such as on a phone) gives them their work
+intent/apply: func [lay w h] [ lay/apply w h ]
+intent/fold-note: func [c] [ 0 ]
+intent/seg-mark: func [c i] [ 0 ]
 ]
 
 ;; an Intent application needs no handler of its own

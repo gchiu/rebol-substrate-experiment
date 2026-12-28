@@ -1,0 +1,151 @@
+;; view/glon/services.glon -- GL-ANDROID-1: operating-system services.
+;;
+;; A service is asked for and answers later, once:
+;;
+;;     clipboard/read func [status text] [ ... ]
+;;
+;; status is one of these words (the last answer comes with any but more):
+;;   ok           done
+;;   cancelled    the person closed it, or the application stopped it
+;;   denied       the person or the system does not allow it
+;;   unavailable  this computer does not offer it, or not now
+;;   timeout      no result in the time given
+;;   busy         something else of the kind is open
+;;   refused      this application was not given the service
+;;   error        anything else
+;;   more         a part; others follow (for services that report repeatedly)
+;; With any status but ok and more, the second value says why, in English, for
+;; a log or a developer.
+;;
+;; The words below mean the same on every system.  A host without a service
+;; answers unavailable: an application needs no test for the system it is on.
+;; What a service needs of the system (a permission, a picker) is the host's
+;; matter.  Another service is another pair of words over service/ask; the
+;; runtime does not change.
+;;
+;; Loaded by gv_glon_host_use_services, after intent.glon.
+[
+service/last: 0
+service/open: list/new              ;; [ q handler ] for each request without its last answer
+service/k-part: "service part "
+service/k-ask: "service ask "
+service/k-stop: "service stop "
+service/piece: 1200                 ;; bytes of an argument in one command line
+
+;; begin operation op of service name with the text arg; handler is called as
+;; ( status detail ).  Answers the request's number, for service/stop
+service/ask: func [name op arg handler] [
+    either = value-tag :handler 8 [ 0 ] [ raise create-sin 'service 'handler-must-be-a-function name ]
+    service/send-parts arg 0
+    q: + service/last 1
+    service/last: q
+    list/append service/open reduce [ q :handler ]
+    vb/start service/k-ask  vb/i vb/buf q  vb/s vb/buf vk/sp  vb/s vb/buf name  vb/s vb/buf vk/sp  vb/s vb/buf op  vb/end
+    q
+]
+service/send-parts: func [arg i] [
+    n: s/length arg
+    either < i n [
+        e: either < + i service/piece n [ + i service/piece ] [ n ]
+        vb/start service/k-part  vb/s-esc vb/buf arg i - e i  vb/end
+        service/send-parts arg e
+    ] [ 0 ]
+]
+;; the answer is not wanted any more: the handler hears cancelled
+service/stop: func [q] [ vb/start service/k-stop  vb/i vb/buf q  vb/end  q ]
+
+service/words: reduce [ 'ok 'cancelled 'denied 'unavailable 'timeout 'busy 'refused 'error 'more ]
+service/names: reduce [ "ok" "cancelled" "denied" "unavailable" "timeout" "busy" "refused" "error" "more" ]
+service/word: func [s i] [
+    either < i block-len service/names [
+        either s/= s block-at service/names i [ block-at service/words i ] [ service/word s + i 1 ]
+    ] [ 'error ]
+]
+;; the event "service" "Q|status|detail"
+service/event: func [value] [
+    q: parse-int value
+    a: s/find-byte value 0 124
+    b: s/find-byte value + a 1 124
+    status: service/word s/span value + a 1 b 0
+    k: list/find service/open func [r] [ = block-at r 0 q ]
+    either < k 0 [ 0 ] [
+        r: list/at service/open k
+        either = status 'more [ 0 ] [ list/remove service/open k ]
+        h: block-at r 1
+        h status either < + b 1 s/length value [ s/span value + b 1 s/length value ] [ "" ]
+    ]
+]
+;; part i (from 0) of "a|b|c"
+service/part: func [s i] [ service/part-at s i 0 ]
+service/part-at: func [s i from] [
+    e: s/find-byte s from 124
+    either = i 0 [ either < from e [ s/span s from e ] [ "" ] ] [
+        either < e s/length s [ service/part-at s - i 1 + e 1 ] [ "" ]
+    ]
+]
+;; several requests in order, each begun when the one before has answered ok:
+;;     service/series reduce [ reduce [ "photo" "pick" "" ]
+;;                             reduce [ "share" "image" func [d] [ service/part d 0 ] ] ] handler
+;; a step is [ name operation argument ]; an argument that is a function is
+;; given the detail of the step before.  handler is called once: ( 'ok details ),
+;; a list of every step's detail, or the first other status and its reason (the
+;; later steps are then not begun)
+service/series: func [steps handler] [ service/step steps 0 list/new "" :handler ]
+service/step: func [steps i details before handler] [
+    either = i block-len steps [ handler 'ok details ] [
+        s: block-at steps i
+        a: block-at s 2
+        service/ask block-at s 0 block-at s 1 either = value-tag :a 8 [ a before ] [ :a ] func [status d] [
+            either = status 'ok [
+                list/append details d
+                service/step steps + i 1 details d :handler
+            ] [ either = status 'more [ 0 ] [ handler status d ] ]
+        ]
+    ]
+]
+;; Intent's event step also takes the answers
+service/intent-event: :intent/event
+intent/event: func [ev value] [ either = ev 'service [ service/event value ] [ service/intent-event ev value ] ]
+
+do [
+;; ---- the clipboard: plain text ------------------------------------------------
+clipboard/read: func [handler] [ service/ask "clipboard" "read" "" :handler ]
+clipboard/write: func [text handler] [ service/ask "clipboard" "write" text :handler ]
+
+;; GL-ANDROID-1: another picture (a file below the application root) in an image
+face/set-image: func [h file] [
+    face: intent/hface h
+    either = block-at face 0 16 [ 0 ] [ raise create-sin 'intent 'not-an-image face/name h ]
+    vid/set-block! face 19 file
+    view/image block-at face 8 file
+    h
+]
+
+;; ---- a photo the person chooses ------------------------------------------------
+;; ok: [ file width height ]; the file is the application's own copy, below its
+;; root, ready for an image widget.  It is kept until the next one is chosen
+photo/pick: func [handler] [
+    service/ask "photo" "pick" "" func [status d] [
+        handler status either = status 'ok [ reduce [ service/part d 0 parse-int service/part d 1 parse-int service/part d 2 ] ] [ d ]
+    ]
+]
+
+;; ---- sharing: the person chooses with whom --------------------------------------
+;; ok: the system's list was shown.  No system tells an application whether
+;; anything was sent, or where to.  A picture is a file below the application
+;; root (photo/pick's)
+share/text: func [text handler] [ service/ask "share" "text" text :handler ]
+share/image: func [file handler] [ service/ask "share" "image" file :handler ]
+
+;; ---- where the device is, once -----------------------------------------------------
+;; within seconds (1 to 120).  ok: [ latitude longitude metres age ]: degrees as
+;; text ("-41.2865"), the radius it is accurate to, and its age in seconds
+location/get: func [seconds handler] [
+    service/ask "location" "get" s/from-int seconds func [status d] [
+        handler status either = status 'ok [
+            reduce [ service/part d 0 service/part d 1 parse-int service/part d 2 parse-int service/part d 3 ]
+        ] [ d ]
+    ]
+]
+]
+]

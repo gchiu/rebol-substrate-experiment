@@ -56,6 +56,9 @@ int gv_glon_host_key_mods(gv_glon_host *h, int key, unsigned int mods);
 int gv_glon_host_wheel(gv_glon_host *h, int x, int y, int dx, int dy);
 /* INTENT-ANDROID-1: table rows per wheel step (default 3); process-wide */
 void gv_glon_host_set_wheel_rows(int rows);
+/* INTENT-FOLD-1: px a table with cut-off columns slides per sideways wheel
+ * step (default 0: it does not slide); process-wide */
+void gv_glon_host_set_table_slide(int px);
 int gv_glon_host_pointer_at(gv_glon_host *h, int kind, int x, int y, int *hit_gid);
 /* GUI-P2: the pointer shape the host last asked for (GV_CURSOR_*) */
 int gv_glon_host_cursor(gv_glon_host *h);
@@ -105,6 +108,35 @@ void gv_glon_host_set_window_ops(gv_glon_host *h, const gv_window_ops *ops);
 /* load Intent's window words (view/glon/intent_windows.glon) with an Intent
  * application: call before loading it */
 void gv_glon_host_use_windows(gv_glon_host *h, int on);
+/* INTENT-FOLD-1: before loading an Intent application: its layouts fold when
+ * the window is narrower than they are (view/glon/intent_fold.glon) */
+void gv_glon_host_fold_layouts(gv_glon_host *h, int on);
+
+/* ---- GL-ANDROID-1: operating-system services ---------------------------------
+ * An application asks for a service with one command line and hears exactly one
+ * final answer, later, as an event; the protocol is in GL-ANDROID-1.md, the
+ * Glon words in view/glon/services.glon.
+ *
+ * gv_glon_host_use_services, before loading: load those words, and grant the
+ * services named ("clipboard photo": names separated by spaces).  A service
+ * not named is refused here and never reaches a provider.
+ *
+ * A provider is the platform's side.  ask: begin request Q (>0); it must not
+ * wait, and answers through gv_glon_host_service_answer, at once or later.
+ * stop: the application no longer wants Q (the host has answered for it).
+ * Without a provider only "clipboard" works, through the View backend. */
+typedef struct gv_service_provider {
+    void (*ask)(void *ctx, int q, const char *name, const char *op, const char *arg);
+    void (*stop)(void *ctx, int q);
+    void *ctx;
+} gv_service_provider;
+void gv_glon_host_use_services(gv_glon_host *h, const char *granted);
+void gv_glon_host_set_service_provider(gv_glon_host *h, const gv_service_provider *p);
+/* on the host's own thread only.  status: ok cancelled denied unavailable
+ * timeout busy refused error, or more (not the last answer).  An answer to a
+ * request that is not open is dropped.  0: taken; the application hears it at
+ * the next gv_glon_host_bind */
+int gv_glon_host_service_answer(gv_glon_host *h, int q, const char *status, const char *detail);
 int gv_glon_host_window_count(gv_glon_host *h);
 int gv_glon_host_window_gid(gv_glon_host *h, int i);
 int gv_glon_host_window_index(gv_glon_host *h, int gid);

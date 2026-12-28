@@ -79,6 +79,8 @@ final class Engine {
     }
 
     private final Context context;
+    /** The system's services (GL-ANDROID-1); the activity lends itself to it. */
+    final Services services;
     private final Handler ui = new Handler(Looper.getMainLooper());
     private Handler glon;
     private final AtomicInteger waiting = new AtomicInteger();
@@ -90,6 +92,7 @@ final class Engine {
 
     private Engine(Context c) {
         context = c;
+        services = new Services(c, this::answer);
         final CountDownLatch ready = new CountDownLatch(1);
         // Glon's own stacks are in its memory map; the C code still nests
         // deeper than a default Java thread allows for
@@ -117,10 +120,10 @@ final class Engine {
     }
 
     /** The first size starts the application; later ones are resizes. */
-    void size(String app, int w, int h) {
+    void size(String app, String granted, int w, int h) {
         if (!asked) {
             asked = true;
-            glon.post(() -> start(app, w, h));
+            glon.post(() -> start(app, granted, w, h));
         } else {
             event(() -> {
                 nativeResize(w, h);
@@ -238,13 +241,13 @@ final class Engine {
         });
     }
 
-    private void start(String app, int w, int h) {
+    private void start(String app, String granted, int w, int h) {
         long t0 = SystemClock.elapsedRealtime();
         String why;
         try {
             File root = install();
             long t1 = SystemClock.elapsedRealtime();
-            why = nativeStart(root.getPath(), app, w, h);
+            why = nativeStart(root.getPath(), app, granted, w, h);
             Log.i(TAG, "start " + app + " " + w + "x" + h + " dp: files " + (t1 - t0) + " ms, Glon "
                     + (SystemClock.elapsedRealtime() - t1) + " ms");
         } catch (IOException e) {
@@ -560,6 +563,21 @@ final class Engine {
     }
 
     @SuppressWarnings("unused")
+    // called by the native code, on the glon thread
+    private void serviceAsk(int q, byte[] name, byte[] op, byte[] arg) {
+        services.ask(q, new String(name, StandardCharsets.UTF_8), new String(op, StandardCharsets.UTF_8),
+                new String(arg, StandardCharsets.UTF_8));
+    }
+
+    private void serviceStop(int q) {
+        services.stop(q);
+    }
+
+    /** From any thread. */
+    private void answer(int q, String status, String detail) {
+        event(() -> nativeAnswer(q, status.getBytes(StandardCharsets.UTF_8), detail.getBytes(StandardCharsets.UTF_8)));
+    }
+
     private void setClipboard(byte[] utf8) {
         context.getSystemService(ClipboardManager.class)
                 .setPrimaryClip(ClipData.newPlainText("Glon", new String(utf8, StandardCharsets.UTF_8)));
@@ -576,7 +594,8 @@ final class Engine {
         return Arrays.copyOf(b, max);
     }
 
-    private native String nativeStart(String root, String app, int w, int h);
+    private native String nativeStart(String root, String app, String granted, int w, int h);
+    private native int nativeAnswer(int q, byte[] status, byte[] detail);
     private native int nativePointer(int kind, int x, int y, int clicks);
     private native int nativeKey(int key, int mods);
     private native int nativeChar(int codepoint);

@@ -2,7 +2,7 @@
 import os, re, subprocess, time
 from pathlib import Path
 ADB = Path(os.environ.get('ANDROID_HOME') or Path(os.environ['LOCALAPPDATA']) / 'Android/Sdk') / 'platform-tools/adb'
-PKG = 'org.glon.view'
+PKG = os.environ.get('GLON_PKG', 'org.glon.view')
 
 
 def adb(*a, raw=False):
@@ -19,7 +19,7 @@ DENSITY = int(re.findall(r'\d+', sh('wm density'))[-1]) / 160
 def start(app=None, clear=False):
     if clear: sh(f'pm clear {PKG}')
     sh(f'am force-stop {PKG}; logcat -c')
-    sh(f'am start -W -n {PKG}/.GlonActivity' + (f' --es app {app}' if app else ''))
+    sh(f'am start -W -n {PKG}/org.glon.view.GlonActivity' + (f' --es app {app}' if app else ''))
     for _ in range(60):
         log = sh('logcat -d -s glon AndroidRuntime')
         if ' dp: files' in log or 'not started' in log: break
