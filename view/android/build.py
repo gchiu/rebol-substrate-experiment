@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Build the Android kit of Glon/View, and the test packages from it. No Gradle.
 
-    python view/android/build.py [--package kit|intent|services|tasks|tally|notes] [--abi arm64-v8a,x86_64] [--profile desktop-4m]
+    python view/android/build.py [--package kit|intent|services|tasks|tally|notes] [--for universal|phone|emulator]
+                                 [--abi arm64-v8a,x86_64] [--profile desktop-4m]
 
 The kit (GL-ANDROID-2) is view/build/android/glon-android-kit: everything that
 is compiled, and glonapk.py, which makes an application from Glon source with
@@ -88,7 +89,9 @@ def native(t, abi, prof):
     lib.parent.mkdir(parents=True, exist_ok=True)
     run(t['clang'], f'--target={TRIPLE[abi]}{MIN_API}', '-std=c17', '-O2', '-fPIC', '-shared',
         # signed char and wrapping integers, as on the desktops the runtime is tested on
-        '-fsigned-char', '-fwrapv', '-Wall', '-D_GNU_SOURCE', f'-ffile-prefix-map={ROOT.as_posix()}=.',
+        '-fsigned-char', '-fwrapv', '-Wall', '-D_GNU_SOURCE',
+        # only what Java calls is visible, so that the linker can drop what nothing uses
+        '-fvisibility=hidden', '-ffunction-sections', '-fdata-sections', '-Wl,--gc-sections', f'-ffile-prefix-map={ROOT.as_posix()}=.',
         '-include', prof / 'glon_profile.h', f'-I{ROOT}', f'-I{ROOT / "view/include"}', f'-I{prof}',
         '-o', lib, *src, '-Wl,-soname,libglonview.so', '-Wl,--no-undefined', '-Wl,-z,max-page-size=16384',
         '-Wl,--build-id=none', '-s', '-lm', '-ldl', '-llog', '-ljnigraphics')
@@ -164,6 +167,7 @@ def application(glonapk, name):
 def main():
     a = argparse.ArgumentParser()
     a.add_argument('--package', default='intent', choices=['kit', 'intent', 'services', 'tasks', 'tally', 'notes'])
+    a.add_argument('--for', dest='target', default='universal', choices=['phone', 'emulator', 'universal'])
     a.add_argument('--abi', default='arm64-v8a,x86_64')
     a.add_argument('--profile', default='desktop-4m')
     a = a.parse_args()
@@ -183,7 +187,7 @@ def main():
     apk = OUT / f'glon-{a.package}-debug.apk'
     try:
         app = application(glonapk, a.package)
-        glonapk.package(app, apk, key=glonapk.test_key(OUT / 'debug.keystore'))
+        glonapk.package(app, apk, key=glonapk.test_key(OUT / 'debug.keystore'), target=a.target)
     except glonapk.Problem as e:
         sys.exit(f'glonapk: {e}')
     print(f'{apk}: {apk.stat().st_size:,} bytes, {len(app.files)} files of its own')

@@ -106,7 +106,7 @@ def packages():
         for (src, _), (code, said) in zip(jobs, pool.map(lambda j: tool(j[0], '-o', j[1]), jobs)):
             check(f'{src.parent.name}/{src.name} is packaged', code == 0, said[-300:])
     p = {n: parts(a) for n, a in apps.items()}
-    check('all four have the same compiled parts', len(compiled(p['tally'])) == 3 and
+    check('all four have the same compiled parts', sorted(compiled(p['tally'])) == ['classes.dex', 'lib/arm64-v8a/libglonview.so'] and
           compiled(p['tasks']) == compiled(p['services']) == compiled(p['tally']) == compiled(p['notes']))
     with zipfile.ZipFile(apps['notes']) as z:
         check('sources in the order given, main last', z.read('assets/apps.txt') == b'main app/notes_store.glon,app/notes_edit.glon,app/notes.glon\n')
@@ -116,6 +116,28 @@ def packages():
     check('only their own files', own == {'tasks': ['app/tasks.glon'], 'tally': ['app/tally.glon', 'view/images/tally.png'],
                                           'notes': ['app/notes.glon', 'app/notes_edit.glon', 'app/notes_store.glon'],
                                           'services': ['app/services.glon', 'view/images/landscape.jpg']}, str(own))
+    kinds = {'phone': apps['notes'], 'emulator': TMP / 'e.apk', 'universal': TMP / 'u.apk'}
+    with ThreadPoolExecutor(2) as pool:
+        list(pool.map(lambda k: tool(HERE / 'apps/notes.app', '--for', k, '-o', kinds[k]), ('emulator', 'universal')))
+    k = {n: parts(a) for n, a in kinds.items()}
+    libs = {n: sorted(x.split('/')[1] for x in v if x.startswith('lib/')) for n, v in k.items()}
+    check('phone, emulator and universal packages have their processors', libs == {'phone': ['arm64-v8a'], 'emulator': ['x86_64'],
+          'universal': ['arm64-v8a', 'x86_64']}, str(libs))
+    check('and are otherwise the same', len({str(sorted((n, h) for n, h in v.items() if not n.startswith('lib/'))) for v in k.values()}) == 1)
+    code, said = tool(HERE / 'apps/notes.app', '--for', 'tablet')
+    check('an unknown kind of package is refused', code == 2 and 'universal' in said, said)
+    check('no old-style signature files', not any(x.startswith('META-INF/') for v in k.values() for x in v))
+    sys.path.insert(0, str(KIT))
+    import glonapk
+    with zipfile.ZipFile(apps['notes']) as z:
+        inside = {x[12:]: z.read(x) for x in z.namelist() if x.startswith('assets/glon/')}
+        listed = dict(reversed(line.split(' ', 1)) for line in z.read('assets/files.txt').decode().splitlines())
+    kept = {f.relative_to(KIT / 'glon').as_posix(): f.read_bytes() for f in (KIT / 'glon').rglob('*') if f.is_file()}
+    kept.update({f'app/{f.name}': f.read_bytes() for f in (HERE / 'apps').glob('notes*.glon')})
+    check('sources are packaged without comments, and nothing else is changed', kept.keys() == inside.keys() and all(
+        inside[n] == (glonapk.without_comments(d) if n.endswith('.glon') else d) for n, d in kept.items()))
+    check('the kit keeps its comments', b';;' in kept['view/glon/intent.glon'] and b';;' not in inside['view/glon/intent.glon'])
+    check('the list of files matches what is packaged', listed == {n: hashlib.sha256(d).hexdigest() for n, d in inside.items()})
     b = {n: badging(a) for n, a in apps.items()}
     check('identity', all(s in b['tally'] for s in ("name='nz.example.tally'", "versionCode='1000000'", "versionName='1.0'", "label='Tally 数'")), b['tally'][:300])
     asks = {n: sorted(set(re.findall(r"uses-permission: name='([^']+)", t))) for n, t in b.items()}

@@ -30,7 +30,18 @@ services  clipboard
 python glonapk.py example/tally.app
 ```
 
-writes `example/tally-1.0-test.apk`. Install it with `adb install`, or copy it to the phone.
+writes `example/tally-1.0-test.apk`, for phones. Install it with `adb install`, or copy it to the phone.
+
+| `--for` | Runs on | |
+|---|---|---|
+| `phone` | 64-bit ARM: phones and tablets | the default, and the smallest |
+| `emulator` | 64-bit Intel and AMD: most emulators, some Chromebooks | `...-emulator-test.apk` |
+| `universal` | both | `...-universal-test.apk`, larger by the second processor's part |
+
+All three are the same application otherwise, and one can update another if
+their key is the same. If you do not know what somebody has, give them
+`universal`. "Not compatible" or `INSTALL_FAILED_NO_MATCHING_ABIS` means the
+package is for another processor.
 
 | Line | |
 |---|---|
@@ -85,6 +96,10 @@ Write a screen's layout outside any function, as in `notes_edit.glon`. Inside
 one, `note:` names a variable of the function, not a field.
 
 Everything in a package, your source included, can be read by whoever has it.
+Comments, indents and empty lines are left out of the package's copy of each
+`.glon` file; your own files are not touched. A file is packaged as it is
+if Glon could read the shorter copy differently, as with `;;` inside a string,
+which Glon takes for a comment even there.
 
 ## For other people: your own key
 

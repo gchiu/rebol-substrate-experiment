@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Make an Android application from Glon source. Nothing is compiled.
 
-    python glonapk.py APP.app                          a test package
+    python glonapk.py APP.app                          a test package, for phones
+    python glonapk.py APP.app --for universal          for phones, emulators and Chromebooks
     python glonapk.py APP.app --release --key FILE     a package for other people
     python glonapk.py newkey FILE --name "Your Name"   your own signing key, once
 
@@ -28,6 +29,7 @@ KIT = Path(__file__).resolve().parent
 WIN = os.name == 'nt'
 EXE = '.exe' if WIN else ''
 FIELDS = ('name', 'id', 'version', 'build', 'icon', 'source', 'main', 'file', 'services')
+TARGETS = {'phone': ['arm64-v8a'], 'emulator': ['x86_64'], 'universal': ['arm64-v8a', 'x86_64']}
 KEY_FILES = ('.keystore', '.jks', '.p12', '.pfx', '.pem', '.key')
 
 
@@ -166,6 +168,56 @@ def describe(path):
     return app
 
 
+# ---- Glon source without its comments ----------------------------------------
+
+SPACE = b' \t\n\v\f\r'
+
+
+def tokens(src):
+    """Glon source as its reader takes it: [(token, separator before it)], or None.
+
+    The host first cuts every ;; to the end of its line, wherever it is; the
+    reader then takes strings, brackets, and words up to white space or a
+    bracket. (One ; is an ordinary letter.) None: these two could disagree, as
+    for ;; in a string or a quotation mark in a word.
+    """
+    out, i, n, gap = [], 0, len(src), b''
+    if b'\0' in src:
+        return None
+    while i < n:
+        c = src[i:i + 1]
+        if c in SPACE:
+            gap = b'\n' if c == b'\n' or gap == b'\n' else b' '
+            i += 1
+        elif src.startswith(b';;', i):
+            end = src.find(b'\n', i)
+            i = n if end < 0 else end
+        else:
+            j = i + 1
+            if c == b'"':
+                j = src.find(b'"', j) + 1
+                if not j or b';;' in src[i:j]:
+                    return None
+            elif c not in b'[]':
+                while j < n and src[j:j + 1] not in SPACE + b'[]' and not src.startswith(b';;', j):
+                    j += 1
+                if b'"' in src[i:j]:
+                    return None
+            out.append((src[i:j], gap))
+            i, gap = j, b''
+    return out
+
+
+def without_comments(src):
+    """The same tokens on the same lines, without comments, indents and empty lines; or src itself."""
+    found = tokens(src)
+    if not found:
+        return src
+    small = b''.join((gap if k else b'') + t for k, (t, gap) in enumerate(found)) + b'\n'
+    again = tokens(small)
+    return small if again and [t for t, _ in again] == [t for t, _ in found] else src
+
+
 # ---- tools ------------------------------------------------------------------
 
 def run(*cmd, **kw):
@@ -238,7 +290,7 @@ def manifest(app, work):
         shutil.copyfile(app.icon, work / 'res/drawable-nodpi/icon.png')
 
 
-def package(app, out, release=False, key=None, alias=None, password=None):
+def package(app, out, release=False, key=None, alias=None, password=None, target='phone'):
     """Writes the signed package; returns its signer's fingerprint."""
     kit = check_kit()
     (bt, jar), java = android(), java_home()
@@ -259,16 +311,19 @@ def package(app, out, release=False, key=None, alias=None, password=None):
             glon = {n[5:]: KIT / n for n in kit['files'] if n.startswith('glon/')}
             for to, src in [*glon.items(), *app.files.items()]:
                 data = src.read_bytes()
+                if to.endswith('.glon'):        # only here: the kit's and the developer's files stay as they are
+                    data = without_comments(data)
                 listing.append(f'{hashlib.sha256(data).hexdigest()} {to}\n')
                 add(f'assets/glon/{to}', data)
             add('assets/files.txt', ''.join(listing))
             add('assets/apps.txt', ''.join(' '.join(a) + '\n' for a in app.apps))
             for n in kit['files']:
-                if n.startswith('lib/'):
+                if n.startswith('lib/') and n.split('/')[1] in TARGETS[target]:
                     add(n, (KIT / n).read_bytes(), zipfile.ZIP_STORED)
         run(bt / f'zipalign{EXE}', '-f', '-P', '16', '4', work / 'unsigned.apk', work / 'aligned.apk')
         signer = [java / f'java{EXE}', '--enable-native-access=ALL-UNNAMED', '-jar', bt / 'lib/apksigner.jar']
-        sign = [*signer, 'sign', '--v4-signing-enabled', 'false', '--ks', key, '--out', work / 'signed.apk']
+        sign = [*signer, 'sign', '--v1-signing-enabled', 'false', '--v2-signing-enabled', 'true',
+                '--v3-signing-enabled', 'true', '--v4-signing-enabled', 'false', '--ks', key, '--out', work / 'signed.apk']
         if alias:
             sign += ['--ks-key-alias', alias]
         if not release:
@@ -328,6 +383,8 @@ def main():
         return new_key(a.key, a.name, a.password_file)
     a.add_argument('app', help='the description, APP.app')
     a.add_argument('-o', '--out', help='the package to write')
+    a.add_argument('--for', dest='target', choices=TARGETS, default='phone',
+                   help='phone: 64-bit ARM (the default); emulator: 64-bit Intel and AMD; universal: both')
     a.add_argument('--release', action='store_true', help='for other people: not debuggable, signed with your key')
     a.add_argument('--key', help='your key file, for --release')
     a.add_argument('--alias', help='which key, if the file has several')
@@ -341,14 +398,15 @@ def main():
     if a.key and not Path(a.key).is_file():
         raise Problem(f'there is no key file {a.key}')
     app = describe(a.app)
-    out = Path(a.out or Path(a.app).with_name(f'{Path(a.app).stem}-{app.version}{"" if a.release else "-test"}.apk'))
+    out = Path(a.out or Path(a.app).with_name(f'{Path(a.app).stem}-{app.version}{"" if a.target == "phone" else "-" + a.target}{"" if a.release else "-test"}.apk'))
     if not out.parent.is_dir():
         raise Problem(f'there is no folder {out.parent}')
-    signer, is_test = package(app, out, a.release, a.key or test_key(Path(a.test_key)), a.alias, a.password_file)
+    signer, is_test = package(app, out, a.release, a.key or test_key(Path(a.test_key)), a.alias, a.password_file, a.target)
     if a.release and is_test:
         out.unlink()
         raise Problem(f'{a.key} is a test key, whose password is public. Make your own with newkey')
     print(f'{out}: {out.stat().st_size:,} bytes; {app.name}, {app.ident}, version {app.version} (build {app.build})')
+    print(f'for {a.target}: {" and ".join(TARGETS[a.target])}, Android 11 or newer')
     print(f'services: {" ".join(app.apps[0][2:]) or "none"}; {len(app.files)} files of its own')
     print(f'signed with {"your key" if a.release else "a test key, for testing only"}: {signer}')
 

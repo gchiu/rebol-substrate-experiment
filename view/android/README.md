@@ -42,7 +42,7 @@ per step for a finger. The desktop keeps three.
 
 ```sh
 python view/android/build.py        # SDK, NDK, JDK 17+ and sh; no Gradle, no download
-adb install -r view/build/android/glon-intent-debug.apk
+adb install -r view/build/android/glon-intent-debug.apk   # for every processor; --for phone is smaller
 adb shell am start -n org.glon.view/.GlonActivity --es app members
 python view/android/accept.py       # needs Pillow; clears the test package's data
 ```
@@ -64,6 +64,7 @@ compiler or this repository. Its guide is `kit/README.md`.
 ```sh
 python view/android/build.py --package kit
 python view/android/kit_test.py       # descriptions, packages, signing; no device
+python view/android/strip_test.py     # comments out of a package, and nothing else
 python view/android/accept_kit.py     # an emulator only: runs, saves, updates by key
 python view/android/accept_notes.py    # an emulator only: several sources, Back
 python view/android/accept_services.py   # an emulator only: org.glon.services
@@ -75,6 +76,15 @@ the host tells Android whether the application wants Back, before it is
 pressed, as Android 13's predictive Back needs. Android 11 and 12 use the older
 call. Desktops load the words too, and nothing calls them. Back was tested on
 Android 17 only.
+
+**Smaller packages (GL-ANDROID-SIZE).** Glon Notes went from 765 KB to 347 KB
+for a phone, 610 KB universal. The sources here keep their comments; `glonapk.py`
+leaves them out as it packages, token by token, by the rules of Glon's reader.
+`view/tests/strip_same.c` gives both copies of a source to that reader and
+compares the whole memory afterwards: equal for all 436 sources of the
+repository. The native library shows only the 16 functions Java calls, so the
+linker drops what nothing uses. Signatures are v2 and v3; v1 is for Android
+older than 7.
 
 The six Intent demonstrations still go through `build.py`, because a
 description names one application.
@@ -94,7 +104,7 @@ started and looked at; `demo` was not run.
 | Memory (PSS) | 39 MB | 44 MB |
 | Idle processor use | under 0.4% | under 0.3% |
 
-Packages: 778 KB and 761 KB, each with both processors. The desktop `make test`, `test-members` and
+The desktop `make test`, `test-members` and
 77 View and Intent cases give the same results with and without the shared
 change. On both, `intent-handlers` and `intent3-errors` fail: they did before
 this work. Of the other cases, 32 stop at their set-up on both.

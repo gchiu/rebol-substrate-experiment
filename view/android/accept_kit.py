@@ -25,6 +25,7 @@ def press(at, wait=.7): sh('input tap %d %d' % at); time.sleep(wait)
 
 
 def make(*a):
+    if a[0] != 'newkey': a += ('--for', 'emulator')
     r = subprocess.run([sys.executable, str(KIT), *map(str, a)], capture_output=True, text=True, stdin=subprocess.DEVNULL)
     if r.returncode: sys.exit(r.stdout + r.stderr)
 

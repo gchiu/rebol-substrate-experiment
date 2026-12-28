@@ -61,6 +61,12 @@ dictation, Android 11 to 16, other keyboards.
 
 ## Limits
 
+**A key and then text, very close together, can arrive in the wrong order.** If a
+keyboard sends Backspace or an arrow as a *key* and text right after it, Android
+passes them on by different ways, and the text can come first: `X` typed after a
+right arrow went before the character instead of after it. Seen with the test
+keyboard on a slow emulator, in about one run of four; not seen with Gboard.
+
 No selection handles, undo, or "next field" key. At most 3,900 bytes in a field.
 Long lines of an area do not wrap. The keyboard is not told where on the screen
 the caret is, so a floating candidate window cannot follow it.

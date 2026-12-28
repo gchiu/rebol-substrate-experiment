@@ -24,7 +24,7 @@ def install():
     sys.dont_write_bytecode = True
     import glonapk
     apk = OUT / 'glon-fields-debug.apk'
-    glonapk.package(glonapk.describe(HERE / 'ime_test/fields.app'), apk, key=glonapk.test_key(OUT / 'debug.keystore'))
+    glonapk.package(glonapk.describe(HERE / 'ime_test/fields.app'), apk, key=glonapk.test_key(OUT / 'debug.keystore'), target='emulator')
     sdk = ADB.parent.parent
     new = lambda p: sorted(p.iterdir(), key=lambda q: [int(n) for n in re.findall(r'\d+', q.name)])[-1]
     bt, jar, java = new(sdk / 'build-tools'), new(sdk / 'platforms') / 'android.jar', glonapk.java_home()
