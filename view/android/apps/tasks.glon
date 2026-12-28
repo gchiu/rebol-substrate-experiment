@@ -1,0 +1,123 @@
+;; view/android/apps/tasks.glon -- INTENT-ANDROID-1: a task list in Glon
+;; Intent, laid out for a phone. It uses nothing that belongs to Android: the
+;; desktop runner shows the same application.
+;;
+;; Tasks are kept in view/data/tasks.tsv, a line each: done (1 or 0), a tab,
+;; the text. Every change rewrites the file.
+[
+td/file: "view/data/tasks.tsv"
+td/tab: mk-string [ 9 ]
+td/items: list/new          ;; [ text done ]
+td/q: 0                     ;; numbers the file requests
+
+;; the host's text-file words, as command lines (see membership_app.glon)
+td/k-read: "file read"
+td/k-begin: "file begin"
+td/k-line: "file line"
+td/k-commit: "file commit"
+td/read: func [q] [ vb/start td/k-read vb/i vb/buf q vb/s vb/buf vk/sp vb/s vb/buf td/file vb/end ]
+td/line: func [r] [
+    vb/start td/k-line vb/s vb/buf vk/sp vb/s vb/buf either block-at r 1 [ "1" ] [ "0" ]
+    vb/s-esc vb/buf td/tab 0 1
+    vb/s-esc vb/buf block-at r 0 0 s/length block-at r 0
+    vb/end
+]
+td/save: func [] [
+    vb/start td/k-begin vb/s vb/buf vk/sp vb/s vb/buf td/file vb/end
+    list/each td/items func [r] [ td/line r ]
+    td/q: + td/q 1
+    vb/start td/k-commit vb/i vb/buf td/q vb/end
+]
+;; "Q|N|text"
+td/on-line: func [value] [
+    p: s/find-byte value 0 124
+    p: s/find-byte value + p 1 124
+    f: s/split s/span value + p 1 s/length value 9
+    either = list/length f 2 [ list/append td/items reduce [ list/at f 1 s/= list/at f 0 "1" ] ] [ 0 ]
+]
+;; "Q|ok|bytes" or "Q|error|reason"
+td/on-saved: func [value] [
+    rest: s/span value + s/find-byte value 0 124 1 s/length value
+    either s/starts-with? rest "ok|" [ 0 ] [ td/say s/+ "Not saved: " rest ]
+]
+
+td/f: func [w] [ form/field form/current w ]
+td/say: func [text] [ face/set-text td/f 'status text ]
+td/row: func [k] [
+    r: list/at td/items k
+    reduce [ s/from-int + k 1 block-at r 0 either block-at r 1 [ "yes" ] [ "" ] ]
+]
+td/left: func [] [ list/length list/filter td/items func [r] [ = block-at r 1 0 ] ]
+td/show: func [] [
+    face/set-rows td/f 'tasks reduce [ ]
+    td/show-from 0
+    td/say s/+ s/from-int td/left s/+ " to do, " s/+ s/from-int list/length td/items " in all"
+    td/controls
+]
+td/show-from: func [i] [
+    n: list/length td/items
+    e: either > + i 40 n [ n ] [ + i 40 ]
+    either < i e [ face/add-rows td/f 'tasks loop/collect i e func [k] [ td/row k ]  td/show-from e ] [ 0 ]
+]
+;; the chosen task's place, or -1
+td/chosen: func [] [ v: face/value td/f 'tasks  either = v none [ -1 ] [ - parse-int v 1 ] ]
+td/controls: func [] [
+    on: >= td/chosen 0
+    face/set-enabled td/f 'done on
+    face/set-enabled td/f 'delete on
+]
+td/picked: func [self event] [ td/controls ]
+td/add: func [self event] [
+    text: face/value td/f 'task
+    either = s/length text 0 [ td/say "Type a task first." ] [
+        list/append td/items reduce [ text 0 ]
+        face/set-text td/f 'task ""
+        td/save
+        td/show
+        face/focus td/f 'task
+    ]
+]
+td/done: func [self event] [
+    k: td/chosen
+    either < k 0 [ 0 ] [
+        r: list/at td/items k
+        list/put td/items k reduce [ block-at r 0 = block-at r 1 0 ]
+        td/save
+        td/show
+        face/set-value td/f 'tasks s/from-int + k 1
+        td/controls
+    ]
+]
+td/delete: func [self event] [
+    k: td/chosen
+    either < k 0 [ 0 ] [ list/remove td/items k  td/save  td/show ]
+]
+
+td/form: layout [
+    style big button look [ height 44 ]
+    style danger button look [ height 44 background 180 40 40 color 255 255 255 ]
+    margin 14
+    heading "Tasks"
+    across
+    task: field 20 on-enter td/add
+    add: button "Add" on-click td/add
+    return
+    tasks: table [ "No" 4 "Task" 19 "Done" 6 ] 10 key 1 on-change td/picked
+    return
+    done: big 14 "Done / not done" on-click td/done disabled
+    delete: danger 9 "Delete" on-click td/delete disabled
+    return
+    status: label 30 "Loading..."
+]
+td/started: 0
+do-event: [
+    either = current-event 'file-line [ td/on-line current-value ] [
+    either = current-event 'file-done [ td/show ] [
+    either = current-event 'file-saved [ td/on-saved current-value ] [
+        intent/event current-event current-value
+        either either = td/started 0 [ = current-event 'view-build ] [ 0 ] [ td/started: 1  td/read 0 ] [ 0 ]
+    ] ] ]
+    widget/flush
+]
+view td/form
+]

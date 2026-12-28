@@ -1,3 +1,6 @@
 # INTENT-6: the membership demo's working data (made from members-seed.tsv)
 members.tsv
 members.tsv.tmp
+# INTENT-ANDROID-1: the task list's working data
+tasks.tsv
+tasks.tsv.tmp

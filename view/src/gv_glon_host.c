@@ -2445,6 +2445,10 @@ static int gv_glon_table_scrolled(gv_glon_host *h, gv_table *t) {
     return gv_glon_host_bind(h);
 }
 
+/* INTENT-ANDROID-1: rows a table moves for one wheel step.  A mouse wheel
+ * moves 3 (unchanged); a finger needs one row at a time. */
+static int gv_wheel_rows = 3;
+void gv_glon_host_set_wheel_rows(int rows) { if (rows > 0) gv_wheel_rows = rows; }
 int gv_glon_host_wheel(gv_glon_host *h, int x, int y, int dx, int dy) {
     if (!h) return -1;
     if (h->view->layout_dirty) gv_view_layout(h->view);
@@ -2457,7 +2461,7 @@ int gv_glon_host_wheel(gv_glon_host *h, int x, int y, int dx, int dy) {
         if (gv_view_visible_rect(h->view, h->glon_to_view[t->id], &tr) != 0) continue;
         if (x < tr.x || y < tr.y || x >= tr.x + tr.w || y >= tr.y + tr.h) continue;
         int before = t->visible_start;
-        gv_table_scroll(t, dy * 3);
+        gv_table_scroll(t, dy * gv_wheel_rows);
         if (t->visible_start != before) return gv_glon_table_scrolled(h, t);
         break;
     }

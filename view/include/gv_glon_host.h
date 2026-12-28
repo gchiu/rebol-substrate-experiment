@@ -54,6 +54,8 @@ int gv_glon_host_key_mods(gv_glon_host *h, int key, unsigned int mods);
 /* dx, dy are scroll-offset steps: positive moves toward the end of the
  * content (wheel down / right), negative toward the start. */
 int gv_glon_host_wheel(gv_glon_host *h, int x, int y, int dx, int dy);
+/* INTENT-ANDROID-1: table rows per wheel step (default 3); process-wide */
+void gv_glon_host_set_wheel_rows(int rows);
 int gv_glon_host_pointer_at(gv_glon_host *h, int kind, int x, int y, int *hit_gid);
 /* GUI-P2: the pointer shape the host last asked for (GV_CURSOR_*) */
 int gv_glon_host_cursor(gv_glon_host *h);
