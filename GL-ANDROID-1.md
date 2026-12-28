@@ -92,9 +92,8 @@ Android's source (`LocationProviderManager`, `FusedLocationProvider`, 12 and 14)
   source, so without a network nothing answers.
 
 The second point was reproduced on an emulator: with a location 33 seconds old,
-the request timed out and Android's log shows the source was never asked. That
-these are what happened on the phone is likely, not proven: the phone's own log
-was not seen.
+the request timed out and Android's log shows the source was never asked. The
+phone's own log then showed the same for all three failed requests.
 
 **Now** (`Locator.java`; no Google Play Services):
 
@@ -160,8 +159,10 @@ than a few times a second.
   off; stopped, with a late answer; timeout. **All these places were made up**,
   by test sources or by the emulator's GPS.
 - **A real phone** (28 December 2026, by Graham): choosing and showing a photo
-  work. Location failed in the first version; the repair is not yet tried there.
+  work. Location failed in the first version. Repaired, a precise request was
+  answered in 0.2 s by the network source, and in 0.1 s by `fused` in airplane
+  mode (100 m). GPS was asked each time but never had to answer.
 
-Not tested: the repaired location on a real phone, Android 11 to 16, the document picker, a real
+Not tested: a location from GPS on a real phone, Android 11, 12 and 14 to 16, the document picker, a real
 location, a clipboard over the limit, and what a receiving application does
 with a shared picture beyond Android's own preview.
