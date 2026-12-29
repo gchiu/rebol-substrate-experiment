@@ -73,6 +73,8 @@ every time in a test keyboard, though it was never seen with Gboard. Now
 The next edit waits up to 2 seconds, not 0.3, for Glon to finish with a key or
 tap, so a slow application delays typing and does not misplace it. Enter in an
 `area` is an edit like any other. `accept_ime.py order`: 60 sequences, all right.
+Graham Chiu then tried Notes from kit 0.1.0 on a phone (Android 13, Gboard) on
+29 December 2026 and reported that it works.
 
 ## Limits
 
