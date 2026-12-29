@@ -1,0 +1,81 @@
+20 faces within 15 degrees of the front. Units: percent of the exact distance between the outer eye corners.
+Directions: "in" towards the midline, "down" towards the chin.
+
+1. LEFT OUT (rules at the top of this file)
+   right-outer-eye  used 19   73 glasses
+   right-inner-eye  used 19   73 glasses
+   left-inner-eye   used 19   73 glasses
+   left-outer-eye   used 19   73 glasses
+   nasion           used 17   31 too dark or flat; 73 glasses; 98 too dark or flat
+   right-ala        used 20   
+   left-ala         used 20   
+   subnasale        used 20   
+   upper-lip        used 15   39 beard; 70 beard; 72 beard; 78 beard; 82 beard
+   right-mouth      used 18   39 beard; 78 beard
+   left-mouth       used 18   39 beard; 78 beard
+   chin             used 12   39 beard; 59 beard; 70 beard; 72 beard; 73 clothing; 74 beard; 78 beard; 82 beard
+   right-face       used  8   1 hair; 11 hair; 17 hair; 48 headwear; 65 hair; 69 hair; 72 hair; 73 hair; 74 glasses; 77 hair; 82 hair; 98 hair
+   left-face        used  9   25 hair; 31 hair; 39 hair; 48 headwear; 56 hair; 69 hair; 70 hair; 73 glasses; 74 hair; 77 hair; 94 hair
+   (left and right: 10 of 10 known pairs found; 2 of 468 points without a mutual partner)
+
+2. OFFSET of the detector's point from the exact one (automatic minus exact), faces as the unit
+                   n             in (95 %)           down (95 %)  scatter
+   outer eye      19   -1.5 (-2.0 to -1.0)   -0.5 (-1.0 to -0.1)      1.9
+   inner eye      19   +3.5 (+3.1 to +3.9)   +0.8 (+0.3 to +1.2)      1.5
+   nose wing      20   -1.9 (-2.8 to -1.0)   -4.3 (-5.3 to -3.3)      3.6
+   mouth corner   18   +0.2 (-0.5 to +1.1)   -0.5 (-1.0 to +0.1)      2.5
+   face edge      15   -3.3 (-4.8 to -1.7) +12.7 (+8.4 to +17.2)      9.3
+   nasion         17                         +2.7 (+1.6 to +3.7)      2.4
+   subnasale      20                         -2.8 (-3.5 to -2.0)      2.3
+   upper lip      15                         -0.7 (-1.6 to +0.1)      2.0
+   chin           12                         +3.1 (+1.6 to +4.4)      3.0
+
+3. ANOTHER POINT OF THE MESH? The mesh point that fits the exact place best, chosen on half of the
+   faces and judged on the other half, 200 random halves (rms distance; ours: the point used now).
+   A much better, steadily chosen neighbour means: another definition. None better: an error, or no such point.
+   outer eye     ours  33:  2.5   best:  2.6   chosen: 33 (73 %), 7 (26 %), 246 (0 %)   33 lies +0.0 in, +0.0 down from ours
+   inner eye     ours 133:  3.9   best:  2.7   chosen: 155 (52 %), 173 (42 %), 154 (6 %)   155 lies -1.8 in, +0.4 down from ours
+   nose wing     ours 129:  5.9   best:  4.3   chosen: 64 (100 %)   64 lies +2.0 in, +3.3 down from ours
+   mouth corner  ours  61:  2.5   best:  2.6   chosen: 61 (84 %), 76 (16 %)   61 lies +0.0 in, +0.0 down from ours
+   face edge     ours 234: 16.1   best: 11.1   chosen: 127 (98 %), 234 (2 %), 116 (0 %)   127 lies -1.0 in, -15.9 down from ours
+   nasion        ours 168:  3.6   best:  3.6   chosen: 168 (100 %)   168 lies +0.0 in, +0.0 down from ours
+   subnasale     ours   2:  3.6   best:  3.9   chosen: 2 (60 %), 164 (40 %)   2 lies +0.0 in, +0.0 down from ours
+   upper lip     ours   0:  2.2   best:  2.3   chosen: 0 (92 %), 11 (8 %)   0 lies +0.0 in, +0.0 down from ours
+   chin          ours 152:  4.4   best:  4.3   chosen: 175 (68 %), 152 (32 %)   175 lies -0.0 in, -5.1 down from ours
+
+4. A THIRD WITNESS: outlines in the masks. Distance from the visible edge, + in / + down
+                                                  n         exact     automatic
+   outer eye: outer end of the visible eye, in   19    -0.1 ± 0.8    -1.6 ± 1.6
+   inner eye: inner end of the visible eye, in   19    +2.2 ± 2.0    +5.6 ± 2.4
+   nose wing: widest edge of the nose, in        20    +1.2 ± 1.6    -0.7 ± 2.1
+   mouth corner: end of the red of the lips, in  18    +1.5 ± 0.7    +1.8 ± 2.2
+   upper lip: upper edge of the red, down        15    +3.2 ± 0.8    +2.5 ± 1.5
+   subnasale: lower edge of the nose, down       20    +0.5 ± 0.3    -2.3 ± 1.8
+   chin: where the neck begins, down             12   -11.6 ±11.1    -8.5 ± 9.8
+   face edge: edge of the skin at its height, in  15    +5.6 ± 2.4    +2.0 ± 4.0
+
+5. FROM POINTS TO MEASUREMENTS: bias of each length, and the part each end adds (faces with both ends used)
+                n   exact             bias (95 %)  scatter   from
+   inner       19    47.2     -6.9 (-7.8 to -6.1)      1.8   right-inner-eye -3.5, left-inner-eye -3.5
+   outer       19   100.0     +3.0 (+1.9 to +4.1)      2.3   right-outer-eye +1.6, left-outer-eye +1.3
+   fis-r       19    26.3     +5.1 (+4.4 to +5.9)      1.7   right-outer-eye +1.6, right-inner-eye +3.5
+   fis-l       19    26.7     +4.9 (+4.1 to +5.8)      1.8   left-inner-eye +3.5, left-outer-eye +1.3
+   nose-w      20    43.9     +3.7 (+1.9 to +5.6)      4.2   right-ala +1.8, left-ala +1.9
+   nose-h      17    60.8     -5.5 (-7.0 to -3.7)      3.5   nasion -2.7, subnasale -2.7
+   philtrum    15    14.9     +2.3 (+1.5 to +3.1)      1.6   subnasale +3.0, upper-lip -0.7
+   mouth       18    58.5     -0.5 (-2.2 to +1.0)      3.6   right-mouth +0.3, left-mouth -0.8
+   face-h      10   132.6     +0.1 (-1.7 to +1.7)      2.8   nasion -3.2, chin +3.3
+   face-w       2   too few
+   slants, degrees, against the line between the exact outer corners; what each corner's height alone adds
+   slant-r     19     2.3     +2.1 (+1.1 to +3.1)      2.2   right-inner-eye +1.5, right-outer-eye +1.4
+   slant-l     19     2.4     +2.0 (+1.0 to +3.0)      2.2   left-inner-eye +1.7, left-outer-eye +1.0
+   the same against the axis the program uses (all five pairs): bias +1.8, +2.3
+
+6. DOES IT DEPEND ON OUR CHOICES?  offset in / down
+                                         outer eye    inner eye    nose wing       nasion    subnasale    upper lip
+   as above                              -1.5/-0.5    +3.5/+0.8    -1.9/-4.3    -0.0/+2.7    -0.2/-2.8    +0.3/-0.7
+   Google's whole package                -1.5/-0.4    +3.5/+0.8    -1.8/-4.4    -0.1/+2.8    -0.2/-2.9    +0.4/-0.8
+   nothing left out                      -1.4/-0.5    +3.5/+0.8    -1.9/-4.3    -0.1/+2.5    -0.2/-2.8    +0.2/-0.5
+   within 8 degrees only                 -1.9/-0.3    +3.3/+0.6    -1.8/-4.8    +0.1/+1.3    +0.1/-2.6    -0.2/-1.6
+   first half of the faces               -1.0/-0.4    +3.5/+1.0    -2.4/-4.3    -0.0/+3.4    +0.0/-3.2    +0.8/-0.1
+   second half                           -2.1/-0.7    +3.4/+0.5    -1.4/-4.4    -0.1/+1.9    -0.4/-2.4    -0.5/-1.6

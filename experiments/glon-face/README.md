@@ -36,7 +36,9 @@ Choose a photograph, press Open. Press a point, or "Next point", to see it
 enlarged; press its right place there, or use the arrows. "Save points" writes
 `work/NAME.marks`, a text file in tenths of a pixel.
 
-### Placing the points by hand
+### Placing the points by hand (parked)
+
+Kept for a later check by an expert; nothing here depends on it.
 
     powershell -ExecutionPolicy Bypass -File start.ps1 -Photos FOLDER -Mark
 
@@ -104,6 +106,10 @@ scatter what remains from face to face:
 | Mouth width | 58.1 | -2.1 | 3.4 | % of eyes |
 | Face height / width | 85.6 | -1.3 | 4.9 | % |
 | Asymmetry | 11.8 | -1.6 | 1.3 | % of eyes |
+
+**`DEFINITIONS.md` explains these differences** point by point, with covered points left out, and
+replaces this table where they differ. In short: nose wing and face edge are other definitions, mouth and upper lip agree, the
+inner eye corner is not settled, and nothing was corrected.
 
 - The eye corners cause the largest bias. The pictures' own outlines of
   the visible eye say the outer corners are right; the inner ones lie 3.4 % further
@@ -173,7 +179,7 @@ It was not used: no licence for the pictures or the model was found, and they sh
 
 The networks and LiteRT are Apache 2.0. The FaceSynthetics pictures are **not** here: their agreement
 (R-UDA 1.0) allows non-commercial research only, for the pictures and for results made with them.
-That covers `results/evaluation.txt`, `results/eye-outline.txt` and `results/detectors.txt`; no part of
+That covers `results/evaluation.txt`, `results/eye-outline.txt`, `results/definitions.txt` and `results/detectors.txt`; no part of
 the application was made or tuned with the pictures except the 6 % limit of the warning. The Glon face
 detector ported from RedCV was not used, as its licence is not settled.
 
@@ -181,4 +187,4 @@ detector ported from RedCV was not used, as its licence is not settled.
 
 `build.sh` joins the Glon files. `tests/eval_test.c` drives the window in the unmodified
 host (built like `experiments/glon-cv/tests/`). `tests/test_metrics.py` checks the mathematics,
-`tests/evaluate.py`, `eye_outline.py` and `compare_detectors.py` make the tables.
+`tests/evaluate.py`, `definitions.py`, `eye_outline.py` and `compare_detectors.py` make the tables.
