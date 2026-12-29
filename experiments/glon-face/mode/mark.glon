@@ -1,0 +1,7 @@
+;; mode/mark.glon -- the same window for placing the points by hand, without
+;; seeing the detector's: they are not drawn, and nothing is measured
+[
+fc/blind: 1
+fc/cells: 25
+fc/cell-px: 9
+]

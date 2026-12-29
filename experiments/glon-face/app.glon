@@ -10,8 +10,6 @@
 [
 fc/dir: "experiments/glon-face/work/"
 fc/pane: 480                ;; the photograph's square
-fc/cells: 15                ;; the enlarged view: cells a side, pixels a cell
-fc/cell-px: 15
 fc/zoom-px: * fc/cells fc/cell-px
 
 ;; ---- the face shown -----------------------------------------------------------------
@@ -53,7 +51,8 @@ fc/make-pane: func [node] [
     view/draw-rect node 0 0 fc/pane fc/pane 40 44 52 255
     fc/photo: fc/node p view/type-image 0 0 0
     fc/lines: fc/node p view/type-custom fc/pane fc/pane 0
-    fc/dots: loop/collect 0 14 func [k] [ fc/node p view/type-custom 0 0 1 ]
+    fc/dots: loop/collect 0 14 func [k] [ fc/node p view/type-custom 0 0 - 1 fc/blind ]
+    either fc/blind [ fk/make p ] [ 0 ]
 ]
 fc/make-zoom: func [node] [
     p: - node 1
@@ -125,7 +124,7 @@ fc/numbers: func [] [
         [ ": the face is turned, so widths and asymmetry are not reliable" ]
         [ ": measured" ]
 ]
-fc/show: func [] [ fc/draw  fc/draw-zoom  fc/numbers ]
+fc/show: func [] [ either fc/blind [ fk/show ] [ fc/draw  fc/draw-zoom  fc/numbers ] ]
 fc/clear: func [] [
     fc/marks: 0
     fc/file: ""
@@ -142,12 +141,13 @@ fc/clear: func [] [
 fc/choose: func [k] [
     old: fc/sel
     fc/sel: k
+    either fc/blind [ fk/show ] [
     fc/dot old
     fc/dot k
-    fc/draw-zoom
+    fc/draw-zoom ]
 ]
 fc/move: func [dx dy] [
-    either = fc/marks 0 [ 0 ] [
+    either either = fc/marks 0 [ 1 ] [ either fc/blind [ = 0 list/at fk/on fc/sel ] [ 0 ] ] [ 0 ] [
         list/put fc/marks * 2 fc/sel + dx fm/x fc/marks fc/sel
         list/put fc/marks + 1 * 2 fc/sel + dy fm/y fc/marks fc/sel
         fc/show
@@ -159,17 +159,19 @@ fc/right: func [self event] [ fc/nudge 1 0 ]
 fc/up: func [self event] [ fc/nudge 0 -1 ]
 fc/down: func [self event] [ fc/nudge 0 1 ]
 fc/next: func [self event] [ either = fc/marks 0 [ 0 ] [ fc/choose either = fc/sel 13 [ 0 ] [ + fc/sel 1 ] ] ]
-fc/undo: func [self event] [ either = fc/marks 0 [ 0 ] [ fc/marks: list/slice fc/found 0 28  fc/show ] ]
+fc/undo: func [self event] [ either either fc/blind [ 1 ] [ = fc/marks 0 ] [ 0 ] [ fc/marks: list/slice fc/found 0 28  fc/show ] ]
 ;; a click on node id: a landmark, or a cell of the enlarged view
 fc/click: func [id] [
     either = fc/marks 0 [ 0 ] [
+        t: either fc/blind [ - id fk/tile ] [ -1 ]
         k: - id block-at fc/dots 0
         g: - id fc/grid
-        either either >= k 0 [ < k 14 ] [ 0 ] [ fc/choose k ] [
+        either either >= t 0 [ < t * fk/tiles fk/tiles ] [ 0 ] [ fk/press t ] [
+        either either either >= k 0 [ < k 14 ] [ 0 ] [ - 1 fc/blind ] [ 0 ] [ fc/choose k ] [
         either either >= g 0 [ < g * fc/cells fc/cells ] [ 0 ] [
             row: / g fc/cells
             fc/move * fc/cell - - g * row fc/cells / fc/cells 2 * fc/cell - row / fc/cells 2
-        ] [ 0 ] ]
+        ] [ 0 ] ] ]
     ]
 ]
 ;; the points as they are now, in detect.py's format
@@ -179,14 +181,16 @@ fc/commit: func [q] [ vb/start "file commit" vb/i vb/buf q vb/end ]
 fc/two: func [t a b] [ s/+ t s/+ " " s/+ s/from-int a s/+ " " s/from-int b ]
 fc/save: func [self event] [
     either = fc/marks 0 [ 0 ] [
-        fc/begin s/+ fc/name ".marks"
+    either either fc/blind [ < fk/placed 14 ] [ 0 ] [ fc/say s/+ s/from-int fk/placed " of 14 points placed: place them all before saving" ] [
+        fc/begin s/+ fc/name fc/ending
         fc/out "face-marks 1"
         fc/out fc/two "image" fc/w fc/h
         fc/out s/+ "score " s/from-int fc/score
         loop/for 0 14 func [k] [ fc/out fc/two list/at fm/names k fm/x fc/marks k fm/y fc/marks k ]
         fc/commit 9
-    ]
+    ] ]
 ]
+fc/ending: either fc/blind [ ".hand" ] [ ".marks" ]
 
 ;; ---- talking to the helper ----------------------------------------------------------------------
 fc/got: list/new            ;; the lines of the file being read
@@ -243,7 +247,7 @@ fc/take: func [] [
     fc/file: s/+ fc/dir fc/rest 1 "shown"
     fc/sel: 0
     fc/draw-photo
-    fc/show
+    either fc/blind [ fk/start ] [ fc/show ]
 ]
 fc/answer: func [] [
     either = fc/int fc/rest 0 "answer" 0 fc/n [
@@ -317,7 +321,7 @@ do-event: [
     either = current-event 'file-line [ fc/on-line current-value ] [
     either = current-event 'file-done [ fc/on-done current-value ] [
     either = current-event 'file-saved [
-        either = parse-int current-value 9 [ fc/say s/+ "Saved " s/+ fc/dir s/+ fc/name ".marks" ] [ 0 ]
+        either = parse-int current-value 9 [ fc/say s/+ "Saved " s/+ fc/dir s/+ fc/name fc/ending ] [ 0 ]
     ] [
         intent/event current-event current-value
         either = current-event 'view-tick [ fc/tick ] [

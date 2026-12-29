@@ -1,0 +1,62 @@
+;; mark.glon -- placing the 14 points by hand (mode/mark.glon).  A press on the
+;; photograph puts the point roughly; the enlarged view then shows its
+;; surroundings, and a press there puts it to the pixel.
+[
+fm/hints: list/from reduce [
+    "outer corner of the eye on the LEFT of the picture"
+    "inner corner of the eye on the LEFT of the picture"
+    "inner corner of the eye on the RIGHT of the picture"
+    "outer corner of the eye on the RIGHT of the picture"
+    "bridge of the nose, its deepest place between the eyes"
+    "widest place of the nostril's wing, LEFT of the picture"
+    "widest place of the nostril's wing, RIGHT of the picture"
+    "where the nose's underside meets the upper lip, middle"
+    "upper edge of the red of the upper lip, middle"
+    "corner of the mouth, LEFT of the picture"
+    "corner of the mouth, RIGHT of the picture"
+    "lowest place of the chin, middle"
+    "widest place of the face, LEFT of the picture"
+    "widest place of the face, RIGHT of the picture"
+]
+fk/on: 0                    ;; 14 flags: placed; or 0: no photograph
+fk/tiles: 30                ;; the photograph is covered by 30 x 30 tiles
+fk/tile: 0                  ;; the first one's node
+fk/make: func [p] [
+    fk/tile: view/next-id
+    px: / fc/pane fk/tiles
+    loop/for 0 * fk/tiles fk/tiles func [k] [
+        id: either = k 0 [ fk/tile ] [ view/next-id ]
+        row: / k fk/tiles
+        view/create id p view/type-custom * px - k * row fk/tiles * px row px px 1 1 0 1
+    ]
+]
+fk/placed: func [] [ n: 0  loop/for 0 14 func [k] [ n: + n list/at fk/on k ]  n ]
+fk/ask: func [] [
+    fc/say s/+ s/from-int + fc/sel 1 s/+ " of 14: " s/+ list/at fm/hints fc/sel
+        either = fk/placed 14 [ ".  All placed: Save points" ] [ either list/at fk/on fc/sel [ ".  Placed: Next point" ] [ "" ] ]
+]
+fk/show: func [] [
+    loop/for 0 14 func [k] [ either list/at fk/on k [ fc/dot k ] [ view/rect block-at fc/dots k 0 0 0 0 ] ]
+    either list/at fk/on fc/sel [ fc/draw-zoom ] [
+        view/rect fc/big 0 0 0 0
+        view/draw-clear fc/cross
+        face/set-text fc/f 'which list/at fm/names fc/sel
+    ]
+    fk/ask
+]
+fk/start: func [] [
+    fc/marks: list/from loop/collect 0 28 func [k] [ 0 ]
+    fk/on: list/from loop/collect 0 14 func [k] [ 0 ]
+    fk/show
+]
+;; the place on the pane (its middle) back to tenths of a pixel of the photograph
+fk/back: func [at n] [ fm/div * - at / - fc/pane fc/shown n 2 * 10 fc/side fc/pane ]
+fk/press: func [t] [
+    row: / t fk/tiles
+    px: / fc/pane fk/tiles
+    list/put fc/marks * 2 fc/sel fk/back + / px 2 * px - t * row fk/tiles fc/w
+    list/put fc/marks + 1 * 2 fc/sel fk/back + / px 2 * px row fc/h
+    list/put fk/on fc/sel 1
+    fk/show
+]
+]

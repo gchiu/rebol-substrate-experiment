@@ -1,0 +1,6 @@
+;; mode/measure.glon -- the ordinary window: the detector's points, and corrections
+[
+fc/blind: 0
+fc/cells: 15                ;; the enlarged view: cells a side, pixels a cell
+fc/cell-px: 15
+]

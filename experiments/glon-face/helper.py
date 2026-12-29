@@ -61,6 +61,8 @@ def main():
                 n, name = f.readline().rstrip('\n').split(' ', 1)
             os.remove(path('request.txt'))
             put(path('answer.txt'), f'answer {int(n)}\n' + answer(finder, a.photos, a.work, int(n), name))
+            with open(path('opened.txt'), 'a', encoding='utf-8') as f:  # when: compare_hand.py times the marking
+                f.write(f'{time.time():.1f} {name}\n')
         except (FileNotFoundError, PermissionError):
             pass  # none, or still being written
         except ValueError:

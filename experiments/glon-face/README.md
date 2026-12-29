@@ -12,7 +12,7 @@ tested on computer-made faces only, never on a photograph of a person.
 | Part | Lines | What |
 |---|---:|---|
 | `metrics.glon` | Glon, 158 | **all the measuring**: distances, angles, midline, asymmetry, in whole numbers |
-| `app.glon` | Glon, 330 | the window, in Intent: pictures, points, lines, corrections, saving |
+| `app.glon`, `mark.glon` | Glon, 420 | the window, in Intent: pictures, points, lines, corrections, saving; placing points by hand |
 | `detect.py` | Python, 125 | prepares the picture for the networks and turns their output into points |
 | `helper.py` | Python, 75 | lists the photographs and answers the window, through files in `work/` |
 | Face Landmarker | external, 3.8 MB | **finds the landmarks**: two of the networks in Google's MediaPipe model (Apache 2.0) |
@@ -35,6 +35,16 @@ https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/
 Choose a photograph, press Open. Press a point, or "Next point", to see it
 enlarged; press its right place there, or use the arrows. "Save points" writes
 `work/NAME.marks`, a text file in tenths of a pixel.
+
+### Placing the points by hand
+
+    powershell -ExecutionPolicy Bypass -File start.ps1 -Photos FOLDER -Mark
+
+shows no automatic points and no measurements. The line at the bottom names the point to place.
+Press its place on the photograph, then its exact place in the enlarged view, then "Next point";
+after 14, "Save points" writes `work/NAME.hand`. "Undo all" does nothing here: place a point again
+instead. `tests/compare_hand.py` sets these points beside the detector's and the exact ones, and says how long
+the marking took.
 
 ## The measurements
 
@@ -149,8 +159,8 @@ LiteRT and NumPy.
 ## What was not tested
 
 - **Points placed by a person.** The reference is the renderer's exact points, which
-  lie on the 3-D face and not always on its visible outline. "Save points" makes
-  hand-placed references possible.
+  lie on the 3-D face and not always on its visible outline. The marking mode is
+  ready for hand-placed references; so far only a test program has used it.
 - Photographs of real people, children and babies, faces with unusual proportions,
   and lenses held close. The model may be worse there; it pulls faces towards
   those it has learnt.
