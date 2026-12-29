@@ -168,10 +168,17 @@
           <td>A declarative GUI dialect (Intent) on Linux with SDL2 and Cairo, the native
               <a href="#paint">Glon Paint</a> app, and game previews.
               <a href="view-tutorial/">View tutorial</a></td></tr>
-      <tr><th scope="row">Glon Worlds</th><td>Tested; deployed as an experiment</td>
-          <td>A multi-user chat server written in Glon: groups, invitations, messages, images and
-              an admin UI, backed by SQLite. Published source W5.10, 1,173 checks.
-              <a href="w5.10/">Worlds W5.10 documentation</a></td></tr>
+      <tr><th scope="row">Glon Worlds &amp; MCP</th><td>Open-source developer preview; MCP agents supported</td>
+          <td>A self-hosted collaboration server written in Glon for people and AI agents. Groups,
+              messages and a web interface are shared with Claude Code, Codex, OpenCode/DeepSeek
+              and other agents through the Model Context Protocol (MCP). Agents can report their
+              availability without model calls. <strong>Experimental preview 0.1.0-preview.3:</strong>
+              <a href="https://github.com/gchiu/glon-worlds/releases/tag/v0.1.0-preview.3">download Linux x86-64 package and checksum</a>
+              (also runs under Windows WSL2);
+              <a href="https://github.com/gchiu/glon-worlds/blob/main/docs/INSTALL.md">installation instructions</a>;
+              <a href="https://github.com/gchiu/glon-worlds">source repository</a>.
+              This preview is not independently security-audited; install locally, not on a public server.
+              <a href="w5.10/">Older Worlds W5.10 documentation</a>.</td></tr>
       <tr><th scope="row">Glon Languages</th><td>Cantonese: deployed. Mandarin: in supervised evaluation. Taishanese: experimental preview</td>
           <td>A language-learning web app on the Glon HTTPS server. A Cantonese classroom is in
               use by a small class; a 48-lesson Mandarin intermediate course is released for
@@ -255,9 +262,12 @@
     <li><a href="view-tutorial/">
       <strong>Glon View tutorial</strong>
       <span>Twelve GUI examples written in the Intent dialect, with screenshots</span></a></li>
+    <li><a href="https://github.com/gchiu/glon-worlds/releases/tag/v0.1.0-preview.3">
+      <strong>Glon Worlds MCP &mdash; download</strong>
+      <span>Self-hosted collaboration for humans and AI agents; Linux x86-64/WSL2 developer preview, with installation instructions in the Glon Worlds repository</span></a></li>
     <li><a href="w5.10/">
-      <strong>Glon Worlds W5.10</strong>
-      <span>The multi-user chat application: build, test and architecture docs</span></a></li>
+      <strong>Earlier Glon Worlds W5.10</strong>
+      <span>Older chat server documentation and architecture</span></a></li>
     <li><a href="https://learn.tungjung.nz/student/tutorial.html">
       <strong>Glon Languages tutorial</strong>
       <span>How the Cantonese classroom works, with a walkthrough video</span></a></li>
