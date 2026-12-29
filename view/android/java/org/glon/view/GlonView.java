@@ -348,6 +348,9 @@ final class GlonView extends View implements Engine.Listener {
             case KeyEvent.KEYCODE_TAB: key = 9; break;
             case KeyEvent.KEYCODE_ENTER:
             case KeyEvent.KEYCODE_NUMPAD_ENTER:
+                if (text && input.lines()) { input.insert("\n"); return true; }
+                key = 13;
+                break;
             case KeyEvent.KEYCODE_DPAD_CENTER: key = 13; break;
             case KeyEvent.KEYCODE_ESCAPE: key = 27; break;
             case KeyEvent.KEYCODE_DPAD_RIGHT: key = SDL | 79; break;

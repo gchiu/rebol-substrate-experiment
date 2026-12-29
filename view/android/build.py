@@ -22,6 +22,7 @@ import re
 import shutil
 import subprocess
 import sys
+import zipfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -31,6 +32,7 @@ OUT = ROOT / 'view' / 'build' / 'android'
 KIT = OUT / 'glon-android-kit'
 WIN = os.name == 'nt'
 MIN_API = 30
+VERSION = '0.1.0'         # the kit's
 TRIPLE = {'arm64-v8a': 'aarch64-linux-android', 'x86_64': 'x86_64-linux-android'}
 
 
@@ -136,7 +138,8 @@ def make_kit(t, libs):
         shutil.rmtree(d, ignore_errors=True)
     parts = {'classes.dex': dex(t, work), 'AndroidManifest.xml': HERE / 'AndroidManifest.xml',
              'res/values/strings.xml': HERE / 'res/values/strings.xml', 'glonapk.py': HERE / 'kit/glonapk.py',
-             'README.md': HERE / 'kit/README.md', 'glon/view/data/about.txt': HERE / 'kit/about.txt'}
+             'README.md': HERE / 'kit/README.md', 'LICENSE': HERE / 'kit/LICENSE', 'NOTICE': HERE / 'kit/NOTICE',
+             'glon/view/data/about.txt': HERE / 'kit/about.txt'}
     parts.update({f'lib/{abi}/{lib.name}': lib for abi, lib in libs.items()})
     parts.update({f'glon/{n}': ROOT / n for n in library()})
     parts.update({f'example/{n}': HERE / 'apps' / n for n in (
@@ -148,7 +151,21 @@ def make_kit(t, libs):
     # README, glonapk.py and the example may be changed by a developer
     fixed = [n for n in [*parts, 'services.json'] if not n.startswith(('README', 'glonapk', 'example/'))]
     files = {n: hashlib.sha256((KIT / n).read_bytes()).hexdigest() for n in sorted(fixed)}
-    (KIT / 'kit.json').write_text(json.dumps({'kit': 1, 'files': files}, indent=1) + '\n', newline='\n')
+    (KIT / 'kit.json').write_text(json.dumps({'kit': 1, 'version': VERSION, 'files': files}, indent=1) + '\n', newline='\n')
+
+
+def zip_kit():
+    """The kit to give away: the same bytes from the same source, and its checksum."""
+    name = f'glon-android-kit-{VERSION}'
+    out = OUT / f'{name}.zip'
+    with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+        for f in sorted(p for p in KIT.rglob('*') if p.is_file()):
+            i = zipfile.ZipInfo(f'{name}/{f.relative_to(KIT).as_posix()}', (2026, 1, 1, 0, 0, 0))
+            i.external_attr, i.create_system = 0o644 << 16, 3
+            z.writestr(i, f.read_bytes(), zipfile.ZIP_DEFLATED, 9)
+    mark = hashlib.sha256(out.read_bytes()).hexdigest()
+    out.with_suffix('.zip.sha256').write_text(f'{mark}  {out.name}\n', newline='\n')
+    print(f'{out}: {out.stat().st_size:,} bytes\nsha256 {mark}')
 
 
 def application(glonapk, name):
@@ -180,7 +197,7 @@ def main():
         print(f'{abi}: {lib.stat().st_size:,} bytes')
     print(KIT)
     if a.package == 'kit':
-        return
+        return zip_kit()
     sys.dont_write_bytecode = True
     sys.path.insert(0, str(KIT))
     import glonapk

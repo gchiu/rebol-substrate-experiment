@@ -62,7 +62,8 @@ compiler or this repository. Its guide is `kit/README.md`.
 `--package tasks`, `services`, `tally` or `notes` builds one with the repository's own test key.
 
 ```sh
-python view/android/build.py --package kit
+python view/android/build.py --package kit   # also the kit's zip, and its checksum
+python view/android/kit_clean.py view/build/android/glon-android-kit-0.1.0.zip   # as another developer; --device: on an emulator too
 python view/android/kit_test.py       # descriptions, packages, signing; no device
 python view/android/strip_test.py     # comments out of a package, and nothing else
 python view/android/accept_kit.py     # an emulator only: runs, saves, updates by key

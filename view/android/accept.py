@@ -106,6 +106,7 @@ def landscape():
         sh('settings put system user_rotation 0')
 
 
+sh(f'ime set {GBOARD}')      # an interrupted accept_ime.py leaves its own
 for name in sys.argv[1:] or ['tasks', 'members', 'landscape']:
     print(f'-- {name}'); globals()[name]()
 print('FAILED: ' + ', '.join(bad) if bad else 'all passed')

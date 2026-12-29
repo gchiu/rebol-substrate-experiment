@@ -1,20 +1,41 @@
 # Glon Android kit
 
-Makes an Android application (an APK) from Glon source. You need no Java, Kotlin
-or C, and nothing is compiled: the compiled parts are in this folder and are the
-same in every application.
+Makes an Android application (an APK) from Glon source. No Java, Kotlin or C to
+write, and nothing is compiled: no Java compiler, no Android NDK. The compiled
+parts are in this folder and are the same in every application.
 
-Experimental. For Android 11 and later, on arm64 phones and x86_64 emulators.
+Experimental. Applications run on Android 11 and later.
 
-## What you need
+## 1. Install
 
-- Python 3.9 or later, and a Java runtime (17 or later).
-- From the Android SDK: build-tools and one platform. Android Studio installs
-  both. If they are not found, set `ANDROID_HOME` and `JAVA_HOME`.
+1. **Python** 3.9 or later.
+2. **Java** 17 or later, to run Android's tools. A runtime (JRE) is enough.
+3. **From the Android SDK:** build-tools 35 or later and platform 36 or later.
+   Android Studio has both, and Java. Without it, with Google's command-line tools:
 
-## An application
+   ```sh
+   sdkmanager "build-tools;36.0.0" "platforms;android-36"
+   ```
+4. **This folder**, unpacked anywhere.
 
-A folder with your Glon source and a description, `tally.app`:
+If something is not found, set `JAVA_HOME` and `ANDROID_HOME`.
+
+## 2. Try it: Tally and Notes
+
+```sh
+python glonapk.py example/tally.app
+python glonapk.py example/notes.app
+```
+
+These write `example/tally-1.0-test.apk` and `example/notes-1.1-test.apk`. Copy
+one to a phone and open it, or use `adb install FILE`.
+
+- **Tally**, one source file: a picture, buttons, a saved count, the clipboard.
+- **Notes**, three source files: a list, a second screen, the Back button, typing.
+
+## 3. Your own application
+
+Copy an example to a folder of your own, and describe it in an `.app` file:
 
 ```text
 name      "Tally"
@@ -25,23 +46,6 @@ main      tally.glon
 file      tally.png as view/images/tally.png
 services  clipboard
 ```
-
-```sh
-python glonapk.py example/tally.app
-```
-
-writes `example/tally-1.0-test.apk`, for phones. Install it with `adb install`, or copy it to the phone.
-
-| `--for` | Runs on | |
-|---|---|---|
-| `phone` | 64-bit ARM: phones and tablets | the default, and the smallest |
-| `emulator` | 64-bit Intel and AMD: most emulators, some Chromebooks | `...-emulator-test.apk` |
-| `universal` | both | `...-universal-test.apk`, larger by the second processor's part |
-
-All three are the same application otherwise, and one can update another if
-their key is the same. If you do not know what somebody has, give them
-`universal`. "Not compatible" or `INSTALL_FAILED_NO_MATCHING_ABIS` means the
-package is for another processor.
 
 | Line | |
 |---|---|
@@ -55,84 +59,80 @@ package is for another processor.
 | `services` | optional: `clipboard` `photo` `share` `location` `location-precise`. Only these are given to the application, and only their permissions are asked for |
 | `build` | optional: Android's own whole number, which must rise. Otherwise it is worked out from `version` |
 
-`#` starts a comment. Files an application saves go in `view/data/`, and only
-pictures under `view/` can be shared.
+`#` starts a comment. `python glonapk.py --help` lists the options.
 
-## Several source files
+| `--for` | Runs on |
+|---|---|
+| `phone`, the default | 64-bit ARM: phones and tablets |
+| `emulator` | 64-bit Intel and AMD: most emulators, some Chromebooks |
+| `universal` | both, and larger. Use it if you do not know |
 
-```text
-source   notes_store.glon
-source   notes_edit.glon
-main     notes.glon
-```
+"Not compatible" or `INSTALL_FAILED_NO_MATCHING_ABIS` means the package is for
+another processor. The three are otherwise the same, and one can update another.
 
-They share one set of names, as if they were one file: what one defines, the
-others can use when they run. So begin a file's names with something of its own
-(`no/save`, `ne/open`). Each file is a block of its own, `[ ... ]`, of at most
-512 items.
+## 4. For other people: your own key
 
-## Typing
-
-Fields need nothing from you: suggestions, correction, swiping, Chinese input,
-emoji, selection, and copy and paste work in every `field`, `area` and
-`password`. `on-change` hears one change for each step of the keyboard; while a
-word is composed or corrected, that is the whole word again. An `on-change` that
-puts another text into its own field ends what is being composed.
-
-## The Back button
-
-At the start Back leaves the application, as Android's own does. When a second
-screen opens, ask for Back, and give it up when the first screen is there again:
-
-```text
-back/on func [] [ ... ]     ;; from now on Back calls this
-back/off                    ;; Back leaves the application again
-```
-
-If the keyboard is open, Back closes it first. `example/notes.app` shows both
-subjects: a list, a second screen, and Back that keeps what was written.
-
-Write a screen's layout outside any function, as in `notes_edit.glon`. Inside
-one, `note:` names a variable of the function, not a field.
-
-Everything in a package, your source included, can be read by whoever has it.
-Comments, indents and empty lines are left out of the package's copy of each
-`.glon` file; your own files are not touched. A file is packaged as it is
-if Glon could read the shorter copy differently, as with `;;` inside a string,
-which Glon takes for a comment even there.
-
-## For other people: your own key
-
-A test package is signed with a test key and can be inspected with developer
-tools. It is not for other people. Make your own key **once**, in a folder of
-your own outside any Git repository:
+A test package is signed with a test key and can be inspected. It is not for
+other people. Make your own key **once**, in a folder outside any Git repository:
 
 ```sh
 python glonapk.py newkey D:/keys/my-apps.p12 --name "Your Name"
 ```
 
-The name is public: it is in every package. `keytool` asks for a password, and
-the letters are not shown as you type. Then, for each version:
+The name is public: it is in every package. You are asked for a password; the
+letters are not shown. Then, for each version:
 
 ```sh
 python glonapk.py tally.app --release --key D:/keys/my-apps.p12
 ```
 
-- **Keep a second copy of the key file, and its password, somewhere safe.**
-  Android accepts an update only if it is signed with the same key. Nobody can
-  replace a lost key; you would have to publish under a new `id`.
+- **Keep a second copy of the key, and its password, somewhere safe.** Android
+  accepts an update only with the same key, and nobody can replace a lost one.
 - Whoever has the key and its password can sign updates as you.
-- The password goes straight to Java's `keytool` and Android's `apksigner`. This
-  program neither sees nor keeps it. (`--password-file` is for automatic
-  builds; protect that file like the key.)
-- An application signed with the test key cannot be updated to yours. Remove
-  it first; what it saved is removed with it.
+- The password goes straight to Java's `keytool` and Android's `apksigner`.
+  (`--password-file` is for automatic builds; protect that file like the key.)
+- **Updates keep what the application saved** if `id` and key are the same and
+  `version` is higher. A test package cannot be updated to a release: remove
+  it first, and what it saved goes with it.
+
+## Writing the source
+
+- **Files.** Save in `view/data/`: updates leave it alone, so a package may not
+  put files there. Read a starting file from `app/`. Only pictures under `view/`
+  can be shared.
+- **Several sources** share one set of names, so begin a file's names with
+  something of its own (`no/save`, `ne/open`). Each file is one block, `[ ... ]`,
+  of at most 512 items.
+- **Layouts** go outside functions, as in `notes_edit.glon`. Inside one, `note:`
+  names a variable of the function, not a field.
+- **Typing** needs nothing from you: suggestions, swiping, Chinese input, emoji,
+  copy and paste work in every `field`, `area` and `password`. `on-change` hears
+  one change for each step of the keyboard.
+- **Back** leaves the application, unless you ask for it:
+
+  ```text
+  back/on func [] [ ... ]     ;; from now on Back calls this
+  back/off                    ;; Back leaves the application again
+  ```
+
+## What is in a package
+
+Your source, and anybody who has the package can read it. Its comments and
+indents are left out of the package; your own files are not touched. (A file is
+packaged as it is if Glon could read the shorter copy differently, as with `;;`
+inside a string, which Glon takes for a comment even there.)
+
+## Licence
+
+The kit is under the Apache License 2.0: `LICENSE` and `NOTICE`. What you make
+with it is yours, under any licence. Every package carries the two files as
+`assets/glon-licence.txt`, as the licence asks; leave them there.
 
 ## Not yet
 
 - Google Play's format (AAB). The package can be given to people directly.
+- A check of your source. A mistake shows when the application starts, but **one
+  inside a button's or Back's function shows nothing**: the button does nothing,
+  and the error is in `intent/last-error`.
 - Word of it when Android is about to close the application: save at each change.
 - Screen readers.
-- The Glon source is not checked here. A mistake shows when the application
-  starts. **One inside a button's or Back's function shows nothing**: the button
-  does nothing, and the error is in `intent/last-error`.

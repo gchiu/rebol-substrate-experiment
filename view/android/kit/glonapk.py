@@ -148,6 +148,9 @@ def describe(path):
         low = to.lower()
         if low in library:
             raise Problem(f'{where}: {to} belongs to the Glon library')
+        if low.startswith('view/data/'):
+            raise Problem(f'{where}: view/data/ is for what the application saves: an update would put {src.name} over it. '
+                          'Leave out the "as", and let the application read the file from app/')
         if low in taken:
             raise Problem(f'{where}: {to} is there twice')
         taken[low] = 1
@@ -252,7 +255,12 @@ def android():
         if not found:
             raise Problem(f'the Android SDK in {sdk} has no {folder} with {wanted}')
         return max(found, key=lambda p: [int(n) for n in re.findall(r'\d+', p.name)])
-    return newest('build-tools', f'aapt2{EXE}'), newest('platforms', 'android.jar') / 'android.jar'
+    tools, platform = newest('build-tools', f'aapt2{EXE}'), newest('platforms', 'android.jar')
+    for d, least in (tools, 35), (platform, 36):
+        have = re.search(r'\d+', d.name)
+        if have and int(have[0]) < least:
+            raise Problem(f'{d.parent.name} {d.name} in {sdk} is too old: install {least} or newer')
+    return tools, platform / 'android.jar'
 
 
 # ---- the package ------------------------------------------------------------
@@ -315,6 +323,7 @@ def package(app, out, release=False, key=None, alias=None, password=None, target
                     data = without_comments(data)
                 listing.append(f'{hashlib.sha256(data).hexdigest()} {to}\n')
                 add(f'assets/glon/{to}', data)
+            add('assets/glon-licence.txt', b'\n'.join((KIT / n).read_bytes() for n in ('NOTICE', 'LICENSE')))
             add('assets/files.txt', ''.join(listing))
             add('assets/apps.txt', ''.join(' '.join(a) + '\n' for a in app.apps))
             for n in kit['files']:
@@ -381,6 +390,7 @@ def main():
         a.add_argument('--password-file', help='instead of being asked')
         a = a.parse_args()
         return new_key(a.key, a.name, a.password_file)
+    a.add_argument('--version', action='version', version=f'Glon Android kit {json.loads((KIT / "kit.json").read_text())["version"]}')
     a.add_argument('app', help='the description, APP.app')
     a.add_argument('-o', '--out', help='the package to write')
     a.add_argument('--for', dest='target', choices=TARGETS, default='phone',

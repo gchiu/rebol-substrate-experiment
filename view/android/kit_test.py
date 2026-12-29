@@ -73,6 +73,7 @@ def refusals():
         ('a place outside the package', 'cannot be a place', dict(more='file a.txt as ../a.txt\n')),
         ('an absolute place', 'cannot be a place', dict(more='file a.txt as /a.txt\n')),
         ('replacing the Glon library', 'belongs to the Glon library', dict(more='file a.txt as VIEW/glon/intent.glon\n')),
+        ('a file where the application saves', 'an update would put', dict(more='file a.txt as view/data/a.txt\n')),
         ('a key as a file', 'looks like a key', dict(more='file my.jks\n')),
     ]
     with ThreadPoolExecutor(4) as pool:

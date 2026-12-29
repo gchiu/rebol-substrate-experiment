@@ -50,7 +50,7 @@ first two.
 | What | How |
 |---|---|
 | `test_gui_p2 input` | the edits themselves, on a desktop |
-| `accept_ime.py` (46) | a test keyboard makes a real keyboard's calls, on an emulator |
+| `accept_ime.py` (52) | a test keyboard makes a real keyboard's calls, on an emulator |
 | Gboard 17.2, English and Pinyin | its keys pressed on an emulator (Android 17), results read from the saved notes |
 
 `accept_ime.py` shows that the calls work, not that Gboard does. Pressed in the
@@ -63,13 +63,18 @@ Glon Notes 1.1 by hand and reported that all of it works: suggestions, swiping,
 `你好，世界` from Pinyin, voice dictation, Backspace and fast typing, and a note
 reopened. Not tested: other Android versions before 17, other keyboards.
 
-## Limits
+## Keys and text in order (kit 0.1.0)
 
-**A key and then text, very close together, can arrive in the wrong order.** If a
-keyboard sends Backspace or an arrow as a *key* and text right after it, Android
-passes them on by different ways, and the text can come first: `X` typed after a
-right arrow went before the character instead of after it. Seen with the test
-keyboard on a slow emulator, in about one run of four; not seen with Gboard, on the emulator or the phone.
+A keyboard can press *keys* (Backspace, arrows, Enter) as well as edit text.
+Android sends a pressed key round by the window's queue, so text committed right
+after it arrived first: with nothing between the two, the order was wrong nearly
+every time in a test keyboard, though it was never seen with Gboard. Now
+`TextInput.sendKeyEvent` handles the key in its turn, on the way the text comes.
+The next edit waits up to 2 seconds, not 0.3, for Glon to finish with a key or
+tap, so a slow application delays typing and does not misplace it. Enter in an
+`area` is an edit like any other. `accept_ime.py order`: 60 sequences, all right.
+
+## Limits
 
 No selection handles, undo, or "next field" key. At most 3,900 bytes in a field.
 Long lines of an area do not wrap. The keyboard is not told where on the screen

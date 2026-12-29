@@ -11,6 +11,7 @@ import android.text.InputType;
 import android.text.Selection;
 import android.text.SpannableStringBuilder;
 import android.text.Spanned;
+import android.view.KeyEvent;
 import android.view.View;
 import android.view.inputmethod.BaseInputConnection;
 import android.view.inputmethod.EditorInfo;
@@ -58,6 +59,7 @@ final class TextInput {
 
     Engine.Field field() { return field; }
     boolean writable() { return field.id != 0 && !field.readOnly; }
+    boolean lines() { return field.mode == LINES; }
 
     /** A key or tap went to Glon by itself: wait for its result before the next edit. */
     void after(long event) { other = event; }
@@ -290,6 +292,28 @@ final class TextInput {
             return step(() -> super.deleteSurroundingTextInCodePoints(a, b));
         }
         @Override public boolean setSelection(int a, int b) { return step(() -> super.setSelection(a, b)); }
+        /**
+         * A key the keyboard presses. Android would send it round by the window's
+         * queue, and text committed after it would arrive first: so here, in its turn.
+         */
+        @Override public boolean sendKeyEvent(KeyEvent e) {
+            int code = e.getKeyCode();
+            if (id != field.id || e.isSystem()) return super.sendKeyEvent(e);
+            if (e.getAction() == KeyEvent.ACTION_UP && code == pressed) {
+                pressed = 0;
+                return true;
+            }
+            if (e.getAction() != KeyEvent.ACTION_DOWN) return super.sendKeyEvent(e);
+            int open = batch;                               // what the batch has so far goes before the key
+            batch = 0;
+            send();
+            boolean ours = view.onKeyDown(code, e);
+            if (ours && open > 0) sync();                   // and what follows in it, after
+            batch = open;
+            pressed = ours ? code : 0;
+            return ours || super.sendKeyEvent(e);
+        }
+        private int pressed;
         @Override public boolean performContextMenuAction(int what) { return id == field.id && menu(what); }
         @Override public boolean performEditorAction(int action) {
             if (id != field.id) return false;

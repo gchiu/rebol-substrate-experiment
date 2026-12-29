@@ -1,0 +1,15 @@
+Glon
+Copyright 2026 Graham Chiu
+
+On this branch the Apache License, Version 2.0 (see LICENSE), covers the Android
+kit and everything it is built from: view/android, view/src, view/include,
+view/glon, view/tests, the Glon runtime (r0_s1_*, s1.*, m1_layout.h, profiles/,
+scripts/glon-profile.sh), demo/shop/*.glon and jupyter/prelude.glon.
+
+The other files here have not been reviewed for this grant. Among them are
+third-party works under their own licences: KaTeX (MIT) in
+experiments/glon-latex/web/katex, whatever is in third_party/, and the
+Emscripten runtime and musl C library inside the .wasm files.
+
+Written with the help of AI tools, among them Claude (Anthropic) and DeepSeek;
+see the Git history. Other branches have their own LICENSE and NOTICE, or none.

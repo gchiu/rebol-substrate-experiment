@@ -68,4 +68,5 @@ def shot(name):
     return p
 
 
+GBOARD = 'com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME'     # the keyboard whose keys accept.py presses
 TOP = top()

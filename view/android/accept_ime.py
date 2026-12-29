@@ -2,7 +2,7 @@
 """GL-ANDROID-IME on an emulator: every operation of a keyboard, by a test keyboard.
 
     accept_ime.py --install       builds and installs the test keyboard and Glon Fields
-    accept_ime.py [fields|notes]  the tests; both without a name
+    accept_ime.py [fields|order|notes]  the tests; all without a name
 
 A real keyboard's calls (Android's own interface between two processes), but
 not a real keyboard: what Gboard itself does is tested by hand, or by pressing
@@ -160,6 +160,31 @@ def fields():
     check('no error', re.findall(r'.*(?:FATAL|gv-glon|uncaught|Exception).*', sh('logcat -d -s glon AndroidRuntime')), [])
 
 
+def order():
+    """Keys and text with nothing between them: each in its turn, every time."""
+    d.PKG = 'nz.example.fields'
+    start(clear=True)
+    LEFT, RIGHT, DEL, ENTER, C = 21, 22, 67, 66, 31
+
+    def often(what, field_, want, *steps, times=12):
+        tap(*FIELDS[field_], 1)
+        got = {}
+        once = [('menu', 0x0102001f), ('commit', ''), *steps, ('wait', 250), ('select', 0, 0), 'around']
+        for _ in range(times // 4):
+            for g in '/'.join(do(*once * 4)).split('/|null|'):
+                g = '|null|' + g.removeprefix('|null|')
+                got[g] = got.get(g, 0) + 1
+        check(f'{what}, {times} times', got, {f'|null|{want}': times})
+    often('arrows, Backspace and text', 'one', 'aYbZ', ('commit', 'ab'), ('key', LEFT), ('commit', 'X'), ('key', DEL),
+          ('commit', 'Y'), ('key', RIGHT), ('commit', 'Z'))
+    often('a letter as a key, and text', 'one', '1c2c3', ('commit', '1'), ('key', C), ('commit', '2'), ('key', C), ('commit', '3'))
+    often('the same inside one batch', 'one', 'aYb', 'begin', ('commit', 'ab'), ('key', LEFT), ('commit', 'XX'), ('key', DEL),
+          ('key', DEL), ('commit', 'Y'), 'end')
+    often('Chinese being composed, Backspace, text', 'one', '你们', ('compose', '你好'), 'finish', ('key', DEL), ('commit', '们'))
+    often('Enter in an area, and text', 'area', 'one/two', ('commit', 'one'), ('key', ENTER), ('commit', 'two'))
+    check('no error', re.findall(r'.*(?:FATAL|gv-glon|uncaught|Exception).*', sh('logcat -d -s glon AndroidRuntime')), [])
+
+
 def notes():
     d.PKG = 'nz.example.notes'
     start(clear=True)
@@ -200,10 +225,9 @@ def notes():
 
 
 if '--install' in sys.argv: install(); sys.exit()
-was = sh('settings get secure default_input_method').strip()
 sh(f'settings put secure show_ime_with_hard_keyboard 1; ime enable {IME}; ime set {IME}')
 try:
-    for f in ([globals()[a] for a in sys.argv[1:]] or [fields, notes]): f()
+    for f in ([globals()[a] for a in sys.argv[1:]] or [fields, order, notes]): f()
 finally:
-    sh(f'settings put system user_rotation 0; ime set {was}')
+    sh(f'settings put system user_rotation 0; ime set {GBOARD}')
 sys.exit(f'{len(bad)} failed: {bad}' if bad else None)

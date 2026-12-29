@@ -252,10 +252,11 @@ final class Engine {
         return true;
     }
 
-    /** Until that event has been heard, but not for long: a slow application does not freeze the keyboard. */
+    /** Until that event has been heard, but not for ever. Without it, text after a key or tap
+     *  would go to the old place; normally this takes a few milliseconds. */
     boolean waitFor(long event) {
         synchronized (heard) {
-            long end = SystemClock.elapsedRealtime() + 300;
+            long end = SystemClock.elapsedRealtime() + 2000;
             while (done < event) {
                 long left = end - SystemClock.elapsedRealtime();
                 if (left <= 0) return false;
