@@ -1,0 +1,329 @@
+;; app.glon -- the window: open a photograph, see its landmarks and
+;; measurements, put a wrong landmark right.
+;;
+;; Finding landmarks is not Glon's work here.  helper.py does it, in a process
+;; of its own; the two talk through files in work/ :
+;;   index.txt    from the helper: the photographs, one name a line
+;;   request.txt  from here: "N name"
+;;   answer.txt   from the helper: "answer N", then "error why", or
+;;                "shown FILE" and the lines of detect.py
+[
+fc/dir: "experiments/glon-face/work/"
+fc/pane: 480                ;; the photograph's square
+fc/cells: 15                ;; the enlarged view: cells a side, pixels a cell
+fc/cell-px: 15
+fc/zoom-px: * fc/cells fc/cell-px
+
+;; ---- the face shown -----------------------------------------------------------------
+fc/marks: 0                 ;; 28 integers (metrics.glon), or 0: none
+fc/found: 0                 ;; the same as the detector gave them
+fc/w: 1
+fc/h: 1
+fc/file: ""                 ;; the picture, upright
+fc/name: ""
+fc/score: 0
+fc/sel: 0
+fc/f: func [w] [ form/field form/current w ]
+fc/said: ""
+fc/say: func [t] [ fc/said: t  face/set-text fc/f 'status t ]
+fc/max: func [a b] [ either > a b [ a ] [ b ] ]
+fc/side: func [] [ fc/max fc/w fc/h ]
+;; a coordinate in tenths of a pixel on the pane
+fc/px: func [t] [ + / - fc/pane fc/shown fc/w 2 fm/div * t fc/pane * 10 fc/side ]
+fc/py: func [t] [ + / - fc/pane fc/shown fc/h 2 fm/div * t fc/pane * 10 fc/side ]
+fc/shown: func [n] [ / * n fc/pane fc/side ]
+;; one cell of the enlarged view, tenths of a pixel: a pixel, or more in a
+;; large photograph
+fc/cell: func [] [ fc/max 10 fm/div * 10 fc/side 512 ]
+
+;; ---- drawing ---------------------------------------------------------------------------
+fc/photo: 0
+fc/lines: 0
+fc/dots: 0
+fc/big: 0
+fc/cross: 0
+fc/grid: 0
+fc/node: func [parent type w h pick] [
+    id: view/next-id
+    view/create id parent type 0 0 w h 1 1 0 pick
+    id
+]
+fc/make-pane: func [node] [
+    p: - node 1
+    view/draw-rect node 0 0 fc/pane fc/pane 40 44 52 255
+    fc/photo: fc/node p view/type-image 0 0 0
+    fc/lines: fc/node p view/type-custom fc/pane fc/pane 0
+    fc/dots: loop/collect 0 14 func [k] [ fc/node p view/type-custom 0 0 1 ]
+]
+fc/make-zoom: func [node] [
+    p: - node 1
+    view/draw-rect node 0 0 fc/zoom-px fc/zoom-px 40 44 52 255
+    fc/big: fc/node p view/type-image 0 0 0
+    fc/cross: fc/node p view/type-custom fc/zoom-px fc/zoom-px 0
+    fc/grid: view/next-id
+    loop/for 0 * fc/cells fc/cells func [k] [
+        id: either = k 0 [ fc/grid ] [ view/next-id ]
+        row: / k fc/cells
+        view/create id p view/type-custom * fc/cell-px - k * row fc/cells * fc/cell-px row fc/cell-px fc/cell-px 1 1 0 1
+    ]
+]
+;; a dotted line between landmarks, a dot every 6 pixels
+fc/line: func [i j r g b] [
+    x: fc/px fm/x fc/marks i
+    y: fc/py fm/y fc/marks i
+    dx: - fc/px fm/x fc/marks j x
+    dy: - fc/py fm/y fc/marks j y
+    n: fc/max 1 / fc/max fm/abs dx fm/abs dy 6
+    loop/for 0 + n 1 func [k] [ view/draw-rect fc/lines + x / * k dx n + y / * k dy n 2 2 r g b 255 ]
+]
+fc/dot: func [k] [
+    d: block-at fc/dots k
+    view/rect d - fc/px fm/x fc/marks k 6 - fc/py fm/y fc/marks k 6 13 13
+    view/draw-clear d
+    either = k fc/sel [
+        view/draw-rect d 0 0 13 13 255 255 255 90
+        view/draw-rect d 3 3 7 7 255 70 60 255
+    ] [ view/draw-rect d 4 4 5 5 0 0 0 255  view/draw-rect d 5 5 3 3 90 255 120 255 ]
+]
+fc/draw: func [] [
+    view/draw-clear fc/lines
+    fc/line 1 2 255 210 60       fc/line 0 1 90 200 255     fc/line 2 3 90 200 255
+    fc/line 5 6 255 150 220      fc/line 4 7 255 150 220    fc/line 7 8 255 110 80
+    fc/line 9 10 160 255 160     fc/line 4 11 225 225 225   fc/line 12 13 225 225 225
+    loop/for 0 14 func [k] [ fc/dot k ]
+]
+fc/draw-photo: func [] [
+    view/image fc/photo fc/file
+    view/rect fc/photo fc/px 0 fc/py 0 fc/shown fc/w fc/shown fc/h
+    view/image fc/big fc/file
+]
+;; the enlarged view: the chosen landmark in its middle
+fc/draw-zoom: func [] [
+    c: fc/cell
+    k: * 10 fc/cell-px
+    mid: / fc/zoom-px 2
+    view/rect fc/big - mid fm/div * fm/x fc/marks fc/sel fc/cell-px c - mid fm/div * fm/y fc/marks fc/sel fc/cell-px c
+        fm/div * fc/w k c fm/div * fc/h k c
+    view/draw-clear fc/cross
+    view/draw-rect fc/cross 0 mid - mid 5 1 255 70 60 255
+    view/draw-rect fc/cross + mid 6 mid - mid 5 1 255 70 60 255
+    view/draw-rect fc/cross mid 0 1 - mid 5 255 70 60 255
+    view/draw-rect fc/cross mid + mid 6 1 - mid 5 255 70 60 255
+    face/set-text fc/f 'which list/at fm/names fc/sel
+]
+
+;; ---- the numbers -------------------------------------------------------------------------
+;; the nose's tip side moves off the midline as a face turns; beyond this many
+;; thousandths of the eyes' width the window says so (README.md: how it was set)
+fc/turned: 60
+fc/numbers: func [] [
+    v: fm/measure fc/marks
+    face/set-rows fc/f 'numbers loop/collect 0 fm/count func [k] [
+        reduce [ fm/name k fm/show k list/at v k fm/share v k ]
+    ]
+    fc/say s/+ fc/name either > fm/abs list/at v 12 fc/turned
+        [ ": the face is turned, so widths and asymmetry are not reliable" ]
+        [ ": measured" ]
+]
+fc/show: func [] [ fc/draw  fc/draw-zoom  fc/numbers ]
+fc/clear: func [] [
+    fc/marks: 0
+    fc/file: ""
+    view/draw-clear fc/lines
+    view/draw-clear fc/cross
+    view/rect fc/photo 0 0 0 0
+    view/rect fc/big 0 0 0 0
+    loop/for 0 14 func [k] [ view/rect block-at fc/dots k 0 0 0 0 ]
+    face/set-rows fc/f 'numbers [ ]
+    face/set-text fc/f 'which ""
+]
+
+;; ---- putting a landmark right ----------------------------------------------------------------
+fc/choose: func [k] [
+    old: fc/sel
+    fc/sel: k
+    fc/dot old
+    fc/dot k
+    fc/draw-zoom
+]
+fc/move: func [dx dy] [
+    either = fc/marks 0 [ 0 ] [
+        list/put fc/marks * 2 fc/sel + dx fm/x fc/marks fc/sel
+        list/put fc/marks + 1 * 2 fc/sel + dy fm/y fc/marks fc/sel
+        fc/show
+    ]
+]
+fc/nudge: func [i j] [ s: fc/max 1 / fc/cell 5  fc/move * i s * j s ]
+fc/left: func [self event] [ fc/nudge -1 0 ]
+fc/right: func [self event] [ fc/nudge 1 0 ]
+fc/up: func [self event] [ fc/nudge 0 -1 ]
+fc/down: func [self event] [ fc/nudge 0 1 ]
+fc/next: func [self event] [ either = fc/marks 0 [ 0 ] [ fc/choose either = fc/sel 13 [ 0 ] [ + fc/sel 1 ] ] ]
+fc/undo: func [self event] [ either = fc/marks 0 [ 0 ] [ fc/marks: list/slice fc/found 0 28  fc/show ] ]
+;; a click on node id: a landmark, or a cell of the enlarged view
+fc/click: func [id] [
+    either = fc/marks 0 [ 0 ] [
+        k: - id block-at fc/dots 0
+        g: - id fc/grid
+        either either >= k 0 [ < k 14 ] [ 0 ] [ fc/choose k ] [
+        either either >= g 0 [ < g * fc/cells fc/cells ] [ 0 ] [
+            row: / g fc/cells
+            fc/move * fc/cell - - g * row fc/cells / fc/cells 2 * fc/cell - row / fc/cells 2
+        ] [ 0 ] ]
+    ]
+]
+;; the points as they are now, in detect.py's format
+fc/out: func [t] [ vb/start "file line" vb/s vb/buf vk/sp vb/s vb/buf t vb/end ]
+fc/begin: func [name] [ vb/start "file begin" vb/s vb/buf vk/sp vb/s vb/buf s/+ fc/dir name vb/end ]
+fc/commit: func [q] [ vb/start "file commit" vb/i vb/buf q vb/end ]
+fc/two: func [t a b] [ s/+ t s/+ " " s/+ s/from-int a s/+ " " s/from-int b ]
+fc/save: func [self event] [
+    either = fc/marks 0 [ 0 ] [
+        fc/begin s/+ fc/name ".marks"
+        fc/out "face-marks 1"
+        fc/out fc/two "image" fc/w fc/h
+        fc/out s/+ "score " s/from-int fc/score
+        loop/for 0 14 func [k] [ fc/out fc/two list/at fm/names k fm/x fc/marks k fm/y fc/marks k ]
+        fc/commit 9
+    ]
+]
+
+;; ---- talking to the helper ----------------------------------------------------------------------
+fc/got: list/new            ;; the lines of the file being read
+fc/names: list/new
+fc/n: 0                     ;; the number of the last request
+fc/wait: 0                  ;; ticks left to wait for its answer, or 0
+fc/ready: 0
+fc/read: func [q name] [
+    list/clear fc/got
+    vb/start "file read" vb/i vb/buf q vb/s vb/buf vk/sp vb/s vb/buf s/+ fc/dir name vb/end
+]
+fc/chosen: func [] [ v: face/value fc/f 'photos  either = v none [ "" ] [ v ] ]
+fc/open: func [self event] [
+    either = s/length fc/chosen 0 [ fc/say "Choose a photograph first" ] [
+        fc/clear
+        fc/name: fc/chosen
+        fc/n: + fc/n 1
+        fc/begin "request.txt"
+        fc/out s/+ s/from-int fc/n s/+ " " fc/name
+        fc/commit 8
+        fc/wait: 20
+        fc/say s/+ fc/name ": looking for the face"
+    ]
+]
+;; line k from its place p on: "word rest"
+fc/rest: func [k word] [
+    l: list/at fc/got k
+    either = l none [ "" ] [
+        n: + 1 s/length word
+        either either > s/length l n [ s/= s/span l 0 n s/+ word " " ] [ 0 ] [ s/span l n s/length l ] [ "" ]
+    ]
+]
+;; "-12 34": the numbers
+fc/int: func [s i] [ either either < i s/length s [ = s/at s i 45 ] [ 0 ] [ - 0 parse-int-at s + i 1 0 ] [ parse-int-at s i 0 ] ]
+fc/second: func [s] [ + 1 s/find-byte s 0 32 ]
+fc/whole?: func [] [
+    either = list/length fc/got 19 [
+        = 0 list/range func [k] [ = 0 s/length fc/rest + k 5 list/at fm/names k ] 0 14
+    ] [ 0 ]
+]
+fc/take: func [] [
+    size: fc/rest 3 "image"
+    fc/w: fc/int size 0
+    fc/h: fc/int size fc/second size
+    fc/score: fc/int fc/rest 4 "score" 0
+    m: list/new
+    loop/for 0 14 func [k] [
+        at: fc/rest + k 5 list/at fm/names k
+        list/append m fc/int at 0
+        list/append m fc/int at fc/second at
+    ]
+    fc/found: m
+    fc/marks: list/slice m 0 28
+    fc/file: s/+ fc/dir fc/rest 1 "shown"
+    fc/sel: 0
+    fc/draw-photo
+    fc/show
+]
+fc/answer: func [] [
+    either = fc/int fc/rest 0 "answer" 0 fc/n [
+        either = fc/wait 0 [ 0 ] [
+            fc/wait: 0
+            either fc/whole? [ fc/take ] [
+                why: fc/rest 1 "error"
+                fc/say s/+ fc/name s/+ ": " either = s/length why 0 [ "the helper's answer is damaged" ] [ why ]
+            ]
+        ]
+    ] [ 0 ]
+]
+fc/list: func [] [
+    fc/names: list/slice fc/got 0 list/length fc/got
+    face/set-rows fc/f 'photos loop/collect 0 list/min 64 list/length fc/names func [k] [ reduce [ list/at fc/names k ] ]
+    fc/say either list/length fc/names [ "Choose a photograph" ] [ "No photographs: start helper.py with a folder of them" ]
+]
+fc/on-line: func [v] [
+    p: s/find-byte v 0 124
+    p: s/find-byte v + p 1 124
+    list/append fc/got s/span v + p 1 s/length v
+]
+fc/on-done: func [v] [
+    q: parse-int v
+    either = q 1 [ fc/n: fc/int fc/rest 0 "answer" 0  fc/read 2 "index.txt" ] [
+    either = q 2 [ fc/list ] [ fc/answer ] ]
+]
+fc/tick: func [] [
+    either fc/ready [
+        either fc/wait [
+            fc/wait: - fc/wait 1
+            either fc/wait [ fc/read 3 "answer.txt" ] [ fc/say "No answer: is helper.py running?" ]
+        ] [ 0 ]
+    ] [ fc/ready: 1  fc/read 1 "answer.txt" ]
+]
+fc/reload: func [self event] [ fc/read 2 "index.txt" ]
+
+;; ---- the window ---------------------------------------------------------------------------------------
+fc/form: layout [
+    theme light
+    margin 12
+    across
+    photos: table [ "Photograph" 20 ] 17 key 1
+    box 480 480 [ fc/make-pane node ]
+    panel [
+        numbers: table [ "Measurement" 21 "Value" 10 "of eyes" 8 ] 13 key 1
+        across
+        box 225 225 [ fc/make-zoom node ]
+        panel [
+            which: label 17 ""
+            across
+            button 5 "Left" on-click fc/left
+            button 5 "Right" on-click fc/right
+            return
+            button 5 "Up" on-click fc/up
+            button 5 "Down" on-click fc/down
+            return
+            button 12 "Next point" on-click fc/next
+            return
+            button 12 "Undo all" on-click fc/undo
+            return
+            button 12 "Save points" on-click fc/save
+        ]
+    ]
+    return
+    open: button "Open" on-click fc/open
+    button "Refresh list" on-click fc/reload
+    status: label 80 "Starting"
+]
+do-event: [
+    either = current-event 'file-line [ fc/on-line current-value ] [
+    either = current-event 'file-done [ fc/on-done current-value ] [
+    either = current-event 'file-saved [
+        either = parse-int current-value 9 [ fc/say s/+ "Saved " s/+ fc/dir s/+ fc/name ".marks" ] [ 0 ]
+    ] [
+        intent/event current-event current-value
+        either = current-event 'view-tick [ fc/tick ] [
+        either = current-event 'view-click [ fc/click parse-int current-value ] [ 0 ] ]
+    ] ] ]
+    widget/flush
+]
+view fc/form
+]

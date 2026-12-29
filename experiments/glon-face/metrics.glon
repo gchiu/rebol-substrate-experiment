@@ -1,0 +1,158 @@
+;; metrics.glon -- facial measurements from 14 landmarks, in whole numbers.
+;; No window, no file, no detector: a face is a list of 28 integers, x and y
+;; of each landmark in tenths of a pixel, y downwards (fm/names has the order).
+;;
+;;   fm/measure marks    a list of fm/count values, in the order of fm/what
+;;   fm/show k v         value v of measurement k as text
+;;
+;; Units inside: lengths in hundredths of a pixel, angles in hundredths of a
+;; degree, ratios in thousandths.  Nothing here knows a millimetre.
+[
+fm/names: list/from reduce [
+    "right-outer-eye" "right-inner-eye" "left-inner-eye" "left-outer-eye"
+    "nasion" "right-ala" "left-ala" "subnasale"
+    "upper-lip" "right-mouth" "left-mouth" "chin" "right-face" "left-face"
+]
+;; the same place on both sides of the face, right then left
+fm/pairs: list/from [ 0 3  1 2  5 6  9 10  12 13 ]
+fm/n-pairs: 5
+
+;; ---- arithmetic ------------------------------------------------------------------
+fm/abs: func [a] [ either < a 0 [ - 0 a ] [ a ] ]
+;; a / b to the nearest, halves away from 0; b > 0
+fm/div: func [a b] [ either < a 0 [ - 0 / + - 0 a / b 2 b ] [ / + a / b 2 b ] ]
+;; the square root of n >= 0, to the nearest: Newton's method from above
+fm/root-from: func [n r] [ q: / + r / n r 2  either < q r [ fm/root-from n q ] [ r ] ]
+fm/above: func [n p] [ either < * p p n [ fm/above n * p 2 ] [ p ] ]
+fm/root: func [n] [
+    either < n 1 [ 0 ] [
+        r: fm/root-from n fm/above n 1
+        either > - n * r r r [ + r 1 ] [ r ]
+    ]
+]
+;; the angle of (x, y), hundredths of a degree in -18000 .. 18000, by CORDIC:
+;; turn by the angles whose tangent is 1/2^i until y is 0, and add them up.
+;; The table is in millionths of a degree
+fm/arcs: list/from [
+    45000000 26565051 14036243 7125016 3576334 1789911 895174 447614
+    223811 111906 55953 27976 13988 6994 3497 1749 874 437
+]
+fm/turn: func [x y a i p] [
+    either = i 18 [ a ] [
+        either > y 0 [
+            fm/turn + x / y p  - y / x p  + a list/at fm/arcs i  + i 1  * p 2
+        ] [
+            fm/turn - x / y p  + y / x p  - a list/at fm/arcs i  + i 1  * p 2
+        ]
+    ]
+]
+fm/angle: func [x y] [
+    either = 0 + fm/abs x fm/abs y [ 0 ] [
+        a: fm/turn * 65536 fm/abs x * 65536 y 0 0 1
+        fm/div either < x 0 [ - either < y 0 [ -180000000 ] [ 180000000 ] a ] [ a ] 10000
+    ]
+]
+;; an angle brought into -18000 .. 18000
+fm/wrap: func [a] [ either > a 18000 [ - a 36000 ] [ either < a -18000 [ + a 36000 ] [ a ] ] ]
+
+;; ---- the face ----------------------------------------------------------------------
+fm/x: func [m i] [ list/at m * 2 i ]
+fm/y: func [m i] [ list/at m + 1 * 2 i ]
+;; between landmarks i and j, hundredths of a pixel
+fm/far: func [m i j] [
+    dx: - fm/x m i fm/x m j
+    dy: - fm/y m i fm/y m j
+    fm/root * 100 + * dx dx * dy dy
+]
+;; f right left, added up over the pairs
+fm/sum: func [f] [
+    t: 0
+    loop/for 0 fm/n-pairs func [k] [ t: + t f list/at fm/pairs * 2 k list/at fm/pairs + 1 * 2 k ]
+    t
+]
+;; The face's own axes.  Across: the sum of the vectors from right to left of
+;; all pairs, so one badly placed point tilts it little.  The midline is at a
+;; right angle to it, through the mean of the pairs' middles
+fm/axes: func [m] [
+    ux: fm/sum func [r l] [ - fm/x m l fm/x m r ]
+    uy: fm/sum func [r l] [ - fm/y m l fm/y m r ]
+    ;; the sum of right + left: 2 * pairs times the mean middle
+    sx: fm/sum func [r l] [ + fm/x m l fm/x m r ]
+    sy: fm/sum func [r l] [ + fm/y m l fm/y m r ]
+    list/from reduce [ ux uy sx sy fm/root * 100 + * ux ux * uy uy ]
+]
+;; how far point (px, py) / d is from the midline (positive: to the face's
+;; left), hundredths of a pixel; the coordinates are d times too large
+fm/off: func [ax px py d] [
+    n: * 2 fm/n-pairs
+    dot: + * - * n px * d list/at ax 2 list/at ax 0  * - * n py * d list/at ax 3 list/at ax 1
+    fm/div * 100 dot * * n d list/at ax 4
+]
+;; one pair mirrored in the midline: how far the left point lands from the right
+;; one.  Along the axis that is twice the offset of the pair's middle; at a right
+;; angle to it, the difference in height
+fm/uneven: func [m ax r l] [
+    along: * 2 fm/off ax + fm/x m r fm/x m l + fm/y m r fm/y m l 2
+    dx: - fm/x m l fm/x m r
+    dy: - fm/y m l fm/y m r
+    up: fm/div * 100 - * dy list/at ax 0 * dx list/at ax 1 list/at ax 4
+    fm/root + * along along * up up
+]
+;; a against b, in thousandths; -1 without a b
+fm/per: func [a b] [ either = b 0 [ -1 ] [ fm/div * 1000 a b ] ]
+;; the slant of a fissure against the face's across axis: positive when the
+;; outer corner is the higher one.  y grows downwards
+fm/slant: func [m ax inner outer side] [
+    a: fm/angle * side - fm/x m outer fm/x m inner  - fm/y m inner fm/y m outer
+    t: fm/angle list/at ax 0 list/at ax 1
+    fm/wrap + a * side t
+]
+
+;; ---- the measurements ----------------------------------------------------------------
+;; name, unit: 0 a length, 1 an angle, 2 a ratio, 3 thousandths of the width
+;; between the outer corners of the eyes, with a sign
+fm/what: list/from reduce [
+    "Inner intercanthal" 0   "Outer intercanthal" 0
+    "Right fissure length" 0  "Left fissure length" 0
+    "Right fissure slant" 1   "Left fissure slant" 1
+    "Nose width" 0  "Nose height" 0  "Philtrum" 0  "Mouth width" 0
+    "Face height / width" 2  "Asymmetry" 3  "Nose off midline" 3
+]
+fm/count: 13
+fm/name: func [k] [ list/at fm/what * 2 k ]
+fm/unit: func [k] [ list/at fm/what + 1 * 2 k ]
+fm/measure: func [m] [
+    ax: fm/axes m
+    wide: fm/far m 0 3
+    list/from reduce [
+        fm/far m 1 2   wide
+        fm/far m 0 1   fm/far m 2 3
+        fm/slant m ax 1 0 -1   fm/slant m ax 2 3 1
+        fm/far m 5 6   fm/far m 4 7   fm/far m 7 8   fm/far m 9 10
+        fm/per fm/far m 4 11 fm/far m 12 13
+        fm/per fm/div fm/sum func [r l] [ fm/uneven m ax r l ] fm/n-pairs wide
+        fm/per fm/off ax fm/x m 7 fm/y m 7 1 wide
+    ]
+]
+
+;; ---- as text ---------------------------------------------------------------------------
+fm/pad: func [n digits] [
+    t: s/from-int n
+    either < s/length t digits [ s/+ s/span "00000" 0 - digits s/length t t ] [ t ]
+]
+;; v / 10^places
+fm/fixed: func [v one places] [
+    a: fm/abs v
+    s/+ either < v 0 [ "-" ] [ "" ] s/+ s/from-int / a one s/+ "." fm/pad - a * one / a one places
+]
+fm/show: func [k v] [
+    u: fm/unit k
+    either = u 0 [ s/+ fm/fixed fm/div v 10 10 1 " px" ] [
+    either = u 1 [ s/+ fm/fixed fm/div v 10 10 1 " deg" ] [
+    either = u 2 [ fm/fixed v 1000 3 ] [ s/+ fm/fixed v 10 1 " %" ] ] ]
+]
+;; a length against the outer intercanthal distance; "" for the others
+fm/share: func [all k] [
+    either = fm/unit k 0 [ fm/fixed fm/per list/at all k list/at all 1 1000 3 ] [ "" ]
+]
+]

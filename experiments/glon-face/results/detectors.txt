@@ -1,0 +1,7 @@
+face mesh              found  92   error, % of the eyes' width: median  2.3, p95  12.8   (pupils)
+face mesh              found  92   error, % of the eyes' width: median  2.9, p95  14.1   (corners of the mouth)
+YuNet and the mesh are compared on the 92 faces that MediaPipe finds
+YuNet, 5 points        found  92   error, % of the eyes' width: median  7.5, p95  34.9   (pupils)   9 ms
+YuNet, 5 points        found  92   error, % of the eyes' width: median  8.7, p95  27.0   (corners of the mouth)   9 ms
+classical (Haar): face found in 45, both eyes in 34 of 100; no eye corners, nose or mouth points
+classical (Haar)       found  34   error, % of the eyes' width: median  3.5, p95  11.3   (eye centres)   31 ms

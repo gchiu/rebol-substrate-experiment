@@ -1,0 +1,15 @@
+400 faces; largest difference, in the last digit Glon keeps:
+  inner      0.50
+  outer      0.50
+  fis-r      0.50
+  fis-l      0.50
+  slant-r    0.99
+  slant-l    0.98
+  nose-w     0.50
+  nose-h     0.50
+  philtrum   0.50
+  mouth      0.50
+  face-h/w   0.58
+  asym       0.78
+  nose-off   0.64
+faces more than 1 apart: 0

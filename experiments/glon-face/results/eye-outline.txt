@@ -1,0 +1,5 @@
+18 faces with both eyes open; place along the eye line, percent of the eyes' width, 0 = end of the visible eye, + towards the nose
+   outer corner, exact points   mean  -0.0  scatter  0.6
+   outer corner, detector       mean  -1.6  scatter  1.5
+   inner corner, exact points   mean   1.8  scatter  1.1
+   inner corner, detector       mean   5.2  scatter  1.4

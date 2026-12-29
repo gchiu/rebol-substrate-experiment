@@ -1,0 +1,4 @@
+build/
+work/
+__pycache__/
+*.marks
