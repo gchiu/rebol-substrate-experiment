@@ -56,7 +56,7 @@ services  clipboard
 | `source` | optional, one line each: another Glon source. They are loaded in the order of their lines, then `main` |
 | `icon` | optional: a square PNG, best 192 x 192 or larger |
 | `file` | optional, one line each: another file to include. Without `as`, `pic.png` becomes `app/pic.png`, and that is the name your Glon code uses |
-| `services` | optional: `clipboard` `photo` `share` `location` `location-precise`. Only these are given to the application, and only their permissions are asked for |
+| `services` | optional: `clipboard` `clock` `https` `photo` `share` `location` `location-precise`. Only these are given to the application, and only their permissions are asked for |
 | `build` | optional: Android's own whole number, which must rise. Otherwise it is worked out from `version` |
 
 `#` starts a comment. `python glonapk.py --help` lists the options.
@@ -108,6 +108,14 @@ python glonapk.py tally.app --release --key D:/keys/my-apps.p12
 - **Typing** needs nothing from you: suggestions, swiping, Chinese input, emoji,
   copy and paste work in every `field`, `area` and `password`. `on-change` hears
   one change for each step of the keyboard.
+- **The time** (`services clock`): `clock/now func [status d] [ ... ]` answers
+  seconds since 1970 and the minutes this place is east of UTC.
+- **A small text over HTTPS** (`services https`): your code names an entry and
+  never sees where it leads. `https/setup "shop" func [status d] [ ... ]` asks
+  the person for its address and key; `https/get "shop" func [status d] [ ... ]`
+  answers the text, up to 4,000 bytes. `denied` means no address was given yet,
+  `unavailable` that the device has no connection. The package asks for network
+  access; no question is shown for it.
 - **Back** leaves the application, unless you ask for it:
 
   ```text

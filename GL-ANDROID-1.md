@@ -136,6 +136,8 @@ answer `unavailable`. An application needs no test for the system it is on.
 One pair of words in Glon, one case in `Services.java`, one line in `build.py`
 for its permission. The protocol, the C host and S1 stay as they are.
 
+Two were added on 1 January 2027: the clock and HTTPS (`GL-ANDROID-NET.md`).
+
 | Later | How it fits | Not decided |
 |---|---|---|
 | Camera photo | like `photo/pick` | nothing |

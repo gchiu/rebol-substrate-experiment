@@ -99,7 +99,7 @@ def badging(apk):
 
 def packages():
     """three applications from one kit"""
-    apps = {n: TMP / f'{n}.apk' for n in ('tasks', 'services', 'tally', 'notes')}
+    apps = {n: TMP / f'{n}.apk' for n in ('tasks', 'services', 'tally', 'notes', 'online')}
     tool(HERE / 'apps/tasks.app', '-o', TMP / 'first.apk')       # makes the kit's test key
     again = TMP / 'tally2.apk'
     jobs = [(HERE / f'apps/{n}.app', p) for n, p in apps.items()] + [(KIT / 'example/tally.app', again)]
@@ -107,8 +107,8 @@ def packages():
         for (src, _), (code, said) in zip(jobs, pool.map(lambda j: tool(j[0], '-o', j[1]), jobs)):
             check(f'{src.parent.name}/{src.name} is packaged', code == 0, said[-300:])
     p = {n: parts(a) for n, a in apps.items()}
-    check('all four have the same compiled parts', sorted(compiled(p['tally'])) == ['classes.dex', 'lib/arm64-v8a/libglonview.so'] and
-          compiled(p['tasks']) == compiled(p['services']) == compiled(p['tally']) == compiled(p['notes']))
+    check('all five have the same compiled parts', sorted(compiled(p['tally'])) == ['classes.dex', 'lib/arm64-v8a/libglonview.so'] and
+          compiled(p['tasks']) == compiled(p['services']) == compiled(p['tally']) == compiled(p['notes']) == compiled(p['online']))
     with zipfile.ZipFile(apps['notes']) as z:
         check('sources in the order given, main last', z.read('assets/apps.txt') == b'main app/notes_store.glon,app/notes_edit.glon,app/notes.glon\n')
     check('the same description gives the same package', again.read_bytes() == apps['tally'].read_bytes())
@@ -116,6 +116,7 @@ def packages():
     own = {n: sorted(x[12:] for x in p[n] if x.startswith('assets/glon/') and x not in lib) for n in p}
     check('only their own files', own == {'tasks': ['app/tasks.glon'], 'tally': ['app/tally.glon', 'view/images/tally.png'],
                                           'notes': ['app/notes.glon', 'app/notes_edit.glon', 'app/notes_store.glon'],
+                                          'online': ['app/online.glon'],
                                           'services': ['app/services.glon', 'view/images/landscape.jpg']}, str(own))
     kinds = {'phone': apps['notes'], 'emulator': TMP / 'e.apk', 'universal': TMP / 'u.apk'}
     with ThreadPoolExecutor(2) as pool:
@@ -143,7 +144,8 @@ def packages():
     check('identity', all(s in b['tally'] for s in ("name='nz.example.tally'", "versionCode='1000000'", "versionName='1.0'", "label='Tally 数'")), b['tally'][:300])
     asks = {n: sorted(set(re.findall(r"uses-permission: name='([^']+)", t))) for n, t in b.items()}
     where = [f'android.permission.ACCESS_{x}_LOCATION' for x in ('COARSE', 'FINE')]
-    check('permissions only where a service needs them', asks == {'tasks': [], 'tally': [], 'notes': [], 'services': where}, str(asks))
+    net = ['android.permission.ACCESS_NETWORK_STATE', 'android.permission.INTERNET']
+    check('permissions only where a service needs them', asks == {'online': net, 'tasks': [], 'tally': [], 'notes': [], 'services': where}, str(asks))
     check('test packages can be inspected', all('application-debuggable' in t for t in b.values()))
     d = TMP / 'odd'; d.mkdir(); (d / 'a.glon').write_text('[ ]')
     (d / 'o.app').write_text('name @Graham\'s\nid nz.example.odd\nversion 1\nmain a.glon\n')

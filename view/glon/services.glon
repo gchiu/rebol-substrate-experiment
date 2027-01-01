@@ -124,6 +124,29 @@ face/set-image: func [h file] [
     h
 ]
 
+;; ---- the time -------------------------------------------------------------------
+;; ok: [ seconds minutes ]: seconds since 1970, and the minutes this place is
+;; east of UTC now (New Zealand: 720, in summer 780)
+clock/now: func [handler] [
+    service/ask "clock" "now" "" func [status d] [
+        handler status either = status 'ok [ reduce [ parse-int service/part d 0 service/signed service/part d 1 ] ] [ d ]
+    ]
+]
+service/signed: func [s] [ either s/starts-with? s "-" [ - 0 parse-int s/span s 1 s/length s ] [ parse-int s ] ]
+
+;; ---- a small text over HTTPS ------------------------------------------------------
+;; The application names an entry (a-z 0-9 and hyphen, up to 24).  The person
+;; gives its address and key, once, in the system's own window; the application
+;; never sees them, and nothing follows the address elsewhere.
+;;
+;; https/get name      ok: the text, up to 4,000 bytes.  denied: no address was
+;;                     given.  unavailable: this device has no connection, which
+;;                     says nothing about the server.  timeout: 10 seconds.
+;;                     error: any other answer, "HTTP 404" for one
+;; https/setup name    asks the person for the address.  ok: saved (or removed)
+https/get: func [name handler] [ service/ask "https" "get" name :handler ]
+https/setup: func [name handler] [ service/ask "https" "setup" name :handler ]
+
 ;; ---- a photo the person chooses ------------------------------------------------
 ;; ok: [ file width height ]; the file is the application's own copy, below its
 ;; root, ready for an image widget.  It is kept until the next one is chosen

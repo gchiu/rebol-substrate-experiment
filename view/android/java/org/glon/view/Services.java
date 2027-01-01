@@ -2,6 +2,7 @@ package org.glon.view;
 
 import android.Manifest;
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.content.ActivityNotFoundException;
 import android.content.ClipData;
 import android.content.ClipDescription;
@@ -10,6 +11,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.ImageDecoder;
+import android.net.ConnectivityManager;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Handler;
@@ -24,6 +26,7 @@ import java.io.IOException;
 import java.io.OutputStream;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.TimeZone;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -33,7 +36,7 @@ import java.util.regex.Pattern;
  * the application was given the service. Nothing here is reached by name
  * except through begin()'s switch.
  *
- * Everything but copying a photo runs on the screen's thread. A request ends
+ * Everything but copying a photo and fetching a text runs on the screen's thread. A request ends
  * once, in done(); the native host drops anything after that too.
  */
 final class Services {
@@ -53,6 +56,8 @@ final class Services {
     private final Map<Integer, String> names = new HashMap<>();       // for the log
     private Activity activity;                              // while it is on the screen
     private int photoQ, permissionQ;     // 0: none; one of each at a time
+    private int setupQ;                                     // the open question for an address, or 0
+    private Activity setupOn;                               // the activity it is shown on
     private Runnable permitted;                             // what the permission is wanted for
 
     Services(Context c, Answers a) {
@@ -88,6 +93,8 @@ final class Services {
 
     void attach(Activity a) {
         activity = a;
+        // another activity: the question for an address went with the old one
+        if (setupQ != 0 && setupOn != a) endSetup("cancelled", "the question was interrupted");
     }
 
     void detach(Activity a) {
@@ -101,6 +108,7 @@ final class Services {
     void orphaned() {
         int p = photoQ, l = permissionQ;
         photoQ = permissionQ = 0;
+        if (setupQ != 0) endSetup("cancelled", "the application was closed meanwhile");
         if (p != 0) done(p, "cancelled", "the application was closed meanwhile");
         if (l != 0) done(l, "cancelled", "the application was closed meanwhile");
     }
@@ -141,6 +149,9 @@ final class Services {
             case "location-precise trace": location(q, arg, true, true); break;
             case "location status":
             case "location-precise status": done(q, "ok", Locator.status(context)); break;
+            case "clock now": clock(q); break;
+            case "https get": httpsGet(q, arg); break;
+            case "https setup": httpsSetup(q, arg); break;
             default: done(q, "unavailable", "this version for Android does not offer " + what);
         }
     }
@@ -156,6 +167,84 @@ final class Services {
         if (activity != null) return false;
         done(q, "unavailable", "the application is not on the screen");
         return true;
+    }
+
+    /** seconds since 1970 | minutes east of UTC, now, summer time included */
+    private void clock(int q) {
+        long now = System.currentTimeMillis();
+        done(q, "ok", now / 1000 + "|" + TimeZone.getDefault().getOffset(now) / 60000);
+    }
+
+    private static final Pattern ENTRY = Pattern.compile("[a-z0-9-]{1,24}");
+    private static final int HTTPS_MILLIS = 10000;          // for the whole request
+
+    /** The text at the address that the person gave for an entry. */
+    private void httpsGet(int q, String name) {
+        if (!ENTRY.matcher(name).matches()) {
+            done(q, "error", "not the name of an entry");
+            return;
+        }
+        String address = Addresses.address(context, name);
+        if (address.isEmpty()) {
+            done(q, "denied", "no address was given for this entry");
+            return;
+        }
+        if (context.getSystemService(ConnectivityManager.class).getActiveNetwork() == null) {
+            done(q, "unavailable", "this device has no connection");
+            return;
+        }
+        Fetch f = new Fetch(address, Addresses.key(context, name), HTTPS_MILLIS);
+        Runnable late = () -> {
+            done(q, "timeout", "no whole answer in time");
+            aside(f::stop);
+        };
+        // closing a connection may itself wait for the network: never on the screen's thread
+        open.put(q, () -> {
+            ui.removeCallbacks(late);
+            aside(f::stop);
+        });
+        ui.postDelayed(late, HTTPS_MILLIS);
+        new Thread(() -> {
+            Fetch.Answer a = f.run();
+            ui.post(() -> {
+                ui.removeCallbacks(late);
+                done(q, a.status, a.detail);
+            });
+        }, "https").start();
+    }
+
+    private static void aside(Runnable r) {
+        new Thread(r, "https-stop").start();
+    }
+
+    /** The person gives, changes or removes an entry's address and key. */
+    private void httpsSetup(int q, String name) {
+        if (!ENTRY.matcher(name).matches()) {
+            done(q, "error", "not the name of an entry");
+            return;
+        }
+        if (offScreen(q)) return;
+        if (setupQ != 0) {
+            done(q, "busy", "an address is being asked for");
+            return;
+        }
+        setupQ = q;
+        setupOn = activity;
+        AlertDialog d = Addresses.ask(activity, name, saved -> {
+            if (setupQ == q) endSetup(saved ? "ok" : "cancelled", saved ? "" : "nothing was changed");
+        });
+        open.put(q, () -> {
+            setupQ = 0;
+            setupOn = null;
+            d.dismiss();
+        });
+    }
+
+    private void endSetup(String status, String detail) {
+        int q = setupQ;
+        setupQ = 0;
+        setupOn = null;
+        done(q, status, detail);
     }
 
     private void clipboardRead(int q) {

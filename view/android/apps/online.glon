@@ -1,0 +1,35 @@
+;; view/android/apps/online.glon -- GL-ANDROID-NET: the clock, and a small text
+;; over HTTPS from an address that the person gives.
+[
+ol/say: func [text] [ face/set-text form/field form/current 'said text ]
+ol/word: func [status i] [
+    either = status block-at service/words i [ block-at service/names i ] [ ol/word status + i 1 ]
+]
+ol/why: func [what status d] [ ol/say s/+ what s/+ ol/word status 0 s/+ ". " d ]
+ol/time: func [self event] [
+    clock/now func [status d] [
+        either = status 'ok [
+            ol/say s/+ "Time: " s/+ s/from-int block-at d 0 s/+ ", " s/+ s/from-int block-at d 1 " minutes east"
+        ] [ ol/why "Time: " status d ]
+    ]
+]
+ol/check: func [self event] [
+    ol/say "Asking..."
+    https/get "example" func [status d] [ either = status 'ok [ ol/say s/+ "Text: " d ] [ ol/why "Text: " status d ] ]
+]
+ol/setup: func [self event] [
+    https/setup "example" func [status d] [ either = status 'ok [ ol/say "Address: saved" ] [ ol/why "Address: " status d ] ]
+]
+ol/form: layout [
+    style big button look [ height 44 ]
+    margin 14
+    heading "Glon Online"
+    across
+    time: big 9 "Time" on-click ol/time
+    setup: big 10 "Address" on-click ol/setup
+    check: big 9 "Check" on-click ol/check
+    return
+    said: area 32 12 read-only
+]
+view ol/form
+]
