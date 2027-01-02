@@ -147,6 +147,34 @@ service/signed: func [s] [ either s/starts-with? s "-" [ - 0 parse-int s/span s 
 https/get: func [name handler] [ service/ask "https" "get" name :handler ]
 https/setup: func [name handler] [ service/ask "https" "setup" name :handler ]
 
+;; ---- messages from a server, also while the application is closed (GL-ANDROID-PUSH) ----
+;; The application names an entry, as for https; the person gives its address.
+;; Messages come as notifications of the system; the application never gets their
+;; text, only that one was touched, and should then look for itself (https/get).
+;;
+;; push/setup name    asks the person for the address.  ok: saved (or removed)
+;; push/on name       ok: it listens from now on, also after the device restarts.
+;;                    denied: no address, or notifications are not allowed
+;; push/off name      ok: it does not listen any more
+;; push/status name   ok: [ state quiet notifications battery ], text: "off"
+;;                    "waiting" "connected"; seconds since a sign of life, or "";
+;;                    "on" "off"; "free" "restricted"
+;; push/opened        'more name each time the application is opened from a
+;;                    notification; ask once, when the application starts
+;; push/battery       the system's list of battery restrictions was shown
+;; push/log name page ok: what happened, newest page 0; "" when there is no more
+push/setup: func [name handler] [ service/ask "push" "setup" name :handler ]
+push/on: func [name handler] [ service/ask "push" "on" name :handler ]
+push/off: func [name handler] [ service/ask "push" "off" name :handler ]
+push/status: func [name handler] [
+    service/ask "push" "status" name func [status d] [
+        handler status either = status 'ok [ reduce [ service/part d 0 service/part d 1 service/part d 2 service/part d 3 ] ] [ d ]
+    ]
+]
+push/opened: func [handler] [ service/ask "push" "opened" "" :handler ]
+push/battery: func [handler] [ service/ask "push" "battery" "" :handler ]
+push/log: func [name page handler] [ service/ask "push" "log" s/+ name s/+ " " s/from-int page :handler ]
+
 ;; ---- a photo the person chooses ------------------------------------------------
 ;; ok: [ file width height ]; the file is the application's own copy, below its
 ;; root, ready for an image widget.  It is kept until the next one is chosen

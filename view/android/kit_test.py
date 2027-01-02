@@ -97,9 +97,16 @@ def badging(apk):
                           capture_output=True, text=True, encoding='utf-8').stdout
 
 
+def tree(apk):
+    sys.path.insert(0, str(KIT))
+    import glonapk
+    return subprocess.run([str(glonapk.android()[0] / f'aapt2{glonapk.EXE}'), 'dump', 'xmltree', '--file', 'AndroidManifest.xml', str(apk)],
+                          capture_output=True, text=True, encoding='utf-8').stdout
+
+
 def packages():
     """three applications from one kit"""
-    apps = {n: TMP / f'{n}.apk' for n in ('tasks', 'services', 'tally', 'notes', 'online')}
+    apps = {n: TMP / f'{n}.apk' for n in ('tasks', 'services', 'tally', 'notes', 'online', 'push')}
     tool(HERE / 'apps/tasks.app', '-o', TMP / 'first.apk')       # makes the kit's test key
     again = TMP / 'tally2.apk'
     jobs = [(HERE / f'apps/{n}.app', p) for n, p in apps.items()] + [(KIT / 'example/tally.app', again)]
@@ -107,8 +114,8 @@ def packages():
         for (src, _), (code, said) in zip(jobs, pool.map(lambda j: tool(j[0], '-o', j[1]), jobs)):
             check(f'{src.parent.name}/{src.name} is packaged', code == 0, said[-300:])
     p = {n: parts(a) for n, a in apps.items()}
-    check('all five have the same compiled parts', sorted(compiled(p['tally'])) == ['classes.dex', 'lib/arm64-v8a/libglonview.so'] and
-          compiled(p['tasks']) == compiled(p['services']) == compiled(p['tally']) == compiled(p['notes']) == compiled(p['online']))
+    check('all six have the same compiled parts', sorted(compiled(p['tally'])) == ['classes.dex', 'lib/arm64-v8a/libglonview.so'] and
+          compiled(p['tasks']) == compiled(p['services']) == compiled(p['tally']) == compiled(p['notes']) == compiled(p['online']) == compiled(p['push']))
     with zipfile.ZipFile(apps['notes']) as z:
         check('sources in the order given, main last', z.read('assets/apps.txt') == b'main app/notes_store.glon,app/notes_edit.glon,app/notes.glon\n')
     check('the same description gives the same package', again.read_bytes() == apps['tally'].read_bytes())
@@ -116,7 +123,7 @@ def packages():
     own = {n: sorted(x[12:] for x in p[n] if x.startswith('assets/glon/') and x not in lib) for n in p}
     check('only their own files', own == {'tasks': ['app/tasks.glon'], 'tally': ['app/tally.glon', 'view/images/tally.png'],
                                           'notes': ['app/notes.glon', 'app/notes_edit.glon', 'app/notes_store.glon'],
-                                          'online': ['app/online.glon'],
+                                          'online': ['app/online.glon'], 'push': ['app/push.glon'],
                                           'services': ['app/services.glon', 'view/images/landscape.jpg']}, str(own))
     kinds = {'phone': apps['notes'], 'emulator': TMP / 'e.apk', 'universal': TMP / 'u.apk'}
     with ThreadPoolExecutor(2) as pool:
@@ -145,7 +152,13 @@ def packages():
     asks = {n: sorted(set(re.findall(r"uses-permission: name='([^']+)", t))) for n, t in b.items()}
     where = [f'android.permission.ACCESS_{x}_LOCATION' for x in ('COARSE', 'FINE')]
     net = ['android.permission.ACCESS_NETWORK_STATE', 'android.permission.INTERNET']
-    check('permissions only where a service needs them', asks == {'online': net, 'tasks': [], 'tally': [], 'notes': [], 'services': where}, str(asks))
+    push = sorted(net + [f'android.permission.{x}' for x in ('POST_NOTIFICATIONS', 'FOREGROUND_SERVICE', 'FOREGROUND_SERVICE_SPECIAL_USE', 'RECEIVE_BOOT_COMPLETED')])
+    inside = {n: tree(a) for n, a in apps.items()}
+    check('only the package with push has its service and receiver', {n: [x in t for x in ('PushService"', 'PushService$Wake"', 'BOOT_COMPLETED', 'SPECIAL_USE')] for n, t in inside.items()} ==
+          {n: [n == 'push'] * 4 for n in apps}, str({n: 'PushService' in t for n, t in inside.items()}))
+    check('others cannot start the service', inside['push'].count('exported(0x01010010)=false') == 2, inside['push'][-1500:])
+    check('no Google Play services, no Firebase', not any(re.search('firebase|com.google.android', t, re.I) for t in inside.values()))
+    check('permissions only where a service needs them', asks == {'online': net, 'push': push, 'tasks': [], 'tally': [], 'notes': [], 'services': where}, str(asks))
     check('test packages can be inspected', all('application-debuggable' in t for t in b.values()))
     d = TMP / 'odd'; d.mkdir(); (d / 'a.glon').write_text('[ ]')
     (d / 'o.app').write_text('name @Graham\'s\nid nz.example.odd\nversion 1\nmain a.glon\n')

@@ -9,6 +9,7 @@ import android.content.ClipDescription;
 import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
 import android.graphics.ImageDecoder;
 import android.net.ConnectivityManager;
@@ -18,6 +19,7 @@ import android.os.Handler;
 import android.os.Looper;
 import android.os.ext.SdkExtensions;
 import android.provider.MediaStore;
+import android.provider.Settings;
 import android.util.Log;
 
 import java.io.File;
@@ -44,7 +46,7 @@ final class Services {
         void answer(int q, String status, String detail);
     }
 
-    private static final int PHOTO = 1, PERMISSION = 2;     // kinds of activity result
+    private static final int PHOTO = 1, PERMISSION = 2, NOTIFY = 3;     // kinds of activity result
     private static final int PHOTO_SIDE = 1600;             // the longest side of the copy
     private static final String RECEIVED = "view/data/received";
 
@@ -58,6 +60,10 @@ final class Services {
     private int photoQ, permissionQ;     // 0: none; one of each at a time
     private int setupQ;                                     // the open question for an address, or 0
     private Activity setupOn;                               // the activity it is shown on
+    private int notifyQ;                                    // waits for the person's answer about notifications
+    private String notifyName;
+    private int openedQ;                                    // hears which alert the application was opened from
+    private String openedBy;                                // not yet told
     private Runnable permitted;                             // what the permission is wanted for
 
     Services(Context c, Answers a) {
@@ -106,8 +112,9 @@ final class Services {
      * had open (a picker, a question) went with it, and its answer never comes.
      */
     void orphaned() {
-        int p = photoQ, l = permissionQ;
-        photoQ = permissionQ = 0;
+        int p = photoQ, l = permissionQ, n = notifyQ;
+        photoQ = permissionQ = notifyQ = 0;
+        if (n != 0) done(n, "cancelled", "the application was closed meanwhile");
         if (setupQ != 0) endSetup("cancelled", "the application was closed meanwhile");
         if (p != 0) done(p, "cancelled", "the application was closed meanwhile");
         if (l != 0) done(l, "cancelled", "the application was closed meanwhile");
@@ -124,6 +131,14 @@ final class Services {
     }
 
     void onPermission(int code, String[] names, int[] results) {
+        if (code == NOTIFY && notifyQ != 0) {
+            int q = notifyQ;
+            notifyQ = 0;
+            if (!open.containsKey(q)) return;
+            if (results.length == 0) done(q, "cancelled", "the question was interrupted");
+            else pushStart(q, notifyName);
+            return;
+        }
         if (code != PERMISSION || permissionQ == 0) return;
         int q = permissionQ;
         permissionQ = 0;
@@ -151,7 +166,14 @@ final class Services {
             case "location-precise status": done(q, "ok", Locator.status(context)); break;
             case "clock now": clock(q); break;
             case "https get": httpsGet(q, arg); break;
-            case "https setup": httpsSetup(q, arg); break;
+            case "https setup": setup(q, arg, arg, Fetch::addressProblem); break;
+            case "push setup": setup(q, arg, PushService.entry(arg), NtfyStream::addressProblem); break;
+            case "push on": pushOn(q, arg); break;
+            case "push off": if (entry(q, arg)) { PushService.want(context, arg, false); done(q, "ok", ""); } break;
+            case "push status": if (entry(q, arg)) done(q, "ok", PushService.status(context, arg)); break;
+            case "push battery": pushBattery(q); break;
+            case "push opened": pushOpened(q); break;
+            case "push log": pushLog(q, arg); break;
             default: done(q, "unavailable", "this version for Android does not offer " + what);
         }
     }
@@ -218,19 +240,17 @@ final class Services {
     }
 
     /** The person gives, changes or removes an entry's address and key. */
-    private void httpsSetup(int q, String name) {
-        if (!ENTRY.matcher(name).matches()) {
-            done(q, "error", "not the name of an entry");
-            return;
-        }
-        if (offScreen(q)) return;
+    private void setup(int q, String name, String kept, Addresses.Check check) {
+        if (!entry(q, name) || offScreen(q)) return;
         if (setupQ != 0) {
             done(q, "busy", "an address is being asked for");
             return;
         }
         setupQ = q;
         setupOn = activity;
-        AlertDialog d = Addresses.ask(activity, name, saved -> {
+        String before = Addresses.address(context, kept) + " " + Addresses.key(context, kept);
+        AlertDialog d = Addresses.ask(activity, kept, name, check, saved -> {
+            if (saved && !kept.equals(name) && !before.equals(Addresses.address(context, kept) + " " + Addresses.key(context, kept))) PushService.addressChanged(context, name);
             if (setupQ == q) endSetup(saved ? "ok" : "cancelled", saved ? "" : "nothing was changed");
         });
         open.put(q, () -> {
@@ -238,6 +258,83 @@ final class Services {
             setupOn = null;
             d.dismiss();
         });
+    }
+
+    private boolean entry(int q, String name) {
+        if (ENTRY.matcher(name).matches()) return true;
+        done(q, "error", "not the name of an entry");
+        return false;
+    }
+
+    // ---- push (GL-ANDROID-PUSH): PushService does the work -----------------------
+
+    private void pushOn(int q, String name) {
+        if (!entry(q, name)) return;
+        if (Addresses.address(context, PushService.entry(name)).isEmpty()) {
+            done(q, "denied", "no address was given for this entry");
+            return;
+        }
+        if (offScreen(q)) return;
+        if (Build.VERSION.SDK_INT < 33 || context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED) {
+            pushStart(q, name);
+            return;
+        }
+        if (notifyQ != 0) {
+            done(q, "busy", "the permission is being asked for");
+            return;
+        }
+        notifyQ = q;
+        notifyName = name;
+        activity.requestPermissions(new String[] { Manifest.permission.POST_NOTIFICATIONS }, NOTIFY);
+    }
+
+    private void pushStart(int q, String name) {
+        if (!PushService.allowed(context)) {
+            done(q, "denied", "notifications are not allowed\nAndroid's settings for this application can change it");
+            return;
+        }
+        PushService.want(context, name, true);
+        done(q, "ok", "");
+    }
+
+    /** Android's own list, where the person can lift the battery restrictions. Asks for nothing itself. */
+    private void pushBattery(int q) {
+        if (offScreen(q)) return;
+        try {
+            activity.startActivity(new Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS));
+            done(q, "ok", "");
+        } catch (ActivityNotFoundException e) {
+            done(q, "unavailable", "this device has no such settings");
+        }
+    }
+
+    private void pushOpened(int q) {
+        if (openedQ != 0) {
+            done(q, "busy", "somebody listens already");
+            return;
+        }
+        openedQ = q;
+        open.put(q, () -> openedQ = 0);
+        tellOpened();
+    }
+
+    /** From the activity: an alert was touched. */
+    void openedBy(String name) {
+        if (name == null || !ENTRY.matcher(name).matches()) return;         // any application can start this one
+        openedBy = name;
+        tellOpened();
+    }
+
+    private void tellOpened() {
+        if (openedQ == 0 || openedBy == null) return;
+        answers.answer(openedQ, "more", openedBy);
+        openedBy = null;
+    }
+
+    private void pushLog(int q, String arg) {
+        Matcher m = Pattern.compile("([a-z0-9-]{1,24}) (\\d{1,3})").matcher(arg);
+        if (m.matches()) done(q, "ok", PushLog.page(context, m.group(1), Integer.parseInt(m.group(2))));
+        else done(q, "error", "not the name of an entry and a page");
     }
 
     private void endSetup(String status, String detail) {

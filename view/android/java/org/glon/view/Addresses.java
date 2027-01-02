@@ -45,7 +45,11 @@ final class Addresses {
         e.apply();
     }
 
-    static AlertDialog ask(Activity a, String name, Closed then) {
+    interface Check {
+        String problem(String address);
+    }
+
+    static AlertDialog ask(Activity a, String name, String shown, Check check, Closed then) {
         EditText address = new EditText(a), key = new EditText(a);
         TextView wrong = new TextView(a);
         address.setSingleLine();
@@ -64,7 +68,7 @@ final class Addresses {
         box.addView(key);
         box.addView(wrong);
         boolean[] saved = { false };
-        AlertDialog d = new AlertDialog.Builder(a).setTitle("Address for \"" + name + "\"").setView(box)
+        AlertDialog d = new AlertDialog.Builder(a).setTitle("Address for \"" + shown + "\"").setView(box)
                 .setPositiveButton("Save", null).setNegativeButton("Cancel", null).create();
         d.setOnDismissListener(x -> then.closed(saved[0]));
         d.getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);      // no screenshot of a key
@@ -72,7 +76,7 @@ final class Addresses {
         // set here, so that a mistake leaves the question open
         d.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
             String to = address.getText().toString().trim(), k = key.getText().toString().trim();
-            String problem = to.isEmpty() ? null : Fetch.addressProblem(to);
+            String problem = to.isEmpty() ? null : check.problem(to);
             if (problem == null) problem = Fetch.keyProblem(k);
             if (problem != null) {
                 wrong.setText(problem);

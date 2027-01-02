@@ -25,6 +25,7 @@ public final class GlonActivity extends Activity {
         super.onCreate(saved);
         engine = Engine.get(this);
         if (saved == null) engine.services.orphaned();       // no result can come to this one
+        if (saved == null) opened(getIntent());
         String[] app = chosen();
         view = new GlonView(this, engine, app[0], app[1]);
         FrameLayout frame = new FrameLayout(this);
@@ -95,6 +96,17 @@ public final class GlonActivity extends Activity {
     @Override public void onBackPressed() {
         if (back) engine.back();
         else super.onBackPressed();
+    }
+
+    @Override protected void onNewIntent(android.content.Intent i) {
+        super.onNewIntent(i);
+        opened(i);
+    }
+
+    /** GL-ANDROID-PUSH: from a notification, and not again from the list of recent applications. */
+    private void opened(android.content.Intent i) {
+        if (PushService.OPEN.equals(i.getAction()) && (i.getFlags() & android.content.Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) == 0)
+            engine.services.openedBy(i.getStringExtra(PushService.NAME));
     }
 
     @Override protected void onStart() {

@@ -305,7 +305,7 @@ static int setup(const char *root) {
     if (h && fold_case) gv_glon_host_fold_layouts(h, 1);
     if (h && strstr(app_file, "/notes")) gv_glon_host_use_back(h, 1);
     if (h && (strstr(app_file, "/notes") || strstr(app_file, "/fields.glon"))) gv_glon_host_use_input(h, 1);
-    if (h && (strstr(app_file, "/services") || strstr(app_file, "/online"))) gv_glon_host_use_services(h, services_grant);
+    if (h && (strstr(app_file, "/services") || strstr(app_file, "/online") || strstr(app_file, "/push.glon"))) gv_glon_host_use_services(h, services_grant);
     if (h && getenv("GV_TEST_WINDOWS_LIB") && !strcmp(getenv("GV_TEST_WINDOWS_LIB"), "1")) gv_glon_host_use_windows(h, 1);
     /* the gallery is a machine-VID application: no Intent dialect (INTENT-4B-3) */
     int gallery = strstr(app_file, "widget_gallery.glon") != NULL;
@@ -7026,7 +7026,7 @@ static char sv_what[64], sv_arg[12000];
 static void sv_ask(void *ctx, int q, const char *name, const char *op, const char *arg) {
     (void)ctx;
     /* the demo looks at the state after each request: answered at once, not counted */
-    if (!strcmp(op, "status")) { gv_glon_host_service_answer(h, q, "ok", "approximate|on|gps on, network off"); return; }
+    if (!strcmp(op, "status") && !strncmp(name, "location", 8)) { gv_glon_host_service_answer(h, q, "ok", "approximate|on|gps on, network off"); return; }
     if (sv_n < 40) sv_q[sv_n++] = q;
     snprintf(sv_what, sizeof sv_what, "%s %s", name, op);
     snprintf(sv_arg, sizeof sv_arg, "%s", arg);
@@ -7226,6 +7226,35 @@ static void case_services_online(void) {
     CHECK(gint("list/length service/open") == 0 && presented_ok() == 0);
     printf("services-online: the time east and west, a text, its refusals, an address\n");
 }
+/* GL-ANDROID-PUSH: the words, and an opened message that leads to the source */
+static void case_services_push(void) {
+    CHECK(sv_press(SVF("state")) == 0 && sv_says("State: unavailable"));         /* a desktop: no provider */
+    gv_service_provider p = { sv_ask, sv_stop, NULL };
+    gv_glon_host_set_service_provider(h, &p);
+    CHECK(sv_press(SVF("setup")) == 0 && sv_n == 1 && !strcmp(sv_what, "push setup") && !strcmp(sv_arg, "test"));
+    CHECK(sv_answer(sv_q[0], "ok", "") == 0 && sv_says("Address: saved"));
+    CHECK(sv_press(SVF("on")) == 0 && !strcmp(sv_what, "push on") && !strcmp(sv_arg, "test"));
+    CHECK(sv_answer(sv_q[sv_n - 1], "denied", "notifications are not allowed") == 0 && sv_says("On: denied. notifications are not allowed"));
+    CHECK(sv_press(SVF("on")) == 0 && sv_answer(sv_q[sv_n - 1], "ok", "") == 0 && sv_says("On: it listens now"));
+    CHECK(sv_press(SVF("state")) == 0 && !strcmp(sv_what, "push status") && sv_answer(sv_q[sv_n - 1], "ok", "connected|12|on|restricted") == 0);
+    CHECK(sv_says("State: connected, 12 s ago\nNotifications: on\nBattery: restricted"));
+    CHECK(sv_press(SVF("state")) == 0 && sv_answer(sv_q[sv_n - 1], "ok", "waiting||off|free") == 0 && sv_says("State: waiting\nNotifications: off\nBattery: free"));
+    CHECK(sv_press(SVF("battery")) == 0 && !strcmp(sv_what, "push battery") && sv_answer(sv_q[sv_n - 1], "ok", "") == 0);
+    CHECK(sv_press(SVF("log")) == 0 && !strcmp(sv_what, "push log") && !strcmp(sv_arg, "test 0") && sv_answer(sv_q[sv_n - 1], "ok", "1 90 - on\n") == 0 && sv_says("1 90 - on\n"));
+    CHECK(sv_press(SVF("older")) == 0 && !strcmp(sv_arg, "test 1") && sv_answer(sv_q[sv_n - 1], "ok", "") == 0 && sv_says("No more in the log"));
+    /* opened from a message, twice: each time the report is read anew over https */
+    CHECK(sv_run("[ push/opened :pt/opened widget/flush ]") == 0 && !strcmp(sv_what, "push opened"));
+    int opened = sv_q[sv_n - 1];
+    for (int i = 0; i < 2; i++) {
+        CHECK(sv_answer(opened, "more", "test") == 0 && !strcmp(sv_what, "https get") && !strcmp(sv_arg, "report") && sv_says("Opened from a message. Reading the report..."));
+        CHECK(sv_answer(sv_q[sv_n - 1], "ok", i ? "glon-health 1\nend" : "first") == 0 && sv_says(i ? "Report now:\nglon-health 1\nend" : "Report now:\nfirst"));
+    }
+    CHECK(sv_answer(opened, "more", "test") == 0 && sv_answer(sv_q[sv_n - 1], "timeout", "no answer") == 0 && sv_says("Report: timeout. no answer"));
+    CHECK(sv_press(SVF("off")) == 0 && !strcmp(sv_what, "push off") && sv_answer(sv_q[sv_n - 1], "ok", "") == 0 && sv_says("Off: it does not listen"));
+    CHECK(gint("list/length service/open") == 1 && presented_ok() == 0);         /* push/opened goes on listening */
+    if (png_dir) { char pth[512]; CHECK(resize(360, 760) == 0 && sv_press(SVF("state")) == 0 && sv_answer(sv_q[sv_n - 1], "ok", "connected|12|on|restricted") == 0); snprintf(pth, sizeof pth, "%s/push-360.png", png_dir); CHECK(render() == 0 && gv_backend_sdl_save_png(b, pth) == 0); }
+    printf("services-push: address, on, off, state, log; a touched message leads to the report\n");
+}
 static void case_services_refused(void) {
     gv_service_provider p = { sv_ask, sv_stop, NULL };
     gv_glon_host_set_service_provider(h, &p);
@@ -7245,9 +7274,10 @@ int main(int argc, char **argv) {
     else if (!strcmp(which, "back")) app_file = "view/android/apps/notes_store.glon,view/android/apps/notes_edit.glon,view/android/apps/notes.glon";
     else if (!strcmp(which, "input")) app_file = "view/android/ime_test/fields.glon";
     else if (!strncmp(which, "services", 8)) {
-        app_file = !strcmp(which, "services-words") ? "view/tests/services_words.glon" : !strcmp(which, "services-online") ? "view/android/apps/online.glon" : "view/android/apps/services.glon";
+        app_file = !strcmp(which, "services-words") ? "view/tests/services_words.glon" : !strcmp(which, "services-online") ? "view/android/apps/online.glon" : !strcmp(which, "services-push") ? "view/android/apps/push.glon" : "view/android/apps/services.glon";
         if (!strcmp(which, "services-refused")) services_grant = "clipboard";
         if (!strcmp(which, "services-online")) services_grant = "clock https";
+        if (!strcmp(which, "services-push")) services_grant = "push https clipboard";
     }
     else if (!strncmp(which, "inst1", 5)) app_file = "view/glon/intent_components_demo.glon";
     else if (!strncmp(which, "win3", 4)) app_file = "view/glon/intent_windows_demo.glon";
@@ -7321,6 +7351,7 @@ int main(int argc, char **argv) {
     else if (!strcmp(which, "services-words")) case_services_words();
     else if (!strcmp(which, "services-refused")) case_services_refused();
     else if (!strcmp(which, "services-online")) case_services_online();
+    else if (!strcmp(which, "services-push")) case_services_push();
     else if (!strcmp(which, "intent4-layout-demo")) case_intent4_layout_demo();
     else if (!strcmp(which, "theme-contrast")) case_theme_contrast();
     else if (!strcmp(which, "intent5-theme")) case_intent5_theme();

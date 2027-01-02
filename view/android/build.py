@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the Android kit of Glon/View, and the test packages from it. No Gradle.
 
-    python view/android/build.py [--package kit|intent|services|tasks|tally|notes|online] [--for universal|phone|emulator]
+    python view/android/build.py [--package kit|intent|services|tasks|tally|notes|online|push] [--for universal|phone|emulator]
                                  [--abi arm64-v8a,x86_64] [--profile desktop-4m]
 
 The kit (GL-ANDROID-2) is view/build/android/glon-android-kit: everything that
@@ -32,7 +32,7 @@ OUT = ROOT / 'view' / 'build' / 'android'
 KIT = OUT / 'glon-android-kit'
 WIN = os.name == 'nt'
 MIN_API = 30
-VERSION = '0.2.0'         # the kit's
+VERSION = '0.3.0'         # the kit's
 TRIPLE = {'arm64-v8a': 'aarch64-linux-android', 'x86_64': 'x86_64-linux-android'}
 
 
@@ -107,6 +107,12 @@ NEEDS = {   # service: (lines for the manifest, lines for its application)
     'clipboard': ([], []),
     'clock': ([], []),
     'https': ([f'<uses-permission android:name="android.permission.{p}" />' for p in ('INTERNET', 'ACCESS_NETWORK_STATE')], []),
+    'push': ([f'<uses-permission android:name="android.permission.{p}" />' for p in (
+        'INTERNET', 'ACCESS_NETWORK_STATE', 'POST_NOTIFICATIONS', 'FOREGROUND_SERVICE', 'FOREGROUND_SERVICE_SPECIAL_USE', 'RECEIVE_BOOT_COMPLETED')],
+        ['<service android:name=".PushService" android:exported="false" android:foregroundServiceType="specialUse">'
+         '<property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="Receives messages from a server the person chose, without Google Play services" /></service>',
+         '<receiver android:name=".PushService$Wake" android:exported="false"><intent-filter><action android:name="android.intent.action.BOOT_COMPLETED" />'
+         '<action android:name="android.intent.action.MY_PACKAGE_REPLACED" /></intent-filter></receiver>']),
     'photo': ([], []),
     'share': ([], ['<provider android:name=".SharedImage" android:authorities="ID.shared" '
                    'android:exported="false" android:grantUriPermissions="true" />']),
@@ -185,7 +191,7 @@ def application(glonapk, name):
 
 def main():
     a = argparse.ArgumentParser()
-    a.add_argument('--package', default='intent', choices=['kit', 'intent', 'services', 'tasks', 'tally', 'notes', 'online'])
+    a.add_argument('--package', default='intent', choices=['kit', 'intent', 'services', 'tasks', 'tally', 'notes', 'online', 'push'])
     a.add_argument('--for', dest='target', default='universal', choices=['phone', 'emulator', 'universal'])
     a.add_argument('--abi', default='arm64-v8a,x86_64')
     a.add_argument('--profile', default='desktop-4m')

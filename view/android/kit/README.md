@@ -56,7 +56,7 @@ services  clipboard
 | `source` | optional, one line each: another Glon source. They are loaded in the order of their lines, then `main` |
 | `icon` | optional: a square PNG, best 192 x 192 or larger |
 | `file` | optional, one line each: another file to include. Without `as`, `pic.png` becomes `app/pic.png`, and that is the name your Glon code uses |
-| `services` | optional: `clipboard` `clock` `https` `photo` `share` `location` `location-precise`. Only these are given to the application, and only their permissions are asked for |
+| `services` | optional: `clipboard` `clock` `https` `push` `photo` `share` `location` `location-precise`. Only these are given to the application, and only their permissions are asked for |
 | `build` | optional: Android's own whole number, which must rise. Otherwise it is worked out from `version` |
 
 `#` starts a comment. `python glonapk.py --help` lists the options.
@@ -116,6 +116,17 @@ python glonapk.py tally.app --release --key D:/keys/my-apps.p12
   answers the text, up to 4,000 bytes. `denied` means no address was given yet,
   `unavailable` that the device has no connection. The package asks for network
   access; no question is shown for it.
+- **Messages while the application is closed** (`services push`): without Google
+  Play services and without another application. `push/setup "shop" func [status d]
+  [ ... ]` asks the person for the address of a topic on an ntfy server, and its
+  key; `push/on "shop" func ...` starts to listen, also after the device restarts;
+  `push/off` ends it. A message becomes a notification. Your code never gets its
+  text: `push/opened func [status name] [ ... ]` says with `'more` that one was
+  touched, and you then look for yourself, with `https/get`. While it listens,
+  Android shows a second, silent notification. Some makers stop applications to
+  save the battery: `push/battery` opens the list where the person can allow it,
+  and `push/log` shows what really happened. It is not fit for anything on which
+  a life or much money depends.
 - **Back** leaves the application, unless you ask for it:
 
   ```text

@@ -1,0 +1,65 @@
+;; view/android/apps/push.glon -- GL-ANDROID-PUSH: does a message come, and when?
+;; Entries: push "test", and https "report", read when a message is touched.
+[
+pt/page: 0
+pt/say: func [text] [ face/set-text form/field form/current 'said text ]
+pt/word: func [status i] [
+    either = status block-at service/words i [ block-at service/names i ] [ pt/word status + i 1 ]
+]
+pt/done: func [what good] [
+    func [status d] [ either = status 'ok [ pt/say good ] [ pt/say s/+ what s/+ pt/word status 0 s/+ ". " d ] ]
+]
+pt/setup: func [self event] [ push/setup "test" pt/done "Address: " "Address: saved" ]
+pt/report: func [self event] [ https/setup "report" pt/done "Report: " "Report: address saved" ]
+pt/on: func [self event] [ push/on "test" pt/done "On: " "On: it listens now" ]
+pt/off: func [self event] [ push/off "test" pt/done "Off: " "Off: it does not listen" ]
+pt/battery: func [self event] [ push/battery pt/done "Battery: " "Battery: the list was shown" ]
+pt/state: func [self event] [
+    push/status "test" func [status d] [
+        either = status 'ok [
+            pt/say s/+ "State: " s/+ block-at d 0 s/+ either s/= block-at d 1 "" [ "" ] [ s/+ ", " s/+ block-at d 1 " s ago" ]
+                s/+ "
+Notifications: " s/+ block-at d 2 s/+ "
+Battery: " block-at d 3
+        ] [ pt/say s/+ "State: " pt/word status 0 ]
+    ]
+]
+pt/show: func [page] [
+    pt/page: page
+    push/log "test" page func [status d] [ pt/say either s/= d "" [ "No more in the log" ] [ d ] ]
+]
+pt/log: func [self event] [ pt/show 0 ]
+pt/older: func [self event] [ pt/show + pt/page 1 ]
+pt/copy: func [self event] [ clipboard/write face/text form/field form/current 'said func [status d] [ pt/say s/+ "Copy: " pt/word status 0 ] ]
+;; opened from a notification: look at the source, not at the message
+pt/opened: func [status name] [
+    either = status 'more [
+        pt/say "Opened from a message. Reading the report..."
+        https/get "report" func [status d] [
+            either = status 'ok [ pt/say s/+ "Report now:
+" d ] [ pt/say s/+ "Report: " s/+ pt/word status 0 s/+ ". " d ]
+        ]
+    ] [ 0 ]
+]
+pt/form: layout [
+    style big button look [ height 44 ]
+    margin 14
+    heading "Glon Push Test"
+    across
+    setup: big 7 "Address" on-click pt/setup
+    on: big 7 "On" on-click pt/on
+    off: big 7 "Off" on-click pt/off
+    return
+    state: big 7 "State" on-click pt/state
+    battery: big 7 "Battery" on-click pt/battery
+    report: big 7 "Report" on-click pt/report
+    return
+    log: big 7 "Log" on-click pt/log
+    older: big 7 "Older" on-click pt/older
+    copy: big 7 "Copy" on-click pt/copy
+    return
+    said: area 25 14 read-only
+]
+view pt/form
+push/opened :pt/opened
+]
